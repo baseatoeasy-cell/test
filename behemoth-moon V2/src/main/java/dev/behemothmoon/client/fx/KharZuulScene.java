@@ -436,7 +436,7 @@ public final class KharZuulScene {
         float jour = Mth.clamp((l.getSkyDarken(e.getPartialTick()) - 0.2F) / 0.8F, 0, 1), k = doux(f) * (0.25F + 0.75F * jour), ec = Mth.lerp(e.getPartialTick(), eclairO, eclair) * 0.5F;
         // (hard: redder still; the nightmare: a violet night)
         float n = KharZuulTeinte.de(e.getPartialTick()), dur = Mth.clamp(n, 0, 1), nuit = Mth.clamp(n - 1, 0, 1);
-        float r = 1 - k * (0.17F + 0.05F * rage + 0.15F * nuit) * (1 - ec), g = 1 - k * (0.37F + 0.06F * rage + 0.07F * dur + 0.04F * nuit) * (1 - ec), b = 1 - k * (0.40F + 0.06F * rage + 0.04F * dur - 0.36F * nuit) * (1 - ec);
+        float r = 1 - k * (0.17F + 0.05F * rage + 0.07F * nuit) * (1 - ec), g = 1 - k * (0.37F + 0.06F * rage + 0.07F * dur + 0.04F * nuit) * (1 - ec), b = 1 - k * (0.40F + 0.06F * rage + 0.04F * dur - 0.28F * nuit) * (1 - ec);
         RenderSystem.disableDepthTest();
         RenderSystem.enableBlend();
         RenderSystem.blendFuncSeparate(GlStateManager.SourceFactor.DST_COLOR, GlStateManager.DestFactor.ZERO, GlStateManager.SourceFactor.ZERO, GlStateManager.DestFactor.ONE);

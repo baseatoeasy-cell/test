@@ -762,8 +762,8 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
             for (ServerPlayer s : w.players()) {
                 if (s.distanceToSqr(this) < ARENE * ARENE) {
                     s.connection.send(new net.minecraft.network.protocol.game.ClientboundSetTitlesAnimationPacket(10, 60, 16));
-                    s.connection.send(new net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket(Component.translatable(combat == null ? "behemothmoon.trone.titre" : "behemothmoon.revanche.dur." + durete.nom).withStyle(net.minecraft.ChatFormatting.GOLD)));
-                    s.connection.send(new net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket(Component.literal("KHAR'ZUUL").withStyle(net.minecraft.ChatFormatting.DARK_RED, net.minecraft.ChatFormatting.BOLD)));
+                    s.connection.send(new net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket(Component.translatable(combat == null ? "behemothmoon.trone.titre" : "behemothmoon.revanche.dur." + durete.nom).withStyle(x -> x.withColor(durete.motEn()))));
+                    s.connection.send(new net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket(Component.literal("KHAR'ZUUL").withStyle(x -> x.withColor(durete.nomEn()).withBold(true))));
                 }
             }
         }

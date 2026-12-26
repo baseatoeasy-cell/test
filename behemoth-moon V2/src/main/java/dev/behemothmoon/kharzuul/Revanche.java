@@ -406,7 +406,7 @@ public final class Revanche extends SavedData {
             i++;
             aller(p, w, o, 0, 0);
             p.fallDistance = 0;
-            titre(p, 12, 60, 20, Component.translatable("behemothmoon.revanche.titre").withStyle(ChatFormatting.DARK_RED), Component.translatable("behemothmoon.revanche.dur." + c.durete.nom).withStyle(ChatFormatting.GOLD));
+            titre(p, 12, 60, 20, Component.translatable("behemothmoon.revanche.titre").withStyle(x -> x.withColor(c.durete.nomEn())), Component.translatable("behemothmoon.revanche.dur." + c.durete.nom).withStyle(x -> x.withColor(c.durete.motEn())));
             p.playNotifySound(son("porte_ferme"), SoundSource.HOSTILE, 0.8F, 0.7F);
         }
         r.setDirty();

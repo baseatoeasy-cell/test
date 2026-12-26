@@ -380,10 +380,18 @@ public final class KharZuulFilm {
         moment("arene", 9, false, () -> ordre("behemothmoon kharzuul arene"), null);
         moment("equipement", 2, false, () -> {
             serveur((p, k) -> equiper(p));
-            placer(3.4, -5.6);
+            // (the Great Guardian comes to see: not in this film)
+            serveur((p, k) -> p.serverLevel().getEntitiesOfClass(dev.behemothmoon.val.GrandGardien.class, new AABB(p.blockPosition()).inflate(90)).forEach(net.minecraft.world.entity.Entity::discard));
+            serveur((p, k) -> k.poser(0, "garde"));
+            placer(0.9, -3.5);
             regardHaut = 0.62;
         }, null);
-        moment("ses mains", 2.6, true, null, i -> fixe = new float[]{14 - 0.10F * i, -42});
+        moment("sa main", 2.6, true, null, i -> fixe = new float[]{-26 - 0.06F * i, -22});
+        moment("sa main, dernière forme, avant", 1, false, () -> {
+            serveur((p, k) -> k.poser(2, "garde"));
+            placer(2.2, -7.2);
+        }, null);
+        moment("sa main, dernière forme", 2.6, true, null, i -> fixe = new float[]{-20 - 0.06F * i, -31});
         moment("reveil", 2.5, false, () -> {
             fixe = null;
             placer(0.5, -20);
@@ -392,7 +400,7 @@ public final class KharZuulFilm {
         // the clap: from near, then from where it did not reach before
         claque("la claque, de pres", 11);
         claque("la claque, de loin", 26);
-        moment("avant le vol", 5, false, () -> {
+        moment("avant le vol", 8, false, () -> {
             phase(2, 3);
             serveur((p, k) -> k.moveTo(k.siege().x, k.siege().y, k.siege().z, 180, 0));
             placer(0.5, -24);
@@ -400,17 +408,17 @@ public final class KharZuulFilm {
         moment("en vol", 7.5, true, () -> {
             regardHaut = 0.60;
             joue(Jeu.TOURNE, false);
-            serveur((p, k) -> soigner(p));
+            revenir(24);
             attaque("ENVOL");
         }, null);
-        moment("avant le rayon", 3, false, () -> {
+        moment("avant le rayon", 8, false, () -> {
             phase(2, 3);
             serveur((p, k) -> k.moveTo(k.siege().x, k.siege().y, k.siege().z, 180, 0));
             placer(0.5, -24);
         }, i -> sansAiles(i == 4));
         moment("le rayon", 7, true, () -> {
             joue(Jeu.TOURNE, false);
-            serveur((p, k) -> soigner(p));
+            revenir(24);
             attaque("RAYON");
         }, null);
         // the statue
@@ -494,13 +502,14 @@ public final class KharZuulFilm {
         });
         moment("cauchemar, ses ailes", 6, true, null, KharZuulFilm::tenir);
         // not filmed: he falls there, comes back with what he had, and asks for the middle one
-        moment("tomber", 4, false, () -> serveur((p, k) -> p.hurt(p.damageSources().genericKill(), Float.MAX_VALUE)), null);
+        moment("tomber", 9, false, () -> serveur((p, k) -> p.hurt(p.damageSources().genericKill(), Float.MAX_VALUE)), null);
         moment("rendu", 2, false, () -> {
             joue(Jeu.RIEN, false);
             serveur((p, k) -> log("mort et rendu : " + p.level().dimension().location() + " en " + p.position() + ", vie " + p.getHealth() + ", niveaux " + p.experienceLevel + ", epee " + p.getInventory().getItem(0)));
+            log("ecran " + mc.screen);
             toucher(mc);
         }, null);
-        moment("encore, niveau", 1, false, RevancheEcran::montrerNiveaux, null);
+        moment("encore, niveau", 1.5, false, RevancheEcran::montrerNiveaux, null);
         moment("encore, oui", 10, false, () -> RevancheEcran.choisirNiveau(1), null);
         moment("tout droit", 18, false, () -> serveur((p, k) -> {
             soigner(p);
@@ -527,15 +536,10 @@ public final class KharZuulFilm {
         moment(nom + ", avant", 2, false, () -> {
             joue(Jeu.RIEN, false);
             phase(2, 1);
-            serveur((p, k) -> {
-                k.moveTo(k.siege().x, k.siege().y, k.siege().z, 180, 0);
-                k.yBodyRot = k.yHeadRot = 180;
-                p.setDeltaMovement(Vec3.ZERO);
-            });
-            placer(0.5, -loin);
             regardHaut = loin > 20 ? 0.62 : 0.80;
         }, null);
         moment(nom, 4.4, true, () -> {
+            revenir(loin);
             serveur((p, k) -> log("claque, avant : a " + String.format(Locale.ROOT, "%.1f", p.distanceTo(k)) + " de lui, vie " + p.getHealth()));
             attaque("CLAQUE");
         }, i -> {
@@ -543,6 +547,17 @@ public final class KharZuulFilm {
                 serveur((p, k) -> log("claque, apres : a " + String.format(Locale.ROOT, "%.1f", p.distanceTo(k)) + " de lui, vie " + p.getHealth()));
             }
         });
+    }
+
+    /** Both where they were, face to face, at once. */
+    private static void revenir(double loin) {
+        serveur((p, k) -> {
+            k.moveTo(k.siege().x, k.siege().y, k.siege().z, 180, 0);
+            k.yBodyRot = k.yHeadRot = 180;
+            p.setDeltaMovement(Vec3.ZERO);
+            soigner(p);
+        });
+        placer(0.5, -loin);
     }
 
     /** (nobody could stand there and be filmed for long) */

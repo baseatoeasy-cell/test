@@ -172,8 +172,8 @@ public final class KharZuulTeinte {
             a = new float[]{0.66F * r + 0.2F * g, 0.30F * g, 0.92F * r + 0.2F * b};
             c = new float[]{0.86F * r, 0.72F * g, 0.86F * b + 0.30F * r};
             // (pale stone goes to obsidian; what is dark already only takes the colour)
-            float k = Mth.lerp(max, 0.92F, 0.60F);
-            d = new float[]{0.86F * k * r + 0.010F, 0.54F * k * g, 1.46F * k * b + 0.035F};
+            float k = Mth.lerp(max, 0.92F, 0.56F);
+            d = new float[]{1.04F * k * r + 0.014F, 0.50F * k * g, 1.26F * k * b + 0.030F};
         }
         if (m == Matiere.CENDRE) {
             float k = niveau == 1 ? 1 : 0.92F;

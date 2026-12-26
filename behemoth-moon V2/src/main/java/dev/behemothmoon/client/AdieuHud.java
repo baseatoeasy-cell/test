@@ -90,9 +90,9 @@ public final class AdieuHud {
         g.fillGradient(0, y + 2, width, y + lignes * 11 + 40, (int) (0x70 * fond) << 24, 0x00000000);
         String nom = "KHAR'ZUUL";
         int ln = font.width(nom) / 2;
-        g.drawString(font, nom, cx - ln, y, al | 0xE7A24A, true);
-        g.fill(cx - ln - 46, y + 4, cx - ln - 8, y + 5, al | 0x8E1420);
-        g.fill(cx + ln + 8, y + 4, cx + ln + 46, y + 5, al | 0x8E1420);
+        g.drawString(font, nom, cx - ln, y, dev.behemothmoon.client.fx.KharZuulTeinte.argb(al | 0xE7A24A), true);
+        g.fill(cx - ln - 46, y + 4, cx - ln - 8, y + 5, dev.behemothmoon.client.fx.KharZuulTeinte.argb(al | 0x8E1420));
+        g.fill(cx + ln + 8, y + 4, cx + ln + 46, y + 5, dev.behemothmoon.client.fx.KharZuulTeinte.argb(al | 0x8E1420));
         y += 15;
         for (FormattedCharSequence l : font.split(Component.literal(texte), large)) {
             StringBuilder b = new StringBuilder();

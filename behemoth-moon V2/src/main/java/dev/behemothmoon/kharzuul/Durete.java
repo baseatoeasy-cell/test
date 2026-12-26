@@ -40,6 +40,15 @@ public enum Durete {
         this.niveaux = niveaux;
     }
 
+    /** The colours of its titles: his name, and the word under it. */
+    public int nomEn() {
+        return this == CAUCHEMAR ? 0x9B3BFF : this == DIFFICILE ? 0xF02222 : 0xAA0000;
+    }
+
+    public int motEn() {
+        return this == CAUCHEMAR ? 0xF08CFF : this == DIFFICILE ? 0xFF8C6E : 0xFFAA00;
+    }
+
     public static Durete de(int i) {
         Durete[] d = values();
         return d[Math.max(0, Math.min(d.length - 1, i))];
