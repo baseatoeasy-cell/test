@@ -1,0 +1,9 @@
+debris 999 3271
+built 8.8 cast 32
+image 150 97.4
+image 151 96.4
+image 152 94.8
+image 153 93.4
+image 154 93.1
+image 155 93.7
+5 155 581

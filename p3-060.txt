@@ -1,0 +1,21 @@
+debris 353 1169
+built 8.7 cast 50
+image 60 132.4
+image 61 131.8
+image 62 131.4
+image 63 128.9
+image 64 124.3
+image 65 124.4
+image 66 124.7
+image 67 126.9
+image 68 128.9
+image 69 127.7
+image 70 130.2
+image 71 130.2
+image 72 127.3
+image 73 127.3
+image 74 127.1
+image 75 128.8
+image 76 125.6
+image 77 123.2
+3 77 894

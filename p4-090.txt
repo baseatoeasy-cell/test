@@ -1,0 +1,14 @@
+built 7.3 cast 31
+image 90 83.0
+image 91 81.4
+image 92 81.5
+image 93 81.7
+image 94 81.4
+image 95 81.3
+image 96 80.8
+image 97 80.9
+image 98 81.8
+image 99 82.1
+image 100 83.1
+image 101 83.3
+4 101 360

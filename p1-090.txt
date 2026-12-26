@@ -1,0 +1,20 @@
+built 8.0 cast 84
+image 90 31.3
+image 91 28.7
+image 92 27.6
+image 93 26.9
+image 94 24.7
+image 95 24.4
+image 96 23.8
+image 97 24.0
+image 98 24.7
+image 99 24.4
+image 100 23.7
+image 101 23.4
+image 102 22.8
+image 103 21.6
+image 104 21.4
+image 105 21.3
+image 106 20.7
+image 107 20.2
+1 107 37
