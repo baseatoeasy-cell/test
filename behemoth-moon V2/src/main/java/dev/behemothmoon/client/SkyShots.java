@@ -163,7 +163,7 @@ public final class SkyShots {
                 polling = false;
             }
             case 4 -> {
-                if (--waitTicks <= 0) {
+                if (--waitTicks <= 0 && !VeshReprise.tourner(mc)) {
                     finish(mc);
                 }
             }

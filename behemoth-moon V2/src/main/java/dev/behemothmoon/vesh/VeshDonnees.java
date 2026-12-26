@@ -16,6 +16,7 @@ import java.util.UUID;
 /** What the world remembers of the moon of Vesh: that Khar'Zuul has fallen, who beat him, the night under way, what each one is owed. */
 public final class VeshDonnees extends SavedData {
 
+    public static final int VAINCU = 4, RENDU = 5;
     private static final String NOM = "behemothmoon_vesh";
 
     /** Khar'Zuul has been beaten once in this world: from then on the moon may come. */
@@ -26,7 +27,7 @@ public final class VeshDonnees extends SavedData {
     public boolean levee;
     public long numero;
     public long jour = Long.MIN_VALUE;
-    /** This night (for the siege to go on where it was after a restart): anchors already broken by the group of each leader, 4: the arm has fallen. */
+    /** This night (for the siege to go on where it was after a restart): anchors already broken by each one's group; then VAINCU, the arm has fallen; RENDU, the heart too. */
     public final Map<UUID, Integer> avancee = new HashMap<>();
     /** Relic not found yet: nights won without it. */
     public final Map<UUID, Integer> patience = new HashMap<>();

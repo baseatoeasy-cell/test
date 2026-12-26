@@ -119,7 +119,7 @@ public final class LuneVesh {
     }
 
     private static boolean ralentie(ServerLevel w) {
-        return lever >= 0 && SIEGES.stream().noneMatch(s -> s.acte() == EtatVesh.GAGNE) && BMConfig.getB(BMConfig.VESH_LONGUE);
+        return lever >= 0 && SIEGES.stream().noneMatch(s -> s.acte() == EtatVesh.GAGNE) && !VeshDonnees.de(w).avancee.containsValue(VeshDonnees.RENDU) && BMConfig.getB(BMConfig.VESH_LONGUE);
     }
 
     // ------------------------------------------------------------------ the night
@@ -193,15 +193,16 @@ public final class LuneVesh {
             return;
         }
         // whoever has beaten him and stands under the sky is found
-        if (!retenue && t - lever >= MONTEE && BMConfig.getB(BMConfig.VESH_SIEGE) && w.getDifficulty() != net.minecraft.world.Difficulty.PEACEFUL && reste(w) > 1200) {
+        if (!retenue && t - lever >= MONTEE && BMConfig.getB(BMConfig.VESH_SIEGE) && w.getDifficulty() != net.minecraft.world.Difficulty.PEACEFUL) {
             for (ServerPlayer p : w.players()) {
-                if (SIEGES.size() >= 4 || !p.isAlive() || p.isSpectator() || SIEGES.stream().anyMatch(s -> s.concerne(p)) || !vainqueur(p) || d.avancee.getOrDefault(p.getUUID(), 0) > 4) {
+                int n = d.avancee.getOrDefault(p.getUUID(), 0);
+                if (SIEGES.size() >= 4 || !p.isAlive() || p.isSpectator() || SIEGES.stream().anyMatch(s -> s.concerne(p)) || !vainqueur(p) || n >= VeshDonnees.RENDU || n < VeshDonnees.VAINCU && reste(w) <= 1200) {
                     continue;
                 }
-                if (w.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, p.getBlockX(), p.getBlockZ()) > p.getY() + 12) {
+                if (n < VeshDonnees.VAINCU && w.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, p.getBlockX(), p.getBlockZ()) > p.getY() + 12) {
                     continue; // (deep underground: it waits for him)
                 }
-                SIEGES.add(new Siege(p, d.numero, d.avancee.getOrDefault(p.getUUID(), 0)));
+                SIEGES.add(new Siege(p, d.numero, n));
             }
         }
     }
@@ -212,7 +213,7 @@ public final class LuneVesh {
             EtatVesh e = EtatVesh.AUCUN;
             if (lever >= 0 && p.level() == w) {
                 Siege s = siege(p);
-                e = s == null ? new EtatVesh(lever, -1, 0, EtatVesh.RIEN) : new EtatVesh(lever, s.brise(), s.brisees(), s.acte());
+                e = s == null ? VeshDonnees.de(w).avancee.getOrDefault(p.getUUID(), 0) == VeshDonnees.RENDU ? new EtatVesh(lever, Math.max(0, lever), 3, EtatVesh.GAGNE) : new EtatVesh(lever, -1, 0, EtatVesh.RIEN) : new EtatVesh(lever, s.brise(), s.brisees(), s.acte());
             }
             if (!e.equals(VUS.getOrDefault(p.getUUID(), EtatVesh.AUCUN))) {
                 VUS.put(p.getUUID(), e);

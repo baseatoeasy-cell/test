@@ -97,6 +97,7 @@ public final class Siege {
         centre = p.position();
         membres.add(chef);
         brisees = Mth.clamp(avancee, 0, 3);
+        acte = avancee == VeshDonnees.VAINCU ? EtatVesh.GAGNE : EtatVesh.ANCRES; // (closed between the victory and the heart's fall)
         for (int i = 0; i < 3; i++) {
             Poste q = new Poste(i);
             q.etat = i < brisees ? 3 : 0;
@@ -190,7 +191,16 @@ public final class Siege {
             total = Math.max(1, LuneVesh.reste(w));
             prochaineVague = t + 620;
             prochainPoing = t + 900;
-            commencer(w);
+            if (acte == EtatVesh.GAGNE) {
+                brise = t + 50;
+                VeshDonnees.de(w).avancee.forEach((u, n) -> {
+                    if (n == VeshDonnees.VAINCU) {
+                        membres.add(u);
+                    }
+                });
+            } else {
+                commencer(w);
+            }
         }
         if ((t + numero) % 20 == 0) {
             compter(w);
@@ -730,7 +740,7 @@ public final class Siege {
         long t = w.getGameTime();
         acte = EtatVesh.GAGNE;
         brise = t + 50;
-        noter(w, 5);
+        noter(w, VeshDonnees.VAINCU);
         barre.removeAllPlayers();
         for (UUID u : new ArrayList<>(tous)) {
             Entity e = w.getEntity(u);
@@ -782,6 +792,7 @@ public final class Siege {
             c.pour(membres, bras.equals("chef_des_legions"));
             c.getPersistentData().putLong(LuneVesh.MARQUE, numero);
             w.addFreshEntity(c);
+            noter(w, VeshDonnees.RENDU);
             impact(w, descente, 2.0);
             message(w, "coeur");
         }
@@ -806,6 +817,7 @@ public final class Siege {
             c.getPersistentData().putLong(LuneVesh.MARQUE, numero);
             w.addFreshEntity(c);
             coeur = true;
+            noter(w, VeshDonnees.RENDU);
         }
     }
 

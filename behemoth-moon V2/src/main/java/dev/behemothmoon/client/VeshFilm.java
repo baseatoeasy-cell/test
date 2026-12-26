@@ -168,6 +168,10 @@ final class VeshFilm {
     }
 
     static void scenario(Minecraft mc) {
+        if (VeshReprise.OUI) {
+            moment("rien", 1, false, null, null);
+            return;
+        }
         moment("voyage", 16, false, () -> {
             LuneVesh.retenue = true;
             mc.options.hideGui = false;
