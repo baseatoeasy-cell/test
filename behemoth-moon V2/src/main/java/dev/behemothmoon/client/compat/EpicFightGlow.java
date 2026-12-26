@@ -42,6 +42,9 @@ public final class EpicFightGlow {
 
     private static final EquipmentSlot[] SLOTS = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
 
+    /** Epic Fight's joints for the head, the chest, the right and left arms, the right and left thighs (its own VanillaModelTransformer). */
+    private static final int[] OS = {9, 8, 11, 16, 1, 4};
+
     private EpicFightGlow() {
     }
 
@@ -104,6 +107,12 @@ public final class EpicFightGlow {
             }
             try {
             Armature armature = patch.getArmature();
+            if (entity instanceof net.minecraft.world.entity.player.Player && dev.behemothmoon.heritage.Specialites.tenue(entity) != null) {
+                for (int i = 0; i < OS.length; i++) { // v2.38.2: the auras hang on the bones as Epic Fight moves them
+                    dev.behemothmoon.client.Squelette.epicFight(entity, i, new org.joml.Matrix4f(pose.last().pose())
+                            .mul(OpenMatrix4f.exportToMojangMatrix(poses[OS[i]])).mul(OpenMatrix4f.exportToMojangMatrix(armature.searchJointById(OS[i]).getToOrigin())));
+                }
+            }
             for (EquipmentSlot slot : SLOTS) {
                 // Same pieces as Epic Fight's own armour layer: in first person, only the chest piece (the arms).
                 if (this.firstPersonRenderer && (slot == EquipmentSlot.HEAD || patch.isFirstPerson() && slot != EquipmentSlot.CHEST)) {

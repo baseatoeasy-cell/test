@@ -186,6 +186,12 @@ public final class HeritageClient {
         /** Under a shader pack, what is dark is drawn apart, as a solid thing: light alone cannot be black. */
         private final List<Object[]> noirs = new ArrayList<>();
         private final boolean ombrages = BehemoonSky.shaders();
+        /** Korvath's tridents, drawn with the fire. */
+        final List<Flammes.Trident> tridents = new ArrayList<>();
+        /** v2.38.2: what shines without being solid waits until the water and the clouds are drawn; else they would come over it. */
+        private final boolean attend;
+        /** What is drawn now is a solid thing: at once, and it hides what is behind it. */
+        boolean plein;
 
         private static boolean sombre(int c) {
             return (c >> 16 & 255) < 0x30 && (c >> 8 & 255) < 0x30 && (c & 255) < 0x30;
@@ -205,6 +211,7 @@ public final class HeritageClient {
                 }
             }
             Flammes.dessiner(feux, buffers, m, eye, now);
+            Flammes.tridents(tridents, buffers, m, eye, now);
         }
 
         void langue(Vec3 pied, Vec3 haut, double w, double h, int feu, double pas, double k) {
@@ -214,9 +221,31 @@ public final class HeritageClient {
         }
 
         Encre(VertexConsumer v, Matrix4f m, Vec3 cam) {
+            this(v, m, cam, false);
+        }
+
+        private Encre(VertexConsumer v, Matrix4f m, Vec3 cam, boolean attend) {
             this.v = v;
             this.m = m;
             this.cam = cam;
+            this.attend = attend;
+        }
+
+        /** For the world's own frame: the solid now, the light when {@link #lumieres} comes. */
+        static Encre monde(MultiBufferSource buffers, Matrix4f m, Vec3 cam) {
+            return new Encre(buffers.getBuffer(Lumieres.pleine(BLANC)), m, cam, true);
+        }
+
+        private void attendre(Vec3 p, int c, double a) {
+            if (nTampon == teintes.length) {
+                teintes = java.util.Arrays.copyOf(teintes, nTampon * 2);
+                tampon = java.util.Arrays.copyOf(tampon, nTampon * 6);
+            }
+            float x = (float) (p.x - cam.x), y = (float) (p.y - cam.y), z = (float) (p.z - cam.z);
+            tampon[nTampon * 3] = m.m00() * x + m.m10() * y + m.m20() * z + m.m30();
+            tampon[nTampon * 3 + 1] = m.m01() * x + m.m11() * y + m.m21() * z + m.m31();
+            tampon[nTampon * 3 + 2] = m.m02() * x + m.m12() * y + m.m22() * z + m.m32();
+            teintes[nTampon++] = (int) (255 * Mth.clamp(a, 0, 1)) << 24 | c & 0xFFFFFF;
         }
 
         void point(Vec3 p, int c, double a) {
@@ -227,8 +256,15 @@ public final class HeritageClient {
         /** A sheet: a and b with the first colour, c and d with the second. */
         void nappe(Vec3 a, Vec3 b, Vec3 c, Vec3 d, int c1, double a1, int c2, double a2) {
             traits++;
-            if (ombrages && (sombre(c1) || sombre(c2))) {
+            if (ombrages && (plein || sombre(c1) || sombre(c2))) {
                 noirs.add(new Object[]{a, b, c, d, c1, a1, c2, a2});
+                return;
+            }
+            if (attend && !plein) {
+                attendre(a, c1, a1);
+                attendre(b, c1, a1);
+                attendre(c, c2, a2);
+                attendre(d, c2, a2);
                 return;
             }
             point(a, c1, a1);
@@ -303,6 +339,37 @@ public final class HeritageClient {
         return RenderType.entityTranslucentEmissive(BLANC, false);
     }
 
+    /** The light that waits for the water: x, y, z as the eye sees them; its alpha and colour. */
+    private static float[] tampon = new float[4096 * 3];
+    private static int[] teintes = new int[4096];
+    private static int nTampon;
+
+    /** v2.38.2: the light of the heritages comes last, over the water, the glass and the clouds that are behind it. */
+    @SubscribeEvent
+    public static void lumieres(RenderLevelStageEvent e) {
+        if (e.getStage() == RenderLevelStageEvent.Stage.AFTER_SKY) {
+            nTampon = 0;
+        }
+        if (e.getStage() != RenderLevelStageEvent.Stage.AFTER_WEATHER || nTampon == 0) {
+            return;
+        }
+        PoseStack view = com.mojang.blaze3d.systems.RenderSystem.getModelViewStack();
+        view.pushPose();
+        view.setIdentity();
+        com.mojang.blaze3d.systems.RenderSystem.applyModelViewMatrix();
+        MultiBufferSource.BufferSource buffers = Minecraft.getInstance().renderBuffers().bufferSource();
+        VertexConsumer v = buffers.getBuffer(lumiere());
+        for (int i = 0; i < nTampon; i++) {
+            int c = teintes[i];
+            v.vertex(tampon[i * 3], tampon[i * 3 + 1], tampon[i * 3 + 2]).color(c >> 16 & 255, c >> 8 & 255, c & 255, c >>> 24)
+                    .uv(0.5F, 0.5F).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(LightTexture.FULL_BRIGHT).normal(0, 1, 0).endVertex();
+        }
+        buffers.endBatch(lumiere());
+        view.popPose();
+        com.mojang.blaze3d.systems.RenderSystem.applyModelViewMatrix();
+        nTampon = 0;
+    }
+
     // ------------------------------------------------------------------ the frame
 
     @SubscribeEvent
@@ -322,8 +389,7 @@ public final class HeritageClient {
         LIENS.removeIf(l -> now > l.until + 5 || now < l.since - 40);
         ECLATS.removeIf(x -> now - x.since > 30 || now < x.since - 40);
         MultiBufferSource.BufferSource buffers = mc.renderBuffers().bufferSource();
-        RenderType type = lumiere();
-        Encre g = new Encre(buffers.getBuffer(type), e.getPoseStack().last().pose(), e.getCamera().getPosition());
+        Encre g = Encre.monde(buffers, e.getPoseStack().last().pose(), e.getCamera().getPosition());
         for (Map.Entry<Integer, Vu> x : GESTES.entrySet()) {
             if (mc.level.getEntity(x.getKey()) instanceof LivingEntity who && who.isAlive()) {
                 geste(g, who, x.getValue(), now, partial);
@@ -337,7 +403,7 @@ public final class HeritageClient {
         for (Eclat x : ECLATS) {
             eclat(g, x, now - x.since, mc.level.getEntity(x.who), partial);
         }
-        buffers.endBatch(type);
+        buffers.endBatch(Lumieres.pleine(BLANC));
         g.finir(buffers, e.getPoseStack().last().pose(), e.getCamera().getPosition(), now);
         buffers.endBatch();
     }

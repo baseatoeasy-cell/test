@@ -53,6 +53,8 @@ public final class HeritageArmorModel extends MoonArmorModel {
     /** How the hanging things are leaning, for the one being drawn. */
     private float cape, plume, halo;
     private boolean dragon = true;
+    /** Who wears the piece being drawn. */
+    private LivingEntity porteur;
 
     private HeritageArmorModel(ModelPart root, Map<String, List<Bout>> b) {
         super(root);
@@ -137,6 +139,10 @@ public final class HeritageArmorModel extends MoonArmorModel {
         plume = 0.03F * Mth.sin(t * 0.13F) + pace * 0.16F;
         halo = 0.05F * Mth.sin(t * 0.09F);
         dragon = !(e.getMainHandItem().is(Heritages.objet("legion_dragon")) || e.getOffhandItem().is(Heritages.objet("legion_dragon")));
+        porteur = e;
+        if (!bouts.get("body").isEmpty()) {
+            Squelette.cape(e, cape); // (v2.38.2: the flames of the cape swing with it)
+        }
         // v2.38.1: the same for whoever draws the game's parts instead (Epic Fight in its battle mode)
         if (body.hasChild("cape")) {
             body.getChild("cape").xRot = cape;
@@ -183,6 +189,9 @@ public final class HeritageArmorModel extends MoonArmorModel {
                 }
             }
             m.translateAndRotate(ps);
+            if (porteur != null && !young) {
+                Squelette.vanilla(porteur, java.util.Arrays.asList(CORPS).indexOf(c), ps.last().pose());
+            }
             for (Bout x : l) {
                 if (x.nom.equals("tete_epaule") && !dragon) {
                     continue;

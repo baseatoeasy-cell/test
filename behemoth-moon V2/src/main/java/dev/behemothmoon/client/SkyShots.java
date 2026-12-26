@@ -2460,6 +2460,8 @@ public final class SkyShots {
             lord239(server, x, y, z, clear, part);
         } else if (part.startsWith("q240")) {
             combat240(server, x, y, z, part);
+        } else if (part.startsWith("q241")) {
+            colle241(server, x, y, z, part);
         } else if (part.startsWith("q238")) {
             heirs238(server, x, y, z, clear, part);
         } else if (part.startsWith("q237")) {
@@ -3849,6 +3851,81 @@ public final class SkyShots {
         p.onUpdateAbilities();
         p.setInvulnerable(true);
         p.removeAllEffects();
+    }
+
+    /** v2.38.2: the auras hang on the body, and the water no longer comes over them (part q241: the game's own way; q241ef: Epic Fight's battle mode). */
+    private static void colle241(MinecraftServer server, int x, int y, int z, String part) {
+        var back = net.minecraft.client.CameraType.THIRD_PERSON_BACK;
+        var front = net.minecraft.client.CameraType.THIRD_PERSON_FRONT;
+        boolean battle = part.contains("ef");
+        STEPS.add(mc2 -> {
+            mc2.options.hideGui = true;
+            return 2;
+        });
+        say239(server, p -> { // a causeway between two basins, glass and chests along it
+            for (String line : new String[]{"fill %d %d %d %d %d %d minecraft:stone", "fill %d %d %d %d %d %d minecraft:water"}) {
+                int d = line.contains("water") ? 1 : 2;
+                command(server, String.format(line, x - 18, y - d, z - 12, x - 3, y - d, z + 30));
+                command(server, String.format(line, x + 4, y - d, z - 12, x + 19, y - d, z + 30));
+                command(server, String.format(line, x - 2, y - d, z + 12, x + 3, y - d, z + 30));
+            }
+            command(server, String.format("fill %d %d %d %d %d %d minecraft:light_blue_stained_glass", x - 2, y, z + 11, x, y + 2, z + 11));
+            command(server, String.format("fill %d %d %d %d %d %d minecraft:chest", x + 1, y, z + 11, x + 3, y, z + 11));
+            p.getInventory().clearContent();
+            dress238(p, "");
+            survive239(p);
+            command(server, "epicfight mode " + (battle ? "epicfight" : "vanilla") + " @a");
+        }, 30);
+        for (String v : new String[]{"khar_zuul", "legion", "ysmera", "thalven", "korvath"}) {
+            say239(server, p -> {
+                look(server, new Vec3(x + 0.5, y, z - 1.5), new Vec3(x + 0.5, y - 0.9, z + 8.5));
+                dress238(p, v);
+            }, 24);
+            for (boolean low : new boolean[]{false, true}) {
+                String n = "scarlet_q241_" + v + (low ? "_accroupi" : "_debout");
+                STEPS.add(mc2 -> {
+                    mc2.options.keyShift.setDown(low);
+                    return low ? 14 : 2;
+                });
+                camera238(back);
+                STEPS.add(mc2 -> shot(mc2, n + "_dos"));
+                camera238(front);
+                STEPS.add(mc2 -> shot(mc2, n + "_face"));
+                STEPS.add(mc2 -> {
+                    eye238 = new Vec3(-3.4, 2.5, 1.2);
+                    return 4;
+                });
+                STEPS.add(mc2 -> shot(mc2, n + "_cote"));
+                STEPS.add(mc2 -> {
+                    log("q241 " + v + (low ? " crouching" : " standing") + ": auras " + HeritageAura.auras + ", on their bones " + HeritageAura.tenues);
+                    eye238 = null;
+                    return 2;
+                });
+            }
+            STEPS.add(mc2 -> {
+                mc2.options.keyShift.setDown(false);
+                mc2.options.keyUp.setDown(true);
+                mc2.player.setSprinting(true);
+                eye238 = new Vec3(-3.4, 2.5, 1.2);
+                return 14;
+            });
+            for (int i = 0; i < 2; i++) {
+                final int k = i;
+                STEPS.add(mc2 -> shot(mc2, "scarlet_q241_" + v + "_course_cote_" + k));
+            }
+            STEPS.add(mc2 -> {
+                eye238 = null;
+                mc2.options.setCameraType(back);
+                return 2;
+            });
+            STEPS.add(mc2 -> shot(mc2, "scarlet_q241_" + v + "_course_dos"));
+            STEPS.add(mc2 -> {
+                log("q241 " + v + " running: auras " + HeritageAura.auras + ", on their bones " + HeritageAura.tenues);
+                mc2.options.keyUp.setDown(false);
+                return 6;
+            });
+        }
+        say239(server, p -> dress238(p, ""), 4);
     }
 
     /** v2.38.1: the five suits drawn by Epic Fight in its battle mode (Alexandre's crash of 26/12: a leaning face has no direction for it). */
