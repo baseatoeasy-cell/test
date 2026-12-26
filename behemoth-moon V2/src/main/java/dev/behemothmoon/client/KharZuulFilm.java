@@ -84,6 +84,8 @@ public final class KharZuulFilm {
     private static double regardHaut = 0.62;
     private static float[] fixe;
     private static int sens = 1, reponse;
+    private static double ecartMax;
+    private static int ecartLong;
 
     private KharZuulFilm() {
     }
@@ -221,6 +223,7 @@ public final class KharZuulFilm {
             BehemothMoon.LOGGER.error("[SkyShots] film", x);
         }
         sons.close();
+        log(String.format(Locale.ROOT, "ecart le plus grand entre l'ecran et le serveur : %.1f blocs", ecartMax));
         log("fini: " + images + " images");
     }
 
@@ -400,11 +403,6 @@ public final class KharZuulFilm {
         // the clap: from near, then from where it did not reach before
         claque("la claque, de pres", 11);
         claque("la claque, de loin", 26);
-        claque("la claque, de pres 2", 11);
-        moment("fin", 0.2, true, null, null);
-        if (true) {
-            return;
-        }
         moment("avant le vol", 8, false, () -> {
             phase(2, 3);
             serveur((p, k) -> k.moveTo(k.siege().x, k.siege().y, k.siege().z, 180, 0));
@@ -843,12 +841,18 @@ public final class KharZuulFilm {
         }
         filme = m.filme;
         mc.getToasts().clear();
-        if (m.nom.startsWith("la claque") && roi() != null) {
-            KharZuul c = roi();
-            LocalPlayer j = mc.player;
-            String ici = String.format(Locale.ROOT, "ecran roi %.2f %.2f %.2f joueur %.2f %.2f %.2f clip %s", c.getX(), c.getY(), c.getZ(), j.getX(), j.getY(), j.getZ(), c.clip());
-            int n = tick;
-            serveur((p, k) -> log(String.format(Locale.ROOT, "MESURE %s %d | serveur roi %.2f %.2f %.2f joueur %.2f %.2f %.2f | ", MOMENTS.get(moment).nom, n, k.getX(), k.getY(), k.getZ(), p.getX(), p.getY(), p.getZ()) + ici));
+        // where he is drawn, against where he is: a blow must come from what one sees
+        KharZuul vu = roi();
+        if (vu != null && filme) {
+            Vec3 ici = vu.position();
+            serveur((p, k) -> {
+                double d = k == null ? 0 : k.position().distanceTo(ici);
+                ecartMax = Math.max(ecartMax, d);
+                ecartLong = d > 1.2 ? ecartLong + 1 : 0;
+                if (ecartLong == 6) {
+                    log(String.format(Locale.ROOT, "ECART de %.1f blocs entre l'ecran et le serveur, %s", d, k.clip()));
+                }
+            });
         }
         m.chaque.accept(tick);
         tick++;

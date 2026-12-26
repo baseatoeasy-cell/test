@@ -118,6 +118,9 @@ public final class ModCreatures {
                 EntityType.Builder<BehemoonCreature> b = EntityType.Builder.<BehemoonCreature>of(factory(id), category)
                         .sized(s.width, s.height)
                         .clientTrackingRange(Math.max(8, (int) Math.ceil(s.width * 4)));
+                if (id.equals("khar_zuul") || id.equals("ombre_khar_zuul")) {
+                    b.updateInterval(1); // (he moves fast: every tick, not one out of three)
+                }
                 // v2.25.0 - the Legion is immune to lava, fire and the Scarlet Magma (Alexandre)
                 return (s.fireImmune ? b.fireImmune() : b).build(BehemothMoon.MOD_ID + ":" + id);
             });

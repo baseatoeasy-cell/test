@@ -64,6 +64,16 @@ public final class Ombre extends BehemoonCreature {
         return o;
     }
 
+    /**
+     * His place on the player's screen. A message that only says where he faces must not stop him short of where he is going
+     * (the game does that: after a leap he was drawn up to a third of the way behind, for three seconds); and two steps, not three: he strikes where he is seen.
+     */
+    @Override
+    public void lerpTo(double x, double y, double z, float yaw, float pitch, int steps, boolean teleport) {
+        boolean tourne = lerpSteps > 0 && x == getX() && y == getY() && z == getZ();
+        super.lerpTo(tourne ? lerpX : x, tourne ? lerpY : y, tourne ? lerpZ : z, yaw, pitch, Math.min(steps, 2), teleport);
+    }
+
     @Override
     protected void registerGoals() {
     }
