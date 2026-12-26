@@ -1,0 +1,26 @@
+land vale: closest at 672, 100, 640, heart at 763, 100, 731 (reach 128)
+land vale at 763, 78, 731, camera at y=86
+land regolith: closest at 0, 100, 0, heart at 0, 100, 0 (reach 192)
+land regolith at 0, 100, 0, camera at y=69
+land wastes: closest at -832, 100, -768, heart at -923, 100, -859 (reach 128)
+land wastes at -923, 102, -859, camera at y=114
+land sea: closest at -896, 100, -672, heart at -1117, 100, -487 (reach 128)
+land sea at -1117, 63, -487, camera at y=69
+shaders in use: false, dome: color
+scarlet site -922 102 -858, cave BlockPos{x=-915, y=17, z=-854}, sea BlockPos{x=-921, y=63, z=-609}
+scarlet plan: 29 steps
+teleported to -921 103 -845 ok=true
+q235 advancements loaded: 186, recipes 521
+shot plain_scarlet_q240_smera_plastron.png  sky=1.469 ms/frame over 193 frames  fps=11  land=scarlet_wastes  dome=color
+shot plain_scarlet_q240_smera_face.png  sky=1.052 ms/frame over 21 frames  fps=20  land=scarlet_wastes  dome=color
+shot plain_scarlet_q240_smera_dos.png  sky=0.795 ms/frame over 10 frames  fps=17  land=scarlet_wastes  dome=color
+shot plain_scarlet_q240_smera_accroupi.png  sky=0.979 ms/frame over 19 frames  fps=17  land=scarlet_wastes  dome=color
+shot plain_scarlet_q240_smera_course.png  sky=0.963 ms/frame over 27 frames  fps=16  land=scarlet_wastes  dome=color
+shot plain_scarlet_q240_smera_course_face.png  sky=0.803 ms/frame over 12 frames  fps=17  land=scarlet_wastes  dome=color
+shot plain_scarlet_q240_smera_coup.png  sky=0.922 ms/frame over 21 frames  fps=19  land=scarlet_wastes  dome=color
+shot plain_scarlet_q240_smera_yeux.png  sky=0.908 ms/frame over 22 frames  fps=19  land=scarlet_wastes  dome=color
+closing a stray screen: net.minecraft.client.gui.screens.inventory.InventoryScreen
+shot plain_scarlet_q240_smera_inventaire.png  sky=0.766 ms/frame over 14 frames  fps=21  land=scarlet_wastes  dome=color
+q240 smera: drawn by Epic Fight helmet NO, chestplate NO, leggings NO, boots NO, 
+q235 done
+done
