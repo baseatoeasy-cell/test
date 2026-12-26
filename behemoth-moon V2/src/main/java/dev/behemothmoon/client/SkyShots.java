@@ -2458,8 +2458,7 @@ public final class SkyShots {
             stopover236(server, x, y, z, clear);
         } else if (part.startsWith("q239")) {
             lord239(server, x, y, z, clear, part);
-        }
-        if (part.startsWith("q240")) {
+        } else if (part.startsWith("q240")) {
             combat240(server, x, y, z, part);
         } else if (part.startsWith("q238")) {
             heirs238(server, x, y, z, clear, part);
@@ -3919,7 +3918,7 @@ public final class SkyShots {
             STEPS.add(mc2 -> shot(mc2, "scarlet_q240_" + v + "_inventaire"));
             STEPS.add(mc2 -> {
                 mc2.setScreen(null);
-                log("q240 " + v + ": drawn by Epic Fight " + mailles240(v) + "");
+                log("q240 " + v + ": drawn by Epic Fight " + mailles240(v) + "faces " + HeritageArmorModel.Cubes.donnees + ", cut " + HeritageArmorModel.Cubes.coupees + ", without direction " + HeritageArmorModel.Cubes.sansDirection);
                 return 2;
             });
         }
