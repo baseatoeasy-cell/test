@@ -1,0 +1,80 @@
+[20:56:45] [Render thread] [INFO] [Cinema] ecarlate on screen after 41.10 s in the black
+[20:56:45] [Render thread] [INFO] Behemoth Moon: creature model fauchecendre read (125 nodes, 93 meshes, 11 clips)
+[20:56:45] [Render thread] [INFO] Behemoth Moon: creature model tusker read (101 nodes, 76 meshes, 10 clips)
+[20:56:45] [Render thread] [INFO] Behemoth Moon: creature model charognard_ecarlate read (256 nodes, 195 meshes, 8 clips)
+[20:56:45] [Render thread] [INFO] [SkyShots] cinema: image 403, PLAY shot 7 (ecarlate) at 40.38, cast 12, 8 fps T: inffancy fancy-clouds B: 2
+[20:56:45] [Render thread] [INFO] [SkyShots] cinema: image 403: PLAY shot 7 (ecarlate) at 40.38, cast 12
+[20:56:46] [Render thread] [INFO] [SkyShots] cinema: image 416, PLAY shot 7 (ecarlate) at 42.00, cast 12, 8 fps T: inffancy fancy-clouds B: 2
+[20:56:48] [Render thread] [INFO] [SkyShots] cinema: image 432, PLAY shot 7 (ecarlate) at 44.00, cast 12, 8 fps T: inffancy fancy-clouds B: 2
+[20:56:50] [Render thread] [INFO] [SkyShots] cinema: image 448, PLAY shot 7 (ecarlate) at 46.00, cast 12, 9 fps T: inffancy fancy-clouds B: 2
+[20:56:51] [Render thread] [INFO] [Cinema] the red moon: day time 5269100, 5 degrees from the middle, 10 up
+[20:56:51] [Render thread] [INFO] Behemoth Moon: creature model prionosuchus_des_greves read (99 nodes, 75 meshes, 10 clips)
+[20:56:51] [Render thread] [INFO] Behemoth Moon: creature model mosasaure_des_gouffres read (79 nodes, 58 meshes, 9 clips)
+[20:56:51] [Render thread] [INFO] [SkyShots] cinema: image 456: PLAY shot 8 (ecarlate) at 47.00, cast 3
+[20:56:52] [Render thread] [INFO] [SkyShots] cinema: image 464, PLAY shot 8 (ecarlate) at 48.00, cast 3, 8 fps T: inffancy fancy-clouds B: 2
+[20:56:54] [Render thread] [INFO] [SkyShots] cinema: image 480, PLAY shot 8 (ecarlate) at 50.00, cast 3, 8 fps T: inffancy fancy-clouds B: 2
+[20:56:56] [Render thread] [INFO] [SkyShots] cinema: image 496, PLAY shot 8 (ecarlate) at 52.00, cast 3, 8 fps T: inffancy fancy-clouds B: 2
+[20:56:57] [Render thread] [INFO] [SkyShots] cinema: image 502: WAIT shot 9 (val) at 52.75, cast 0
+[20:56:58] [Render thread] [INFO] [Cinema] the sky: day time 2872000, yaw -113.390175, pitch -39.038445 (score -2.76)
+[20:57:24] [Render thread] [INFO] Behemoth Moon: creature model plieur_de_cime read (36 nodes, 2 meshes, 4 clips)
+[20:57:37] [Server thread] [INFO] [Cinema] SkyTester: the end, after 200 s
+[20:57:37] [Server thread] [INFO] SkyTester a accompli l'exploit légendaire [Porté par la lumière]
+[20:57:37] [Render thread] [INFO] [System] [CHAT] SkyTester a accompli l'exploit légendaire [Porté par la lumière]
+[20:57:37] [Render thread] [INFO] [SkyShots] cinema: image 506: CLOSE shot 9 (val) at 53.38, cast 0
+[20:57:37] [Render thread] [INFO] [SkyShots] cinema: image 507, CLOSE shot 9 (val) at 53.38, cast 0, 8 fps T: inffancy fancy-clouds B: 2
+[20:57:37] [Render thread] [INFO] Loaded 107 advancements
+[20:57:38] [Render thread] [INFO] [SkyShots] cinema: image 512, CLOSE shot 9 (val) at 54.00, cast 0, 7 fps T: inffancy fancy-clouds B: 2
+[20:57:38] [Render thread] [INFO] [Cinema] the film is over
+[20:57:38] [Render thread] [INFO] [SkyShots] cinema: image 514: OFF shot 9 (val) at 54.25, cast 0
+[20:57:40] [Render thread] [INFO] [SkyShots] cinema: image 528, OFF shot 9 (val) at 54.25, cast 0, 8 fps T: inffancy fancy-clouds B: 2
+[20:57:42] [Render thread] [INFO] [SkyShots] cinema: image 544, OFF shot 9 (val) at 54.25, cast 0, 8 fps T: inffancy fancy-clouds B: 2
+[20:57:42] [Render thread] [INFO] [SkyShots] cinema: recorded 550 images
+[20:57:42] [Render thread] [INFO] [SkyShots] cinema: after the film: server at (801.5, 80.0, 734.5), screen at (801.5, 80.0, 734.5), camera is the player true, screen null, interface hidden false, chunks on screen 299, under them Block{behemothmoon:selenian_altar}[awake=true], hour 24205 / 24206, film due false, advancement true, lands visited [selenian_vale], health 20.0, on Behemoon true
+[20:57:49] [Render thread] [INFO] [SkyShots] cinema: before seeing it again: server at (810.5, 80.0, 738.5), screen at (810.5, 80.0, 738.5), camera is the player true, screen null, interface hidden false, chunks on screen 317, under them Block{behemothmoon:selenian_grass_block}, hour 24349 / 24348, film due false, advancement true, lands visited [selenian_vale], health 20.0, on Behemoon true
+[20:57:49] [Server thread] [INFO] [SkyShots] cinema: again: null
+[20:57:52] [Server thread] [INFO] [Cinema] over the Vale: score 0.70
+[20:57:52] [Server thread] [INFO] [Cinema] the herd at 767, 85, 761, the dragon 13.0 blocks behind, 17 degrees up
+[20:57:52] [Server thread] [INFO] [Cinema] SkyTester watches the arrival again (5 shots set in 14 ms; ready: [mer, ecarlate, grotte])
+[20:57:53] [Render thread] [INFO] [Cinema] the film begins (again)
+[20:58:12] [Render thread] [INFO] [SkyShots] cinema: skipping at WAIT shot 4 (mer) at 18.73, cast 0
+[20:58:13] [Server thread] [INFO] [Cinema] SkyTester: the end, after 20 s
+[20:58:13] [ForkJoinPool.commonPool-worker-4] [ERROR] Failed at connecting Epic Fight web server: java.net.ConnectException
+[20:58:13] [ForkJoinPool.commonPool-worker-4] [ERROR] Failed at connecting Epic Fight web server: java.net.ConnectException
+[20:58:14] [Render thread] [INFO] [Cinema] the film is over
+[20:58:14] [Render thread] [INFO] [SkyShots] cinema: skipped after 2190 ms
+[20:58:20] [Render thread] [INFO] [SkyShots] cinema: after skipping: server at (810.5, 80.0, 738.5), screen at (810.5, 80.0, 738.5), camera is the player true, screen null, interface hidden false, chunks on screen 317, under them Block{behemothmoon:selenian_grass_block}, hour 24958 / 24958, film due false, advancement true, lands visited [selenian_vale], health 20.0, on Behemoon true
+[20:58:20] [Render thread] [INFO] [SkyShots] done
+[20:58:20] [Render thread] [INFO] Stopping!
+[20:58:20] [Server thread] [INFO] SkyTester lost connection: Déconnecté(e)
+[20:58:20] [Server thread] [INFO] SkyTester a quitté la partie
+[20:58:20] [Server thread] [INFO] Stopping singleplayer server as player logged out
+[20:58:20] [Server thread] [INFO] Stopping server
+[20:58:20] [Server thread] [INFO] Saving players
+[20:58:20] [Server thread] [INFO] Saving worlds
+[20:58:21] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_epic]'/minecraft:overworld
+[20:58:21] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_epic]'/minecraft:the_end
+[20:58:21] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_epic]'/behemothmoon:behemoon
+[20:58:22] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_epic]'/minecraft:the_nether
+[20:58:22] [Server thread] [INFO] ThreadedAnvilChunkStorage (skyshots_epic): All chunks are saved
+[20:58:22] [Server thread] [INFO] ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[20:58:22] [Server thread] [INFO] ThreadedAnvilChunkStorage (behemoon): All chunks are saved
+[20:58:22] [Server thread] [INFO] ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[20:58:22] [Server thread] [INFO] ThreadedAnvilChunkStorage: All dimensions are saved
+[20:58:22] [Server thread] [INFO] Data keys [epicfight:combo_counter, epicfight:basic_attack_active] for epicfight:basic_attack
+[20:58:22] [Server thread] [INFO] Data keys [epicfight:penalty_restore_counter, epicfight:penalty] for epicfight:guard
+[20:58:22] [Server thread] [INFO] Data keys [epicfight:last_active, epicfight:parry_motion_counter, epicfight:penalty_restore_counter, epicfight:penalty] for epicfight:parrying
+[20:58:22] [Server thread] [INFO] Data keys [epicfight:penalty_restore_counter, epicfight:penalty] for epicfight:impact_guard
+[20:58:22] [Server thread] [INFO] Data keys [epicfight:stacks, epicfight:resisting_damage_type, epicfight:tick_record] for epicfight:adaptive_skin
+[20:58:22] [Server thread] [INFO] Data keys [epicfight:tick_record] for epicfight:adrenaline_fiend
+[20:58:22] [Server thread] [INFO] Data keys [epicfight:entity_id, epicfight:stacks] for epicfight:bonebreaker
+[20:58:22] [Server thread] [INFO] Data keys [epicfight:entity_id, epicfight:tick_record] for epicfight:vengeance
+[20:58:22] [Server thread] [INFO] Data keys [epicfight:fall_distance, epicfight:slam_protect_next_fall] for epicfight:meteor_slam
+[20:58:22] [Server thread] [INFO] Data keys [epicfight:stacks] for epicfight:revelation
+[20:58:22] [Server thread] [INFO] Data keys [epicfight:slam_protect_next_fall] for epicfight:demolition_leap
+[20:58:22] [Server thread] [INFO] Data keys [epicfight:slam_protect_next_fall, epicfight:jump_key_pressed_last_tick, epicfight:jump_count] for epicfight:phantom_ascent
+[20:58:22] [Server thread] [INFO] Data keys [epicfight:last_hit_count] for epicfight:grasping_spire
+[20:58:22] [Server thread] [INFO] Data keys [epicfight:sheath] for epicfight:battojutsu_passive
+[20:58:22] [Server thread] [INFO] Data keys [epicfight:sheath] for epicfight:battojutsu
+[20:58:22] [Server thread] [INFO] Data keys [epicfight:combo_counter] for epicfight:blade_rush
+[20:58:22] [Server thread] [INFO] Data keys [epicfight:thrown_trident_entity_id] for epicfight:everlasting_allegiance
+[20:58:22] [Render thread] [INFO] Stopping worker threads
