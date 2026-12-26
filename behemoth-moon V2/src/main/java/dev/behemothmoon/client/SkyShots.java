@@ -3866,7 +3866,7 @@ public final class SkyShots {
             survive239(p);
             command(server, "epicfight mode epicfight @a");
         }, 20);
-        String[] suits = part.length() > 5 ? new String[]{part.substring(5)} : new String[]{"ysmera", "thalven", "korvath", "legion", "khar_zuul"};
+        String[] suits = part.length() > 5 ? new String[]{part.substring(4)} : new String[]{"ysmera", "thalven", "korvath", "legion", "khar_zuul"};
         for (String v : suits) {
             // the chestplate alone first, as he put it on
             camera238(front);
@@ -3908,7 +3908,8 @@ public final class SkyShots {
             camera238(net.minecraft.client.CameraType.FIRST_PERSON);
             STEPS.add(mc2 -> {
                 mc2.options.keyAttack.setDown(false);
-                return 10;
+                mc2.options.hideGui = false;
+                return 24;
             });
             STEPS.add(mc2 -> shot(mc2, "scarlet_q240_" + v + "_yeux"));
             STEPS.add(mc2 -> {
@@ -3918,6 +3919,7 @@ public final class SkyShots {
             STEPS.add(mc2 -> shot(mc2, "scarlet_q240_" + v + "_inventaire"));
             STEPS.add(mc2 -> {
                 mc2.setScreen(null);
+                mc2.options.hideGui = true;
                 log("q240 " + v + ": drawn by Epic Fight " + mailles240(v) + "faces " + HeritageArmorModel.Cubes.donnees + ", cut " + HeritageArmorModel.Cubes.coupees + ", without direction " + HeritageArmorModel.Cubes.sansDirection);
                 return 2;
             });
