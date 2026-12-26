@@ -100,12 +100,10 @@ void main() {
         float m0 = fbm(v * 1.3 + vec2(fbm(v * 1.9, 3), 0.0) + 0.006 * t, 5), m = smoothstep(0.44, 0.72, m0) * smoothstep(0.02, 0.16, d.y);
         float bord = smoothstep(0.42, 0.53, m0) * (1.0 - smoothstep(0.53, 0.68, m0));
         vec3 nu = mix(vec3(0.030, 0.002, 0.026), vec3(0.045, 0.003, 0.060), up) + vif * vec3(1.7, 0.13, 0.26) * bord * (0.07 + 1.15 * exp(-ang * 2.9));
-        if (q > 1.0) {
-            s = mix(s, nu, m * 0.80);
-        }
+        s = mix(s, nu, m * 0.80 * max(step(1.0, q), smoothstep(0.35, 0.85, Eclat)));
         // stars
         vec3 g = d * 150.0, i = floor(g), r = h3(i);
-        if (r.x > 0.9965 && q > 1.05) {
+        if (r.x > 0.9965 && (q > 1.05 || Eclat > 0.7)) {
             g -= i + 0.5;
             s += vec3(1.0, 0.72, 0.95) * 0.9 * exp(-dot(g, g) * 20.0) * smoothstep(0.3, 1.0, ang) * (0.7 + 0.3 * sin(t * 2.0 + r.y * 40.0)) * (1.0 - m);
         }

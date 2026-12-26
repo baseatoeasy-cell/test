@@ -74,10 +74,11 @@ public final class VeshCiel {
     private VeshCiel() {
     }
 
+    /** (a name of its own: Forge names an event's handler after its package, the simple name of its class and its method - two "Naissance" here and one of them is never called) */
     @Mod.EventBusSubscriber(modid = BehemothMoon.MOD_ID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD)
-    public static final class Naissance {
+    public static final class NaissanceDeVesh {
         @SubscribeEvent
-        public static void shaders(RegisterShadersEvent e) {
+        public static void lumieres(RegisterShadersEvent e) {
             KharZuulScene.Naissance.un(e, "vesh_ciel", DefaultVertexFormat.POSITION, s -> ciel = s);
             KharZuulScene.Naissance.un(e, "vesh_eau", DefaultVertexFormat.POSITION, s -> eau = s);
         }
