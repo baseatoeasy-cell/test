@@ -1,0 +1,425 @@
+EBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:fluid Sync: FROZEN -> ACTIVE
+[22:26:33] [main/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item Sync: FROZEN -> ACTIVE
+[22:26:33] [main/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:mob_effect Sync: FROZEN -> ACTIVE
+[22:26:33] [main/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event Sync: FROZEN -> ACTIVE
+[22:26:33] [main/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:potion Sync: FROZEN -> ACTIVE
+[22:26:33] [main/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:enchantment Sync: FROZEN -> ACTIVE
+[22:26:33] [main/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:entity_type Sync: FROZEN -> ACTIVE
+[22:26:33] [main/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:block_entity_type Sync: FROZEN -> ACTIVE
+[22:26:33] [main/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:particle_type Sync: FROZEN -> ACTIVE
+[22:26:33] [main/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:menu Sync: FROZEN -> ACTIVE
+[22:26:33] [main/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:painting_variant Sync: FROZEN -> ACTIVE
+[22:26:33] [main/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:recipe_type Sync: FROZEN -> ACTIVE
+[22:26:33] [main/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:recipe_serializer Sync: FROZEN -> ACTIVE
+[22:26:33] [main/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:attribute Sync: FROZEN -> ACTIVE
+[22:26:33] [main/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:stat_type Sync: FROZEN -> ACTIVE
+[22:26:33] [main/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:command_argument_type Sync: FROZEN -> ACTIVE
+[22:26:33] [main/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:villager_profession Sync: FROZEN -> ACTIVE
+[22:26:33] [main/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:point_of_interest_type Sync: FROZEN -> ACTIVE
+[22:26:33] [main/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:memory_module_type Sync: FROZEN -> ACTIVE
+[22:26:33] [main/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sensor_type Sync: FROZEN -> ACTIVE
+[22:26:33] [main/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:schedule Sync: FROZEN -> ACTIVE
+[22:26:33] [main/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:activity Sync: FROZEN -> ACTIVE
+[22:26:33] [main/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/carver Sync: FROZEN -> ACTIVE
+[22:26:33] [main/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/feature Sync: FROZEN -> ACTIVE
+[22:26:33] [main/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:chunk_status Sync: FROZEN -> ACTIVE
+[22:26:33] [main/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/block_state_provider_type Sync: FROZEN -> ACTIVE
+[22:26:33] [main/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/foliage_placer_type Sync: FROZEN -> ACTIVE
+[22:26:33] [main/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/tree_decorator_type Sync: FROZEN -> ACTIVE
+[22:26:33] [main/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/biome Sync: FROZEN -> ACTIVE
+[22:26:33] [main/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:entity_data_serializers Sync: FROZEN -> ACTIVE
+[22:26:33] [main/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:global_loot_modifier_serializers Sync: FROZEN -> ACTIVE
+[22:26:33] [main/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:biome_modifier_serializers Sync: FROZEN -> ACTIVE
+[22:26:33] [main/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:fluid_type Sync: FROZEN -> ACTIVE
+[22:26:33] [main/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:structure_modifier_serializers Sync: FROZEN -> ACTIVE
+[22:26:33] [main/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:holder_set_type Sync: FROZEN -> ACTIVE
+[22:26:33] [main/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:display_contexts Sync: FROZEN -> ACTIVE
+[22:26:33] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[22:26:34] [Forge Version Check/DEBUG] [ne.mi.fm.VersionChecker/]: [forge] Received version check data:
+{
+  "homepage": "https://files.minecraftforge.net/net/minecraftforge/forge/",
+  "promos": {
+    "1.1-latest": "1.3.4.29",
+    "1.2.3-latest": "1.4.1.64",
+    "1.2.4-latest": "2.0.0.68",
+    "1.2.5-latest": "3.4.9.171",
+    "1.3.2-latest": "4.3.5.318",
+    "1.4.0-latest": "5.0.0.326",
+    "1.4.1-latest": "6.0.0.329",
+    "1.4.2-latest": "6.0.1.355",
+    "1.4.3-latest": "6.2.1.358",
+    "1.4.4-latest": "6.3.0.378",
+    "1.4.5-latest": "6.4.2.448",
+    "1.4.6-latest": "6.5.0.489",
+    "1.4.7-latest": "6.6.2.534",
+    "1.5-latest": "7.7.0.598",
+    "1.5.1-latest": "7.7.2.682",
+    "1.5.2-latest": "7.8.1.738",
+    "1.5.2-recommended": "7.8.1.738",
+    "1.6.1-latest": "8.9.0.775",
+    "1.6.2-latest": "9.10.1.871",
+    "1.6.2-recommended": "9.10.1.871",
+    "1.6.3-latest": "9.11.0.878",
+    "1.6.4-latest": "9.11.1.1345",
+    "1.6.4-recommended": "9.11.1.1345",
+    "1.7.2-latest": "10.12.2.1161",
+    "1.7.2-recommended": "10.12.2.1161",
+    "1.7.10-latest": "10.13.4.1614",
+    "1.7.10-recommended": "10.13.4.1614",
+    "1.8-latest": "11.14.4.1577",
+    "1.8-recommended": "11.14.4.1563",
+    "1.8.8-latest": "11.15.0.1655",
+    "1.8.9-latest": "11.15.1.2318",
+    "1.8.9-recommended": "11.15.1.2318",
+    "1.9-latest": "12.16.1.1938",
+    "1.9-recommended": "12.16.1.1887",
+    "1.9.4-latest": "12.17.0.2317",
+    "1.9.4-recommended": "12.17.0.2317",
+    "1.10-latest": "12.18.0.2000",
+    "1.10.2-latest": "12.18.3.2511",
+    "1.10.2-recommended": "12.18.3.2511",
+    "1.11-latest": "13.19.1.2199",
+    "1.11-recommended": "13.19.1.2189",
+    "1.11.2-latest": "13.20.1.2588",
+    "1.11.2-recommended": "13.20.1.2588",
+    "1.12-latest": "14.21.1.2443",
+    "1.12-recommended": "14.21.1.2387",
+    "1.12.1-latest": "14.22.1.2485",
+    "1.12.1-recommended": "14.22.1.2478",
+    "1.12.2-latest": "14.23.5.2864",
+    "1.12.2-recommended": "14.23.5.2859",
+    "1.13.2-latest": "25.0.223",
+    "1.14.2-latest": "26.0.63",
+    "1.14.3-latest": "27.0.60",
+    "1.14.4-latest": "28.2.30",
+    "1.14.4-recommended": "28.2.26",
+    "1.15-latest": "29.0.4",
+    "1.15.1-latest": "30.0.51",
+    "1.15.2-latest": "31.2.62",
+    "1.15.2-recommended": "31.2.57",
+    "1.16.1-latest": "32.0.108",
+    "1.16.2-latest": "33.0.61",
+    "1.16.3-latest": "34.1.42",
+    "1.16.3-recommended": "34.1.0",
+    "1.16.4-latest": "35.1.37",
+    "1.16.4-recommended": "35.1.4",
+    "1.16.5-latest": "36.2.42",
+    "1.16.5-recommended": "36.2.34",
+    "1.17.1-latest": "37.1.1",
+    "1.17.1-recommended": "37.1.1",
+    "1.18-latest": "38.0.17",
+    "1.18.1-latest": "39.1.2",
+    "1.18.1-recommended": "39.1.0",
+    "1.18.2-recommended": "40.3.0",
+    "1.18.2-latest": "40.3.12",
+    "1.19-latest": "41.1.0",
+    "1.19-recommended": "41.1.0",
+    "1.19.1-latest": "42.0.9",
+    "1.19.2-recommended": "43.5.0",
+    "1.19.2-latest": "43.5.2",
+    "1.19.3-latest": "44.1.23",
+    "1.19.3-recommended": "44.1.0",
+    "1.19.4-recommended": "45.4.0",
+    "1.19.4-latest": "45.4.5",
+    "1.20-latest": "46.0.14",
+    "1.20.1-recommended": "47.4.32",
+    "1.20.1-latest": "47.4.32",
+    "1.20.2-latest": "48.1.0",
+    "1.20.2-recommended": "48.1.0",
+    "1.20.3-latest": "49.0.2",
+    "1.20.4-latest": "49.2.13",
+    "1.20.4-recommended": "49.2.13",
+    "1.20.6-latest": "50.2.17",
+    "1.20.6-recommended": "50.2.17",
+    "1.21-latest": "51.0.33",
+    "1.21.1-latest": "52.1.22",
+    "1.21.1-recommended": "52.1.22",
+    "1.21.3-latest": "53.1.16",
+    "1.21.3-recommended": "53.1.16",
+    "1.21.4-latest": "54.1.22",
+    "1.21.4-recommended": "54.1.22",
+    "1.21.5-latest": "55.1.18",
+    "1.21.5-recommended": "55.1.18",
+    "1.21.6-latest": "56.0.9",
+    "1.21.7-latest": "57.0.3",
+    "1.21.8-latest": "58.1.26",
+    "1.21.8-recommended": "58.1.26",
+    "1.21.9-latest": "59.0.5",
+    "1.21.10-latest": "60.1.18",
+    "1.21.10-recommended": "60.1.18",
+    "1.21.11-latest": "61.2.6",
+    "1.21.11-recommended": "61.2.6",
+    "26.1-latest": "62.0.9",
+    "26.1.1-latest": "63.0.2",
+    "26.1.2-latest": "64.1.8",
+    "26.1.2-recommended": "64.1.8",
+    "26.2-latest": "65.1.10",
+    "26.2-recommended": "65.1.10",
+    "26.3-latest": "66.1.13",
+    "26.3-recommended": "66.1.13",
+    "26.4-latest": "67.0.8",
+    "26.4.1-latest": "68.0.2"
+  }
+}
+[22:26:34] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: [forge] Found status: OUTDATED Current: 47.4.0 Target: 47.4.32
+[22:26:34] [main/DEBUG] [ne.mi.re.GameData/REGISTRIES]: All registries frozen
+[22:26:34] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[22:26:34] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/home/runner/.gradle/caches/forge_gradle/minecraft_user_repo/net/minecraftforge/forge/1.20.1-47.4.0_mapped_official_1.20.1/forge-1.20.1-47.4.0_mapped_official_1.20.1.jar%23181!/assets/.mcassetsroot' uses unexpected schema
+[22:26:34] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/home/runner/.gradle/caches/forge_gradle/minecraft_user_repo/net/minecraftforge/forge/1.20.1-47.4.0_mapped_official_1.20.1/forge-1.20.1-47.4.0_mapped_official_1.20.1.jar%23181!/data/.mcassetsroot' uses unexpected schema
+[22:26:34] [main/DEBUG] [ne.mi.se.ServerLifecycleHooks/CORE]: Generating PackInfo named mod:behemothmoon for mod file /home/runner/work/test/test/behemoth-moon V2/build/resources/main
+[22:26:34] [main/DEBUG] [ne.mi.se.ServerLifecycleHooks/CORE]: Generating PackInfo named mod:forge for mod file /
+[22:26:34] [main/DEBUG] [ne.mi.se.ServerLifecycleHooks/CORE]: Generating PackInfo named mod:geckolib for mod file /home/runner/.gradle/caches/forge_gradle/deobf_dependencies/software/bernie/geckolib/geckolib-forge-1.20.1/4.8.4_mapped_official_1.20.1/geckolib-forge-1.20.1-4.8.4_mapped_official_1.20.1.jar
+[22:26:34] [main/INFO] [minecraft/MinecraftServer]: Found new data pack behemothmoon_generated, loading it automatically
+[22:26:34] [main/WARN] [minecraft/DensityFunctions$TwoArgumentSimpleFunction]: Creating a MAX function between two non-overlapping inputs: HolderHolder[function=Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/factor]=Marker[type=FlatCache, wrapped=HolderHolder[function=Direct{Marker[type=Cache2D, wrapped=HolderHolder[function=Direct{Ap2[type=ADD, argument1=HolderHolder[function=Direct{Constant[value=10.0]}], argument2=HolderHolder[function=Direct{Ap2[type=MUL, argument1=HolderHolder[function=Direct{INSTANCE}], argument2=HolderHolder[function=Direct{Ap2[type=ADD, argument1=HolderHolder[function=Direct{Constant[value=-10.0]}], argument2=HolderHolder[function=Direct{Spline[spline=Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/continents]=Marker[type=FlatCache, wrapped=HolderHolder[function=Direct{Spline[spline=Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/temperature]=null}], locations=[F@1597087b, values=[Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_continents]=null}], locations=[F@5143b24d, values=[Constant[value=-0.32], Constant[value=0.78]], derivatives=[F@52344e9d, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_continents]=null}], locations=[F@3b890551, values=[Constant[value=-0.62], Constant[value=-0.35], Constant[value=-0.12], Constant[value=0.12], Constant[value=0.45]], derivatives=[F@16f0168b, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_continents]=null}], locations=[F@5a6d1fc2, values=[Constant[value=-0.62], Constant[value=-0.35], Constant[value=-0.12], Constant[value=0.12], Constant[value=0.45]], derivatives=[F@2addf2b4, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_continents]=null}], locations=[F@598dc933, values=[Constant[value=-0.71], Constant[value=1.05]], derivatives=[F@4f5fc8c7, minValue=-Infinity, maxValue=Infinity]], derivatives=[F@7dfe4de1, minValue=-Infinity, maxValue=Infinity]]}]]}], locations=[F@38f348b8, values=[Constant[value=3.95], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/erosion]=Marker[type=FlatCache, wrapped=HolderHolder[function=Direct{Spline[spline=Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/temperature]=null}], locations=[F@f00cac4, values=[Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@3e283213, values=[Constant[value=-0.07], Constant[value=0.43]], derivatives=[F@31b6f172, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@1322d974, values=[Constant[value=-0.88], Constant[value=-0.12]], derivatives=[F@1afd773e, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@65ba66d8, values=[Constant[value=-0.88], Constant[value=-0.12]], derivatives=[F@6381267c, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@66edaa01, values=[Constant[value=-1.05], Constant[value=-0.05]], derivatives=[F@17586565, minValue=-Infinity, maxValue=Infinity]], derivatives=[F@21e25df0, minValue=-Infinity, maxValue=Infinity]]}]]}], locations=[F@4bba3d76, values=[Multipoint[coordinate=weirdness, locations=[F@400c2ba2, values=[Constant[value=6.3], Constant[value=6.25]], derivatives=[F@142b1d8b, minValue=6.25, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@2795cf23, values=[Constant[value=6.3], Constant[value=2.67]], derivatives=[F@3d5e072a, minValue=2.67, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@1c2e6a18, values=[Constant[value=6.3], Constant[value=6.25]], derivatives=[F@50a5eb53, minValue=6.25, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@5940dab3, values=[Constant[value=6.3], Constant[value=6.25]], derivatives=[F@14eae1e6, minValue=6.25, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@7bfb27c9, values=[Constant[value=2.67], Constant[value=6.3]], derivatives=[F@47bb496, minValue=2.67, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@5bb173e8, values=[Constant[value=6.3], Constant[value=6.25]], derivatives=[F@18975ca9, minValue=6.25, maxValue=6.3], Constant[value=6.25], Multipoint[coordinate=ridges, locations=[F@3a70f51d, values=[Constant[value=6.25], Multipoint[coordinate=weirdness, locations=[F@63f629c1, values=[Constant[value=6.25], Constant[value=0.625]], derivatives=[F@33883864, minValue=0.625, maxValue=6.25]], derivatives=[F@115858a8, minValue=0.625, maxValue=6.25], Multipoint[coordinate=ridges, locations=[F@2c3d8f83, values=[Constant[value=6.25], Multipoint[coordinate=weirdness, locations=[F@7e5713e4, values=[Constant[value=6.25], Constant[value=0.625]], derivatives=[F@c6e5f52, minValue=0.625, maxValue=6.25]], derivatives=[F@5fa0cb6f, minValue=0.625, maxValue=6.25], Constant[value=6.25]], derivatives=[F@1f21068f, minValue=0.625, maxValue=6.3], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/erosion]=Marker[type=FlatCache, wrapped=HolderHolder[function=Direct{Spline[spline=Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/temperature]=null}], locations=[F@f00cac4, values=[Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@3e283213, values=[Constant[value=-0.07], Constant[value=0.43]], derivatives=[F@31b6f172, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@1322d974, values=[Constant[value=-0.88], Constant[value=-0.12]], derivatives=[F@1afd773e, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@65ba66d8, values=[Constant[value=-0.88], Constant[value=-0.12]], derivatives=[F@6381267c, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@66edaa01, values=[Constant[value=-1.05], Constant[value=-0.05]], derivatives=[F@17586565, minValue=-Infinity, maxValue=Infinity]], derivatives=[F@21e25df0, minValue=-Infinity, maxValue=Infinity]]}]]}], locations=[F@59affebc, values=[Multipoint[coordinate=weirdness, locations=[F@27c5ae14, values=[Constant[value=6.3], Constant[value=5.47]], derivatives=[F@7ee7f230, minValue=5.47, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@69e5961d, values=[Constant[value=6.3], Constant[value=2.67]], derivatives=[F@4f99df83, minValue=2.67, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@45a66d6a, values=[Constant[value=6.3], Constant[value=5.47]], derivatives=[F@491719c, minValue=5.47, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@41814a6d, values=[Constant[value=6.3], Constant[value=5.47]], derivatives=[F@4065f019, minValue=5.47, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@365e0842, values=[Constant[value=2.67], Constant[value=6.3]], derivatives=[F@394c9284, minValue=2.67, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@725575e2, values=[Constant[value=6.3], Constant[value=5.47]], derivatives=[F@1ddfa689, minValue=5.47, maxValue=6.3], Constant[value=5.47], Multipoint[coordinate=ridges, locations=[F@5b85a168, values=[Constant[value=5.47], Multipoint[coordinate=weirdness, locations=[F@680c02e, values=[Constant[value=5.47], Constant[value=0.625]], derivatives=[F@5fa34f79, minValue=0.625, maxValue=5.47]], derivatives=[F@3fa841ea, minValue=0.625, maxValue=5.47], Multipoint[coordinate=ridges, locations=[F@49503996, values=[Constant[value=5.47], Multipoint[coordinate=weirdness, locations=[F@49511122, values=[Constant[value=5.47], Constant[value=0.625]], derivatives=[F@ccc47f6, minValue=0.625, maxValue=5.47]], derivatives=[F@7196f094, minValue=0.625, maxValue=5.47], Constant[value=5.47]], derivatives=[F@3942fbb9, minValue=0.625, maxValue=6.3], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/erosion]=Marker[type=FlatCache, wrapped=HolderHolder[function=Direct{Spline[spline=Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/temperature]=null}], locations=[F@f00cac4, values=[Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@3e283213, values=[Constant[value=-0.07], Constant[value=0.43]], derivatives=[F@31b6f172, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@1322d974, values=[Constant[value=-0.88], Constant[value=-0.12]], derivatives=[F@1afd773e, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@65ba66d8, values=[Constant[value=-0.88], Constant[value=-0.12]], derivatives=[F@6381267c, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@66edaa01, values=[Constant[value=-1.05], Constant[value=-0.05]], derivatives=[F@17586565, minValue=-Infinity, maxValue=Infinity]], derivatives=[F@21e25df0, minValue=-Infinity, maxValue=Infinity]]}]]}], locations=[F@785b35b2, values=[Multipoint[coordinate=weirdness, locations=[F@16c63eb8, values=[Constant[value=6.3], Constant[value=5.08]], derivatives=[F@50927ea4, minValue=5.08, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@7ea3d83c, values=[Constant[value=6.3], Constant[value=2.67]], derivatives=[F@5ff494ff, minValue=2.67, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@78e05247, values=[Constant[value=6.3], Constant[value=5.08]], derivatives=[F@3b4464a1, minValue=5.08, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@5bc629cd, values=[Constant[value=6.3], Constant[value=5.08]], derivatives=[F@206e1d26, minValue=5.08, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@5a661106, values=[Constant[value=2.67], Constant[value=6.3]], derivatives=[F@429f0787, minValue=2.67, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@287dc658, values=[Constant[value=6.3], Constant[value=5.08]], derivatives=[F@782a695c, minValue=5.08, maxValue=6.3], Constant[value=5.08], Multipoint[coordinate=ridges, locations=[F@122eb97e, values=[Constant[value=5.08], Multipoint[coordinate=weirdness, locations=[F@28372783, values=[Constant[value=5.08], Constant[value=0.625]], derivatives=[F@6ebe7bdb, minValue=0.625, maxValue=5.08]], derivatives=[F@45759fd9, minValue=0.625, maxValue=5.08], Multipoint[coordinate=ridges, locations=[F@22f72b40, values=[Constant[value=5.08], Multipoint[coordinate=weirdness, locations=[F@33ed0ba2, values=[Constant[value=5.08], Constant[value=0.625]], derivatives=[F@2e10dea7, minValue=0.625, maxValue=5.08]], derivatives=[F@47f207eb, minValue=0.625, maxValue=5.08], Constant[value=5.08]], derivatives=[F@5c44897e, minValue=0.625, maxValue=6.3], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/erosion]=Marker[type=FlatCache, wrapped=HolderHolder[function=Direct{Spline[spline=Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/temperature]=null}], locations=[F@f00cac4, values=[Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@3e283213, values=[Constant[value=-0.07], Constant[value=0.43]], derivatives=[F@31b6f172, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@1322d974, values=[Constant[value=-0.88], Constant[value=-0.12]], derivatives=[F@1afd773e, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@65ba66d8, values=[Constant[value=-0.88], Constant[value=-0.12]], derivatives=[F@6381267c, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@66edaa01, values=[Constant[value=-1.05], Constant[value=-0.05]], derivatives=[F@17586565, minValue=-Infinity, maxValue=Infinity]], derivatives=[F@21e25df0, minValue=-Infinity, maxValue=Infinity]]}]]}], locations=[F@72f294f, values=[Multipoint[coordinate=weirdness, locations=[F@2f623aeb, values=[Constant[value=6.3], Constant[value=4.69]], derivatives=[F@7878adb3, minValue=4.69, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@fc4bb, values=[Constant[value=6.3], Constant[value=2.67]], derivatives=[F@7e94e0a4, minValue=2.67, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@401f38ff, values=[Constant[value=6.3], Constant[value=4.69]], derivatives=[F@7d37107a, minValue=4.69, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@3e3297b, values=[Constant[value=6.3], Constant[value=4.69]], derivatives=[F@5aab6863, minValue=4.69, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@63ca7b09, values=[Constant[value=2.67], Constant[value=6.3]], derivatives=[F@26bb13ca, minValue=2.67, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@3c894e97, values=[Constant[value=6.3], Constant[value=4.69]], derivatives=[F@3d60c115, minValue=4.69, maxValue=6.3], Multipoint[coordinate=ridges, locations=[F@dc2f783, values=[Multipoint[coordinate=weirdness, locations=[F@731990b2, values=[Constant[value=6.3], Constant[value=4.69]], derivatives=[F@51285b0, minValue=4.69, maxValue=6.3], Constant[value=1.56]], derivatives=[F@3ec1846e, minValue=1.56, maxValue=6.3], Multipoint[coordinate=ridges, locations=[F@24a502da, values=[Multipoint[coordinate=weirdness, locations=[F@1b068afc, values=[Constant[value=6.3], Constant[value=4.69]], derivatives=[F@aa8a329, minValue=4.69, maxValue=6.3], Constant[value=1.56]], derivatives=[F@38f8b4e6, minValue=1.56, maxValue=6.3], Multipoint[coordinate=ridges, locations=[F@34c7c2f1, values=[Multipoint[coordinate=weirdness, locations=[F@1b39ffff, values=[Constant[value=6.3], Constant[value=4.69]], derivatives=[F@54c7b65a, minValue=4.69, maxValue=6.3], Constant[value=1.37]], derivatives=[F@29e577a0, minValue=1.37, maxValue=6.3], Multipoint[coordinate=ridges, locations=[F@233ff827, values=[Multipoint[coordinate=weirdness, locations=[F@77ad2db8, values=[Constant[value=6.3], Constant[value=4.69]], derivatives=[F@1e312071, minValue=4.69, maxValue=6.3], Constant[value=1.37]], derivatives=[F@1ceb0c60, minValue=1.37, maxValue=6.3], Constant[value=4.69]], derivatives=[F@4049211a, minValue=1.37, maxValue=6.3]], derivatives=[F@5e171446, minValue=0.625, maxValue=6.3]]}], minValue=-9.375, maxValue=-3.6999998092651367]}], minValue=-9.375, maxValue=-3.6999998092651367]}], minValue=0.625, maxValue=6.300000190734863]}]]}]]}] and HolderHolder[function=Direct{Constant[value=6.5]}]
+[22:26:35] [main/ERROR] [minecraft/DedicatedServerProperties]: No key layers in MapLike[{}]
+[22:26:35] [main/DEBUG] [ne.mi.co.tr.CoreModBaseTransformer/COREMOD]: Transforming net/minecraft/server/commands/SummonCommand
+[22:26:35] [Worker-Main-3/DEBUG] [ne.mi.co.tr.CoreModBaseTransformer/COREMOD]: Transforming net/minecraft/world/entity/raid/Raid
+[22:26:35] [main/INFO] [de.be.BehemothMoon/]: Behemoth Moon: behemothmoon:selenian_heart - cataclysm:ignitium_block is not in this game, its slot takes the next choice
+[22:26:35] [main/INFO] [de.be.BehemothMoon/]: Behemoth Moon: behemothmoon:selenian_heart - create:mechanical_arm is not in this game, its slot takes the next choice
+[22:26:35] [main/INFO] [de.be.BehemothMoon/]: Behemoth Moon: behemothmoon:selenian_heart - goldenwarden:ancient_gold_block is not in this game, its slot takes the next choice
+[22:26:35] [main/INFO] [de.be.BehemothMoon/]: Behemoth Moon: behemothmoon:selenian_heart - ars_nouveau:wilden_tribute is not in this game, its slot takes the next choice
+[22:26:35] [main/INFO] [de.be.BehemothMoon/]: Behemoth Moon: behemothmoon:selenian_heart - mysticalagradditions:insanium_block is not in this game, its slot takes the next choice
+[22:26:35] [main/INFO] [de.be.BehemothMoon/]: Behemoth Moon: behemothmoon:selenian_heart - mekanism:sps_casing is not in this game, its slot takes the next choice
+[22:26:35] [main/INFO] [de.be.BehemothMoon/]: Behemoth Moon: behemothmoon:selenian_heart - ae2:256k_crafting_storage is not in this game, its slot takes the next choice
+[22:26:35] [main/INFO] [de.be.BehemothMoon/]: Behemoth Moon: behemothmoon:selenian_heart - draconicevolution:awakened_draconium_block is not in this game, its slot takes the next choice
+[22:26:35] [main/INFO] [minecraft/RecipeManager]: Loaded 8 recipes
+[22:26:35] [main/INFO] [minecraft/AdvancementList]: Loaded 1467 advancements
+[22:26:36] [main/DEBUG] [ne.mi.co.ForgeHooks/WP]: Gathering id map for writing to world save world
+[22:26:36] [main/DEBUG] [ne.mi.co.ForgeHooks/WP]: ID Map collection complete world
+[22:26:36] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.20.1
+[22:26:36] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[22:26:36] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[22:26:36] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[22:26:36] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on *:25565
+[22:26:36] [Server thread/DEBUG] [ne.mi.ne.DualStackUtils/]: Detected IPv6 address: "0:0:0:0:0:0:0:0"
+[22:26:36] [Server thread/DEBUG] [io.ne.ut.in.NativeLibraryLoader/]: -Dio.netty.native.workdir: /tmp (io.netty.tmpdir)
+[22:26:36] [Server thread/DEBUG] [io.ne.ut.in.NativeLibraryLoader/]: -Dio.netty.native.deleteLibAfterLoading: true
+[22:26:36] [Server thread/DEBUG] [io.ne.ut.in.NativeLibraryLoader/]: -Dio.netty.native.tryPatchShadedId: true
+[22:26:36] [Server thread/DEBUG] [io.ne.ut.in.NativeLibraryLoader/]: -Dio.netty.native.detectNativeLibraryDuplicates: true
+[22:26:36] [Server thread/DEBUG] [io.ne.ut.in.NativeLibraryLoader/]: Successfully loaded the library /tmp/libnetty_transport_native_epoll_x86_646405242292805797087.so
+[22:26:36] [Server thread/DEBUG] [io.ne.ut.NetUtil/]: -Djava.net.preferIPv4Stack: false
+[22:26:36] [Server thread/DEBUG] [io.ne.ut.NetUtil/]: -Djava.net.preferIPv6Addresses: true
+[22:26:36] [Server thread/DEBUG] [io.ne.ut.NetUtilInitializations/]: Loopback interface: lo (lo, 0:0:0:0:0:0:0:1%lo)
+[22:26:36] [Server thread/DEBUG] [io.ne.ut.NetUtil/]: /proc/sys/net/core/somaxconn: 4096
+[22:26:36] [Server thread/INFO] [minecraft/ServerConnectionListener]: Using epoll channel type
+[22:26:36] [Server thread/DEBUG] [io.ne.ch.MultithreadEventLoopGroup/]: -Dio.netty.eventLoopThreads: 8
+[22:26:36] [Server thread/DEBUG] [io.ne.ut.in.InternalThreadLocalMap/]: -Dio.netty.threadLocalMap.stringBuilder.initialSize: 1024
+[22:26:36] [Server thread/DEBUG] [io.ne.ut.in.InternalThreadLocalMap/]: -Dio.netty.threadLocalMap.stringBuilder.maxSize: 4096
+[22:26:36] [Server thread/DEBUG] [io.ne.ut.in.PlatformDependent/]: org.jctools-core.MpscChunkedArrayQueue: available
+[22:26:36] [Server thread/DEBUG] [io.ne.ch.DefaultChannelId/]: -Dio.netty.processId: 2841 (auto-detected)
+[22:26:36] [Server thread/DEBUG] [io.ne.ch.DefaultChannelId/]: -Dio.netty.machineId: 8e:c1:55:ff:fe:0b:14:3e (auto-detected)
+[22:26:36] [Server thread/DEBUG] [io.ne.bu.PooledByteBufAllocator/]: -Dio.netty.allocator.numHeapArenas: 8
+[22:26:36] [Server thread/DEBUG] [io.ne.bu.PooledByteBufAllocator/]: -Dio.netty.allocator.numDirectArenas: 8
+[22:26:36] [Server thread/DEBUG] [io.ne.bu.PooledByteBufAllocator/]: -Dio.netty.allocator.pageSize: 8192
+[22:26:36] [Server thread/DEBUG] [io.ne.bu.PooledByteBufAllocator/]: -Dio.netty.allocator.maxOrder: 9
+[22:26:36] [Server thread/DEBUG] [io.ne.bu.PooledByteBufAllocator/]: -Dio.netty.allocator.chunkSize: 4194304
+[22:26:36] [Server thread/DEBUG] [io.ne.bu.PooledByteBufAllocator/]: -Dio.netty.allocator.smallCacheSize: 256
+[22:26:36] [Server thread/DEBUG] [io.ne.bu.PooledByteBufAllocator/]: -Dio.netty.allocator.normalCacheSize: 64
+[22:26:36] [Server thread/DEBUG] [io.ne.bu.PooledByteBufAllocator/]: -Dio.netty.allocator.maxCachedBufferCapacity: 32768
+[22:26:36] [Server thread/DEBUG] [io.ne.bu.PooledByteBufAllocator/]: -Dio.netty.allocator.cacheTrimInterval: 8192
+[22:26:36] [Server thread/DEBUG] [io.ne.bu.PooledByteBufAllocator/]: -Dio.netty.allocator.cacheTrimIntervalMillis: 0
+[22:26:36] [Server thread/DEBUG] [io.ne.bu.PooledByteBufAllocator/]: -Dio.netty.allocator.useCacheForAllThreads: false
+[22:26:36] [Server thread/DEBUG] [io.ne.bu.PooledByteBufAllocator/]: -Dio.netty.allocator.maxCachedByteBuffersPerChunk: 1023
+[22:26:36] [Server thread/DEBUG] [io.ne.bu.ByteBufUtil/]: -Dio.netty.allocator.type: pooled
+[22:26:36] [Server thread/DEBUG] [io.ne.bu.ByteBufUtil/]: -Dio.netty.threadLocalDirectBufferSize: 0
+[22:26:36] [Server thread/DEBUG] [io.ne.bu.ByteBufUtil/]: -Dio.netty.maxThreadLocalCharBufferSize: 16384
+[22:26:36] [Server thread/WARN] [minecraft/DedicatedServer]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[22:26:36] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[22:26:36] [Server thread/WARN] [minecraft/DedicatedServer]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[22:26:36] [Server thread/WARN] [minecraft/DedicatedServer]: To change this, set "online-mode" to "true" in the server.properties file.
+[22:26:36] [Server thread/DEBUG] [ne.mi.fm.co.ConfigTracker/CONFIG]: Loading configs type SERVER
+[22:26:36] [Server thread/DEBUG] [ne.mi.fm.co.ConfigFileTypeHandler/CONFIG]: Built TOML config for ./world/serverconfig/forge-server.toml
+[22:26:36] [Server thread/DEBUG] [ne.mi.fm.co.ConfigFileTypeHandler/CONFIG]: Loaded TOML config file ./world/serverconfig/forge-server.toml
+[22:26:36] [Server thread/DEBUG] [ne.mi.fm.co.ConfigFileTypeHandler/CONFIG]: Watching TOML config file ./world/serverconfig/forge-server.toml for changes
+[22:26:36] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Configuration file ./world/serverconfig/forge-server.toml is not correct. Correcting
+[22:26:36] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server was corrected from null to its default, SimpleCommentedConfig:{}. 
+[22:26:36] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.removeErroringBlockEntities was corrected from null to its default, false. 
+[22:26:36] [Server thread/DEBUG] [ne.mi.co.ForgeConfigSpec/CORE]: The comment on key server.removeErroringBlockEntities does not match the spec. This may create a backup.
+[22:26:36] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.removeErroringEntities was corrected from null to its default, false. 
+[22:26:36] [Server thread/DEBUG] [ne.mi.co.ForgeConfigSpec/CORE]: The comment on key server.removeErroringEntities does not match the spec. This may create a backup.
+[22:26:36] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.fullBoundingBoxLadders was corrected from null to its default, false. 
+[22:26:36] [Server thread/DEBUG] [ne.mi.co.ForgeConfigSpec/CORE]: The comment on key server.fullBoundingBoxLadders does not match the spec. This may create a backup.
+[22:26:36] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.zombieBaseSummonChance was corrected from null to its default, 0.1. 
+[22:26:36] [Server thread/DEBUG] [ne.mi.co.ForgeConfigSpec/CORE]: The comment on key server.zombieBaseSummonChance does not match the spec. This may create a backup.
+[22:26:36] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.zombieBabyChance was corrected from null to its default, 0.05. 
+[22:26:36] [Server thread/DEBUG] [ne.mi.co.ForgeConfigSpec/CORE]: The comment on key server.zombieBabyChance does not match the spec. This may create a backup.
+[22:26:36] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.permissionHandler was corrected from null to its default, forge:default_handler. 
+[22:26:36] [Server thread/DEBUG] [ne.mi.co.ForgeConfigSpec/CORE]: The comment on key server.permissionHandler does not match the spec. This may create a backup.
+[22:26:36] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.advertiseDedicatedServerToLan was corrected from null to its default, true. 
+[22:26:36] [Server thread/DEBUG] [ne.mi.co.ForgeConfigSpec/CORE]: The comment on key server.advertiseDedicatedServerToLan does not match the spec. This may create a backup.
+[22:26:36] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.useItemWithDurationZero was corrected from null to its default, false. 
+[22:26:36] [Server thread/DEBUG] [ne.mi.co.ForgeConfigSpec/CORE]: The comment on key server.useItemWithDurationZero does not match the spec. This may create a backup.
+[22:26:36] [Server thread/DEBUG] [ne.mi.co.ForgeConfigSpec/CORE]: The comment on key server does not match the spec. This may create a backup.
+[22:26:36] [Thread-1/DEBUG] [ne.mi.fm.co.ConfigFileTypeHandler/CONFIG]: Config file forge-server.toml changed, sending notifies
+[22:26:36] [Server thread/DEBUG] [ne.mi.co.ForgeConfig/FORGEMOD]: Loaded forge config file forge-server.toml
+[22:26:36] [Thread-1/DEBUG] [ne.mi.co.ForgeConfig/FORGEMOD]: Forge config just got changed on the file system!
+[22:26:36] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "world"
+[22:26:36] [Server thread/DEBUG] [ne.mi.co.tr.CoreModBaseTransformer/COREMOD]: Transforming net/minecraft/world/level/levelgen/PhantomSpawner
+[22:26:36] [Server thread/DEBUG] [ne.mi.co.tr.CoreModBaseTransformer/COREMOD]: Transforming net/minecraft/world/level/levelgen/PatrolSpawner
+[22:26:36] [Server thread/DEBUG] [ne.mi.co.tr.CoreModBaseTransformer/COREMOD]: Transforming net/minecraft/world/entity/npc/CatSpawner
+[22:26:36] [Server thread/DEBUG] [ne.mi.co.tr.CoreModBaseTransformer/COREMOD]: Transforming net/minecraft/world/entity/ai/village/VillageSiege
+[22:26:36] [Worker-Main-2/DEBUG] [ne.mi.co.tr.CoreModBaseTransformer/COREMOD]: Transforming net/minecraft/world/level/levelgen/structure/templatesystem/StructureTemplate
+[22:26:37] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[22:26:37] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[22:26:37] [Worker-Main-3/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[22:26:38] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 12%
+[22:26:38] [Worker-Main-1/DEBUG] [io.ne.ut.in.ThreadLocalRandom/]: -Dio.netty.initialSeedUniquifier: 0x18fea205165cff1c
+[22:26:38] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 43%
+[22:26:39] [Worker-Main-2/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 69%
+[22:26:39] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 2499 ms
+[22:26:39] [Server thread/INFO] [minecraft/DedicatedServer]: Done (3.290s)! For help, type "help"
+[22:26:39] [Server thread/DEBUG] [ne.mi.ne.DualStackUtils/]: Detected IPv6 address: "0:0:0:0:0:0:0:0"
+[22:26:39] [Server thread/DEBUG] [ne.mi.co.ForgeI18n/CORE]: Loading I18N data entries: 4656
+[22:26:39] [Server thread/INFO] [ne.mi.ga.ForgeGameTestHooks/]: Enabled Gametest Namespaces: []
+[22:26:39] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[22:26:39] [Server thread/INFO] [de.be.BehemothMoon/]: Behemoth Moon: 4 mob(s) can spawn under the Behemoth Moon: minecraft:phantom, minecraft:blaze, minecraft:drowned, minecraft:guardian
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: mob 'mutantmonsters:mutant_zombie' not found (mod not installed or wrong id) - skipped.
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: mob 'mutantmonsters:mutant_skeleton' not found (mod not installed or wrong id) - skipped.
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: mob 'mutantmonsters:mutant_creeper' not found (mod not installed or wrong id) - skipped.
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: mob 'mutantmonsters:mutant_enderman' not found (mod not installed or wrong id) - skipped.
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: mob 'born_in_chaos_v1:nightmare_stalker' not found (mod not installed or wrong id) - skipped.
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: mob 'born_in_chaos_v1:lifestealer' not found (mod not installed or wrong id) - skipped.
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: mob 'born_in_chaos_v1:scarlet_persecutor' not found (mod not installed or wrong id) - skipped.
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: mob 'born_in_chaos_v1:skeleton_thrasher' not found (mod not installed or wrong id) - skipped.
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: mob 'born_in_chaos_v1:zombie_bruiser' not found (mod not installed or wrong id) - skipped.
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: mob 'mowziesmobs:umvuthana_raptor' not found (mod not installed or wrong id) - skipped.
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: mob 'mowziesmobs:frostmaw' not found (mod not installed or wrong id) - skipped.
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: mob 'iceandfire:stymphalian_bird' not found (mod not installed or wrong id) - skipped.
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: mob 'saintsdragons:latcher' not found (mod not installed or wrong id) - skipped.
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: mob 'saintsdragons:whettled' not found (mod not installed or wrong id) - skipped.
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: mob 'mowziesmobs:naga' not found (mod not installed or wrong id) - skipped.
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: mob 'alexscaves:vesper' not found (mod not installed or wrong id) - skipped.
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: mob 'aether:zephyr' not found (mod not installed or wrong id) - skipped.
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: mob 'twilightforest:wraith' not found (mod not installed or wrong id) - skipped.
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: mob 'twilightforest:carminite_ghastguard' not found (mod not installed or wrong id) - skipped.
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: mob 'cataclysm:deepling_brute' not found (mod not installed or wrong id) - skipped.
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: mob 'cataclysm:deepling_angler' not found (mod not installed or wrong id) - skipped.
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: mob 'cataclysm:deepling_warlock' not found (mod not installed or wrong id) - skipped.
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: mob 'cataclysm:deepling_priest' not found (mod not installed or wrong id) - skipped.
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: mob 'cataclysm:lionfish' not found (mod not installed or wrong id) - skipped.
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: mob 'cataclysm:coralssus' not found (mod not installed or wrong id) - skipped.
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: mob 'upgrade_aquatic:great_thrasher' not found (mod not installed or wrong id) - skipped.
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: mob 'upgrade_aquatic:thrasher' not found (mod not installed or wrong id) - skipped.
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: mob 'alexscaves:deep_one_knight' not found (mod not installed or wrong id) - skipped.
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: mob 'alexscaves:deep_one_mage' not found (mod not installed or wrong id) - skipped.
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: mob 'alexscaves:deep_one' not found (mod not installed or wrong id) - skipped.
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: mob 'aquamirae:maw' not found (mod not installed or wrong id) - skipped.
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: mob 'aquamirae:anglerfish' not found (mod not installed or wrong id) - skipped.
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: mob 'aquamirae:eel' not found (mod not installed or wrong id) - skipped.
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: mob 'undergarden:gwib' not found (mod not installed or wrong id) - skipped.
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: mob 'deeperdarker:angler_fish' not found (mod not installed or wrong id) - skipped.
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: mob 'iceandfire:siren' not found (mod not installed or wrong id) - skipped.
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: mob 'iceandfire:sea_serpent' not found (mod not installed or wrong id) - skipped.
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: mob 'alexscaves:vallumraptor' not found (mod not installed or wrong id) - skipped.
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: mob 'alexscaves:tremorsaurus' not found (mod not installed or wrong id) - skipped.
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: mob 'alexscaves:underzealot' not found (mod not installed or wrong id) - skipped.
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: mob 'alexscaves:watcher' not found (mod not installed or wrong id) - skipped.
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: mob 'alexscaves:corrodent' not found (mod not installed or wrong id) - skipped.
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: mob 'alexscaves:magnetron' not found (mod not installed or wrong id) - skipped.
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: mob 'alexscaves:teletor' not found (mod not installed or wrong id) - skipped.
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: mob 'alexscaves:boundroid' not found (mod not installed or wrong id) - skipped.
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: mob 'alexscaves:brainiac' not found (mod not installed or wrong id) - skipped.
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: mob 'alexscaves:caniac' not found (mod not installed or wrong id) - skipped.
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: mob 'alexscaves:licowitch' not found (mod not installed or wrong id) - skipped.
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: mob 'alexscaves:forsaken' not found (mod not installed or wrong id) - skipped.
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: mob 'deeperdarker:shattered' not found (mod not installed or wrong id) - skipped.
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: mob 'deeperdarker:sculk_centipede' not found (mod not installed or wrong id) - skipped.
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: mob 'deeperdarker:sludge' not found (mod not installed or wrong id) - skipped.
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: mob 'deeperdarker:stalker' not found (mod not installed or wrong id) - skipped.
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: mob 'undergarden:rotling' not found (mod not installed or wrong id) - skipped.
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: mob 'undergarden:rotwalker' not found (mod not installed or wrong id) - skipped.
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: mob 'undergarden:rotbeast' not found (mod not installed or wrong id) - skipped.
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: mob 'undergarden:nargoyle' not found (mod not installed or wrong id) - skipped.
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: mob 'undergarden:muncher' not found (mod not installed or wrong id) - skipped.
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: mob 'undergarden:sploogie' not found (mod not installed or wrong id) - skipped.
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: mob 'undergarden:forgotten' not found (mod not installed or wrong id) - skipped.
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: mob 'twilightforest:troll' not found (mod not installed or wrong id) - skipped.
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: mob 'twilightforest:minotaur' not found (mod not installed or wrong id) - skipped.
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: mob 'twilightforest:king_spider' not found (mod not installed or wrong id) - skipped.
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: mob 'twilightforest:fire_beetle' not found (mod not installed or wrong id) - skipped.
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: mob 'twilightforest:pinch_beetle' not found (mod not installed or wrong id) - skipped.
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: mob 'twilightforest:redcap' not found (mod not installed or wrong id) - skipped.
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: mob 'twilightforest:blockchain_goblin' not found (mod not installed or wrong id) - skipped.
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: mob 'twilightforest:lower_goblin_knight' not found (mod not installed or wrong id) - skipped.
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: mob 'iceandfire:myrmex_soldier' not found (mod not installed or wrong id) - skipped.
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: mob 'iceandfire:myrmex_sentinel' not found (mod not installed or wrong id) - skipped.
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: mob 'iceandfire:dread_ghoul' not found (mod not installed or wrong id) - skipped.
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: mob 'iceandfire:dread_thrall' not found (mod not installed or wrong id) - skipped.
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: mob 'iceandfire:dread_knight' not found (mod not installed or wrong id) - skipped.
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: mob 'iceandfire:dread_scuttler' not found (mod not installed or wrong id) - skipped.
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: mob 'cataclysm:amethyst_crab' not found (mod not installed or wrong id) - skipped.
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: mob 'cataclysm:koboleton' not found (mod not installed or wrong id) - skipped.
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: no mob at all with the namespace 'aether' (is the mod installed? is its id different?).
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: no mob at all with the namespace 'alexscaves' (is the mod installed? is its id different?).
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: no mob at all with the namespace 'aquamirae' (is the mod installed? is its id different?).
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: no mob at all with the namespace 'born_in_chaos_v1' (is the mod installed? is its id different?).
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: no mob at all with the namespace 'cataclysm' (is the mod installed? is its id different?).
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: no mob at all with the namespace 'deeperdarker' (is the mod installed? is its id different?).
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: no mob at all with the namespace 'iceandfire' (is the mod installed? is its id different?).
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: no mob at all with the namespace 'mowziesmobs' (is the mod installed? is its id different?).
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: no mob at all with the namespace 'mutantmonsters' (is the mod installed? is its id different?).
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: no mob at all with the namespace 'saintsdragons' (is the mod installed? is its id different?).
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: no mob at all with the namespace 'twilightforest' (is the mod installed? is its id different?).
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: no mob at all with the namespace 'undergarden' (is the mod installed? is its id different?).
+[22:26:39] [Server thread/WARN] [de.be.BehemothMoon/]: Behemoth Moon: no mob at all with the namespace 'upgrade_aquatic' (is the mod installed? is its id different?).
+[22:26:39] [Server thread/INFO] [de.be.BehemothMoon/]: Behemoth Moon: namespaces that have mobs: behemothmoon, geckolib, minecraft
+[22:26:39] [Server thread/INFO] [de.be.BehemothMoon/]: Behemoth Moon: fix the list in config/behemothmoon-common.toml, then restart the world.
+[22:26:39] [Server thread/DEBUG] [io.ne.bu.AbstractByteBuf/]: -Dio.netty.buffer.checkAccessible: true
+[22:26:39] [Server thread/DEBUG] [io.ne.bu.AbstractByteBuf/]: -Dio.netty.buffer.checkBounds: true
+[22:26:39] [Server thread/DEBUG] [io.ne.ut.ResourceLeakDetectorFactory/]: Loaded default ResourceLeakDetector: io.netty.util.ResourceLeakDetector@53a0dda7
+[22:26:39] [Server thread/DEBUG] [ne.mi.co.tr.CoreModBaseTransformer/COREMOD]: Transforming net/minecraft/world/level/NaturalSpawner
+[22:26:40] [Server thread/ERROR] [de.be.BehemothMoon/]: Behemoth Moon: could not find Enhanced Celestials' forecast API - the Lunar Almanac/Hourglass will show less information.
+java.lang.ClassNotFoundException: dev.corgitaco.enhancedcelestials.EnhancedCelestials
+	at jdk.internal.loader.BuiltinClassLoader.loadClass(BuiltinClassLoader.java:641) ~[?:?] {}
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:525) ~[?:?] {}
+	at cpw.mods.cl.ModuleClassLoader.loadClass(ModuleClassLoader.java:137) ~[securejarhandler-2.1.10.jar:?] {}
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:525) ~[?:?] {}
+	at cpw.mods.cl.ModuleClassLoader.loadClass(ModuleClassLoader.java:137) ~[securejarhandler-2.1.10.jar:?] {}
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:525) ~[?:?] {}
+	at java.lang.Class.forName0(Native Method) ~[?:?] {}
+	at java.lang.Class.forName(Class.java:377) ~[?:?] {}
+	at dev.behemothmoon.compat.ECBridge.init(ECBridge.java:65) ~[%23186!/:?] {re:classloading}
+	at dev.behemothmoon.compat.ECBridge.data(ECBridge.java:81) ~[%23186!/:?] {re:classloading}
+	at dev.behemothmoon.compat.ECBridge.available(ECBridge.java:96) ~[%23186!/:?] {re:classloading}
+	at dev.behemothmoon.world.MoonScheduler.tick(MoonScheduler.java:160) ~[%23186!/:?] {re:classloading}
+	at dev.behemothmoon.world.MoonTracker.onLevelTick(MoonTracker.java:133) ~[%23186!/:?] {re:classloading}
+	at dev.behemothmoon.world.__MoonTracker_onLevelTick_LevelTickEvent.invoke(.dynamic) ~[%23186!/:?] {re:classloading,pl:eventbus:B}
+	at net.minecraftforge.eventbus.ASMEventHandler.invoke(ASMEventHandler.java:73) ~[eventbus-6.0.5.jar%23102!/:?] {}
+	at net.minecraftforge.eventbus.EventBus.post(EventBus.java:315) ~[eventbus-6.0.5.jar%23102!/:?] {}
+	at net.minecraftforge.eventbus.EventBus.post(EventBus.java:296) ~[eventbus-6.0.5.jar%23102!/:?] {}
+	at net.minecraftforge.event.ForgeEventFactory.onPostLevelTick(ForgeEventFactory.java:955) ~[forge-1.20.1-47.4.0_mapped_official_1.20.1.jar%23180%23187!/:?] {re:classloading}
+	at net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:899) ~[forge-1.20.1-47.4.0_mapped_official_1.20.1.jar%23181!/:?] {re:classloading,pl:accesstransformer:B}
+	at net.minecraft.server.dedicated.DedicatedServer.tickChildren(DedicatedServer.java:283) ~[forge-1.20.1-47.4.0_mapped_official_1.20.1.jar%23181!/:?] {re:classloading,pl:accesstransformer:B}
+	at net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:814) ~[forge-1.20.1-47.4.0_mapped_official_1.20.1.jar%23181!/:?] {re:classloading,pl:accesstransformer:B}
+	at net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:661) ~[forge-1.20.1-47.4.0_mapped_official_1.20.1.jar%23181!/:?] {re:classloading,pl:accesstransformer:B}
+	at net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:251) ~[forge-1.20.1-47.4.0_mapped_official_1.20.1.jar%23181!/:?] {re:classloading,pl:accesstransformer:B}
+	at java.lang.Thread.run(Thread.java:840) ~[?:?] {}
+[22:31:39] [Server thread/DEBUG] [ne.mi.co.ForgeHooks/WP]: Gathering id map for writing to world save world
+[22:31:39] [Server thread/DEBUG] [ne.mi.co.ForgeHooks/WP]: ID Map collection complete world
+[22:35:44] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[22:35:44] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[22:35:44] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[22:35:45] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[22:35:45] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[22:35:45] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[22:35:45] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/behemothmoon:behemoon
+[22:35:45] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/behemothmoon:memoire
+[22:35:45] [Server thread/DEBUG] [ne.mi.co.ForgeHooks/WP]: Gathering id map for writing to world save world
+[22:35:45] [Server thread/DEBUG] [ne.mi.co.ForgeHooks/WP]: ID Map collection complete world
+[22:35:45] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[22:35:45] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[22:35:45] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[22:35:45] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (behemoon): All chunks are saved
+[22:35:45] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (memoire): All chunks are saved
+[22:35:45] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[22:35:45] [Server thread/DEBUG] [ne.mi.fm.co.ConfigTracker/CONFIG]: Unloading configs type SERVER
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1798323977922.json
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.8/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 9m 30s
+10 actionable tasks: 8 executed, 2 up-to-date

@@ -1,0 +1,338 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.8/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :
+Java: 17.0.21.1, JVM: 17.0.21.1+2 (Eclipse Adoptium), Arch: amd64
+
+> Task :compileJava
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/fr/behemoon/varkhun/VarkhunModule.java:23: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+    static ResourceLocation id(String key) {return new ResourceLocation(MOD, key);}
+                                                   ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/fr/behemoon/syrkha/SyrkhaModule.java:23: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+    static ResourceLocation id(String key) {return new ResourceLocation(MOD, key);}
+                                                   ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/creature/Voix.java:24: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+    private static final ResourceLocation FONT = new ResourceLocation("behemothmoon", "korvath");
+                                                 ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/ysmera/YsmeraLegion.java:26: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
+            var entry=ModCreatures.TYPES.get(new ResourceLocation(id).getPath());
+                                             ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/ysmera/SpectreClient.java:19: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+    private static final ResourceLocation EMPTY=new ResourceLocation("minecraft","textures/misc/white.png");
+                                                ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/worldgen/DrakeNestFeature.java:31: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+    public static final ResourceLocation LOOT = new ResourceLocation("behemothmoon", "chests/drake_nest");
+                                                ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/kharzuul/Revanche.java:100: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
+            r.retours.put(c.getUUID("Qui"), new Retour(new ResourceLocation(c.getString("Monde")), c.getDouble("X"), c.getDouble("Y"), c.getDouble("Z"), c.getFloat("Cap")));
+                                                       ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/client/HeritageClient.java:177: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
+    static final ResourceLocation BLANC = new ResourceLocation("textures/misc/white.png");
+                                          ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/heritage/Heritages.java:203: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+                    don(b, slot, ForgeRegistries.ATTRIBUTES.getValue(new ResourceLocation("irons_spellbooks", "max_mana")), "iss mana", 100, AttributeModifier.Operation.ADDITION);
+                                                                     ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/heritage/Heritages.java:204: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+                    don(b, slot, ForgeRegistries.ATTRIBUTES.getValue(new ResourceLocation("irons_spellbooks", "spell_power")), "iss power", 0.08, AttributeModifier.Operation.MULTIPLY_BASE);
+                                                                     ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/heritage/Heritages.java:205: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+                    don(b, slot, ForgeRegistries.ATTRIBUTES.getValue(new ResourceLocation("irons_spellbooks", "mana_regen")), "iss regen", 0.05, AttributeModifier.Operation.MULTIPLY_BASE);
+                                                                     ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/heritage/Heritages.java:590: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+                    net.minecraftforge.fml.ModList.get().isLoaded("ars_nouveau") ? ForgeRegistries.ATTRIBUTES.getValue(new ResourceLocation("ars_nouveau", "ars_nouveau.perk." + n)) : null)).orElse(null);
+                                                                                                                       ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/camp/AnvilWork.java:76: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+        return ForgeRegistries.ITEMS.getValue(new ResourceLocation("behemothmoon", "lunar_silver_ingot"));
+                                              ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/client/AtelierScreen.java:62: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+        return new ResourceLocation("behemothmoon", path);
+               ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/client/FumoirRenderer.java:28: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+    public static final ResourceLocation DOOR = new ResourceLocation("behemothmoon", "block/fumoir_porte");
+                                                ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/client/FumoirRenderer.java:29: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+    public static final ResourceLocation HOOK = new ResourceLocation("behemothmoon", "block/fumoir_crochet");
+                                                ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/farm/Fumoir.java:703: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
+                out = new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(new ResourceLocation(r))
+                                                                                                     ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/client/TarantulaWebRenderer.java:19: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+    private static final ResourceLocation TEXTURE = new ResourceLocation("behemothmoon", "textures/entity/toile_de_tarantule.png");
+                                                    ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/client/CampRenderers.java:66: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+        private static final ResourceLocation TEXTURE = new ResourceLocation("behemothmoon", "textures/gui/presse_trempe.png");
+                                                        ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/client/CampRenderers.java:104: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+        return new ResourceLocation("behemothmoon", "block/atelier3/pieces/" + name);
+               ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/camp/RegionFire.java:93: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+        VAL("val", 6, 2, 8, () -> ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation("behemothmoon", "pollen_jade")),
+                                                                 ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/camp/RegionFire.java:95: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+        CROISSANTS("croissants", 6, 2, 10, () -> ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation("behemothmoon", "lunar_silver_ingot")),
+                                                                                ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/camp/RegionFire.java:97: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+        LEGION("legion", 8, 4, 8, () -> ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation("behemothmoon", "sanguinite_ingot")),
+                                                                       ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/camp/TemperPress.java:80: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+        return ForgeRegistries.ITEMS.getValue(new ResourceLocation("behemothmoon", id));
+                                              ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/camp/Sechoir.java:84: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+        return ForgeRegistries.ITEMS.getValue(new ResourceLocation("behemothmoon", id));
+                                              ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/camp/Sechoir.java:105: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
+        Item i = id.isEmpty() ? null : ForgeRegistries.ITEMS.getValue(new ResourceLocation(id));
+                                                                      ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/camp/Lighthouse.java:290: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+            var silver = ForgeRegistries.BLOCKS.getValue(new ResourceLocation("behemothmoon", "lunar_silver_block"));
+                                                         ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/camp/Loom.java:85: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+        return s.is(ForgeRegistries.ITEMS.getValue(new ResourceLocation("behemothmoon", "etoffe_vert_mousse")));
+                                                   ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/client/KharZuulBarres.java:30: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+    private static final ResourceLocation CADRE = new ResourceLocation(BehemothMoon.MOD_ID, "textures/gui/khar_zuul_barres.png"), FEU = new ResourceLocation(BehemothMoon.MOD_ID, "textures/gui/khar_zuul_feu.png");
+                                                  ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/client/KharZuulBarres.java:30: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+    private static final ResourceLocation CADRE = new ResourceLocation(BehemothMoon.MOD_ID, "textures/gui/khar_zuul_barres.png"), FEU = new ResourceLocation(BehemothMoon.MOD_ID, "textures/gui/khar_zuul_feu.png");
+                                                                                                                                        ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/client/BehemothArmorGlowLayer.java:26: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+    private static final RenderType OUTER_GLOW = ArmorGlowType.of(new ResourceLocation(BehemothMoon.MOD_ID, "textures/models/armor/behemoth_outer_glow.png"));
+                                                                  ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/client/BehemothArmorGlowLayer.java:27: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+    private static final RenderType INNER_GLOW = ArmorGlowType.of(new ResourceLocation(BehemothMoon.MOD_ID, "textures/models/armor/behemoth_inner_glow.png"));
+                                                                  ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/client/BehemothArmorGlowLayer.java:56: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
+                    model.renderToBuffer(poseStack, buffers.getBuffer(ArmorGlowType.of(new ResourceLocation(moon.glow(slot)))),
+                                                                                       ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/client/compat/EpicFightGlow.java:132: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
+                        mesh.draw(pose, buffers, dev.behemothmoon.client.ArmorGlowType.of(new net.minecraft.resources.ResourceLocation(moon.glow(slot))),
+                                                                                          ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/client/fx/TroneFx.java:32: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+    private static final ResourceLocation PIERRE = new ResourceLocation("behemothmoon", "textures/entity/khar_zuul_pierre.png");
+                                                   ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/client/fx/TroneFx.java:33: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+    private static final ResourceLocation PLAIN = new ResourceLocation("behemothmoon", "textures/entity/glb_plain.png");
+                                                  ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/client/fx/FeuDuChef.java:46: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
+    private static final ResourceLocation WHITE = new ResourceLocation("textures/misc/white.png");
+                                                  ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/client/fx/EclipseDeThalven.java:38: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
+    private static final ResourceLocation WHITE = new ResourceLocation("textures/misc/white.png");
+                                                  ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/client/fx/KharZuulFx.java:23: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+    private static final ResourceLocation DISQUE = new ResourceLocation("behemothmoon", "textures/entity/khar_zuul_disque.png");
+                                                   ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/client/fx/KharZuulFx.java:24: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+    private static final ResourceLocation PLAIN = new ResourceLocation("behemothmoon", "textures/entity/glb_plain.png");
+                                                  ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/client/fx/AdieuFx.java:20: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+    private static final ResourceLocation PLAIN = new ResourceLocation("behemothmoon", "textures/entity/glb_plain.png");
+                                                  ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/client/fx/AdieuFx.java:21: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+    private static final ResourceLocation DISQUE = new ResourceLocation("behemothmoon", "textures/entity/khar_zuul_disque.png");
+                                                   ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/client/AtelierGuide.java:36: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+        g.blit(new ResourceLocation("behemothmoon", t.background()), X0, Y0, X0, Y0, W, H, 256, 228);
+               ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/client/AtelierGuide.java:40: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+            ResourceLocation s = new ResourceLocation("behemothmoon", "textures/gui/enclumes/" + theme + "_onglet_" + (i == tab ? "active" : "normal") + ".png");
+                                 ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/client/AtelierGuide.java:50: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+        g.blit(new ResourceLocation("behemothmoon", "textures/gui/enclumes/" + theme + "_action_active.png"), b[0], b[1], 0, 0, 95, 16, 95, 16);
+               ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/client/EmissaryScreen.java:101: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
+                ? Minecraft.getInstance().level.dimension().location() : new net.minecraft.resources.ResourceLocation("overworld");
+                                                                         ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/client/FumoirScreen.java:15: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+    private static final ResourceLocation TEXTURE = new ResourceLocation("behemothmoon", "textures/gui/fumoir.png");
+                                                    ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/client/glb/GlbCreatureRenderer.java:382: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+    private static final ResourceLocation PLAIN = new ResourceLocation("behemothmoon", "textures/entity/glb_plain.png");
+                                                  ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/client/glb/JadeFx.java:106: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
+        JadeFx fx = get(new ResourceLocation(track));
+                        ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/block/Vantaux.java:54: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+        return RegistryObject.create(new net.minecraft.resources.ResourceLocation("behemothmoon", id), ForgeRegistries.BLOCKS);
+                                     ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/client/VeshClient.java:66: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
+        e.enqueueWork(() -> ItemProperties.register(VeshGear.SHIELD.get(), new ResourceLocation("blocking"),
+                                                                           ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/client/VeshClient.java:71: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
+                ItemProperties.register(rod.get(), new ResourceLocation("cast"), (stack, level, entity, seed) -> {
+                                                   ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/client/SkyShots.java:1644: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+        return new net.minecraft.world.item.ItemStack(net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation("behemothmoon", id)), n);
+                                                                                                                   ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/client/SkyShots.java:4999: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+                var trader = net.minecraftforge.registries.ForgeRegistries.BLOCKS.getValue(new net.minecraft.resources.ResourceLocation("easy_villagers", "trader"));
+                                                                                           ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/client/SkyShots.java:5023: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+                    var item = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation("easy_villagers", "villager"));
+                                                                                            ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/client/SkyShots.java:6327: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+                            + ", in forge:ores " + moon.getBlockState(new BlockPos(x + 2, y - 2, z + 15)).is(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.BLOCK, new net.minecraft.resources.ResourceLocation("forge", "ores"))));
+                                                                                                                                                                                              ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/client/SkyShots.java:6952: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+                var pain = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation("behemothmoon", "pain_ilun"));
+                                                                                        ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/client/SkyShots.java:7027: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+                moon.setBlock(fall, net.minecraftforge.registries.ForgeRegistries.BLOCKS.getValue(new net.minecraft.resources.ResourceLocation("behemothmoon", "enclume_sanguinite")).defaultBlockState(), 3);
+                                                                                                  ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/client/SkyShots.java:7047: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+                    var ad = server.getAdvancements().getAdvancement(new net.minecraft.resources.ResourceLocation("behemothmoon", id));
+                                                                     ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/client/SkyShots.java:7113: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+                    var ad = server.getAdvancements().getAdvancement(new net.minecraft.resources.ResourceLocation("behemothmoon", id));
+                                                                     ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/client/SkyShots.java:10671: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
+                    var stack = new net.minecraft.world.item.ItemStack(net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation(tools[k])));
+                                                                                                                                    ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/client/BoussoleClient.java:22: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
+        e.enqueueWork(() -> ItemProperties.register(Boussole.OBJET.get(), new ResourceLocation("angle"), new CompassItemPropertyFunction((level, stack, entity) -> Boussole.cible(stack))));
+                                                                          ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/camp/TemperSmeltModifier.java:34: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+    private static final TagKey<Item> RAW = ItemTags.create(new ResourceLocation("forge", "raw_materials"));
+                                                            ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/camp/TemperSmeltModifier.java:35: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+    private static final TagKey<Item> ORES = ItemTags.create(new ResourceLocation("forge", "ores"));
+                                                             ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/recipe/StarOfPassageRecipe.java:49: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
+                        if (ForgeRegistries.ITEMS.containsKey(new ResourceLocation(item))) {
+                                                              ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/creature/Autorite.java:24: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+    private static final TagKey<Block> BREAKABLE=TagKey.create(Registries.BLOCK,new ResourceLocation("behemothmoon","passage_korvath"));
+                                                                                ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/creature/Arena.java:87: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+                track=SimpleSoundInstance.forMusic(SoundEvent.createVariableRangeEvent(new ResourceLocation("behemothmoon","creature.korvath.musique_"+score)));
+                                                                                       ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/world/BifrostTravel.java:425: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
+            ServerLevel home = origin != null ? server.getLevel(ResourceKey.create(Registries.DIMENSION, new ResourceLocation(origin.dimension()))) : null;
+                                                                                                         ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/world/MoonScheduler.java:38: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+    public static final ResourceLocation ORDINARY = new ResourceLocation("behemothmoon", "ordinary_night");
+                                                    ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/world/LunarReport.java:117: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+            new ResourceLocation("enhancedcelestials", "blood_moon"),
+            ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/world/LunarReport.java:118: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+            new ResourceLocation("enhancedcelestials", "super_blood_moon"),
+            ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/world/LunarReport.java:119: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+            new ResourceLocation("enhancedcelestials", "blue_moon"),
+            ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/world/LunarReport.java:120: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+            new ResourceLocation("enhancedcelestials", "super_blue_moon"),
+            ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/world/LunarReport.java:121: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+            new ResourceLocation("enhancedcelestials", "harvest_moon"),
+            ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/world/LunarReport.java:122: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+            new ResourceLocation("enhancedcelestials", "super_harvest_moon"),
+            ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/world/LunarReport.java:123: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+            new ResourceLocation("enhancedcelestials", "super_moon"));
+            ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/compat/ECBridge.java:34: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+    public static final ResourceLocation DEFAULT_EVENT = new ResourceLocation("enhancedcelestials", "default");
+                                                         ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/compat/ECBridge.java:36: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+            ResourceKey.createRegistryKey(new ResourceLocation("enhancedcelestials", "lunar/event"));
+                                          ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/world/MoonWaves.java:50: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+    private static final net.minecraft.resources.ResourceLocation ENDGEL = new net.minecraft.resources.ResourceLocation("hedges_bestiary", "endgel");
+                                                                           ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/BehemothMoon.java:43: warning: [removal] get() in FMLJavaModLoadingContext has been deprecated and marked for removal
+        IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
+                                                   ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/BehemothMoon.java:45: warning: [removal] get() in ModLoadingContext has been deprecated and marked for removal
+        ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, BMConfig.SPEC, MOD_ID + "-common.toml");
+                         ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/BehemothMoon.java:162: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+        return new ResourceLocation(MOD_ID, path);
+               ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/registry/ScarletFarm.java:45: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+            RECIPE_TYPES.register("fumage", () -> net.minecraft.world.item.crafting.RecipeType.simple(new net.minecraft.resources.ResourceLocation(BehemothMoon.MOD_ID, "fumage")));
+                                                                                                      ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/registry/ModItems.java:57: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+                new Item.Properties().stacksTo(16).rarity(rarity), new ResourceLocation(namespace, moon), foil));
+                                                                   ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/registry/ValeFarm.java:40: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+    public static final TagKey<Block> TRELLIS_SUPPORTS = TagKey.create(Registries.BLOCK, new ResourceLocation(BehemothMoon.MOD_ID, "trellis_supports"));
+                                                                                         ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/registry/ModCreatureSounds.java:38: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+                        () -> SoundEvent.createVariableRangeEvent(new ResourceLocation(BehemothMoon.MOD_ID, name))));
+                                                                  ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/registry/ModCreatureSounds.java:57: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+        return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation(BehemothMoon.MOD_ID, key));
+                                                     ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/registry/RegolithFarm.java:47: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+    public static final TagKey<net.minecraft.world.level.block.Block> REEFS = TagKey.create(Registries.BLOCK, new ResourceLocation(BehemothMoon.MOD_ID, "recifs_regolithe"));
+                                                                                                              ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/registry/RegolithFarm.java:49: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+    public static final TagKey<Item> RAW_FISH = TagKey.create(Registries.ITEM, new ResourceLocation(BehemothMoon.MOD_ID, "poissons_crus_regolithe"));
+                                                                               ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/farm/ValeFishingModifier.java:47: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+    private static final ResourceLocation FISHING = new ResourceLocation("minecraft", "gameplay/fishing");
+                                                    ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/farm/RegolithFishingModifier.java:53: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+    private static final ResourceLocation FISHING = new ResourceLocation("minecraft", "gameplay/fishing");
+                                                    ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/farm/ScarletFishingModifier.java:47: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+    private static final ResourceLocation FISHING = new ResourceLocation("minecraft", "gameplay/fishing");
+                                                    ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/farm/BiomeRod.java:321: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+        private static final ResourceLocation FISHING = new ResourceLocation("minecraft", "gameplay/fishing");
+                                                        ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/aelthir/MiroirAelthir.java:58: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+        return SONS.register(k, () -> SoundEvent.createVariableRangeEvent(new ResourceLocation(MOD, k)));
+                                                                          ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/aelthir/MiroirAelthir.java:71: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+            var a = p.server.getAdvancements().getAdvancement(new ResourceLocation(MOD, hauts[i]));
+                                                              ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/aelthir/MiroirAelthir.java:84: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+        canal = NetworkRegistry.newSimpleChannel(new ResourceLocation(MOD, ID),
+                                                 ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/aelthir/MiroirEcran.java:30: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+        return new ResourceLocation("behemothmoon","textures/gui/aelthir/" + nom + ".png");
+               ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/compat/BehemoonGuides.java:184: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+    static final ResourceLocation ARROW = new ResourceLocation("minecraft", "textures/gui/container/furnace.png");
+                                          ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/compat/BehemoonGuides.java:311: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+            glass.add(new ItemStack(ForgeRegistries.ITEMS.getValue(new ResourceLocation("minecraft", c.getName() + "_stained_glass"))));
+                                                                   ^
+/home/runner/work/test/test/behemoth-moon V2/src/main/java/dev/behemothmoon/compat/ButinBoss.java:56: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
+        Item i = id.isEmpty() ? null : ForgeRegistries.ITEMS.getValue(new ResourceLocation(id.contains(":") ? id : BehemothMoon.MOD_ID + ":" + id));
+                                                                      ^
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files additionally use or override a deprecated API that is marked for removal.
+100 warnings
+
+> Task :processResources
+> Task :classes
+> Task :jar
+> Task :downloadMcpConfig
+> Task :extractSrg
+> Task :createMcpToSrg
+> Task :reobfJar
+> Task :jarJar SKIPPED
+> Task :reobfJarJar SKIPPED
+> Task :assemble
+> Task :compileTestJava NO-SOURCE
+> Task :processTestResources NO-SOURCE
+> Task :testClasses UP-TO-DATE
+> Task :test NO-SOURCE
+> Task :check UP-TO-DATE
+> Task :build
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798323935329.json
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.8/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 44s
+7 actionable tasks: 7 executed

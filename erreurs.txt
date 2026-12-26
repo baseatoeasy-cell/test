@@ -1,0 +1,3 @@
+167:[26Dec2026 22:26:35.080] [main/ERROR] [net.minecraft.server.dedicated.DedicatedServerProperties/]: No key layers in MapLike[{}]
+301:[26Dec2026 22:26:40.447] [Server thread/ERROR] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: could not find Enhanced Celestials' forecast API - the Lunar Almanac/Hourglass will show less information.
+302:java.lang.ClassNotFoundException: dev.corgitaco.enhancedcelestials.EnhancedCelestials
