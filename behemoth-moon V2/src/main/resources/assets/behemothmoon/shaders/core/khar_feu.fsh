@@ -279,6 +279,16 @@ void main() {
         vec3 k = mix(vec3(0.93, 0.07, 0.03), vec3(1.0, 0.66, 0.16), col.g);
         float al = clamp(0.26 + 0.34 * step(abs(q.x), col.r) + 0.62 * bord + 0.36 * fl, 0.0, 1.0);
         c = vec4(mix(vec3(0.20, 0.0, 0.0), k, clamp(bord + 0.6 * fl + 0.3 * step(abs(q.x), col.r), 0.0, 1.0)) * al, al * 0.88) * col.a;
+    } else if (genre == 17) {
+        // a puff of breath, rolling on itself. col.r: its age, white at the mouth, dark red when it comes apart
+        float t = Temps, r = length(uv), g = graine * 0.137, vieux = col.r;
+        vec2 w = br(uv.x * 0.10 + g, uv.y * 0.10 - t * 0.35).rb - 0.5;
+        vec2 q = uv + w * 0.75;
+        float r1 = br(q.x * 0.19 + g, q.y * 0.19 - t * 0.55).g, r2 = br(q.x * 0.47 - g, q.y * 0.47 - t * 1.0).a, r3 = br(q.x * 0.24 + g * 1.7, q.y * 0.24 + t * 0.40).r;
+        float f = 0.92 - 1.18 * length(q) + (0.36 * r1 + 0.16 * r2 + 0.62 * r3 - 0.56) * (0.75 + 1.10 * vieux);
+        f *= smoothstep(1.0, 0.80, r);
+        float a = smoothstep(0.02, 0.20, f), vif = clamp(0.40 + 0.46 * f + 0.34 * r1 * r1 + 0.14 * r2 - 0.44 * vieux, 0.0, 1.0);
+        c = vec4(feu(vif) * a, a * mix(0.62, 0.90, vif)) * col.a;
     }
     // never a wall of fire on the eyes
     // (what lies on the ground must be seen under one's own feet; what stands up must not be a wall before one's eyes)

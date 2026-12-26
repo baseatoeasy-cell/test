@@ -82,6 +82,14 @@ public final class Syrkha extends PathfinderMob implements GeoEntity {
     }
     Act action(){return ACTS[entityData.get(MOTION)];}
     boolean breathing(){return entityData.get(BREATH);}
+    /** Its breath on this image, for whoever draws it (KharZuulScene, for those of ash): out of its mouth, up to there, how strong. */
+    public record Breath(Vec3 from,Vec3 to,float force){}
+    public Breath breath(float partial) {
+        float age=time()+partial,force=0;
+        if(breathing())force=Math.min((age-5)/5,(47-age)/4);
+        else if(action()==FIRE)force=Math.min((age-14)/6,(70-age)/5);
+        return force<=0 || !isAlive()?null:new Breath(point(0,partial),end(partial),Math.min(1,force));
+    }
     public boolean ash(){return entityData.get(ASH);}
     /** For the reports. */
     public String doing(){return action()+(breathing()?" + souffle":"")+(emerging>0?" (sortie)":"");}

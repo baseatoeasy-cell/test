@@ -45,13 +45,15 @@ import java.util.List;
 @Mod.EventBusSubscriber(modid = BehemothMoon.MOD_ID, value = Dist.CLIENT)
 public final class KharZuulScene {
 
-    private static final int FLAMME = 0, LUEUR = 1, MARQUE = 2, MUR = 3, ECLAIR = 4, FISSURES = 5, TRAINEE = 6, FUMEE = 7, TROU = 8, BRULE = 9, BRAISE = 10, NOIRE = 11, ROCHE = 12, RAYON = 13, ANNEAU = 14, RIDE = 15, BANDE = 16;
+    private static final int FLAMME = 0, LUEUR = 1, MARQUE = 2, MUR = 3, ECLAIR = 4, FISSURES = 5, TRAINEE = 6, FUMEE = 7, TROU = 8, BRULE = 9, BRAISE = 10, NOIRE = 11, ROCHE = 12, RAYON = 13, ANNEAU = 14, RIDE = 15, BANDE = 16, BOUFFEE = 17;
     private static final double LOIN = 176;
 
     private static ShaderInstance feu, ciel;
     private static final List<Sorts> SORTS = new ArrayList<>();
     private static final List<KharZuul> ROIS = new ArrayList<>();
     private static final List<Ombre> OMBRES = new ArrayList<>();
+    /** The wyverns of ash. */
+    private static final List<fr.behemoon.syrkha.Syrkha> AILES = new ArrayList<>();
     private static float force, forceO, rage, rageO, oeil, oeilO, eclair, eclairO;
     private static Vec3 foudre = new Vec3(0, 1, 0), trou = new Vec3(0, 1, 0);
     private static int quads;
@@ -132,6 +134,7 @@ public final class KharZuulScene {
         SORTS.clear();
         ROIS.clear();
         OMBRES.clear();
+        AILES.clear();
         KharZuulTeinte.oublier();
         force = forceO = rage = oeil = eclair = 0;
         if (cielDe != null) {
@@ -152,6 +155,7 @@ public final class KharZuulScene {
         eclairO = eclair;
         ROIS.clear();
         OMBRES.clear();
+        AILES.clear();
         if (mc.level == null) {
             SORTS.clear();
             force = 0;
@@ -165,6 +169,8 @@ public final class KharZuulScene {
                 roi = roi == null || k.distanceToSqr(o) < roi.distanceToSqr(o) ? k : roi;
             } else if (x instanceof Ombre z && z.isAlive()) {
                 OMBRES.add(z);
+            } else if (x instanceof fr.behemoon.syrkha.Syrkha z && z.ash() && z.isAlive()) {
+                AILES.add(z);
             }
         }
         long t = mc.level.getGameTime();
@@ -686,7 +692,7 @@ public final class KharZuulScene {
         Minecraft mc = Minecraft.getInstance();
         float p = e.getPartialTick(), f = Mth.lerp(p, forceO, force);
         quads = 0;
-        if (mc.level == null || feu == null || f < 0.004F && ROIS.isEmpty() && OMBRES.isEmpty() && SORTS.isEmpty()) {
+        if (mc.level == null || feu == null || f < 0.004F && ROIS.isEmpty() && OMBRES.isEmpty() && AILES.isEmpty() && SORTS.isEmpty()) {
             return;
         }
         RenderSystem.depthMask(false);
@@ -740,6 +746,11 @@ public final class KharZuulScene {
             for (Ombre o : OMBRES) {
                 if (!o.isRemoved()) {
                     braises(g, o.getPosition(p), o.reflet() ? 1.9F : 0.52F, 0.8F, o.reflet() ? 14 : 5, o.getId());
+                }
+            }
+            for (fr.behemoon.syrkha.Syrkha a : AILES) {
+                if (!a.isRemoved()) {
+                    souffle(g, a.breath(p), a.getId());
                 }
             }
             for (Sorts s : SORTS) {
@@ -970,6 +981,64 @@ public final class KharZuulScene {
                 }
             }
         }
+    }
+
+    /** His fire can be drawn on this machine. */
+    public static boolean pret() {
+        return feu != null;
+    }
+
+    private record Bouffee(double loin, Vec3 c, float x, int n) {
+    }
+
+    /** What the wyverns of ash breathe: puffs of his fire that roll towards their prey. They thin out before the eyes, so that who is under it still sees where it comes from. */
+    private static void souffle(Pinceau g, fr.behemoon.syrkha.Syrkha.Breath b, int graine) {
+        if (b == null) {
+            return;
+        }
+        Vec3 m = b.from(), d = b.to().subtract(m);
+        double l = d.length();
+        if (l < 0.6 || l > 60) {
+            return;
+        }
+        float f = b.force();
+        Vec3 r = d.cross(new Vec3(0, 1, 0));
+        r = r.lengthSqr() < 1.0E-5 ? new Vec3(1, 0, 0) : r.normalize();
+        Vec3 u = r.cross(d).normalize();
+        g.lueur(m, 2.3 * f, 1, 0.62F, 0.25F, 0.9F * f, 0.4F);
+        // the heart of it, near the mouth
+        for (int i = 0; i < 7; i++) {
+            float x = i / 8.0F, y = (i + 1) / 8.0F;
+            Vec3 p = m.add(d.scale(x)), q = m.add(d.scale(y));
+            float a = 0.9F * f * Mth.clamp((0.78F - x) / 0.45F, 0, 1) * (float) Mth.clamp((q.distanceTo(g.oeil) - 4) / 8, 0, 1);
+            g.ruban(p, q, 0.55 * large(x) * f, 0.55 * large(y) * f, (float) (x * l * 0.8), (float) (y * l * 0.8), 1, 1, 1, a, RAYON, 12 + graine % 50, 0);
+        }
+        int n = 28;
+        List<Bouffee> t = new ArrayList<>(n);
+        for (int i = 0; i < n; i++) {
+            float y = i / (float) n + (g.t + 0.37F * (graine % 7)) * 1.7F, x = y - Mth.floor(y);
+            int k = i + n * Mth.floor(y) + 131 * graine;
+            Vec3 c = m.add(d.scale(Math.pow(x, 0.92))).add(r.scale((alea(k, 81) - 0.5) * large(x))).add(u.scale((alea(k, 82) - 0.5) * large(x)));
+            t.add(new Bouffee(c.distanceTo(g.oeil), c, x, k));
+        }
+        t.sort(java.util.Comparator.comparingDouble(q -> -q.loin()));
+        for (Bouffee q : t) {
+            double w = (0.55 + 2.0 * Math.pow(q.x(), 0.85)) * f * (0.85 + 0.4 * alea(q.n(), 83));
+            float a = 0.90F * f * Math.min(1, 9 * q.x()) * Math.min(1, 4.5F * (1 - q.x())) * (float) Math.pow(Mth.clamp((q.loin() - 3) / 9, 0, 1), 1.3);
+            g.panneau(q.c(), w, w, 1, q.x(), 1, 1, a, BOUFFEE, q.n(), 0);
+        }
+        // where it ends, on the ground or against a wall
+        g.lueur(b.to().add(0, 0.6, 0), 4.2 * f, 1, 0.40F, 0.10F, 0.6F * f, 0.25F);
+        if (l < 35.5) {
+            for (int i = 0; i < 6; i++) {
+                float an = Mth.TWO_PI * i / 6 + g.t;
+                g.flamme(b.to().add(Math.cos(an) * 1.3, 0, Math.sin(an) * 1.3), 0.6, 1.5 + 0.7 * Mth.sin(g.t * 11 + i * 2), 0.9F * f, FLAMME, i * 5 + graine % 40);
+            }
+        }
+    }
+
+    private static double large(float x) {
+        return 0.30 + 2.15 * Math.pow(x, 0.8);
     }
 
     private static void rayon(Pinceau g, KharZuul k, String clip, float c, float s, float partial) {
