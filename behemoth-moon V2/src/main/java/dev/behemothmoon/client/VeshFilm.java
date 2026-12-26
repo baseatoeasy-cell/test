@@ -124,7 +124,10 @@ final class VeshFilm {
 
     private static void tenir(int i) {
         if (i % 5 == 0) {
-            KharZuulFilm.serveur((p, k) -> p.setHealth(p.getMaxHealth()));
+            KharZuulFilm.serveur((p, k) -> {
+                p.setHealth(p.getMaxHealth());
+                p.clearFire();
+            });
         }
         if (i % 40 == 20) {
             KharZuulFilm.serveur((p, k) -> LuneVesh.sieges().forEach(s -> log("siege : " + s.etat())));
@@ -185,12 +188,12 @@ final class VeshFilm {
                 KharZuulFilm.passer = true;
             }
         });
-        moment("elle se leve", 9, true, null, i -> KharZuulFilm.fixer(-90, -8));
+        moment("elle se leve", 8, true, null, i -> KharZuulFilm.fixer(-90, -8));
         moment("elle monte, sans film", 12, false, null, null);
         moment("elle monte", 7, true, null, i -> KharZuulFilm.fixer(-90, -13 - 0.05F * i));
         moment("elle monte encore, sans film", 12, false, null, null);
-        moment("elle est la", 9, true, null, i -> KharZuulFilm.fixer(-90 + 0.10F * (i - 60), i < 100 ? -16 : -4));
-        moment("la terre", 8, true, null, i -> KharZuulFilm.fixer(-90 + 1.15F * i, -3));
+        moment("elle est la", 7, true, null, i -> KharZuulFilm.fixer(-90 + 0.10F * (i - 60), i < 100 ? -16 : -4));
+        moment("la terre", 6.5, true, null, i -> KharZuulFilm.fixer(-90 + 1.4F * i, -3));
         if (VUES) {
             moment("fin", 1, false, null, null);
             return;
@@ -202,17 +205,20 @@ final class VeshFilm {
                 solide(p);
             });
         }, null);
-        moment("le siege", 11.5, true, () -> {
+        moment("le siege, avant", 2, false, null, null);
+        moment("le siege", 4.4, true, () -> {
             LuneVesh.retenue = false;
-            KharZuulFilm.fixer(-90, -12);
-        }, i -> {
-            tenir(i);
+            KharZuulFilm.fixer(-90, -14);
+        }, VeshFilm::tenir);
+        moment("on attend l'ancre", 12, false, null, i -> {
             Siege s = siege();
             if (s != null && !s.chutes().isEmpty()) {
-                vise = s.chutes().get(s.chutes().size() - 1).add(0, 5, 0);
                 KharZuulFilm.fixer();
+                devant(s.chutes().get(0), 24, 7);
+                KharZuulFilm.passer = true;
             }
         });
+        moment("une ancre tombe", 5, true, null, VeshFilm::tenir);
         moment("vers une ancre", 3, false, () -> KharZuulFilm.serveur((p, k) -> {
             Siege s = siege();
             log("ancres : " + (s == null ? "pas de siege" : s.ancres()));
@@ -335,6 +341,9 @@ final class VeshFilm {
         moment("la Main, avant", 2, false, () -> {
             vise = null;
             KharZuulFilm.serveur((p, k) -> {
+                p.clearFire();
+                p.connection.teleport(plaine.getX() + 0.5, haut(p.serverLevel(), plaine.getX(), plaine.getZ()) + 1.1, plaine.getZ() + 0.5, -90, 2);
+                p.setPos(plaine.getX() + 0.5, haut(p.serverLevel(), plaine.getX(), plaine.getZ()) + 1.1, plaine.getZ() + 0.5);
                 p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(VeshRegistre.MAIN.get()));
                 p.serverLevel().getEntitiesOfClass(ItemEntity.class, new AABB(p.blockPosition()).inflate(40)).forEach(net.minecraft.world.entity.Entity::discard);
                 Vec3 v = p.position().add(16, 0, 0);

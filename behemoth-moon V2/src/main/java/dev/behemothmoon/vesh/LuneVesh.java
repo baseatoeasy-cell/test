@@ -278,6 +278,11 @@ public final class LuneVesh {
     /** What a siege had left in a sleeping corner of the world goes when that corner wakes. */
     @SubscribeEvent
     public static void retour(EntityJoinLevelEvent e) {
+        if (!e.loadedFromDisk() && !SIEGES.isEmpty() && e.getLevel() instanceof ServerLevel && !tient(e.getEntity()) && (dev.behemothmoon.creature.LegionBrain.legion(e.getEntity()) || e.getEntity() instanceof dev.behemothmoon.ysmera.SpectreInfernal)) {
+            for (Siege s : SIEGES) {
+                s.suite(e.getEntity()); // (whom the right arm calls to his side goes with him)
+            }
+        }
         if (e.loadedFromDisk() && e.getLevel() instanceof ServerLevel w && tient(e.getEntity()) && !(e.getEntity() instanceof CoeurTombe)) {
             Siege s = siege(e.getEntity());
             if (s == null) {

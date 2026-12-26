@@ -449,6 +449,13 @@ public final class Siege {
         tous.add(e.getUUID());
     }
 
+    /** Someone of the Legion has just come: beside the right arm, he is one of this night's. */
+    void suite(Entity e) {
+        if (acte == EtatVesh.BRAS && brasId != null && descente != null && !e.getUUID().equals(brasId) && e.position().distanceToSqr(descente) < 72 * 72) {
+            marquer(e);
+        }
+    }
+
     private boolean ajouter(ServerLevel w, Mob m, Set<UUID> dans) {
         marquer(m);
         m.finalizeSpawn(w, w.getCurrentDifficultyAt(m.blockPosition()), MobSpawnType.MOB_SUMMONED, null, null);
