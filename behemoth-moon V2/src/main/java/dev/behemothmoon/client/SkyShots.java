@@ -3863,26 +3863,24 @@ public final class SkyShots {
             return 2;
         });
         say239(server, p -> { // a causeway between two basins, glass and chests along it
-            for (String line : new String[]{"fill %d %d %d %d %d %d minecraft:stone", "fill %d %d %d %d %d %d minecraft:water"}) {
-                int d = line.contains("water") ? 1 : 2;
-                command(server, String.format(line, x - 18, y - d, z - 12, x - 3, y - d, z + 30));
-                command(server, String.format(line, x + 4, y - d, z - 12, x + 19, y - d, z + 30));
-                command(server, String.format(line, x - 2, y - d, z + 12, x + 3, y - d, z + 30));
-            }
-            command(server, String.format("fill %d %d %d %d %d %d minecraft:light_blue_stained_glass", x - 2, y, z + 11, x, y + 2, z + 11));
-            command(server, String.format("fill %d %d %d %d %d %d minecraft:chest", x + 1, y, z + 11, x + 3, y, z + 11));
+            command(server, String.format("fill %d %d %d %d %d %d minecraft:stone", x - 20, y - 2, z - 12, x + 20, y - 2, z + 30));
+            command(server, String.format("fill %d %d %d %d %d %d minecraft:water", x - 20, y - 1, z - 12, x - 2, y - 1, z + 30));
+            command(server, String.format("fill %d %d %d %d %d %d minecraft:water", x + 2, y - 1, z - 12, x + 20, y - 1, z + 30));
+            command(server, String.format("fill %d %d %d %d %d %d minecraft:water", x - 1, y - 1, z + 7, x + 1, y - 1, z + 30));
+            command(server, String.format("fill %d %d %d %d %d %d minecraft:light_blue_stained_glass", x + 3, y, z + 4, x + 3, y, z + 5));
+            command(server, String.format("fill %d %d %d %d %d %d minecraft:chest", x + 3, y, z + 6, x + 3, y, z + 8));
             p.getInventory().clearContent();
             dress238(p, "");
             survive239(p);
             command(server, "epicfight mode " + (battle ? "epicfight" : "vanilla") + " @a");
         }, 30);
         for (String v : new String[]{"khar_zuul", "legion", "ysmera", "thalven", "korvath"}) {
-            say239(server, p -> {
-                look(server, new Vec3(x + 0.5, y, z - 1.5), new Vec3(x + 0.5, y - 0.9, z + 8.5));
-                dress238(p, v);
-            }, 24);
             for (boolean low : new boolean[]{false, true}) {
                 String n = "scarlet_q241_" + v + (low ? "_accroupi" : "_debout");
+                say239(server, p -> {
+                    look(server, new Vec3(x + 0.5, y, z + 5.5), new Vec3(x + 0.5, y - 3.4, z + 14.5));
+                    dress238(p, v);
+                }, 24);
                 STEPS.add(mc2 -> {
                     mc2.options.keyShift.setDown(low);
                     return low ? 14 : 2;
@@ -3891,37 +3889,31 @@ public final class SkyShots {
                 STEPS.add(mc2 -> shot(mc2, n + "_dos"));
                 camera238(front);
                 STEPS.add(mc2 -> shot(mc2, n + "_face"));
-                STEPS.add(mc2 -> {
-                    eye238 = new Vec3(-3.4, 2.5, 1.2);
-                    return 4;
-                });
+                eye238 = new Vec3(-4.6, 1.4, 5);
+                side238(server, x, y, z);
                 STEPS.add(mc2 -> shot(mc2, n + "_cote"));
+                eye238 = null;
+                side238(server, x, y, z);
                 STEPS.add(mc2 -> {
                     log("q241 " + v + (low ? " crouching" : " standing") + ": auras " + HeritageAura.auras + ", on their bones " + HeritageAura.tenues);
-                    eye238 = null;
+                    mc2.options.keyShift.setDown(false);
                     return 2;
                 });
             }
+            // (he runs along the causeway, seen from the side: his eyes stay on the water)
+            say239(server, p -> look(server, new Vec3(x + 0.5, y, z - 5.5), new Vec3(x - 8.5, y - 2.6, z - 5.5)), 10);
+            camera238(back);
             STEPS.add(mc2 -> {
-                mc2.options.keyShift.setDown(false);
-                mc2.options.keyUp.setDown(true);
-                mc2.player.setSprinting(true);
-                eye238 = new Vec3(-3.4, 2.5, 1.2);
-                return 14;
+                mc2.options.keyLeft.setDown(true);
+                return 18;
             });
             for (int i = 0; i < 2; i++) {
                 final int k = i;
                 STEPS.add(mc2 -> shot(mc2, "scarlet_q241_" + v + "_course_cote_" + k));
             }
             STEPS.add(mc2 -> {
-                eye238 = null;
-                mc2.options.setCameraType(back);
-                return 2;
-            });
-            STEPS.add(mc2 -> shot(mc2, "scarlet_q241_" + v + "_course_dos"));
-            STEPS.add(mc2 -> {
                 log("q241 " + v + " running: auras " + HeritageAura.auras + ", on their bones " + HeritageAura.tenues);
-                mc2.options.keyUp.setDown(false);
+                mc2.options.keyLeft.setDown(false);
                 return 6;
             });
         }
