@@ -60,6 +60,14 @@ final class VeshFilm {
                 || b.is(net.minecraft.world.level.biome.Biomes.MEADOW);
     }
 
+    private static int haut(ServerLevel w, int x, int z) {
+        return w.getChunk(x >> 4, z >> 4).getHeight(Heightmap.Types.MOTION_BLOCKING, x & 15, z & 15);
+    }
+
+    private static boolean sec(ServerLevel w, int x, int y, int z) {
+        return w.getFluidState(new BlockPos(x, y, z)).isEmpty();
+    }
+
     /** A shore with the sea to the east, where the moon rises; a plain, flat all round. */
     private static void chercher(ServerLevel w) {
         for (int r = 0; r < 6000 && (rive == null || plaine == null); r += 32) {
@@ -67,9 +75,15 @@ final class VeshFilm {
                 double a = 6.283 * k / Math.max(1, r / 6);
                 int x = (int) (r * Math.cos(a)), z = (int) (r * Math.sin(a));
                 if (rive == null && !mer(w, x, z) && mer(w, x + 26, z) && mer(w, x + 60, z) && mer(w, x + 100, z) && mer(w, x + 70, z + 40) && mer(w, x + 70, z - 40)) {
-                    int h = w.getChunk(x >> 4, z >> 4).getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
-                    if (h > 61 && h < 74) {
-                        rive = new BlockPos(x, h + 1, z);
+                    for (int q = x + 16; q > x - 48 && rive == null; q -= 2) { // (from the sea back to the first dry ground that sees it)
+                        int h = haut(w, q, z);
+                        boolean libre = h > 62 && h < 72 && sec(w, q, h, z);
+                        for (int v = 3; v < 90 && libre; v += 6) {
+                            libre = haut(w, q + v, z) <= h && haut(w, q + v, z + v / 3) <= h + 1 && haut(w, q + v, z - v / 3) <= h + 1;
+                        }
+                        if (libre) {
+                            rive = new BlockPos(q, h + 1, z);
+                        }
                     }
                 }
                 if (plaine == null && ras(w, x, z)) {

@@ -227,7 +227,8 @@ public final class MoonScheduler {
         while (BehemothSavedData.get(overworld).summonedNights.contains(night)) {
             night++;
         }
-        return placer(overworld, event, night) == SummonResult.OK;
+        SummonResult r = placer(overworld, event, night);
+        return r == SummonResult.OK || r == SummonResult.SAME_MOON;
     }
 
     private static SummonResult placer(ServerLevel overworld, ResourceLocation event, long night) {

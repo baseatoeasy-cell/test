@@ -280,7 +280,7 @@ jobs:
           printf 'earlyWindowControl = false\n' > "$G/config/fml.toml"
       - name: The fight, filmed in the real game (Overworld, by day)
         run: |
-          export EXTRA_JVM="-Dbehemothmoon.skyshots.film=true -Dbehemothmoon.skyshots.film.vesh=true -Dbehemothmoon.skyshots.film.court=true" # (vesh: the night of Vesh, court: its sky alone; without them: Khar'Zuul)
+          export EXTRA_JVM="-Dbehemothmoon.skyshots.film=true -Dbehemothmoon.skyshots.film.vesh=true" # (vesh: the night of Vesh, court: its sky alone; without them: Khar'Zuul)
           export ALSOFT_DRIVERS=null # (a silent sound card: the sound engine runs for real)
           bash "behemoth-moon V2/tools/ci/run_game.sh" plain 1280x720 75
       - name: Its sounds, and publish on "builds-khar-zuul-film"
