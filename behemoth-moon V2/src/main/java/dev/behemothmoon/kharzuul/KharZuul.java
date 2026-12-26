@@ -114,6 +114,8 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
     private static final net.minecraft.resources.ResourceKey<net.minecraft.world.damagesource.DamageType> COUP_DE_MARTEAU = net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DAMAGE_TYPE, dev.behemothmoon.BehemothMoon.id("marteau_de_khar_zuul"));
     /** Share of the player's own life it takes in phases 4, 5 and 6: whoever is whole survives, whoever is not dies. */
     private static final double[] MARTEAU = {0.60, 0.70, 0.80};
+    /** All his attacks, 10 % stronger (Alexandre, 26/12). Here and not in his attribute: a king already seated in a world keeps the attribute he was saved with. */
+    static final double FORCE = 1.10;
 
     /** For the automatic trial only: players that are not in the world's list, and who wants to read what happens. */
     static final List<ServerPlayer> ESSAI = new ArrayList<>();
@@ -307,11 +309,6 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
 
     boolean penche() {
         return clip().equals(PRE + "trone_menace") || clip().equals(PRE + "trone_menace_tient");
-    }
-
-    /** His voice, under the words. */
-    void voix(float hauteur) {
-        son("voix", position().add(0, 7, 0), hauteur);
     }
 
     /** The crust of stone gives way when he moves: dust falls from him at these instants. */
@@ -1022,7 +1019,7 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
             mult *= 0.35;
             recul *= 0.6;
         }
-        p.hurt(damageSources().mobAttack(this), (float) (getAttributeValue(Attributes.ATTACK_DAMAGE) * mult * (1 + deroule.bonus()) * durete.degats));
+        p.hurt(damageSources().mobAttack(this), (float) (getAttributeValue(Attributes.ATTACK_DAMAGE) * FORCE * mult * (1 + deroule.bonus()) * durete.degats));
         Vec3 d = p.position().subtract(centre).multiply(1, 0, 1);
         d = d.lengthSqr() < 1e-4 ? Vec3.directionFromRotation(0, cap) : d.normalize();
         if (recul > 0 && combat == null && level() instanceof ServerLevel w) { // (in the memory the walls hold)
@@ -2115,7 +2112,7 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
             son("marteau", c, 1.0F);
             Effets.eclats(w, c, 3.2);
             dev.behemothmoon.network.BMNetwork.shake(w, c, ARENE + 24, 2.6F, 34);
-            effets.add(new Effets.Raz(c, Math.min(0.92, MARTEAU[deroule.phase() - 1] + durete.marteau), tickCount));
+            effets.add(new Effets.Raz(c, Math.min(0.95, (MARTEAU[deroule.phase() - 1] + durete.marteau) * FORCE), tickCount));
             // the head stays in the stone: it is the moment to give it back to him
             deroule.ouvre(1, (6.85 - 4.52) / rythme, tickCount);
         }
@@ -2282,7 +2279,7 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
                 }
             }
             Vec3 d = Vec3.directionFromRotation(0, lance);
-            q.hurt(damageSources().mobAttack(this), (float) (getAttributeValue(Attributes.ATTACK_DAMAGE) * 0.6 * (1 + deroule.bonus()) * durete.degats));
+            q.hurt(damageSources().mobAttack(this), (float) (getAttributeValue(Attributes.ATTACK_DAMAGE) * FORCE * 0.6 * (1 + deroule.bonus()) * durete.degats));
             q.setDeltaMovement(d.x * 1.9, 0.75, d.z * 1.9);
             q.hurtMarked = true;
             saisi = null;
@@ -3524,11 +3521,6 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
         for (double b = 1.6; b < 31.5; b += 1.35) {
             if (passe(av, t, b)) {
                 son("coeur", q.add(0, 9, 0), 0.7F);
-            }
-        }
-        for (double[] m : MOTS) {
-            if (passe(av, t, m[0])) {
-                son("voix", q.add(0, 14, 0), 0.68F);
             }
         }
         for (double p : PAS) {

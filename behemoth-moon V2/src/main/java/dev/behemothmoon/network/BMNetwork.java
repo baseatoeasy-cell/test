@@ -20,7 +20,7 @@ import java.util.function.Supplier;
 public final class BMNetwork {
 
     /** Bumped whenever a packet changes: client and server must run the same version of the mod. */
-    private static final String PROTOCOL = "19";
+    private static final String PROTOCOL = "20";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             BehemothMoon.id("main"), () -> PROTOCOL, PROTOCOL::equals, PROTOCOL::equals);
 
@@ -64,6 +64,7 @@ public final class BMNetwork {
         dev.behemothmoon.kharzuul.Sorts.register(CHANNEL, 42); // what his blows look like
         dev.behemothmoon.kharzuul.Revanche.register(CHANNEL, 43); // his statue asks (43, 44)
         dev.behemothmoon.heritage.Pouvoirs.register(CHANNEL, 23); // v2.37.0 - the heritages' gestures
+        dev.behemothmoon.heritage.Poignet.register(CHANNEL, 24); // v2.38.0 - the bracelet at the wrist
         dev.behemothmoon.val.Causerie.register(CHANNEL, 17); // v2.35.0 - the elders' words (17, 18)
         CHANNEL.registerMessage(16, ValSpell.class, ValSpell::encode, ValSpell::decode, ValSpell::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(14, ValGestureFx.class, ValGestureFx::encode, ValGestureFx::decode, ValGestureFx::handle,

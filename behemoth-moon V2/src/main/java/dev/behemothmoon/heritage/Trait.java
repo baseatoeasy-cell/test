@@ -33,16 +33,19 @@ import java.util.Set;
  * crescent of fire, an arrow of the Bow of the Three Stars (it turns towards its prey, five degrees a tick at most).
  */
 public final class Trait extends Projectile {
-    public static final int MARTEAU = 0, CROISSANT = 1, FLECHE = 2;
+    public static final int MARTEAU = 0, CROISSANT = 1, FLECHE = 2, GRANDE = 3;
     private static final EntityDataAccessor<Byte> SORTE = SynchedEntityData.defineId(Trait.class, EntityDataSerializers.BYTE);
     private static final EntityDataAccessor<Boolean> REVIENT = SynchedEntityData.defineId(Trait.class, EntityDataSerializers.BOOLEAN);
-    private static final double VITE = 1.5, FLECHE_VITE = 2.1;
+    private static final double VITE = 1.5, FLECHE_VITE = 2.6;
+    /** How far the great arrow goes before it opens (blocks). */
+    private static final double OUVRE = 7;
 
     private final Set<Integer> touches = new HashSet<>();
     private float coup;
     private boolean feu;
     private Vec3 depart = Vec3.ZERO;
     private Entity proie;
+    private net.minecraft.world.item.ItemStack munition = net.minecraft.world.item.ItemStack.EMPTY;
 
     public Trait(EntityType<? extends Trait> t, Level l) {
         super(t, l);
@@ -74,12 +77,46 @@ public final class Trait extends Projectile {
         p.level().addFreshEntity(t);
     }
 
-    static void fleche(ServerPlayer p, Vec3 at, Vec3 dir, LivingEntity prey, float damage, boolean fire) {
-        Trait t = neuf(p, FLECHE, at, dir, FLECHE_VITE);
+    /** v2.38.0 - the bow's great arrow: the three are in it. */
+    static void grande(ServerPlayer p, Vec3 at, Vec3 dir, LivingEntity prey, float damage, boolean fire, float power, net.minecraft.world.item.ItemStack ammo) {
+        Trait t = neuf(p, GRANDE, at, dir, FLECHE_VITE * (0.55 + 0.45 * power));
         t.proie = prey;
         t.coup = damage;
         t.feu = fire;
+        t.munition = ammo;
         p.level().addFreshEntity(t);
+    }
+
+    /** It opens: three arrows, one in the middle, two that spread and bend back to the prey. */
+    private void ouvrir(ServerPlayer p) {
+        Vec3 v = getDeltaMovement().normalize(), at = position().add(0, 0.3, 0);
+        for (int i = -1; i <= 1; i++) {
+            Trait t = neuf(p, FLECHE, at, v.yRot((float) Math.toRadians(-13 * i)).add(0, i == 0 ? 0.02 : 0.05, 0), FLECHE_VITE);
+            t.proie = proie;
+            t.coup = coup;
+            t.feu = feu;
+            t.munition = munition;
+            t.depart = depart;
+            level().addFreshEntity(t);
+        }
+        level().playSound(null, at.x, at.y, at.z, SoundEvents.AMETHYST_CLUSTER_BREAK, SoundSource.PLAYERS, 1.6F, 0.6F);
+        level().playSound(null, at.x, at.y, at.z, SoundEvents.FIREWORK_ROCKET_BLAST, SoundSource.PLAYERS, 0.8F, 0.7F);
+        Pouvoirs.montrer(p, Pouvoirs.OUVRE, net.minecraft.world.InteractionHand.MAIN_HAND, java.util.List.of(), java.util.List.of(at, v));
+        discard();
+    }
+
+    /** What the arrow carried goes into the wound. */
+    private void munition(ServerPlayer p, LivingEntity x) {
+        for (var e : net.minecraft.world.item.alchemy.PotionUtils.getMobEffects(munition)) {
+            if (e.getEffect().isInstantenous()) {
+                e.getEffect().applyInstantenousEffect(this, p, x, e.getAmplifier(), 1.0);
+            } else {
+                x.addEffect(new net.minecraft.world.effect.MobEffectInstance(e.getEffect(), Math.max(1, munition.is(net.minecraft.world.item.Items.TIPPED_ARROW) ? e.getDuration() / 8 : e.getDuration()), e.getAmplifier()), p);
+            }
+        }
+        if (munition.is(net.minecraft.world.item.Items.SPECTRAL_ARROW)) {
+            x.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.GLOWING, 200), p);
+        }
     }
 
     public int sorte() {
@@ -166,7 +203,7 @@ public final class Trait extends Projectile {
     private void impact(ServerPlayer p, Vec3 at) {
         level().playSound(null, at.x, at.y, at.z, Pouvoirs.or("creature.korvath.choc", SoundEvents.ANVIL_LAND), SoundSource.PLAYERS, 1.0F, 1.1F);
         ((ServerLevel) level()).sendParticles(ParticleTypes.LAVA, at.x, at.y + 0.4, at.z, 8, 0.2, 0.2, 0.2, 0);
-        Pouvoirs.montrer(p, Pouvoirs.CHOC, net.minecraft.world.InteractionHand.MAIN_HAND, java.util.List.of(22), java.util.List.of(at));
+        Pouvoirs.montrer(p, Pouvoirs.CHOC, net.minecraft.world.InteractionHand.MAIN_HAND, java.util.List.of(26), java.util.List.of(at));
     }
 
     /** The first thing on this tick's way: a wall, or someone who may be struck. */
@@ -184,7 +221,7 @@ public final class Trait extends Projectile {
         Vec3 a = position().add(0, 0.3, 0), b = a.add(getDeltaMovement());
         BlockHitResult wall = level().clip(new ClipContext(a, b, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this));
         boolean hit = false;
-        for (LivingEntity x : level().getEntitiesOfClass(LivingEntity.class, new AABB(a, wall.getType() == HitResult.Type.MISS ? b : wall.getLocation()).inflate(0.45, 1.1, 0.45), x -> !touches.contains(x.getId()) && Pouvoirs.victime(p, x))) {
+        for (LivingEntity x : level().getEntitiesOfClass(LivingEntity.class, new AABB(a, wall.getType() == HitResult.Type.MISS ? b : wall.getLocation()).inflate(0.8, 1.5, 0.8), x -> !touches.contains(x.getId()) && Pouvoirs.victime(p, x))) {
             touches.add(x.getId());
             if (Pouvoirs.frapper(p, x, damageSources().thrown(this, p), coup, 0.35)) {
                 hit = true;
@@ -194,14 +231,19 @@ public final class Trait extends Projectile {
         if (hit) {
             Pouvoirs.riposte(p);
         }
-        if (wall.getType() != HitResult.Type.MISS || tickCount >= 12) {
+        if (wall.getType() != HitResult.Type.MISS || tickCount >= 18) {
             ((ServerLevel) level()).sendParticles(ParticleTypes.FLAME, a.x, a.y, a.z, 16, 0.2, 0.7, 0.2, 0.04);
             discard();
         }
     }
 
     private void flecheVole(ServerPlayer p) {
-        if (tickCount > 36) {
+        boolean great = sorte() == GRANDE;
+        if (great && position().add(0, 0.3, 0).distanceTo(depart) >= OUVRE) {
+            ouvrir(p);
+            return;
+        }
+        if (tickCount > 40) {
             discard();
             return;
         }
@@ -209,18 +251,20 @@ public final class Trait extends Projectile {
             // where the prey will be in a moment; it never turns back
             Vec3 aim = new Vec3(proie.getX(), proie.getY(0.55), proie.getZ()).add(proie.getDeltaMovement().scale(Math.min(4, distanceTo(proie) / FLECHE_VITE)));
             Vec3 v = getDeltaMovement().normalize(), w = aim.subtract(position().add(0, 0.3, 0)).normalize();
-            double a = Math.acos(Mth.clamp(v.dot(w), -1, 1)), max = Math.toRadians(5);
+            double a = Math.acos(Mth.clamp(v.dot(w), -1, 1)), max = Math.toRadians(great ? 2 : 9);
             if (a > 1.0E-3 && a < Math.PI * 0.6) {
                 double k = Math.min(1, max / a), s = Math.sin(a);
                 Vec3 n = v.scale(Math.sin((1 - k) * a) / s).add(w.scale(Math.sin(k * a) / s));
-                setDeltaMovement(n.normalize().scale(FLECHE_VITE));
+                setDeltaMovement(n.normalize().scale(getDeltaMovement().length()));
             }
         }
         HitResult hit = heurt(p);
         if (hit instanceof EntityHitResult e && e.getEntity() instanceof LivingEntity x) {
-            Pouvoirs.frapper(p, x, damageSources().thrown(this, p), coup, 0);
-            if (feu) {
-                Pouvoirs.bruler(x, 5);
+            if (Pouvoirs.frapper(p, x, damageSources().thrown(this, p), great ? coup * 3 : coup, 0)) {
+                munition(p, x);
+                if (feu) {
+                    Pouvoirs.bruler(x, 5);
+                }
             }
         }
         if (hit != null) {

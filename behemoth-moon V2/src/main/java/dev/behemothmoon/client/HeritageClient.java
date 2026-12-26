@@ -95,8 +95,13 @@ public final class HeritageClient {
             case Pouvoirs.LIEN -> {
                 LIENS.removeIf(l -> l.cible == m.ids().get(0));
                 LIENS.add(new Lien(m.who(), m.ids().get(0), m.since(), m.since() + m.ids().get(1)));
+                if (mc.level.getEntity(m.ids().get(0)) instanceof LivingEntity prey) {
+                    dev.behemothmoon.client.fx.YsmeraMagic.enchainer(prey, m.since());
+                }
             }
+            case Pouvoirs.SERRER -> dev.behemothmoon.client.fx.YsmeraMagic.serrer(m.ids().get(0), m.since());
             case Pouvoirs.RUPTURE -> {
+                dev.behemothmoon.client.fx.YsmeraMagic.liberer(m.ids().get(0), m.since());
                 LIENS.removeIf(l -> l.cible == m.ids().get(0));
                 Entity e = mc.level.getEntity(m.ids().get(0));
                 if (e != null) {
@@ -114,6 +119,10 @@ public final class HeritageClient {
             default -> {
                 if (k == Pouvoirs.MARQUE) {
                     ECLATS.removeIf(e -> e.kind == Pouvoirs.MARQUE && e.who == m.who());
+                }
+                if (k == Pouvoirs.OUVRE) {
+                    ECLATS.add(new Eclat(k, m.who(), m.since(), m.at().get(0), 0));
+                    return;
                 }
                 if (m.at().isEmpty()) {
                     ECLATS.add(new Eclat(k, m.who(), m.since(), null, 0));
@@ -165,13 +174,44 @@ public final class HeritageClient {
 
     // ------------------------------------------------------------------ the pen
 
-    private static final ResourceLocation BLANC = new ResourceLocation("textures/misc/white.png");
-    private static final int VIOLET = 0xB060FF, LILAS = 0xE4C8FF, OR = 0xFFC95A, LAITON = 0xE8A33C, FEU = 0xFF7A1E, BRAISE = 0xFFD27A, SANG = 0xE01A24, RUBIS = 0xFF3A4C, ROSE = 0xFFB4A8, NOIR = 0x12060C;
+    static final ResourceLocation BLANC = new ResourceLocation("textures/misc/white.png");
+    static final int VIOLET = 0xB060FF, LILAS = 0xE4C8FF, OR = 0xFFC95A, LAITON = 0xE8A33C, FEU = 0xFF7A1E, BRAISE = 0xFFD27A, SANG = 0xE01A24, RUBIS = 0xFF3A4C, ROSE = 0xFFB4A8, NOIR = 0x12060C;
 
     static final class Encre {
         final VertexConsumer v;
         final Matrix4f m;
         final Vec3 cam;
+        /** The tongues of fire that go with the light (drawn after it, with their own texture). */
+        final List<Flammes.Langue> feux = new ArrayList<>();
+        /** Under a shader pack, what is dark is drawn apart, as a solid thing: light alone cannot be black. */
+        private final List<Object[]> noirs = new ArrayList<>();
+        private final boolean ombrages = BehemoonSky.shaders();
+
+        private static boolean sombre(int c) {
+            return (c >> 16 & 255) < 0x30 && (c >> 8 & 255) < 0x30 && (c & 255) < 0x30;
+        }
+
+        /** After the light: the dark, then the fire. */
+        void finir(MultiBufferSource buffers, Matrix4f m, Vec3 eye, double now) {
+            if (!noirs.isEmpty()) {
+                VertexConsumer b = buffers.getBuffer(RenderType.entityTranslucent(BLANC, false));
+                for (Object[] q : noirs) {
+                    for (int i = 0; i < 4; i++) {
+                        Vec3 p = (Vec3) q[i];
+                        int c = (int) q[i < 2 ? 4 : 6];
+                        b.vertex(m, (float) (p.x - eye.x), (float) (p.y - eye.y), (float) (p.z - eye.z)).color(c >> 16 & 255, c >> 8 & 255, c & 255, (int) (255 * Mth.clamp((double) q[i < 2 ? 5 : 7], 0, 1)))
+                                .uv(0.5F, 0.5F).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(LightTexture.FULL_BRIGHT).normal(0, 1, 0).endVertex();
+                    }
+                }
+            }
+            Flammes.dessiner(feux, buffers, m, eye, now);
+        }
+
+        void langue(Vec3 pied, Vec3 haut, double w, double h, int feu, double pas, double k) {
+            if (k > 0.02 && h > 0.02) {
+                feux.add(new Flammes.Langue(pied, haut, w, h, feu, pas, k));
+            }
+        }
 
         Encre(VertexConsumer v, Matrix4f m, Vec3 cam) {
             this.v = v;
@@ -187,6 +227,10 @@ public final class HeritageClient {
         /** A sheet: a and b with the first colour, c and d with the second. */
         void nappe(Vec3 a, Vec3 b, Vec3 c, Vec3 d, int c1, double a1, int c2, double a2) {
             traits++;
+            if (ombrages && (sombre(c1) || sombre(c2))) {
+                noirs.add(new Object[]{a, b, c, d, c1, a1, c2, a2});
+                return;
+            }
             point(a, c1, a1);
             point(b, c1, a1);
             point(c, c2, a2);
@@ -221,19 +265,37 @@ public final class HeritageClient {
             }
         }
 
+        /** The same arc as a ribbon laid across its plane: what one sees of a cut from behind the blade. */
+        void ruban(Vec3 o, Vec3 x, Vec3 y, double r, double a0, double a1, double w, int c0, double k0, int c1, double k1) {
+            Vec3 side = x.cross(y).normalize();
+            int n = Math.max(8, (int) (Math.abs(a1 - a0) * 9));
+            Vec3 p = null, q = null, m = null;
+            for (int i = 0; i <= n; i++) {
+                double f = (double) i / n, a = a0 + (a1 - a0) * f, e = Math.sin(Math.PI * Math.pow(f, 1.6)) * w;
+                Vec3 c = o.add(x.scale(Math.cos(a) * r)).add(y.scale(Math.sin(a) * r)), b = c.subtract(side.scale(e)), d = c.add(side.scale(e));
+                if (p != null) {
+                    nappe(m, c, b, p, c1, k1 * f, c0, k0 * f);
+                    nappe(m, c, d, q, c1, k1 * f, c0, k0 * f);
+                }
+                p = b;
+                q = d;
+                m = c;
+            }
+        }
+
         void anneau(Vec3 o, Vec3 x, Vec3 y, double r, double w, int c, double k) {
             arc(o, x, y, r + w * 0.5, 0, Math.PI * 2, w, c, k, c, k, false);
         }
     }
 
-    private static final Vec3 X = new Vec3(1, 0, 0), Y = new Vec3(0, 1, 0), Z = new Vec3(0, 0, 1);
+    static final Vec3 X = new Vec3(1, 0, 0), Y = new Vec3(0, 1, 0), Z = new Vec3(0, 0, 1);
 
-    private static double doux(double a, double b, double t) {
+    static double doux(double a, double b, double t) {
         double u = Mth.clamp((t - a) / (b - a), 0, 1);
         return u * u * (3 - 2 * u);
     }
 
-    private static double fenetre(double t, double a, double b, double c, double d) {
+    static double fenetre(double t, double a, double b, double c, double d) {
         return doux(a, b, t) * (1 - doux(c, d, t));
     }
 
@@ -276,10 +338,50 @@ public final class HeritageClient {
             eclat(g, x, now - x.since, mc.level.getEntity(x.who), partial);
         }
         buffers.endBatch(type);
+        g.finir(buffers, e.getPoseStack().last().pose(), e.getCamera().getPosition(), now);
+        buffers.endBatch();
+    }
+
+    /** The dragon's fire itself: billows thrown along the look, tick after tick. */
+    @SubscribeEvent
+    public static void cracher(net.minecraftforge.event.TickEvent.ClientTickEvent e) {
+        Minecraft mc = Minecraft.getInstance();
+        if (e.phase != net.minecraftforge.event.TickEvent.Phase.END || mc.level == null || mc.isPaused()) {
+            return;
+        }
+        var rnd = mc.level.random;
+        for (Map.Entry<Integer, Vu> x : GESTES.entrySet()) {
+            Vu v = x.getValue();
+            double t = mc.level.getGameTime() - v.since;
+            if (v.geste != Pouvoirs.Geste.SOUFFLE || v.fini > 0 || t < 6 || t > Pouvoirs.SOUFFLER || !(mc.level.getEntity(x.getKey()) instanceof LivingEntity who)) {
+                continue;
+            }
+            Repere r = repere(who, v.off, 1);
+            Vec3 from = r.main.add(r.f.scale(premiere(who) ? 1.0 : 0.45)), to = r.eye.add(r.f.scale(Pouvoirs.SOUFFLE_LOIN)), d = to.subtract(from).normalize();
+            for (int i = 0; i < 13; i++) {
+                double k = 1.25 + rnd.nextDouble() * 0.25, w = 0.16;
+                Vec3 p = from.add(d.scale(rnd.nextDouble() * 1.3));
+                mc.level.addParticle(dev.behemothmoon.registry.ModParticles.BRASIER.get(), true, p.x, p.y, p.z, d.x * k + rnd.nextGaussian() * w, d.y * k + rnd.nextGaussian() * w, d.z * k + rnd.nextGaussian() * w);
+            }
+            for (int i = 0; i < 5; i++) {
+                Vec3 p = from.add(d.scale(rnd.nextDouble() * 9));
+                mc.level.addParticle(dev.behemothmoon.registry.ModParticles.BRAISE.get(), p.x, p.y, p.z, d.x * 0.7 + rnd.nextGaussian() * 0.12, d.y * 0.7 + 0.06 + rnd.nextGaussian() * 0.12, d.z * 0.7 + rnd.nextGaussian() * 0.12);
+            }
+            if (rnd.nextInt(3) == 0) {
+                Vec3 p = from.add(d.scale(5 + rnd.nextDouble() * 10));
+                mc.level.addParticle(ParticleTypes.LARGE_SMOKE, p.x, p.y + 0.6, p.z, d.x * 0.1, 0.06, d.z * 0.1);
+            }
+        }
     }
 
     /** The eye, the look, its side and its up; and where the hand of the gesture is. */
     private record Repere(Vec3 eye, Vec3 f, Vec3 s, Vec3 u, Vec3 main) {
+    }
+
+    /** Is this the player seeing his own gesture through his own eyes? */
+    static boolean premiere(LivingEntity e) {
+        Minecraft mc = Minecraft.getInstance();
+        return e == mc.player && mc.options.getCameraType().isFirstPerson();
     }
 
     private static Repere repere(LivingEntity e, boolean off, float partial) {
@@ -303,6 +405,7 @@ public final class HeritageClient {
                         Vec3 o = r.eye.add(r.u.scale(-0.35)).add(r.s.scale(j * 0.34 + 0.12)).add(r.f.scale(0.25));
                         g.arc(o, r.f, r.u, 2.5 - 0.12 * Math.abs(j), head - 1.5, head, 0.26, VIOLET, 0, LILAS, 0.95 * k, true);
                         g.arc(o, r.f, r.u, 2.56 - 0.12 * Math.abs(j), head - 1.1, head, 0.05, LILAS, k, 0xFFFFFF, k, true);
+                        g.ruban(o, r.f, r.u, 2.5 - 0.12 * Math.abs(j), head - 1.5, head, 0.13, VIOLET, 0.15 * k, 0xF6E9FF, k);
                     }
                 }
             }
@@ -312,6 +415,8 @@ public final class HeritageClient {
                     Vec3 o = r.eye.add(r.u.scale(-0.3));
                     g.arc(o, r.f, r.u, 2.9, head, head + 1.7, 0.75, SANG, 0, FEU, 0.85 * k, true);
                     g.arc(o, r.f, r.u, 3.0, head, head + 1.3, 0.12, BRAISE, k, 0xFFF3D0, k, true);
+                    g.ruban(o, r.f, r.u, 2.9, head + 1.7, head, 0.24, SANG, 0.1 * k, FEU, 0.85 * k);
+                    g.ruban(o, r.f, r.u, 2.95, head + 1.3, head, 0.07, BRAISE, 0.6 * k, 0xFFF3D0, k);
                 }
             }
             case APPEL -> {
@@ -331,7 +436,7 @@ public final class HeritageClient {
             }
             case RAYON -> rayon(g, e, v, r, body, t, now, partial);
             case ECLAIRS -> {
-                sceau(g, r.main.add(r.f.scale(0.25)), r.s, r.u, 0.5 * doux(0, 8, t), now, fenetre(t, 0, 6, 18, 24));
+                sceau(g, r.main.add(r.f.scale(premiere(e) ? 0.9 : 0.25)), r.s, r.u, (premiere(e) ? 0.24 : 0.5) * doux(0, 8, t), now, fenetre(t, 0, 6, 18, 24));
             }
             case ENTRAVE -> {
                 double k = fenetre(t, 0, 5, 12, 20);
@@ -350,7 +455,7 @@ public final class HeritageClient {
     }
 
     /** The sun drawn on the air: two rings, eight rays, a ruby in the middle. */
-    private static void sceau(Encre g, Vec3 o, Vec3 x, Vec3 y, double r, double now, double k) {
+    static void sceau(Encre g, Vec3 o, Vec3 x, Vec3 y, double r, double now, double k) {
         if (k <= 0.01 || r <= 0.02) {
             return;
         }
@@ -366,12 +471,13 @@ public final class HeritageClient {
     }
 
     private static void rayon(Encre g, LivingEntity e, Vu v, Repere r, Vec3 body, double t, double now, float partial) {
-        Vec3 from = r.main.add(r.f.scale(0.25)).add(0, 0.12, 0);
+        boolean own = premiere(e); // (seen by the reader himself, the seal is small and a little further)
+        Vec3 from = r.main.add(r.f.scale(own ? 0.9 : 0.25)).add(0, 0.12, 0);
         double open = fenetre(t, 0, 9, 31, 36);
-        sceau(g, from, r.s, r.u, 0.42 * open, now, open);
+        sceau(g, from, r.s, r.u, (own ? 0.20 : 0.42) * open, now, open);
         // the sphere round the reader
         double dome = 0.32 * fenetre(t, 2, 9, 29, 35);
-        for (int i = 0; i < 6; i++) {
+        for (int i = 0; i < 6 && !own; i++) {
             double a = i * Math.PI / 6 + now * 0.02;
             g.anneau(body, new Vec3(Math.cos(a), 0, Math.sin(a)), Y, 1.25, 0.03, i % 2 == 0 ? OR : RUBIS, dome);
         }
@@ -412,84 +518,90 @@ public final class HeritageClient {
         sceau(g, to.subtract(d.scale(0.1)), s, u, 0.55 * beat, -now, k);
     }
 
+    /** v2.38.0 - the breath: tongues that rush along it, a white heart, and the billows of cracher(). */
     private static void souffle(Encre g, LivingEntity e, Vu v, Repere r, double t, double now) {
-        double end = v.fini > 0 ? 1 - doux(0, 5, now - v.fini) : 1, op = doux(6.5, 9, t) * end;
-        Vec3 from = r.main.add(r.f.scale(0.35));
-        double charge = fenetre(t, 1, 6, 8, 12);
-        if (charge > 0) {
-            g.anneau(from, r.s, r.u, 0.18, 0.10, FEU, charge);
-            g.anneau(from, r.s, r.u, 0.07, 0.10, 0xFFF0B0, charge);
+        double end = v.fini > 0 ? 1 - doux(0, 5, now - v.fini) : 1, op = doux(5.5, 8, t) * end;
+        boolean own = premiere(e);
+        Vec3 from = r.main.add(r.f.scale(own ? 0.75 : 0.35));
+        double charge = fenetre(t, 0, 5, 7, 10);
+        for (int i = 0; i < 9 && charge > 0; i++) { // (the fire is drawn in first)
+            double a = i * 2.4 + now * 0.5, d = 0.9 * (1 - (t * 0.16 + i * 0.11) % 1);
+            Vec3 n = r.s.scale(Math.cos(a) * d).add(r.u.scale(Math.sin(a) * d));
+            g.langue(from.add(n), n.scale(-1).add(r.f.scale(0.05)), 0.16, 0.30, Flammes.FEU, i * 1.3, charge);
         }
         if (op <= 0.01) {
             return;
         }
-        double far = 10 * doux(7, 14, t);
-        Vec3 to = r.eye.add(r.f.scale(10));
+        double far = Pouvoirs.SOUFFLE_LOIN * doux(6, 15, t);
+        Vec3 to = r.eye.add(r.f.scale(Pouvoirs.SOUFFLE_LOIN));
         var hit = e.level().clip(new ClipContext(r.eye, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, e));
-        double wall = hit.getType() == HitResult.Type.MISS ? 10 : Math.max(1, r.eye.distanceTo(hit.getLocation()));
-        double len = Math.min(far, wall);
+        boolean stopped = hit.getType() != HitResult.Type.MISS;
+        double wall = stopped ? Math.max(1, r.eye.distanceTo(hit.getLocation())) : Pouvoirs.SOUFFLE_LOIN, len = Math.min(far, wall);
         Vec3 d = to.subtract(from).normalize(), s = new Vec3(-d.z, 0, d.x);
         s = s.lengthSqr() < 1.0E-4 ? X : s.normalize();
         Vec3 u = s.cross(d);
-        for (int j = 0; j < 14; j++) {
-            int c = j % 3 == 0 ? 0xFFE08A : j % 3 == 1 ? FEU : SANG;
-            double w = j % 3 == 0 ? 0.45 : j % 3 == 1 ? 0.8 : 1.0;
-            Vec3 a = null, b = null;
-            for (int i = 0; i <= 16; i++) {
-                double f = i / 16.0, x = len * f, ray = (0.10 + 0.235 * x) * w * (1 + 0.16 * Math.sin(x * 2.1 - now * 1.3 + j)), an = j * 2.4 + x * 0.55 + now * 0.22;
-                Vec3 n = s.scale(Math.cos(an)).add(u.scale(Math.sin(an))), m = s.scale(Math.cos(an + 0.75)).add(u.scale(Math.sin(an + 0.75)));
-                Vec3 o = from.add(d.scale(x)), p = o.add(n.scale(ray)), q = o.add(m.scale(ray * 0.86));
-                double k = op * (j % 3 == 0 ? 0.62 : 0.40) * (1 - 0.65 * f * f);
-                if (a != null) {
-                    g.nappe(a, b, q, p, c, k, c, k * 0.8);
-                }
-                a = p;
-                b = q;
-            }
+        // the white heart of the jet
+        g.bande(from, from.add(d.scale(len * 0.45)), 0.05, 0.16, 0xFFF6D0, 0.95 * op);
+        g.bande(from, from.add(d.scale(len * 0.7)), 0.10, 0.34, 0xFFC23A, 0.55 * op);
+        // the tongues, one behind the other, wider as they go
+        for (int j = 0; j < 30; j++) {
+            double x = (j * 0.61 + now * 1.15) % Math.max(1, len), ray = 0.04 + 0.13 * x, a = j * 2.4 + now * 0.13;
+            Vec3 at = from.add(d.scale(x)).add(s.scale(Math.cos(a) * ray)).add(u.scale(Math.sin(a) * ray));
+            double h = Math.min(1.0 + 0.16 * x, len - x + 0.6);
+            g.langue(at, d.add(s.scale(Math.cos(a) * 0.12)).add(u.scale(Math.sin(a) * 0.12 + 0.05)), 0.30 + 0.17 * x, h, Flammes.FEU, j * 1.7, op * (own && x < 1.2 ? 0.55 : 1));
         }
-        if (wall < 9.9 && far >= wall) {
-            Vec3 at = hit.getLocation().subtract(d.scale(0.1));
-            for (int i = 0; i < 10; i++) {
-                double a = i * 0.628 + now * 0.1;
+        // round the jaw
+        for (int j = 0; j < 7; j++) {
+            double a = j * 0.9 + now * 0.35;
+            Vec3 n = s.scale(Math.cos(a)).add(u.scale(Math.sin(a)));
+            g.langue(from.add(n.scale(0.08)), d.add(n.scale(0.7)), 0.22, own ? 0.35 : 0.62, Flammes.FEU, j * 2.1, op * (own ? 0.7 : 1));
+        }
+        if (stopped && far >= wall) { // the wall it licks
+            Vec3 at = hit.getLocation().subtract(d.scale(0.12));
+            for (int i = 0; i < 12; i++) {
+                double a = i * 0.5236 + now * 0.05, ray = 0.35 + 0.3 * Math.sin(i * 5);
                 Vec3 n = s.scale(Math.cos(a)).add(u.scale(Math.sin(a)));
-                g.bande(at, at.add(n.scale(1.0 + 0.5 * Math.sin(now * 0.9 + i * 5))), 0.28, 0.02, i % 2 == 0 ? FEU : SANG, 0.6 * op);
+                g.langue(at.add(n.scale(ray)), n.add(Y.scale(0.5)), 0.9, 1.4 + 0.5 * Math.sin(now * 0.7 + i * 5), Flammes.FEU, i * 1.9, op);
             }
         }
     }
 
     /** The black heart's shield: a wall of dark plates before him, their cracks red. */
     private static void coeur(Encre g, LivingEntity e, double t, double fini, double now, float partial) {
-        double k = doux(0, 4, t) * (1 - doux(36, 40, t)) * (fini > 0 ? 1 - doux(0, 4, fini) : 1);
+        double k = doux(0, 4, t) * (1 - doux(Pouvoirs.Geste.BOUCLIER.duree - 4, Pouvoirs.Geste.BOUCLIER.duree, t)) * (fini > 0 ? 1 - doux(0, 4, fini) : 1);
         if (k <= 0.01) {
             return;
         }
         double yaw = Math.toRadians(e.getViewYRot(partial)), pulse = 0.5 + 0.5 * Math.pow(Math.sin(now * Math.PI / 20), 8);
         Vec3 o = e.getPosition(partial);
-        int nx = 10, ny = 5;
+        double own = premiere(e) ? 0.45 : 1; // (one must see through one's own shield)
+        int nx = 16, ny = 5;
         for (int i = 0; i < nx; i++) {
             for (int j = 0; j < ny; j++) {
-                double born = doux(0, 1, k * 1.8 - Math.abs(i - 4.5) * 0.14);
+                double born = doux(0, 1, k * 1.8 - Math.abs(i - 7.5) * 0.09);
                 if (born <= 0) {
                     continue;
                 }
-                double a0 = yaw + Math.toRadians(-60 + 120.0 * i / nx), a1 = yaw + Math.toRadians(-60 + 120.0 * (i + 1) / nx), y0 = 0.05 + 2.1 * j / ny, y1 = 0.05 + 2.1 * (j + 1) / ny;
+                double a0 = yaw + Math.toRadians(-100 + 200.0 * i / nx), a1 = yaw + Math.toRadians(-100 + 200.0 * (i + 1) / nx), y0 = 0.05 + 2.1 * j / ny, y1 = 0.05 + 2.1 * (j + 1) / ny;
                 double r = 1.45 + 0.10 * Math.sin(Math.PI * (j + 0.5) / ny), in = 0.02;
                 Vec3 p = new Vec3(-Math.sin(a0 + in) * r, y0 + in, Math.cos(a0 + in) * r), q = new Vec3(-Math.sin(a1 - in) * r, y0 + in, Math.cos(a1 - in) * r);
                 Vec3 h = new Vec3(0, (y1 - y0 - 2 * in) * born, 0), pp = o.add(p), qq = o.add(q);
-                g.nappe(pp, qq, qq.add(h), pp.add(h), NOIR, 0.42 * k, 0x2A0610, 0.34 * k);
+                g.nappe(pp, qq, qq.add(h), pp.add(h), NOIR, 0.55 * k * own, 0x2A0610, 0.45 * k * own);
                 // its red edge, and a crack across one plate in three
                 g.nappe(pp, qq, qq.add(0, 0.03, 0), pp.add(0, 0.03, 0), SANG, (0.55 + 0.4 * pulse) * k, SANG, (0.55 + 0.4 * pulse) * k);
-                g.nappe(pp, pp.add(h), pp.add(h).lerp(qq.add(h), 0.10), pp.lerp(qq, 0.10), SANG, (0.4 + 0.4 * pulse) * k, SANG, 0);
+                g.nappe(pp, pp.add(h), pp.add(h).lerp(qq.add(h), 0.10), pp.lerp(qq, 0.10), SANG, (0.4 + 0.4 * pulse) * k * own, SANG, 0);
                 if ((i * 7 + j * 3) % 3 == 0) {
-                    Vec3 m = pp.lerp(qq.add(h), 0.5);
-                    g.bande(pp.lerp(qq, 0.2), m, 0.012, 0.03, RUBIS, (0.6 + 0.4 * pulse) * k);
-                    g.bande(m, qq.add(h).lerp(pp.add(h), 0.35), 0.03, 0.008, RUBIS, (0.6 + 0.4 * pulse) * k);
+                    // (a crack drawn on the plate itself)
+                    Vec3 across = qq.subtract(pp).normalize(), a = pp.lerp(qq, 0.25), m = pp.lerp(qq.add(h), 0.5).add(across.scale(0.04)), b = qq.add(h).lerp(pp.add(h), 0.35);
+                    double c = (0.6 + 0.4 * pulse) * k * (own < 1 ? 0.7 : 1);
+                    g.nappe(a.subtract(across.scale(0.006)), a.add(across.scale(0.006)), m.add(across.scale(0.018)), m.subtract(across.scale(0.018)), RUBIS, c, RUBIS, c);
+                    g.nappe(m.subtract(across.scale(0.018)), m.add(across.scale(0.018)), b.add(across.scale(0.004)), b.subtract(across.scale(0.004)), RUBIS, c, RUBIS, c);
                 }
             }
         }
     }
 
-    private static void croissantDeLune(Encre g, Vec3 o, Vec3 x, Vec3 y, double r, double k, double now) {
+    static void croissantDeLune(Encre g, Vec3 o, Vec3 x, Vec3 y, double r, double k, double now) {
         if (k <= 0.01) {
             return;
         }
@@ -515,7 +627,7 @@ public final class HeritageClient {
     /** Links of gold from the wrist to the prey, turning about a loose line, and two rings that close on it. */
     private static void chaine(Encre g, LivingEntity a, LivingEntity b, double t, double left, float partial, double now) {
         double k = doux(0, 3, t) * doux(0, 4, left + 4);
-        Vec3 from = repere(a, a.getOffhandItem().is(Heritages.objet("ysmera_bracelet")), partial).main, to = b.getPosition(partial).add(0, b.getBbHeight() * 0.55, 0);
+        Vec3 from = repere(a, !a.getMainHandItem().is(Heritages.objet("ysmera_bracelet")), partial).main, to = b.getPosition(partial).add(0, b.getBbHeight() * 0.55, 0);
         Vec3 d = to.subtract(from);
         double len = d.length(), reach = doux(0, 5, t);
         if (len > 0.3) {
@@ -534,40 +646,66 @@ public final class HeritageClient {
                 p = q;
             }
         }
-        if (reach > 0.95) {
-            double wide = Math.max(0.45, b.getBbWidth() * 0.75), close = 1 + 0.8 * (1 - doux(4, 9, t));
-            for (int j = 0; j < 2; j++) {
-                Vec3 o = b.getPosition(partial).add(0, b.getBbHeight() * (0.38 + 0.28 * j), 0);
-                double an = now * (j == 0 ? 0.06 : -0.05);
-                Vec3 x = new Vec3(Math.cos(an), 0.16, Math.sin(an)), z = new Vec3(-Math.sin(an), 0.08, Math.cos(an));
-                Vec3 p = null;
-                for (int i = 0; i <= 22; i++) {
-                    double c = i * Math.PI * 2 / 22;
-                    Vec3 q = o.add(x.scale(Math.cos(c) * wide * close)).add(z.scale(Math.sin(c) * wide * close));
-                    if (p != null) {
-                        maillon(g, p, q, i % 2 == 0, k);
-                    }
-                    p = q;
-                }
+        // (what closes round the prey is Ysmera's own coil: fx/YsmeraMagic.enchainer. A shader pack does not let her magic through:
+        //  there it is drawn here, link by link)
+        if (BehemoonSky.shaders()) {
+            entraves(g, b, t, partial, k, now);
+        }
+    }
+
+    /** Ysmera's binding in plain light: six anchors, their chains, the coil round the prey, the seals under it. */
+    private static void entraves(Encre g, LivingEntity b, double t, float partial, double k, double now) {
+        double wide = Mth.clamp(b.getBbWidth() / 0.75, 0.8, 5), high = Mth.clamp(b.getBbHeight() / 1.9, 0.7, 4), grow = doux(0, 6, t), far = wide > 1 ? 0.5 + 0.5 * wide : wide;
+        Vec3 p = b.getPosition(partial);
+        sceau(g, p.add(0, 0.06, 0), X, Z, 1.25 * far * grow, now, 0.9 * k);
+        for (int j = 0; j < 6; j++) {
+            double a = j * Math.PI / 3 + 0.271 + b.getId() % 7 * 0.745;
+            Vec3 e = new Vec3(Math.sin(a), 0, Math.cos(a)), ground = p.add(e.scale((2.03 + 0.33 * (j % 2)) * far)).add(0, 0.05, 0), anchor = j % 2 == 0 ? ground : ground.add(0, 2.9 * high, 0), dest = p.add(e.scale(0.2 * wide)).add(0, (1.337 - 0.212 * (j % 3)) * high, 0);
+            if (j % 2 == 0) {
+                sceau(g, ground, X, Z, 0.34 * grow, -now, 0.9 * k);
+            } else {
+                g.anneau(anchor, X, Y, 0.10, 0.05, BRAISE, k);
+                g.anneau(anchor, Z, Y, 0.10, 0.05, BRAISE, k);
             }
+            int n = (int) Mth.clamp(anchor.distanceTo(dest) / 0.2, 4, 60);
+            Vec3 was = anchor;
+            for (int i = 1; i <= n * grow; i++) {
+                double f = (double) i / n;
+                Vec3 q = anchor.lerp(dest, f).add(0, -0.10 * Math.sin(Math.PI * f), 0);
+                maillon(g, was, q, i % 2 == 0, k, 1.5, SANG, FEU);
+                was = q;
+            }
+        }
+        Vec3 was = null;
+        for (int i = 0; i <= 40 * doux(4, 10, t); i++) {
+            double f = i / 40.0, a = 1.6 + f * Math.PI * 4.7;
+            Vec3 q = p.add(Math.sin(a) * 0.49 * wide, (0.38 + 1.014 * f) * high, Math.cos(a) * 0.49 * wide);
+            if (was != null) {
+                maillon(g, was, q, i % 2 == 0, k, 1.5, SANG, FEU);
+            }
+            was = q;
         }
     }
 
     /** One link: a flat ring of four sides, every other one turned a quarter. */
     private static void maillon(Encre g, Vec3 a, Vec3 b, boolean flat, double k) {
+        maillon(g, a, b, flat, k, 1, LAITON, OR);
+    }
+
+    private static void maillon(Encre g, Vec3 a, Vec3 b, boolean flat, double k, double size, int edge, int heart) {
         Vec3 d = b.subtract(a);
         if (d.lengthSqr() < 1.0E-6) {
             return;
         }
-        Vec3 n = d.normalize(), s = Math.abs(n.y) > 0.95 ? X : new Vec3(-n.z, 0, n.x).normalize(), u = s.cross(n), w = (flat ? s : u).scale(0.055), th = (flat ? u : s).scale(0.02);
+        Vec3 n = d.normalize(), s = Math.abs(n.y) > 0.95 ? X : new Vec3(-n.z, 0, n.x).normalize(), u = s.cross(n), w = (flat ? s : u).scale(0.055 * size), th = (flat ? u : s).scale(0.02 * size);
         Vec3 a2 = a.subtract(d.scale(0.12)), b2 = b.add(d.scale(0.12));
         for (int z = -1; z <= 1; z += 2) {
             Vec3 o = w.scale(z);
-            g.nappe(a2.add(o).subtract(th), a2.add(o).add(th), b2.add(o).add(th), b2.add(o).subtract(th), LAITON, k, OR, k);
-            g.nappe(a2.add(o), a2.add(o.scale(0.45)), b2.add(o.scale(0.45)), b2.add(o), LAITON, k, BRAISE, k);
+            g.nappe(a2.add(o).subtract(th), a2.add(o).add(th), b2.add(o).add(th), b2.add(o).subtract(th), edge, k, heart, k);
+            g.nappe(a2.add(o), a2.add(o.scale(0.45)), b2.add(o.scale(0.45)), b2.add(o), edge, k, BRAISE, k);
         }
-        g.nappe(a2.subtract(w), a2.add(w), a2.add(w).add(d.scale(0.14)), a2.subtract(w).add(d.scale(0.14)), OR, k, OR, k);
-        g.nappe(b2.subtract(w), b2.add(w), b2.add(w).subtract(d.scale(0.14)), b2.subtract(w).subtract(d.scale(0.14)), OR, k, OR, k);
+        g.nappe(a2.subtract(w), a2.add(w), a2.add(w).add(d.scale(0.14)), a2.subtract(w).add(d.scale(0.14)), heart, k, heart, k);
+        g.nappe(b2.subtract(w), b2.add(w), b2.add(w).subtract(d.scale(0.14)), b2.subtract(w).subtract(d.scale(0.14)), heart, k, heart, k);
     }
 
     private static void eclat(Encre g, Eclat x, double t, Entity who, float partial) {
@@ -592,8 +730,9 @@ public final class HeritageClient {
                 }
                 choc(g, x.at.add(0, 0.06, 0), t, 1.9, RUBIS, OR);
             }
-            case Pouvoirs.RENVOI -> {
-                double k = 1 - doux(4, 14, t), r = 4 * (1 - Math.pow(1 - Mth.clamp(t / 9, 0, 1), 2));
+            case Pouvoirs.RENVOI, Pouvoirs.VIE -> {
+                double wide = Pouvoirs.COEUR_LOIN;
+                double k = 1 - doux(5, 18, t), r = wide * (1 - Math.pow(1 - Mth.clamp(t / 9, 0, 1), 2));
                 Vec3 o = x.at.add(0, 0.9, 0);
                 g.anneau(o, X, Z, r, 0.35 * k, SANG, 0.9 * k);
                 g.anneau(o, X, Z, r * 0.8, 0.8 * k, NOIR, 0.6 * k);
@@ -601,6 +740,27 @@ public final class HeritageClient {
                     double a = i * 0.349 + 0.2;
                     Vec3 d = new Vec3(Math.cos(a), 0.12 * Math.sin(i * 5), Math.sin(a));
                     g.bande(o.add(d.scale(r * 0.35)), o.add(d.scale(r * 1.05)), 0.09 * k, 0.01, i % 2 == 0 ? RUBIS : NOIR, 0.9 * k);
+                    d = new Vec3(d.x, 0, d.z);
+                    g.langue(x.at.add(d.scale(r * 0.96)), Y.add(d.scale(0.45)), 1.1, 1.9 * k, Flammes.NOIR, i * 1.7, k);
+                }
+                if (x.kind == Pouvoirs.VIE) { // (the king stands up in a pillar of his own fire)
+                    for (int i = 0; i < 26; i++) {
+                        double a = i * 2.4 + t * 0.2, d = 0.35 + 0.05 * i;
+                        g.langue(x.at.add(Math.cos(a) * d, 0.1 * (i % 5), Math.sin(a) * d), Y, 0.9, (3.4 - 0.08 * i) * k, Flammes.NOIR, i * 1.3, k);
+                    }
+                }
+            }
+            case Pouvoirs.OUVRE -> { // the great arrow opens
+                double k = 1 - doux(1, 8, t);
+                Vec3 v = who == null ? Y : who.getViewVector(partial), s = new Vec3(-v.z, 0, v.x);
+                s = s.lengthSqr() < 1.0E-4 ? X : s.normalize();
+                Vec3 u = s.cross(v);
+                g.anneau(x.at, s, u, 0.2 + 1.5 * doux(0, 6, t), 0.12 * k, RUBIS, k);
+                g.anneau(x.at, s, u, 0.1 + 0.9 * doux(0, 6, t), 0.22 * k, NOIR, 0.8 * k);
+                for (int i = 0; i < 9; i++) {
+                    double a = i * 0.698;
+                    Vec3 n = s.scale(Math.cos(a)).add(u.scale(Math.sin(a)));
+                    g.langue(x.at.add(n.scale(0.15)), n.add(v.scale(0.8)), 0.30, 0.9 * k, Flammes.NOIR, i * 2.3, k);
                 }
             }
             case Pouvoirs.PARE -> {
@@ -623,6 +783,7 @@ public final class HeritageClient {
                     for (int j = -1; j <= 1; j++) {
                         Vec3 o = r.eye.add(r.u.scale(-0.45 + j * 0.24));
                         g.arc(o, r.f, r.s.scale(-1), 2.7, head - 1.2, head, 0.16, VIOLET, 0, LILAS, 0.8 * k, true);
+                        g.ruban(o, r.f, r.s.scale(-1), 2.7, head - 1.2, head, 0.05, VIOLET, 0.2 * k, 0xF6E9FF, 0.9 * k);
                     }
                 }
             }
@@ -719,16 +880,35 @@ public final class HeritageClient {
                     }
                 }
                 case Trait.CROISSANT -> {
-                    double k = Math.min(1, t / 2) * (1 - doux(9, 13, t));
+                    double k = Math.min(1, t / 2) * (1 - doux(15, 19, t));
+                    ps.scale(1.45F, 1.45F, 1.45F);
                     Vec3 o = v.scale(-0.75);
                     g.arc(o, v, Y, 1.25, -1.35, 1.35, 0.60, SANG, 0.15 * k, FEU, 0.9 * k, true);
                     g.arc(o, v, Y, 1.31, -1.25, 1.25, 0.12, BRAISE, k, 0xFFF3D0, k, true);
                     g.arc(o.add(s.scale(0.05)), v, Y, 1.20, -1.2, 1.2, 0.34, NOIR, 0.5 * k, SANG, 0.6 * k, true);
+                    for (int z = -1; z <= 1; z += 2) { // (from behind it must be seen too: two flanks, thin at both ends)
+                        g.arc(o, v.add(s.scale(0.34 * z)).normalize(), Y, 1.28, -1.3, 1.3, 0.34, SANG, 0.1 * k, FEU, 0.8 * k, true);
+                        g.arc(o, v.add(s.scale(0.16 * z)).normalize(), Y, 1.30, -1.2, 1.2, 0.10, BRAISE, 0.8 * k, 0xFFF3D0, k, true);
+                    }
                     for (int i = 0; i < 9; i++) {
                         double a = -1.1 + 2.2 * i / 8;
                         Vec3 p = o.add(v.scale(Math.cos(a) * 1.0)).add(Y.scale(Math.sin(a) * 1.0));
                         g.bande(p, p.subtract(v.scale(0.9 + 0.35 * Math.sin(t * 1.4 + i * 4))), 0.10, 0.01, i % 2 == 0 ? FEU : SANG, 0.65 * k);
                     }
+                }
+                case Trait.GRANDE -> { // a black bolt as long as a man, its head red, its fletching of fire
+                    double tail = Math.min(3.4, t * 1.6);
+                    Vec3 tip = v.scale(1.15), neck = v.scale(0.62), foot = v.scale(-0.95);
+                    g.bande(neck, foot, 0.055, 0.045, 0x2A1210, 1);
+                    g.bande(neck, foot, 0.075, 0.02, SANG, 0.45);
+                    for (Vec3 n : new Vec3[]{s, u, s.add(u).normalize(), s.subtract(u).normalize()}) {
+                        g.nappe(neck.subtract(n.scale(0.24)), neck.add(n.scale(0.24)), tip, tip, NOIR, 1, 0xFF5A48, 1);
+                        g.nappe(neck.subtract(n.scale(0.13)), neck.add(n.scale(0.13)), tip, tip, RUBIS, 1, 0xFFE8D8, 1);
+                        g.langue(foot.add(v.scale(0.35)), v.scale(-1).add(n.scale(0.35)), 0.34, 0.85, Flammes.NOIR, n.y * 5 + 2, 1);
+                        g.langue(foot.add(v.scale(0.35)), v.scale(-1).subtract(n.scale(0.35)), 0.34, 0.85, Flammes.NOIR, n.x * 5 + 4, 1);
+                    }
+                    g.bande(foot, foot.subtract(v.scale(tail)), 0.12, 0.004, SANG, 0.7);
+                    g.bande(foot, foot.subtract(v.scale(tail * 0.7)), 0.05, 0.002, 0xFFD0B8, 1);
                 }
                 default -> {
                     double tail = Math.min(2.6, t * 1.4);
@@ -740,6 +920,10 @@ public final class HeritageClient {
                     }
                 }
             }
+            // (the world's axes, the arrow at the middle: the eye is where the camera is from it)
+            Vec3 eye = Minecraft.getInstance().getEntityRenderDispatcher().camera.getPosition().subtract(x.getPosition(partial)).subtract(0, 0.3, 0);
+            org.joml.Matrix4f m4 = new org.joml.Matrix4f(ps.last().pose()).translate((float) eye.x, (float) eye.y, (float) eye.z);
+            g.finir(buffers, m4, eye, t + x.getId() * 3);
             ps.popPose();
         }
     }

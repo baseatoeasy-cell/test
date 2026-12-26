@@ -8143,16 +8143,6 @@
       }
     ]
   },
-  "creature.khar_zuul.voix": {
-    "subtitle": "subtitles.behemothmoon.creature.khar_zuul.voix",
-    "sounds": [
-      {
-        "name": "behemothmoon:khar_zuul/voix",
-        "volume": 1.0,
-        "attenuation_distance": 64
-      }
-    ]
-  },
   "creature.khar_zuul.porte": {
     "subtitle": "subtitles.behemothmoon.creature.khar_zuul.porte",
     "sounds": [

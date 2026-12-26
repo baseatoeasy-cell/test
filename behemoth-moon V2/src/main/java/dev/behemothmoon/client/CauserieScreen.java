@@ -55,12 +55,26 @@ public final class CauserieScreen extends Screen {
         return page;
     }
 
+    /** v2.38.0 - the Lord of the Legions: his words are in the chat, only the answers are here. */
+    private boolean chef() {
+        return page.style() == Causerie.CHEF;
+    }
+
     private boolean guardian() {
         return page.style() == Causerie.GARDIEN;
     }
 
+    /** (For the tests: an answer clicked.) */
+    public void repondre(String id) {
+        choose(id);
+    }
+
     private void choose(String id) {
-        if (id.equals("adieu")) {
+        if (id.equals("adieu") || chef() && id.equals("combat")) {
+            if (chef()) {
+                answered = true;
+                BMNetwork.CHANNEL.sendToServer(new Causerie.Answer(page.elder(), id));
+            }
             onClose();
         } else {
             BMNetwork.CHANNEL.sendToServer(new Causerie.Answer(page.elder(), id));
@@ -70,7 +84,7 @@ public final class CauserieScreen extends Screen {
     @Override
     protected void init() {
         boolean list = page.style() == Causerie.SOMMAIRE;
-        w = Math.min(list ? 276 : 240, width - 16);
+        w = Math.min(list ? 276 : chef() ? 206 : 240, width - 16);
         int inner = w - 24 - (page.style() == Causerie.MEMOIRES ? 62 : 0);
         List<FormattedCharSequence> all = new ArrayList<>();
         for (Component c : page.words()) {
@@ -82,10 +96,10 @@ public final class CauserieScreen extends Screen {
         lines = all;
         int rows = list ? (page.choices().size() + 1) / 2 : page.choices().size();
         int text = Math.max(lines.size() * 10, page.style() == Causerie.MEMOIRES ? 84 : 0);
-        h = 34 + text + (list ? 0 : 8) + rows * 22 + 8;
+        h = 34 + text + (list || chef() ? 0 : 8) + rows * 22 + 8;
         left = Math.max(8, width - w - 10); // (against the edge: the one who speaks stays in sight, in the middle)
         top = Math.max(6, (height - h) / 2);
-        int y = top + 34 + text + (list ? 0 : 8);
+        int y = top + 34 + text + (list || chef() ? 0 : 8);
         for (int i = 0; i < page.choices().size(); i++) {
             var c = page.choices().get(i);
             int bw = list ? (w - 28) / 2 : w - 24;
@@ -103,8 +117,8 @@ public final class CauserieScreen extends Screen {
         @Override
         protected void renderWidget(GuiGraphics g, int mx, int my, float partial) {
             boolean on = isHoveredOrFocused();
-            int edge = guardian() ? 0xFF4FC9B4 : 0xFF8FA6E8;
-            g.fill(getX(), getY(), getX() + width, getY() + height, on ? guardian() ? 0xE01E6A60 : 0xE0384A86 : 0xA0101820);
+            int edge = chef() ? 0xFFE0402A : guardian() ? 0xFF4FC9B4 : 0xFF8FA6E8;
+            g.fill(getX(), getY(), getX() + width, getY() + height, on ? chef() ? 0xE0701410 : guardian() ? 0xE01E6A60 : 0xE0384A86 : chef() ? 0xA0180808 : 0xA0101820);
             g.fill(getX(), getY(), getX() + 2, getY() + height, on ? 0xFFF1D58A : edge);
             List<FormattedCharSequence> l = font.split(getMessage(), width - 14);
             int lh = Math.min(2, l.size());
@@ -120,7 +134,7 @@ public final class CauserieScreen extends Screen {
         var p = Minecraft.getInstance().player;
         if (e == null || p == null || e.distanceToSqr(p) > 64) {
             onClose();
-        } else if (turning < 14) {
+        } else if (turning < 14 && !chef()) { // (the Lord is large enough to be seen beside the menu)
             // the look settles a little to his right as the talk begins: he stands clear of the panel
             turning++;
             double dx = e.getX() - p.getX(), dz = e.getZ() - p.getZ(), dy = e.getY() + e.getBbHeight() * 0.62 - p.getEyeY();
@@ -136,15 +150,16 @@ public final class CauserieScreen extends Screen {
         boolean gg = guardian();
         // (no veil over the world: he goes on moving beside his words)
         g.fill(left - 3, top - 3, left + w + 3, top + h + 3, 0x90000000);
-        g.fill(left - 2, top - 2, left + w + 2, top + h + 2, gg ? 0xFF8E7530 : 0xFF6E5A28);
-        g.fill(left - 1, top - 1, left + w + 1, top + h + 1, gg ? 0xFFE3C46C : 0xFFCDAE5C);
-        g.fillGradient(left, top, left + w, top + h, gg ? 0xF4123E3A : 0xF4202B52, gg ? 0xF4082320 : 0xF410142C);
+        boolean cc = chef();
+        g.fill(left - 2, top - 2, left + w + 2, top + h + 2, cc ? 0xFF2A0D0A : gg ? 0xFF8E7530 : 0xFF6E5A28);
+        g.fill(left - 1, top - 1, left + w + 1, top + h + 1, cc ? 0xFFB02A1C : gg ? 0xFFE3C46C : 0xFFCDAE5C);
+        g.fillGradient(left, top, left + w, top + h, cc ? 0xF42A1012 : gg ? 0xF4123E3A : 0xF4202B52, cc ? 0xF40C0608 : gg ? 0xF4082320 : 0xF410142C);
         for (int i = 0; i < 4; i++) { // small corners
             int x = i % 2 == 0 ? left + 3 : left + w - 9, y = i < 2 ? top + 3 : top + h - 5;
             g.fill(x, y, x + 6, y + 2, 0xFFE3C46C);
         }
         g.drawString(font, title.copy().withStyle(net.minecraft.ChatFormatting.BOLD), left + 12, top + 11, 0xFFF1D58A, false);
-        g.fill(left + 12, top + 24, left + w - 12, top + 25, gg ? 0xFF4FC9B4 : 0xFF8FA6E8);
+        g.fill(left + 12, top + 24, left + w - 12, top + 25, cc ? 0xFFE0402A : gg ? 0xFF4FC9B4 : 0xFF8FA6E8);
         int x = left + 12;
         if (page.style() == Causerie.MEMOIRES) {
             ResourceLocation leaf = BehemothMoon.id("textures/gui/memoires/feuillet_" + page.leaf() + ".png");

@@ -17,6 +17,7 @@ import java.lang.reflect.Field;
  * Behemoon those two are not opened, so the descent from the light ends on the Selenian Vale and not on a menu. The
  * menu still opens with its key or command, and the moon still counts as a visited dimension for Paliers (nothing is
  * changed in Paliers itself: this only declines to open that screen here).
+ * <p>The same in the Memory of the Stone, where the player walks towards Khar'Zuul (Alexandre, 26/12).
  */
 @Mod.EventBusSubscriber(modid = BehemothMoon.MOD_ID, value = Dist.CLIENT)
 public final class QuietArrival {
@@ -37,13 +38,13 @@ public final class QuietArrival {
             return;
         }
         Minecraft mc = Minecraft.getInstance();
-        if (mc.level == null || !mc.level.dimension().equals(Behemoon.LEVEL)) {
+        if (mc.level == null || !mc.level.dimension().equals(Behemoon.LEVEL) && !mc.level.dimension().equals(dev.behemothmoon.kharzuul.Revanche.MONDE)) {
             return;
         }
         int mode = mode(screen);
         if (mode == MODE_READY || mode == MODE_NEW_DIMENSION) {
             event.setCanceled(true);
-            BehemothMoon.LOGGER.info("[Behemoon] the Paliers menu (mode {}) was not opened over the arrival on Behemoon", mode);
+            BehemothMoon.LOGGER.info("[Behemoon] the Paliers menu (mode {}) was not opened over the arrival in {}", mode, mc.level.dimension().location());
         }
     }
 

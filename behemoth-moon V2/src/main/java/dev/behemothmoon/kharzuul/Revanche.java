@@ -466,10 +466,7 @@ public final class Revanche extends SavedData {
             if (!c.vu[i] && loin > seuils[i]) {
                 c.vu[i] = true;
                 if (i < 2) {
-                    parole(l, "revanche_couloir_" + (i + 1));
-                    for (ServerPlayer p : l) {
-                        p.playNotifySound(son("voix"), SoundSource.HOSTILE, 0.6F, 0.75F);
-                    }
+                    parole(l, "revanche_couloir_" + (i + 1)); // (words only: Alexandre, 26/12, no voice)
                 }
             }
         }
@@ -528,9 +525,6 @@ public final class Revanche extends SavedData {
         }
         if (c.t == 92) {
             parole(l, "revanche_" + c.durete.nom);
-            for (ServerPlayer p : l) {
-                p.playNotifySound(son("voix"), SoundSource.HOSTILE, 1.0F, 0.85F);
-            }
         }
         if (c.t == 156) {
             if (c.roi == null || c.roi.isRemoved()) {

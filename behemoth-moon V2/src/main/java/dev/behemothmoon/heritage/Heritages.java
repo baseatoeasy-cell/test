@@ -184,8 +184,9 @@ public final class Heritages {
         }
 
         /**
-         * With Ars Nouveau: Thalven's pieces give 10 mana and 5 % of regeneration each, Ysmera's 20 mana and 2.5 %. Its attributes are
-         * found by their names: without that mod, nothing is added.
+         * The magic of the two casters, by the names of the attributes (without the mod, nothing is added). Ars Nouveau: Thalven's pieces
+         * give 10 mana and 5 % of regeneration each, Ysmera's 60 and 10 %. Iron's Spells: Ysmera's give 100 mana, 8 % of spell power and
+         * 5 % of regeneration each.
          */
         @Override
         public Multimap<Attribute, AttributeModifier> getAttributeModifiers(EquipmentSlot slot, ItemStack stack) {
@@ -193,26 +194,32 @@ public final class Heritages {
             if (slot != getEquipmentSlot() || tenue != Tenue.THALVEN && tenue != Tenue.YSMERA) {
                 return base;
             }
-            Attribute max = Ars.attribut("max_mana"), regen = Ars.attribut("mana_regen");
-            if (max == null || regen == null) {
-                return base;
-            }
             if (mods == null) {
+                boolean y = tenue == Tenue.YSMERA;
                 ImmutableMultimap.Builder<Attribute, AttributeModifier> b = ImmutableMultimap.builder();
-                UUID a = UUID.nameUUIDFromBytes(("behemothmoon mana " + slot).getBytes()), r = UUID.nameUUIDFromBytes(("behemothmoon regen " + slot).getBytes());
-                b.put(max, new AttributeModifier(a, "Heritage mana", tenue == Tenue.THALVEN ? 10 : 20, AttributeModifier.Operation.ADDITION));
-                b.put(regen, new AttributeModifier(r, "Heritage mana regeneration", tenue == Tenue.THALVEN ? 0.05 : 0.025, AttributeModifier.Operation.MULTIPLY_TOTAL));
+                don(b, slot, Ars.attribut("max_mana"), "mana", y ? 60 : 10, AttributeModifier.Operation.ADDITION);
+                don(b, slot, Ars.attribut("mana_regen"), "regen", y ? 0.10 : 0.05, AttributeModifier.Operation.MULTIPLY_TOTAL);
+                if (y && net.minecraftforge.fml.ModList.get().isLoaded("irons_spellbooks")) {
+                    don(b, slot, ForgeRegistries.ATTRIBUTES.getValue(new ResourceLocation("irons_spellbooks", "max_mana")), "iss mana", 100, AttributeModifier.Operation.ADDITION);
+                    don(b, slot, ForgeRegistries.ATTRIBUTES.getValue(new ResourceLocation("irons_spellbooks", "spell_power")), "iss power", 0.08, AttributeModifier.Operation.MULTIPLY_BASE);
+                    don(b, slot, ForgeRegistries.ATTRIBUTES.getValue(new ResourceLocation("irons_spellbooks", "mana_regen")), "iss regen", 0.05, AttributeModifier.Operation.MULTIPLY_BASE);
+                }
                 mods = b.build();
             }
-            return ImmutableMultimap.<Attribute, AttributeModifier>builder().putAll(base).putAll(mods).build();
+            return mods.isEmpty() ? base : ImmutableMultimap.<Attribute, AttributeModifier>builder().putAll(base).putAll(mods).build();
+        }
+
+        private static void don(ImmutableMultimap.Builder<Attribute, AttributeModifier> b, EquipmentSlot slot, Attribute what, String name, double n, AttributeModifier.Operation how) {
+            if (what != null) {
+                b.put(what, new AttributeModifier(UUID.nameUUIDFromBytes(("behemothmoon " + name + " " + slot).getBytes()), "Heritage " + name, n, how));
+            }
         }
 
         @Override
         public void appendHoverText(ItemStack s, Level l, List<Component> t, TooltipFlag f) {
             t.add(Component.translatable("behemothmoon.heritage.tenue." + tenue.id).withStyle(tenue.couleur));
-            t.add(Component.translatable("behemothmoon.heritage.tenue." + tenue.id + ".a").withStyle(ChatFormatting.GRAY));
-            if (tenue == Tenue.LEGION || tenue == Tenue.KHAR_ZUUL) {
-                t.add(Component.translatable("behemothmoon.heritage.tenue.reste", tenue == Tenue.LEGION ? 6 : 12).withStyle(ChatFormatting.GRAY));
+            for (String k : new String[]{".a", ".b", ".c"}) {
+                t.add(Component.translatable("behemothmoon.heritage.tenue." + tenue.id + k).withStyle(ChatFormatting.GRAY));
             }
         }
     }
@@ -421,6 +428,12 @@ public final class Heritages {
         @Override
         public InteractionResultHolder<ItemStack> use(Level l, Player p, InteractionHand hand) {
             ItemStack s = p.getItemInHand(hand);
+            if (id.equals("ysmera_bracelet") && Poignet.existe()) {
+                if (p instanceof net.minecraft.server.level.ServerPlayer sp) {
+                    Poignet.passer(sp, s);
+                }
+                return InteractionResultHolder.sidedSuccess(p.getItemInHand(hand), l.isClientSide);
+            }
             Pouvoirs.Geste g = switch (id) {
                 case "korvath_horn" -> Pouvoirs.Geste.APPEL;
                 case "ysmera_grimoire" -> p.isSecondaryUseActive() ? Pouvoirs.Geste.ECLAIRS : Pouvoirs.Geste.RAYON;
@@ -459,7 +472,7 @@ public final class Heritages {
         }
     }
 
-    /** The Bow of the Three Stars: it draws its own arrows, three at once. */
+    /** The Bow of the Three Stars (v2.38.0): any arrow, no recharge; each becomes one great arrow that opens into three. */
     public static final class Arc extends BowItem implements Relief {
         Arc() {
             super(new Properties().durability(4800).fireResistant().rarity(Rarity.EPIC));
@@ -482,15 +495,40 @@ public final class Heritages {
 
         @Override
         public InteractionResultHolder<ItemStack> use(Level l, Player p, InteractionHand hand) {
-            p.startUsingItem(hand);
-            return InteractionResultHolder.consume(p.getItemInHand(hand));
+            InteractionResultHolder<ItemStack> r = super.use(l, p, hand);
+            if (r.getResult() == net.minecraft.world.InteractionResult.FAIL && p instanceof net.minecraft.server.level.ServerPlayer && p.getProjectile(p.getItemInHand(hand)).isEmpty()) {
+                p.displayClientMessage(Component.translatable("behemothmoon.heritage.refus.fleche").withStyle(ChatFormatting.GRAY), true);
+            }
+            return r;
         }
 
         @Override
         public void releaseUsing(ItemStack s, Level l, LivingEntity e, int left) {
-            if (e instanceof Player p && getUseDuration(s) - left >= Pouvoirs.TENDRE) {
-                Pouvoirs.demander(p, p.getUsedItemHand(), Pouvoirs.Geste.SALVE);
+            if (!(e instanceof Player p)) {
+                return;
             }
+            boolean free = p.getAbilities().instabuild || s.getEnchantmentLevel(net.minecraft.world.item.enchantment.Enchantments.INFINITY_ARROWS) > 0;
+            ItemStack ammo = p.getProjectile(s);
+            int held = net.minecraftforge.event.ForgeEventFactory.onArrowLoose(s, l, p, getUseDuration(s) - left, !ammo.isEmpty() || free);
+            if (held < 0 || ammo.isEmpty() && !free) {
+                return;
+            }
+            float power = getPowerForTime(held);
+            if (power < 0.1F) {
+                return;
+            }
+            boolean kept = p.getAbilities().instabuild || ammo.isEmpty() || ammo.getItem() instanceof net.minecraft.world.item.ArrowItem a && a.isInfinite(ammo, s, p);
+            if (p instanceof net.minecraft.server.level.ServerPlayer sp) {
+                Pouvoirs.tirer(sp, s, ammo.isEmpty() ? new ItemStack(net.minecraft.world.item.Items.ARROW) : ammo.copyWithCount(1), power);
+                s.hurtAndBreak(1, p, x -> x.broadcastBreakEvent(p.getUsedItemHand()));
+            }
+            if (!kept) {
+                ammo.shrink(1);
+                if (ammo.isEmpty()) {
+                    p.getInventory().removeItem(ammo);
+                }
+            }
+            p.awardStat(net.minecraft.stats.Stats.ITEM_USED.get(this));
         }
 
         @Override

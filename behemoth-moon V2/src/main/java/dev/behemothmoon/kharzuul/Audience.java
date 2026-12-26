@@ -207,7 +207,6 @@ public final class Audience {
         // from the posture he is in: he does not lean twice, nor sit back when he has not moved
         dit = n.clip.equals("trone_menace") && roi.penche() ? "trone_menace_tient" : n.clip.equals("trone_recule") && !roi.penche() ? "trone_parle" : n.clip;
         roi.assisJoue(dit, dit.equals("trone_parle") || dit.equals("trone_menace_tient"));
-        roi.voix(dit.startsWith("trone_menace") ? 0.82F : 0.95F);
         KharZuul.note("parole " + vers);
         montrer(p);
         Component l = Paroles.ligne("trone." + vers);

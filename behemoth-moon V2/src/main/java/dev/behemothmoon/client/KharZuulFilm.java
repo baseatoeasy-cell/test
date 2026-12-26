@@ -281,7 +281,7 @@ public final class KharZuulFilm {
         });
     }
 
-    private static void ordre(String s) {
+    static void ordre(String s) {
         serveur((p, k) -> srv().getCommands().performPrefixedCommand(srv().createCommandSourceStack().withPermission(4).withEntity(p).withPosition(p.position()).withLevel(p.serverLevel()), s));
     }
 

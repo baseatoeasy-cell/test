@@ -35,7 +35,7 @@ import java.util.function.Supplier;
 @Mod.EventBusSubscriber(modid = BehemothMoon.MOD_ID)
 public final class Causerie {
 
-    public static final int MEMOIRES = 0, GARDIEN = 1, SOMMAIRE = 2;
+    public static final int MEMOIRES = 0, GARDIEN = 1, SOMMAIRE = 2, CHEF = 3;
     private static final String BASE = "behemothmoon.memoires.", GG = "behemothmoon.gardien.";
     private static ValMemoires registre;
 
@@ -98,6 +98,8 @@ public final class Causerie {
                     } else {
                         e.answer(p, m.choice);
                     }
+                } else if (p != null && p.level().getEntity(m.elder) instanceof dev.behemothmoon.creature.ChefDesLegions c) {
+                    c.repondre(p, m.choice);
                 }
             });
             ctx.get().setPacketHandled(true);
@@ -110,6 +112,11 @@ public final class Causerie {
     public static void register(SimpleChannel channel, int first) {
         channel.registerMessage(first, Page.class, Page::encode, Page::decode, Page::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         channel.registerMessage(first + 1, Answer.class, Answer::encode, Answer::decode, Answer::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
+    }
+
+    /** v2.38.0 - a page written by someone else than the two elders (the Lord of the Legions). */
+    public static void ouvrir(ServerPlayer p, Page page) {
+        send(p, page);
     }
 
     private static void send(ServerPlayer p, Page page) {

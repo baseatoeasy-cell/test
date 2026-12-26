@@ -36,6 +36,9 @@ public final class ModParticles {
     public static final RegistryObject<SimpleParticleType> KHAR_CENDRE = PARTICLES.register("khar_cendre", () -> new SimpleParticleType(true));
     public static final RegistryObject<SimpleParticleType> KHAR_ROUGE = PARTICLES.register("khar_rouge", () -> new SimpleParticleType(true));
 
+    /** v2.38.0 - the billows of the Dragon Gauntlet (client/Flammes). */
+    public static final RegistryObject<SimpleParticleType> BRASIER = PARTICLES.register("brasier", () -> new SimpleParticleType(true));
+
     // v2.31.0 - the regional anvils' forge sparks, one family per anvil (client/ForgeSparks)
     public static final RegistryObject<SimpleParticleType> FORGE_SELENITE = PARTICLES.register("forge_selenite", () -> new SimpleParticleType(false));
     public static final RegistryObject<SimpleParticleType> FORGE_ARGENT = PARTICLES.register("forge_argent", () -> new SimpleParticleType(false));

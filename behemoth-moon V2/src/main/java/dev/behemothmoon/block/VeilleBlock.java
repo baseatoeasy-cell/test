@@ -47,7 +47,8 @@ import java.util.UUID;
  * v2.36.0 - the vigil stones (Alexandre, 22/12: "ils veillent chez eux"). Set in the floor of a building, a stone keeps its
  * boss asleep on it: Korvath on one knee behind his hammer, Ysmera in her cocoon of blood, the Chief on his sword. Whoever
  * enters the circle wakes it. Once it has fallen the stone goes out for seven days, or until a block of sanguinite is burnt
- * on it. The Chief's stone stays dark for those who have not beaten both his arms.
+ * on it. The Lord of the Legions never wakes by himself (v2.38.0): one speaks to him, and he fights only those who have beaten
+ * Thalven, Korvath and Ysmera (creature/ChefDesLegions).
  */
 public final class VeilleBlock extends BaseEntityBlock {
 
@@ -180,14 +181,14 @@ public final class VeilleBlock extends BaseEntityBlock {
         return reste(p).isEmpty();
     }
 
-    /** Tells a player who comes too soon whom he still has to beat, by name. */
-    private static void tropTot(ServerPlayer p) {
+    /** Whom this player still has to beat, by name (v2.38.0: the Lord himself says it, he is always on his stone). */
+    public static Component noms(ServerPlayer p) {
         net.minecraft.network.chat.MutableComponent who = Component.empty();
         var left = reste(p);
         for (int i = 0; i < left.size(); i++) {
-            who.append(i == 0 ? "" : ", ").append(Component.translatable("entity.behemothmoon." + left.get(i)));
+            who.append(i == 0 ? "" : ", ").append(Component.translatable("dialogue.behemothmoon." + left.get(i) + ".nom"));
         }
-        p.displayClientMessage(Component.translatable("behemothmoon.veille.trone", who), true);
+        return who;
     }
 
     /** The victory is everyone's who fought near: its advancement for all of them, not for the last blow alone. */
@@ -198,7 +199,7 @@ public final class VeilleBlock extends BaseEntityBlock {
                 return;
             }
             for (ServerPlayer p : w.players()) {
-                if (p.distanceToSqr(boss) < 48 * 48 && !p.isSpectator() && !p.isCreative()) {
+                if (p.distanceToSqr(boss) < 48 * 48 && !p.isSpectator()) { // (v2.38.0: in creative too, since the Lord now asks it of everyone)
                     var g = p.getAdvancements().getOrStartProgress(a);
                     for (String c : g.getRemainingCriteria()) {
                         p.getAdvancements().award(a, c);
@@ -221,7 +222,6 @@ public final class VeilleBlock extends BaseEntityBlock {
         private UUID sleeper;
         private int wait;
         private long out;
-        private long told;
 
         public Entite(BlockPos p, BlockState s) {
             super(ModBlocks.VEILLE.get(), p, s);
@@ -259,21 +259,6 @@ public final class VeilleBlock extends BaseEntityBlock {
                 e.sleeper = m.getUUID();
                 e.setChanged();
                 return;
-            }
-            if (b.boss.equals("chef_des_legions")) {
-                boolean any = false;
-                for (ServerPlayer q : w.players()) {
-                    any |= q.distanceToSqr(p.getCenter()) < 48 * 48 && (q.isCreative() || q.isSpectator() || worthy(q));
-                }
-                if (!any) {
-                    if (near.distanceToSqr(p.getCenter()) < 100 && w.getGameTime() - e.told > 400) {
-                        e.told = w.getGameTime();
-                        if (near instanceof ServerPlayer q) {
-                            tropTot(q);
-                        }
-                    }
-                    return;
-                }
             }
             e.call(w, p, s, b.boss);
         }

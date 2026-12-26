@@ -30,7 +30,7 @@ def kill(entity, icon_item, parent="behemoon"):
 
 if __name__ == "__main__":
     trophy("trophee_chef", "chef_des_legions.glb", ["dragon", "machoire"], "chef.garde", 0.72)
-    w(f"{D}/loot_tables/entities/chef_des_legions.json", {"type": "minecraft:entity", "pools": [pool("trophee_chef", 1, 1), pool("sanguinite_block", 10, 14), pool("heliorite", 12, 18), pool("raw_sanguinite", 16, 24), pool("lunar_coal", 20, 32)]})
+    w(f"{D}/loot_tables/entities/chef_des_legions.json", {"type": "minecraft:entity", "pools": [pool("trophee_chef", 1, 1), pool("sanguinite_block", 10, 14), pool("heliorite", 3, 6), pool("raw_sanguinite", 16, 24), pool("lunar_coal", 20, 32)]})
     w(f"{A}/models/item/chef_des_legions_spawn_egg.json", {"parent": "minecraft:item/template_spawn_egg"}); kill("chef_des_legions", "trophee_chef")
     # the shades of his two arms: the third form's body, two clips, their tracks, one sound
     for n, src, cl in (("ombre_de_korvath", "korvath_iii", ["korvath.garde", "korvath.fracas"]), ("ombre_d_ysmera", "ysmera_iii", ["ysmera.veille", "ysmera.rayon"])):

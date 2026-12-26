@@ -66,7 +66,12 @@ public final class Voix {
         send(id);
     }
 
-    private void send(String id) {
+    /** v2.38.0 - the same, with something to name in it. */
+    public void dire(String id, Object... with) {
+        send(id, with);
+    }
+
+    private void send(String id, Object... with) {
         if (!(who.level() instanceof ServerLevel level)) {
             return;
         }
@@ -76,7 +81,7 @@ public final class Voix {
         Component line = Component.empty()
                 .append(Component.literal("\uE872 ").withStyle(s -> s.withFont(FONT).withColor(icon)))
                 .append(Component.translatable(prefix + "nom").append("  ").withStyle(s -> s.withFont(FONT).withColor(name)))
-                .append(Component.translatable(prefix + id).withStyle(s -> s.withFont(FONT).withColor(text)));
+                .append(Component.translatable(prefix + id, with).withStyle(s -> s.withFont(FONT).withColor(text)));
         for (ServerPlayer p : level.players()) {
             if (who.distanceToSqr(p) <= RANGE * RANGE) {
                 p.sendSystemMessage(line, false);

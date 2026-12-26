@@ -56,6 +56,7 @@ public final class YsmeraMagic {
         final double taken;
         double free = Double.MAX_VALUE;
         double hit = -1000;
+        double large = 1, haut = 1;
 
         Captive(int who, Vec3 at, double taken) {
             this.who = who;
@@ -95,6 +96,28 @@ public final class YsmeraMagic {
     /** Pieces of magic drawn in the last frame (the CI reads it). */
     public static int drawn() {
         return count;
+    }
+
+    /** v2.38.0 - the Binding Bracelet puts her very chains on a creature, at its size. */
+    public static void enchainer(LivingEntity prey, double now) {
+        Captive c = new Captive(prey.getId(), prey.position(), now);
+        c.large = Mth.clamp(prey.getBbWidth() / 0.75, 0.8, 5);
+        c.haut = Mth.clamp(prey.getBbHeight() / 1.9, 0.7, 4);
+        CAPTIVES.put(prey.getId(), c);
+    }
+
+    public static void serrer(int prey, double now) {
+        Captive c = CAPTIVES.get(prey);
+        if (c != null) {
+            c.hit = now;
+        }
+    }
+
+    public static void liberer(int prey, double now) {
+        Captive c = CAPTIVES.get(prey);
+        if (c != null) {
+            c.free = now;
+        }
     }
 
     static void begin(BMNetwork.ValSpell m) {
@@ -307,10 +330,10 @@ public final class YsmeraMagic {
                 for (Bolt b : BOLTS) {
                     fire(g, b, (now - b.impact) / 20.0, cam);
                 }
-                for (Captive c : CAPTIVES.values()) {
+                for (Captive c : CAPTIVES.values()) { // (v2.38.0: a captive not freed yet was given an end so far away that its chains had no light at all)
                     Entity who = mc.level.getEntity(c.who);
                     Vec3 at = who != null && c.free == Double.MAX_VALUE ? who.getPosition(partial) : c.at;
-                    chains(g, at.subtract(cam), 1.6 + (now - c.taken) / 20.0, 1.6 + (c.free - c.taken) / 20.0, (now - c.hit) / 20.0, c.who % 7);
+                    chains(g, at.subtract(cam), 1.6 + (now - c.taken) / 20.0, Math.min(1.0E6, 1.6 + (c.free - c.taken) / 20.0), (now - c.hit) / 20.0, c.who % 7, c.large, c.haut, who == mc.player && mc.options.getCameraType().isFirstPerson());
                 }
                 for (Arrival a : ARRIVALS) {
                     arrival(g, a, (now - a.from) / 20.0, cam);
@@ -477,14 +500,14 @@ public final class YsmeraMagic {
             // the anchors already open round everyone within reach
             for (Player p : mc.level.players()) {
                 if (p.distanceToSqr(y) <= 16 * 16 && !p.isCreative() && !p.isSpectator() && p.isAlive() && !CAPTIVES.containsKey(p.getId())) {
-                    chains(g, p.getPosition(partial).subtract(cam), c, 1.0E9, 100, p.getId() % 7);
+                    chains(g, p.getPosition(partial).subtract(cam), c, 1.0E9, 100, p.getId() % 7, 1, 1, p == mc.player && mc.options.getCameraType().isFirstPerson());
                 }
             }
         }
     }
 
     /** One captive: six anchors, their chains of red-hot links, the coil that closes; broken, the links fly and fall. */
-    private static void chains(Brush g, Vec3 p, double c, double depart, double sinceHit, int i) {
+    private static void chains(Brush g, Vec3 p, double c, double depart, double sinceHit, int i, double wide, double high, boolean own) {
         if (c > depart + 0.76) {
             return;
         }
@@ -495,9 +518,10 @@ public final class YsmeraMagic {
         for (int j = 0; j < 6; j++) {
             double angle = j * Math.PI / 3 + 0.271 + i * 0.745;
             Vec3 e = new Vec3(Math.sin(angle), 0, Math.cos(angle));
-            Vec3 ground = p.add(e.scale(2.03 + 0.33 * (j % 2))).add(0, 0.035, 0);
-            Vec3 dest = p.subtract(e.scale(0.355)).add(0, 1.337 - 0.212 * (j % 3), 0);
-            Vec3 anchor = j % 2 == 0 ? ground : lift(ground, 2.901);
+            Vec3 ground = p.add(e.scale((2.03 + 0.33 * (j % 2)) * (wide > 1 ? 0.5 + 0.5 * wide : wide))).add(0, 0.035, 0);
+            // (through one's own eyes, the chains stop at arm's length, at the waist: one must see what one fights)
+            Vec3 dest = own ? p.add(e.scale(1.05)).add(0, 0.62, 0) : p.subtract(e.scale(0.355 * wide)).add(0, (1.337 - 0.212 * (j % 3)) * high, 0);
+            Vec3 anchor = j % 2 == 0 ? ground : lift(ground, 2.901 * high);
             double d = c - start - 0.029 * j, grow = cut(d, 0, 0.397);
             if (d <= -0.119) {
                 continue;
@@ -512,8 +536,11 @@ public final class YsmeraMagic {
                 }
             }
         }
-        g.draw(17, c < depart ? c : 30 + c - depart, p, cut(c, 1.22, 1.59), power, null, 36, 1.625);
-        Vec3 core = lift(p, 1.02);
+        if (own) {
+            return;
+        }
+        g.draw(17, c < depart ? c : 30 + c - depart, p, cut(c, 1.22, 1.59), power, wide == 1 && high == 1 ? null : new Vec3(wide, high, 0), 36, 1.625);
+        Vec3 core = lift(p, 1.02 * high);
         g.draw(13, c, core, 2.4, 2 * bump(c, 1.582, 0.077));
         g.many(9, c, core, 0.779, 0.416 * power, 61);
         if (sinceHit >= 0 && sinceHit < 0.43) {

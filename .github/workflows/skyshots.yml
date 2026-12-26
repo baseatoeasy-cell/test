@@ -78,7 +78,7 @@ jobs:
           python3 "$T/modrinth_get.py" corgilib "$G/mods" 4.0.3.6
           python3 "$T/modrinth_get.py" data-anchor "$G/mods" 1.0.0.24
           python3 "$T/modrinth_get.py" geckolib "$G/mods" 4.8.4
-          if [ "${{ inputs.epicfight }}" = "true" ]; then python3 "$T/modrinth_get.py" epic-fight "$G/mods" || true; fi
+          if [ "${{ inputs.epicfight }}" = "true" ]; then python3 "$T/modrinth_get.py" epic-fight "$G/mods" 20.14.17 || true; fi # (the modpack's own version: 20.15 hides errors that stop 20.14)
           if [ "${{ inputs.paliers }}" = "true" ]; then cp ci-extra/paliers-*.jar "$G/mods/"; fi
           for m in ${{ inputs.extra }}; do python3 "$T/modrinth_get.py" "${m%%=*}" "$G/mods" "$(echo "$m" | grep -o '=.*' | cut -c2-)" || true; done
           if [ "${{ inputs.jei }}" = "true" ]; then python3 "$T/modrinth_get.py" jei "$G/mods" 15.2.0. || python3 "$T/modrinth_get.py" jei "$G/mods" || true; fi
@@ -134,6 +134,7 @@ jobs:
           cp "$G/config/oculus.properties" "$G/config/iris.properties"
           if [ "${{ inputs.plan }}" = "repro" ]; then export EXTRA_JVM=-Dbehemothmoon.skyshots.repro=true; fi
           if [ "${{ inputs.plan }}" = "showcase" ]; then export EXTRA_JVM=-Dbehemothmoon.skyshots.showcase=true; fi
+          if [ "${{ inputs.plan }}" = "scarlet" ]; then export EXTRA_JVM="-Dbehemothmoon.skyshots.scarlet=true -Dbehemothmoon.skyshots.only=${{ inputs.only }}"; fi
           bash "behemoth-moon V2/tools/ci/run_game.sh" shaders 960x540 90
           grep -iE "oculus|iris|shader" shaders-latest.log | head -40 || true
       - name: Captures with Complementary set to vanilla clouds (and a vanilla sun and moon if it has the option)

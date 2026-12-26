@@ -89,7 +89,11 @@ public final class HeritageRenderer extends BlockEntityWithoutLevelRenderer {
             return;
         }
         String id = r.modele().substring(6);
-        boolean hand = ctx.firstPerson() || ctx == ItemDisplayContext.THIRD_PERSON_LEFT_HAND || ctx == ItemDisplayContext.THIRD_PERSON_RIGHT_HAND;
+        boolean porte = SurLeCorps.porte(stack, ctx);
+        if (porte) {
+            SurLeCorps.noter(id, ctx, ps);
+        }
+        boolean hand = !porte && (ctx.firstPerson() || ctx == ItemDisplayContext.THIRD_PERSON_LEFT_HAND || ctx == ItemDisplayContext.THIRD_PERSON_RIGHT_HAND);
         LivingEntity who = hand ? HeritageClient.porteur(stack) : null;
         if (who != null && id.equals("korvath_hammer") && HeritageClient.marteauDehors(who)) {
             return; // (it is flying)
@@ -109,7 +113,9 @@ public final class HeritageRenderer extends BlockEntityWithoutLevelRenderer {
             u += view.endsWith("_g") ? "_g" : "";
             view = views.containsKey(u) ? u : view;
         }
-        Matrix4f at = views.get(view);
+        // (carried on the body: at its own place on the back, if one knows where the back is; else as a sword lies in a frame)
+        Matrix4f dos = porte ? views.get("dos") : null;
+        Matrix4f at = views.get(porte && views.containsKey("plat") ? "plat" : view);
         if (at == null) {
             return;
         }
@@ -121,12 +127,43 @@ public final class HeritageRenderer extends BlockEntityWithoutLevelRenderer {
         clip(pose, m.glb, id, who, stack, using);
         pose.bake();
         ps.pushPose();
-        ps.translate(0.5F, 0.5F, 0.5F);
-        ps.last().pose().mul(at);
-        ps.last().normal().mul(new Matrix3f(at).scale(1 / new org.joml.Vector3f(at.m00(), at.m01(), at.m02()).length()));
+        if (dos == null || !SurLeCorps.poser(ps, dos)) {
+            ps.translate(0.5F, 0.5F, 0.5F);
+            ps.last().pose().mul(at);
+            ps.last().normal().mul(new Matrix3f(at).scale(1 / new org.joml.Vector3f(at.m00(), at.m01(), at.m02()).length()));
+        }
         GlbCreatureRenderer.draw(m, pose, ps, buffers, light, overlay);
+        if (hand && who != null && id.equals("legion_dragon")) {
+            braises(ps, buffers, ctx.firstPerson(), HeritageClient.geste(who, stack));
+        }
         ps.popPose();
         dessines++;
+    }
+
+    /** v2.38.0 - the dragon burns in the hand: fire in its jaws and along its crest, more of it while it breathes. */
+    private static final float[][] FOYERS = {{0, 1.6F, 11.0F, 5.2F, 7.5F}, {-1.8F, 1.0F, 9.6F, 3.8F, 5.0F}, {1.8F, 1.0F, 9.6F, 3.8F, 5.0F}, {0, 6.6F, 2.6F, 3.8F, 6.0F}, {-1.6F, 6.0F, -0.6F, 3.6F, 6.8F}, {1.6F, 6.0F, -0.6F, 3.6F, 6.8F}, {0, 5.6F, -3.8F, 3.6F, 5.4F}};
+
+    private static void braises(PoseStack ps, MultiBufferSource buffers, boolean first, HeritageClient.Vu act) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.level == null || !first && mc.screen != null) {
+            return; // (the little figure of the inventory stands in another space)
+        }
+        boolean blows = act != null && act.geste() == Pouvoirs.Geste.SOUFFLE && act.fini() == 0;
+        Matrix4f m = ps.last().pose();
+        org.joml.Vector3f up = new org.joml.Vector3f(0, 1, 0), p = new org.joml.Vector3f();
+        if (!first) {
+            float pitch = mc.gameRenderer.getMainCamera().getXRot() * Mth.DEG_TO_RAD; // (the sky, as the eye has it)
+            up.set(0, Mth.cos(pitch), Mth.sin(pitch));
+        }
+        float size = new org.joml.Vector3f(m.m00(), m.m01(), m.m02()).length() / 16;
+        java.util.List<Flammes.Langue> l = new java.util.ArrayList<>();
+        for (int i = 0; i < FOYERS.length; i++) {
+            float[] f = FOYERS[i];
+            m.transformPosition(p.set(f[0] / 16, f[1] / 16, f[2] / 16));
+            float k = (blows ? i < 3 ? 1.5F : 1.15F : 1) * (first ? 0.62F : 1); // (before one's own eyes, it must not hide the foe)
+            l.add(new Flammes.Langue(new net.minecraft.world.phys.Vec3(p.x, p.y, p.z), new net.minecraft.world.phys.Vec3(up.x, up.y, up.z), f[3] * size * k, f[4] * size * k, Flammes.FEU, i * 2.3, 1));
+        }
+        Flammes.dessiner(l, buffers, new Matrix4f(), net.minecraft.world.phys.Vec3.ZERO, mc.level.getGameTime() + mc.getFrameTime());
     }
 
     private static void clip(GlbPose pose, Glb glb, String id, LivingEntity who, ItemStack stack, boolean using) {
@@ -195,16 +232,12 @@ public final class HeritageRenderer extends BlockEntityWithoutLevelRenderer {
             @Override
             public boolean applyForgeHandTransform(PoseStack ps, LocalPlayer p, HumanoidArm arm, ItemStack stack, float partial, float equip, float swing) {
                 HeritageClient.Vu a = HeritageClient.geste(p, stack);
-                boolean bow = p.isUsingItem() && p.getUseItem() == stack && stack.getItem() instanceof Heritages.Arc;
-                if (!bow && a == null) {
-                    return false;
+                if (a == null || stack.getItem() instanceof Heritages.Arc) {
+                    return false; // (the bow is held and drawn exactly as the game's own: v2.38.0)
                 }
                 int side = arm == HumanoidArm.RIGHT ? 1 : -1;
-                ps.translate(side * 0.56F, -0.52F + (a != null ? 0 : equip * -0.6F), -0.72F);
-                if (a != null && a.geste() != Pouvoirs.Geste.SALVE) {
-                    float t = (float) (p.level().getGameTime() + partial - a.since());
-                    premier(ps, a, t, side);
-                }
+                ps.translate(side * 0.56F, -0.52F, -0.72F);
+                premier(ps, a, (float) (p.level().getGameTime() + partial - a.since()), side);
                 return true;
             }
         };

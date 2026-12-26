@@ -105,9 +105,9 @@ public final class MoonMaterials {
                 () -> Ingredient.of(dev.behemothmoon.heritage.Heritages.objet("ysmera_sun"))),
         HERITAGE_KORVATH("heritage_korvath", 62, new int[]{14, 27, 21, 14}, 12.5F, 0.22F, 15, SoundEvents.ARMOR_EQUIP_NETHERITE,
                 () -> Ingredient.of(dev.behemothmoon.heritage.Heritages.objet("korvath_ingot"))),
-        HERITAGE_LEGION("heritage_legion", 70, new int[]{16, 30, 24, 16}, 14.0F, 0.235F, 16, SoundEvents.ARMOR_EQUIP_NETHERITE,
+        HERITAGE_LEGION("heritage_legion", 80, new int[]{17, 33, 27, 18}, 16.0F, 0.25F, 16, SoundEvents.ARMOR_EQUIP_NETHERITE,
                 () -> Ingredient.of(dev.behemothmoon.heritage.Heritages.objet("legion_scale"))),
-        HERITAGE_KHAR_ZUUL("heritage_khar_zuul", 78, new int[]{18, 33, 27, 18}, 15.5F, 0.25F, 18, SoundEvents.ARMOR_EQUIP_NETHERITE,
+        HERITAGE_KHAR_ZUUL("heritage_khar_zuul", 95, new int[]{20, 37, 30, 20}, 18.0F, 0.25F, 18, SoundEvents.ARMOR_EQUIP_NETHERITE,
                 () -> Ingredient.of(dev.behemothmoon.heritage.Heritages.objet("khar_zuul_meteor")));
 
         /** Durability by piece, as in the game: helmet 11, chestplate 16, leggings 15, boots 13, times the multiplier. */

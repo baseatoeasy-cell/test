@@ -40,7 +40,7 @@ final class KharZuulBanc {
 
     private static final List<Epreuve> TOUTES = List.of(
             new Epreuve("POING", 1, 1, 4.0, 10), new Epreuve("TAILLE", 1, 1, 6.0, 5), new Epreuve("RUEE", 1, 1, 15, 5), new Epreuve("TRAITS", 1, 1, 18, 20),
-            new Epreuve("RAFALE", 1, 1, 18, 20), new Epreuve("BOULES", 1, 1, 18, 30), new Epreuve("BOND", 1, 1, 3.5, 15), new Epreuve("REPOUSSE", 1, 1, 4.5, 5),
+            new Epreuve("RAFALE", 1, 1, 18, 20), new Epreuve("BOULES", 1, 1, 18, 30), new Epreuve("BOND", 1, 1, 3.5, 40), new Epreuve("REPOUSSE", 1, 1, 4.5, 5),
             new Epreuve("ECLAIRS", 1, 2, 16, 40), new Epreuve("ESTOC", 1, 2, 9, 5), new Epreuve("SAISIE", 1, 2, 3.5, 15), new Epreuve("VEINES", 1, 3, 12, 70),
             new Epreuve("NUIT", 1, 3, 14, 10), new Epreuve("ONDE", 1, 3, 16, 60),
             new Epreuve("FAILLE", 2, 1, 7, 10), new Epreuve("SAUT", 2, 1, 18, 15), new Epreuve("CLAQUE", 2, 1, 14, 20), new Epreuve("METEORITES", 2, 1, 22, 90),
@@ -101,6 +101,10 @@ final class KharZuulBanc {
     static void scenario(Minecraft mc) throws Exception {
         sortie = new PrintWriter(Files.newBufferedWriter(mc.gameDirectory.toPath().resolve("screenshots").resolve("banc.txt")), true);
         KharZuulFilm.versStatue(mc);
+        if (net.minecraftforge.fml.ModList.get().isLoaded("paliers")) {
+            // (as in Alexandre's game: a Legend, whose monsters are of levels 31 to 40)
+            KharZuulFilm.moment("palier", 2, false, () -> KharZuulFilm.ordre("paliers set @s 4"), null);
+        }
         for (int n = 0; n < 3; n++) {
             int d = n;
             KharZuulFilm.moment("demande " + d, 2, false, () -> KharZuulFilm.toucher(mc), null);
@@ -113,6 +117,9 @@ final class KharZuulBanc {
                 p.setHealth(p.getMaxHealth());
                 p.connection.teleport(0.5, 65.05, -37.5, 0, 0);
             }), i -> {
+                if (i == 1 || i == 60 || i == 110 || i == 160) {
+                    ecrire("ecran apres " + i + " ticks : " + (mc.screen == null ? "aucun" : "ERREUR " + mc.screen.getClass().getName()));
+                }
                 if (i > 60 && i % 20 == 0) {
                     KharZuulFilm.serveur((p, k) -> {
                         if (k != null && k.etat().endsWith("libre") && k.trone() == 0) {
@@ -124,7 +131,7 @@ final class KharZuulBanc {
             KharZuulFilm.moment("banc " + d, 900, false, () -> {
                 rang = -1;
                 libre = 0;
-                KharZuulFilm.serveur((p, k) -> ecrire("== " + niveau + " " + (k == null ? "ABSENT" : k.durete() + ", " + k.etat()) + ", monde " + p.level().getDifficulty() + ", armure " + p.getArmorValue()));
+                KharZuulFilm.serveur((p, k) -> ecrire("== " + niveau + " " + (k == null ? "ABSENT" : k.durete() + ", " + k.etat() + ", attaque " + force(k) + ", vie max " + k.getMaxHealth()) + ", monde " + p.level().getDifficulty() + ", armure " + p.getArmorValue()));
             }, i -> KharZuulFilm.serveur(KharZuulBanc::avancer));
             KharZuulFilm.moment("sortir " + d, 9, false, () -> KharZuulFilm.serveur((p, k) -> {
                 if (p.level().dimension() == Revanche.MONDE) {
@@ -179,6 +186,12 @@ final class KharZuulBanc {
         combat(p, k);
     }
 
+    /** What his attribute says: his own figure, and what Paliers adds to it. */
+    private static String force(KharZuul k) {
+        var a = k.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE);
+        return String.format(Locale.ROOT, "%.1f x %.3f", a.getBaseValue(), a.getValue() / a.getBaseValue());
+    }
+
     private static boolean fini(ServerPlayer p, KharZuul k) {
         Epreuve e = TOUTES.get(rang);
         calme = temps > 12 && k.etat().endsWith("libre") && !k.isInvisible() ? calme + 1 : 0;
@@ -201,7 +214,7 @@ final class KharZuulBanc {
                 t += c.net;
             }
         }
-        ecrire(String.format(Locale.ROOT, "%s | %s | vie %d phase %d | %s | %d coups | brut %.1f | net %.1f | recul %.1f |%s", n > 0 ? "ok" : e.nom.equals("BOND") ? "esquive" : "RATE", e.nom, e.vie, e.phase, niveau, n, s, t, p.position().distanceTo(depart), b));
+        ecrire(String.format(Locale.ROOT, "%s | %s | vie %d phase %d | %s | %d coups | brut %.1f | net %.1f | recul %.1f | attaque %s |%s", n > 0 ? "ok" : e.nom.equals("BOND") ? "esquive" : "RATE", e.nom, e.vie, e.phase, niveau, n, s, t, p.position().distanceTo(depart), force(k), b));
         return true;
     }
 

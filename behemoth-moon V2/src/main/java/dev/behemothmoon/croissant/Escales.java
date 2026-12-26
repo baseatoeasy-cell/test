@@ -86,7 +86,7 @@ public final class Escales {
             String key = m.id();
             RegistryObject<PoiType> poi = SITES.register(key, () -> new PoiType(ImmutableSet.copyOf(EscalePostes.etats(m.poste)), 1, 1));
             SITE.put(m, poi);
-            METIERS.put(m, TRADES.register(key, () -> new VillagerProfession(key, h -> h.value() == poi.get(), h -> h.value() == poi.get(), ImmutableSet.of(), ImmutableSet.of(), null)));
+            METIERS.put(m, TRADES.register(key, () -> new VillagerProfession(key, h -> h.value() == poi.get(), h -> h.value() == poi.get(), ImmutableSet.of(), ImmutableSet.of(), net.minecraft.sounds.SoundEvents.EMPTY)));
         }
         for (String s : new String[]{"bois", "carte", "cordage", "echange", "feu", "marmite", "plume", "refus"}) {
             SONS.put(s, SOUNDS.register("croissant." + s, () -> SoundEvent.createVariableRangeEvent(BehemothMoon.id("croissant." + s))));
