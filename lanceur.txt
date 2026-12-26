@@ -1,0 +1,80 @@
+[20:52:11] [Render thread] [INFO] [SkyShots] cinema: image 282: WAIT shot 7 (ecarlate) at 39.67, cast 0
+[20:52:16] [Server thread] [WARN] Can't keep up! Is the server overloaded? Running 15526ms or 310 ticks behind
+[20:52:43] [Server thread] [WARN] Can't keep up! Is the server overloaded? Running 11890ms or 237 ticks behind
+[20:53:12] [Server thread] [WARN] Can't keep up! Is the server overloaded? Running 13681ms or 273 ticks behind
+[20:53:30] [Render thread] [INFO] [Cinema] ecarlate on screen after 79.31 s in the black
+[20:53:30] [Render thread] [INFO] Behemoth Moon: creature model fauchecendre read (125 nodes, 93 meshes, 11 clips)
+[20:53:30] [Render thread] [INFO] Behemoth Moon: creature model charognard_ecarlate read (256 nodes, 195 meshes, 8 clips)
+[20:53:30] [Render thread] [INFO] Behemoth Moon: creature model tusker read (101 nodes, 76 meshes, 10 clips)
+[20:53:30] [Render thread] [INFO] [SkyShots] cinema: image 286, PLAY shot 7 (ecarlate) at 40.33, cast 12, 3 fps T: inffancy fancy-clouds B: 2
+[20:53:30] [Render thread] [INFO] [SkyShots] cinema: image 286: PLAY shot 7 (ecarlate) at 40.33, cast 12
+[20:53:31] [Render thread] [INFO] [SkyShots] cinema: image 288, PLAY shot 7 (ecarlate) at 40.67, cast 12, 3 fps T: inffancy fancy-clouds B: 2
+[20:53:35] [Render thread] [INFO] [SkyShots] cinema: image 300, PLAY shot 7 (ecarlate) at 42.67, cast 12, 3 fps T: inffancy fancy-clouds B: 2
+[20:53:40] [Render thread] [INFO] [SkyShots] cinema: image 312, PLAY shot 7 (ecarlate) at 44.67, cast 12, 3 fps T: inffancy fancy-clouds B: 2
+[20:53:40] [Server thread] [WARN] Can't keep up! Is the server overloaded? Running 13049ms or 260 ticks behind
+[20:53:44] [Render thread] [INFO] [SkyShots] cinema: image 324, PLAY shot 7 (ecarlate) at 46.67, cast 12, 3 fps T: inffancy fancy-clouds B: 2
+[20:53:44] [Render thread] [INFO] [Cinema] the red moon: day time 5269100, 5 degrees from the middle, 10 up
+[20:53:44] [Render thread] [INFO] Behemoth Moon: creature model prionosuchus_des_greves read (99 nodes, 75 meshes, 10 clips)
+[20:53:44] [Render thread] [INFO] Behemoth Moon: creature model mosasaure_des_gouffres read (79 nodes, 58 meshes, 9 clips)
+[20:53:44] [Render thread] [INFO] [SkyShots] cinema: image 326: PLAY shot 8 (ecarlate) at 47.00, cast 3
+[20:53:48] [Render thread] [INFO] [SkyShots] cinema: image 336, PLAY shot 8 (ecarlate) at 48.67, cast 3, 2 fps T: inffancy fancy-clouds B: 2
+[20:53:52] [Render thread] [INFO] [SkyShots] cinema: image 348, PLAY shot 8 (ecarlate) at 50.67, cast 3, 2 fps T: inffancy fancy-clouds B: 2
+[20:53:56] [Render thread] [INFO] [SkyShots] cinema: image 360, WAIT shot 9 (val) at 52.67, cast 0, 3 fps T: inffancy fancy-clouds B: 2
+[20:53:56] [Render thread] [INFO] [SkyShots] cinema: image 360: WAIT shot 9 (val) at 52.67, cast 0
+[20:53:57] [Render thread] [INFO] [Cinema] the sky: day time 2872000, yaw -113.390175, pitch -39.038445 (score -2.76)
+[20:54:00] [Render thread] [INFO] Behemoth Moon: creature model sonde_roche read (24 nodes, 1 meshes, 4 clips)
+[20:54:07] [Server thread] [WARN] Can't keep up! Is the server overloaded? Running 11646ms or 232 ticks behind
+[20:54:43] [Server thread] [WARN] Can't keep up! Is the server overloaded? Running 21218ms or 424 ticks behind
+[20:55:26] [Render thread] [INFO] [Cinema] val on screen after 90.05 s in the black (not all drawn)
+[20:55:26] [Render thread] [INFO] [SkyShots] cinema: image 364, PLAY shot 9 (val) at 53.33, cast 0, 2 fps T: inffancy fancy-clouds B: 2
+[20:55:26] [Render thread] [INFO] [SkyShots] cinema: image 364: PLAY shot 9 (val) at 53.33, cast 0
+[20:55:28] [Render thread] [INFO] [SkyShots] cinema: image 372, PLAY shot 9 (val) at 54.67, cast 0, 5 fps T: inffancy fancy-clouds B: 2
+[20:55:28] [Server thread] [WARN] Can't keep up! Is the server overloaded? Running 30372ms or 607 ticks behind
+[20:55:31] [Render thread] [INFO] [SkyShots] cinema: image 384, PLAY shot 9 (val) at 56.67, cast 0, 4 fps T: inffancy fancy-clouds B: 2
+[20:55:34] [Render thread] [INFO] [SkyShots] cinema: image 396, PLAY shot 9 (val) at 58.67, cast 0, 4 fps T: inffancy fancy-clouds B: 2
+[20:55:36] [Render thread] [INFO] [SkyShots] cinema: image 404: PLAY shot 10 (val) at 60.00, cast 0
+[20:55:38] [Render thread] [INFO] [SkyShots] cinema: image 408, PLAY shot 10 (val) at 60.67, cast 0, 1 fps T: inffancy fancy-clouds B: 2
+[20:55:46] [Render thread] [INFO] [SkyShots] cinema: image 420, PLAY shot 10 (val) at 62.67, cast 0, 1 fps T: inffancy fancy-clouds B: 2
+[20:55:54] [Render thread] [INFO] [SkyShots] cinema: image 432, PLAY shot 10 (val) at 64.67, cast 0, 1 fps T: inffancy fancy-clouds B: 2
+[20:55:55] [Render thread] [INFO] [Cinema] the film is over
+[20:55:55] [Server thread] [INFO] [Cinema] SkyTester: the end, after 191 s
+[20:55:55] [Server thread] [INFO] SkyTester a accompli l'exploit légendaire [Porté par la lumière]
+[20:55:57] [Render thread] [INFO] [System] [CHAT] SkyTester a accompli l'exploit légendaire [Porté par la lumière]
+[20:55:57] [Render thread] [INFO] Loaded 107 advancements
+[20:55:57] [Render thread] [INFO] [SkyShots] cinema: image 434: OFF shot 10 (val) at 65.00, cast 0
+[20:55:59] [Render thread] [WARN] Mod(s) [oculus] are modifying Embeddium class me.jellysquid.mods.sodium.client.render.immediate.model.BakedModelEncoder, which may cause instability.
+[20:56:04] [Render thread] [INFO] [SkyShots] cinema: image 444, OFF shot 10 (val) at 65.00, cast 0, 2 fps T: inffancy fancy-clouds B: 2
+[20:56:12] [Render thread] [INFO] [SkyShots] cinema: image 456, OFF shot 10 (val) at 65.00, cast 0, 1 fps T: inffancy fancy-clouds B: 2
+[20:56:16] [Server thread] [WARN] Can't keep up! Is the server overloaded? Running 33042ms or 660 ticks behind
+[20:56:16] [Render thread] [INFO] [SkyShots] cinema: recorded 461 images
+[20:56:16] [Render thread] [INFO] [SkyShots] cinema: after the film: server at (801.5, 80.0, 734.5), screen at (801.5, 80.0, 734.5), camera is the player true, screen null, interface hidden false, chunks on screen 307, under them Block{behemothmoon:selenian_altar}[awake=true], hour 23417 / 23427, film due false, advancement true, lands visited [selenian_vale], health 20.0, on Behemoon true
+[20:56:24] [Render thread] [INFO] [SkyShots] cinema: before seeing it again: server at (810.5, 80.0, 738.5), screen at (810.5, 80.0, 738.5), camera is the player true, screen null, interface hidden false, chunks on screen 321, under them Block{behemothmoon:selenian_grass_block}, hour 23573 / 23578, film due false, advancement true, lands visited [selenian_vale], health 20.0, on Behemoon true
+[20:56:24] [Server thread] [INFO] [SkyShots] cinema: again: null
+[20:56:25] [Render thread] [INFO] Behemoth Moon: creature model plieur_de_cime read (36 nodes, 2 meshes, 4 clips)
+[20:56:27] [Server thread] [INFO] [Cinema] over the Vale: score 0.70
+[20:56:27] [Server thread] [INFO] [Cinema] the herd at 767, 85, 761, the dragon 13.0 blocks behind, 17 degrees up
+[20:56:27] [Server thread] [INFO] [Cinema] SkyTester watches the arrival again (5 shots set in 13 ms; ready: [mer, ecarlate, grotte])
+[20:56:27] [Render thread] [INFO] [Cinema] the film begins (again)
+[20:57:06] [Render thread] [INFO] [SkyShots] cinema: skipping at WAIT shot 4 (mer) at 18.77, cast 0
+[20:57:07] [Server thread] [INFO] [Cinema] SkyTester: the end, after 40 s
+[20:57:08] [Render thread] [INFO] [Cinema] the film is over
+[20:57:08] [Render thread] [INFO] [SkyShots] cinema: skipped after 2407 ms
+[20:57:14] [Render thread] [INFO] [SkyShots] cinema: after skipping: server at (810.5, 80.0, 738.5), screen at (810.5, 80.0, 738.5), camera is the player true, screen null, interface hidden false, chunks on screen 321, under them Block{behemothmoon:selenian_grass_block}, hour 24593 / 24592, film due false, advancement true, lands visited [selenian_vale], health 20.0, on Behemoon true
+[20:57:14] [Render thread] [INFO] [SkyShots] done
+[20:57:15] [Render thread] [INFO] Stopping!
+[20:57:15] [Server thread] [INFO] SkyTester lost connection: Internal Exception: java.nio.channels.ClosedChannelException
+[20:57:15] [Server thread] [INFO] SkyTester a quitté la partie
+[20:57:15] [Server thread] [INFO] Stopping singleplayer server as player logged out
+[20:57:15] [Server thread] [INFO] Stopping server
+[20:57:15] [Server thread] [INFO] Saving players
+[20:57:15] [Server thread] [INFO] Saving worlds
+[20:57:16] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_shaders]'/minecraft:overworld
+[20:57:16] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_shaders]'/minecraft:the_end
+[20:57:16] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_shaders]'/behemothmoon:behemoon
+[20:57:16] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_shaders]'/minecraft:the_nether
+[20:57:16] [Server thread] [INFO] ThreadedAnvilChunkStorage (skyshots_shaders): All chunks are saved
+[20:57:16] [Server thread] [INFO] ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[20:57:16] [Server thread] [INFO] ThreadedAnvilChunkStorage (behemoon): All chunks are saved
+[20:57:16] [Server thread] [INFO] ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[20:57:16] [Server thread] [INFO] ThreadedAnvilChunkStorage: All dimensions are saved
+[20:57:17] [Render thread] [INFO] Stopping worker threads

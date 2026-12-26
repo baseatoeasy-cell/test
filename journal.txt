@@ -1,0 +1,284 @@
+[20:45:07] [main/WARN]: Error loading class: mekanism/client/render/entity/RenderFlame (java.lang.ClassNotFoundException: mekanism.client.render.entity.RenderFlame)
+[20:45:07] [main/WARN]: Error loading class: mekanism/client/render/armor/MekaSuitArmor (java.lang.ClassNotFoundException: mekanism.client.render.armor.MekaSuitArmor)
+[20:45:13] [Render thread/ERROR]: Failed to verify authentication
+com.mojang.authlib.exceptions.InvalidCredentialsException: Status: 401
+	at com.mojang.authlib.exceptions.MinecraftClientHttpException.toAuthenticationException(MinecraftClientHttpException.java:56) ~[authlib-4.0.43.jar%2399!/:?]
+	at net.minecraft.client.Minecraft.m_193585_(Minecraft.java:649) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.Minecraft.<init>(Minecraft.java:413) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.main.Main.main(Main.java:182) ~[forge-1.20.1-47.4.0.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:111) ~[fmlloader-1.20.1-47.4.0.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:99) ~[fmlloader-1.20.1-47.4.0.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonClientLaunchHandler.lambda$makeService$0(CommonClientLaunchHandler.java:25) ~[fmlloader-1.20.1-47.4.0.jar:?]
+Caused by: com.mojang.authlib.exceptions.MinecraftClientHttpException: Status: 401
+[20:45:13] [Render thread/ERROR]: Mod mixin into Embeddium internals detected. This instance is now tainted. The Embeddium team does not provide any guarantee of support for issues encountered while such mods are installed.
+[20:45:19] [Render thread/INFO]: [Behemoon] health limit raised to 1000000.0
+[20:45:23] [Realms Notification Availability checker #1/INFO]: Could not authorize you against Realms server: javax.ws.rs.BadRequestException: Invalid session
+java.lang.RuntimeException: Unknown variable: BIOME_PALE_GARDEN
+	at net.minecraft.client.gui.screens.TitleScreen.handler$zgi000$iris$firstInit(TitleScreen.java:523) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.gui.screens.TitleScreen.m_7856_(TitleScreen.java:155) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.gui.screens.Screen.m_6575_(Screen.java:321) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.Minecraft.m_91152_(Minecraft.java:1007) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.Minecraft.m_278684_(Minecraft.java:603) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.Minecraft.lambda$new$4(Minecraft.java:583) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.Util.m_137521_(Util.java:421) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.Minecraft.lambda$new$5(Minecraft.java:564) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.gui.screens.LoadingOverlay.m_88315_(LoadingOverlay.java:138) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.renderer.GameRenderer.m_109093_(GameRenderer.java:954) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.Minecraft.m_91383_(Minecraft.java:1146) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.Minecraft.m_91374_(Minecraft.java:718) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.main.Main.main(Main.java:218) ~[forge-1.20.1-47.4.0.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:111) ~[fmlloader-1.20.1-47.4.0.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:99) ~[fmlloader-1.20.1-47.4.0.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonClientLaunchHandler.lambda$makeService$0(CommonClientLaunchHandler.java:25) ~[fmlloader-1.20.1-47.4.0.jar:?]
+[20:45:23] [Worker-Main-3/ERROR]: GET request failed. Response Code: 301
+java.lang.RuntimeException: Unknown variable: BIOME_SULFUR_CAVES
+	at net.minecraft.client.gui.screens.TitleScreen.handler$zgi000$iris$firstInit(TitleScreen.java:523) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.gui.screens.TitleScreen.m_7856_(TitleScreen.java:155) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.gui.screens.Screen.m_6575_(Screen.java:321) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.Minecraft.m_91152_(Minecraft.java:1007) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.Minecraft.m_278684_(Minecraft.java:603) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.Minecraft.lambda$new$4(Minecraft.java:583) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.Util.m_137521_(Util.java:421) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.Minecraft.lambda$new$5(Minecraft.java:564) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.gui.screens.LoadingOverlay.m_88315_(LoadingOverlay.java:138) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.renderer.GameRenderer.m_109093_(GameRenderer.java:954) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.Minecraft.m_91383_(Minecraft.java:1146) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.Minecraft.m_91374_(Minecraft.java:718) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.main.Main.main(Main.java:218) ~[forge-1.20.1-47.4.0.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:111) ~[fmlloader-1.20.1-47.4.0.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:99) ~[fmlloader-1.20.1-47.4.0.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonClientLaunchHandler.lambda$makeService$0(CommonClientLaunchHandler.java:25) ~[fmlloader-1.20.1-47.4.0.jar:?]
+java.lang.RuntimeException: Unknown variable: endFlashIntensity
+	at net.minecraft.client.gui.screens.TitleScreen.handler$zgi000$iris$firstInit(TitleScreen.java:523) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.gui.screens.TitleScreen.m_7856_(TitleScreen.java:155) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.gui.screens.Screen.m_6575_(Screen.java:321) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.Minecraft.m_91152_(Minecraft.java:1007) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.Minecraft.m_278684_(Minecraft.java:603) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.Minecraft.lambda$new$4(Minecraft.java:583) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.Util.m_137521_(Util.java:421) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.Minecraft.lambda$new$5(Minecraft.java:564) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.gui.screens.LoadingOverlay.m_88315_(LoadingOverlay.java:138) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.renderer.GameRenderer.m_109093_(GameRenderer.java:954) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.Minecraft.m_91383_(Minecraft.java:1146) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.Minecraft.m_91374_(Minecraft.java:718) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.main.Main.main(Main.java:218) ~[forge-1.20.1-47.4.0.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:111) ~[fmlloader-1.20.1-47.4.0.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:99) ~[fmlloader-1.20.1-47.4.0.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonClientLaunchHandler.lambda$makeService$0(CommonClientLaunchHandler.java:25) ~[fmlloader-1.20.1-47.4.0.jar:?]
+[20:45:29] [Render thread/INFO]: [SkyShots] creating the test world
+java.lang.RuntimeException: Unknown variable: BIOME_PALE_GARDEN
+	at net.minecraft.client.Minecraft.handler$zfm000$iris$resetPipeline(Minecraft.java:2964) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.Minecraft.m_91324_(Minecraft.java) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.Minecraft.m_91156_(Minecraft.java:2078) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.multiplayer.ClientPacketListener.m_5998_(ClientPacketListener.java:404) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.network.protocol.game.ClientboundLoginPacket.m_5797_(ClientboundLoginPacket.java:95) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.network.protocol.game.ClientboundLoginPacket.m_5797_(ClientboundLoginPacket.java:25) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.network.protocol.PacketUtils.m_263899_(PacketUtils.java:22) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.util.thread.BlockableEventLoop.m_6367_(BlockableEventLoop.java:156) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.util.thread.ReentrantBlockableEventLoop.m_6367_(ReentrantBlockableEventLoop.java:23) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.util.thread.BlockableEventLoop.m_7245_(BlockableEventLoop.java:130) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.util.thread.BlockableEventLoop.m_18699_(BlockableEventLoop.java:115) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.Minecraft.m_91383_(Minecraft.java:1106) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.Minecraft.m_91374_(Minecraft.java:718) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.main.Main.main(Main.java:218) ~[forge-1.20.1-47.4.0.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:111) ~[fmlloader-1.20.1-47.4.0.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:99) ~[fmlloader-1.20.1-47.4.0.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonClientLaunchHandler.lambda$makeService$0(CommonClientLaunchHandler.java:25) ~[fmlloader-1.20.1-47.4.0.jar:?]
+java.lang.RuntimeException: Unknown variable: BIOME_SULFUR_CAVES
+	at net.minecraft.client.Minecraft.handler$zfm000$iris$resetPipeline(Minecraft.java:2964) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.Minecraft.m_91324_(Minecraft.java) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.Minecraft.m_91156_(Minecraft.java:2078) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.multiplayer.ClientPacketListener.m_5998_(ClientPacketListener.java:404) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.network.protocol.game.ClientboundLoginPacket.m_5797_(ClientboundLoginPacket.java:95) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.network.protocol.game.ClientboundLoginPacket.m_5797_(ClientboundLoginPacket.java:25) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.network.protocol.PacketUtils.m_263899_(PacketUtils.java:22) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.util.thread.BlockableEventLoop.m_6367_(BlockableEventLoop.java:156) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.util.thread.ReentrantBlockableEventLoop.m_6367_(ReentrantBlockableEventLoop.java:23) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.util.thread.BlockableEventLoop.m_7245_(BlockableEventLoop.java:130) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.util.thread.BlockableEventLoop.m_18699_(BlockableEventLoop.java:115) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.Minecraft.m_91383_(Minecraft.java:1106) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.Minecraft.m_91374_(Minecraft.java:718) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.main.Main.main(Main.java:218) ~[forge-1.20.1-47.4.0.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:111) ~[fmlloader-1.20.1-47.4.0.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:99) ~[fmlloader-1.20.1-47.4.0.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonClientLaunchHandler.lambda$makeService$0(CommonClientLaunchHandler.java:25) ~[fmlloader-1.20.1-47.4.0.jar:?]
+java.lang.RuntimeException: Unknown variable: endFlashIntensity
+	at net.minecraft.client.Minecraft.handler$zfm000$iris$resetPipeline(Minecraft.java:2964) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.Minecraft.m_91324_(Minecraft.java) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.Minecraft.m_91156_(Minecraft.java:2078) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.multiplayer.ClientPacketListener.m_5998_(ClientPacketListener.java:404) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.network.protocol.game.ClientboundLoginPacket.m_5797_(ClientboundLoginPacket.java:95) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.network.protocol.game.ClientboundLoginPacket.m_5797_(ClientboundLoginPacket.java:25) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.network.protocol.PacketUtils.m_263899_(PacketUtils.java:22) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.util.thread.BlockableEventLoop.m_6367_(BlockableEventLoop.java:156) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.util.thread.ReentrantBlockableEventLoop.m_6367_(ReentrantBlockableEventLoop.java:23) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.util.thread.BlockableEventLoop.m_7245_(BlockableEventLoop.java:130) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.util.thread.BlockableEventLoop.m_18699_(BlockableEventLoop.java:115) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.Minecraft.m_91383_(Minecraft.java:1106) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.Minecraft.m_91374_(Minecraft.java:718) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.main.Main.main(Main.java:218) ~[forge-1.20.1-47.4.0.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:111) ~[fmlloader-1.20.1-47.4.0.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:99) ~[fmlloader-1.20.1-47.4.0.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonClientLaunchHandler.lambda$makeService$0(CommonClientLaunchHandler.java:25) ~[fmlloader-1.20.1-47.4.0.jar:?]
+[20:46:07] [Render thread/WARN]: Error loading class: net/fabricmc/fabric/api/blockview/v2/FabricBlockView (java.lang.ClassNotFoundException: net.fabricmc.fabric.api.blockview.v2.FabricBlockView)
+[20:46:07] [Render thread/WARN]: Error loading class: net/fabricmc/fabric/api/rendering/data/v1/RenderAttachedBlockView (java.lang.ClassNotFoundException: net.fabricmc.fabric.api.rendering.data.v1.RenderAttachedBlockView)
+[20:46:26] [Render thread/INFO]: [SkyShots] cinema: looking for the places
+[20:46:27] [Render thread/INFO]: [System] [CHAT] La "Super Lune de Sang" se lève... On peut entendre les bruits lointains des morts-vivants...
+[20:46:47] [Render thread/INFO]: [SkyShots] cinema: places: mer: ..., grotte: ..., ecarlate: ...
+[20:46:50] [Worker-Main-1/INFO]: [Cinema] the sea: score 59.4
+[20:46:50] [Server thread/INFO]: [Cinema] mer found at -80 -532 (way -0.00 -1.00) in 23062 ms
+[20:47:07] [Server thread/INFO]: [Cinema] mer is ready: 2 shots (40782 ms)
+[20:47:18] [Render thread/INFO]: [SkyShots] cinema: places: mer: -72 -520, grotte: ..., ecarlate: ...
+[20:47:36] [Worker-Main-2/INFO]: [Cinema] the scarlet coast: score 31.1
+[20:47:36] [Server thread/INFO]: [Cinema] ecarlate found at -896 -1232 (way 0.00 1.00) in 28860 ms
+[20:47:47] [Render thread/INFO]: [SkyShots] cinema: places: mer: -72 -520, grotte: ..., ecarlate: ...
+[20:47:53] [Server thread/INFO]: [Cinema] ecarlate is ready: 2 shots (45815 ms)
+[20:47:53] [Render thread/INFO]: [SkyShots] cinema: places ready after 86 s: mer: -72 -520, grotte: -, ecarlate: -888 -1192
+[20:47:57] [Server thread/INFO]: [Behemoon] the heart of the Vale: 801, 80, 734 (the Vale reaches 160 blocks around it)
+[20:48:03] [Server thread/INFO]: [Behemoon] the arrival faces yaw 90.0 (the most open view over the Vale)
+[20:48:03] [Server thread/INFO]: [Behemoon] SkyTester rides the light from minecraft:overworld to behemothmoon:behemoon (altar at 801, 79, 734)
+java.lang.RuntimeException: Unknown variable: BIOME_PALE_GARDEN
+	at net.minecraft.client.Minecraft.handler$zfm000$iris$resetPipeline(Minecraft.java:2964) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.Minecraft.m_91324_(Minecraft.java) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.Minecraft.m_91156_(Minecraft.java:2078) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.multiplayer.ClientPacketListener.m_7992_(ClientPacketListener.java:1039) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.network.protocol.game.ClientboundRespawnPacket.m_5797_(ClientboundRespawnPacket.java:78) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.network.protocol.game.ClientboundRespawnPacket.m_5797_(ClientboundRespawnPacket.java:16) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.network.protocol.PacketUtils.m_263899_(PacketUtils.java:22) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.util.thread.BlockableEventLoop.m_6367_(BlockableEventLoop.java:156) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.util.thread.ReentrantBlockableEventLoop.m_6367_(ReentrantBlockableEventLoop.java:23) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.util.thread.BlockableEventLoop.m_7245_(BlockableEventLoop.java:130) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.util.thread.BlockableEventLoop.m_18699_(BlockableEventLoop.java:115) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.Minecraft.m_91383_(Minecraft.java:1106) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.Minecraft.m_91374_(Minecraft.java:718) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.main.Main.main(Main.java:218) ~[forge-1.20.1-47.4.0.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:111) ~[fmlloader-1.20.1-47.4.0.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:99) ~[fmlloader-1.20.1-47.4.0.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonClientLaunchHandler.lambda$makeService$0(CommonClientLaunchHandler.java:25) ~[fmlloader-1.20.1-47.4.0.jar:?]
+java.lang.RuntimeException: Unknown variable: BIOME_SULFUR_CAVES
+	at net.minecraft.client.Minecraft.handler$zfm000$iris$resetPipeline(Minecraft.java:2964) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.Minecraft.m_91324_(Minecraft.java) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.Minecraft.m_91156_(Minecraft.java:2078) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.multiplayer.ClientPacketListener.m_7992_(ClientPacketListener.java:1039) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.network.protocol.game.ClientboundRespawnPacket.m_5797_(ClientboundRespawnPacket.java:78) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.network.protocol.game.ClientboundRespawnPacket.m_5797_(ClientboundRespawnPacket.java:16) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.network.protocol.PacketUtils.m_263899_(PacketUtils.java:22) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.util.thread.BlockableEventLoop.m_6367_(BlockableEventLoop.java:156) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.util.thread.ReentrantBlockableEventLoop.m_6367_(ReentrantBlockableEventLoop.java:23) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.util.thread.BlockableEventLoop.m_7245_(BlockableEventLoop.java:130) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.util.thread.BlockableEventLoop.m_18699_(BlockableEventLoop.java:115) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.Minecraft.m_91383_(Minecraft.java:1106) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.Minecraft.m_91374_(Minecraft.java:718) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.main.Main.main(Main.java:218) ~[forge-1.20.1-47.4.0.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:111) ~[fmlloader-1.20.1-47.4.0.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:99) ~[fmlloader-1.20.1-47.4.0.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonClientLaunchHandler.lambda$makeService$0(CommonClientLaunchHandler.java:25) ~[fmlloader-1.20.1-47.4.0.jar:?]
+java.lang.RuntimeException: Unknown variable: endFlashIntensity
+	at net.minecraft.client.Minecraft.handler$zfm000$iris$resetPipeline(Minecraft.java:2964) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.Minecraft.m_91324_(Minecraft.java) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.Minecraft.m_91156_(Minecraft.java:2078) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.multiplayer.ClientPacketListener.m_7992_(ClientPacketListener.java:1039) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.network.protocol.game.ClientboundRespawnPacket.m_5797_(ClientboundRespawnPacket.java:78) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.network.protocol.game.ClientboundRespawnPacket.m_5797_(ClientboundRespawnPacket.java:16) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.network.protocol.PacketUtils.m_263899_(PacketUtils.java:22) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.util.thread.BlockableEventLoop.m_6367_(BlockableEventLoop.java:156) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.util.thread.ReentrantBlockableEventLoop.m_6367_(ReentrantBlockableEventLoop.java:23) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.util.thread.BlockableEventLoop.m_7245_(BlockableEventLoop.java:130) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.util.thread.BlockableEventLoop.m_18699_(BlockableEventLoop.java:115) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.Minecraft.m_91383_(Minecraft.java:1106) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.Minecraft.m_91374_(Minecraft.java:718) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.main.Main.main(Main.java:218) ~[forge-1.20.1-47.4.0.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:111) ~[fmlloader-1.20.1-47.4.0.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:99) ~[fmlloader-1.20.1-47.4.0.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonClientLaunchHandler.lambda$makeService$0(CommonClientLaunchHandler.java:25) ~[fmlloader-1.20.1-47.4.0.jar:?]
+[20:48:08] [Render thread/INFO]: [Behemoon] shader loader found (Iris API): the sky adapts when a shader pack is on
+[20:48:09] [Server thread/INFO]: [Cinema] the cave: score 69.0 at 848, -10, 745 (260 places looked at)
+[20:48:09] [Server thread/INFO]: [Cinema] grotte is ready: 1 shots (5745 ms)
+[20:48:09] [Render thread/INFO]: [SkyShots] cinema: coming down (film stage 1)
+[20:48:09] [Render thread/INFO]: [SkyShots] cinema: image 0: OFF shot 0 (val) at 0.00, cast 0
+[20:48:10] [Render thread/INFO]: [SkyShots] cinema: image 1, OFF shot 0 (val) at 0.00, cast 0, 1 fps T: inffancy fancy-clouds B: 2
+[20:48:17] [Render thread/INFO]: [SkyShots] cinema: image 12, OFF shot 0 (val) at 0.00, cast 0, 4 fps T: inffancy fancy-clouds B: 2
+[20:48:21] [Render thread/INFO]: [SkyShots] cinema: image 24, OFF shot 0 (val) at 0.00, cast 0, 3 fps T: inffancy fancy-clouds B: 2
+[20:48:26] [Render thread/INFO]: [SkyShots] cinema: image 36, OFF shot 0 (val) at 0.00, cast 0, 3 fps T: inffancy fancy-clouds B: 2
+[20:48:29] [Server thread/INFO]: [Behemoon] SkyTester landed at 801, 80, 734 in behemothmoon:behemoon
+[20:48:29] [Server thread/INFO]: [Cinema] over the Vale: score 0.49
+[20:48:29] [Server thread/INFO]: [Cinema] the herd at 767, 85, 761, the dragon 13.0 blocks behind, 17 degrees up
+[20:48:29] [Server thread/INFO]: [Cinema] SkyTester watches the arrival (5 shots set in 17 ms; ready: [mer, ecarlate, grotte])
+[20:48:29] [Render thread/INFO]: [Cinema] the film begins
+[20:48:29] [Render thread/INFO]: [SkyShots] cinema: image 43: PLAY shot 1 (val) at 0.00, cast 0
+[20:48:34] [Render thread/INFO]: [SkyShots] cinema: image 48, PLAY shot 1 (val) at 0.67, cast 0, 2 fps T: inffancy fancy-clouds B: 2
+[20:48:38] [Render thread/INFO]: [SkyShots] cinema: image 60, PLAY shot 1 (val) at 2.67, cast 0, 3 fps T: inffancy fancy-clouds B: 2
+[20:48:43] [Render thread/INFO]: [SkyShots] cinema: image 72, PLAY shot 1 (val) at 4.67, cast 0, 2 fps T: inffancy fancy-clouds B: 2
+[20:48:44] [Render thread/INFO]: [SkyShots] cinema: image 74: PLAY shot 2 (val) at 5.00, cast 0
+[20:48:48] [Render thread/INFO]: [SkyShots] cinema: image 84, PLAY shot 2 (val) at 6.67, cast 0, 3 fps T: inffancy fancy-clouds B: 2
+[20:48:52] [Render thread/INFO]: [SkyShots] cinema: image 96, PLAY shot 2 (val) at 8.67, cast 0, 3 fps T: inffancy fancy-clouds B: 2
+[20:48:56] [Render thread/INFO]: [SkyShots] cinema: image 108, PLAY shot 2 (val) at 10.67, cast 0, 3 fps T: inffancy fancy-clouds B: 2
+[20:48:59] [Render thread/INFO]: [SkyShots] cinema: image 116: PLAY shot 3 (val) at 12.00, cast 20
+[20:49:01] [Render thread/INFO]: [SkyShots] cinema: image 120, PLAY shot 3 (val) at 12.67, cast 20, 2 fps T: inffancy fancy-clouds B: 2
+[20:49:07] [Render thread/INFO]: [SkyShots] cinema: image 132, PLAY shot 3 (val) at 14.67, cast 20, 2 fps T: inffancy fancy-clouds B: 2
+[20:49:13] [Render thread/INFO]: [SkyShots] cinema: image 144, PLAY shot 3 (val) at 16.67, cast 20, 1 fps T: inffancy fancy-clouds B: 2
+[20:49:20] [Render thread/INFO]: [SkyShots] cinema: image 156, WAIT shot 4 (mer) at 18.67, cast 0, 1 fps T: inffancy fancy-clouds B: 2
+[20:49:20] [Render thread/INFO]: [SkyShots] cinema: image 156: WAIT shot 4 (mer) at 18.67, cast 0
+[20:50:50] [Render thread/INFO]: [Cinema] mer on screen after 90.49 s in the black (not all drawn)
+[20:50:51] [Render thread/INFO]: [SkyShots] cinema: image 160, PLAY shot 4 (mer) at 19.33, cast 0, 2 fps T: inffancy fancy-clouds B: 2
+[20:50:51] [Render thread/INFO]: [SkyShots] cinema: image 160: PLAY shot 4 (mer) at 19.33, cast 0
+[20:50:54] [Render thread/INFO]: [SkyShots] cinema: image 168, PLAY shot 4 (mer) at 20.67, cast 0, 1 fps T: inffancy fancy-clouds B: 2
+[20:51:01] [Render thread/INFO]: [SkyShots] cinema: image 180, PLAY shot 4 (mer) at 22.67, cast 0, 2 fps T: inffancy fancy-clouds B: 2
+[20:51:07] [Render thread/INFO]: [SkyShots] cinema: image 192, PLAY shot 4 (mer) at 24.67, cast 0, 2 fps T: inffancy fancy-clouds B: 2
+[20:51:12] [Render thread/INFO]: [SkyShots] cinema: image 200: PLAY shot 5 (mer) at 26.00, cast 42
+[20:51:14] [Render thread/INFO]: [SkyShots] cinema: image 204, PLAY shot 5 (mer) at 26.67, cast 42, 1 fps T: inffancy fancy-clouds B: 2
+[20:51:22] [Render thread/INFO]: [SkyShots] cinema: image 216, PLAY shot 5 (mer) at 28.67, cast 42, 1 fps T: inffancy fancy-clouds B: 2
+[20:51:29] [Render thread/INFO]: [SkyShots] cinema: image 228, PLAY shot 5 (mer) at 30.67, cast 42, 2 fps T: inffancy fancy-clouds B: 2
+[20:51:36] [Render thread/INFO]: [SkyShots] cinema: image 240, WAIT shot 6 (grotte) at 32.67, cast 0, 2 fps T: inffancy fancy-clouds B: 2
+[20:51:36] [Render thread/INFO]: [SkyShots] cinema: image 240: WAIT shot 6 (grotte) at 32.67, cast 0
+[20:51:54] [Render thread/INFO]: [Cinema] grotte on screen after 18.18 s in the black
+[20:51:54] [Render thread/INFO]: [SkyShots] cinema: image 244: PLAY shot 6 (grotte) at 33.33, cast 7
+[20:51:58] [Render thread/INFO]: [SkyShots] cinema: image 252, PLAY shot 6 (grotte) at 34.67, cast 7, 2 fps T: inffancy fancy-clouds B: 2
+[20:52:03] [Render thread/INFO]: [SkyShots] cinema: image 264, PLAY shot 6 (grotte) at 36.67, cast 7, 2 fps T: inffancy fancy-clouds B: 2
+[20:52:08] [Render thread/INFO]: [SkyShots] cinema: image 276, PLAY shot 6 (grotte) at 38.67, cast 7, 2 fps T: inffancy fancy-clouds B: 2
+[20:52:11] [Render thread/INFO]: [SkyShots] cinema: image 282: WAIT shot 7 (ecarlate) at 39.67, cast 0
+[20:53:30] [Render thread/INFO]: [Cinema] ecarlate on screen after 79.31 s in the black
+[20:53:30] [Render thread/INFO]: [SkyShots] cinema: image 286, PLAY shot 7 (ecarlate) at 40.33, cast 12, 3 fps T: inffancy fancy-clouds B: 2
+[20:53:30] [Render thread/INFO]: [SkyShots] cinema: image 286: PLAY shot 7 (ecarlate) at 40.33, cast 12
+[20:53:31] [Render thread/INFO]: [SkyShots] cinema: image 288, PLAY shot 7 (ecarlate) at 40.67, cast 12, 3 fps T: inffancy fancy-clouds B: 2
+[20:53:35] [Render thread/INFO]: [SkyShots] cinema: image 300, PLAY shot 7 (ecarlate) at 42.67, cast 12, 3 fps T: inffancy fancy-clouds B: 2
+[20:53:40] [Render thread/INFO]: [SkyShots] cinema: image 312, PLAY shot 7 (ecarlate) at 44.67, cast 12, 3 fps T: inffancy fancy-clouds B: 2
+[20:53:44] [Render thread/INFO]: [SkyShots] cinema: image 324, PLAY shot 7 (ecarlate) at 46.67, cast 12, 3 fps T: inffancy fancy-clouds B: 2
+[20:53:44] [Render thread/INFO]: [Cinema] the red moon: day time 5269100, 5 degrees from the middle, 10 up
+[20:53:44] [Render thread/INFO]: [SkyShots] cinema: image 326: PLAY shot 8 (ecarlate) at 47.00, cast 3
+[20:53:48] [Render thread/INFO]: [SkyShots] cinema: image 336, PLAY shot 8 (ecarlate) at 48.67, cast 3, 2 fps T: inffancy fancy-clouds B: 2
+[20:53:52] [Render thread/INFO]: [SkyShots] cinema: image 348, PLAY shot 8 (ecarlate) at 50.67, cast 3, 2 fps T: inffancy fancy-clouds B: 2
+[20:53:56] [Render thread/INFO]: [SkyShots] cinema: image 360, WAIT shot 9 (val) at 52.67, cast 0, 3 fps T: inffancy fancy-clouds B: 2
+[20:53:56] [Render thread/INFO]: [SkyShots] cinema: image 360: WAIT shot 9 (val) at 52.67, cast 0
+[20:53:57] [Render thread/INFO]: [Cinema] the sky: day time 2872000, yaw -113.390175, pitch -39.038445 (score -2.76)
+[20:55:26] [Render thread/INFO]: [Cinema] val on screen after 90.05 s in the black (not all drawn)
+[20:55:26] [Render thread/INFO]: [SkyShots] cinema: image 364, PLAY shot 9 (val) at 53.33, cast 0, 2 fps T: inffancy fancy-clouds B: 2
+[20:55:26] [Render thread/INFO]: [SkyShots] cinema: image 364: PLAY shot 9 (val) at 53.33, cast 0
+[20:55:28] [Render thread/INFO]: [SkyShots] cinema: image 372, PLAY shot 9 (val) at 54.67, cast 0, 5 fps T: inffancy fancy-clouds B: 2
+[20:55:31] [Render thread/INFO]: [SkyShots] cinema: image 384, PLAY shot 9 (val) at 56.67, cast 0, 4 fps T: inffancy fancy-clouds B: 2
+[20:55:34] [Render thread/INFO]: [SkyShots] cinema: image 396, PLAY shot 9 (val) at 58.67, cast 0, 4 fps T: inffancy fancy-clouds B: 2
+[20:55:36] [Render thread/INFO]: [SkyShots] cinema: image 404: PLAY shot 10 (val) at 60.00, cast 0
+[20:55:38] [Render thread/INFO]: [SkyShots] cinema: image 408, PLAY shot 10 (val) at 60.67, cast 0, 1 fps T: inffancy fancy-clouds B: 2
+[20:55:46] [Render thread/INFO]: [SkyShots] cinema: image 420, PLAY shot 10 (val) at 62.67, cast 0, 1 fps T: inffancy fancy-clouds B: 2
+[20:55:54] [Render thread/INFO]: [SkyShots] cinema: image 432, PLAY shot 10 (val) at 64.67, cast 0, 1 fps T: inffancy fancy-clouds B: 2
+[20:55:55] [Render thread/INFO]: [Cinema] the film is over
+[20:55:55] [Server thread/INFO]: [Cinema] SkyTester: the end, after 191 s
+[20:55:57] [Render thread/INFO]: [System] [CHAT] SkyTester a accompli l'exploit légendaire [Porté par la lumière]
+[20:55:57] [Render thread/INFO]: [SkyShots] cinema: image 434: OFF shot 10 (val) at 65.00, cast 0
+[20:56:04] [Render thread/INFO]: [SkyShots] cinema: image 444, OFF shot 10 (val) at 65.00, cast 0, 2 fps T: inffancy fancy-clouds B: 2
+[20:56:12] [Render thread/INFO]: [SkyShots] cinema: image 456, OFF shot 10 (val) at 65.00, cast 0, 1 fps T: inffancy fancy-clouds B: 2
+[20:56:16] [Render thread/INFO]: [SkyShots] cinema: recorded 461 images
+[20:56:16] [Render thread/INFO]: [SkyShots] cinema: after the film: server at (801.5, 80.0, 734.5), screen at (801.5, 80.0, 734.5), camera is the player true, screen null, interface hidden false, chunks on screen 307, under them Block{behemothmoon:selenian_altar}[awake=true], hour 23417 / 23427, film due false, advancement true, lands visited [selenian_vale], health 20.0, on Behemoon true
+[20:56:24] [Render thread/INFO]: [SkyShots] cinema: before seeing it again: server at (810.5, 80.0, 738.5), screen at (810.5, 80.0, 738.5), camera is the player true, screen null, interface hidden false, chunks on screen 321, under them Block{behemothmoon:selenian_grass_block}, hour 23573 / 23578, film due false, advancement true, lands visited [selenian_vale], health 20.0, on Behemoon true
+[20:56:24] [Server thread/INFO]: [SkyShots] cinema: again: null
+[20:56:27] [Server thread/INFO]: [Cinema] over the Vale: score 0.70
+[20:56:27] [Server thread/INFO]: [Cinema] the herd at 767, 85, 761, the dragon 13.0 blocks behind, 17 degrees up
+[20:56:27] [Server thread/INFO]: [Cinema] SkyTester watches the arrival again (5 shots set in 13 ms; ready: [mer, ecarlate, grotte])
+[20:56:27] [Render thread/INFO]: [Cinema] the film begins (again)
+[20:57:06] [Render thread/INFO]: [SkyShots] cinema: skipping at WAIT shot 4 (mer) at 18.77, cast 0
+[20:57:07] [Server thread/INFO]: [Cinema] SkyTester: the end, after 40 s
+[20:57:08] [Render thread/INFO]: [Cinema] the film is over
+[20:57:08] [Render thread/INFO]: [SkyShots] cinema: skipped after 2407 ms
+[20:57:14] [Render thread/INFO]: [SkyShots] cinema: after skipping: server at (810.5, 80.0, 738.5), screen at (810.5, 80.0, 738.5), camera is the player true, screen null, interface hidden false, chunks on screen 321, under them Block{behemothmoon:selenian_grass_block}, hour 24593 / 24592, film due false, advancement true, lands visited [selenian_vale], health 20.0, on Behemoon true
+[20:57:14] [Render thread/INFO]: [SkyShots] done
+[20:57:15] [Server thread/INFO]: SkyTester lost connection: Internal Exception: java.nio.channels.ClosedChannelException
