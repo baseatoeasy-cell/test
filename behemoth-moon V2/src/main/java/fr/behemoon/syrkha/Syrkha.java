@@ -531,7 +531,9 @@ public final class Syrkha extends PathfinderMob implements GeoEntity {
         if(victim!=null){
             double d=flat(position(),victim.position());
             face(victim.position(),6.5f);
-            boolean exposed=level().canSeeSky(victim.blockPosition().above());
+            // (in the memory of the stone there is no light of the sky, so nothing ever "sees" it: those of ash took it for a roof and never
+            // burned nor dived. Their master breaks the roofs: they always hunt from above)
+            boolean exposed=ash() || (level().dimensionType().hasSkyLight()?level().canSeeSky(victim.blockPosition().above()):surface(victim.position())<=victim.getY()+1.5);
             if(!exposed) {
                 // under a roof or underground: straight at it, through everything
                 airStep(victim.getBoundingBox().getCenter(),1.05,.3);

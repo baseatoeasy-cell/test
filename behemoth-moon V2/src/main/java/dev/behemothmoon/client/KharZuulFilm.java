@@ -132,10 +132,18 @@ public final class KharZuulFilm {
         sortie = Channels.newChannel(o);
         image = MemoryUtil.memAlloc(r.width * r.height * 4);
         KharZuul.ecouter(s -> {
+            if (KharZuulBanc.OUI) {
+                KharZuulBanc.entendre(s);
+            }
             sons.println(String.format(Locale.ROOT, "N %.4f %s", t, s));
             log(String.format(Locale.ROOT, "%.2f %s", t, s));
         });
-        scenario(mc);
+        if (KharZuulBanc.OUI) {
+            mc.noRender = true; // (nothing to see: the ticks go as fast as they can)
+            KharZuulBanc.scenario(mc);
+        } else {
+            scenario(mc);
+        }
         mur = System.currentTimeMillis();
         marche = true;
         log("on tourne en " + r.width + "x" + r.height + ", " + MOMENTS.size() + " moments, horloge " + (dernier != null && duree != null));
@@ -246,7 +254,10 @@ public final class KharZuulFilm {
 
     // ------------------------------------------------------------------ the scenario
 
-    private static void moment(String nom, double secondes, boolean f, Runnable debut, IntConsumer chaque) {
+    /** The moment that runs is over before its time. */
+    static volatile boolean passer;
+
+    static void moment(String nom, double secondes, boolean f, Runnable debut, IntConsumer chaque) {
         MOMENTS.add(new Moment(nom, (int) Math.round(secondes * 20), f, debut == null ? () -> {
         } : debut, chaque == null ? i -> {
         } : chaque));
@@ -256,7 +267,7 @@ public final class KharZuulFilm {
         return Minecraft.getInstance().getSingleplayerServer();
     }
 
-    private static void serveur(java.util.function.BiConsumer<ServerPlayer, KharZuul> quoi) {
+    static void serveur(java.util.function.BiConsumer<ServerPlayer, KharZuul> quoi) {
         IntegratedServer s = srv();
         s.execute(() -> {
             ServerPlayer p = s.getPlayerList().getPlayers().get(0);
@@ -293,6 +304,9 @@ public final class KharZuulFilm {
         p.setItemSlot(EquipmentSlot.CHEST, new ItemStack(Items.NETHERITE_CHESTPLATE));
         p.setItemSlot(EquipmentSlot.LEGS, new ItemStack(Items.NETHERITE_LEGGINGS));
         p.setItemSlot(EquipmentSlot.FEET, new ItemStack(Items.NETHERITE_BOOTS));
+        for (EquipmentSlot s : new EquipmentSlot[]{EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET}) {
+            p.getItemBySlot(s).enchant(Enchantments.ALL_DAMAGE_PROTECTION, 4);
+        }
         ItemStack arc = new ItemStack(Items.BOW), epee = new ItemStack(Items.NETHERITE_SWORD);
         arc.enchant(Enchantments.INFINITY_ARROWS, 1);
         p.getInventory().setItem(0, epee);
@@ -302,9 +316,22 @@ public final class KharZuulFilm {
         soigner(p);
     }
 
+    /** No potion: his blows are seen in the hearts. (What would kill leaves one of them: the film goes on.) */
+    private static boolean pourDeVrai = true;
+
+    @SubscribeEvent(priority = net.minecraftforge.eventbus.api.EventPriority.LOWEST)
+    public static void survivre(net.minecraftforge.event.entity.living.LivingDamageEvent e) {
+        if (OUI && !KharZuulBanc.OUI && marche && e.getEntity() instanceof ServerPlayer p && !e.getSource().is(net.minecraft.world.damagesource.DamageTypes.GENERIC_KILL)) {
+            log(String.format(Locale.ROOT, "%.2f coup de %.1f sur %.1f, de %s", t, e.getAmount(), p.getHealth(), e.getSource().getEntity() == null ? e.getSource().getMsgId() : e.getSource().getEntity().getType().toShortString()));
+            e.setAmount(Math.min(e.getAmount(), Math.max(0.01F, p.getHealth() - 2)));
+        }
+    }
+
     private static void soigner(ServerPlayer p) {
-        p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, -1, 3, false, false, false));
-        p.addEffect(new MobEffectInstance(MobEffects.REGENERATION, -1, 3, false, false, false));
+        if (!pourDeVrai) {
+            p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, -1, 3, false, false, false));
+            p.addEffect(new MobEffectInstance(MobEffects.REGENERATION, -1, 3, false, false, false));
+        }
         p.setHealth(p.getMaxHealth());
         p.getFoodData().setFoodLevel(20);
     }
@@ -370,8 +397,80 @@ public final class KharZuulFilm {
         }
     }
 
-    /** v2.37.0-kharzuul13: what Alexandre asked for on the 26th - his thumbs, the clap that throws, his flight, the memory in the Legion's stones, the violet of the nightmare. */
+    /** v2.37.0-kharzuul14 (Alexandre, 26/12, afternoon): the wyverns that did not attack in the rematch, the fists that came out of nowhere. */
     private static void scenario(Minecraft mc) {
+        moment("voyage", 14, false, () -> {
+            mc.options.hideGui = false;
+            mc.options.bobView().set(true);
+            mc.options.renderDistance().set(9);
+        }, null);
+        versStatue(mc, () -> {
+            moment("avant ses poings", 7, false, () -> {
+                ordre("behemothmoon kharzuul phase 4");
+                placer(0.5, -24);
+            }, i -> {
+                if (i == 100) {
+                    phase(2, 2);
+                }
+                sansAiles(i > 90 && i % 10 == 0);
+            });
+            moment("ses poings", 4.2, true, () -> {
+                regardHaut = 0.58;
+                joue(Jeu.RIEN, false);
+                revenir(22);
+                attaque("PORTAILS");
+            }, KharZuulFilm::panser);
+            moment("ses poings, en courant", 4.2, true, () -> {
+                joue(Jeu.TOURNE, false);
+                revenir(26);
+                attaque("PORTAILS");
+            }, KharZuulFilm::panser);
+        });
+        moment("elle demande", 2, false, () -> {
+            joue(Jeu.RIEN, false);
+            fixe = new float[]{0, -24};
+            toucher(mc);
+        }, null);
+        moment("a quel point", 1.5, false, RevancheEcran::montrerNiveaux, null);
+        moment("oui", 10, false, () -> RevancheEcran.choisirNiveau(2), null);
+        moment("tout droit", 18, false, () -> serveur((p, k) -> p.connection.teleport(0.5, 65.05, -37.5, 0, 0)), null);
+        moment("cauchemar, avant", 2, false, () -> {
+            fixe = null;
+            phase(2, 2);
+        }, null);
+        moment("cauchemar, ses poings", 4, true, () -> {
+            joue(Jeu.TOURNE, false);
+            revenir(23);
+            attaque("PORTAILS");
+        }, KharZuulFilm::panser);
+        moment("cauchemar, ses ailes", 6, true, () -> {
+            regardHaut = 0.85;
+            revenir(26);
+            attaque("AILES");
+        }, KharZuulFilm::panser);
+        moment("cauchemar, elles attaquent", 26, true, () -> {
+            regardHaut = 0.7;
+            regardeAiles = true;
+        }, KharZuulFilm::panser);
+        moment("cauchemar, tout ensemble", 10, true, () -> {
+            regardeAiles = false;
+            joue(Jeu.COURT, false);
+        }, KharZuulFilm::panser);
+        moment("fin", 1, false, null, null);
+    }
+
+    private static boolean regardeAiles;
+
+    /** His hearts are given back now and then, never at once: one sees what was taken. */
+    private static void panser(int i) {
+        if (i % 36 == 35) {
+            serveur((p, k) -> p.setHealth(p.getMaxHealth()));
+        }
+    }
+
+    /** v2.37.0-kharzuul13: what Alexandre asked for on the 26th - his thumbs, the clap that throws, his flight, the memory in the Legion's stones, the violet of the nightmare. */
+    private static void scenarioDeLaLegion(Minecraft mc) {
+        pourDeVrai = false;
         moment("voyage", 14, false, () -> {
             mc.options.hideGui = false;
             mc.options.bobView().set(true);
@@ -546,6 +645,50 @@ public final class KharZuulFilm {
         moment("fin", 1, false, null, null);
     }
 
+    /** To his arena in the first world, the armour, then a statue set down beside it. */
+    static void versStatue(Minecraft mc) {
+        versStatue(mc, null);
+    }
+
+    /** (and what is filmed there before he is taken away) */
+    private static void versStatue(Minecraft mc, Runnable avant) {
+        moment("voyage", 14, false, () -> {
+            for (String o : new String[]{"gamemode creative @s", "execute in minecraft:overworld run tp @s 0 160 0", "time set 4000", "gamerule doDaylightCycle false", "gamerule doMobSpawning false", "gamerule sendCommandFeedback false", "gamerule announceAdvancements false", "difficulty normal"}) {
+                ordre(o);
+            }
+        }, null);
+        moment("arene", 9, false, () -> ordre("behemothmoon kharzuul arene"), null);
+        moment("equipement", 2, false, () -> {
+            serveur((p, k) -> equiper(p));
+            serveur((p, k) -> p.serverLevel().getEntitiesOfClass(dev.behemothmoon.val.GrandGardien.class, new AABB(p.blockPosition()).inflate(90)).forEach(net.minecraft.world.entity.Entity::discard));
+        }, null);
+        if (avant != null) {
+            avant.run();
+        }
+        poserStatue(mc);
+    }
+
+    private static void poserStatue(Minecraft mc) {
+        moment("la statue", 2, false, () -> serveur((p, k) -> {
+            var w = p.serverLevel();
+            Vec3 c = k == null || k.siege() == null ? p.position() : k.siege().add(0, 0.05, -28);
+            if (k != null) {
+                k.discard();
+            }
+            sansAiles(true);
+            statue = net.minecraft.core.BlockPos.containing(c).offset(-2, 0, 7);
+            StatueBlock.entiere(ModBlocks.STATUE_KHAR_ZUUL.get(), net.minecraft.core.Direction.NORTH).forEach((q, b) -> w.setBlock(statue.offset(q), b, 3));
+            p.connection.teleport(statue.getX() + 2, c.y, statue.getZ() - 4.4, 0, -22);
+            p.setExperienceLevels(12);
+        }), null);
+    }
+
+    /** (the bench: someone who runs round him, or who comes to strike) */
+    static void bougerBanc(boolean melee) {
+        jeu = melee ? Jeu.MELEE : Jeu.TOURNE;
+        arc = false;
+    }
+
     /** He claps; where one stood, where one lands. */
     private static void claque(String nom, double loin) {
         moment(nom + ", avant", 2, false, () -> {
@@ -588,7 +731,7 @@ public final class KharZuulFilm {
         }
     }
 
-    private static void toucher(Minecraft mc) {
+    static void toucher(Minecraft mc) {
         var q = statue.offset(1, 1, 0);
         mc.gameMode.useItemOn(mc.player, net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.phys.BlockHitResult(q.getCenter(), net.minecraft.core.Direction.NORTH, q, false));
     }
@@ -597,6 +740,7 @@ public final class KharZuulFilm {
 
     /** The film of the 23rd of December, kept: the whole fight, from his throne to the hammer. */
     private static void scenarioDuCombat(Minecraft mc) {
+        pourDeVrai = false;
         // the place: the grass and the sky of the first world, at ten in the morning
         moment("voyage", 14, false, () -> {
             mc.options.hideGui = false;
@@ -816,7 +960,17 @@ public final class KharZuulFilm {
     }
 
     private static void avancer(Minecraft mc) {
-        if (moment < 0 || tick >= MOMENTS.get(moment).ticks) {
+        if (KharZuulBanc.OUI) {
+            try {
+                dernier.setLong(timer, Util.getMillis() - 1_000_000_000L);
+                duree.setFloat(timer, 1.0E9F);
+            } catch (IllegalAccessException x) {
+                finir(mc);
+                return;
+            }
+        }
+        if (moment < 0 || passer || tick >= MOMENTS.get(moment).ticks) {
+            passer = false;
             moment++;
             tick = 0;
             if (moment >= MOMENTS.size()) {
@@ -947,7 +1101,20 @@ public final class KharZuulFilm {
             return;
         }
         float partial = mc.getFrameTime();
-        Vec3 but = k.getPosition(partial).add(0, k.getBbHeight() * regardHaut, 0), d = but.subtract(p.getEyePosition(partial));
+        Vec3 but = k.getPosition(partial).add(0, k.getBbHeight() * regardHaut, 0);
+        if (regardeAiles) {
+            // one of the wyverns comes: he looks at her
+            fr.behemoon.syrkha.Syrkha s = null;
+            for (var x : mc.level.entitiesForRendering()) {
+                if (x instanceof fr.behemoon.syrkha.Syrkha q && q.isAlive() && (q.doing().startsWith("HOVER") || q.doing().startsWith("SWOOP")) && (s == null || q.distanceToSqr(p) < s.distanceToSqr(p))) {
+                    s = q;
+                }
+            }
+            if (s != null) {
+                but = s.getPosition(partial).add(0, 2.2, 0);
+            }
+        }
+        Vec3 d = but.subtract(p.getEyePosition(partial));
         float y = (float) Math.toDegrees(Math.atan2(-d.x, d.z)), x = (float) -Math.toDegrees(Math.atan2(d.y, d.horizontalDistance()));
         if (jeu == Jeu.COURT) {
             // someone who runs does not look straight at him

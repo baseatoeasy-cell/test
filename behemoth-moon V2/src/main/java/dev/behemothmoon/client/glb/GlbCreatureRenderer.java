@@ -217,8 +217,17 @@ public class GlbCreatureRenderer<T extends BehemoonCreature> extends EntityRende
         teinte = dev.behemothmoon.client.fx.KharZuulTeinte.pour(entity);
         lueur = dev.behemothmoon.client.fx.TroneFx.lueur(entity);
         coupe = dev.behemothmoon.client.fx.AdieuFx.coupe(entity, partialTick);
-        dev.behemothmoon.client.fx.KharZuulAura.prendre(entity, model, pose, poseStack.last().pose(), coupe);
+        java.util.List<dev.behemothmoon.kharzuul.Sorts> portes = entity instanceof dev.behemothmoon.kharzuul.KharZuul k2 && clip.endsWith(".portails") ? dev.behemothmoon.client.fx.KharZuulScene.passages(k2) : java.util.List.of();
+        for (dev.behemothmoon.kharzuul.Sorts s : portes) {
+            if (s.v(5) == 1) {
+                avantDroit = s.v(8);
+            } else {
+                avantGauche = s.v(8);
+            }
+        }
+        dev.behemothmoon.client.fx.KharZuulAura.prendre(entity, model, pose, poseStack.last().pose(), coupe, avantDroit, avantGauche);
         draw(model, pose, poseStack, buffers, light, overlay, hidden);
+        avantDroit = avantGauche = SANS;
         cendre = false;
         lueur = 1.0F;
         coupe = -1.0E9F;
@@ -252,6 +261,9 @@ public class GlbCreatureRenderer<T extends BehemoonCreature> extends EntityRende
             }
         }
         poseStack.popPose();
+        for (dev.behemothmoon.kharzuul.Sorts s : portes) {
+            sortie(entity, s, model, pose, poseStack, buffers, light, overlay, partialTick);
+        }
         dev.behemothmoon.client.fx.TroneFx.trone(entity, poseStack, buffers, partialTick);
         teinte = 0;
         dev.behemothmoon.client.fx.KharZuulFx.ciel(entity, poseStack, buffers, partialTick);
@@ -331,6 +343,42 @@ public class GlbCreatureRenderer<T extends BehemoonCreature> extends EntityRende
     /** What is further back than this (the model's own depth) has gone through the door: it is laid flat on it, unseen. */
     private static float coupe = -1.0E9F;
 
+    /** Khar'Zuul's arms: what is further ahead than this (the model's own depth) has gone through a door; and the only arm to draw (1 right, 2 left). */
+    private static final float SANS = 1.0E9F;
+    private static float avantDroit = SANS, avantGauche = SANS, avant = SANS;
+    private static int seul;
+    private static final Map<Glb, int[]> BRAS = new WeakHashMap<>();
+
+    /** Which arm each part of a body belongs to, from the elbow down: 1 the right one, 2 the left one, 0 none. */
+    public static int[] bras(Glb glb) {
+        return BRAS.computeIfAbsent(glb, g -> {
+            int[] l = new int[g.nodes.size()];
+            for (int i = 0; i < l.length; i++) {
+                String n = g.nodes.get(i).name;
+                if (n != null && n.matches("(avant_bras|poignet|paume|index|doigts|pouce)_[dg](_\\d)?")) {
+                    l[i] = n.matches("(avant_bras|poignet|paume|index|doigts|pouce)_d.*") ? 1 : 2;
+                }
+            }
+            return l;
+        });
+    }
+
+    /** His arm out of the other door: the same arm, on the same image, moved from the door it went in to the one it comes out of. */
+    private static void sortie(BehemoonCreature entity, dev.behemothmoon.kharzuul.Sorts s, GlbModels.Loaded model, GlbPose pose, PoseStack ps, MultiBufferSource buffers, int light, int overlay, float partial) {
+        net.minecraft.world.phys.Vec3 e = entity.getPosition(partial);
+        org.joml.Vector3f z = new org.joml.Vector3f(s.v(0), s.v(1), s.v(2)).normalize(), x = new org.joml.Vector3f(0, 1, 0).cross(z).normalize(), y = new org.joml.Vector3f(z).cross(x);
+        ps.pushPose();
+        ps.translate(s.x() - e.x, s.y() - e.y, s.z() - e.z);
+        ps.mulPose(new org.joml.Quaternionf().setFromNormalized(new Matrix3f(x, y, z)));
+        ps.translate(-s.v(6), -s.v(7), -s.v(8));
+        seul = (int) s.v(5);
+        coupe = s.v(8);
+        draw(model, pose, ps, buffers, light, overlay);
+        seul = 0;
+        coupe = -1.0E9F;
+        ps.popPose();
+    }
+
     private static final ResourceLocation PLAIN = new ResourceLocation("behemothmoon", "textures/entity/glb_plain.png");
 
     public static void draw(GlbModels.Loaded model, GlbPose pose, PoseStack poseStack, MultiBufferSource buffers, int light, int overlay) {
@@ -341,11 +389,13 @@ public class GlbCreatureRenderer<T extends BehemoonCreature> extends EntityRende
         Glb glb = model.glb;
         Matrix4f m = poseStack.last().pose();
         Matrix3f n = poseStack.last().normal();
+        int[] bras = seul != 0 || avantDroit < SANS || avantGauche < SANS ? bras(glb) : null;
         for (int i = 0; i < glb.nodes.size(); i++) {
             Glb.Node node = glb.nodes.get(i);
-            if (node.mesh < 0 || !hidden.isEmpty() && hidden.contains(node.name)) {
+            if (node.mesh < 0 || !hidden.isEmpty() && hidden.contains(node.name) || seul != 0 && bras[i] != seul) {
                 continue;
             }
+            avant = bras == null || seul != 0 || bras[i] == 0 ? SANS : bras[i] == 1 ? avantDroit : avantGauche;
             Glb.Mesh mesh = glb.meshes.get(node.mesh);
             for (int p = 0; p < mesh.primitives.size(); p++) {
                 Glb.Primitive prim = mesh.primitives.get(p);
@@ -378,6 +428,7 @@ public class GlbCreatureRenderer<T extends BehemoonCreature> extends EntityRende
                 }
             }
         }
+        avant = SANS;
     }
 
     /** v2.28.0 - the model squashed flat at a height (camera-relative), dark and see-through: its shadow. */
@@ -416,11 +467,14 @@ public class GlbCreatureRenderer<T extends BehemoonCreature> extends EntityRende
             if (coupe > -1.0E8F && pos[idx[t] * 3 + 2] < coupe && pos[idx[t + 1] * 3 + 2] < coupe && pos[idx[t + 2] * 3 + 2] < coupe) {
                 continue;
             }
+            if (avant < SANS && pos[idx[t] * 3 + 2] > avant && pos[idx[t + 1] * 3 + 2] > avant && pos[idx[t + 2] * 3 + 2] > avant) {
+                continue;
+            }
             for (int c = 0; c < 4; c++) {
                 int v = idx[t + Math.min(c, 2)];
                 float x = pos[v * 3];
                 float y = pos[v * 3 + 1];
-                float z = Math.max(coupe, pos[v * 3 + 2]);
+                float z = Math.min(avant, Math.max(coupe, pos[v * 3 + 2]));
                 float px = m.m00() * x + m.m10() * y + m.m20() * z + m.m30();
                 float py = m.m01() * x + m.m11() * y + m.m21() * z + m.m31();
                 float pz = m.m02() * x + m.m12() * y + m.m22() * z + m.m32();

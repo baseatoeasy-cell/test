@@ -66,7 +66,7 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
     static final double ARENE = 64.0;
     /** State bit of the creatures he raises: drawn as black stone and embers. */
     public static final int CENDRE = 1 << 10;
-    static final String LIEN = "KzRoi";
+    public static final String LIEN = "KzRoi";
 
     private static final EntityDataAccessor<Float> RYTHME = SynchedEntityData.defineId(KharZuul.class, EntityDataSerializers.FLOAT);
 
@@ -118,6 +118,8 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
     /** For the automatic trial only: players that are not in the world's list, and who wants to read what happens. */
     static final List<ServerPlayer> ESSAI = new ArrayList<>();
     static Consumer<String> journal;
+    /** (the trials only: he strikes when he is told to) */
+    public boolean sage;
 
     private final ServerBossEvent barre = new ServerBossEvent(Component.translatable("entity.behemothmoon.khar_zuul"), BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.PROGRESS);
     private final Deroule deroule;
@@ -1438,12 +1440,12 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
         boolean tourne = clip().startsWith(PRE + "tourne_");
         Vue v = regarder(p);
         situation(v, p);
-        Attaque a = cerveau.choisir(v, random::nextDouble);
+        Attaque a = sage ? null : cerveau.choisir(v, random::nextDouble);
         if (a != null && (Math.abs(v.angle()) < 50 || a == Attaque.TAILLE || a.mecanique())) {
             lancer(w, a, p);
             return;
         }
-        boolean marche = cerveau.allure(v) == Cerveau.Allure.MARCHER;
+        boolean marche = !sage && cerveau.allure(v) == Cerveau.Allure.MARCHER;
         if (Math.abs(ecart) > (tourne ? 7 : marche ? 55 : 24)) {
             // he turns on his feet, step by step, at the pace his steps were made for
             faceYaw(yawTo(p.position()), deroule.vie() == 1 ? 6.0F : 4.5F);
@@ -2287,6 +2289,14 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
         }
     }
 
+    /** The door before him, in his own axes: where his right arm goes in, then his left one, and how far ahead of him (anim21/directs.py). */
+    private static final double[][] ENTREE = {{-1.45, 8.0}, {1.90, 8.05}};
+    private static final double DEVANT = 8.7;
+
+    /**
+     * Two straight blows through two doors. What goes into the first one comes out of the other, close to the target and in its sight:
+     * his own arm, seen by the clients (Sorts.PASSAGE, GlbCreatureRenderer).
+     */
     private void portails(ServerLevel w, double av, double ap, Vec3 f) {
         double[] coup = {1.30, 2.20};
         for (int k = 0; k < 2; k++) {
@@ -2304,10 +2314,14 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
             }
             Vec3 c = k == 0 ? depart : verrou;
             if (passe(av, ap, coup[k] - 0.58)) {
-                Vec3 a = position().add(f.scale(5)).add(gauche(position().add(f)).scale(k == 0 ? -2 : 2)).add(0, 9, 0);
-                int t = (int) Math.round(0.95 / rythme * 20);
+                Vec3 g = new Vec3(f.z, 0, -f.x), a = position().add(f.scale(DEVANT)).add(g.scale(ENTREE[k][0])).add(0, ENTREE[k][1], 0);
+                int t = (int) Math.round(1.02 / rythme * 20);
                 Sorts.envoyer(w, a, Sorts.PORTE, f.x, f.y, f.z, 2.8, t);
-                Sorts.envoyer(w, c.add(0, 9, 0), Sorts.PORTE, 0, -1, 0, 3.6, t);
+                // beside the target, between it and him, a little higher than its head: his fist stops where it stands
+                Vec3 r = position().subtract(c).multiply(1, 0, 1);
+                r = r.lengthSqr() < 1 ? f.scale(-1) : r.normalize();
+                Vec3 b = c.add(r.scale(2.95)).add(g.scale(k == 0 ? -2.25 : 2.25)).add(0, 3.3, 0), n = c.add(0, 1.0, 0).subtract(b).normalize();
+                Sorts.envoyer(w, b, Sorts.PASSAGE, n.x, n.y, n.z, t, getId(), k + 1, ENTREE[k][0], ENTREE[k][1], DEVANT, 2.8);
             }
             if (passe(av, ap, coup[k])) {
                 pris.clear();

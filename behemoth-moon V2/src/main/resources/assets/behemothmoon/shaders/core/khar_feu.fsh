@@ -226,7 +226,9 @@ void main() {
         float r = length(uv), f = smoothstep(1.0, 0.10, r + 0.95 * (br(uv.x * 0.17 + graine * 0.137, uv.y * 0.17 - Temps * 0.05).r - 0.5));
         c = vec4(col.rgb * f, f) * col.a;
     } else if (genre == 8) {
-        c = trou(uv, col.r * 2.0 - 1.0, col.g) * col.a;
+        // (param: how much its disc is gathered around it, for a door that opens right before the eyes)
+        float r = length(uv);
+        c = trou(param > 0.0 && r > 1.0 ? uv * (1.0 + (r - 1.0) * param) / r : uv, col.r * 2.0 - 1.0, col.g) * col.a;
     } else if (genre == 9) {
         // ground that burns: a crust, and the fire that shows between its plates
         vec2 q = uv + (br(uv.x * 0.031, uv.y * 0.031).rb - 0.5) * 3.0;

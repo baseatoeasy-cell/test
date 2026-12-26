@@ -286,6 +286,19 @@ public final class KharZuulScene {
         foudre = d;
     }
 
+    /** The doors his arms are going through on this image. */
+    public static List<Sorts> passages(KharZuul k) {
+        List<Sorts> l = null;
+        long t = k.level().getGameTime();
+        for (Sorts s : SORTS) {
+            if (s.genre() == Sorts.PASSAGE && (int) s.v(4) == k.getId() && t >= s.debut() && t - s.debut() <= s.v(3)) {
+                l = l == null ? new ArrayList<>() : l;
+                l.add(s);
+            }
+        }
+        return l == null ? List.of() : l;
+    }
+
     private static int vie(Sorts s) {
         return switch (s.genre()) {
             case Sorts.MARQUE -> (int) s.v(1);
@@ -300,6 +313,7 @@ public final class KharZuulScene {
             case Sorts.CLAQUE -> 18;
             case Sorts.LAME -> (int) (s.v(3) + s.v(4));
             case Sorts.PORTE -> (int) s.v(4);
+            case Sorts.PASSAGE -> (int) s.v(3);
             case Sorts.LIENS -> 14;
             case Sorts.COUPE -> 7;
             default -> 44;
@@ -1211,6 +1225,19 @@ public final class KharZuulScene {
                     x = x.scale(e * r);
                     y = y.scale(e * r);
                     g.quad(c.subtract(x).subtract(y), c.add(x).subtract(y), c.add(x).add(y), c.subtract(x).add(y), -e, -e, e, e, 1, 1, 0, 1, TROU, 0, 0);
+                }
+            }
+            case Sorts.PASSAGE -> {
+                Vec3 n = new Vec3(s.v(0), s.v(1), s.v(2)).normalize(), x = new Vec3(0, 1, 0).cross(n).normalize(), y = n.cross(x);
+                float k = doux(age / 5) * doux((s.v(3) - age) / 5), e = 2.2F, r = s.v(9) * 0.62F * k;
+                if (r > 0.05F) {
+                    Vec3 a = x.scale(e * r), b = y.scale(e * r);
+                    g.quad(c.subtract(a).subtract(b), c.add(a).subtract(b), c.add(a).add(b), c.subtract(a).add(b), -e, -e, e, e, 1, 1, 0, 1, TROU, 0, 3);
+                    for (int i = 0; i < 11; i++) {
+                        float an = Mth.TWO_PI * i / 11 + 0.9F * g.t;
+                        g.flamme(c.add(x.scale(Math.cos(an) * r * 1.12)).add(y.scale(Math.sin(an) * r * 1.12)), 0.34 * k, (0.9 + 0.5 * alea(gr + i, 71)) * k, 0.85F * k, FLAMME, gr + i * 5);
+                    }
+                    g.lueur(c.add(n.scale(1.2)), 4.6 * k, 1.0F, 0.50F, 0.18F, 0.55F * k, 0.3F);
                 }
             }
             case Sorts.LIENS -> {

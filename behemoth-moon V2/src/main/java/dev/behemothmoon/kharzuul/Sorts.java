@@ -55,6 +55,8 @@ public record Sorts(byte genre, long debut, double x, double y, double z, float[
     public static final int ECLAT = 15;
     /** Radius of the arc, its width (degrees), direction (degrees), height. */
     public static final int COUPE = 16;
+    /** Where his arm comes out: the way out (three), ticks, his number, which arm (1 right, 2 left), where it goes in (three, his own axes), radius. */
+    public static final int PASSAGE = 18;
     /** How hard he fights here: all that is his takes the colour of it. */
     public static final int NIVEAU = 17;
 

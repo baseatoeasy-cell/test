@@ -45,7 +45,8 @@ public final class KharZuulAura {
     private static int image;
     private static boolean rate;
 
-    private record Morceau(GlbModels.Loaded modele, GlbPose pose, Matrix4f m, float coupe) {
+    /** coupe: what is further back is gone; droit, gauche: what is further ahead of each arm is gone (KharZuul.portails). */
+    private record Morceau(GlbModels.Loaded modele, GlbPose pose, Matrix4f m, float coupe, float droit, float gauche) {
     }
 
     private static final class Prise {
@@ -61,7 +62,7 @@ public final class KharZuulAura {
     }
 
     /** From the renderer: this creature is on this image, in this pose. */
-    public static void prendre(BehemoonCreature e, GlbModels.Loaded modele, GlbPose pose, Matrix4f m, float coupe) {
+    public static void prendre(BehemoonCreature e, GlbModels.Loaded modele, GlbPose pose, Matrix4f m, float coupe, float droit, float gauche) {
         courante = null;
         if (!(e instanceof KharZuul || e instanceof Ombre) || aura == null) {
             return;
@@ -69,14 +70,14 @@ public final class KharZuulAura {
         Prise p = PRISES.computeIfAbsent(e, x -> new Prise());
         p.image = image;
         p.morceaux.clear();
-        p.morceaux.add(new Morceau(modele, pose, new Matrix4f(m), coupe));
+        p.morceaux.add(new Morceau(modele, pose, new Matrix4f(m), coupe, droit, gauche));
         courante = p;
     }
 
     /** What it holds belongs to its shape. */
     public static void avec(GlbModels.Loaded modele, GlbPose pose, Matrix4f m) {
         if (courante != null) {
-            courante.morceaux.add(new Morceau(modele, pose, new Matrix4f(m), -1.0E9F));
+            courante.morceaux.add(new Morceau(modele, pose, new Matrix4f(m), -1.0E9F, 1.0E9F, 1.0E9F));
         }
     }
 
@@ -164,10 +165,13 @@ public final class KharZuulAura {
         Glb glb = q.modele.glb;
         Matrix4f m = q.m;
         float[] x = new float[9];
-        for (Glb.Node node : glb.nodes) {
+        int[] bras = q.droit < 1.0E8F || q.gauche < 1.0E8F ? dev.behemothmoon.client.glb.GlbCreatureRenderer.bras(glb) : null;
+        for (int k = 0; k < glb.nodes.size(); k++) {
+            Glb.Node node = glb.nodes.get(k);
             if (node.mesh < 0) {
                 continue;
             }
+            float avant = bras == null || bras[k] == 0 ? 1.0E9F : bras[k] == 1 ? q.droit : q.gauche;
             Glb.Mesh mesh = glb.meshes.get(node.mesh);
             for (int p = 0; p < mesh.primitives.size(); p++) {
                 float[] pos = q.pose.positions[node.mesh][p];
@@ -179,9 +183,12 @@ public final class KharZuulAura {
                     if (pos[idx[t] * 3 + 2] < q.coupe && pos[idx[t + 1] * 3 + 2] < q.coupe && pos[idx[t + 2] * 3 + 2] < q.coupe) {
                         continue;
                     }
+                    if (pos[idx[t] * 3 + 2] > avant && pos[idx[t + 1] * 3 + 2] > avant && pos[idx[t + 2] * 3 + 2] > avant) {
+                        continue;
+                    }
                     for (int c = 0; c < 3; c++) {
                         int i = idx[t + c] * 3;
-                        float a = pos[i], d = pos[i + 1], e = Math.max(q.coupe, pos[i + 2]);
+                        float a = pos[i], d = pos[i + 1], e = Math.min(avant, Math.max(q.coupe, pos[i + 2]));
                         x[c * 3] = m.m00() * a + m.m10() * d + m.m20() * e + m.m30();
                         x[c * 3 + 1] = m.m01() * a + m.m11() * d + m.m21() * e + m.m31();
                         x[c * 3 + 2] = m.m02() * a + m.m12() * d + m.m22() * e + m.m32();
