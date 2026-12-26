@@ -51,7 +51,7 @@ class Painter:
 # ------------------------------------------------------------------ simulation
 class Sim:
     """Everything from a list of births: arrays of t0,life,x0,v,drag,rise,size0,size1,kind... evaluated in closed form at any time."""
-    F='t0 life x y z vx vy vz drag rise s0 s1 heat a kind tex spin ang r g b ground'.split()
+    F='t0 life x y z vx vy vz drag rise s0 s1 heat a kind tex spin ang r g b ground upright'.split()
     def __init__(s): s.L=[]
     def add(s,n,**k):
         a=np.zeros((n,len(s.F)),np.float32)
@@ -76,8 +76,8 @@ def sprites(sim,t,cam,light,shut=.5/30,fog=None):
     x,y,d=project(X,cam); x2,y2,_=project(X+(V-np.array(cam['v']))*shut,cam); q=u/c['life']; size=c['s0']+(c['s1']-c['s0'])*(1-(1-q)**2); r=size*cam['f']/np.maximum(d,.3)
     k=c['kind'].astype(int); P=np.zeros(len(u),DT); P['x']=x;P['y']=y;P['d']=d;P['tex']=c['tex']
     dx,dy=x2-x,y2-y; l=np.hypot(dx,dy); st=np.minimum(l,r*2.2); an=c['ang']+c['spin']*u
-    sp=(k==2); P['c']=np.where(sp,dx/np.maximum(l,1e-3),np.cos(an)); P['s']=np.where(sp,dy/np.maximum(l,1e-3),np.sin(an)); mv=(~sp)&(l>r*.25); P['c']=np.where(mv,dx/np.maximum(l,1e-3),P['c']); P['s']=np.where(mv,dy/np.maximum(l,1e-3),P['s'])
-    P['rx']=np.where(sp,np.maximum(r,.55)+l*.6,r+np.where(mv,st*.6,0)); P['ry']=np.maximum(r,.55)
+    sp=(k==2); P['c']=np.where(sp,dx/np.maximum(l,1e-3),np.cos(an)); P['s']=np.where(sp,dy/np.maximum(l,1e-3),np.sin(an)); mv=(~sp)&(l>r*.25)&(c['upright']<.5); up=c['upright']>.5; sway=np.sin(c['ang']*5+u*7)*.25; P['c']=np.where(up,np.cos(sway),P['c']); P['s']=np.where(up,np.sin(sway),P['s']); P['c']=np.where(mv,dx/np.maximum(l,1e-3),P['c']); P['s']=np.where(mv,dy/np.maximum(l,1e-3),P['s'])
+    P['rx']=np.where(sp,np.maximum(r,.55)+l*.6,r+np.where(mv,st*.6,0)); P['ry']=np.maximum(r,.55); P['rx']=np.where(up,r*.62,P['rx']); P['ry']=np.where(up,r*1.55,P['ry'])
     fade=np.clip(q/.08,0,1)*np.clip((1-q)/.35,0,1); P['mode']=np.where(k==4,1,k)
     P['a']=c['a']*np.where(sp,np.clip((1-q)*2,0,1)*np.clip(r/.55,.05,1),np.where(k==1,fade,np.clip((1-q)/.25,0,1)))
     P['heat']=c['heat']*np.clip(1.05-q*.95,0,1); P['erode']=np.where((k==0)|(k==3),.08+.72*q**1.3,.06+.35*q); P['soft']=np.where(sp,.3,np.maximum(.35,size*.7))

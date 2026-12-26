@@ -60,9 +60,9 @@ class Shot:
         g=s.g; z=s.ground(x,y); n=len(x)
         def born(rate,hold,lo=0.):
             per=g.poisson(rate*np.clip(until-np.maximum(t,-1.5),0,hold)); i=np.repeat(np.arange(n),per); u=g.random(len(i)); st=np.maximum(t[i],-1.5); return i,st+u*np.clip(until-st,0,hold),len(i)
-        i,T,m=born(5.5*density,hold); age=np.clip((T-np.maximum(t[i],-1.5))/hold,0,1) if hold<50 else 0*T; big=np.where(g.random(m)<.12,1.9,1.)*(1-.55*age)*flame
-        s.sim.add(m,t0=T,life=.45+.55*g.random(m),x=x[i]+g.random(m)-.5,y=y[i]+g.random(m)-.5,z=z[i]-.1,vx=g.normal(size=m)*.7,vy=g.normal(size=m)*.7,vz=2.2+2.2*g.random(m),drag=1.4,rise=2.8,s0=.42*big,s1=(.8+.8*g.random(m))*big,heat=.86,a=.72,kind=0)
-        i,T,m=born(.55*density,hold+1.); s.sim.add(m,t0=T+.15,life=2.2+1.6*g.random(m),x=x[i],y=y[i],z=z[i]+1.,vx=g.normal(size=m)*.8,vy=g.normal(size=m)*.8,vz=3+2*g.random(m),drag=.9,rise=2.4,s0=.9,s1=3.2+2.6*g.random(m),a=.34,kind=1,r=.055,g=.05,b=.05)
+        pick=g.random(n)<min(1.,density*1.1); X_=(x,y,z,t,n); x,y,z,t=x[pick],y[pick],z[pick],t[pick]; n=len(x); i,T,m=born(5.5*max(density,.9),hold); age=np.clip((T-np.maximum(t[i],-1.5))/hold,0,1) if hold<50 else 0*T; big=np.where(g.random(m)<.12,1.9,1.)*(1-.55*age)*flame
+        s.sim.add(m,t0=T,life=.45+.55*g.random(m),x=x[i]+g.random(m)-.5,y=y[i]+g.random(m)-.5,z=z[i]-.1,vx=g.normal(size=m)*.7,vy=g.normal(size=m)*.7,vz=2.2+2.2*g.random(m),drag=1.4,rise=2.8,s0=.42*big,s1=(.8+.8*g.random(m))*big,heat=.86,a=.72,kind=0,spin=0.,upright=1.)
+        x,y,z,t,n=X_; i,T,m=born(.55*density,hold+1.); s.sim.add(m,t0=T+.15,life=2.2+1.6*g.random(m),x=x[i],y=y[i],z=z[i]+1.,vx=g.normal(size=m)*.8,vy=g.normal(size=m)*.8,vz=3+2*g.random(m),drag=.9,rise=2.4,s0=.9,s1=3.2+2.6*g.random(m),a=.34,kind=1,r=.055,g=.05,b=.05)
         i,T,m=born(1.2*density,hold+1.5); s.sim.add(m,t0=T,life=1.2+1.8*g.random(m),x=x[i]+g.random(m)-.5,y=y[i]+g.random(m)-.5,z=z[i]+.2,vx=g.normal(size=m)*1.6,vy=g.normal(size=m)*1.6,vz=4+5*g.random(m),drag=1.1,rise=2.2,s0=.035,s1=.012,a=1.,kind=2,r=9.,g=2.7,b=.4)
     def dust(s,t,x,y,n=60,v=6.,size=2.4,color=(.30,.24,.20),up=2.5,life=1.8,a=.4,ring=0.):
         g=s.g; an=g.random(n)*6.283; sp=v*(.35+.8*g.random(n)); z=s.ground(np.full(n,x),np.full(n,y)); s.sim.add(n,t0=t+g.random(n)*.08,life=life*(.6+.7*g.random(n)),x=x+np.cos(an)*ring,y=y+np.sin(an)*ring,z=z+.2,vx=np.cos(an)*sp,vy=np.sin(an)*sp,vz=up*(.2+g.random(n)),drag=2.2,rise=.5,s0=.35*size/2.4,s1=size*(.6+.7*g.random(n)),a=a,kind=1,r=color[0],g=color[1],b=color[2])
@@ -244,8 +244,8 @@ def shot4(S,Z):
     S.cast+=cast_line(S,Z,-6,60,seed=31,dens=.5,reach=.6,see=lambda x,y:not(-6<x-front(y)<-.4))
     H=(-3,34,base+27); duel(S,Z,1.35,H,base); duel(S,Z,2.15,(24,66,base+34),base,seed=2,scale=1.); 
     # a third one spits its green fire at another drake
-    ks=[(t,x,y,base+h) for t,x,y,h in ((-1,-70,60,16),(.5,-46,64,24),(2,-24,72,31),(3.4,-4,84,35),(4.4,10,96,38))]; j=Z.Actor('dragon_de_jade',1.12); j.play(-9,'vol',loop=True,speed=1.2); j.play(1.2,'souffle-vert',start=.9,speed=.8,fade=.3); F=Flight(ks,glb=True); S.cast.append((j,F))
-    kd=[(t,x,y,base+h) for t,x,y,h in ((-1,60,60,44),(.5,40,80,42),(2,18,94,42),(3.4,-8,104,46),(4.4,-24,100,50))]; e=Z.Wyvern('syrkha',1.15); e.play(-9,'flight',loop=True); FD=Flight(kd); S.cast.append((e,FD))
+    ks=[(t,x,y,base+h) for t,x,y,h in ((-1,-70,60,6),(.5,-46,64,13),(2,-24,72,19),(3.4,-4,84,23),(4.4,10,96,26))]; j=Z.Actor('dragon_de_jade',1.12); j.play(-9,'vol',loop=True,speed=1.2); j.play(1.2,'souffle-vert',start=.9,speed=.8,fade=.3); F=Flight(ks,glb=True); S.cast.append((j,F))
+    kd=[(t,x,y,base+h) for t,x,y,h in ((-1,60,60,34),(.5,40,80,31),(2,18,94,30),(3.4,-8,104,33),(4.4,-24,100,36))]; e=Z.Wyvern('syrkha',1.15); e.play(-9,'flight',loop=True); FD=Flight(kd); S.cast.append((e,FD))
     def mouth(t): p=F(t); a=F.p(t); h=math.radians(F.head(t)[0]); m=a+np.array([math.cos(h)*7.5,math.sin(h)*7.5,3.4]); d=FD.p(t)-m; return m,d/np.linalg.norm(d)
     S.breath(mouth,1.6,2.9,rate=700,speed=62,kind=3,size=(.3,1.9),life=.6,spread=.05)
     S.cam=spline([(0,-20,4,base+17),(.8,-17.5,10,base+21),(1.35,-15.5,14,base+24.5),(2.2,-13,17,base+24),(3.4,-11,19,base+20)]); S.to=spline([(0,-9,17,base+20.5),(.8,-5.5,27,base+25.5),(1.35,-2.6,35,base+27),(1.9,2.5,43,base+24.5),(2.6,7.5,46,base+20),(3.4,10,48,base+15.5)]); S.fov=lambda t:66-10*float(sm(.6,1.4,np.array(t))); S.shake=lambda t:.15+1.3*math.exp(-max(0,t-1.35)*5)*(t>1.3)
@@ -262,7 +262,7 @@ def shot5(S,Z):
             ks=[(t,x+math.cos(o+t*1.35)*r*.55,y+math.sin(o+t*1.35)*r*.6,base+h+3*math.sin(t*2+o)) for t in np.linspace(-1,6,16)]
             a=Z.Wyvern('syrkha',1.15) if n=='syrkha' else Z.Actor(n,1.1); a.play(-9,'flight' if n=='syrkha' else 'vol',loop=True,start=k*.5); S.cast.append((a,Flight(ks,glb=n!='syrkha',bank=.7)))
     # the one it crushes: a drake's prey turned towards us, then nothing but the paw
-    ks=[(-1,x0-26,y0+30,base+26),(.4,x0-9,y0+13,base+20),(1.2,x0-2,y0+4,base+15),(1.55,x0,y0,base+9),(1.75,x0,y0-1,base+1.2),(1.8,x0,y0-1,base+1.),(6,x0,y0-1,base+1.)]; j=Z.Actor('dragon_de_jade',1.12); j.play(-9,'vol',loop=True,speed=1.4); j.play(1.25,'chute',start=.2,speed=1.5); pj=spline(ks)
+    ks=[(-1,x0-26,y0+30,base+26),(.4,x0-9,y0+13,base+20),(1.1,x0-3,y0+2,base+15),(1.55,x0-1.5,y0-4,base+7),(1.75,x0-1.5,y0-5.5,base+1.4),(1.8,x0-1.5,y0-5.5,base+1.2),(6,x0-1.5,y0-5.5,base+1.2)]; j=Z.Actor('dragon_de_jade',1.12); j.play(-9,'vol',loop=True,speed=1.4); j.play(1.25,'chute',start=.2,speed=1.5); pj=spline(ks)
     S.cast.append((j,lambda t:(*pj(t),150,(25*float(sm(1.2,1.7,np.array(t)))),70*float(sm(1.25,1.72,np.array(t))))))
     v=Z.Wyvern('varkhun',.80); v.fade=.3; v.play(-9,'glide',loop=True,start=.4); v.play(.3,'dive',start=.5,speed=.7); v.play(TI-.22,'land',start=1.0,speed=1.15,fade=.22); v.play(TI+.95,'roar',start=.05,speed=.92,fade=.35)
     zf=base+112*.8/16; pv=spline([(-.8,x0+26,y0+120,base+150),(.3,x0+13,y0+66,base+100),(1.1,x0+4,y0+24,base+48),(TI-.12,x0,y0+3,zf+7),(TI,x0,y0,zf-.6),(TI+.25,x0,y0-.3,zf-.9),(TI+.8,x0,y0-.4,zf-.1),(6,x0,y0-.4,zf)])

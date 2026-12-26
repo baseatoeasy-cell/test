@@ -40,7 +40,7 @@ def main(d,o,only=None):
 
         n,f=int(os.path.basename(p)[1]),int(os.path.basename(p)[3:7]); q=o+'/s%d_%04d.png'%(n,f)
         if os.path.exists(q) or (n,f) not in M: continue
-        m=M[n,f]; img,z=read(p); h,w=z.shape; z=np.where(z>1e5,1e5,z); m4,fov,v=m['cam'][f]; F=w/2/math.tan(math.radians(fov)/2); cam=dict(M=m4,f=F,cx=w/2,cy=h/2,w=w,h=h,v=v); L=m['lights'][f]; dk=m['dark'][f]
+        m=M[n,f]; img,z=read(p); h,w=z.shape; z=cv2.medianBlur(np.where(z>1e4,1e4,z).astype(np.float32),5); m4,fov,v=m['cam'][f]; F=w/2/math.tan(math.radians(fov)/2); cam=dict(M=m4,f=F,cx=w/2,cy=h/2,w=w,h=h,v=v); L=m['lights'][f]; dk=m['dark'][f]
         # planar depth from the ray length is not needed: Cycles gives the planar one
         sim=sims.setdefault(id(m['sim']),fx.Sim()); sim.A=m['sim']
         def light(X,t):
