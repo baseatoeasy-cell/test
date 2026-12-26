@@ -63,7 +63,8 @@ public final class WatcherEvents {
             long key = Math.floorDiv(level.getDayTime(), 24000L);
             if (data.duskKey != key) {
                 data.duskKey = key;
-                data.duskWatcher = enabled && level.random.nextDouble() < BMConfig.getD(BMConfig.WATCHER_DUSK_CHANCE);
+                // (not in a night of Vesh: he would stand in front of its moon)
+                data.duskWatcher = enabled && !dev.behemothmoon.vesh.LuneVesh.ID.equals(MoonScheduler.plannedFor(level, key)) && level.random.nextDouble() < BMConfig.getD(BMConfig.WATCHER_DUSK_CHANCE);
                 data.duskAzimuth = level.random.nextFloat() * 360.0F;
                 data.setDirty();
                 if (data.duskWatcher) {
@@ -91,7 +92,7 @@ public final class WatcherEvents {
         if (isDayTime(level)) {
             return data.dawnWatcher ? DAWN : NONE;
         }
-        return data.duskWatcher ? DUSK : NONE;
+        return data.duskWatcher && !dev.behemothmoon.vesh.LuneVesh.levee(level) ? DUSK : NONE;
     }
 
     private static float azimuth(ServerLevel level, int kind) {

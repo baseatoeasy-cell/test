@@ -328,7 +328,7 @@ public final class VeshCiel {
         BufferBuilder b = Tesselator.getInstance().getBuilder();
         b.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
         for (int c = 0; c < 4; c++) {
-            b.vertex(c == 1 || c == 2 ? 1 : -1, c >= 2 ? 1 : -1, 1.0).color(Math.min(1, 0.62F * f), Math.min(1, 0.22F * f), Math.min(1, 0.38F * f), 1.0F).endVertex();
+            b.vertex(c == 1 || c == 2 ? 1 : -1, c >= 2 ? 1 : -1, 1.0).color(Math.min(1, 0.85F * f), Math.min(1, 0.34F * f), Math.min(1, 0.55F * f), 1.0F).endVertex();
         }
         BufferUploader.drawWithShader(b.end());
         s.popPose();
@@ -648,7 +648,7 @@ public final class VeshCiel {
         Vec3 c = a.getPosition(p), h = c.add(0, 6.4, 0);
         float r = a.rompue(p), n = Mth.clamp((a.tickCount + p) / 24, 0, 1) * (1 - KharZuulScene.doux(r * 1.6F));
         if (n > 0.01F) {
-            double w = (a.gardee() ? 0.42 : 0.62) * (0.86 + 0.24 * b) * n;
+            double w = (a.gardee() ? 0.62 : 0.95) * (0.86 + 0.24 * b) * n;
             Vec3 d = new Vec3(lune.x, Math.max(0.30, lune.y), lune.z).normalize();
             g.ruban(h, h.add(d.scale(210)), w, w * 1.6, 0, 210, 1, 1, 1, 0.92F * n, RAYON_, 7 + a.genre(), 0);
             // (seen from afar, over the trees)

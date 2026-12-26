@@ -30,7 +30,7 @@ import java.util.function.IntConsumer;
 final class VeshFilm {
 
     private static final boolean VUES = Boolean.getBoolean("behemothmoon.skyshots.film.court");
-    private static volatile BlockPos rive, plaine;
+    private static volatile BlockPos rive, plaine, mur = BlockPos.ZERO;
     /** What the eyes follow. */
     private static volatile Vec3 vise;
 
@@ -139,9 +139,24 @@ final class VeshFilm {
     /** Set down some way from a point, turned towards it, the moon behind it if one can. */
     private static void devant(Vec3 c, double loin, double haut) {
         KharZuulFilm.serveur((p, k) -> {
-            Vec3 o = c.add(-loin, 0, loin * 0.35);
-            int y = p.serverLevel().getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, (int) Math.floor(o.x), (int) Math.floor(o.z));
-            p.connection.teleport(o.x, y + 0.1, o.z, -90, -6);
+            // (from the side from which one sees it whole: no hill between, about as high, the moon behind it if one can)
+            Vec3 o = c;
+            double note = Double.MAX_VALUE;
+            for (int i = 0; i < 16; i++) {
+                double an = Math.PI + (i % 2 == 0 ? 1 : -1) * 0.39 * ((i + 1) / 2), x = c.x + Math.cos(an) * loin, z = c.z + Math.sin(an) * loin;
+                int h = haut(p.serverLevel(), (int) Math.floor(x), (int) Math.floor(z)) + 1;
+                Vec3 oeil = new Vec3(x, h + 1.7, z);
+                boolean vu = true;
+                for (double b : new double[]{1.2, 4, 7}) {
+                    vu &= p.level().clip(new net.minecraft.world.level.ClipContext(oeil, c.add(oeil.subtract(c).multiply(1, 0, 1).normalize().scale(2)).add(0, b, 0), net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.ANY, p)).getType() == net.minecraft.world.phys.HitResult.Type.MISS;
+                }
+                double n = 0.6 * i + 2 * Math.abs(h - c.y) + (vu ? 0 : 60) + (sec(p.serverLevel(), (int) Math.floor(x), h - 1, (int) Math.floor(z)) ? 0 : 200);
+                if (n < note) {
+                    note = n;
+                    o = new Vec3(x, h, z);
+                }
+            }
+            p.connection.teleport(o.x, o.y + 0.1, o.z, (float) Math.toDegrees(Math.atan2(-(c.x - o.x), c.z - o.z)), -6);
             p.setDeltaMovement(Vec3.ZERO);
             vise = c.add(0, haut, 0);
         });
@@ -202,10 +217,44 @@ final class VeshFilm {
             Siege s = siege();
             log("ancres : " + (s == null ? "pas de siege" : s.ancres()));
             if (s != null && !s.ancres().isEmpty()) {
-                devant(s.ancres().get(0), 15, 4.2);
+                devant(s.ancres().get(0), 14, 4.2);
             }
         }), VeshFilm::tenir);
         moment("sa garde", 9, true, null, VeshFilm::tenir);
+        // (not filmed: a wall between a Titan and the player, then what is left of it)
+        moment("un mur devant le Titan", 13, false, () -> KharZuulFilm.serveur((p, k) -> {
+            ServerLevel w = p.serverLevel();
+            var m = w.getEntitiesOfClass(dev.behemothmoon.creature.KorvathTitan.class, new AABB(p.blockPosition()).inflate(170), LuneVesh::tient).stream().findFirst().orElse(null);
+            log("titan : " + m);
+            if (m == null) {
+                return;
+            }
+            BlockPos o = m.blockPosition();
+            int y = o.getY();
+            for (BlockPos q : BlockPos.betweenClosed(o.offset(-4, 0, -4), o.offset(14, 5, 4))) {
+                w.setBlockAndUpdate(q, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
+            }
+            for (BlockPos q : BlockPos.betweenClosed(o.offset(-4, -1, -4), o.offset(14, -1, 4))) {
+                w.setBlockAndUpdate(q, net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
+            }
+            for (BlockPos q : BlockPos.betweenClosed(o.offset(5, 0, -4), o.offset(5, 4, 4))) {
+                w.setBlockAndUpdate(q, net.minecraft.world.level.block.Blocks.COBBLESTONE.defaultBlockState());
+            }
+            mur = o.offset(5, 0, 0);
+            p.connection.teleport(o.getX() + 10.5, y, o.getZ() + 0.5, 90, 0);
+            m.setTarget(p);
+        }), i -> {
+            tenir(i);
+            if (i % 60 == 59) {
+                KharZuulFilm.serveur((p, k) -> {
+                    int n = 0;
+                    for (BlockPos q : BlockPos.betweenClosed(mur.offset(0, 0, -4), mur.offset(0, 4, 4))) {
+                        n += p.serverLevel().getBlockState(q).is(net.minecraft.world.level.block.Blocks.COBBLESTONE) ? 1 : 0;
+                    }
+                    log("mur : il reste " + n + "/45 blocs");
+                });
+            }
+        });
         moment("la garde tombee, avant", 1.5, false, () -> KharZuulFilm.serveur((p, k) -> {
             Siege s = siege();
             if (s != null) {
