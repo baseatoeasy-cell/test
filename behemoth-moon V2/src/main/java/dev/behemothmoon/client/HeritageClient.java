@@ -447,7 +447,7 @@ public final class HeritageClient {
     /** Is this the player seeing his own gesture through his own eyes? */
     static boolean premiere(LivingEntity e) {
         Minecraft mc = Minecraft.getInstance();
-        return e == mc.player && mc.options.getCameraType().isFirstPerson();
+        return e == mc.player && mc.getCameraEntity() == e && mc.options.getCameraType().isFirstPerson();
     }
 
     private static Repere repere(LivingEntity e, boolean off, float partial) {
