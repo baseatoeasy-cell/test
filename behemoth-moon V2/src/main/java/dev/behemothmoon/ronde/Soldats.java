@@ -326,8 +326,14 @@ public final class Soldats {
                     pas = proche(c);
                     sens = e.sens;
                 } else if (c.colonne() && e != null && e.pas >= 0 && e.pas < n && m.distanceToSqr(Vec3.atBottomCenterOf(c.chemin().get(e.pas))) < 24 * 24) {
-                    pas = e.pas; // (he takes the lead where the other left it)
+                    pas = e.pas; // (he takes the lead where the other left it: at the nearest of the points that follow)
                     sens = e.sens;
+                    for (int k = 1, i = pas + sens; !c.boucle() && k <= 8 && i >= 0 && i < n; k++, i += sens) {
+                        if (m.distanceToSqr(Vec3.atBottomCenterOf(c.chemin().get(i))) < m.distanceToSqr(Vec3.atBottomCenterOf(c.chemin().get(pas)))) {
+                            pas = i;
+                        }
+                    }
+                    suite = Math.max(suite, e.halte);
                 } else {
                     pas = proche(c);
                 }
@@ -393,6 +399,10 @@ public final class Soldats {
                 to = Mth.clamp(pas + sens, 0, n - 1);
                 suite = now + 60;
                 m.getNavigation().stop();
+                if (c.colonne() && !seul && e != null) {
+                    e.retourne = !e.retourne;
+                    e.halte = suite;
+                }
             }
             pas = to;
             restant = Double.MAX_VALUE;

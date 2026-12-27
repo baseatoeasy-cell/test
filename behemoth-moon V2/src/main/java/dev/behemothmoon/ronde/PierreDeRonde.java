@@ -195,6 +195,9 @@ public final class PierreDeRonde extends BaseEntityBlock {
         private Consigne consigne;
         /** The column's step on the way, and its direction. */
         int pas = -1, sens = 1;
+        /** At the end of a way that does not close, the column turns about: the last one leads back (nobody has to walk through the others). */
+        boolean retourne;
+        long halte;
 
         public Entite(BlockPos p, BlockState s) {
             super(ModBlocks.RONDE.get(), p, s);
@@ -518,7 +521,8 @@ public final class PierreDeRonde extends BaseEntityBlock {
         /** The one who walks just ahead of this rank in the column, or null: he leads. */
         @Nullable
         BehemoonCreature avant(ServerLevel w, BehemoonCreature m) {
-            for (int i = Math.min(m.rang, soldats.size()) - 1; i >= 0; i--) {
+            int cote = retourne ? 1 : -1;
+            for (int i = (retourne ? m.rang : Math.min(m.rang, soldats.size())) + cote; i >= 0 && i < soldats.size(); i += cote) {
                 if (w.getEntity(soldats.get(i).id) instanceof BehemoonCreature c && c != m && c.isAlive() && c.getTarget() == null && c.distanceToSqr(m) < 40 * 40) {
                     return c;
                 }
@@ -529,7 +533,8 @@ public final class PierreDeRonde extends BaseEntityBlock {
         /** The one just behind, if he is on the way too. */
         @Nullable
         BehemoonCreature apres(ServerLevel w, BehemoonCreature m) {
-            for (int i = m.rang + 1; i < soldats.size(); i++) {
+            int cote = retourne ? -1 : 1;
+            for (int i = (retourne ? Math.min(m.rang, soldats.size()) : m.rang) + cote; i >= 0 && i < soldats.size(); i += cote) {
                 if (w.getEntity(soldats.get(i).id) instanceof BehemoonCreature c && c != m && c.isAlive() && c.getTarget() == null) {
                     return c;
                 }

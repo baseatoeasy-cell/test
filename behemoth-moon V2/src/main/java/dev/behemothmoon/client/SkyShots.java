@@ -4027,6 +4027,15 @@ public final class SkyShots {
                 }
                 deux[0] = second245(server, server.getLevel(L), new Vec3(x + 2.5, y, z + 4.5), "Compagnon");
                 deux[0].getInventory().clearContent();
+                var w = server.getLevel(L);
+                for (BlockPos q : BlockPos.betweenClosed(statue.offset(-6, -1, -6), statue.offset(6, 9, 8))) {
+                    w.setBlock(q, q.getY() < statue.getY() ? net.minecraft.world.level.block.Blocks.SMOOTH_STONE.defaultBlockState() : net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2);
+                }
+                var avant = p.getMainHandItem().copy();
+                p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.item.ItemStack(dev.behemothmoon.registry.ModItems.STATUE_KHAR_ZUUL.get()));
+                var r = p.getMainHandItem().useOn(new net.minecraft.world.item.context.UseOnContext(p, net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.phys.BlockHitResult(Vec3.atBottomCenterOf(statue), net.minecraft.core.Direction.UP, statue.below(), false)));
+                p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, avant);
+                log("q245 statue: " + r + ", " + w.getBlockState(statue));
                 dev.behemothmoon.kharzuul.Revanche.demander(p, statue);
             }, 30);
             STEPS.add(mc2 -> {
@@ -4106,7 +4115,10 @@ public final class SkyShots {
             }, 200);
             for (int i = 0; i < 9; i++) {
                 final int k = i;
-                say239(server, p -> server.getCommands().performPrefixedCommand(p.createCommandSourceStack().withPermission(4), "behemothmoon vesh " + (k == 0 ? "ce_soir" : "avancer")), k == 0 ? 500 : 60);
+                say239(server, p -> server.getCommands().performPrefixedCommand(p.createCommandSourceStack().withPermission(4), "behemothmoon vesh " + (k == 0 ? "ce_soir" : "avancer")), k == 0 ? 40 : 60);
+                if (k == 0) {
+                    say239(server, p -> server.getCommands().performPrefixedCommand(p.createCommandSourceStack().withPermission(4), "time add 1080"), 900);
+                }
                 STEPS.add(mc2 -> shot(mc2, "scarlet_q245_barre_" + k));
                 say239(server, p -> server.getCommands().performPrefixedCommand(p.createCommandSourceStack().withPermission(4), "behemothmoon vesh etat"), 100);
                 STEPS.add(mc2 -> shot(mc2, "scarlet_q245_barre_" + k + "b"));
@@ -4131,14 +4143,14 @@ public final class SkyShots {
             look(server, new Vec3(x + 0.5, y, z + 0.5), new Vec3(x + 0.5, y + 0.6, z + 3.5));
         }, 20);
         Object[][] what = {{"minecraft:iron_sword", net.minecraft.world.entity.EquipmentSlot.MAINHAND, "behemothmoon:behemoth_ingot", 2, "minecraft:nether_star", 1},
-                {"behemothmoon:heliorite_chestplate", net.minecraft.world.entity.EquipmentSlot.CHEST, "behemothmoon:heliorite", 8, "behemothmoon:syrkha_crystal", 1},
-                {"behemothmoon:khar_zuul_chestplate", net.minecraft.world.entity.EquipmentSlot.CHEST, "behemothmoon:heliorite", 8, "behemothmoon:syrkha_crystal", 1}};
+                {"behemothmoon:heliorite_chestplate", net.minecraft.world.entity.EquipmentSlot.CHEST, "behemothmoon:heliorite", 32, "behemothmoon:syrkha_crystal", 4},
+                {"behemothmoon:khar_zuul_chestplate", net.minecraft.world.entity.EquipmentSlot.CHEST, "behemothmoon:heliorite", 32, "behemothmoon:syrkha_crystal", 4}};
         for (int i = 0; i < what.length; i++) {
             Object[] o = what[i];
             java.util.function.Function<Object, net.minecraft.world.item.Item> item = n -> net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation((String) n));
             final int k = i;
             say239(server, p -> {
-                p.setExperienceLevels(160);
+                p.setExperienceLevels(310);
                 p.serverLevel().getBlockState(a).use(p.serverLevel(), p, net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.phys.BlockHitResult(Vec3.atCenterOf(a), net.minecraft.core.Direction.UP, a, false));
                 var m = p.containerMenu;
                 var t = new net.minecraft.world.item.ItemStack(item.apply(o[0]));
