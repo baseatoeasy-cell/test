@@ -32,7 +32,7 @@ final class VeshFilm {
     private static final boolean VUES = Boolean.getBoolean("behemothmoon.skyshots.film.court");
     private static volatile BlockPos rive, plaine, mur = BlockPos.ZERO;
     /** (the short film: these moments only, the rest of the night goes by unseen) */
-    private static final java.util.Set<String> COURT = java.util.Set.of("le bras droit", "contre lui");
+    private static final java.util.Set<String> COURT = java.util.Set.of("sa garde", "la lune se brise", "on l'ouvre", "le jour se leve", "la Main", "l'almanach", "JEI, les braises");
     /** What the eyes follow. */
     private static volatile Vec3 vise;
 
@@ -347,6 +347,14 @@ final class VeshFilm {
                 }
             }
         })), null);
+        moment("le jour se leve", 8, true, () -> {
+            vise = null;
+            KharZuulFilm.fixer(-90, -12);
+        }, i -> {
+            if (i == 150) {
+                KharZuulFilm.serveur((p, k) -> log("jour : heure " + p.serverLevel().getDayTime() % 24000 + ", gloire " + dev.behemothmoon.world.MoonTracker.isGloryDay(p.serverLevel()) + ", lune " + LuneVesh.levee(p.serverLevel()) + ", effets " + p.getActiveEffects().stream().map(x -> x.getDescriptionId() + " " + (x.getAmplifier() + 1)).toList()));
+            }
+        });
         moment("la Main, avant", 2, false, () -> {
             vise = null;
             KharZuulFilm.serveur((p, k) -> {
@@ -409,6 +417,15 @@ final class VeshFilm {
             }
         });
         moment("on le ferme", 0.5, false, () -> mc.setScreen(null), null);
+        // the embers of Vesh in JEI (when it is there): U on an ember, then each page
+        if (net.minecraftforge.fml.ModList.get().isLoaded("jei")) {
+            moment("JEI, les braises", 10, true, () -> log("JEI : " + dev.behemothmoon.compat.BehemoonJei.showUses(new ItemStack(VeshRegistre.BRAISE.get()))), i -> {
+                if (i > 0 && i % 25 == 0 && mc.screen != null) {
+                    mc.screen.keyPressed(org.lwjgl.glfw.GLFW.GLFW_KEY_PAGE_DOWN, 0, i % 100 == 75 ? org.lwjgl.glfw.GLFW.GLFW_MOD_SHIFT : 0);
+                }
+            });
+            moment("JEI ferme", 0.5, false, () -> mc.setScreen(null), null);
+        }
         moment("fin", 1, false, () -> KharZuulFilm.serveur((p, k) -> {
             log("coeurs, avant " + p.getMaxHealth());
             KharZuulFilm.ordre("behemothmoon vesh coeurs 4");

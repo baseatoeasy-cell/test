@@ -146,7 +146,7 @@ public final class SousPack {
             RenderSystem.setShaderTexture(0, m.getDepthTextureId());
             s.safeGetUniform("InvProj").set(new Matrix4f(projection).invert());
             s.safeGetUniform("Ecran").set((float) m.width, (float) m.height);
-            s.safeGetUniform("Loin").set(0.66F * loin(), 0.97F * loin());
+            s.safeGetUniform("Loin").set(0.78F * loin(), 0.98F * loin());
         }
     }
 

@@ -214,7 +214,7 @@ public final class KharZuulFilm {
                 sons.println(String.format(Locale.ROOT, "L %.4f %.2f %.2f %.2f %.1f", images / 24.0, c.getPosition().x, c.getPosition().y, c.getPosition().z, c.getYRot()));
                 images++;
                 t = images / 24.0;
-                if (PACK && images % POSE == 0) {
+                if (PACK && !TOURNE && images % POSE == 0) {
                     log("photo " + images / POSE + " : " + MOMENTS.get(moment).nom + ", " + dev.behemothmoon.client.fx.SousPack.sonde() + ", " + KharZuulScene.etat() + ", " + dev.behemothmoon.client.fx.VeshCiel.etat());
                 }
                 if (images % 120 == 0) {
@@ -223,7 +223,7 @@ public final class KharZuulFilm {
             }
             // the next image is a twenty-fourth of a second later, whatever the clock on the wall says
             dernier.setLong(timer, Util.getMillis() - 1_000_000_000L);
-            duree.setFloat(timer, 1.0E9F / (PACK && filme ? 1 : PACK ? 4 : 20.0F / 24.0F));
+            duree.setFloat(timer, 1.0E9F / (PACK && !TOURNE ? 1 : 20.0F / 24.0F));
             if (PACK) {
                 long ms = System.currentTimeMillis();
                 if (ms - vuA > 4000) {
@@ -242,6 +242,7 @@ public final class KharZuulFilm {
             return;
         }
         fini = true;
+        mc.noRender = false;
         PAS.release(1000);
         lacher(mc);
         try {
@@ -300,6 +301,7 @@ public final class KharZuulFilm {
         photo("contre lui", 2, 5);
         photo("la lune se brise", 3, 5.5, 13);
         photo("le coeur", 1.5);
+        photo("le jour se leve", 1.5, 3.5, 7);
         photo("la Main", 2.0, 2.6);
         photo("approche", 1.5);
         photo("dit menace_1", 2.5);
@@ -325,7 +327,42 @@ public final class KharZuulFilm {
         PHOTOS.put(nom, quand);
     }
 
+    /** With a pack and all the time in the world: these stretches filmed whole. */
+    private static final boolean TOURNE = Boolean.getBoolean("behemothmoon.skyshots.film.tourne");
+    private static final java.util.Map<String, double[]> PLANS = new java.util.HashMap<>();
+
+    static {
+        PLANS.put("elle se leve", new double[]{3, 7});
+        PLANS.put("elle est la", new double[]{1, 5.5});
+        PLANS.put("la terre", new double[]{1, 5});
+        PLANS.put("une ancre tombe", new double[]{0.8, 5});
+        PLANS.put("sa garde", new double[]{3, 7});
+        PLANS.put("le poing", new double[]{0.6, 5});
+        PLANS.put("le bras droit", new double[]{7, 12});
+        PLANS.put("la lune se brise", new double[]{0.5, 7.5});
+        PLANS.put("on l'ouvre", new double[]{0.4, 3.5});
+        PLANS.put("le jour se leve", new double[]{0, 7.5});
+        PLANS.put("il se leve", new double[]{1.5, 6});
+        PLANS.put("renaissance", new double[]{4, 11});
+        PLANS.put("meteorites", new double[]{2, 5});
+        PLANS.put("rayon", new double[]{2.5, 6.5});
+        PLANS.put("marteau", new double[]{2.2, 5.6});
+        PLANS.put("ses poings", new double[]{0.8, 3.8});
+    }
+
     static void moment(String nom, double secondes, boolean f, Runnable debut, IntConsumer chaque) {
+        if (PACK && f && TOURNE) {
+            double[] q = PLANS.get(nom);
+            int fin = (int) Math.round(secondes * 20), a = q == null ? fin : (int) Math.round(q[0] * 20), b = q == null ? fin : Math.min(fin, (int) Math.round(q[1] * 20));
+            morceau(nom, Math.max(1, a), false, debut, chaque, 0);
+            if (b > a) {
+                morceau(nom, b - a, true, null, chaque, a);
+            }
+            if (fin > b) {
+                morceau(nom, fin - b, false, null, chaque, b);
+            }
+            return;
+        }
         if (PACK && f) {
             int de = 0, fin = (int) Math.round(secondes * 20);
             for (double q : PHOTOS.getOrDefault(nom, new double[0])) {
