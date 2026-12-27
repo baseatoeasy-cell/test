@@ -170,6 +170,17 @@ public class BehemoonJei implements IModPlugin {
                 new ItemStack(ForgeRegistries.ITEMS.getValue(BehemothMoon.id(egg))))));
     }
 
+    /** (For the tests: the embers' own tab, then their pages among the regional anvils'.) */
+    public static void montrerBraises(boolean enclumes) {
+        var rt = (mezz.jei.api.runtime.IJeiRuntime) runtime;
+        if (enclumes) {
+            var f = rt.getJeiHelpers().getFocusFactory().createFocus(mezz.jei.api.recipe.RecipeIngredientRole.INPUT, mezz.jei.api.constants.VanillaTypes.ITEM_STACK, new ItemStack(dev.behemothmoon.vesh.VeshRegistre.BRAISE.get()));
+            rt.getRecipesGui().showRecipes(rt.getRecipeManager().getRecipeCategory(BehemoonGuides.ANVIL), VeshGuide.enclumes(), java.util.List.of(f));
+        } else {
+            rt.getRecipesGui().showTypes(java.util.List.of(VeshGuide.TYPE));
+        }
+    }
+
     /** How many information pages JEI has for an item (its uses, U). */
     public static int infoPages(ItemStack stack) {
         try {

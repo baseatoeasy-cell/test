@@ -292,6 +292,7 @@ jobs:
           else
             export EXTRA_JVM="-Dbehemothmoon.skyshots.film=true -Dbehemothmoon.skyshots.film.vesh=true -Dbehemothmoon.skyshots.film.court=true -Dbehemothmoon.vesh.bras=korvath"
             python3 "behemoth-moon V2/tools/ci/modrinth_get.py" jei "$HOME/game/mods" 15.2.0. || true
+            git clone -q --depth 1 -b builds https://github.com/baseatoeasy-cell/palier-mod /tmp/paliers && cp /tmp/paliers/paliers-*.jar "$HOME/game/mods/"
           fi
           T="behemoth-moon V2/tools/ci"
           if echo "$EXTRA_JVM" | grep -q film.pack; then

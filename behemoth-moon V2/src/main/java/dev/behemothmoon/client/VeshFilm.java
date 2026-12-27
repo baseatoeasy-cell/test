@@ -419,9 +419,13 @@ final class VeshFilm {
         moment("on le ferme", 0.5, false, () -> mc.setScreen(null), null);
         // the embers of Vesh in JEI (when it is there): U on an ember, then each page
         if (net.minecraftforge.fml.ModList.get().isLoaded("jei")) {
-            moment("JEI, les braises", 10, true, () -> log("JEI : " + dev.behemothmoon.compat.BehemoonJei.showUses(new ItemStack(VeshRegistre.BRAISE.get()))), i -> {
-                if (i > 0 && i % 25 == 0 && mc.screen != null) {
-                    mc.screen.keyPressed(org.lwjgl.glfw.GLFW.GLFW_KEY_PAGE_DOWN, 0, i % 100 == 75 ? org.lwjgl.glfw.GLFW.GLFW_MOD_SHIFT : 0);
+            moment("JEI, les braises", 13, true, () -> log("JEI : " + dev.behemothmoon.compat.BehemoonJei.showUses(new ItemStack(VeshRegistre.BRAISE.get()))), i -> {
+                if (i == 30) {
+                    dev.behemothmoon.compat.BehemoonJei.montrerBraises(false);
+                } else if (i == 180) {
+                    dev.behemothmoon.compat.BehemoonJei.montrerBraises(true);
+                } else if (i > 30 && i % 40 == 30 && mc.screen != null) {
+                    mc.screen.keyPressed(org.lwjgl.glfw.GLFW.GLFW_KEY_PAGE_DOWN, 0, 0);
                 }
             });
             moment("JEI ferme", 0.5, false, () -> mc.setScreen(null), null);
@@ -430,6 +434,26 @@ final class VeshFilm {
             log("coeurs, avant " + p.getMaxHealth());
             KharZuulFilm.ordre("behemothmoon vesh coeurs 4");
         }), null);
+        if (net.minecraftforge.fml.ModList.get().isLoaded("paliers")) {
+            // for whom the moon rises: beaten or not, Ascendant (5) or Astral Hero (6)
+            String[] pas = {"paliers set @s 6", "advancement grant @s only behemothmoon:kharzuul_first_victory", "paliers set @s 5", "paliers set @s 6"};
+            for (int q = 0; q <= pas.length; q++) {
+                int n = q;
+                moment("palier " + n, 1.5, false, () -> KharZuulFilm.serveur((p, k) -> {
+                    var d = dev.behemothmoon.vesh.VeshDonnees.de(p.serverLevel());
+                    if (n == 0) {
+                        d.vainqueurs.clear();
+                        d.essais.clear();
+                    }
+                    log("palier, avant le pas " + n + " : prete " + LuneVesh.pret(p) + ", ouverte " + d.ouverte + ", chance " + LuneVesh.chance(p.serverLevel()));
+                    if (n < pas.length) {
+                        KharZuulFilm.ordre(pas[n]);
+                    }
+                }), null);
+            }
+            moment("palier, fin", 6, false, null, null);
+            moment("palier, ouverte", 0.5, false, () -> KharZuulFilm.serveur((p, k) -> log("palier, fin : prete " + LuneVesh.pret(p) + ", ouverte " + dev.behemothmoon.vesh.VeshDonnees.de(p.serverLevel()).ouverte + ", chance " + LuneVesh.chance(p.serverLevel()))), null);
+        }
         moment("les rangs", 1, false, () -> KharZuulFilm.serveur((p, k) -> rangs(p)), null);
         moment("fin des fins", 1, false, () -> KharZuulFilm.serveur((p, k) -> log("coeurs, apres " + p.getMaxHealth())), null);
     }
