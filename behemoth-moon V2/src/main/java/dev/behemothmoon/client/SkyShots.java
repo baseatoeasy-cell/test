@@ -4147,6 +4147,7 @@ public final class SkyShots {
         if (part.startsWith("q247a")) {
             java.util.Map<Integer, String> avant = new java.util.TreeMap<>();
             CLIPS_SEEN.clear();
+            watchClips = true;
             java.util.function.Supplier<java.util.List<dev.behemothmoon.creature.BehemoonCreature>> elles = () -> server.getLevel(L).getEntitiesOfClass(dev.behemothmoon.creature.BehemoonCreature.class,
                     new net.minecraft.world.phys.AABB(x - 60, y - 20, z - 60, x + 60, y + 30, z + 60), c -> c.baseSpecies().id.equals("garde_eclaireuse"));
             java.util.function.Consumer<String> dire = quand -> {
