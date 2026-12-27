@@ -140,6 +140,18 @@ public final class Liens {
         }
     }
 
+    // ------------------------------------------------------------------ the seed of heliorite (Mystical Agriculture)
+
+    private static final ResourceLocation HELIORITE = new ResourceLocation("mysticalagriculture", "heliorite_crop");
+
+    /** Heliorite, grown: three times in four the plant does not answer, whoever hurries it. */
+    @SubscribeEvent
+    public static void pousse(BlockEvent.CropGrowEvent.Pre e) {
+        if (HELIORITE.equals(ForgeRegistries.BLOCKS.getKey(e.getState().getBlock())) && e.getLevel().getRandom().nextInt(4) != 0) {
+            e.setResult(net.minecraftforge.eventbus.api.Event.Result.DENY);
+        }
+    }
+
     // ------------------------------------------------------------------ JEI
 
     /** A page of JEI: its text, the mods it speaks of, and the things it is found on. */

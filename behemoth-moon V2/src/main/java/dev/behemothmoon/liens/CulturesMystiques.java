@@ -54,8 +54,6 @@ public final class CulturesMystiques implements IMysticalAgriculturePlugin {
         if (six != null) {
             heliorite = new Crop(BehemothMoon.id("heliorite"), six, CropType.RESOURCE, new CropTextures(), LazyIngredient.item("behemothmoon:heliorite"));
             heliorite.getRecipeConfig().setSeedInfusionRecipeEnabled(false).setSeedCraftingRecipeEnabled(false); // (its own recipe: recipes/liens)
-            CultureLente bloc = new CultureLente(heliorite);
-            heliorite.setCropBlock(() -> bloc, true);
             registry.register(heliorite);
         }
     }

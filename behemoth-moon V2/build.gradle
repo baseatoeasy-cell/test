@@ -53,8 +53,6 @@ repositories {
     maven { url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
     // v2.31.0 - JEI's API (compile only: the workshops' visual guides; JEI itself comes with the modpack)
     maven { url 'https://maven.blamejared.com/' }
-    // v2.43.0 - Mystical Agriculture's API (compile only: liens/CulturesMystiques, read by that mod alone)
-    maven { url 'https://maven.blakesmods.com' }
 }
 
 dependencies {
@@ -62,8 +60,6 @@ dependencies {
     implementation fg.deobf("software.bernie.geckolib:geckolib-forge-1.20.1:4.8.4")
     compileOnly fg.deobf("mezz.jei:jei-1.20.1-common-api:15.2.0.27")
     compileOnly fg.deobf("mezz.jei:jei-1.20.1-forge-api:15.2.0.27")
-    compileOnly fg.deobf("com.blakebr0.cucumber:Cucumber:1.20.1-7.0.16")
-    compileOnly fg.deobf("com.blakebr0.mysticalagriculture:MysticalAgriculture:1.20.1-7.0.24")
 }
 
 tasks.named('processResources', ProcessResources).configure {
@@ -102,6 +98,7 @@ tasks.named('jar', Jar).configure {
     // The Epic Fight stubs must never ship (they would shadow the real Epic Fight classes).
     exclude 'yesman/**'
     exclude 'mezz/**'
+    exclude 'com/blakebr0/**' // (v2.43.0: Mystical Agriculture's signatures, for liens/CulturesMystiques)
 
     // Remap to production names so the jar runs in a normal Forge install.
     finalizedBy 'reobfJar'
