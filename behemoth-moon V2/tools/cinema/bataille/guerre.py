@@ -10,7 +10,7 @@ LONG={'cavalier':1.0,'cavalier_de_bronze':1.0,'tusker':1.35,'molosse_de_garde_de
 def fam(n):
     b=V.base(n); b='soigneuse' if b=='soigneuse' else b[:-5] if b.endswith('_jade') else b; return b
 SHOOT={'archer':('archerie',2.05,3.3),'prismiste':('eclats',1.0,3.0),'aiguilleur_de_sang':('salve',1.05,2.6),'graveur_des_sceaux':('zone',1.1,3.0),'cavalier':('salve',1.5,3.5),'soigneuse':('soin',1.2,3.1),'vigie_des_cretes':('Signal',1.,4.2)}
-HEAVY={'golem_de_selenite':[('fracas',1.25,.9,.9),('revers',.5,.45,.7),('briser',1.75,.9,.6)],'titan_de_korvath':[('double_frappe',.78,.65,.9),('coup_de_tete',.55,.5,.6),('coup_de_pied',.6,.5,.7)],'tusker':[('coup_de_defenses',.45,.4,.6)],'cavalier_de_bronze':[('coup_de_lance',.6,.5,.5),('estocades',.55,.45,.8)],'molosse_de_garde_de_korvath':[('morsure_centrale',.55,.5,.6),('triple_morsure',.6,.5,1.4)]}
+HEAVY={'golem_de_selenite':[('fracas',1.25,.9,.9),('revers',.5,.45,.7)],'titan_de_korvath':[('double_frappe',.78,.65,.9),('coup_de_tete',.55,.5,.6),('coup_de_pied',.6,.5,.7)],'tusker':[('coup_de_defenses',.45,.4,.6)],'cavalier_de_bronze':[('coup_de_lance',.6,.5,.5),('estocades',.55,.45,.8)],'molosse_de_garde_de_korvath':[('morsure_centrale',.55,.5,.6),('triple_morsure',.6,.5,1.4),('bond_attaque',.95,.75,.7)]}
 def ATT_():
     import plans; return plans.ATT
 def heurt(P,H,lg,R,m,al,reps,L=[None]):
@@ -148,7 +148,7 @@ class War:
             for q,S_ in enumerate(ST):
                 if t<S_['t']-DT or t>S_['t']+S_['dur']+DT*1.5: continue
                 bx,by=S_['x'],S_['y']; bx=bx(S_['t']) if callable(bx) else bx; by=by(S_['t']) if callable(by) else by; dx,dy=P[:,0]-bx,P[:,1]-by; r=np.hypot(dx,dy); an=np.degrees(np.arctan2(dy,dx)); span=S_['a1']-S_['a0']; u=((an-S_['a0'])*(1 if span>=0 else -1))%360
-                inside=(r>S_['r0'])&(r<S_['r1']+R*.5)&(u<=abs(span)); when=S_['t']+S_['dur']*(r/max(S_['r1'],.1) if S_.get('ring') else u/max(abs(span),1e-3)); h=np.nonzero(alive&inside&(t>=when-DT*.5)&(side!=S_['side'])&(mass<S_.get('m',20)))[0]
+                inside=(r>S_['r0'])&(r<S_['r1']+R*.5)&(u<=abs(span)); when=(S_['t']+S_['law'](r)) if S_.get('law') else S_['t']+S_['dur']*(r/max(S_['r1'],.1) if S_.get('ring') else u/max(abs(span),1e-3)); h=np.nonzero(alive&inside&(t>=when-DT*.5)&(side!=S_['side'])&(mass<S_.get('m',20)))[0]
                 for i in h:
                     ra=np.array([dx[i],dy[i]])/(r[i]+.1); ta=np.array([-ra[1],ra[0]])*(1 if span>=0 else -1); o=ra*S_['rad']+ta*(1-S_['rad']); o/=np.linalg.norm(o)+1e-6; o=o if S_.get('to') is None else o*.55+np.array(S_['to'])*.8; alive[i]=False; dead[i]=t; tgt[tgt==i]=-1; thr[i]=o*S_['v']*S_['up']/9.2*.9; E.append((max(t,when[i]),'vole',int(i),-1,float(o[0]*S_['v']),float(o[1]*S_['v']),float(S_['up'])))
             # --- the bodies

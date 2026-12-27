@@ -36,7 +36,7 @@ def p07(S):
         a=np.array([x-24,y-3,z+4.]); b_=np.array([x,y,z+.6]); X.shard(S,lambda T,a=a,b_=b_,t=t:a+(b_-a)*np.clip((T-t+.9)/.9,0,1)[:,None]+np.array([0,0,1.])*(28*np.clip((T-t+.9)/.9,0,1)*(1-np.clip((T-t+.9)/.9,0,1)))[:,None],lambda T:.6+0*T,t-.9,t,spin=9.); S.dust(t,x,y,34,9,2.2,(.12,.20,.20),up=7,life=1.1,a=.34); flash(S,t,x,y,z+1,22,2.2,3); sparks(S,t,x,y,z+1,70,9,(1.2,8.,9.)); S.lamp(lambda t_,x=x,y=y:np.array([x,y,z+2]),lambda t_,t=t:0. if t_<t else 7000*math.exp(-(t_-t)*6),(.3,.95,.9),1.5)
     lens(S,f+3,-6,z+4,1100,(.7,.9,1.)); S.cam=C([(0,f+1.6,-6.8,z+1.7),(3.2,f-1.2,-4.4,z+2.3)]); S.to=C([(0,f+7.0,6,z+3.2),(.9,f+7.6,8,z+2.2),(3.2,f+6.6,14,z+1.7)]); S.fov=lambda t:60.; S.shake=lambda t:.12+min(1.4,sum(1.0*math.exp(-(t-q[0])*5) for q in H_ if t>=q[0]))
     def b(w):
-        K.eye(S,w); K.army(w,1,-8,70,9.5,{'line':[(-99,'march',1.35)],'*':[(-99,'march',1.35)],'needle':[(-99,'march',1.35)]},seed=1); w.shieldup=True
+        K.eye(S,w); K.army(w,1,-8,70,9.5,{'line':[(-99,'march',1.35)],'*':[(-99,'march',1.35)],'needle':[(-99,'march',1.35)]},seed=1,without=('beast',)); w.shieldup=True
         for t,x,y in H_: w.blast(t,x,y,3.2,7.,7.,side=0,warn=.25)
         for t,x,y in hit: w.blast(t,x,y,.95,1.3,1.6,side=0,warn=0)
     tr=K.go(S,b,2.,flags=6,arrows=False); tr.cover=('legionnaire_de_ligne',.10,9.)
@@ -54,13 +54,19 @@ def p09(S):
     S.cam=C([(0,f+1.2,-16.4,z+4.2),(1.25,f+1.6,-12.6,z+3.7),(3.2,f+1.0,-10.2,z+3.4)]); S.to=C([(0,f+1.0,5,z+1.0),(1.25,f+1.0,5,z+1.0),(3.2,f+.8,6,z+1.0)]); S.fov=lambda t:62-6*k01(.2,1.4,t); S.shake=lambda t:.35+1.3*math.exp(-max(0,t-1.3)*2.6)*(t>1.3)
     def b(w):
         K.eye(S,w,.9); K.army(w,0,-2.6,72,0.,{'shield':'guard','spear':'hold','bow':'shoot'},line=fl,seed=0,width=20,alley=1.2,heavy=False)
-        for r,(d,v) in enumerate(((10.5,7.4),(17.5,7.4),(24.5,7.2))):
-            K.rows(w,'cavalier_de_bronze',1,f+d,-1.+1.7*(r%2),1,22,1,3.3,-90,[(-99,'hold'),(0.02*r,'charge',v)],seed=r)
-        K.rows(w,['tusker','molosse_de_garde_de_korvath'],1,f+14,.8,1,10,1,6.6,-90,[(-99,'hold'),(0,'charge',6.)],seed=9)
+        for r,(d,v) in enumerate(((19.6,7.4),(26.6,7.4),(33.6,7.2))):
+            K.rows(w,'cavalier_de_bronze',1,f+d,-1.+1.7*(r%2),1,22,1,3.3,-90,[(-99,'hold'),(-1.6+.02*r,'charge',v)],seed=r)
+        w.unit('molosse_de_garde_de_korvath',1,[(f+16.4+.9*(i%2),.65+3.3*i) for i in (0,1,3,4,6,7,9,11,13)],-90,[(-99,'hold'),(-1.9,'charge',6.6)]); w.unit('tusker',1,[(f+23.,5.6+9.9*i) for i in range(6)],-90,[(-99,'hold'),(-1.6,'charge',6.2)])
         for i,y in enumerate(np.arange(-1.,62,3.3)): w.strike(tm+.05*(i%4),f+.9,y,90,270,0.,1.75,6.,5.2,.05,.8,1,warn=0,m=3) if i%3!=2 else w.blast(tm+.10+.04*(i%3),f+1.5,y,1.3,2.4,2.6,side=0,warn=0)
-        K.army(w,1,-12,72,34,{'*':[(-99,'march',2.2)]},line=fl,seed=1); w.unit(['cavalier_jade','cavalier_ivoire','cavalier'],0,[(f-3.8,-9.)]*8,90,[(-99,'ride',5.2,(5.2,2.6))]) if False else w.unit(['cavalier_jade','cavalier_ivoire','cavalier'],0,[(f-7.0+4.2*math.sin(a),-6.8+3.0*math.cos(a)) for a in np.linspace(0,6.283,7,endpoint=False)],90,[(-99,'ride',5.2,(2.8,4.2))])
+        K.army(w,1,-12,72,44,{'*':[(-99,'march',2.2)]},line=fl,seed=1,without=('beast',)); w.unit(['cavalier_jade','cavalier_ivoire','cavalier'],0,[(f-3.8,-9.)]*8,90,[(-99,'ride',5.2,(5.2,2.6))]) if False else w.unit(['cavalier_jade','cavalier_ivoire','cavalier'],0,[(f-7.0+4.2*math.sin(a),-6.8+3.0*math.cos(a)) for a in np.linspace(0,6.283,7,endpoint=False)],90,[(-99,'ride',5.2,(2.8,4.2))])
     for i,y in enumerate(np.arange(-1.,40,3.3)): sparks(S,tm+.05*(i%4),f+.9,y,z+1.7,46,6.); S.dust(tm,f+1,y,9,6,1.5,(.24,.19,.15),up=2,life=1.,a=.18)
-    K.go(S,b,2.6,flags=5,dusty=1.)
+    S.jolt=(tm,fl,13.); K.go(S,b,2.6,flags=5,dusty=1.)
+    tr=S.troops; tr.extra={}         # the horses that are stopped by the spears rear up
+    for i,n in enumerate(tr.w.names):
+        if n!='cavalier_de_bronze' or tr.w.dead[i]<9: continue
+        T=np.arange(.9,S.Tw,.02); x=tr.at(i,T)[:,0]; k=np.nonzero(x<f+4.6)[0]
+        if len(k): t0=max(1.12,float(T[k[0]])+.10*max(0.,float(x[-1]-f-1.5)))+.07*float(g.random()); tr.extra[i]=lambda q,t0=t0,d=36+12*float(g.random()),h=.30+.25*float(g.random()),r=float(g.random())*6:V.rear(q,t0,t0+.40,t0+.44+h,t0+1.0+h,d,r)
+    print('cabres',len(tr.extra),round(float(f),2),sorted(tr.extra)[:8],flush=True)
 def runners(S,side,f,v,seed):
     pass
 def p10(S):
@@ -134,10 +140,10 @@ def p17(S):
     S.cam=C([(0,f-26,-44,z+27),(2.5,f-13,-27,z+20),(5.2,f+2.,-13,z+13.5)]); S.to=C([(0,f-1,4,z-3),(2.5,f,12,z-1),(5.2,f+0,28,z+0)]); S.fov=lambda t:58.; S.shake=lambda t:.12
     def b(w):
         K.mess(w,(-13,13,-36,100),seed=17,step=2.25); K.shots(w,-34,100,16.5,seed=17,rows=2); 
-        for y in np.arange(-26,98,20): w.unit('golem_de_selenite',0,[(front(y)-3,y),(front(y+9)-5,y+9)],90,[(-99,'fight')]); w.unit('titan_de_korvath',1,[(front(y+3)+4,y+3),(front(y+13)+4,y+13)],-90,[(-99,'fight')]); w.unit(['tusker','molosse_de_garde_de_korvath'],1,[(front(y+7)+9,y+7)],-90,[(-99,'fight')]); 
+        for y in np.arange(-26,98,20): w.unit('golem_de_selenite',0,[(front(y)-3,y),(front(y+9)-5,y+9)],90,[(-99,'fight')]); w.unit('titan_de_korvath',1,[(front(y+3)+4,y+3),(front(y+13)+4,y+13)],-90,[(-99,'fight')]); w.unit('tusker',1,[(front(y+7)+9,y+7)],-90,[(-99,'fight')]); w.unit('molosse_de_garde_de_korvath',1,[(front(y+11)+6,y+10.6),(front(y+11)+7,y+13.8),(front(y)+8,y-2)],-90,[(-99,'fight')]); 
         for y in (-22,8,38,68): w.unit(['cavalier_jade','cavalier_ivoire','cavalier'],0,[(front(y)-27+3.5*math.sin(a),y+9*math.cos(a)) for a in np.linspace(0,6.283,8,endpoint=False)],90,[(-99,'ride',5.4,(9.,3.6))])
         for k in range(3): K.rows(w,['lancier_jade','rempart_ivoire','lancier','rempart_jade'],0,f-40,-22+k*40,3,12,2.,1.8,90,[(-99,'charge',3.8),(3.5,'fight')],seed=k); K.rows(w,['legionnaire_de_ligne','briseur_ecarlate'],1,f+34,-4+k*40,3,12,2.,1.8,-90,[(-99,'charge',3.8),(3.5,'fight')],seed=k+9)
-        for t,x,y,s in EX: w.blast(t,x,y,3.4,7.,8.,side=(0 if s>0 else 1),warn=.4)
+        for t,x,y,s in EX: w.blast(t,x,y,3.4,7.,8.,side=(0 if s>0 else 1),warn=.4,m=9)
     K.go(S,b,3.5,flags=9,cap=(260,150,40,30,16),dusty=.8)
 def p18(S):
     """The guards of the crown break the line. Then a shadow."""

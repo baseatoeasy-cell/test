@@ -46,7 +46,7 @@ def march(t0,t1,beat,g=.6,double=False):
         t+=beat; i+=1
 def rise(t0,t1,g=.4,f0=160,f1=6500): n=int((t1-t0)*SR); M.add(t0,noise(t1-t0,f0,f1,.8,120)[:n]*ramp(n,2.3),g,0,.3)
 def impact(t,g=1.,root=26): boom(t,1.4*g,36); boom(t+.02,1.*g,54); [M.add(t,brass(n,3.,.02,1.6,1400),.5*g,(n-root-7)/12,.5) for n in(root,root+7,root+12)]
-HS=[EV['marks']['coup%d'%k] for k in range(4) if 'coup%d'%k in EV['marks']]; HC=EV['marks']['cercle']       # the strokes of the Chief, in the time of the film
+MK=EV['marks']; HS=[EV['marks']['coup%d'%k] for k in range(4) if 'coup%d'%k in EV['marks']]; HC=HS.pop()       # the strokes of the Chief, in the time of the film
 # I. face to face: one low note, a heart, a far horn; each host has its own voice
 c=lambda n,q=0.: C[n]+q
 M.add(0,low(26,C[6]-.6,2.5,1.),.40,0,.2); M.add(0,pad(38,12.,3.,1.5,900),.32,0,.4); M.add(2.4,pad(45,10.,3.,1.2,1000),.22,.2,.4)
@@ -88,9 +88,11 @@ B=60/138.; J_=((0,(50,57,62,66),1.7),(1.75,(55,62,67,71),1.7),(3.5,(52,59,64,67)
 for a,ns,l in J_:
     if c(22,a)<EJ-.2: chord(c(22,a),ns,l,.44,2300,.04,.4,True); boom(c(22,a),.95)
 march(c(22),EJ,B,.66,True); saw(c(23),EJ,B/4,(62,65,69,65,62,64,67,64),.12,2400); horn(c(23,.95),((0,74,1.3),(1.35,72,.6),(2.,69,1.6)),.46,2700)
-impact(c(22,1.35),.8,26); impact(c(23,1.0),.8,26)
+boom(c(22,1.32),1.05,44); impact(c(22,2.12),1.,26); impact(c(23,1.0),.8,26)
 # Varkhun
-t=C[25]; TI=t+1.75; M.add(t,low(25,1.9,.4,.1),.55,0,.3); rise(t+.25,TI-.08,.7,120,5200); impact(TI,1.5,25); [M.add(TI+1.1,brass(n,2.6,.05,1.,1700),g_,k,.5) for n,g_,k in ((25,.6,-.2),(32,.5,.2),(37,.44,0))]; boom(TI+1.1,1.1,38)
+t=C[25]; TI=MK['mord']; TP=MK['pose']; TS=MK['secoue']; TJ=MK['jette']; TE=MK['ecrase']; TR=MK['rugit']; M.add(t,low(25,TI-t+.3,.3,.1),.55,0,.3); rise(t+.2,TI-.08,.7,120,5200); impact(TI,1.45,25); M.add(TI+.1,low(25,TP-TI+.2,.1,.2),.5,0,.3); impact(TP,1.35,24)
+for i,a in enumerate((0.,.35,.67,.97)): boom(TS+.10+a,.9,40); chord(TS+.10+a,((37,38,44),(37,43,49),(38,44,50),(39,45,51))[i],.42,.46,1700+250*i,.03,.2)
+rise(TJ-.5,TJ+.02,.45); impact(TE,.95,26); [M.add(TR+.05,brass(n,2.6,.05,1.,1700),g_,k,.5) for n,g_,k in ((25,.6,-.2),(32,.5,.2),(37,.44,0))]; boom(TR+.05,1.1,38)
 B=60/100.; march(c(26),c(28)-.05,B/2,.85,True); saw(c(26),c(28),B/4,(49,49,52,49,50,49,46,49),.2,2100); chord(c(26),(37,44,49,53),1.7,.5,1900); chord(c(26,1.7),(36,43,48,51),1.7,.5,1900); chord(c(27),(34,41,46,49),1.5,.5,1900); impact(c(27,1.13),1.3,25)
 # V. Korvath: the steps are the drum
 t=C[28]; M.add(t-.1,low(24,7.,.4,.8),.42,0,.2); M.add(t,pad(36,6.6,1.5,1.,800),.30,0,.4)
@@ -116,7 +118,7 @@ for a,ns in ((0,(38,45,50,53)),(2,(37,44,49,53)),(4,(34,41,46,50)),(6,(36,43,48,
 CH=((0,50,1.8),(2,56,.9),(3,55,.9),(4,53,1.8),(6,51,1.9)); horn(t,[(q*B,n,l*B) for q,n,l in CH],.5,1700)
 t=C[38]; B=60/168.; march(t,HC-.35,B,.85,True); saw(t,HC-.2,B/2,(50,53,50,56,50,53,55,53),.2,2200); k=0
 while t+k*4*B<HC-.6: chord(t+k*4*B,((38,45,50),(37,44,49),(39,46,51),(41,48,53))[k%4],3.8*B,.46,1900+100*k); k+=1
-for h in HS: boom(h,1.1,42); M.add(h,brass(38,.9,.01,.5,2200),.5,0,.4); M.add(h,brass(44,.9,.01,.5,2200),.36,.2,.4)
+for h in HS: boom(h,1.25,40); boom(h+.03,.8,56); M.add(h,brass(38,.9,.01,.5,2200),.5,0,.4); M.add(h,brass(44,.9,.01,.5,2200),.36,.2,.4)
 rise(HC-1.2,HC-.04,.6); impact(HC,1.5,26); M.add(HC+.03,noise(1.9,3800,90,.8)*(1-ramp(int(1.9*SR),.6)),.5,0,.5); M.add(HC+.2,choir(62,1.5,.3,.7,.3),.28,0,.7); M.add(HC+.2,choir(68,1.5,.3,.7,.3),.24,0,.7)
 t=C[39]; M.add(t-.3,low(26,5.4,.5,.5),.5,0,.3); M.add(t,pad(38,5.2,.8,.5,900),.34,0,.4); M.add(t+.2,choir(50,4.6,1.2,.6,.1),.3,-.2,.6); M.add(t+1.,choir(56,3.8,1.4,.6,.15),.3,.2,.6); boom(t+.35,.8,38); boom(t+.95,.9,38)
 for i,n in enumerate((50,53,56,59,62,65,68,71)): M.add(t+1.0+i*.24,brass(n,.5,.02,.3,1500),.20+.02*i,(-1)**i*.4,.4)
@@ -146,6 +148,7 @@ def fire(t0,t1,g=.5):
     n=int((t1-t0)*SR); e=np.minimum(1,np.minimum(np.arange(n)/(.2*SR),(n-np.arange(n))/(.25*SR)))[:,None]; F.add(t0,noise(t1-t0,260,1400,.6)[:n]*e,g*.55,0,.12); F.add(t0,noise(t1-t0,60,150,.9)[:n]*e,g*.6,0,.1)
 g=random.Random(3); steel=['creature.garde_rempart.garde','creature.garde_lancier.touche','creature.garde_rempart.epee','creature.garde_eclaireuse.epee','creature.garde_rempart.touche','creature.chef_des_legions.lame','creature.gardien_espadon.taille_1','creature.garde_rempart.battement']
 last=-1.
+VH=['creature.garde_rempart.hurt','creature.garde_lancier.hurt','creature.garde_rempart.touche','creature.garde_rempart.battement','creature.garde_lancier.touche']
 for t,k,d,p in EV['ev']:          # every blow that is seen is heard, by its distance
     v=min(1.,3.6/(d+1.))
     if k=='choc':
@@ -173,7 +176,7 @@ for i,q in enumerate((1.30,1.62,1.86,2.1,2.3)): put('creature.garde_prismiste.ge
 t=C[8]; hum(t-.05,C[9],.10); [put('creature.garde_prismiste.verre',t+.35+.085*i,.22,g.random()-.5,1.1+.5*g.random()) for i in range(26)]; many('creature.aiguilleur_de_sang.needle',t,t+2.8,14,.3); put('creature.graveur_des_sceaux.beam',t+.85,.8,.5,.9,.25); put('creature.graveur_des_sceaux.beam',t+1.28,.7,.3,1.05,.25); put('creature.garde_prismiste.brume',t+.05,.6,-.2)
 t=C[9]; many(['creature.cavalier_de_bronze.gallop','creature.garde_cavalier.pas','creature.valcorne.step'],t-.1,t+3.1,46,.42); put('creature.tusker.charge',t+.3,.8,.4,.9); put('creature.valcorne.warn',t+.15,.6,-.5); put('creature.cavalier_de_bronze.charge',t+.5,.7,.5)
 for q in (1.32,1.4,1.5,1.62,1.8): put('creature.tusker.impact',t+q,.8,g.random()-.5,.85+.2*g.random(),.25); put('creature.cavalier_de_bronze.thrust',t+q,.6,g.random()-.5); put(g.choice(steel),t+q,.7,g.random()-.5,.7)
-blast(t+1.34,.7); put('creature.valcorne.hurt',t+1.9,.5,-.2); put('creature.cavalier_de_bronze.hurt',t+2.2,.5,.3)
+blast(t+1.34,.7); put('creature.valcorne.hurt',t+1.9,.5,-.2); [put('creature.cavalier_de_bronze.hurt',t+q,v,p,r,.3) for q,v,p,r in ((1.45,.8,.2,1.05),(1.75,.6,-.3,.9),(2.15,.75,.35,1.1),(2.7,.5,.1,.95))]; [put('creature.molosse_de_garde_de_korvath.leap',t+q,.55,p,.95+.1*i,.2) for i,(q,p) in enumerate(((.35,.3),(.7,.1),(1.05,-.1)))]; [put('creature.molosse_de_garde_de_korvath.bite',t+q,.65,p,.95,.2) for q,p in ((1.38,0.),(1.95,.2),(2.6,-.2))]
 crowd(C[10],C[12]+.5,.36,30); wind(C[10],C[12]+.6,.2,500,900); [put('creature.golem_de_selenite.step',C[10]+.3*i,.45,-.3) for i in range(8)]; put('val.cor',C[10],.7,-.2,1.05,.4); put('creature.briseur_ecarlate.roar',C[11]+.05,.8,.1,.9,.3); put('creature.legionnaire_de_ligne.ambient',C[11]+.4,.4,.3); [put('creature.titan_de_korvath.step',C[11]+.25+.45*i,.6,.2) for i in range(5)]; put('creature.molosse_de_garde_de_korvath.breath',C[11]+1.,.5,.3); put('creature.tusker.charge',C[11]+.5,.6,0.)
 for i in range(26): put(g.choice(steel),IM-.04+.02*i+g.random()*.05,.5,g.random()*1.4-.7,.6+.3*g.random(),.3)
 put('creature.korvath.seisme',IM-.02,.7,0,1.1,.3); blast(IM,.9)
@@ -192,12 +195,17 @@ for i in range(16): u=i/15; put('syrkha.burst',t+1.1+u*1.95,.14+.45*u**2,g.rando
 put('syrkha.wing',t+2.8,.8,0,.8); put('syrkha.wing',t+3.3,.6,0,.85); put('varkhun.burst',t+3.05,.75,0,.8); fire(t+3.2,t+4.3,.5); many(['creature.garde_lancier.hurt','creature.garde_rempart.hurt','creature.garde_archer.hurt'],t+1.4,t+3.2,9,.4)
 t=C[20]; put('syrkha.swoop',t+.1,.9,.2,.8); put('syrkha.land',t+.92,1.2,0,.8,.3); put('varkhun.quake',t+.95,.9,0,.95,.3); blast(t+.98,1.); put('syrkha.growl',t+1.4,.6,0,.85); put('syrkha.gust',t+2.2,.9,-.3,.85); put('syrkha.sting',t+2.4,1.,.2,.8); put('varkhun.sweep',t+2.35,.9,0,1.1); many(['creature.garde_lancier.hurt','creature.garde_rempart.battement','creature.garde_rempart.touche'],t+1.,t+1.5,8,.45); many(['creature.garde_lancier.hurt','creature.garde_rempart.battement'],t+2.5,t+3.1,8,.45); put('syrkha.inhale',t+2.75,.7); put('syrkha.fire',t+3.02,1.,0,.95,.2); fire(t+3.05,t+3.9,1.1)
 t=C[21]; [put('syrkha.wing',t+.1+i*.85,.5,-.2,.9) for i in range(4)]; put('syrkha.fire',t+.52,.95,.2,.95,.2); fire(t+.55,t+2.6,.9); fire(t,t+3.2,.3); [put('syrkha.burst',t+.75+i*.24,.24,g.random()*.6-.6,.75,stop=1.) for i in range(8)]; crowd(t,t+3.,.12,8)
-t=C[22]; put('jade.warn',t+.02,.95,-.4,.9,.4); put('jade.wings',t+.3,.5,-.4); put('jade.wings',t+.85,.6,-.3); put('syrkha.cry',t+.5,.5,.5,1.05,.3); put('jade.bite',t+1.3,1.,-.1,.85); put('creature.chef_des_legions.reception',t+1.33,.9,0,.8); put('syrkha.growl',t+1.5,.8,.1); put('syrkha.death',t+1.8,.6,.1,1.05,.3,stop=1.7); put('jade.breath',t+1.75,.4,-.7,1.,stop=1.4); put('jade.bite',t+2.35,.45,.5,.95); [put('syrkha.wing',t+1.6+.33*i,.5,-.1+.1*(-1)**i,1.1) for i in range(6)]; fire(t,t+3.5,.18)
+t=C[22]; put('syrkha.fire',t+.02,1.,.2,1.,.25,stop=1.5); fire(t,t+1.35,.9); fire(t+1.3,t+3.6,.35); put('jade.warn',t+.30,1.,-.3,.95,.4); put('jade.wings',t+.55,.6,-.3); put('jade.wings',t+.95,.7,-.2); put('jade.bite',t+1.28,1.,-.1,.85,.25); put('creature.chef_des_legions.reception',t+1.32,1.,0,.75,.3); blast(t+1.33,.6); put('syrkha.cry',t+1.40,1.,.1,.9,.35); put('syrkha.growl',t+1.75,.6,.1); [put('syrkha.wing',t+1.5+.2*i,.5,-.1+.1*(-1)**i,1.15) for i in range(4)]
+put('varkhun.quake',t+2.10,1.05,0,.95,.3); put('creature.korvath.seisme',t+2.12,.8,0,.85,.3); blast(t+2.12,1.1); put('syrkha.death',t+2.25,.7,.1,1.05,.3,stop=1.5); [put('creature.chef_des_legions.pierre',t+2.15+g.random()*1.25,.18+.2*g.random(),g.random()*1.4-.7,.7+.5*g.random()) for _ in range(18)]; many(VH,t+2.15,t+3.3,14,.45); many(steel,t+2.15,t+3.2,12,.4); many('creature.garde_rempart.battement',t+2.2,t+3.3,8,.35)
 t=C[23]; put('jade.warn',t+.0,1.,0,.8,.4); put('jade.wings',t+.3,.7,0,.8); put('jade.breath',t+.9,1.2,0,.85,.25); put('jade.breath',t+1.6,1.,.1,.75,.25); [put('creature.garde_prismiste.geode',t+1.05+.1*i,.25+.025*i,g.random()*.8-.4,.65+.25*g.random(),.25) for i in range(20)]; [put('creature.garde_prismiste.verre',t+1.08+.2*i,.35+.03*i,g.random()*.8-.4,.6) for i in range(10)]; many(['creature.legionnaire_de_ligne.fall','creature.briseur_ecarlate.hurt','creature.legionnaire_de_ligne.hurt'],t+1.3,t+3.4,16,.42); blast(t+2.95,.6); put('jade.wings',t+3.0,.9,0,.75)
 t=C[24]; [put('jade.wings',t+.05+.55*i,.55,-.1,1.05) for i in range(6)]; put('syrkha.cry',t+.05,.6,-.4,1.1,.3); put('syrkha.fire',t+.5,.9,-.25,1.1,.2,stop=1.6); fire(t+.55,t+2.,.8); wind(t,t+3.6,.32,700,1500); put('syrkha.gust',t+1.0,.7,0); put('jade.breath',t+1.72,1.,.4,1.,.2,stop=1.5); put('jade.warn',t+1.6,.5,.5,1.05,.3); put('syrkha.death',t+2.25,.85,.1,1.,.35)
-t=C[25]; TI=t+1.75; put('jade.warn',t+.05,.3,-.5); put('varkhun.wing',t+.45,.6,0,.7,.4); put('varkhun.wing',t+1.05,.9,0,.7,.4); put('jade.hurt',t+1.05,.7,-.1,.8,.4); put('varkhun.quake',TI-.03,1.25,0,.8,.3); put('varkhun.quake',TI+.02,.95,0,.55,.3); put('creature.korvath.seisme',TI,.85,0,.75,.3); blast(TI,1.4)
-for i in range(22): put('creature.chef_des_legions.pierre',TI+.5+g.random()*1.25,.12+.16*g.random(),g.random()*1.6-.8,.7+.5*g.random())
-put('varkhun.growl',TI+.6,.5,0,.8); put('varkhun.roar',TI+1.22,1.3,0,.88,.45); put('varkhun.roar',TI+1.25,.75,0,.62,.45); fire(TI+.4,C[26],.3)
+t=C[25]; put('jade.warn',t+.02,1.,-.4,.95,.4); put('jade.wings',t+.15,.6,-.4); put('varkhun.wing',t+.25,.7,.4,.7,.4); put('jade.breath',t+.2,1.,-.3,.9,.3,stop=TI-t-.15); put('varkhun.wing',t+.85,1.,.2,.7,.4)
+put('varkhun.bite' if 'varkhun.bite' in J else 'syrkha.bite',TI-.04,1.35,0,.62,.3); put('jade.bite',TI-.02,1.1,0,.6,.3); put('creature.chef_des_legions.reception',TI,1.05,0,.65,.3); blast(TI,1.); put('jade.hurt',TI+.06,1.2,-.1,.8,.45); put('creature.garde_prismiste.verre',TI+.03,.9,0,.6,.4)
+put('varkhun.quake',TP-.03,1.25,0,.8,.3); put('varkhun.quake',TP+.02,.95,0,.55,.3); put('creature.korvath.seisme',TP,.85,0,.75,.3); blast(TP,1.4)
+for i in range(22): put('creature.chef_des_legions.pierre',TP+.3+g.random()*1.1,.12+.16*g.random(),g.random()*1.6-.8,.7+.5*g.random())
+put('varkhun.growl',TS-.25,1.,0,.75,.3); [(put('creature.chef_des_legions.reception',TS+.10+a,.75,(-1)**i*.4,.8+.05*i,.25),put('jade.wings',TS+.05+a,.7,(-1)**i*.5,1.1),put('creature.garde_prismiste.verre',TS+.12+a,.45,(-1)**i*.4,.8+.1*i,.3)) for i,a in enumerate((0.,.35,.67,.97))]; put('jade.hurt',TS+.45,.7,0,.68,.4)
+put('syrkha.gust',TJ,1.,-.2,.7,.3); put('jade.wings',TJ+.05,.7,-.4,.8); put('creature.korvath.seisme',TE,.95,-.5,.95,.3); put('varkhun.quake',TE,.8,-.5,1.05,.3); blast(TE,1.1); many('creature.chef_des_legions.pierre',TE,TE+.9,16,.3); many(VH,TE,TE+.8,10,.4)
+put('varkhun.roar',TR+.05,1.3,0,.88,.45); put('varkhun.roar',TR+.08,.75,0,.62,.45); fire(TP+.4,C[26],.3)
 t=C[26]; put('varkhun.charge',t+.0,.7,0,1.); put('varkhun.flame',t+.5,1.2,.2,.9,.25); put('varkhun.flame',t+.55,.8,-.1,.65,.25); fire(t+.55,t+3.3,1.35); crowd(t,t+2.,.26,16); [put('varkhun.burst',t+.8+.21*i,.35+.03*i,.8-.16*i,.8+.2*g.random(),stop=1.3) for i in range(10)]; many(['creature.garde_lancier.hurt','creature.garde_archer.hurt','creature.garde_rempart.hurt'],t+.8,t+2.8,12,.4)
 t=C[27]; put('varkhun.growl',t+.0,.6,.1,.8); put('varkhun.roar',t+.05,.7,.1,.95,.3,stop=1.); put('varkhun.quake',t+1.09,1.3,0,.8,.3); put('varkhun.quake',t+1.13,.9,0,.6,.3); blast(t+1.13,1.3); many(['creature.garde_rempart.battement','creature.garde_lancier.hurt','creature.garde_rempart.touche','creature.garde_lancier.touche'],t+1.1,t+2.1,30,.42); put('varkhun.growl',t+2.1,.8,0,.8)
 # V
@@ -206,7 +214,7 @@ for x,k,d,p in EV['ev']:
     if k=='pas' and x<C[30]: put('creature.korvath.marche',x-.03,1.05,p*.4,.9,.35); put('titan',x-.02,.6,0,.62,.3); put('creature.chef_des_legions.plaques',x+.1,.3,.1,.8)
     elif k=='pas': put('creature.chef_des_legions.step',x-.03,1.,0,.85,.35); put('titan',x-.02,.45,0,.7,.3); put('creature.chef_des_legions.plaques',x+.08,.35,0,.9)
 put('creature.korvath.defi',C[29]+1.5,.6,.1,.9,.35); crowd(C[29]+.2,C[29]+3.6,.14,6)
-VH=['creature.garde_rempart.hurt','creature.garde_lancier.hurt','creature.garde_rempart.touche','creature.garde_rempart.battement','creature.garde_lancier.touche']
+
 t=C[30]; put('creature.korvath.lancer',t+.2,.9,.1,1.,.25); put('creature.korvath.fureur',t+.15,.6,.2,.95,.3); put('creature.korvath.tourbillon',t+1.45,1.1,0,.9,.3); blast(t+1.7,.7); many(VH,t+1.7,t+3.2,30,.5); put('creature.korvath.rappel',t+2.75,.9,-.2,1.,.3); put('creature.korvath.tourbillon',t+2.9,.8,-.2,1.15,.2); put('creature.korvath.choc',t+3.72,1.1,.1,.85,.25)
 t=C[31]; put('creature.korvath.rotation',t+.45,1.1,0,1.,.25); put('creature.korvath.tourbillon',t+.75,1.1,0,.85,.25); put('creature.korvath.tourbillon',t+1.5,1.,0,.95,.25); many(VH,t+.9,t+2.7,40,.5); [put('creature.korvath.choc',t+q,.6,p,.9+.2*g.random()) for q,p in ((1.,.4),(1.3,-.4),(1.65,.4),(2.,-.4),(2.3,.2))]; put('creature.korvath.folie',t+2.6,.6,0,.9,.3); crowd(t+1.,t+3.6,.2,10)
 t=C[32]; put('creature.golem_de_selenite.step',t+.2,.6,-.4); put('creature.golem_de_selenite.step',t+.7,.7,-.3); put('creature.korvath.remontee',t+.45,.7,.2); put('creature.korvath.seisme',t+1.68,1.3,.1,.85,.35); put('varkhun.quake',t+1.72,.9,0,.8,.3); put('creature.golem_de_selenite.death',t+1.8,1.,-.2,.85,.35); put('creature.garde_prismiste.verre',t+1.78,.8,-.2,.7); blast(t+1.74,1.); [put('creature.chef_des_legions.pierre',t+2.1+g.random()*1.7,.16+.16*g.random(),g.random()*1.6-.8,.7+.4*g.random()) for i in range(16)]
@@ -217,8 +225,12 @@ t=C[35]; put('creature.ysmera.appel',t+.05,.7,.2,1.,.5); put('creature.ysmera.ra
 t=C[36]; put('creature.ysmera.eclipse',t-.3,.7,.2,1.,.4,stop=3.4); [put('varkhun.burst',t+.70+.135*i,.45+.02*i,g.random()*1.4-.7,.9+.3*g.random(),.25,stop=1.4) for i in range(17)]; [put('syrkha.burst',t+.71+.135*i,.4,g.random()*1.4-.7,1.2,.2,stop=.9) for i in range(17)]; crowd(t,t+3.2,.28,20); fire(t+.8,t+3.5,.6)
 # VII
 t=C[37]; fire(t-.1,t+5.,.28); [put('creature.chef_des_legions.plaques',t+.25+.45*i,.16,(-1)**i*.6,.9) for i in range(10)]; put('creature.chef_des_legions.dragon',t+3.3,.6,.3,.8,.35); put('creature.chef_des_legions.souffle',t+.9,.4,0,.8,.3); many('creature.legionnaire_de_ligne.step',t,t+3.,18,.25)
+for q in range(12): put('varkhun.burst',HC+.08+.055*q,.75-.03*q,-.05-.05*q,.85-.02*q,.35,stop=1.5)
+put('varkhun.quake',HC,1.1,0,.75,.35); put('creature.korvath.seisme',HC+.02,1.,0,.7,.35); fire(HC+.05,C[39]+.1,1.1); many('creature.chef_des_legions.pierre',HC+.1,HC+1.5,24,.35)
 t=C[38]; crowd(t,t+4.,.3,18); put('creature.chef_des_legions.armement',t+.1,.8,0,.9); fire(t,C[39],.26)
-for i,h in enumerate(HS): put('creature.chef_des_legions.taille',h-.09,1.15,(-1)**i*.2,.85+.08*i,.3); put('creature.chef_des_legions.lame',h-.02,.9,0,.8,.3); put('varkhun.burst',h,.35,0,1.3); many(VH,h,h+.35,6,.5); many(['creature.gardien_espadon.levee','creature.garde_lancier.mouvement'],h-.4,h-.1,2,.4)
+for i,h in enumerate(HS):
+  if h<HC-.1: put('syrkha.gust',h+.03,1.1,0,.6,.4); put('varkhun.burst',h+.04,.8,(-1)**i*.2,.7,.4); blast(h+.02,.9); put('creature.korvath.tourbillon',h+.05,.9,0,.7,.35); many(VH,h+.05,h+.9,22,.55); many('creature.garde_rempart.battement',h+.08,h+.9,10,.4); many(steel,h+.05,h+.8,12,.4)
+  put('creature.chef_des_legions.taille',h-.09,1.15,(-1)**i*.2,.85+.08*i,.3); put('creature.chef_des_legions.lame',h-.02,.9,0,.8,.3); put('varkhun.burst',h,.35,0,1.3); many(VH,h,h+.35,6,.5); many(['creature.gardien_espadon.levee','creature.garde_lancier.mouvement'],h-.4,h-.1,2,.4)
 put('creature.chef_des_legions.salve',HC-.9,.6,0,.7,.3); put('creature.chef_des_legions.taille',HC-.08,1.35,0,.7,.4); put('creature.chef_des_legions.taille',HC-.04,.9,.1,.5,.4); put('creature.chef_des_legions.foudre',HC,.9,0,.8,.4); put('creature.chef_des_legions.faille',HC+.1,.6,0,.6,.4); [put('creature.garde_rempart.touche',HC+.02+.05*i,.45,-.7+.2*i,.55,.5) for i in range(9)]; blast(HC,.9)
 t=C[39]; put('creature.chef_des_legions.lame',t+.2,.7,-.2,.8,.3); put('creature.korvath.choc',t+.57,.9,-.2,1.,.35); put('creature.chef_des_legions.pierre',t+.62,.6,-.2,.8,.3); put('creature.chef_des_legions.souffle',t+.1,.5,0,.75,.35); put('creature.chef_des_legions.dragon',t+.75,1.,.3,.8,.4); put('syrkha.growl',t+.8,.5,.3,.7,.3); [put('creature.chef_des_legions.plaques',t+1.+.14*i,.40,.5-.1*i,.7+.05*i,.2) for i in range(13)]; [put('syrkha.step',t+1.0+.17*i,.30,.4-.08*i,1.2) for i in range(11)]; put('syrkha.mantle',t+1.05,.7,.1,.8,.3); put('syrkha.bite',t+2.84,1.,-.2,.75,.3); put('creature.chef_des_legions.armement',t+2.9,.9,-.2,.75,.3); put('syrkha.growl',t+3.3,.8,-.2,.6,.4); put('syrkha.inhale',t+3.7,.9,-.2,.7,.3); fire(t+3.5,C[40]+.1,.35); fire(t,t+4.9,.16)
 t=C[40]; put('syrkha.growl',t+.1,.7,.2,.55,.3); many('creature.garde_rempart.battement',t+.2,t+1.2,8,.22); put('syrkha.inhale',t+1.2,1.,.1,.6,.3); put('syrkha.inhale',t+2.0,1.,.1,.8,.3); fire(t+.9,t+2.85,.5); put('creature.garde_rempart.garde',t+.6,.4,-.3)
@@ -231,7 +243,7 @@ t=C[45]; crowd(t,t+3.,.13,8); put('varkhun.growl',t+1.9,.5,0,.8,.4); put('varkhu
 def env_(p): return np.interp(np.arange(int(END*SR))/SR,[a for a,_ in p],[b for _,b in p])[:,None]
 fld=bus(F,1.8,5200,.4); N=int(END*SR)
 S=lambda t,b,a,h=.45:[(t-.12,b),(t-.10,.18),(t-.02,.18),(t,1.4),(t+h,1.2),(t+h+.9,a)]      # a hole just before the blow
-duck=env_([(0,.9),(C[6],.86)]+S(IM,.95,.8)+[(C[13]+.1,.84),(C[18]+2.4,.74),(C[19]+.9,.7),(C[22]-.1,.72),(C[22]+.1,.92),(C[25]-.2,.9),(C[25],.7)]+S(C[25]+1.75,.75,.72)+[(C[28],.85),(C[30],.9)]+S(C[32]+1.74,.85,.8)+[(C[33],1.),(C[34],.9),(C[37]-.1,.9),(C[37]+.1,1.05)]+S(HC,.95,.95)+[(C[39],.95),(C[40],.85),(C[41]+.3,.7),(C[43]-.3,.75),(C[43],1.1),(END,1.15)])
+duck=env_([(0,.9),(C[6],.86)]+S(IM,.95,.8)+[(C[13]+.1,.84),(C[18]+2.4,.74),(C[19]+.9,.7),(C[22]-.1,.72),(C[22]+.1,.92),(C[25]-.2,.9),(C[25],.7)]+S(MK['mord'],.75,.85,.25)+[(MK['pose'],1.1),(MK['pose']+.7,.72),(MK['jette'],.8),(MK['rugit']+.1,.72)]+[(C[28],.85),(C[30],.9)]+S(C[32]+1.74,.85,.8)+[(C[33],1.),(C[34],.9),(C[37]-.1,.9),(C[37]+.1,1.05)]+S(HC,.95,.95)+[(C[39],.95),(C[40],.85),(C[41]+.3,.7),(C[43]-.3,.75),(C[43],1.1),(END,1.15)])
 y=mus[:N]*duck*.36+fld[:N]*env_([(0,.95),(C[6],.85),(C[12]+.6,.72),(C[43],.62),(C[45]+2.4,.55),(C[45]+3.,.85),(END,.7)])*.62; 
 def tilt(x):          # less mud, more edge
     X=np.fft.rfft(x,axis=0); f=np.fft.rfftfreq(len(x),1/SR)+1e-3; g=10**((-4.5/(1+(f/110)**2)+3.2/(1+(2600/f)**2)-1.5*np.exp(-(np.log2(f/280)/.7)**2))/20); return np.fft.irfft(X*g[:,None],len(x),axis=0)

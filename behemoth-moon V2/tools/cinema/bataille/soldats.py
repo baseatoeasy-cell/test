@@ -16,6 +16,7 @@ def clean(X,dt):
 class Troops:
     def __init__(s,S,war,scale=None,near=NEAR,mid=MID):
         s.S=S; s.w=war; s.sc=scale or {}; s.near,s.mid=near,mid; s.dt=getattr(war,'dt',G.DT); s.P,s.Y=clean(war.X,s.dt); s.T=war.t0+np.arange(len(s.P))*s.dt; s.N=len(war.names); s.ev=[[] for _ in range(s.N)]
+        war.E=[e if not(e[1]=='coup' and e[3]=='briser') else (*e[:3],'fracas',1.25,*e[5:]) for e in war.E]
         for e in war.E: s.ev[e[2]].append(e)
         S.troops=s; s.hits()
     def at(s,i,T):
@@ -31,6 +32,8 @@ class Troops:
         """One of them as a hero of the film would be."""
         import plans
         n=s.w.names[i]; b=Being(n,lambda T,i=i:s.at(i,T),lambda T,i=i:s.yaw(i,T),s.scale(i),seed=1000+i); b.L=[]; g=np.random.default_rng([i,7]); k=b.sk; last=-9.
+        jo=getattr(s.S,'jolt',None)
+        if jo and s.w.side[i]==0 and G.fam(n) in('lancier','rempart'): d=abs(s.at(i,[jo[0]])[0][0]-jo[1](s.at(i,[jo[0]])[0][1])); b.jolt=[(jo[0]+.035*d+.05*float(g.random()),jo[2]*math.exp(-d/4.))]
         cv=getattr(s,'cover',None)
         if cv and n==cv[0]: d=plans.DEF[n]; u=float(g.random())*.35; b.do(cv[1]+u,d[0],0,1.,d[1]+.06,fade=.2,out=.2,upper=True); b.do(cv[1]+u+d[1]+.03,d[0],d[1]+.03,.012,cv[2],fade=.05,out=.4,upper=True)
         for e in sorted(s.ev[i],key=lambda e:e[0]):
@@ -63,6 +66,8 @@ class Troops:
                 elif len(e)>6: v=np.array([e[4],e[5]])*(.75+.5*g.random())+g.normal(size=2)*1.; up=e[6]*(.7+.5*g.random())
                 else: v=np.array([e[4],e[5]])*(4.5+2.5*g.random()); up=3.6+2*g.random()
                 b.blast(t,v,up*(.6 if n in HORSE or G.fam(n)=='cavalier' else 1),(1 if g.random()<.5 else -1)*(170+190*g.random()) if not(n in HORSE or G.fam(n)=='cavalier') else (1 if g.random()<.5 else -1)*110,i)
+        x=getattr(s,'extra',{}).get(i)
+        if x: x(b)
         return b
     # ------------------------------------------------ on the film
     def ready(s,fr,TW,Gd,SC):

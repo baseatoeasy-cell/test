@@ -63,6 +63,30 @@ def sweep(S,x,y,z,t0,a0,a1,r0=2.2,r1=17.,grow=.62,dur=.16,h=.55,col=(1.,.07,.03)
             for part in range(7):       # it opens piece by piece, as the blade passes
                 sel=[i for i,p in enumerate(al) if part/7<=p<(part+1)/7]; o=mesh(SC,'taille',[Q[i] for i in sel],m); tb=t0+dur*part/7; u=np.maximum(TW-t0-dur*.6,0)/grow; R=r0+(r1-r0)*(1-(1-np.clip(u,0,1))**2.); keys(o,'location',fr,np.tile([x,y,z],(len(TW),1))); keys(o,'scale',fr,np.stack([R,R,np.full(len(TW),1.)*(1+.5*np.clip(u,0,1))],1)); o.rotation_euler=(tilt,0,0); alpha(o,fr,M.sm(tb,tb+.03,TW)*(1-M.sm(t0+life*.45,t0+life,TW)))
     S.fx.append(f)
+def slash(S,x,y,z,t0,a0,a1,r0=3.,r1=16.,grow=.6,dur=.14,tilt=0.,col=(1.,.045,.02),strength=5.,life=.8,g=None,front=180.):
+    """What the great blade lets go: a thin crescent of blood-light that leaves the edge and runs through the ranks. Gives the law r -> delay."""
+    from plateau import k01
+    ca,sa=math.cos(math.radians(front)),math.sin(math.radians(front)); TL=math.radians(tilt); law=lambda r:dur*.6+grow*(1-np.sqrt(np.clip(1-(np.asarray(r,float)-r0)/(r1-r0),0,1))); Rt=lambda T:r0+(r1-r0)*(1-(1-np.clip((T-t0-dur*.6)/grow,0,1))**2.)
+    def lift(a,R): return R*math.sin(math.radians(a-front))*math.tan(TL)      # one end high, the other low
+    def f(SC,fr,TW):
+        n=72; A=np.linspace(a0,a1,n+1)
+        for k,(w,h,st,cc,off) in enumerate(((.13,.035,.8,col,0.),(.022,.040,1.35,(1.,.34,.18),0.),(.26,.012,.35,col,-.05))):
+            m=glow(SC,'entaille%d'%k,cc,strength*st); Q=[];al=[]
+            for i in range(n):
+                p=(i+.5)/n; e=math.sin(math.pi*min(1,p*1.01))**.55; wi=w*e; hi=h*e+.004; o=[]
+                for a in (A[i],A[i+1]):
+                    c,s=math.cos(math.radians(a)),math.sin(math.radians(a)); zz=lift(a,1.)*.5; o.append((c,s,zz))
+                (c0,s0,z0),(c1,s1,z1)=o; R=1+off; I=1+off-wi
+                Q+=[[(c0*R,s0*R,z0-hi),(c1*R,s1*R,z1-hi),(c1*R,s1*R,z1+hi),(c0*R,s0*R,z0+hi)],[(c0*I,s0*I,z0),(c1*I,s1*I,z1),(c1*R,s1*R,z1+hi),(c0*R,s0*R,z0+hi)],[(c0*I,s0*I,z0),(c1*I,s1*I,z1),(c1*R,s1*R,z1-hi),(c0*R,s0*R,z0-hi)]]; al+=[p]*3
+            for part in range(9):
+                sel=[i for i,p in enumerate(al) if part/9<=p<(part+1)/9]; o=mesh(SC,'entaille',[Q[i] for i in sel],m); tb=t0+dur*part/9; R=Rt(TW); keys(o,'location',fr,np.tile([x,y,z],(len(TW),1))); keys(o,'scale',fr,np.stack([R,R,np.minimum(R,r0*1.6)],1)); alpha(o,fr,M.sm(tb,tb+.025,TW)*(1-M.sm(t0+life*.55,t0+life,TW)))
+    S.fx.append(f); g=S.g; T=np.linspace(t0+dur*.3,t0+dur*.6+grow*.95,26); lo,hi=min(a0,a1),max(a0,a1); zg=float(S.L.z(x,y))
+    for t in T:
+        R=float(Rt(np.array([t]))[0]); v=2*(r1-r0)/grow*(1-np.clip((t-t0-dur*.6)/grow,0,1)); m=int(16+R*2.2); a=np.radians(lo+(hi-lo)*g.random(m)); c,s=np.cos(a),np.sin(a); h=np.array([lift(math.degrees(q),min(R,r0*1.6))*.5 for q in a]); px,py=x+c*R,y+s*R
+        S.sim.add(m,t0=t+g.random(m)*.02,life=.35+.55*g.random(m),x=px,y=py,z=z+h+g.normal(size=m)*.15,vx=c*v*.5+g.normal(size=m)*2,vy=s*v*.5+g.normal(size=m)*2,vz=g.normal(size=m)*2+1.5,drag=1.6,rise=-1.,s0=.05,s1=.015,a=1.,kind=2,r=13.,g=1.7,b=.6)
+        q=m//2; S.sim.add(q,t0=t,life=.22+.22*g.random(q),x=px[:q],y=py[:q],z=z+h[:q],vx=c[:q]*v*.35,vy=s[:q]*v*.35,vz=1.+g.random(q),drag=2.,rise=2.,s0=.14,s1=.55+.35*g.random(q),heat=.55,a=.38,kind=0)
+        q=m//2; S.sim.add(q,t0=t,life=.6+.6*g.random(q),x=px[:q],y=py[:q],z=zg+.2,vx=c[:q]*v*.55,vy=s[:q]*v*.55,vz=1.5+3*g.random(q),drag=2.4,rise=.5,s0=.3,s1=1.1+.7*g.random(q),a=.15,kind=1,r=.17,g=.12,b=.10)
+    return law
 def orb(S,pos,rad,t0,t1,col=(1.,.12,.04),strength=8.,name='orbe'):
     """A ball of light (blocky, like the rest). pos(T)->(n,3), rad(T)."""
     def f(SC,fr,TW):

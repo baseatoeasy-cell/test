@@ -67,6 +67,9 @@ class Shot:
 def ramp(S,K):
     """Time that slows and comes back without a jolt. K: (film time, speed)."""
     t=np.arange(-2.,S.T+3.,1/240.); kt=[k[0] for k in K]; i=np.clip(np.searchsorted(kt,t,side='right')-1,0,len(K)-2); u=np.clip((t-np.array(kt)[i])/(np.array(kt)[i+1]-np.array(kt)[i]),0,1); u=u*u*(3-2*u); v=np.array([k[1] for k in K]); sp=v[i]*(1-u)+v[i+1]*u; w=np.cumsum(sp)/240.; w-=np.interp(0,t,w); S.clock=lambda q:float(np.interp(q,t,w)); S.Tw=S.clock(S.T); return S.clock
+def wramp(S,K):
+    """The same, told in the time of the world: K (world time, speed). Gives film(world time)."""
+    w=np.arange(-2.,S.T+6.,1/480.); kt=np.array([k[0] for k in K]); v=np.array([k[1] for k in K]); i=np.clip(np.searchsorted(kt,w,side='right')-1,0,len(K)-2); u=np.clip((w-kt[i])/(kt[i+1]-kt[i]),0,1); u=u*u*(3-2*u); sp=v[i]*(1-u)+v[i+1]*u; t=np.cumsum(1/sp)/480.; t-=np.interp(0,w,t); S.clock=lambda q:float(np.interp(q,t,w)); S.Tw=S.clock(S.T); return lambda x:float(np.interp(x,w,t))
 class Ground:
     """Height of the land for feet: flat on each block, a short ramp at the steps."""
     def __init__(s,L): s.h=L.h; s.x0=L.x0; s.y0=L.y0

@@ -35,6 +35,33 @@ def hits(s,clip):
         Q,P=s.world(*s.clips[clip][:2]); i=next((s.idx[n] for n in TIP if n in s.idx),s.roles.get('handR',s.roles.get('chest'))); reach=np.array([0,0,1.]); v0=M.qr(M.qc(s.rq[i]),s.fwd*1.2); tip=P[:,i]+M.qr(Q[:,i],np.broadcast_to(v0,(len(Q),3))); v=np.linalg.norm(np.gradient(tip,axis=0),axis=1)*60; v=M.gauss(v,2); pk=[f for f in range(4,len(v)-4) if v[f]==v[max(0,f-14):f+15].max() and v[f]>.55*v.max()]; s.cyc[k]=[f/60+.03 for f in pk]
     return s.cyc[k]
 COUNT=[0]       # living things without a seed: the same phase in every piece of a shot
+def fidget(s,T,Q,P,yaw,still):
+    """A soldier who waits is no statue: he breathes, shifts his weight, looks along the line. Fades as soon as he does anything. s.jolt: (t,deg), the shock of a line that holds."""
+    k=s.sk; r=k.roles
+    if 'chest' not in r or 'footR' not in r or 'head' not in r or s.name in('korvath','ysmera'): return
+    dt=T[1]-T[0]; v=np.linalg.norm(np.gradient(P,axis=0),axis=2).max(1)/dt/s.scale; w=still*(1-M.sm(.30,1.3,M.gauss(v,.10/dt)))
+    if s.fate: w=w*(1-M.sm(s.fate[0]-.3,s.fate[0]-.05,T))
+    if s.free: w=w*(T<min(a for a,_ in s.free)-.05)
+    w=M.gauss(w,.14/dt); jo=getattr(s,'jolt',None)
+    if w.max()<.03 and not jo: return
+    g=np.random.default_rng([int(s.phase*1e7),31]); big=.55 if s.scale>1.1 or 'golem' in s.name or 'titan' in s.name else 1.; a=np.radians(yaw); fw=np.stack([np.sin(a),-np.cos(a),0*a],1); rt=np.stack([np.cos(a),np.sin(a),0*a],1); up=np.tile([0,0,1.],(len(T),1)); q=g.random(6)*6.283; b=.92+.35*g.random()
+    pit=2.0*np.sin(6.283*b*T/2.4+q[0])+1.3*np.sin(1.31*T+q[1]); rol=2.4*np.sin(1.07*T+q[2])+1.1*np.sin(2.3*T+q[3]); yw=3.8*np.sin(.83*T+q[4])+1.8*np.sin(1.9*T+q[5])
+    for ax,d in ((rt,pit),(fw,rol),(up,yw)): M.turn(k,Q,P,r['chest'],ax,d*w*big)
+    t=-4.+g.random()*2; h=np.zeros(len(T)); c=0.; n=np.zeros(len(T)); c2=0.
+    while t<T[-1]: y=0. if g.random()<.35 else float(np.clip(g.normal()*13,-24,24)); z=float(np.clip(g.normal()*4,-6,7)); u=M.sm(t,t+.24+abs(y-c)*.008,T); h+=(y-c)*u; n+=(z-c2)*u; c,c2=y,z; t+=.7+1.9*g.random()
+    M.turn(k,Q,P,r['head'],up,h*w*big); M.turn(k,Q,P,r['head'],rt,n*w*big)
+    if jo:
+        for t0,d in jo: x=np.maximum(T-t0,0); M.turn(k,Q,P,r['chest'],rt,-d*(1-np.exp(-x*26))*np.exp(-x*3.4)*np.cos(x*9.5)*(1-M.sm(.05,.6,1-still)))
+def rear(b,t0,t1,t2,t3,deg=42.,paw=0.):
+    """A horse that rears: up from t0 to t1, down from t2 to t3. It stands on its hind hooves, beats the air with the others; the rider leans on its neck."""
+    def e(s,T,Q,P):
+        k=s.sk; w=M.ss(t0,t1,T)*(1-M.ss(t2,t3,T)); a=-deg*w; y=np.radians(s.yaw(T)); rt=np.stack([np.cos(y),np.sin(y),0*y],1); I=k.idx; hf=[I['destrier.arriere.%s.sabot'%c] for c in 'GD']; h0=P[:,hf].mean(1).copy(); t=lambda n,d:M.turn(k,Q,P,I[n],rt,d)
+        t('racine',a)
+        for c,q in (('G',0.),('D',1.9)):
+            z=np.sin(11.*(T-t0)+q+paw); t('destrier.arriere.%s.haut'%c,-a*.35); t('destrier.arriere.%s.grasset'%c,-a*.45); t('destrier.arriere.%s.paturon'%c,-a*.20)
+            t('destrier.avant.%s.haut'%c,w*(-34-13*z)); t('destrier.avant.%s.coude'%c,w*(66+20*z)); t('destrier.avant.%s.paturon'%c,w*26)
+        t('destrier.enco',w*15); t('destrier.tete',w*(14+5*np.sin(7*(T-t0)))); t('cavalier.torse',-a*.62); t('destrier.queue',a*-.3); P+=(h0-P[:,hf].mean(1))[:,None]; return Q,P
+    b.edits.append(e); b.free.append((t0,t3)); return b
 class Being:
     def __init__(s,name,path,face=0.,scale=1.,guard=None,seed=None):
         """path: (x,y), or keys [(t,x,y)], or f(T)->(n,2|3). face: degrees (0 = towards -y for a walker), keys or f(T)."""
@@ -73,6 +100,7 @@ class Being:
         lq,lp,sc=cur; n=max(.3,getattr(s,'soft',.016)/dt); lq=M.qn(M.gauss(M.cont(lq),n));  
         Q,P=k.world(lq,lp); P=P*s.scale; yq=M.qaxis((0,0,1),np.radians(yaw+getattr(k,'turn',0.))); g0=G(p[:,0],p[:,1]); still=1-M.sm(.1,.5,sp); z=p[:,2] if p.shape[1]>2 else M.gauss(g0*(1-still)+np.round(g0)*still,.13/dt)
         root=np.stack([p[:,0],p[:,1],z+s.off],1); Q=M.qm(yq[:,None],Q); P=M.qr(yq[:,None],P)+root[:,None]; s.root,s.yq=root,yq
+        fidget(s,T,Q,P,yaw,still*(1-mv))
         for e in s.edits: q=e(s,T,Q,P); Q,P=q if q is not None else (Q,P)
         s.sc=sc; on=np.ones(len(T))
         for a,b in s.free: on*=1-M.sm(a-.02,a+.08,T)*(1-M.sm(b-.05,b+.2,T) if b<1e8 else 1)

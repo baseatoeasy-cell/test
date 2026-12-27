@@ -38,7 +38,9 @@ class Puppet(Being):
         B=s.B[b]; c=P[:,s.sk.idx[b]].copy() if c is None else c; P[:,B]=c[:,None]+qr(q[:,None],P[:,B]-c[:,None]); Q[:,B]=qm(q[:,None],Q[:,B])
     def limb(s,Q,P,a,b,c,tgt,pole):
         """Two bones: a (root), b (elbow or knee), c (end) goes to tgt; the joint points to pole."""
-        k=s.sk; A,Bk,C=k.idx[a],k.idx[b],k.idx[c]; H,K,E=P[:,A].copy(),P[:,Bk].copy(),P[:,C].copy(); l1=np.linalg.norm(K-H,axis=1); l2=np.linalg.norm(E-K,axis=1); d=tgt-H; L=np.linalg.norm(d,axis=1); lim=(l1+l2); m=lim*(1-M.softplus((lim*.985-L)/lim,40.)); m=np.maximum(m,np.abs(l1-l2)+.12); dr=unit(d); x=(l1**2-l2**2+m**2)/(2*m); y=np.sqrt(np.maximum(l1**2-x**2,1e-6)); p=np.broadcast_to(np.asarray(pole,float),d.shape); p=p-dr*(p*dr).sum(1,keepdims=True); p=unit(p); K1=H+dr*x[:,None]+p*y[:,None]; E1=H+dr*m[:,None]
+        k=s.sk; A,Bk,C=k.idx[a],k.idx[b],k.idx[c]; H,K,E=P[:,A].copy(),P[:,Bk].copy(),P[:,C].copy(); l1=np.linalg.norm(K-H,axis=1); l2=np.linalg.norm(E-K,axis=1); d=tgt-H; L=np.linalg.norm(d,axis=1); lim=(l1+l2); m=lim*(1-M.softplus((lim*.985-L)/lim,40.)); m=np.maximum(m,np.abs(l1-l2)+.12); dr=unit(d); x=(l1**2-l2**2+m**2)/(2*m); y=np.sqrt(np.maximum(l1**2-x**2,1e-6)); p=np.broadcast_to(np.asarray(pole,float),d.shape); p=p-dr*(p*dr).sum(1,keepdims=True)
+        if a.startswith('bras') and len(d)>9: p=M.gauss(p,5.); p=p-dr*(p*dr).sum(1,keepdims=True); p=M.gauss(unit(p),4.); p=p-dr*(p*dr).sum(1,keepdims=True)
+        p=unit(p); K1=H+dr*x[:,None]+p*y[:,None]; E1=H+dr*m[:,None]
         s.rot(Q,P,a,M.qmin(K-H,K1-H)); s.rot(Q,P,b,M.qmin(P[:,C]-P[:,Bk],E1-P[:,Bk])); return E1
     def foot(s,d,T,G):
         """Place, turn and pitch of a foot in the world."""
@@ -84,7 +86,8 @@ def sword(T,hand,dir_,wide=(1.,0,0),length=3.5,flip=0.):
     d=unit(M.gauss(dir_,1.5)); dt=T[1]-T[0]; tip=hand+d*length; v=M.gauss(np.gradient(tip,axis=0)/dt,2.); n=len(T)
     u=np.zeros((n,3)); r=np.cross(d[0],(0,0,1.)); r=r if np.linalg.norm(r)>.2 else np.array([1.,0,0]); u[0]=unit(r-d[0]*(r@d[0]))
     for i in range(1,n): q=M.qmin(d[i-1],d[i]); w=qr(q,u[i-1]); u[i]=unit(w-d[i]*(w@d[i]))
-    w=np.cross(d,u); e=v-d*(v*d).sum(1,keepdims=True); sp=np.linalg.norm(e,axis=1); th=np.arctan2((e*w).sum(1),(e*u).sum(1)); c,s_=np.cos(2*th),np.sin(2*th); W=(sp/12)**2+1e-3; f=.10/dt; c,s_=M.gauss(c*W,f),M.gauss(s_*W,f); th=.5*np.unwrap(np.arctan2(s_,c)); th=M.gauss(th,.04/dt)+flip
+    w=np.cross(d,u); e=v-d*(v*d).sum(1,keepdims=True); sp=np.linalg.norm(e,axis=1); th=np.arctan2((e*w).sum(1),(e*u).sum(1)); e0=np.array([0,0,1.])-d*d[:,2:3]; b_=np.array([1.,0,0])-d*d[:,0:1]; k0=M.sm(.97,.80,np.abs(d[:,2]))[:,None]; e0=unit(unit(e0)*k0+unit(b_)*(1-k0)); t0_=np.arctan2((e0*w).sum(1),(e0*u).sum(1)); c,s_=np.cos(2*th),np.sin(2*th); W=(sp/12)**2*M.sm(1.2,3.,sp); f=.10/dt; pr=.02     # a blade at rest keeps its edge down: it never turns by itself
+    c,s_=M.gauss(c*W+np.cos(2*t0_)*pr,f),M.gauss(s_*W+np.sin(2*t0_)*pr,f); th=.5*np.unwrap(np.arctan2(s_,c)); th=M.gauss(th,.04/dt)+flip
     e=u*np.cos(th)[:,None]+w*np.sin(th)[:,None]; x0=np.array(wide,float); y0=np.array([0.,1,0]); z0=np.cross(x0,y0); R0=np.stack([x0,y0,z0],-1); R=np.stack([e,-d,np.cross(e,-d)],-1); return M.cont(M.from_m(R@R0.T))
 # ------------------------------------------------------------------ the head of the dragon (axes read on the mesh)
 HF=np.array([.80,-.53,-.28]); HF/=np.linalg.norm(HF); HL=np.array([.54,.84,-.05]); HL-=HF*(HL@HF); HL/=np.linalg.norm(HL); HU=np.cross(HF,HL); HU=HU if HU[2]>0 else -HU

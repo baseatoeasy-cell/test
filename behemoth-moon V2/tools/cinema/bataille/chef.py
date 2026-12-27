@@ -34,7 +34,7 @@ class Chief:
             hr[:,2]+=lag(lambda q:np.interp(q,T,dz),T,.09)*.8; j=J(T)[:,0:1]; hl=LH(T)+br*.8+np.stack([0*T,-twist*.006,0*T],1); 
             C=dict(pos=pos,yaw=yaw,hips=hips,hipsR=hipsR,chest=chest,look=look,handR=hr,handL=hl)
             if s.aim:       # the left arm reaches for the prey, a little bent, the shoulder behind it
-                w=s.aim[1](T)[:,0:1]; tg=np.asarray(s.aim[0](T),float); r=np.stack([pos[:,0],pos[:,1],np.full(n,s.z0)],1); b_=M.qr(M.qc(M.qaxis((0,0,1),a)),tg-r)/SC; sh=np.array([.72,-.10,2.92])+hips*.8; dv=unit(b_-sh); C['handL']=hl*(1-w)+(sh+dv*1.10)*w; C['chestfixL']=1-w[:,0]
+                w=s.aim[1](T)[:,0:1]; tg=np.asarray(s.aim[0](T),float); r=np.stack([pos[:,0],pos[:,1],np.full(n,s.z0)],1); b_=M.qr(M.qc(M.qaxis((0,0,1),a)),tg-r)/SC; sh=np.array([.72,-.10,2.92])+hips*.8; dv=unit(b_-sh); C['handL']=hl*(1-w)+(sh+dv*2.2)*w; C['chestfixL']=1-w[:,0]
             C['gripR']=PT.sword(T,hr,dr,wide=(0,0,1.)) if n>3 else None; C['join']=j; C['bladeR']=dr; return C
         class P(Puppet):
             def solve(q,T,G):
