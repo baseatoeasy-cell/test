@@ -1,0 +1,200 @@
+[12:56:07] [Render thread] [WARN] Unable to parse the boolean system property 'java.net.preferIPv6Addresses':system - using the default value: false
+[12:56:09] [Netty Local Client IO #0] [INFO] Connected to a modded server.
+[12:56:09] [Server thread] [INFO] SkyTester[local:E:607ec7e3] logged in with entity id 181 at (-5.5, 113.0, 4.5)
+[12:56:10] [Server thread] [INFO] SkyTester joined the game
+[12:56:10] [Render thread] [WARN] Error loading class: net/fabricmc/fabric/api/blockview/v2/FabricBlockView (java.lang.ClassNotFoundException: net.fabricmc.fabric.api.blockview.v2.FabricBlockView)
+[12:56:10] [Render thread] [WARN] Error loading class: net/fabricmc/fabric/api/rendering/data/v1/RenderAttachedBlockView (java.lang.ClassNotFoundException: net.fabricmc.fabric.api.rendering.data.v1.RenderAttachedBlockView)
+[12:56:10] [Render thread] [INFO] Started 1 worker threads
+[12:56:10] [Render thread] [INFO] JEI StartEventObserver received class net.minecraftforge.client.event.ClientPlayerNetworkEvent$LoggingIn
+[12:56:10] [Render thread] [INFO] JEI StartEventObserver transitioning state from DISABLED to ENABLED
+[12:56:10] [Server thread] [WARN] Can't keep up! Is the server overloaded? Running 2313ms or 46 ticks behind
+[12:56:10] [Render thread] [INFO] JEI StartEventObserver received class net.minecraftforge.client.event.RecipesUpdatedEvent
+[12:56:10] [Render thread] [INFO] JEI StartEventObserver received class net.minecraftforge.event.TagsUpdatedEvent
+[12:56:10] [Render thread] [INFO] JEI StartEventObserver transitioning state from ENABLED to JEI_STARTED
+[12:56:10] [Render thread] [INFO] Starting JEI...
+[12:56:10] [Render thread] [INFO] Registering item subtypes...
+[12:56:10] [Render thread] [INFO] Registering item subtypes took 2.176 ms
+[12:56:10] [Render thread] [INFO] Registering fluid subtypes...
+[12:56:10] [Render thread] [INFO] Registering fluid subtypes took 1.336 ms
+[12:56:10] [Render thread] [INFO] Registering ingredients...
+[12:56:10] [Render thread] [INFO] Registering ingredients: jei:minecraft took 80.67 milliseconds
+[12:56:10] [Render thread] [INFO] Registering ingredients took 81.82 ms
+[12:56:10] [Render thread] [INFO] Registering categories...
+[12:56:10] [Render thread] [INFO] Registering categories: jei:minecraft took 11.95 milliseconds
+[12:56:10] [Render thread] [INFO] Registering categories took 17.76 ms
+[12:56:10] [Render thread] [INFO] Registering vanilla category extensions...
+[12:56:10] [Render thread] [INFO] Registering vanilla category extensions took 1.552 ms
+[12:56:10] [Render thread] [INFO] Registering recipe catalysts...
+[12:56:10] [Render thread] [INFO] Registering recipe catalysts took 1.131 ms
+[12:56:10] [Render thread] [INFO] Registering advanced plugins...
+[12:56:10] [Render thread] [INFO] Registering advanced plugins took 741.3 μs
+[12:56:10] [Render thread] [INFO] Building recipe registry...
+[12:56:10] [Render thread] [INFO] Building recipe registry took 8.826 ms
+[12:56:10] [Render thread] [INFO] Registering recipes...
+[12:56:10] [Render thread] [INFO] Registering recipes: jei:minecraft took 323.5 milliseconds
+[12:56:11] [Render thread] [INFO] [Behemoon] JEI spoils of thalven : crescent_crystal 24-32 100%; behemoth_ingot 8-12 100%; lunar_silver_ingot 16-24 100%; selenite_gem 10-16 100%; thalven_geode 1-1 100%; astrolabe_des_routes_perdues 1-1 100%; thalven_geode 1-1 25%; thalven_claw 1-1 25%;
+[12:56:11] [Render thread] [INFO] [Behemoon] JEI spoils of korvath : trophee_korvath 1-1 100%; sanguinite_block 4-6 100%; raw_sanguinite 6-10 100%; lunar_coal 8-14 100%; korvath_ingot 1-1 100%; korvath_ingot 1-1 25%; korvath_hammer 1-1 12.5%; korvath_horn 1-1 12.5%;
+[12:56:11] [Render thread] [INFO] [Behemoon] JEI spoils of ysmera : trophee_ysmera 1-1 100%; sanguinite_block 5-8 100%; lunar_coal 10-16 100%; ysmera_sun 1-1 100%; ysmera_sun 1-1 25%; ysmera_grimoire 1-1 12.5%; ysmera_bracelet 1-1 12.5%;
+[12:56:11] [Render thread] [INFO] [Behemoon] JEI spoils of chef_des_legions : trophee_chef 1-1 100%; sanguinite_block 10-14 100%; heliorite 3-6 100%; raw_sanguinite 16-24 100%; lunar_coal 20-32 100%; legion_scale 1-1 100%; legion_scale 1-1 25%; legion_sword 1-1 12.5%; legion_dragon 1-1 12.5%;
+[12:56:11] [Render thread] [INFO] [Behemoon] JEI spoils of khar_zuul premiere: khar_zuul_meteor 1-1 100%; statue_de_khar_zuul 1-1 100%; khar_zuul_bow 1-1 2.5%; khar_zuul_heart 1-1 2.5%;
+[12:56:11] [Render thread] [INFO] [Behemoon] JEI spoils of khar_zuul normal: statue_de_khar_zuul 1-1 100%; khar_zuul_meteor 1-1 25%; khar_zuul_bow 1-1 1.5%; khar_zuul_heart 1-1 1.5%;
+[12:56:11] [Render thread] [INFO] [Behemoon] JEI spoils of khar_zuul difficile: khar_zuul_meteor 1-1 50%; khar_zuul_bow 1-1 4%; khar_zuul_heart 1-1 4%;
+[12:56:11] [Render thread] [INFO] [Behemoon] JEI spoils of khar_zuul cauchemar: khar_zuul_meteor 1-1 80%; khar_zuul_meteor 1-1 30%; khar_zuul_bow 1-1 7.5%; khar_zuul_heart 1-1 7.5%;
+[12:56:11] [Render thread] [INFO] [Behemoon] JEI: the workshops' visual guides
+[12:56:11] [Render thread] [INFO] [Behemoon] JEI: 496 pages of the Vale
+[12:56:11] [Render thread] [INFO] Registering recipes: behemothmoon:jei took 149.0 milliseconds
+[12:56:11] [Render thread] [INFO] Registering recipes took 473.5 ms
+[12:56:11] [Render thread] [INFO] Registering recipes transfer handlers...
+[12:56:11] [Render thread] [INFO] Registering recipes transfer handlers took 2.769 ms
+[12:56:11] [Render thread] [INFO] Building runtime...
+[12:56:11] [Render thread] [INFO] Registering gui handlers...
+[12:56:11] [Render thread] [INFO] Registering gui handlers took 6.160 ms
+[12:56:11] [Render thread] [INFO] Registering Runtime...
+[12:56:11] [Render thread] [INFO] Starting JEI GUI
+[12:56:11] [Render thread] [INFO] Building ingredient list...
+[12:56:11] [Render thread] [INFO] Building ingredient list took 3.502 ms
+[12:56:11] [Render thread] [INFO] Building ingredient filter...
+[12:56:11] [Render thread] [INFO] Adding 2168 ingredients
+[12:56:11] [Render thread] [INFO] Added 2168 ingredients
+[12:56:11] [Render thread] [INFO] Building ingredient filter took 343.4 ms
+[12:56:11] [Render thread] [INFO] Registering Runtime: jei:forge_gui took 469.2 milliseconds
+[12:56:11] [Render thread] [INFO] Registering Runtime took 470.8 ms
+[12:56:11] [Render thread] [INFO] Building runtime took 481.9 ms
+[12:56:11] [Render thread] [INFO] Sending Runtime...
+[12:56:11] [Render thread] [INFO] Sending Runtime took 407.2 μs
+[12:56:11] [Render thread] [INFO] Starting JEI took 1.108 s
+[12:56:11] [Render thread] [INFO] Possible lunar events for dimension "minecraft:overworld" are [enhancedcelestials:blue_moon, enhancedcelestials:harvest_moon, behemothmoon:behemoth_moon, enhancedcelestials:super_moon, enhancedcelestials:super_blue_moon, enhancedcelestials:super_harvest_moon, enhancedcelestials:blood_moon, enhancedcelestials:super_blood_moon].
+[12:56:12] [Render thread] [INFO] Loaded 2 advancements
+[12:56:17] [Server thread] [INFO] [SkyShots] land vale: closest at 672, 100, 640, heart at 763, 100, 731 (reach 128)
+[12:56:19] [Server thread] [INFO] [SkyShots] land vale at 763, 78, 731, camera at y=86
+[12:56:21] [Server thread] [INFO] [SkyShots] land regolith: closest at 0, 100, 0, heart at 0, 100, 0 (reach 192)
+[12:57:04] [Server thread] [INFO] [SkyShots] land regolith at 0, 100, 0, camera at y=69
+[12:57:04] [Server thread] [INFO] [SkyShots] land wastes: closest at -832, 100, -768, heart at -923, 100, -859 (reach 128)
+[12:57:05] [Server thread] [INFO] [SkyShots] land wastes at -923, 102, -859, camera at y=114
+[12:57:06] [Server thread] [INFO] [SkyShots] land sea: closest at -896, 100, -672, heart at -1117, 100, -487 (reach 128)
+[12:57:06] [Server thread] [INFO] [SkyShots] land sea at -1117, 63, -487, camera at y=69
+[12:57:06] [Render thread] [INFO] [SkyShots] shaders in use: false, dome: color
+[12:57:11] [Server thread] [INFO] [SkyShots] scarlet site -922 102 -858, cave BlockPos{x=-915, y=17, z=-854}, sea BlockPos{x=-921, y=63, z=-609}
+[12:57:11] [Render thread] [INFO] [SkyShots] scarlet plan: 45 steps
+[12:57:13] [Render thread] [INFO] [SkyShots] teleported to -921 103 -845 ok=true
+[12:57:13] [Render thread] [INFO] Stopping worker threads
+[12:57:13] [Render thread] [INFO] Started 1 worker threads
+[12:57:13] [Render thread] [INFO] Stopping worker threads
+[12:57:13] [Render thread] [INFO] Started 1 worker threads
+[12:57:14] [Server thread] [INFO] Saving and pausing game...
+[12:57:14] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:overworld
+[12:57:14] [Render thread] [INFO] Loaded 73 advancements
+[12:57:15] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:the_end
+[12:57:15] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/behemothmoon:behemoon
+[12:57:15] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/behemothmoon:memoire
+[12:57:15] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:the_nether
+[12:57:16] [Render thread] [INFO] Loaded 73 advancements
+[12:57:21] [Server thread] [INFO] [SkyShots] q235 advancements loaded: 197, recipes 523
+[12:57:23] [Server thread] [INFO] [SkyShots] q235 171 wound: player -10.0 by husk
+[12:57:23] [Server thread] [INFO] [SkyShots] q235 171 wound: player -40.0 by husk
+[12:57:23] [Server thread] [INFO] [SkyShots] q235 171 wound: player -100.0 by husk
+[12:57:23] [Server thread] [INFO] [SkyShots] q235 171 wound: player -300.0 by husk
+[12:57:23] [Server thread] [INFO] [SkyShots] q242 it says 0: worn 0, toughness 0, shown 0; 10 -> 10.00 40 -> 40.00 100 -> 100.00 300 -> 300.00 (Apothic false)
+[12:57:23] [Server thread] [INFO] SkyTester has made the advancement [Suit Up]
+[12:57:23] [Render thread] [INFO] [System] [CHAT] SkyTester has made the advancement [Suit Up]
+[12:57:23] [Render thread] [INFO] Loaded 81 advancements
+[12:57:24] [Server thread] [INFO] [SkyShots] q235 217 wound: player -2.8 by husk
+[12:57:24] [Server thread] [INFO] [SkyShots] q235 217 wound: player -20.8 by husk
+[12:57:24] [Server thread] [INFO] [SkyShots] q235 217 wound: player -84.0 by husk
+[12:57:24] [Server thread] [INFO] [SkyShots] q235 217 wound: player -252.0 by husk
+[12:57:24] [Server thread] [INFO] [SkyShots] q242 it says 20: worn 20, toughness 12, shown 20; 10 -> 2.80 40 -> 20.80 100 -> 84.00 300 -> 252.00 (Apothic false)
+[12:57:25] [Server thread] [INFO] [SkyShots] q235 252 wound: player -1.4 by husk
+[12:57:25] [Server thread] [INFO] [SkyShots] q235 252 wound: player -7.3 by husk
+[12:57:25] [Server thread] [INFO] [SkyShots] q235 252 wound: player -60.0 by husk
+[12:57:25] [Server thread] [INFO] [SkyShots] q235 252 wound: player -228.0 by husk
+[12:57:25] [Server thread] [INFO] [SkyShots] q242 it says 30: worn 30, toughness 12, shown 30; 10 -> 1.43 40 -> 7.27 100 -> 60.00 300 -> 228.00 (Apothic false)
+[12:57:25] [Server thread] [WARN] Can't keep up! Is the server overloaded? Running 60521ms or 1210 ticks behind
+[12:57:26] [Server thread] [INFO] [SkyShots] q235 277 wound: player -1.2 by husk
+[12:57:26] [Server thread] [INFO] [SkyShots] q235 277 wound: player -6.2 by husk
+[12:57:26] [Server thread] [INFO] [SkyShots] q235 277 wound: player -44.0 by husk
+[12:57:26] [Server thread] [INFO] [SkyShots] q235 277 wound: player -218.4 by husk
+[12:57:26] [Server thread] [INFO] [SkyShots] q242 it says 34: worn 34, toughness 12, shown 34; 10 -> 1.25 40 -> 6.15 100 -> 44.00 300 -> 218.40 (Apothic false)
+[12:57:27] [Server thread] [INFO] [SkyShots] q235 299 wound: player -1.0 by husk
+[12:57:27] [Server thread] [INFO] [SkyShots] q235 299 wound: player -4.7 by husk
+[12:57:27] [Server thread] [INFO] [SkyShots] q235 299 wound: player -18.2 by husk
+[12:57:27] [Server thread] [INFO] [SkyShots] q235 299 wound: player -199.2 by husk
+[12:57:27] [Server thread] [INFO] [SkyShots] q242 it says 42: worn 42, toughness 12, shown 42; 10 -> 1.00 40 -> 4.71 100 -> 18.18 300 -> 199.20 (Apothic false)
+[12:57:28] [Server thread] [INFO] [SkyShots] q235 319 wound: player -0.7 by husk
+[12:57:28] [Server thread] [INFO] [SkyShots] q235 319 wound: player -3.1 by husk
+[12:57:28] [Server thread] [INFO] [SkyShots] q235 319 wound: player -10.0 by husk
+[12:57:28] [Server thread] [INFO] [SkyShots] q235 319 wound: player -156.0 by husk
+[12:57:28] [Server thread] [INFO] [SkyShots] q242 it says 60: worn 60, toughness 12, shown 60; 10 -> 0.69 40 -> 3.08 100 -> 10.00 300 -> 156.00 (Apothic false)
+[12:57:29] [Server thread] [INFO] [SkyShots] q235 338 wound: player -0.4 by husk
+[12:57:29] [Server thread] [INFO] [SkyShots] q235 338 wound: player -1.7 by husk
+[12:57:29] [Server thread] [INFO] [SkyShots] q235 338 wound: player -5.0 by husk
+[12:57:29] [Server thread] [INFO] [SkyShots] q235 338 wound: player -30.0 by husk
+[12:57:29] [Server thread] [INFO] [SkyShots] q242 it says 100: worn 100, toughness 12, shown 100; 10 -> 0.41 40 -> 1.74 100 -> 5.00 300 -> 30.00 (Apothic false)
+[12:57:30] [Server thread] [INFO] [SkyShots] q242 statue 0.0: CONSUME Block{behemothmoon:statue_de_fenwillow}[facing=north,half=lower] / Block{behemothmoon:statue_de_fenwillow}[facing=north,half=upper], left in hand 0
+[12:57:30] [Server thread] [INFO] [SkyShots] q242 statue 90.0: CONSUME Block{behemothmoon:statue_de_fenwillow}[facing=east,half=lower] / Block{behemothmoon:statue_de_fenwillow}[facing=east,half=upper], left in hand 0
+[12:57:30] [Server thread] [INFO] [SkyShots] q242 statue 180.0: CONSUME Block{behemothmoon:statue_de_fenwillow}[facing=south,half=lower] / Block{behemothmoon:statue_de_fenwillow}[facing=south,half=upper], left in hand 0
+[12:57:30] [Server thread] [INFO] [SkyShots] q242 statue 270.0: CONSUME Block{behemothmoon:statue_de_fenwillow}[facing=west,half=lower] / Block{behemothmoon:statue_de_fenwillow}[facing=west,half=upper], left in hand 0
+[12:57:32] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q242_statue_0.png  sky=2.818 ms/frame over 238 frames  fps=14  land=scarlet_wastes  dome=color
+[12:57:33] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q242_statue_1.png  sky=1.235 ms/frame over 11 frames  fps=8  land=scarlet_wastes  dome=color
+[12:57:35] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q242_statue_2.png  sky=1.027 ms/frame over 12 frames  fps=9  land=scarlet_wastes  dome=color
+[12:57:36] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q242_statue_3.png  sky=1.929 ms/frame over 12 frames  fps=9  land=scarlet_wastes  dome=color
+[12:57:37] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q242_statue_4.png  sky=1.259 ms/frame over 12 frames  fps=9  land=scarlet_wastes  dome=color
+[12:57:39] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q242_statue_5.png  sky=1.223 ms/frame over 11 frames  fps=8  land=scarlet_wastes  dome=color
+[12:57:40] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q242_statue_6.png  sky=1.476 ms/frame over 11 frames  fps=10  land=scarlet_wastes  dome=color
+[12:57:40] [Server thread] [INFO] [SkyShots] q242 upper half broken in survival: truetrue, items 1
+[12:57:40] [Server thread] [INFO] [SkyShots] q242 lower half broken in survival: truetrue, items 1
+[12:57:40] [Server thread] [INFO] [SkyShots] q242 broken in creative: truetrue, items 0
+[12:57:40] [Server thread] [INFO] [SkyShots] q242 ground taken away: truetrue, items 1
+[12:57:40] [Server thread] [INFO] [SkyShots] q242 recipe: 1 statue_de_fenwillow
+[12:57:41] [Server thread] [INFO] [SkyShots] q242 4000 times khar_zuul: {khar_zuul_bow=92, khar_zuul_heart=111, khar_zuul_meteor=4000}
+[12:57:41] [Server thread] [INFO] [SkyShots] q242 4000 times khar_zuul_normal: {khar_zuul_bow=71, khar_zuul_heart=58, khar_zuul_meteor=1005}
+[12:57:41] [Server thread] [INFO] [SkyShots] q242 4000 times khar_zuul_difficile: {khar_zuul_bow=169, khar_zuul_heart=144, khar_zuul_meteor=1972}
+[12:57:41] [Server thread] [INFO] [SkyShots] q242 4000 times khar_zuul_cauchemar: {khar_zuul_bow=274, khar_zuul_heart=307, khar_zuul_meteor=4458}
+[12:57:41] [Server thread] [INFO] [SkyShots] q242 left after PREMIERE: [1 khar_zuul_meteor]
+[12:57:41] [Server thread] [INFO] [SkyShots] q242 left after PREMIERE: [1 khar_zuul_meteor]
+[12:57:41] [Server thread] [INFO] [SkyShots] q242 left after NORMAL: []
+[12:57:41] [Server thread] [INFO] SkyTester has reached the goal [What They Leave]
+[12:57:41] [Server thread] [INFO] [SkyShots] q242 left after CAUCHEMAR: [1 khar_zuul_meteor, 1 khar_zuul_bow]
+[12:57:41] [Server thread] [INFO] [SkyShots] q242 left after CAUCHEMAR: [1 khar_zuul_meteor]
+[12:57:41] [Server thread] [INFO] [SkyShots] q242 in his bag: [4 khar_zuul_meteor, 1 khar_zuul_bow]
+[12:57:41] [Render thread] [INFO] [System] [CHAT] Khar'Zuul leaves you: [Lost World Fragment]
+[12:57:41] [Render thread] [INFO] [System] [CHAT] Khar'Zuul leaves you: [Lost World Fragment]
+[12:57:41] [Render thread] [INFO] [System] [CHAT] Khar'Zuul left you nothing, this time.
+[12:57:41] [Render thread] [INFO] [System] [CHAT] SkyTester has reached the goal [What They Leave]
+[12:57:41] [Render thread] [INFO] [System] [CHAT] Khar'Zuul leaves you: [Lost World Fragment], [Bow of Three Stars]
+[12:57:41] [Render thread] [INFO] [System] [CHAT] Khar'Zuul leaves you: [Lost World Fragment]
+[12:57:41] [Render thread] [INFO] Loaded 89 advancements
+[12:57:41] [Render thread] [INFO] Behemoth Moon: creature model butin_khar_zuul_meteor read (4 nodes, 1 meshes, 1 clips)
+[12:57:42] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q242_message.png  sky=0.901 ms/frame over 12 frames  fps=5  land=scarlet_wastes  dome=color
+[12:57:44] [Render thread] [INFO] [SkyShots] q235 screen butin_khar_zuul_spawn_egg: RecipesGui
+[12:57:44] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q235_butin_khar_zuul_spawn_egg.png  sky=1.556 ms/frame over 10 frames  fps=6  land=scarlet_wastes  dome=color
+[12:57:45] [Render thread] [INFO] [SkyShots] q235 screen butin_khar_zuul_bow: RecipesGui
+[12:57:45] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q235_butin_khar_zuul_bow.png  sky=1.515 ms/frame over 10 frames  fps=5  land=scarlet_wastes  dome=color
+[12:57:46] [Render thread] [INFO] [SkyShots] q235 screen butin_khar_zuul_meteor: RecipesGui
+[12:57:46] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q235_butin_khar_zuul_meteor.png  sky=0.979 ms/frame over 18 frames  fps=13  land=scarlet_wastes  dome=color
+[12:57:47] [Render thread] [INFO] [SkyShots] q235 done
+[12:57:52] [Render thread] [INFO] [SkyShots] done
+[12:57:52] [Render thread] [INFO] Stopping!
+[12:57:52] [Render thread] [INFO] JEI StartEventObserver received class net.minecraftforge.client.event.ClientPlayerNetworkEvent$LoggingOut
+[12:57:52] [Render thread] [INFO] JEI StartEventObserver transitioning state from JEI_STARTED to DISABLED
+[12:57:52] [Render thread] [INFO] Stopping JEI
+[12:57:52] [Render thread] [INFO] Sending Runtime Unavailable...
+[12:57:52] [Render thread] [INFO] Stopping JEI GUI
+[12:57:52] [Render thread] [INFO] Sending Runtime Unavailable took 6.398 ms
+[12:57:52] [Server thread] [INFO] SkyTester lost connection: Disconnected
+[12:57:52] [Server thread] [INFO] SkyTester left the game
+[12:57:52] [Server thread] [INFO] Stopping singleplayer server as player logged out
+[12:57:52] [Server thread] [INFO] Stopping server
+[12:57:52] [Server thread] [INFO] Saving players
+[12:57:52] [Server thread] [INFO] Saving worlds
+[12:57:54] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:overworld
+[12:57:54] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:the_end
+[12:57:54] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/behemothmoon:behemoon
+[12:57:54] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/behemothmoon:memoire
+[12:57:54] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:the_nether
+[12:57:54] [Server thread] [INFO] ThreadedAnvilChunkStorage (skyshots_plain): All chunks are saved
+[12:57:54] [Server thread] [INFO] ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[12:57:54] [Server thread] [INFO] ThreadedAnvilChunkStorage (behemoon): All chunks are saved
+[12:57:54] [Server thread] [INFO] ThreadedAnvilChunkStorage (memoire): All chunks are saved
+[12:57:54] [Server thread] [INFO] ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[12:57:54] [Server thread] [INFO] ThreadedAnvilChunkStorage: All dimensions are saved
+[12:57:55] [Render thread] [INFO] Stopping worker threads
