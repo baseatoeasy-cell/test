@@ -1,0 +1,96 @@
+land vale: closest at 672, 100, 640, heart at 763, 100, 731 (reach 128)
+land vale at 763, 78, 731, camera at y=86
+land regolith: closest at 0, 100, 0, heart at 0, 100, 0 (reach 192)
+land regolith at 0, 100, 0, camera at y=69
+land wastes: closest at -832, 100, -768, heart at -923, 100, -859 (reach 128)
+land wastes at -923, 102, -859, camera at y=114
+land sea: closest at -896, 100, -672, heart at -1117, 100, -487 (reach 128)
+land sea at -1117, 63, -487, camera at y=69
+shaders in use: false, dome: color
+scarlet site -922 102 -858, cave BlockPos{x=-915, y=17, z=-854}, sea BlockPos{x=-921, y=63, z=-609}
+scarlet plan: 20 steps
+teleported to -921 103 -845 ok=true
+q235 advancements loaded: 198, recipes 604
+q246 INCOMPLETE behemothmoon:liens/botanypots/sol/selenian_grass
+q246 INCOMPLETE behemothmoon:liens/botanypots/culture/jade
+q246 INCOMPLETE behemothmoon:liens/productivebees/heliorite_naissance
+q246 INCOMPLETE behemothmoon:liens/productivebees/centrifuge/lunar_silver
+q246 INCOMPLETE behemothmoon:liens/productivebees/jade_du_val_nid
+q246 INCOMPLETE behemothmoon:liens/productivebees/sanguinite_conversion
+q246 INCOMPLETE behemothmoon:liens/productivebees/centrifuge/heliorite
+q246 INCOMPLETE behemothmoon:liens/botanypots/sol/selenian_farmland
+q246 INCOMPLETE behemothmoon:liens/botanypots/culture/orge_ilun
+q246 INCOMPLETE behemothmoon:liens/create/plaque_trempe_3
+q246 INCOMPLETE behemothmoon:liens/productivebees/lunar_silver_conversion
+q246 INCOMPLETE behemothmoon:liens/create/plaque_trempe_1
+q246 INCOMPLETE behemothmoon:liens/create/plaque_trempe_2
+q246 INCOMPLETE behemothmoon:liens/botanypots/culture/seigle_embruns
+q246 INCOMPLETE behemothmoon:liens/botanypots/culture/prunellier
+q246 INCOMPLETE behemothmoon:liens/productivebees/centrifuge/sanguinite
+q246 INCOMPLETE behemothmoon:liens/botanypots/sol/selenian_soil
+q246 INCOMPLETE behemothmoon:liens/productivebees/centrifuge/jade_du_val
+q246 recipes written 88, read 79, incomplete 18
+q246 NOT READ liens/remplace/aeinfinitybooster/dimension_card
+q246 NOT READ liens/remplace/draconicevolution/chaotic_axe
+q246 NOT READ liens/remplace/draconicevolution/chaotic_bow
+q246 NOT READ liens/remplace/draconicevolution/chaotic_chestpiece
+q246 NOT READ liens/remplace/draconicevolution/chaotic_hoe
+q246 NOT READ liens/remplace/draconicevolution/chaotic_pickaxe
+q246 NOT READ liens/remplace/draconicevolution/chaotic_shovel
+q246 NOT READ liens/remplace/draconicevolution/chaotic_staff_alt
+q246 NOT READ liens/remplace/draconicevolution/chaotic_sword
+q246 lunar_silver_seeds: Lunar Silver Seeds
+q246 lunar_silver_essence: Lunar Silver Essence
+q246 sanguinite_seeds: Sanguinite Seeds
+q246 selenite_seeds: Selenite Seeds
+q246 heliorite_seeds: Heliorite Seeds
+q246 heliorite_essence: Heliorite Essence
+q246 drake_de_vesh_seeds: Drake of Vesh Seeds
+q246 lava_golem_seeds: Lava Golem Seeds
+q246 valcorne_seeds: Valcorne Seeds
+q246 seed recipe mysticalagriculture:valcorne_seeds_infusion mysticalagriculture:infusion: [1 soulium_seed_base, 1 soul_jar, 1 imperium_essence, 1 soul_jar, 1 imperium_essence, 1 soul_jar, 1 imperium_essence, 1 soul_jar, 1 imperium_essence]
+q246 seed recipe mysticalagriculture:drake_de_vesh_seeds_infusion mysticalagriculture:infusion: [1 soulium_seed_base, 1 soul_jar, 1 supremium_essence, 1 soul_jar, 1 supremium_essence, 1 soul_jar, 1 supremium_essence, 1 soul_jar, 1 supremium_essence]
+q246 seed recipe mysticalagriculture:lunar_silver_seeds_infusion mysticalagriculture:infusion: [1 prosperity_seed_base, 1 lunar_silver_ingot, 1 supremium_essence, 1 lunar_silver_ingot, 1 supremium_essence, 1 lunar_silver_ingot, 1 supremium_essence, 1 lunar_silver_ingot, 1 supremium_essence]
+q246 seed recipe behemothmoon:liens/mysticalagriculture/heliorite_seeds mysticalagriculture:infusion: [1 prosperity_seed_base, 1 heliorite_block, 1 insanium_essence, 1 syrkha_crystal, 1 insanium_essence, 1 heliorite_block, 1 insanium_essence, 1 coeur_de_lava_golem, 1 insanium_essence]
+q246 seed recipe mysticalagriculture:lava_golem_seeds_infusion mysticalagriculture:infusion: [1 soulium_seed_base, 1 soul_jar, 1 supremium_essence, 1 soul_jar, 1 supremium_essence, 1 soul_jar, 1 supremium_essence, 1 soul_jar, 1 supremium_essence]
+q246 seed recipe mysticalagriculture:sanguinite_seeds_infusion mysticalagriculture:infusion: [1 prosperity_seed_base, 1 sanguinite_ingot, 1 supremium_essence, 1 sanguinite_ingot, 1 supremium_essence, 1 sanguinite_ingot, 1 supremium_essence, 1 sanguinite_ingot, 1 supremium_essence]
+q246 seed recipe mysticalagriculture:selenite_seeds_infusion mysticalagriculture:infusion: [1 prosperity_seed_base, 1 selenite_gem, 1 supremium_essence, 1 selenite_gem, 1 supremium_essence, 1 selenite_gem, 1 supremium_essence, 1 selenite_gem, 1 supremium_essence]
+q246 bees: [behemothmoon:lunar_silver, behemothmoon:heliorite, behemothmoon:sanguinite, behemothmoon:jade_du_val]
+q246 models: [behemothmoon:lava_golem, behemothmoon:legionnaire, behemothmoon:drake_de_vesh, behemothmoon:tracker] of 39
+q246 gems: [behemothmoon:croissant, behemothmoon:val, behemothmoon:vesh, behemothmoon:legion] of 23
+q246 gem val: Flawless Gem of the Vale | [Flawless Gem of the Vale, Unique, , Fits In:, • Chestplates, Helmets, Pickaxes, • Shields, Shovels, Swords, • Tridents, , When Socketed in:, • Chestplates: +20% Healing Received, • Helmets: +6 Max Health, • Mining Tools: +35% Mining Speed, • Shields: Upon blocking, gain Regeneration II (00:07) [⌛ 00:25], • Light Weapons: +8% Life Steal]
+q246 gem croissant: Flawless Gem of the Crescent | [Flawless Gem of the Crescent, Unique, , Fits In:, • Boots, Bows, Crossbows, • Helmets, Leggings, Swords, • Tridents, , When Socketed in:, • Light Weapons: +8 Cold Damage, • Ranged Weapons: +20% Arrow Velocity, • Boots: +12% Speed, • Leggings: +55% Swim Speed, • Helmets: +20% Experience Gained]
+q246 gem legion: Flawless Gem of the Legion | [Flawless Gem of the Legion, Unique, , Fits In:, • Chestplates, Heavy Weapons, Leggings, • Shields, Swords, Tridents, , When Socketed in:, • Heavy Weapons: +8 Armor Pierce, • Light Weapons: +30% Crit Damage, • Chestplates: +6 Armor, • Shields: +4 Armor Toughness, • Leggings: +20% Knockback Resistance]
+q246 gem vesh: Flawless Gem of Vesh | [Flawless Gem of Vesh, Unique, , Fits In:, • Boots, Bows, Chestplates, • Crossbows, Heavy Weapons, Swords, • Tridents, , When Socketed in:, • Heavy Weapons: +10.5 Fire Damage, • Light Weapons: +4.5% Current HP Damage, • Ranged Weapons: +15% Crit Chance, • Chestplates: +6 Ghost Health, • Boots: When attacked, gain Fire Resistance (00:10) [⌛ 00:25]]
+q246 plant lunar_silver gives [1 lunar_silver_essence, 1 lunar_silver_seeds]
+q246 plant sanguinite gives [1 sanguinite_essence, 1 sanguinite_seeds]
+q246 plant selenite gives [1 selenite_essence, 1 selenite_seeds]
+q246 plant heliorite gives [1 heliorite_essence, 1 heliorite_seeds, 1 fertilized_essence]
+q246 plant drake_de_vesh gives [1 drake_de_vesh_essence, 1 drake_de_vesh_seeds]
+q246 plant lava_golem gives [1 lava_golem_essence, 1 lava_golem_seeds]
+q246 plant valcorne gives [1 valcorne_essence, 1 valcorne_seeds]
+q246 bee jade_du_val: Vale Jade Bee
+q246 bee lunar_silver: Lunar Silver Bee
+q246 bee sanguinite: Sanguinite Bee
+q246 bee heliorite: Heliorite Bee
+shot plain_scarlet_q246_mur.png  sky=2.812 ms/frame over 137 frames  fps=12  land=scarlet_wastes  dome=color
+shot plain_scarlet_q246_objets.png  sky=1.460 ms/frame over 14 frames  fps=10  land=scarlet_wastes  dome=color
+shot plain_scarlet_q246_plants_1.png  sky=1.320 ms/frame over 14 frames  fps=10  land=scarlet_wastes  dome=color
+shot plain_scarlet_q246_plants_2.png  sky=1.227 ms/frame over 15 frames  fps=9  land=scarlet_wastes  dome=color
+q235 329 wound: glow_squid -2.0 by axolotl
+shot plain_scarlet_q246_bees.png  sky=1.400 ms/frame over 15 frames  fps=11  land=scarlet_wastes  dome=color
+q246 lunar_silver: ripe 414 times in 20000 random ticks
+q246 heliorite: ripe 102 times in 20000 random ticks
+q246 heliorite without its block: ripe 0 times in 20000 random ticks
+q235 350 wound: glow_squid -2.0 by axolotl
+q235 368 wound: glow_squid -2.0 by drown
+q235 371 wound: glow_squid -2.0 by axolotl
+q246 400 legionnaire_de_ligne beaten: {behemothmoon:legion apotheosis:epic=4, behemothmoon:legion apotheosis:mythic=4, behemothmoon:legion apotheosis:rare=10}
+q246 100 drake_de_vesh beaten: {behemothmoon:vesh apotheosis:epic=12, behemothmoon:vesh apotheosis:mythic=8}
+q246 100 valcorne beaten: {behemothmoon:legion apotheosis:rare=1}
+q235 388 wound: glow_squid -2.0 by drown
+q235 397 wound: glow_squid -2.0 by axolotl
+q235 408 wound: glow_squid -2.0 by drown
+q246 1000 ores mined in behemothmoon:selenian_vale: {behemothmoon:val=12, raw_lunar_silver=1000}
+q235 done
+done

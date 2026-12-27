@@ -1,0 +1,200 @@
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.network.protocol.game.ClientboundUpdateRecipesPacket.m_5797_(ClientboundUpdateRecipesPacket.java:14)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.network.protocol.PacketUtils.m_263899_(PacketUtils.java:22)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.util.thread.BlockableEventLoop.m_6367_(BlockableEventLoop.java:156)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.util.thread.ReentrantBlockableEventLoop.m_6367_(ReentrantBlockableEventLoop.java:23)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.util.thread.BlockableEventLoop.m_7245_(BlockableEventLoop.java:130)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.util.thread.BlockableEventLoop.m_18699_(BlockableEventLoop.java:115)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.Minecraft.m_91383_(Minecraft.java:1106)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.Minecraft.m_91374_(Minecraft.java:718)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.main.Main.main(Main.java:218)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at MC-BOOTSTRAP/fmlloader@1.20.1-47.4.0/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:111)
+	at MC-BOOTSTRAP/fmlloader@1.20.1-47.4.0/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:99)
+	at MC-BOOTSTRAP/fmlloader@1.20.1-47.4.0/net.minecraftforge.fml.loading.targets.CommonClientLaunchHandler.lambda$makeService$0(CommonClientLaunchHandler.java:25)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.Launcher.run(Launcher.java:108)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.Launcher.main(Launcher.java:78)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23)
+	at cpw.mods.bootstraplauncher@1.1.2/cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:141)
+[20:29:36] [Render thread] [INFO] Registering recipes: jei:minecraft took 1.522 seconds
+[20:29:36] [Render thread] [INFO] Registering recipes: mekanism:jei_plugin took 46.40 milliseconds
+[20:29:37] [Render thread] [INFO] Registering recipes: create:jei_plugin took 165.7 milliseconds
+[20:29:37] [Render thread] [INFO] Registering recipes: botanypots:jei_support took 17.91 milliseconds
+[20:29:37] [Render thread] [INFO] Registering recipes: apotheosis:spawner took 44.78 milliseconds
+[20:29:37] [Render thread] [INFO] Registering recipes: apotheosis:adventure_module took 17.91 milliseconds
+[20:29:37] [Render thread] [INFO] Registering recipes: productivebees:productivebees took 43.77 milliseconds
+[20:29:37] [Render thread] [INFO] [Behemoon] JEI spoils of thalven : crescent_crystal 24-32 100%; behemoth_ingot 8-12 100%; lunar_silver_ingot 16-24 100%; selenite_gem 10-16 100%; thalven_geode 1-1 100%; astrolabe_des_routes_perdues 1-1 100%; thalven_geode 1-1 25%; thalven_claw 1-1 25%;
+[20:29:37] [Render thread] [INFO] [Behemoon] JEI spoils of korvath : trophee_korvath 1-1 100%; sanguinite_block 4-6 100%; raw_sanguinite 6-10 100%; lunar_coal 8-14 100%; korvath_ingot 1-1 100%; korvath_ingot 1-1 25%; korvath_hammer 1-1 12.5%; korvath_horn 1-1 12.5%;
+[20:29:37] [Render thread] [INFO] [Behemoon] JEI spoils of ysmera : trophee_ysmera 1-1 100%; sanguinite_block 5-8 100%; lunar_coal 10-16 100%; ysmera_sun 1-1 100%; ysmera_sun 1-1 25%; ysmera_grimoire 1-1 12.5%; ysmera_bracelet 1-1 12.5%;
+[20:29:37] [Render thread] [INFO] [Behemoon] JEI spoils of chef_des_legions : trophee_chef 1-1 100%; sanguinite_block 10-14 100%; heliorite 3-6 100%; raw_sanguinite 16-24 100%; lunar_coal 20-32 100%; legion_scale 1-1 100%; legion_scale 1-1 25%; legion_sword 1-1 12.5%; legion_dragon 1-1 12.5%;
+[20:29:37] [Render thread] [INFO] [Behemoon] JEI spoils of khar_zuul premiere: khar_zuul_meteor 1-1 100%; statue_de_khar_zuul 1-1 100%; khar_zuul_bow 1-1 2.5%; khar_zuul_heart 1-1 2.5%;
+[20:29:37] [Render thread] [INFO] [Behemoon] JEI spoils of khar_zuul normal: statue_de_khar_zuul 1-1 100%; khar_zuul_meteor 1-1 25%; khar_zuul_bow 1-1 1.5%; khar_zuul_heart 1-1 1.5%;
+[20:29:37] [Render thread] [INFO] [Behemoon] JEI spoils of khar_zuul difficile: khar_zuul_meteor 1-1 50%; khar_zuul_bow 1-1 4%; khar_zuul_heart 1-1 4%;
+[20:29:37] [Render thread] [INFO] [Behemoon] JEI spoils of khar_zuul cauchemar: khar_zuul_meteor 1-1 100%; heliorite 4-8 100%; khar_zuul_meteor 1-1 60%; khar_zuul_meteor 1-1 30%; khar_zuul_bow 1-1 10%; khar_zuul_heart 1-1 10%;
+[20:29:37] [Render thread] [INFO] [Behemoon] JEI: the workshops' visual guides
+[20:29:37] [Render thread] [INFO] [Behemoon] JEI: 498 pages of the Vale
+[20:29:37] [Render thread] [INFO] [Behemoon] JEI: 11 pages of the links with other mods
+[20:29:37] [Render thread] [INFO] Registering recipes: behemothmoon:jei took 34.87 milliseconds
+[20:29:37] [Render thread] [INFO] Registering recipes: jei:internal took 64.19 milliseconds
+[20:29:37] [Render thread] [INFO] Registering recipes took 1.979 seconds
+[20:29:37] [Render thread] [INFO] Registering recipes transfer handlers...
+[20:29:37] [Render thread] [INFO] Registering recipes transfer handlers took 5.865 milliseconds
+[20:29:37] [Render thread] [INFO] Building runtime...
+[20:29:37] [Render thread] [INFO] Registering gui handlers...
+[20:29:37] [Render thread] [INFO] Registering gui handlers took 8.566 milliseconds
+[20:29:37] [Render thread] [INFO] Registering advanced search...
+[20:29:37] [Render thread] [INFO] Registering advanced search took 295.0 microseconds
+[20:29:37] [Render thread] [INFO] Registering Runtime...
+[20:29:37] [Render thread] [INFO] Starting JEI GUI
+[20:29:37] [Render thread] [INFO] Building ingredient list...
+[20:29:37] [Render thread] [INFO] Building ingredient list took 59.69 milliseconds
+[20:29:37] [Render thread] [INFO] Building ingredient filter...
+[20:29:38] [Render thread] [INFO] Adding 5463 ingredients
+[20:29:38] [Render thread] [INFO] Added 5463 ingredients
+[20:29:38] [Render thread] [INFO] Building ingredient filter took 703.4 milliseconds
+[20:29:38] [Render thread] [INFO] Registering Runtime: jei:forge_gui took 828.6 milliseconds
+[20:29:38] [Render thread] [INFO] Registering Runtime took 829.4 milliseconds
+[20:29:38] [Render thread] [INFO] Building runtime took 844.1 milliseconds
+[20:29:38] [Render thread] [INFO] Sending Runtime...
+[20:29:38] [Render thread] [INFO] Sending Runtime took 576.7 microseconds
+[20:29:38] [Render thread] [INFO] Starting JEI took 3.334 seconds
+[20:29:38] [Render thread] [INFO] Possible lunar events for dimension "minecraft:overworld" are [enhancedcelestials:super_blue_moon, enhancedcelestials:super_blood_moon, enhancedcelestials:harvest_moon, enhancedcelestials:super_harvest_moon, enhancedcelestials:blue_moon, behemothmoon:behemoth_moon, enhancedcelestials:super_moon, enhancedcelestials:blood_moon].
+[20:29:39] [Render thread] [INFO] Loaded 12 advancements
+[20:29:39] [Render thread] [INFO] BookContentResourceListenerLoader: Files found in 129.0 μs
+[20:29:39] [Render thread] [INFO] BookContentResourceListenerLoader: Files found in 100.3 μs
+[20:29:39] [Render thread] [INFO] BookContentResourceListenerLoader: Files found in 123.1 μs
+[20:29:39] [Render thread] [INFO] BookContentResourceListenerLoader: Files found in 1.116 ms
+[20:29:39] [Render thread] [INFO] BookContentResourceListenerLoader: Files found in 4.150 ms
+[20:29:39] [Render thread] [INFO] BookContentResourceListenerLoader: Files found in 1.544 ms
+[20:29:39] [Render thread] [INFO] BookContentResourceListenerLoader: Files found in 2.650 ms
+[20:29:39] [Render thread] [INFO] BookContentResourceListenerLoader: Files found in 388.9 μs
+[20:29:39] [Render thread] [INFO] BookContentResourceListenerLoader: Files found in 330.9 μs
+[20:29:39] [Render thread] [WARN] Recipe productivebees:boxes/expansion_box_oak (of type minecraft:crafting) not found
+[20:29:43] [Server thread] [INFO] [SkyShots] land vale: closest at 672, 100, 640, heart at 763, 100, 731 (reach 128)
+[20:29:45] [Server thread] [INFO] [SkyShots] land vale at 763, 78, 731, camera at y=86
+[20:29:46] [Server thread] [INFO] [SkyShots] land regolith: closest at 0, 100, 0, heart at 0, 100, 0 (reach 192)
+[20:30:18] [Server thread] [INFO] [SkyShots] land regolith at 0, 100, 0, camera at y=69
+[20:30:19] [Server thread] [INFO] [SkyShots] land wastes: closest at -832, 100, -768, heart at -923, 100, -859 (reach 128)
+[20:30:20] [Server thread] [INFO] [SkyShots] land wastes at -923, 102, -859, camera at y=114
+[20:30:20] [Server thread] [INFO] [SkyShots] land sea: closest at -896, 100, -672, heart at -1117, 100, -487 (reach 128)
+[20:30:20] [Server thread] [INFO] [SkyShots] land sea at -1117, 63, -487, camera at y=69
+[20:30:20] [Render thread] [INFO] [SkyShots] shaders in use: false, dome: color
+[20:30:24] [Server thread] [INFO] [SkyShots] scarlet site -922 102 -858, cave BlockPos{x=-915, y=17, z=-854}, sea BlockPos{x=-921, y=63, z=-609}
+[20:30:24] [Render thread] [INFO] [SkyShots] scarlet plan: 20 steps
+[20:30:26] [Render thread] [INFO] [SkyShots] teleported to -921 103 -845 ok=true
+[20:30:26] [Render thread] [INFO] Loaded 83 advancements
+[20:30:31] [Server thread] [INFO] [SkyShots] q235 advancements loaded: 198, recipes 604
+[20:30:31] [Render thread] [INFO] Loaded 83 advancements
+[20:30:32] [Server thread] [INFO] [SkyShots] q246 INCOMPLETE behemothmoon:liens/botanypots/sol/selenian_grass
+[20:30:32] [Server thread] [INFO] [SkyShots] q246 INCOMPLETE behemothmoon:liens/botanypots/culture/jade
+[20:30:32] [Server thread] [INFO] [SkyShots] q246 INCOMPLETE behemothmoon:liens/productivebees/heliorite_naissance
+[20:30:32] [Server thread] [INFO] [SkyShots] q246 INCOMPLETE behemothmoon:liens/productivebees/centrifuge/lunar_silver
+[20:30:32] [Server thread] [INFO] [SkyShots] q246 INCOMPLETE behemothmoon:liens/productivebees/jade_du_val_nid
+[20:30:32] [Server thread] [INFO] [SkyShots] q246 INCOMPLETE behemothmoon:liens/productivebees/sanguinite_conversion
+[20:30:32] [Server thread] [INFO] [SkyShots] q246 INCOMPLETE behemothmoon:liens/productivebees/centrifuge/heliorite
+[20:30:32] [Server thread] [INFO] [SkyShots] q246 INCOMPLETE behemothmoon:liens/botanypots/sol/selenian_farmland
+[20:30:32] [Server thread] [INFO] [SkyShots] q246 INCOMPLETE behemothmoon:liens/botanypots/culture/orge_ilun
+[20:30:32] [Server thread] [INFO] [SkyShots] q246 INCOMPLETE behemothmoon:liens/create/plaque_trempe_3
+[20:30:32] [Server thread] [INFO] [SkyShots] q246 INCOMPLETE behemothmoon:liens/productivebees/lunar_silver_conversion
+[20:30:32] [Server thread] [INFO] [SkyShots] q246 INCOMPLETE behemothmoon:liens/create/plaque_trempe_1
+[20:30:32] [Server thread] [INFO] [SkyShots] q246 INCOMPLETE behemothmoon:liens/create/plaque_trempe_2
+[20:30:32] [Server thread] [INFO] [SkyShots] q246 INCOMPLETE behemothmoon:liens/botanypots/culture/seigle_embruns
+[20:30:32] [Server thread] [INFO] [SkyShots] q246 INCOMPLETE behemothmoon:liens/botanypots/culture/prunellier
+[20:30:32] [Server thread] [INFO] [SkyShots] q246 INCOMPLETE behemothmoon:liens/productivebees/centrifuge/sanguinite
+[20:30:32] [Server thread] [INFO] [SkyShots] q246 INCOMPLETE behemothmoon:liens/botanypots/sol/selenian_soil
+[20:30:32] [Server thread] [INFO] [SkyShots] q246 INCOMPLETE behemothmoon:liens/productivebees/centrifuge/jade_du_val
+[20:30:32] [Server thread] [INFO] [SkyShots] q246 recipes written 88, read 79, incomplete 18
+[20:30:32] [Server thread] [INFO] [SkyShots] q246 NOT READ liens/remplace/aeinfinitybooster/dimension_card
+[20:30:32] [Server thread] [INFO] [SkyShots] q246 NOT READ liens/remplace/draconicevolution/chaotic_axe
+[20:30:32] [Server thread] [INFO] [SkyShots] q246 NOT READ liens/remplace/draconicevolution/chaotic_bow
+[20:30:32] [Server thread] [INFO] [SkyShots] q246 NOT READ liens/remplace/draconicevolution/chaotic_chestpiece
+[20:30:32] [Server thread] [INFO] [SkyShots] q246 NOT READ liens/remplace/draconicevolution/chaotic_hoe
+[20:30:32] [Server thread] [INFO] [SkyShots] q246 NOT READ liens/remplace/draconicevolution/chaotic_pickaxe
+[20:30:32] [Server thread] [INFO] [SkyShots] q246 NOT READ liens/remplace/draconicevolution/chaotic_shovel
+[20:30:32] [Server thread] [INFO] [SkyShots] q246 NOT READ liens/remplace/draconicevolution/chaotic_staff_alt
+[20:30:32] [Server thread] [INFO] [SkyShots] q246 NOT READ liens/remplace/draconicevolution/chaotic_sword
+[20:30:32] [Server thread] [INFO] [SkyShots] q246 lunar_silver_seeds: Lunar Silver Seeds
+[20:30:32] [Server thread] [INFO] [SkyShots] q246 lunar_silver_essence: Lunar Silver Essence
+[20:30:32] [Server thread] [INFO] [SkyShots] q246 sanguinite_seeds: Sanguinite Seeds
+[20:30:32] [Server thread] [INFO] [SkyShots] q246 selenite_seeds: Selenite Seeds
+[20:30:32] [Server thread] [INFO] [SkyShots] q246 heliorite_seeds: Heliorite Seeds
+[20:30:32] [Server thread] [INFO] [SkyShots] q246 heliorite_essence: Heliorite Essence
+[20:30:32] [Server thread] [INFO] [SkyShots] q246 drake_de_vesh_seeds: Drake of Vesh Seeds
+[20:30:32] [Server thread] [INFO] [SkyShots] q246 lava_golem_seeds: Lava Golem Seeds
+[20:30:32] [Server thread] [INFO] [SkyShots] q246 valcorne_seeds: Valcorne Seeds
+[20:30:32] [Server thread] [INFO] [SkyShots] q246 seed recipe mysticalagriculture:valcorne_seeds_infusion mysticalagriculture:infusion: [1 soulium_seed_base, 1 soul_jar, 1 imperium_essence, 1 soul_jar, 1 imperium_essence, 1 soul_jar, 1 imperium_essence, 1 soul_jar, 1 imperium_essence]
+[20:30:32] [Server thread] [INFO] [SkyShots] q246 seed recipe mysticalagriculture:drake_de_vesh_seeds_infusion mysticalagriculture:infusion: [1 soulium_seed_base, 1 soul_jar, 1 supremium_essence, 1 soul_jar, 1 supremium_essence, 1 soul_jar, 1 supremium_essence, 1 soul_jar, 1 supremium_essence]
+[20:30:32] [Server thread] [INFO] [SkyShots] q246 seed recipe mysticalagriculture:lunar_silver_seeds_infusion mysticalagriculture:infusion: [1 prosperity_seed_base, 1 lunar_silver_ingot, 1 supremium_essence, 1 lunar_silver_ingot, 1 supremium_essence, 1 lunar_silver_ingot, 1 supremium_essence, 1 lunar_silver_ingot, 1 supremium_essence]
+[20:30:32] [Server thread] [INFO] [SkyShots] q246 seed recipe behemothmoon:liens/mysticalagriculture/heliorite_seeds mysticalagriculture:infusion: [1 prosperity_seed_base, 1 heliorite_block, 1 insanium_essence, 1 syrkha_crystal, 1 insanium_essence, 1 heliorite_block, 1 insanium_essence, 1 coeur_de_lava_golem, 1 insanium_essence]
+[20:30:32] [Server thread] [INFO] [SkyShots] q246 seed recipe mysticalagriculture:lava_golem_seeds_infusion mysticalagriculture:infusion: [1 soulium_seed_base, 1 soul_jar, 1 supremium_essence, 1 soul_jar, 1 supremium_essence, 1 soul_jar, 1 supremium_essence, 1 soul_jar, 1 supremium_essence]
+[20:30:32] [Server thread] [INFO] [SkyShots] q246 seed recipe mysticalagriculture:sanguinite_seeds_infusion mysticalagriculture:infusion: [1 prosperity_seed_base, 1 sanguinite_ingot, 1 supremium_essence, 1 sanguinite_ingot, 1 supremium_essence, 1 sanguinite_ingot, 1 supremium_essence, 1 sanguinite_ingot, 1 supremium_essence]
+[20:30:32] [Server thread] [INFO] [SkyShots] q246 seed recipe mysticalagriculture:selenite_seeds_infusion mysticalagriculture:infusion: [1 prosperity_seed_base, 1 selenite_gem, 1 supremium_essence, 1 selenite_gem, 1 supremium_essence, 1 selenite_gem, 1 supremium_essence, 1 selenite_gem, 1 supremium_essence]
+[20:30:32] [Server thread] [INFO] [SkyShots] q246 bees: [behemothmoon:lunar_silver, behemothmoon:heliorite, behemothmoon:sanguinite, behemothmoon:jade_du_val]
+[20:30:32] [Server thread] [INFO] [SkyShots] q246 models: [behemothmoon:lava_golem, behemothmoon:legionnaire, behemothmoon:drake_de_vesh, behemothmoon:tracker] of 39
+[20:30:32] [Server thread] [INFO] [SkyShots] q246 gems: [behemothmoon:croissant, behemothmoon:val, behemothmoon:vesh, behemothmoon:legion] of 23
+[20:30:32] [Server thread] [INFO] [SkyShots] q246 gem val: Flawless Gem of the Vale | [Flawless Gem of the Vale, Unique, , Fits In:, • Chestplates, Helmets, Pickaxes, • Shields, Shovels, Swords, • Tridents, , When Socketed in:, • Chestplates: +20% Healing Received, • Helmets: +6 Max Health, • Mining Tools: +35% Mining Speed, • Shields: Upon blocking, gain Regeneration II (00:07) [⌛ 00:25], • Light Weapons: +8% Life Steal]
+[20:30:32] [Server thread] [INFO] [SkyShots] q246 gem croissant: Flawless Gem of the Crescent | [Flawless Gem of the Crescent, Unique, , Fits In:, • Boots, Bows, Crossbows, • Helmets, Leggings, Swords, • Tridents, , When Socketed in:, • Light Weapons: +8 Cold Damage, • Ranged Weapons: +20% Arrow Velocity, • Boots: +12% Speed, • Leggings: +55% Swim Speed, • Helmets: +20% Experience Gained]
+[20:30:32] [Server thread] [INFO] [SkyShots] q246 gem legion: Flawless Gem of the Legion | [Flawless Gem of the Legion, Unique, , Fits In:, • Chestplates, Heavy Weapons, Leggings, • Shields, Swords, Tridents, , When Socketed in:, • Heavy Weapons: +8 Armor Pierce, • Light Weapons: +30% Crit Damage, • Chestplates: +6 Armor, • Shields: +4 Armor Toughness, • Leggings: +20% Knockback Resistance]
+[20:30:32] [Server thread] [INFO] [SkyShots] q246 gem vesh: Flawless Gem of Vesh | [Flawless Gem of Vesh, Unique, , Fits In:, • Boots, Bows, Chestplates, • Crossbows, Heavy Weapons, Swords, • Tridents, , When Socketed in:, • Heavy Weapons: +10.5 Fire Damage, • Light Weapons: +4.5% Current HP Damage, • Ranged Weapons: +15% Crit Chance, • Chestplates: +6 Ghost Health, • Boots: When attacked, gain Fire Resistance (00:10) [⌛ 00:25]]
+[20:30:33] [Server thread] [INFO] [SkyShots] q246 plant lunar_silver gives [1 lunar_silver_essence, 1 lunar_silver_seeds]
+[20:30:33] [Server thread] [INFO] [SkyShots] q246 plant sanguinite gives [1 sanguinite_essence, 1 sanguinite_seeds]
+[20:30:33] [Server thread] [INFO] [SkyShots] q246 plant selenite gives [1 selenite_essence, 1 selenite_seeds]
+[20:30:33] [Server thread] [INFO] [SkyShots] q246 plant heliorite gives [1 heliorite_essence, 1 heliorite_seeds, 1 fertilized_essence]
+[20:30:33] [Server thread] [INFO] [SkyShots] q246 plant drake_de_vesh gives [1 drake_de_vesh_essence, 1 drake_de_vesh_seeds]
+[20:30:33] [Server thread] [INFO] [SkyShots] q246 plant lava_golem gives [1 lava_golem_essence, 1 lava_golem_seeds]
+[20:30:33] [Server thread] [INFO] [SkyShots] q246 plant valcorne gives [1 valcorne_essence, 1 valcorne_seeds]
+[20:30:33] [Server thread] [INFO] [SkyShots] q246 bee jade_du_val: Vale Jade Bee
+[20:30:33] [Server thread] [INFO] [SkyShots] q246 bee lunar_silver: Lunar Silver Bee
+[20:30:33] [Server thread] [INFO] [SkyShots] q246 bee sanguinite: Sanguinite Bee
+[20:30:33] [Server thread] [INFO] [SkyShots] q246 bee heliorite: Heliorite Bee
+[20:30:35] [Server thread] [WARN] Can't keep up! Is the server overloaded? Running 47178ms or 943 ticks behind
+[20:30:36] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q246_mur.png  sky=2.812 ms/frame over 137 frames  fps=12  land=scarlet_wastes  dome=color
+[20:30:37] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q246_objets.png  sky=1.460 ms/frame over 14 frames  fps=10  land=scarlet_wastes  dome=color
+[20:30:39] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q246_plants_1.png  sky=1.320 ms/frame over 14 frames  fps=10  land=scarlet_wastes  dome=color
+[20:30:40] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q246_plants_2.png  sky=1.227 ms/frame over 15 frames  fps=9  land=scarlet_wastes  dome=color
+[20:30:41] [Server thread] [INFO] [SkyShots] q235 329 wound: glow_squid -2.0 by axolotl
+[20:30:41] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q246_bees.png  sky=1.400 ms/frame over 15 frames  fps=11  land=scarlet_wastes  dome=color
+[20:30:42] [Server thread] [INFO] [SkyShots] q246 lunar_silver: ripe 414 times in 20000 random ticks
+[20:30:42] [Server thread] [INFO] [SkyShots] q246 heliorite: ripe 102 times in 20000 random ticks
+[20:30:42] [Server thread] [INFO] [SkyShots] q246 heliorite without its block: ripe 0 times in 20000 random ticks
+[20:30:42] [Server thread] [INFO] [SkyShots] q235 350 wound: glow_squid -2.0 by axolotl
+[20:30:43] [Server thread] [INFO] [SkyShots] q235 368 wound: glow_squid -2.0 by drown
+[20:30:43] [Server thread] [INFO] [SkyShots] q235 371 wound: glow_squid -2.0 by axolotl
+[20:30:44] [Server thread] [INFO] [SkyShots] q246 400 legionnaire_de_ligne beaten: {behemothmoon:legion apotheosis:epic=4, behemothmoon:legion apotheosis:mythic=4, behemothmoon:legion apotheosis:rare=10}
+[20:30:44] [Server thread] [INFO] [SkyShots] q246 100 drake_de_vesh beaten: {behemothmoon:vesh apotheosis:epic=12, behemothmoon:vesh apotheosis:mythic=8}
+[20:30:44] [Server thread] [INFO] [SkyShots] q246 100 valcorne beaten: {behemothmoon:legion apotheosis:rare=1}
+[20:30:44] [Server thread] [INFO] [SkyShots] q235 388 wound: glow_squid -2.0 by drown
+[20:30:44] [Server thread] [INFO] [SkyShots] q235 397 wound: glow_squid -2.0 by axolotl
+[20:30:45] [Render thread] [INFO] Loaded 83 advancements
+[20:30:45] [Server thread] [INFO] [SkyShots] q235 408 wound: glow_squid -2.0 by drown
+[20:30:45] [Server thread] [INFO] [SkyShots] q246 1000 ores mined in behemothmoon:selenian_vale: {behemothmoon:val=12, raw_lunar_silver=1000}
+[20:30:46] [Render thread] [INFO] [SkyShots] q235 done
+[20:30:52] [Render thread] [INFO] [SkyShots] done
+[20:30:52] [Render thread] [INFO] Stopping JEI
+[20:30:52] [Render thread] [INFO] Sending Runtime Unavailable...
+[20:30:52] [Render thread] [INFO] Stopping JEI GUI
+[20:30:52] [Render thread] [INFO] Sending Runtime Unavailable took 1.454 milliseconds
+[20:30:52] [Render thread] [INFO] Stopping!
+[20:30:52] [Server thread] [INFO] SkyTester lost connection: Disconnected
+[20:30:52] [Server thread] [INFO] SkyTester left the game
+[20:30:52] [Server thread] [INFO] Stopping singleplayer server as player logged out
+[20:30:52] [Server thread] [INFO] Stopping server
+[20:30:52] [Server thread] [INFO] Saving players
+[20:30:52] [Server thread] [INFO] Saving worlds
+[20:30:53] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:overworld
+[20:30:53] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/behemothmoon:behemoon
+[20:30:54] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:the_end
+[20:30:54] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/behemothmoon:memoire
+[20:30:54] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:the_nether
+[20:30:54] [Server thread] [INFO] ThreadedAnvilChunkStorage (skyshots_plain): All chunks are saved
+[20:30:54] [Server thread] [INFO] ThreadedAnvilChunkStorage (behemoon): All chunks are saved
+[20:30:54] [Server thread] [INFO] ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[20:30:54] [Server thread] [INFO] ThreadedAnvilChunkStorage (memoire): All chunks are saved
+[20:30:54] [Server thread] [INFO] ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[20:30:54] [Server thread] [INFO] ThreadedAnvilChunkStorage: All dimensions are saved
