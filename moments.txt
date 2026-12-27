@@ -1,0 +1,318 @@
+P 0.0000 voyage
+P 0.0000 la rive
+P 0.0000 ce soir
+P 0.0000 l'attendre
+P 0.0000 elle se leve
+P 0.0000 elle se leve
+P 4.0000 elle se leve
+P 4.0000 elle monte, sans film
+P 4.0000 elle monte
+P 4.0000 elle monte encore, sans film
+P 4.0000 elle est la
+P 4.0000 elle est la
+P 8.5000 elle est la
+P 8.5000 la terre
+P 8.5000 la terre
+P 12.5000 la terre
+P 12.5000 la plaine
+P 12.5000 le siege, avant
+P 12.5000 le siege
+P 12.5000 on attend l'ancre
+P 12.5000 une ancre tombe
+P 12.5000 une ancre tombe
+P 16.7083 vers une ancre
+P 16.7083 sa garde
+P 16.7083 sa garde
+P 20.7083 sa garde
+P 20.7083 un mur devant le Titan
+P 20.7083 la garde tombee, avant
+P 20.7083 on la frappe
+P 20.7083 elle cede
+P 20.7083 le poing, avant
+P 20.7083 le poing
+P 20.7083 le poing
+P 25.0833 le poing
+P 25.0833 les autres
+P 25.0833 avant le bras
+P 25.0833 le bras droit
+P 25.0833 le bras droit
+P 30.0833 contre lui
+P 30.0833 il tombe
+P 30.0833 la lune se brise
+P 30.0833 la lune se brise
+P 37.0833 la lune se brise
+P 37.0833 vers le coeur
+P 37.0833 le coeur
+P 37.0833 on l'ouvre
+P 37.0833 on l'ouvre
+P 40.2083 le jour se leve
+P 40.2083 le jour se leve
+P 47.7083 le jour se leve
+P 47.7083 la Main, avant
+P 47.7083 la Main
+P 47.7083 l'almanach, avant
+P 47.7083 l'almanach
+P 47.7083 on le ferme
+P 47.7083 fin
+P 47.7083 les rangs
+P 47.7083 fin des fins
+P 47.7083 voyage
+P 47.7083 arene
+P 47.7083 equipement
+P 47.7083 approche
+P 47.7083 il s'eveille
+N 47.7083 audience ouvre
+N 47.7083 parole ouvre
+P 47.7083 dit ouvre
+N 47.7083 reponse silence
+N 47.7083 parole r_silence
+P 47.7083 dit r_silence
+N 47.7083 parole monde_1
+P 47.7083 dit monde_1
+N 47.7083 parole monde_2
+P 47.7083 dit monde_2
+N 47.7083 reponse coeur
+N 47.7083 parole r_coeur
+P 47.7083 dit r_coeur
+N 47.7083 parole offre_1
+P 47.7083 dit offre_1
+N 47.7083 parole offre_2
+P 47.7083 dit offre_2
+N 47.7083 parole menace_1
+P 47.7083 dit menace_1
+N 47.7083 parole menace_2
+P 47.7083 dit menace_2
+N 47.7083 reponse combat
+N 47.7083 parole debout
+P 47.7083 dit debout
+N 47.7083 il se leve
+P 47.7083 il se leve
+P 47.7083 il se leve
+P 52.2083 il se leve
+N 52.2083 combat
+N 52.2083 musique 1
+P 52.2083 phase 1, a l'arc
+N 52.2083 attaque POING
+N 52.2083 touche POING
+N 52.2083 attaque TAILLE
+N 52.2083 touche TAILLE
+N 52.2083 touche TAILLE
+N 52.2083 attaque BOND
+N 52.2083 attaque RAFALE
+N 52.2083 touche RAFALE
+N 52.2083 touche RAFALE
+N 52.2083 touche RAFALE
+N 52.2083 touche RAFALE
+N 52.2083 touche RAFALE
+N 52.2083 attaque RUEE
+N 52.2083 touche RUEE
+N 52.2083 touche RUEE
+P 52.2083 phase 1, a l'epee
+N 52.2083 touche RUEE
+N 52.2083 touche RUEE
+N 52.2083 attaque TAILLE
+N 52.2083 touche TAILLE
+N 52.2083 touche TAILLE
+N 52.2083 attaque TRAITS
+P 52.2083 abri
+N 52.2083 abri brise 13
+N 52.2083 dit cachette
+N 52.2083 touche TRAITS
+N 52.2083 touche TRAITS
+N 52.2083 touche TRAITS
+P 52.2083 il brise l'abri
+N 52.2083 attaque BOULES
+N 52.2083 abri brise 10
+N 52.2083 touche BOULES
+N 52.2083 touche BOULES
+N 52.2083 touche BOULES
+N 52.2083 attaque RUEE
+N 52.2083 touche RUEE
+N 52.2083 touche RUEE
+N 52.2083 touche RUEE
+P 52.2083 eveil 1
+N 52.2083 vie 1 phase 2
+N 52.2083 dit phase_2
+N 52.2083 scene eveil_1
+N 52.2083 musique 2
+P 52.2083 les morts
+N 52.2083 attaque RELEVE
+N 52.2083 morts releves 8
+N 52.2083 attaque BOND
+N 52.2083 attaque TRAITS
+N 52.2083 attaque BOULES
+N 52.2083 touche BOULES
+N 52.2083 touche BOULES
+N 52.2083 touche BOULES
+N 52.2083 attaque RAFALE
+N 52.2083 attaque ECLAIRS
+N 52.2083 touche ECLAIRS
+N 52.2083 touche ECLAIRS
+N 52.2083 attaque TRAITS
+N 52.2083 touche ECLAIRS
+N 52.2083 touche ECLAIRS
+N 52.2083 scene lien_rompu
+N 52.2083 coeur ouvert 2 3.6 s
+P 52.2083 eveil 2
+N 52.2083 vie 1 phase 3
+N 52.2083 dit phase_3
+N 52.2083 scene eveil_2
+N 52.2083 musique 3
+P 52.2083 les ombres
+N 52.2083 touche ONDE
+N 52.2083 attaque OMBRES
+N 52.2083 ombres 2
+N 52.2083 attaque VEINES
+N 52.2083 touche TRAITS
+N 52.2083 touche TRAITS
+N 52.2083 touche TRAITS
+N 52.2083 touche VEINES
+N 52.2083 attaque BOULES
+N 52.2083 touche BOULES
+N 52.2083 touche BOULES
+N 52.2083 touche BOULES
+N 52.2083 attaque ECLAIRS
+N 52.2083 touche OMBRES
+N 52.2083 touche ECLAIRS
+N 52.2083 touche OMBRES
+P 52.2083 la nuit
+N 52.2083 attaque NUIT
+N 52.2083 ombres vaincues
+N 52.2083 scene coup_dans_le_noir
+N 52.2083 touche NUIT
+N 52.2083 nuit reussie
+N 52.2083 attaque ONDE
+P 52.2083 chute, avant
+N 52.2083 scene chute
+N 52.2083 fin de la premiere vie
+N 52.2083 musique 8
+P 52.2083 chute
+N 52.2083 dit frere
+N 52.2083 scene renaissance
+P 52.2083 renaissance
+P 52.2083 renaissance
+N 55.1250 scene renaissance_fin
+N 55.1250 musique 4
+N 57.3333 dit dieu
+P 59.2083 renaissance
+N 59.2083 dit fils
+P 59.2083 meteorites
+N 59.2083 attaque METEORITES
+N 59.2083 touche METEORITES
+P 59.2083 meteorites
+N 59.8333 touche METEORITES
+N 60.8333 attaque SAUT
+P 62.2083 meteorites
+N 62.2083 touche SAUT
+P 62.2083 vol
+N 62.2083 scene envol
+N 62.2083 dit vol
+N 62.2083 il s'envole
+N 62.2083 petits monstres 4
+N 62.2083 vol lances
+N 62.2083 touche ENVOL
+N 62.2083 touche ENVOL
+N 62.2083 touche ENVOL
+N 62.2083 touche ENVOL
+N 62.2083 vol pluie
+N 62.2083 vol colonnes
+N 62.2083 touche ENVOL
+N 62.2083 vol foudre
+N 62.2083 touche ENVOL
+N 62.2083 touche ENVOL
+N 62.2083 touche ENVOL
+N 62.2083 touche ENVOL
+N 62.2083 touche ENVOL
+N 62.2083 scene atterrit
+N 62.2083 touche ENVOL
+N 62.2083 il se pose, coeur ouvert 5 s
+N 62.2083 attaque CLAQUE
+N 62.2083 touche CLAQUE
+N 62.2083 attaque PIQUE
+N 62.2083 touche PIQUE
+P 62.2083 eveil 5
+N 62.2083 attaque MARTEAU
+N 62.2083 dit marteau
+N 62.2083 touche MARTEAU 66%
+N 62.2083 marteau : SkyTester 36.0 -> 12.2 sur 36.0
+P 62.2083 foudre
+N 62.2083 attaque FOUDRE
+N 62.2083 musique 5
+N 62.2083 touche FOUDRE
+N 62.2083 touche FOUDRE
+N 62.2083 touche FOUDRE
+N 62.2083 touche FOUDRE
+N 62.2083 attaque AILES
+N 62.2083 dit ailes
+P 62.2083 wyvernes
+N 62.2083 attaque AILES
+N 62.2083 aile 1 182/182 pv
+N 62.2083 aile 2 182/182 pv
+N 62.2083 dit brulez
+N 62.2083 ailes lachees 2
+N 62.2083 attaque PORTAILS
+N 62.2083 touche PORTAILS
+N 62.2083 touche PORTAILS
+N 62.2083 attaque METEORITES
+N 62.2083 touche METEORITES
+N 62.2083 touche METEORITES
+N 62.2083 touche METEORITES
+N 62.2083 attaque SAUT
+N 62.2083 touche METEORITES
+P 62.2083 eveil 6
+N 62.2083 touche SAUT
+N 62.2083 scene flechit
+N 62.2083 dit ailes_tombees
+N 62.2083 ailes abattues, coeur ouvert 4 s
+N 62.2083 scene envol
+N 62.2083 il s'envole
+N 62.2083 petits monstres 5
+P 62.2083 rayon
+N 62.2083 attaque RAYON
+N 62.2083 musique 6
+N 62.2083 touche RAYON
+P 62.2083 rayon
+N 62.2083 touche RAYON
+N 62.3750 touche RAYON
+N 62.5833 touche RAYON
+N 62.7917 touche RAYON
+N 63.0000 touche RAYON
+N 63.2083 touche RAYON
+N 63.3750 touche RAYON
+N 63.5833 touche RAYON
+N 63.7917 touche RAYON
+N 64.0000 touche RAYON
+N 64.9583 attaque AILES
+P 66.2083 rayon
+N 66.2083 aile 1 182/182 pv
+P 66.2083 aneantissement
+N 66.2083 attaque ANEANTISSEMENT
+N 66.2083 dit aneantissement
+N 66.2083 touche ANEANTISSEMENT
+N 66.2083 touche ANEANTISSEMENT
+N 66.2083 touche ANEANTISSEMENT
+N 66.2083 attaque PORTAILS
+N 66.2083 touche ANEANTISSEMENT
+N 66.2083 touche ANEANTISSEMENT
+P 66.2083 marteau
+N 66.2083 attaque MARTEAU
+P 66.2083 marteau
+N 68.5417 touche MARTEAU 88%
+N 68.5417 marteau : SkyTester 32.2 -> 2.0 sur 36.0
+P 69.5833 marteau
+P 69.5833 fin
+P 69.5833 ses poings, avant
+N 69.5833 scene flechit
+N 69.5833 ailes abattues, coeur ouvert 4 s
+P 69.5833 ses poings
+N 69.5833 attaque PORTAILS
+P 69.5833 ses poings
+N 69.7500 touche PORTAILS
+N 70.3750 touche PORTAILS
+N 71.8333 attaque PIQUE
+P 72.5833 ses poings
+P 72.5833 son depart
+N 72.5833 mort
+N 72.5833 adieu, sol derriere lui 15/15
+N 72.5833 musique 7
+P 72.5833 fin de tout
