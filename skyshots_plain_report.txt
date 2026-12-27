@@ -1,0 +1,36 @@
+land vale: closest at 672, 100, 640, heart at 763, 100, 731 (reach 128)
+land vale at 763, 78, 731, camera at y=86
+land regolith: closest at 0, 100, 0, heart at 0, 100, 0 (reach 192)
+land regolith at 0, 100, 0, camera at y=69
+land wastes: closest at -832, 100, -768, heart at -923, 100, -859 (reach 128)
+land wastes at -923, 102, -859, camera at y=114
+land sea: closest at -896, 100, -672, heart at -1117, 100, -487 (reach 128)
+land sea at -1117, 63, -487, camera at y=69
+shaders in use: false, dome: color
+scarlet site -922 102 -858, cave BlockPos{x=-915, y=17, z=-854}, sea BlockPos{x=-921, y=63, z=-609}
+scarlet plan: 27 steps
+teleported to -921 103 -845 ok=true
+q235 advancements loaded: 201, recipes 531
+q245 statue: CONSUME, Block{behemothmoon:statue_de_khar_zuul}[facing=north,x=2,y=0,z=3]
+q245 screen: dev.behemothmoon.client.RevancheEcran@1b1cd763
+shot plain_scarlet_q245_niveaux.png  sky=3.610 ms/frame over 104 frames  fps=9  land=scarlet_wastes  dome=color
+q245 screen: dev.behemothmoon.client.RevancheEcran@1b1cd763
+q245 in the small room, SkyTester: [], dirt 2304, in memoire at -2, 65, -121
+q245 in the small room, Compagnon: [], dirt 0, in memoire at -1, 65, -121
+q245 seventeen seconds in the arena, untouched: seated true, vie 1 phase 1 pv 1000/1000 libre, at 34 blocks
+shot plain_scarlet_q245_attente.png  sky=1.479 ms/frame over 78 frames  fps=14  land=memoire  dome=color
+q245 back in the corridor: -2, 65, -74
+q245 touched: CONSUME
+closing a stray screen: dev.behemothmoon.client.AudienceEcran
+q245 thirteen seconds later: vie 1 phase 1 pv 1000/1000 libre, seated false
+shot plain_scarlet_q245_combat.png  sky=0.000 ms/frame over 0 frames  fps=12  land=memoire  dome=color
+q235 1719 wound: khar_zuul -340282346638528860000000000000000000000.0 by genericKill
+q245 just after he has left, SkyTester: [], dirt 2304, in memoire at -2, 66, -14
+q245 just after he has left, Compagnon: [], dirt 0, in memoire at 0, 65, -38
+q245 home, SkyTester: [], dirt 2304, in behemoon at -922, 102, -854
+q245 home, Compagnon: [2 khar_zuul_meteor, 8 heliorite], dirt 0, in behemoon at -920, 102, -854
+q245 by the statue: [1 khar_zuul_meteor at 0, 0, -4, 1 khar_zuul_meteor at 0, 0, -4, 1 khar_zuul_meteor at 0, 0, -4, 4 heliorite at 0, 0, -4]
+shot plain_scarlet_q245_statue.png  sky=1.317 ms/frame over 68 frames  fps=7  land=scarlet_wastes  dome=color
+q245 picked up, SkyTester: [3 khar_zuul_meteor, 4 heliorite], dirt 576, in behemoon at -922, 102, -848
+q235 done
+done
