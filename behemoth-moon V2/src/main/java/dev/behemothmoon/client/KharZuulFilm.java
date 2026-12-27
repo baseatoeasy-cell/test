@@ -155,6 +155,7 @@ public final class KharZuulFilm {
         } else {
             scenario(mc);
         }
+        mc.noRender |= PACK; // (high up, before the land is there, a pack's clouds never end on a processor)
         mur = System.currentTimeMillis();
         marche = true;
         log("on tourne en " + r.width + "x" + r.height + ", " + MOMENTS.size() + " moments, horloge " + (dernier != null && duree != null));

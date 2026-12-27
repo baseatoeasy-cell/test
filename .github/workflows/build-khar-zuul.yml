@@ -285,7 +285,7 @@ jobs:
           # moments only; film.reprise: the world closed and opened again in the middle of it; none of them: Khar'Zuul)
           export EXTRA_JVM="-Dbehemothmoon.skyshots.film=true -Dbehemothmoon.skyshots.film.vesh=true -Dbehemothmoon.skyshots.film.pack=true -Dbehemothmoon.vesh.bras=ysmera"
           TAILLE=1280x720
-          if echo "$EXTRA_JVM" | grep -q film.pack; then export LEGER=1 SILENCE=700; bash "behemoth-moon V2/tools/ci/avec_pack.sh" "$HOME/game" "behemoth-moon V2/tools/ci"; TAILLE=854x480; fi
+          if echo "$EXTRA_JVM" | grep -q film.pack; then export LEGER=1 SILENCE=400; bash "behemoth-moon V2/tools/ci/avec_pack.sh" "$HOME/game" "behemoth-moon V2/tools/ci"; TAILLE=854x480; fi
           bash "behemoth-moon V2/tools/ci/run_game.sh" plain $TAILLE 100
       - name: Its sounds, and publish on "builds-khar-zuul-film"
         if: always()
