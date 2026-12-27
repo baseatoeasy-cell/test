@@ -3,9 +3,15 @@ import bpy,math,re,numpy as np
 from mathutils import Matrix
 import scene as S, betes as Z, anim as M
 SK={}
+def base(n):
+    """The same soldier in the colours of another land."""
+    m=re.match(r'(lancier|rempart|archer|prismiste|eclaireuse|cavalier|soigneuse)(_jade|_ivoire|_turquoise)?$',n); return n if not m else 'soigneuse' if m[1]=='soigneuse' else m[1]+'_jade'
+def colour(n,c):
+    if c=='jade': return n
+    b=n.replace('_jade',''); return ('soigneuse_'+c) if b=='soigneuse' else b+('_ivoire' if c=='ivoire' else '')
 WALK={'cavalier_de_bronze':'Pas','graveur_des_sceaux':'marche','vigie_des_cretes':'Ronde'}
-RUN={'cavalier_de_bronze':'Galop','cavalier_jade':'trot','golem_de_selenite':'charge','titan_de_korvath':'marche','graveur_des_sceaux':'marche','vigie_des_cretes':'Ronde','korvath':'course','chef_des_legions':'course','ysmera':'marche'}
-IDLE={'legionnaire_de_ligne':'garde','briseur_ecarlate':'garde','titan_de_korvath':'garde','molosse_de_garde_de_korvath':'garde','cavalier_de_bronze':'Veille','vigie_des_cretes':'Veille','graveur_des_sceaux':'attente','korvath':'veille','chef_des_legions':'garde','ysmera':'veille'}
+RUN={'aiguilleur_de_sang':'marche','cavalier_de_bronze':'Galop','cavalier_jade':'trot','golem_de_selenite':'charge','titan_de_korvath':'marche','graveur_des_sceaux':'marche','vigie_des_cretes':'Ronde','korvath':'course','chef_des_legions':'course','ysmera':'marche'}
+IDLE={'aiguilleur_de_sang':'attente','legionnaire_de_ligne':'garde','briseur_ecarlate':'garde','titan_de_korvath':'garde','molosse_de_garde_de_korvath':'garde','cavalier_de_bronze':'Veille','vigie_des_cretes':'Veille','graveur_des_sceaux':'attente','korvath':'veille','chef_des_legions':'garde','ysmera':'veille'}
 def skel(n):
     if n in SK: return SK[n]
     if n in('syrkha','varkhun'):
@@ -13,13 +19,13 @@ def skel(n):
     else:
         s=M.from_model(Z.get(n))
         if n=='dragon_de_jade': import jade; jade.cycles(s)
-        if n in('lancier_jade','rempart_jade','archer_jade','prismiste_jade','eclaireuse_jade','soigneuse','gardien_espadon','gardien_gantelets'):
+        if base(n) in('lancier_jade','rempart_jade','archer_jade','prismiste_jade','eclaireuse_jade','soigneuse','gardien_espadon','gardien_gantelets'):
             l=skel('legionnaire_de_ligne'); M.borrow(l,'chute',s); M.borrow(l,'impact',s)
             if 'course' not in s.clips: M.borrow(skel('eclaireuse_jade'),'course',s,arms=False)
-    if n=='cavalier_jade':       # the tail of the mount jumps in two clips: it follows the back, and sways
-        t,q=s.idx['valcorne_tronc'],s.idx['valcorne_queue']; Q0,P0=[x[0] for x in s.clips['marche'][:2]]; c=M.qc(Q0[t]); qr_=M.qm(c,Q0[q]); pr=M.qr(c,P0[q]-P0[t]); base=np.array([0,1.05,1.55])
+    if base(n)=='cavalier_jade':       # the tail of the mount jumps in two clips: it follows the back, and sways
+        t,q=s.idx['valcorne_tronc'],s.idx['valcorne_queue']; Q0,P0=[x[0] for x in s.clips['marche'][:2]]; c=M.qc(Q0[t]); qr_=M.qm(c,Q0[q]); pr=M.qr(c,P0[q]-P0[t]); bs0=np.array([0,1.05,1.55])
         for k in ('repos','salve'):
-            Q,P,SC=s.clips[k]; u=np.arange(len(Q))/60.; L=max(.1,(len(Q)-1)/60.); w=M.qaxis((0,1,0),.10*np.sin(u*2*math.pi*round(L/1.6)/L)); Q1=M.qm(w,np.broadcast_to(qr_,w.shape)); P1=M.qr(w,np.broadcast_to(pr-base,(len(Q),3)))+base; Q[:,q]=M.qm(Q[:,t],Q1); P[:,q]=P[:,t]+M.qr(Q[:,t],P1); s.cyc.pop(k,None)
+            Q,P,SC=s.clips[k]; u=np.arange(len(Q))/60.; L=max(.1,(len(Q)-1)/60.); w=M.qaxis((0,1,0),.10*np.sin(u*2*math.pi*round(L/1.6)/L)); Q1=M.qm(w,np.broadcast_to(qr_,w.shape)); P1=M.qr(w,np.broadcast_to(pr-bs0,(len(Q),3)))+bs0; Q[:,q]=M.qm(Q[:,t],Q1); P[:,q]=P[:,t]+M.qr(Q[:,t],P1); s.cyc.pop(k,None)
     SK[n]=s; return s
 TIP=('espadon','epee','lance','arme','marteau','arbalete','cavalier.lance')
 def hits(s,clip):
@@ -52,7 +58,7 @@ class Being:
     def solve(s,T,G):
         """T regular times. G(x,y): height of the ground. -> world Q,P,scale."""
         k=s.sk; dt=T[1]-T[0]; p=s.xy(T); yaw=s.yaw(T); v=np.gradient(p[:,:2],axis=0)/dt; sp=np.linalg.norm(v,axis=1); fw=np.stack([np.sin(np.radians(yaw)),-np.cos(np.radians(yaw))],1); sg=np.where((v*fw).sum(1)<-.15*sp,-1.,1.); sp=M.gauss(sp,.06/dt)
-        idle=k.at(s.guard,T*.95+s.phase*k.length(s.guard),loop=True); w=WALK.get(s.name,'marche'); r=RUN.get(s.name,'course'); mv=np.zeros(len(T))
+        idle=k.at(s.guard,T*.95+s.phase*k.length(s.guard),loop=True); w=WALK.get(s.name,'marche'); r=RUN.get(base(s.name),'course'); mv=np.zeros(len(T))
         if sp.max()>.12 and w in k.clips:
             a,pa,la=M.gait(k,w); b,pb,lb=M.gait(k,r); a*=s.scale; b*=s.scale; va,vb=a/la,b/lb; wr=np.zeros(len(T)) if r==w else M.sm(va*1.25,max(va*1.3+.3,va+.55*(vb-va)),sp); ph=np.cumsum(sg*sp*dt/(a*(1-wr)+b*wr))+s.phase; x=k.at(w,ph,True,True); y=k.at(r,ph+pb-pa,True,True) if wr.max()>0 else None
             if y is not None: x=blend(x,y,wr)
@@ -64,8 +70,8 @@ class Being:
             u=st+(T-t0)*spd; x=k.at(c,u,lp); wt=ww*M.sm(t0,t0+fi,T)*(1 if hold else 1-M.sm(t1-.02,t1+fo,T)); mask=None
             if up: mask=upper(k)
             cur=blend(cur,x,wt,mask)
-        lq,lp,sc=cur; n=max(.3,.016/dt); lq=M.qn(M.gauss(M.cont(lq),n));  
-        Q,P=k.world(lq,lp); P=P*s.scale; yq=M.qaxis((0,0,1),np.radians(yaw)); g0=G(p[:,0],p[:,1]); still=1-M.sm(.1,.5,sp); z=p[:,2] if p.shape[1]>2 else M.gauss(g0*(1-still)+np.round(g0)*still,.13/dt)
+        lq,lp,sc=cur; n=max(.3,getattr(s,'soft',.016)/dt); lq=M.qn(M.gauss(M.cont(lq),n));  
+        Q,P=k.world(lq,lp); P=P*s.scale; yq=M.qaxis((0,0,1),np.radians(yaw+getattr(k,'turn',0.))); g0=G(p[:,0],p[:,1]); still=1-M.sm(.1,.5,sp); z=p[:,2] if p.shape[1]>2 else M.gauss(g0*(1-still)+np.round(g0)*still,.13/dt)
         root=np.stack([p[:,0],p[:,1],z+s.off],1); Q=M.qm(yq[:,None],Q); P=M.qr(yq[:,None],P)+root[:,None]; s.root,s.yq=root,yq
         for e in s.edits: q=e(s,T,Q,P); Q,P=q if q is not None else (Q,P)
         s.sc=sc; on=np.ones(len(T))

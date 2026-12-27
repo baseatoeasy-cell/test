@@ -11,8 +11,11 @@ for n in sorted(plans.PLANS):
     for t,x,y,z in S.hits: ev(t,'choc',x,y,float(G(x,y))+z)
     for b in S.beings:
         if b.fate and b.fate[0]<S.Tw: X=b.xy(np.array([b.fate[0]-.01,b.fate[0]]))[1]; ev(b.fate[0],'projete_'+('val' if b.name in plans.VAL or 'gardien' in b.name else 'golem' if 'golem' in b.name or 'titan' in b.name else 'legion'),X[0],X[1],float(G(X[0],X[1]))+1)
+    C_=[q for q in S.crowd.I if 'fly' in q]; C_=C_[::max(1,len(C_)//40)]
+    for q in C_:
+        t,p,a=q['fly']; nm=q['seg'][0][1].k.name; ev(t,'projete_'+('legion' if nm in('legionnaire_de_ligne','briseur_ecarlate','aiguilleur_de_sang','graveur_des_sceaux') else 'val'),p[0],p[1],2.)
     T=np.arange(-.7,S.Tw+.4,1/60.)
-    if any(getattr(b,'keep',False) for b in S.beings) and n in(17,18,23):
+    if any(getattr(b,'keep',False) for b in S.beings) and n in(28,29,37):
         for b in S.beings:
             if getattr(b,'keep',False): Q,X=b.solve(T,G); b.Tw,b.Qw,b.Pw=T,Q,X
         for f in S.late: f(S)

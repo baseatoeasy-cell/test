@@ -37,7 +37,7 @@ jobs:
           sudo apt-get update -q; sudo apt-get install -y -q ffmpeg libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libsm6 libxkbcommon0 libegl1 > /dev/null
           pip install -q bpy==5.3.1 numpy pillow opencv-python-headless OpenEXR
           export MOD_ASSETS="$PWD/behemoth-moon V2/src/main/resources/assets/behemothmoon"
-          mkdir -p out; bash "behemoth-moon V2/tools/cinema/bataille/lot.sh" ${{ matrix.l.s }} ${{ matrix.l.a }} ${{ matrix.l.b }} ${{ fromJSON(needs.plan.outputs.c).scale }} ${{ fromJSON(needs.plan.outputs.c).spp }} "$PWD/out/${{ matrix.l.n }}.mp4" 2>&1 | tee out/${{ matrix.l.n }}.txt
+          export FPS="${{ fromJSON(needs.plan.outputs.c).fps }}"; mkdir -p out; bash "behemoth-moon V2/tools/cinema/bataille/lot.sh" ${{ matrix.l.s }} ${{ matrix.l.a }} ${{ matrix.l.b }} ${{ fromJSON(needs.plan.outputs.c).scale }} ${{ fromJSON(needs.plan.outputs.c).spp }} "$PWD/out/${{ matrix.l.n }}.mp4" 2>&1 | tee out/${{ matrix.l.n }}.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:

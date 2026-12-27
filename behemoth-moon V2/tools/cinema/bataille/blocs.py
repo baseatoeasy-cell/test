@@ -62,14 +62,14 @@ def atlas(path):
 # ---------------------------------------------------------------- the land
 class Land:
     """x: from the Vale (-) to the Legion (+); y: along the border; z up. Index = world + O."""
-    def __init__(s,X=(-120,130),Y=(-90,170),H=72,base=20):
+    def __init__(s,X=(-130,140),Y=(-90,170),H=72,base=20):
         s.x0,s.x1=X; s.y0,s.y1=Y; s.H=H; s.base=base
         nx,ny=X[1]-X[0],Y[1]-Y[0]; s.V=np.zeros((nx,ny,H),np.uint8)
         x,y=np.meshgrid(np.arange(*X)+.5,np.arange(*Y)+.5,indexing='ij')
         front=9*(fbm(y/38.,y*0+3.3,5,3)-.5)*2
         s.w=np.clip((x-front)/34.+.5+ (fbm(x/9.,y/9.,11,3)-.5)*1.1,0,1)       # 0 Vale, 1 Legion
         flat=sm(26,75,np.abs(x))
-        war=1-sm(15,26,np.abs(x-front)); h=(.95+1.7*flat)*(fbm(x/26.,y/26.,21,4)-.5)*2*(1-war)+war*1.5*(fbm(x/70.,y/70.,23,2)-.5)*2+ flat*( 26*np.maximum(0,fbm(x/46.,y/46.,31,4)-.33) )
+        war=1-sm(36,52,np.abs(x-front)); flat=sm(40,85,np.abs(x)); h=(.95+1.7*flat)*(fbm(x/26.,y/26.,21,4)-.5)*2*(1-war)+.4+ flat*( 26*np.maximum(0,fbm(x/46.,y/46.,31,4)-.33) )
         red=26*np.maximum(0,fbm(x/40.,y/40.,41,4)-.4); red=np.floor(red/3.2)*3.2   # terraces of the Legion
         h=np.where(x>0,h*(1-flat)+flat*red*1.5,h)
         far=sm(70,150,y); h=h+far*14*np.maximum(0,fbm(x/30.,y/30.,51,3)-.35)*np.abs(x)/60
@@ -135,7 +135,7 @@ class Land:
             for j in range(ny):
                 x,y=i+s.x0,j+s.y0
                 if abs(x)>80 or y<-45 or y>120: continue
-                z=s.h[i,j]+1; wn=9*(fbm(np.array([y/38.]),np.array([3.3]),5,3)[0]-.5)*2 if j%1==0 else 0; war=abs(x-wn)<13 and -30<y<100
+                z=s.h[i,j]+1; wn=9*(fbm(np.array([y/38.]),np.array([3.3]),5,3)[0]-.5)*2 if j%1==0 else 0; war=abs(x-wn)<34 and -60<y<130
                 if war and r2[i,j]<.88: continue
                 if s.V[i,j,z+s.base]: continue
                 t=s.top[i,j]
@@ -183,11 +183,12 @@ def battlefield():
     L=Land()
     g=np.random.default_rng(12)
     spots=[(-30,34,26),(-46,8,22),(-22,62,30),(-55,48,27),(-38,86,28),(-70,20,24),(-66,75,26),(-18,100,22),(-50,-18,24),(-88,50,26),(-30,-32,18),(-90,100,28),(-52,118,30)]
+    spots=[(x-(26 if x>-60 else 8),y,int(H*1.3)) for x,y,H in spots]
     for x,y,H in spots: L.jade(x,y,H)
     for k in range(26):
-        x,y=int(-g.random()*85-14),int(g.random()*190-60)
-        if min(np.hypot(x-a,y-b) for a,b,_ in spots)>11: L.jade(x,y,int(6+g.random()*5))
-    for k in range(46):
-        x,y=int(g.random()*95+12),int(g.random()*190-60); L.dead(x,y,int(6+g.random()*9))
+        x,y=int(-g.random()*66-44),int(g.random()*200-65)
+        if min(np.hypot(x-a,y-b) for a,b,_ in spots)>11: L.jade(x,y,int(8+g.random()*8))
+    for k in range(60):
+        x,y=int(g.random()*76+42),int(g.random()*190-60); L.dead(x,y,int(6+g.random()*9))
     for x,y,H,R in ((62,60,30,6),(84,22,38,8),(48,104,34,7),(100,85,44,10),(70,-20,26,6),(40,140,40,9)): L.spire(x,y,H,R)
     L.dress(); return L

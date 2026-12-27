@@ -12,7 +12,7 @@ def k01(a,b,t): return float(M.sm(a,b,t))
 def front(y): return 9*(B.fbm(np.array([y/38.]),np.array([3.3]),5,3)[0]-.5)*2
 class Shot:
     def __init__(s,n):
-        s.n=n; s.L=B.battlefield(); s.T=LEN[n]; s.clock=lambda t:t; s.fx=[]; s.focus=None; s.sunk=1.; s.beings=[]; s.late=[]; s.hits=[]; s.steps=[]; s.smoke=1.; s.Tw=LEN[n]; s.L.dress_=None; s.sim=fx.Sim(); s.g=np.random.default_rng(100+n); s.lights=[]; s.debris=[]; s.cast=[]; s.shake=lambda t:0.; s.cam=None; s.fov=lambda t:55.; s.sunk=1.; s.dark=None
+        s.n=n; s.L=B.battlefield(); s.T=LEN[n]; s.clock=lambda t:t; s.fx=[]; s.focus=None; s.sunk=1.; s.beings=[]; s.late=[]; s.hits=[]; s.steps=[]; s.smoke=1.; s.Tw=LEN[n]; s.L.dress_=None; s.sim=fx.Sim(); s.g=np.random.default_rng(100+n); s.lights=[]; s.debris=[]; s.cast=[]; s.shake=lambda t:0.; s.cam=None; s.tick=[]; s.occ=[]; import foule; s.crowd=foule.Crowd(s); s.fov=lambda t:55.; s.sunk=1.; s.dark=None
     # ---------------------------------------------------------------- burning the land
     def scorch(s,path,depth=1.6,before=False,tree=True):
         """path: (t,x,y,r). Columns within r burn when it passes; the middle is torn out."""
@@ -64,6 +64,9 @@ class Shot:
         """Embers and flakes that float over the field."""
         g=s.g; T=g.random(n)*(s.T+3)-3; s.sim.add(n,t0=T,life=3.5+0*T,x=box[0]+g.random(n)*(box[1]-box[0]),y=box[2]+g.random(n)*(box[3]-box[2]),z=box[4]+g.random(n)*(box[5]-box[4]),vx=g.normal(size=n)*1.2,vy=g.normal(size=n)*1.2,vz=g.normal(size=n)*.6,drag=.25,rise=.35,s0=.022,s1=.022,a=1.,kind=2,r=6.,g=1.7,b=.25)
 
+def ramp(S,K):
+    """Time that slows and comes back without a jolt. K: (film time, speed)."""
+    t=np.arange(-2.,S.T+3.,1/240.); kt=[k[0] for k in K]; i=np.clip(np.searchsorted(kt,t,side='right')-1,0,len(K)-2); u=np.clip((t-np.array(kt)[i])/(np.array(kt)[i+1]-np.array(kt)[i]),0,1); u=u*u*(3-2*u); v=np.array([k[1] for k in K]); sp=v[i]*(1-u)+v[i+1]*u; w=np.cumsum(sp)/240.; w-=np.interp(0,t,w); S.clock=lambda q:float(np.interp(q,t,w)); S.Tw=S.clock(S.T); return S.clock
 class Ground:
     """Height of the land for feet: flat on each block, a short ramp at the steps."""
     def __init__(s,L): s.h=L.h; s.x0=L.x0; s.y0=L.y0
@@ -94,9 +97,13 @@ def build(n,scale,spp,frames):
         k+=1; Q,P=b.solve(T,G); V.write(b,T,fr,Q,P,TW); b.Tw,b.Qw,b.Pw=T,Q,P
         if not getattr(b,'keep',False): b.Qw=b.Pw=None
     print('beings',k,'/',len(S.beings),round(time.time()-t,1),flush=True)
+    S.crowd.ready(fr,TW,G,SC); S.tick.append(S.crowd.tick)
     for f in S.late: f(S)     # fire that needs a mouth: once the bodies are known
+    cams_=[S.cam(q*S.T/4) for q in range(5)]
     for t_,x_,y_,z_ in S.hits:
-        if -.3<t_<S.Tw+.1: plans.sparks(S,t_,x_,y_,float(G(x_,y_))+z_,int(12+14*S.g.random()),3.4)
+        if -.3<t_<S.Tw+.1:
+            r_=min(math.hypot(x_-c_[0],y_-c_[1]) for c_ in cams_)
+            if r_<70: plans.sparks(S,t_,x_,y_,float(G(x_,y_))+z_,int((12+14*S.g.random())*(1 if r_<25 else .5)),3.4)
     debris(S,SC,mat,f0,f1)
     for f in S.fx: f(SC,fr,TW)
     A=np.arange(f0-1,f1+2)
@@ -173,4 +180,4 @@ if __name__=='__main__':
     for f in frames:
         p=out+'/s%02d_%04d.exr'%(n,f)
         if os.path.exists(p): continue
-        t=time.time(); sc.frame_set(f); sc.render.filepath=p; bpy.ops.render.render(write_still=True); print('image',f,round(time.time()-t,1),flush=True)
+        t=time.time(); sc.frame_set(f); t1=time.time(); [h(f) for h in S.tick]; t1=time.time()-t1; sc.render.filepath=p; bpy.ops.render.render(write_still=True); print('image',f,round(time.time()-t,1),round(t1,2),flush=True)

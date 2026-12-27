@@ -151,6 +151,7 @@ def chains_of(names,par):
         elif first(r'(cape|vague\d|criniere|petale|tabard|pan)'): out.append((run(i),13.,6.5,.7,1.))
     return out
 # ------------------------------------------------------------------ building the skeletons
+SIDE=('graveur_des_sceaux','aiguilleur_de_sang','tusker')      # modelled facing +x
 def from_model(m):
     """m: betes.Model (Blender armature + clips sampled at 60 Hz)."""
     B=m.arm.data.bones; names=[b.name for b in B]; real=[names.index(b.parent.name) if b.parent else -1 for b in B]; n=len(names)
@@ -162,7 +163,9 @@ def from_model(m):
     if flat and not m.name.startswith('cavalier'):
         L=golem_link(names) if m.name.startswith('golem') else link(names); N.append('@'); H=n; par=[N.index(L[q]) for q in names]+[-1]
         th=[roles['thighR'],roles['thighL']]; RQ=np.concatenate([rq,[[1.,0,0,0]]]); RP=np.concatenate([rp,[rp[th].mean(0)]]); roles['hips']=H
-    s=Skel(m.name,N,par,RQ,RP,roles,chains_of(N,par)); s.real=real; s.lrq=lrq; s.lrp=lrp; s.n=n; s.model=m; s.kind='glb'; s.fwd=np.array([0,-1.,0])
+    if m.name=='tusker': roles={'hips':N.index('pelvis'),'chest':N.index('chest'),'head':N.index('head')}
+    if m.name=='aiguilleur_de_sang': roles.update(hips=N.index('hips'),chest=N.index('spine'),head=N.index('head'))
+    s=Skel(m.name,N,par,RQ,RP,roles,chains_of(N,par)); s.real=real; s.lrq=lrq; s.lrp=lrp; s.n=n; s.model=m; s.kind='glb'; s.turn=-90. if m.name in SIDE else 0.; s.fwd=np.array([1.,0,0]) if m.name in SIDE else np.array([0,-1.,0])
     order=[]; 
     while len(order)<n: order+= [i for i in range(n) if i not in order and (real[i]<0 or real[i] in order)]
     for c,d in m.clips.items():
@@ -173,7 +176,7 @@ def from_model(m):
             else: Q[:,i]=qm(Q[:,p],lq); P[:,i]=P[:,p]+qr(Q[:,p],lp)
         SC[:,:n]=d[:,:,7:]
         if H is not None: P[:,H]=P[:,th].mean(1); Q[:,H,0]=1
-        s.add(c.split('.')[-1] if c.split('.')[0] in('korvath','ysmera','chef','graveur') else c,Q,P,SC)
+        s.add(c.split('.')[-1] if c.split('.')[0] in('korvath','ysmera','chef','graveur','tusker','aiguilleur') else c,Q,P,SC)
     return s
 C=np.array([[1,0,0],[0,0,-1],[0,1,0]],float)
 def euler_m(r):
@@ -224,9 +227,9 @@ def gait(s,clip):
     """Metres a cycle covers, and the phase where the right foot lands."""
     key='g_'+clip
     if key in s.cyc: return s.cyc[key]
-    known=STRIDE.get((s.name,clip))
+    import vivants as V_; known=STRIDE.get((V_.base(s.name),clip))
     Q,P=s.world(*s.loop(clip)[:2]); Q,P=Q[:-1],P[:-1]; L=(len(P))/60.; best=[]; ph=0.
-    F=[i for i,n in enumerate(s.names) if re.search(r'(botte|pied|sabot|patte)',n.lower())]
+    F=[i for i,n in enumerate(s.names) if re.search(r'(botte|pied|sabot|patte|hoof)',n.lower())]
     for i in F:
         z=P[:,i,2]; low=z<z.min()+.22*(np.ptp(z)+1e-6)+.004; v=np.gradient(np.concatenate([P[-1:,i],P[:,i],P[:1,i]])@(-s.fwd))[1:-1]*60; best.append(np.median(v[low])); 
         if i==s.roles.get('footR',F[0]): 

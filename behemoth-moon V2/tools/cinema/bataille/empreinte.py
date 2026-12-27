@@ -10,4 +10,5 @@ for n in sorted(plans.PLANS):
         if P.seen(S,b,T,G): Q,X=b.solve(T,G); h.update(np.round(X,4).tobytes())
         h.update(repr(round(b.phase,6)).encode())
     h.update(repr([tuple(np.round(np.array(d,float),4)) for d in S.debris]).encode())
+    h.update(repr([(q['seg'][0][1].k.name,round(q['x'],4),round(q['y'],4),round(float(q['yaw']),3),round(q['seg'][0][2],4),[round(float(v),4) for v in np.ravel(q.get('fly',(0,(0,0),0))[1])]) for q in S.crowd.I]).encode())
     print('E',n,h.hexdigest()[:12],Counter(b.name for b in S.beings if b.nograine),flush=True)
