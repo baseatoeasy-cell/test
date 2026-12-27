@@ -20,7 +20,7 @@ def p19(S):
 def p20(S):
     """Another lands in the middle of the spears. They close on it."""
     y0=17.; x0=front(y0)-6.5; TI=.98; TS=1.95; flat(S,x0-20,x0+20,-14,44); base=L0(S,x0,y0); clear(S,-60,x0+2,-26,0); zone(S,(-26,18,-12,46,0,14),700); sc=1.45; zf=base+2.41*sc; fl=lambda y:x0+12.
-    KY=[(-.9,x0+34,y0+60,base+44),(.0,x0+18,y0+34,base+27),(.55,x0+6,y0+13,base+13),(TI-.10,x0,y0+1.6,zf+3.4),(TI,x0,y0+.2,zf+.05),(TI+.2,x0,y0,zf-.18),(TI+.7,x0,y0,zf),(9,x0,y0,zf)]; d=drake(S,KY,sc,rate=1.2,glide=lambda t:k01(-.2,.2,t)); d.ground=lambda t:k01(TI-.2,TI,t); d.do(TI-.30,'land',.55,1.15,1.1,fade=.22,out=.35); d.do(TI+.02,'idle',0,1.,loop=True,fade=.35,hold=True); d.L.sort(key=lambda l:l[0]); d.do(TS,'sting',.0,1.15,2.1,fade=.25,out=.4); d.ori=lambda t:(-94+10*k01(TI,TI+1.6,t),-38*(1-k01(TI-.34,TI,t)),0,k01(TI-.6,TI-.1,t)); d.always=True
+    KY=[(-.9,x0+34,y0+60,base+44),(.0,x0+18,y0+34,base+27),(.55,x0+6,y0+13,base+13),(TI-.10,x0,y0+1.6,zf+3.4),(TI,x0,y0+.2,zf+.05),(TI+.2,x0,y0,zf-.18),(TI+.7,x0,y0,zf)]+[(TI+.9+.3*q,x0,y0,zf) for q in range(16)]; d=drake(S,KY,sc,rate=1.2,glide=lambda t:k01(-.2,.2,t)); d.ground=lambda t:k01(TI-.2,TI,t); d.do(TI-.30,'land',.55,1.15,1.1,fade=.22,out=.35); d.do(TI+.02,'idle',0,1.,loop=True,fade=.35,hold=True); d.L.sort(key=lambda l:l[0]); d.do(TS,'sting',.0,1.15,2.1,fade=.25,out=.4); d.ori=lambda t:(-94+10*k01(TI,TI+1.6,t),-38*(1-k01(TI-.34,TI,t)),0,k01(TI-.6,TI-.1,t)); d.always=True; V.planted(d,lambda t:k01(TI-.12,TI+.10,t))
     S.dust(TI,x0,y0,90,30,2.8,(.20,.24,.21),up=2.4,life=.9,a=.26,ring=4); sparks(S,TI,x0,y0,base+.6,60,9.,(3.,8.,6.)); S.lamp(lambda t:np.array([x0-3,y0-7,base+4.6]),lambda t:1500,(1,.62,.40),2.)
     A0=lambda t:np.array([x0-4.6+9.6*np.clip((t-3.0)/1.2,0,1),y0-13.5,base+.5]); spit(S,d,A0,3.05,4.3,rate=1700,speed=52,size=(.4,3.),life=.6,E=20000)
     s2=S.scorch([(3.12+1.15*u,x0-4.6+9.6*u,y0-13.5+dy,2.) for u in np.linspace(0,1,16) for dy in (-1.5,1.,3.5)],-1,tree=False); S.blaze(s2,S.T,.7,hold=2.,flame=.9)
@@ -56,14 +56,14 @@ def p24(S):
 def p25(S):
     """Varkhun falls on them. Those who are still standing shoot, and close their shields."""
     with K.quiet(S): Q.p15(S)
-    S.occ=[]; y0=28.; x0=front(y0)-1; base=float(S.L.z(-8,24)); TI=1.75; cor=lambda x,y:abs(x-(x0-7))<2.2 and y<1
+    v=[b for b in S.beings if b.name=='varkhun'][0]; V.planted(v,lambda t:k01(1.75-.12,1.75+.12,t),.4); S.occ=[]; y0=28.; x0=front(y0)-1; base=float(S.L.z(-8,24)); TI=1.75; cor=lambda x,y:abs(x-(x0-7))<2.2 and y<1
     def b(w):
         K.eye(S,w,1.2); K.mess(w,(-13,12,-4,60),seed=25,skip=cor,step=2.2); K.shots(w,-4,60,15,seed=25,rows=3); w.blast(TI,x0,y0,15.,13.,9.,side=None,speed=44,warn=1.15,m=99); w.boss(lambda t:(x0,y0-1) if t>TI-.05 else (x0,y0+500),1,6.4,12,15.,46.,z=base+8.); w.boss(lambda t:(x0-2.4,y0-8.7) if t>TI else (x0,y0+500),2,3.4,0,3.,.1)
     K.go(S,b,4.,flags=5)
 def p26(S):
     """Its breath. There is no line any more."""
     with K.quiet(S): Q.p16(S)
-    S.occ=[]; y0=30.; x0=front(y0)-1; base=float(S.L.z(-8,24)); z=L0(S,x0-9,-9); S.cam=C([(0,x0-9.,-11.5,z+4.6),(1.6,x0-9.6,-13.,z+4.7),(3.4,x0-10.2,-15.,z+5.2)]); S.to=C([(0,x0-1.,24,base+6.5),(1.4,x0-1.5,22,base+5.),(3.4,x0-3.,20,base+4.)]); t0,t1=.55,2.75; an=lambda t:math.radians(-52-96*float(M.ss(t0-.1,t1,t))); F=lambda t:[(x0+math.cos(an(t))*r,y0-3+math.sin(an(t))*r,3.5) for r in (9,13,17,21,25)] if t0+.05<t<t1+.1 else []
+    v=[b for b in S.beings if b.name=='varkhun'][0]; V.planted(v,lambda t:1.,.4); S.occ=[]; y0=30.; x0=front(y0)-1; base=float(S.L.z(-8,24)); z=L0(S,x0-9,-9); S.cam=C([(0,x0-9.,-11.5,z+4.6),(1.6,x0-9.6,-13.,z+4.7),(3.4,x0-10.2,-15.,z+5.2)]); S.to=C([(0,x0-1.,24,base+6.5),(1.4,x0-1.5,22,base+5.),(3.4,x0-3.,20,base+4.)]); t0,t1=.55,2.75; an=lambda t:math.radians(-52-96*float(M.ss(t0-.1,t1,t))); F=lambda t:[(x0+math.cos(an(t))*r,y0-3+math.sin(an(t))*r,3.5) for r in (9,13,17,21,25)] if t0+.05<t<t1+.1 else []
     def b(w):
         K.eye(S,w,1.2); w.boss(lambda t:(x0,y0),1,7.,0,17.,50.,z=base+9.); up=(0.,1.)
         w.unit(VK,0,[(x0-24+i*1.9+.9*(j%2),-5+j*1.9) for i in range(24) for j in range(13)],180,[(-99,'fight')],way=up); w.unit(AR,0,[(x0-22+i*1.9,-9.+j*1.8) for i in range(22) for j in range(2) if abs(x0-22+i*1.9-(x0-10.5))>3],180,[(-99,'shoot')],way=up); w.unit(MA,0,[(x0-30+j*2.,-4+i*2.8) for i in range(9) for j in range(2)],150,[(-99,'shoot')],way=up); K.rows(w,LK,1,x0+15,2,5,24,1.7,1.7,-90,[(-99,'march',1.4)]); w.fire(F,1,.85)

@@ -69,6 +69,7 @@ class Troops:
         import bpy,plateau
         S=s.S; tm=np.linspace(0,S.T,13); cam=[plateau.camera_at(S,t) for t in tm]; tc=np.array([S.clock(t) for t in tm]); ts=[f/plateau.FPS for f in fr]; cf=[plateau.camera_at(S,t) for t in ts[::max(1,len(ts)//10)]+ts[-1:]]; tf=np.array([S.clock(t) for t in ts[::max(1,len(ts)//10)]+ts[-1:]]); fr=list(fr); s.fr={f:k for k,f in enumerate(fr)}; s.TW=np.asarray(TW,float); s.bl=[]; s.cl=[]; cnt=[0,0,0]; T=np.arange(-.75,S.Tw+.45,1/60.); col=bpy.context.collection; s.Z=Gd
         for i in range(s.N):
+            if i in getattr(s,'absent',()): continue
             sc=s.scale(i); rad=2.6*sc+(2.5 if s.w.names[i] in F.HV else 0); p=s.at(i,tc); z=Gd(p[:,0],p[:,1])+1; dist=min(float(np.linalg.norm(np.array([*a,b])-m[:3,3])) for a,b,(m,f) in zip(p,z,cam)); on=False
             q=s.at(i,tf); zf=Gd(q[:,0],q[:,1])+1
             for a,b,(m,fov) in zip(q,zf,cf):

@@ -48,11 +48,11 @@ def shots(w,y0,y1,d=13.,line=None,seed=0,skip=None,sides=(0,1),mages=True,rows=3
         for r in range(rows): 
             n=('archer_jade','archer_ivoire','archer')[r%3] if s==0 else 'aiguilleur_de_sang'; P=[(line(y)-k*(d+r*1.8)+g.normal()*.1,y+g.normal()*.1) for y in np.arange(y0+(r%2)*step*.5,y1,step)]; w.unit(n,s,[p for p in P if not(skip and skip(*p))],90*k,[(-99,'shoot')])
         if mages: P=[(line(y)-k*(d+rows*1.8+1.)+g.normal()*.1,y) for y in np.arange(y0+1,y1,2.4 if s==0 else 3.4)]; w.unit(['prismiste_jade','prismiste_ivoire','prismiste','soigneuse'] if s==0 else 'graveur_des_sceaux',s,[p for p in P if not(skip and skip(*p))],90*k,[(-99,'shoot')])
-def go(S,build,pre=8.,seed=0,post=.7,near=None,mid=None,arrows=True,scale=None,flags=0,dusty=.6,**k):
+def go(S,build,pre=8.,seed=0,post=.7,near=None,mid=None,arrows=True,scale=None,flags=0,dusty=.6,absent=(),**k):
     """Plays the war of this shot (or takes the one already played), and puts it on the stage."""
     w=G.War(S.n*10+seed); build(w); p=W_+'sim/%02d.npz'%S.n
     if os.environ.get('SIM')=='1' or not os.path.exists(p): w.play(-pre,S.Tw+post); w.save(p); print('guerre',S.n,w.stats(),flush=True)
-    b=w.B; w.load(p); w.B=b; tr=T.Troops(S,w,scale,near or T.NEAR,mid or T.MID)
+    b=w.B; w.load(p); w.B=b; tr=T.Troops(S,w,scale,near or T.NEAR,mid or T.MID); tr.absent=set(absent)
     if arrows: T.traits(S,tr,**k)
     if flags: bearers(S,tr,flags)
     if dusty: dust(S,tr,dusty)

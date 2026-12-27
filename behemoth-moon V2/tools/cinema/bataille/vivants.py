@@ -140,6 +140,14 @@ def jaw(o,op,deg=36):
     def e(s,T,Q,P):
         b='jaw' if 'jaw' in s.sk.idx else 'machoire'; side=M.qr(s.yq,np.broadcast_to(np.array([1.,0,0]),(len(T),3))); i=s.sk.idx['skull' if b=='jaw' else 'tete']; side=M.qr(Q[:,i],np.broadcast_to(M.qr(M.qc(s.sk.rq[i]),np.array([1.,0,0])),(len(T),3))); M.turn(s.sk,Q,P,b,side,np.array([op(t) for t in T])*deg*(-1 if s.sk.fwd[1]>0 else 1)); return Q,P
     o.edits.append(e); return o
+SOLE={'syrkha':.33,'varkhun':1.09}
+def planted(o,on,sink=0.):
+    """On the ground the paws bear the body: neither under it nor over it. on(t): 0..1."""
+    def e(s,T,Q,P,G=None):
+        G=s.G_; I=[i for i,n in enumerate(s.sk.names) if 'paw' in n]; z=(P[:,I,2]-G(P[:,I,0],P[:,I,1])-SOLE[s.name]*s.scale); d=M.gauss(-z.min(1)-sink,.05/(T[1]-T[0])); P[...,2]+=(d*np.array([on(t) for t in T]))[:,None]; return Q,P
+    old=o.solve
+    def solve(T,G): o.G_=G; return old(T,G)
+    o.solve=solve; o.edits.insert(0,e); return o
 NECK={'syrkha':(['neck0','neck1','neck2','neck3','neck4','skull'],'skull'),'varkhun':(['neck0','neck1','neck2','neck3','skull'],'skull'),'dragon_de_jade':(['cou_1','cou_2','cou_3','tete'],'tete')}
 def gaze(o,target,w,limit=75):
     """target(t) in the world, w(t) 0..1."""

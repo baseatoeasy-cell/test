@@ -52,7 +52,7 @@ def p31(S):
     X.trail(S,X.blade(k,'marteau',a*.45+b*.55,b),.75,2.35,.20,(1.,.16,.04),3.6,'marteau')
     for i in on[::4]: x,y,z=HP[i]; S.dust(T[i],x,y,5,6,2.0,(.17,.13,.11),up=1.5,life=1.,a=.2); sparks(S,T[i],x,y,base+z-1.,4,5.,(12.,3.4,.5))
     S.lamp(lambda t:np.array([pos(t)[0],y0-3.6,base+2.6]),lambda t:1300*k01(.7,1.,t)*(1-k01(2.2,2.6,t)),(1.,.40,.14),1.); S.lamp(lambda t:np.array([f+7,y0+6,base+5]),lambda t:9000,(1.,.34,.10),3.); S.shake=lambda t:.14+.75*k01(.9,1.1,t)*(1-k01(2.6,3.2,t)); S.cam=C([(0,f-3.0,y0-14.4,base+6.0),(1.3,f-3.4,y0-13.6,base+7.0),(3.6,f-7.6,y0-11.6,base+5.4)]); S.to=C([(0,f+1.6,y0,base+2.4),(1.3,f-.4,y0,base+2.1),(3.6,f-3.0,y0,base+2.8)]); S.fov=lambda t:56.
-    K.go(S,bt,3.,flags=4)
+    K.go(S,bt,3.,flags=4,absent=(52,43))
 def p32(S):
     """The golem stands in his way. Once."""
     with K.quiet(S): Q.p19(S)
