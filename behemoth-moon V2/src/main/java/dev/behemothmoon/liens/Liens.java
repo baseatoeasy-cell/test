@@ -159,6 +159,8 @@ public final class Liens {
     }
 
     private static final String MINES = "lunar_silver_ore deep_lunar_silver_ore sanguinite_ore deep_sanguinite_ore selenite_ore deep_selenite_ore ";
+    private static final String ARTS = "alliage_des_arts feuille_heliorite heliorite_chargee circuit_lunaire processeur_lunaire ame_de_sanguinite";
+    private static final String GREFFONS = "greffon_thalven greffon_korvath greffon_ysmera greffon_legion greffon_khar_zuul";
     public static final List<Page> PAGES = List.of(
             new Page("create", "create", MINES + "raw_lunar_silver raw_sanguinite crushed_raw_lunar_silver crushed_raw_sanguinite"),
             new Page("plaques", "create", "plaque_inachevee plaque_trempe_1 plaque_trempe_2 plaque_trempe_3 presse_trempe"),
@@ -172,13 +174,18 @@ public final class Liens {
             new Page("pots", "botanypots", "graines_orge_ilun graines_seigle_embruns bouture_prunellier jade_sapling selenian_soil selenian_grass"),
             new Page("reseau", "aeinfinitybooster", "selenite_gem lunar_silver_ingot aeinfinitybooster:dimension_card"),
             new Page("chaos", "draconicevolution", "khar_zuul_meteor draconicevolution:chaos_shard"),
+            new Page("alliage", "create mekanism ae2 ars_nouveau mysticalagradditions draconicevolution", ARTS), new Page("alliage2", "create mekanism ae2 ars_nouveau mysticalagradditions draconicevolution", ARTS),
+            new Page("transcendance", "", "alliage_des_arts thalven_chestplate korvath_chestplate ysmera_chestplate legion_chestplate khar_zuul_chestplate"),
+            new Page("greffes", "", GREFFONS), new Page("greffes2", "", GREFFONS),
+            new Page("prisme", "", "prisme_des_mondes"),
+            new Page("souvenirs", "", "eclat_de_memoire statue_de_khar_zuul"), new Page("souvenirs2", "", "eclat_de_memoire statue_de_khar_zuul"),
             new Page("gemmes", "apotheosis", "ecaille_de_vesh lunar_silver_ore selenite_ore @val @croissant @legion @vesh"));
 
     /** What a page is found on, the things of absent mods left out. */
     public static List<ItemStack> objets(Page g) {
         List<ItemStack> l = new ArrayList<>();
         for (String mod : g.mods.split(" ")) {
-            if (!la(mod)) {
+            if (!mod.isEmpty() && !la(mod)) {
                 return l;
             }
         }

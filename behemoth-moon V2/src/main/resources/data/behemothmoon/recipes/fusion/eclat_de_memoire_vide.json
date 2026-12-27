@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "behemothmoon:eclat_de_memoire"
+  }
+ ],
+ "result": {
+  "item": "behemothmoon:eclat_de_memoire"
+ }
+}

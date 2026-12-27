@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "SES",
+  "EFE",
+  "SES"
+ ],
+ "key": {
+  "S": {
+   "item": "behemothmoon:selenite_gem"
+  },
+  "E": {
+   "item": "minecraft:echo_shard"
+  },
+  "F": {
+   "item": "behemothmoon:khar_zuul_meteor"
+  }
+ },
+ "result": {
+  "item": "behemothmoon:eclat_de_memoire",
+  "count": 3
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "mekanism"
+  }
+ ],
+ "type": "mekanism:nucleosynthesizing",
+ "duration": 600,
+ "gasInput": {
+  "amount": 4,
+  "gas": "mekanism:antimatter"
+ },
+ "itemInput": {
+  "ingredient": {
+   "item": "behemothmoon:heliorite"
+  }
+ },
+ "output": {
+  "item": "behemothmoon:heliorite_chargee"
+ }
+}

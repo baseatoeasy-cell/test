@@ -170,6 +170,10 @@ public final class Revanche extends SavedData {
         boolean bati;
         int t, premier = -1;
         KharZuul roi;
+        /** v2.44.0 - not him, but the boss of another world a shard remembers (his name), and that boss once he is there. */
+        String souvenir = "";
+        net.minecraft.world.entity.Mob ombre;
+        int calme;
         private int allumes;
 
         Combat(int rang, Durete durete, ServerLevel dehors, BlockPos statue) {
@@ -178,6 +182,11 @@ public final class Revanche extends SavedData {
             this.durete = durete;
             this.dehors = dehors;
             this.statue = statue;
+        }
+
+        /** Whoever is to be fought is there. */
+        boolean la() {
+            return souvenir.isEmpty() ? roi != null && !roi.isRemoved() : ombre != null && !ombre.isRemoved();
         }
 
         Vec3 en(double x, double y, double z) {
@@ -252,7 +261,7 @@ public final class Revanche extends SavedData {
             }
         }
         p.level().playSound(null, statue, son("pierre"), SoundSource.BLOCKS, 1.0F, 0.7F);
-        page(p, new Page(Page.DEMANDE, statue, "", (byte) 1, 0));
+        page(p, new Page(Page.DEMANDE, statue, "", (byte) 1, 0, dev.behemothmoon.fusion.Souvenirs.enMain(p)));
     }
 
     /** What a player has answered on his screen. */
@@ -289,6 +298,15 @@ public final class Revanche extends SavedData {
                 return;
             }
         }
+        String souvenir = dev.behemothmoon.fusion.Souvenirs.enMain(p);
+        if (!souvenir.isEmpty() && !p.getAbilities().instabuild) { // (a heliorite wakes it)
+            int at = p.getInventory().findSlotMatchingItem(new net.minecraft.world.item.ItemStack(dev.behemothmoon.fusion.Fusions.objet("heliorite")));
+            if (at < 0) {
+                p.displayClientMessage(Component.translatable("behemothmoon.fusion.eclat.prix").withStyle(ChatFormatting.RED), false);
+                return;
+            }
+            p.getInventory().getItem(at).shrink(1);
+        }
         int rang = 0;
         for (boolean pris = true; pris; ) {
             pris = false;
@@ -301,13 +319,14 @@ public final class Revanche extends SavedData {
             }
         }
         Combat c = new Combat(rang, d, p.serverLevel(), statue);
+        c.souvenir = souvenir;
         c.partants.add(p.getUUID());
         COMBATS.add(c);
         page(p, new Page(Page.DEPART, statue, "", (byte) d.ordinal(), 0));
         for (ServerPlayer q : p.serverLevel().players()) {
             if (q != p && q.isAlive() && !q.isSpectator() && q.distanceToSqr(statue.getCenter()) < PRES * PRES && de(q) == null) {
                 c.demandes.add(q.getUUID());
-                page(q, new Page(Page.INVITE, statue, p.getGameProfile().getName(), (byte) d.ordinal(), 260));
+                page(q, new Page(Page.INVITE, statue, p.getGameProfile().getName(), (byte) d.ordinal(), 260, souvenir));
             }
         }
         KharZuul.note("revanche " + d.nom + ", demandes " + c.demandes.size());
@@ -383,7 +402,9 @@ public final class Revanche extends SavedData {
             case ATTENTE -> attente(w, c, l);
             case PORTE -> porte(w, c, l);
             case COMBAT -> {
-                if (c.roi == null || c.roi.isRemoved()) {
+                if (!c.souvenir.isEmpty()) {
+                    ombre(w, c, l);
+                } else if (!c.la()) {
                     c.vaincu(); // (taken away by a command: they go home)
                 }
             }
@@ -431,7 +452,7 @@ public final class Revanche extends SavedData {
             i++;
             aller(p, w, o, 0, 0);
             p.fallDistance = 0;
-            titre(p, 12, 60, 20, Component.translatable("behemothmoon.revanche.titre").withStyle(x -> x.withColor(c.durete.nomEn())), Component.translatable("behemothmoon.revanche.dur." + c.durete.nom).withStyle(x -> x.withColor(c.durete.motEn())));
+            titre(p, 12, 60, 20, (c.souvenir.isEmpty() ? Component.translatable("behemothmoon.revanche.titre") : nom(c.souvenir)).withStyle(x -> x.withColor(c.durete.nomEn())), Component.translatable("behemothmoon.revanche.dur." + c.durete.nom).withStyle(x -> x.withColor(c.durete.motEn())));
             p.playNotifySound(son("porte_ferme"), SoundSource.HOSTILE, 0.8F, 0.7F);
         }
         r.setDirty();
@@ -450,6 +471,25 @@ public final class Revanche extends SavedData {
 
     /** He waits on his throne, at the other end. */
     private static void asseoir(ServerLevel w, Combat c) {
+        if (!c.souvenir.isEmpty()) {
+            var t = net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getValue(new ResourceLocation(c.souvenir));
+            if (t != null && t.create(w) instanceof net.minecraft.world.entity.Mob m) {
+                m.moveTo(c.centre.getX() + 0.5, c.centre.getY() + 1, c.centre.getZ() + 0.5, 180, 0);
+                m.finalizeSpawn(w, w.getCurrentDifficultyAt(c.centre), MobSpawnType.EVENT, null, null);
+                m.setYRot(180);
+                m.yBodyRot = m.yHeadRot = 180;
+                m.setPersistenceRequired();
+                m.setNoAi(true); // (he waits, as the king does, until someone touches him)
+                m.setInvulnerable(true);
+                if (w.addFreshEntity(m)) {
+                    c.ombre = m;
+                    KharZuul.note("souvenir : " + c.souvenir + " est la, vie " + m.getMaxHealth());
+                }
+            } else {
+                c.vaincu();
+            }
+            return;
+        }
         var type = ModCreatures.TYPES.get("khar_zuul");
         if (type != null && type.get().create(w) instanceof KharZuul k) {
             k.combat = c;
@@ -468,7 +508,7 @@ public final class Revanche extends SavedData {
 
     /** The braziers light up as they walk; his voice comes with them. */
     private static void couloir(ServerLevel w, Combat c, List<ServerPlayer> l) {
-        if ((c.roi == null || c.roi.isRemoved()) && c.t % 5 == 0 && w.isPositionEntityTicking(c.centre)) {
+        if (!c.la() && c.t % 5 == 0 && w.isPositionEntityTicking(c.centre)) {
             asseoir(w, c);
         }
         double loin = -1000;
@@ -490,7 +530,7 @@ public final class Revanche extends SavedData {
         for (int i = 0; i < 3; i++) {
             if (!c.vu[i] && loin > seuils[i]) {
                 c.vu[i] = true;
-                if (i < 2) {
+                if (i < 2 && c.souvenir.isEmpty()) {
                     parole(l, "revanche_couloir_" + (i + 1)); // (words only: Alexandre, 26/12, no voice)
                 }
             }
@@ -498,7 +538,7 @@ public final class Revanche extends SavedData {
         if (dans > 0 && c.premier < 0) {
             c.premier = c.t;
         }
-        if (c.roi != null && dans > 0) {
+        if (c.la() && dans > 0) {
             c.etat = Etat.ATTENTE;
             c.t = 0;
         }
@@ -512,16 +552,179 @@ public final class Revanche extends SavedData {
         if (c.t >= 4 && c.t < 4 + 9 * 6 && (c.t - 4) % 9 == 0) {
             foyers(w, c, (c.t - 4) / 9);
         }
-        if (c.t == 70) {
+        if (c.t == 70 && c.souvenir.isEmpty()) {
             parole(l, "revanche_" + c.durete.nom);
         }
         if (c.t > 150 && c.t % 40 == 0) {
             for (ServerPlayer p : l) {
-                p.displayClientMessage(Component.translatable("behemothmoon.revanche.attente").withStyle(x -> x.withColor(c.durete.motEn())), true);
+                p.displayClientMessage((c.souvenir.isEmpty() ? Component.translatable("behemothmoon.revanche.attente") : Component.translatable("behemothmoon.fusion.eclat.attente", nom(c.souvenir))).withStyle(x -> x.withColor(c.durete.motEn())), true);
             }
         }
-        if (c.roi == null || c.roi.isRemoved()) {
+        if (!c.la()) {
             c.vaincu();
+        }
+    }
+
+    static net.minecraft.network.chat.MutableComponent nom(String souvenir) {
+        var t = net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getValue(new ResourceLocation(souvenir));
+        return t == null ? Component.literal(souvenir) : t.getDescription().copy();
+    }
+
+    // ------------------------------------------------------------------ v2.44.0: the boss of another world
+
+    /** The fight goes on: he stays in the arena; it is over when no boss has stood in it for two seconds. */
+    private static void ombre(ServerLevel w, Combat c, List<ServerPlayer> l) {
+        if (c.la() && c.ombre.isAlive()) {
+            c.calme = 0;
+            double x = c.ombre.getX() - c.centre.getX() - 0.5, y = c.ombre.getY() - c.centre.getY(), z = c.ombre.getZ() - c.centre.getZ() - 0.5;
+            if (c.t % 5 == 0 && (y < -2 || y > Lieu.HAUT + 24 || x * x + z * z > 46 * 46)) {
+                c.ombre.teleportTo(c.centre.getX() + 0.5, c.centre.getY() + 1.2, c.centre.getZ() + 0.5);
+                c.ombre.setDeltaMovement(Vec3.ZERO);
+            }
+            if (c.t % 20 == 0 && c.ombre.getTarget() == null) {
+                l.stream().filter(KharZuul::combattant).min(java.util.Comparator.comparingDouble(p -> p.distanceToSqr(c.ombre))).ifPresent(c.ombre::setTarget);
+            }
+            return;
+        }
+        if (++c.calme % 10 == 0) { // (some die to come back under another shape)
+            for (var m : w.getEntitiesOfClass(net.minecraft.world.entity.Mob.class, new AABB(c.centre).inflate(60, 60, 60), m -> m != c.ombre && m.isAlive() && dev.behemothmoon.fusion.Souvenirs.boss(m))) {
+                c.ombre = m;
+                c.calme = 0;
+                return;
+            }
+        }
+        if (c.calme < 40) {
+            return;
+        }
+        for (ServerPlayer p : l) {
+            DUS.add(new Du(p.getUUID(), 0, 0));
+            DUS.get(DUS.size() - 1).points = switch (c.durete) {
+                case CAUCHEMAR -> 60_000;
+                case DIFFICILE -> 30_000;
+                default -> 12_000;
+            };
+            titre(p, 8, 70, 20, nom(c.souvenir).withStyle(x -> x.withColor(c.durete.nomEn())), Component.translatable("behemothmoon.fusion.eclat.vaincu").withStyle(x -> x.withColor(c.durete.motEn())));
+            dev.behemothmoon.advancement.ModTriggers.award(p, "souvenir");
+        }
+        KharZuul.note("souvenir vaincu : " + c.souvenir + " en " + c.t + " ticks");
+        c.vaincu();
+    }
+
+    /** What he has left on the ground when the place closes: to the one who held the shard; what does not fit, by the statue. */
+    private static void ramasser(MinecraftServer s, ServerLevel w, Combat c, AABB la) {
+        ServerPlayer p = null;
+        for (UUID u : c.partants) {
+            ServerPlayer x = s.getPlayerList().getPlayer(u);
+            p = p == null && x != null && c.dedans.contains(u) ? x : p;
+        }
+        if (p == null) {
+            return;
+        }
+        List<net.minecraft.world.item.ItemStack> trop = new ArrayList<>();
+        for (var i : w.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, la)) {
+            net.minecraft.world.item.ItemStack reste = net.minecraftforge.items.ItemHandlerHelper.insertItemStacked(new net.minecraftforge.items.wrapper.PlayerMainInvWrapper(p.getInventory()), i.getItem().copy(), false);
+            if (!reste.isEmpty()) {
+                trop.add(reste);
+            }
+            i.discard();
+        }
+        if (!trop.isEmpty()) {
+            p.sendSystemMessage(Component.translatable("behemothmoon.kharzuul.butin.plein").withStyle(ChatFormatting.GOLD));
+            garder(s, p.getUUID(), c, trop);
+        }
+    }
+
+    private static void garder(MinecraftServer s, UUID u, Combat c, List<net.minecraft.world.item.ItemStack> trop) {
+        livre(s).restes.merge(u, new Reste(c.dehors.dimension().location(), c.statue, trop), (a, b) -> {
+            List<net.minecraft.world.item.ItemStack> l = new ArrayList<>(a.quoi);
+            l.addAll(b.quoi);
+            return new Reste(b.monde, b.statue, l);
+        });
+        livre(s).setDirty();
+    }
+
+    private static Combat souvenir(Entity e) {
+        Combat c = e.level().isClientSide ? null : ici(e.level(), e.blockPosition());
+        return c == null || c.souvenir.isEmpty() ? null : c;
+    }
+
+    @SubscribeEvent(priority = EventPriority.HIGH)
+    public static void parler(PlayerInteractEvent.EntityInteract e) {
+        reveiller(e.getEntity(), e.getTarget());
+    }
+
+    @SubscribeEvent(priority = EventPriority.HIGH)
+    public static void frapper(net.minecraftforge.event.entity.player.AttackEntityEvent e) {
+        reveiller(e.getEntity(), e.getTarget());
+    }
+
+    private static void reveiller(Player j, Entity x) {
+        Combat c = x.level().dimension() == MONDE && j instanceof ServerPlayer ? souvenir(x) : null;
+        if (c == null) {
+            return;
+        }
+        if (x instanceof net.minecraftforge.entity.PartEntity<?> q) {
+            x = q.getParent();
+        }
+        if (x == c.ombre && c.etat == Etat.ATTENTE && c.dedans.contains(j.getUUID()) && c.t >= 20) {
+            fermer(c, (ServerPlayer) j);
+        }
+    }
+
+    /** As hard as was asked: his blows, and what is left of theirs. Nothing hurts before he is woken. */
+    @SubscribeEvent(priority = EventPriority.LOW)
+    public static void peser(net.minecraftforge.event.entity.living.LivingHurtEvent e) {
+        Combat c = e.getEntity().level().dimension() == MONDE ? souvenir(e.getEntity()) : null;
+        if (c == null) {
+            return;
+        }
+        Entity par = e.getSource().getEntity();
+        if (e.getEntity() instanceof Player) {
+            if (par != null && !(par instanceof Player)) {
+                if (c.etat != Etat.COMBAT) {
+                    e.setCanceled(true);
+                } else {
+                    e.setAmount((float) (e.getAmount() * c.durete.degats));
+                }
+            }
+        } else if (e.getEntity() == c.ombre && par instanceof Player) {
+            e.setAmount((float) (e.getAmount() * c.durete.subi));
+        }
+    }
+
+    /** What he leaves: as in his own world; half as much again when hard, twice in the nightmare. */
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void leguer(net.minecraftforge.event.entity.living.LivingDropsEvent e) {
+        Combat c = e.getEntity().level().dimension() == MONDE ? souvenir(e.getEntity()) : null;
+        if (c == null || e.getEntity() != c.ombre) {
+            return;
+        }
+        float k = c.durete == Durete.CAUCHEMAR ? 1 : c.durete == Durete.DIFFICILE ? 0.5F : 0;
+        List<net.minecraft.world.entity.item.ItemEntity> plus = new ArrayList<>();
+        for (var i : e.getDrops()) {
+            i.setUnlimitedLifetime();
+            if (e.getEntity().getRandom().nextFloat() < k) {
+                var j = new net.minecraft.world.entity.item.ItemEntity(i.level(), i.getX(), i.getY(), i.getZ(), i.getItem().copy());
+                j.setUnlimitedLifetime();
+                plus.add(j);
+            }
+        }
+        e.getDrops().addAll(plus);
+        KharZuul.note("souvenir, butin : " + e.getDrops().stream().map(i -> i.getItem().toString()).toList());
+    }
+
+    /** The stone does not break for him either. */
+    @SubscribeEvent(priority = EventPriority.HIGH)
+    public static void ronger(net.minecraftforge.event.entity.living.LivingDestroyBlockEvent e) {
+        if (e.getEntity().level().dimension() == MONDE && souvenir(e.getEntity()) != null && !pose(e.getEntity().level(), e.getPos())) {
+            e.setCanceled(true);
+        }
+    }
+
+    @SubscribeEvent(priority = EventPriority.HIGH)
+    public static void ravager(net.minecraftforge.event.entity.EntityMobGriefingEvent e) {
+        if (e.getEntity() != null && e.getEntity().level().dimension() == MONDE && souvenir(e.getEntity()) != null) {
+            e.setResult(net.minecraftforge.eventbus.api.Event.Result.DENY);
         }
     }
 
@@ -531,6 +734,11 @@ public final class Revanche extends SavedData {
         if (c == null || c.etat != Etat.ATTENTE || !c.dedans.contains(p.getUUID()) || c.t < 20) {
             return false;
         }
+        fermer(c, p);
+        return true;
+    }
+
+    private static void fermer(Combat c, ServerPlayer p) {
         MinecraftServer s = p.server;
         for (ServerPlayer x : c.presents(s, p.serverLevel())) {
             if (x.getZ() - c.centre.getZ() - 0.5 <= -41) {
@@ -540,7 +748,6 @@ public final class Revanche extends SavedData {
         c.etat = Etat.PORTE;
         c.t = 0;
         KharZuul.note("revanche : " + p.getGameProfile().getName() + " l'a touche");
-        return true;
     }
 
     private static void foyers(ServerLevel w, Combat c, int i) {
@@ -584,8 +791,17 @@ public final class Revanche extends SavedData {
             w.playSound(null, c.centre.offset(0, 2, Lieu.PORTE), son("poing"), SoundSource.HOSTILE, 3.0F, 0.7F);
         }
         if (c.t == 50) {
-            if (c.roi == null || c.roi.isRemoved()) {
+            if (!c.la()) {
                 c.vaincu();
+                return;
+            }
+            if (!c.souvenir.isEmpty()) {
+                c.ombre.setNoAi(false);
+                c.ombre.setInvulnerable(false);
+                c.ombre.invulnerableTime = 0;
+                c.etat = Etat.COMBAT;
+                c.t = 0;
+                w.playSound(null, c.centre, SoundEvents.WITHER_SPAWN, SoundSource.HOSTILE, 2.0F, 0.7F);
                 return;
             }
             ServerPlayer p = null;
@@ -635,6 +851,9 @@ public final class Revanche extends SavedData {
         if (c.roi != null && !c.roi.isRemoved()) {
             c.roi.congedier();
             c.roi.discard();
+        }
+        if (!c.souvenir.isEmpty() && quoi.equals("victoire")) {
+            ramasser(s, w, c, la);
         }
         for (Entity x : w.getEntities((Entity) null, la, x -> !(x instanceof Player))) {
             x.discard();
@@ -692,8 +911,8 @@ public final class Revanche extends SavedData {
             deposer(la == null ? w : la, la == null ? p.position() : pied.add(vers.length() < 0.1 ? Vec3.ZERO : vers.normalize().scale(Math.min(4, vers.length()))).add(0, 0.6, 0), p, q.quoi);
             r.setDirty();
         }
-        if (quoi.equals("mort")) {
-            titre(p, 6, 60, 24, Component.translatable("behemothmoon.revanche.mort").withStyle(ChatFormatting.DARK_RED), Component.translatable("behemothmoon.revanche.mort.2").withStyle(ChatFormatting.GRAY));
+        if (quoi.startsWith("mort")) {
+            titre(p, 6, 60, 24, (quoi.length() > 5 ? Component.translatable("behemothmoon.fusion.eclat.mort", nom(quoi.substring(5))) : Component.translatable("behemothmoon.revanche.mort")).withStyle(ChatFormatting.DARK_RED), Component.translatable("behemothmoon.revanche.mort.2").withStyle(ChatFormatting.GRAY));
         }
         KharZuul.note("revanche, retour : " + quoi);
     }
@@ -744,12 +963,7 @@ public final class Revanche extends SavedData {
                 if (!trop.isEmpty()) {
                     p.sendSystemMessage(Component.translatable("behemothmoon.kharzuul.butin.plein").withStyle(ChatFormatting.GOLD));
                     if (c != null) {
-                        livre(w.getServer()).restes.merge(u, new Reste(c.dehors.dimension().location(), c.statue, trop), (a, b) -> {
-                            List<net.minecraft.world.item.ItemStack> l = new ArrayList<>(a.quoi);
-                            l.addAll(b.quoi);
-                            return new Reste(b.monde, b.statue, l);
-                        });
-                        livre(w.getServer()).setDirty();
+                        garder(w.getServer(), u, c, trop);
                     } else {
                         deposer(w, statue.add(0, 0.6, 0), p, trop);
                     }
@@ -868,7 +1082,7 @@ public final class Revanche extends SavedData {
         p.setExperienceLevels(0);
         p.setExperiencePoints(0);
         p.totalExperience = 0;
-        RENVOIS.put(p.getUUID(), "mort");
+        RENVOIS.put(p.getUUID(), c == null || c.souvenir.isEmpty() ? "mort" : "mort " + c.souvenir);
     }
 
     @SubscribeEvent
@@ -910,6 +1124,8 @@ public final class Revanche extends SavedData {
     public static void paraitre(EntityJoinLevelEvent e) {
         if (!e.getLevel().isClientSide && e.getLevel().dimension() == MONDE && e.getEntity() instanceof KharZuul k && k.combat == null) {
             e.setCanceled(true);
+        } else if (!e.getLevel().isClientSide && e.getLevel().dimension() == MONDE && e.loadedFromDisk() && e.getEntity() instanceof net.minecraft.world.entity.Mob m && ici(e.getLevel(), m.blockPosition()) == null) {
+            e.setCanceled(true); // (the same, for a boss of another world)
         }
     }
 
@@ -1065,8 +1281,12 @@ public final class Revanche extends SavedData {
     }
 
     /** What the statue shows. qui: who invites; ticks: how long to answer. */
-    public record Page(byte genre, BlockPos statue, String qui, byte durete, int ticks) {
+    public record Page(byte genre, BlockPos statue, String qui, byte durete, int ticks, String boss) {
         public static final byte DEMANDE = 0, INVITE = 1, DEPART = 2, RENTRER = 3;
+
+        public Page(byte genre, BlockPos statue, String qui, byte durete, int ticks) {
+            this(genre, statue, qui, durete, ticks, "");
+        }
 
         void encode(FriendlyByteBuf b) {
             b.writeByte(genre);
@@ -1074,10 +1294,11 @@ public final class Revanche extends SavedData {
             b.writeUtf(qui, 64);
             b.writeByte(durete);
             b.writeVarInt(ticks);
+            b.writeUtf(boss, 256);
         }
 
         static Page decode(FriendlyByteBuf b) {
-            return new Page(b.readByte(), b.readBlockPos(), b.readUtf(64), b.readByte(), b.readVarInt());
+            return new Page(b.readByte(), b.readBlockPos(), b.readUtf(64), b.readByte(), b.readVarInt(), b.readUtf(256));
         }
 
         static void handle(Page m, Supplier<NetworkEvent.Context> ctx) {

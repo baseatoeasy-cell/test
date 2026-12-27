@@ -1,0 +1,83 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "create"
+  }
+ ],
+ "type": "create:sequenced_assembly",
+ "ingredient": {
+  "item": "behemothmoon:heliorite"
+ },
+ "transitionalItem": {
+  "item": "behemothmoon:feuille_heliorite_inachevee"
+ },
+ "loops": 3,
+ "results": [
+  {
+   "item": "behemothmoon:feuille_heliorite"
+  }
+ ],
+ "sequence": [
+  {
+   "type": "create:pressing",
+   "ingredients": [
+    {
+     "item": "behemothmoon:feuille_heliorite_inachevee"
+    }
+   ],
+   "results": [
+    {
+     "item": "behemothmoon:feuille_heliorite_inachevee"
+    }
+   ]
+  },
+  {
+   "type": "create:deploying",
+   "ingredients": [
+    {
+     "item": "behemothmoon:feuille_heliorite_inachevee"
+    },
+    {
+     "item": "behemothmoon:sanguinite_ingot"
+    }
+   ],
+   "results": [
+    {
+     "item": "behemothmoon:feuille_heliorite_inachevee"
+    }
+   ]
+  },
+  {
+   "type": "create:filling",
+   "ingredients": [
+    {
+     "item": "behemothmoon:feuille_heliorite_inachevee"
+    },
+    {
+     "fluid": "minecraft:lava",
+     "nbt": {},
+     "amount": 500
+    }
+   ],
+   "results": [
+    {
+     "item": "behemothmoon:feuille_heliorite_inachevee"
+    }
+   ]
+  },
+  {
+   "type": "create:pressing",
+   "ingredients": [
+    {
+     "item": "behemothmoon:feuille_heliorite_inachevee"
+    }
+   ],
+   "results": [
+    {
+     "item": "behemothmoon:feuille_heliorite_inachevee"
+    }
+   ]
+  }
+ ]
+}

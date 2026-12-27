@@ -1,0 +1,61 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "ars_nouveau"
+  }
+ ],
+ "type": "ars_nouveau:enchanting_apparatus",
+ "keepNbtOfReagent": false,
+ "reagent": [
+  {
+   "item": "behemothmoon:sanguinite_block"
+  }
+ ],
+ "output": {
+  "item": "behemothmoon:ame_de_sanguinite"
+ },
+ "sourceCost": 5000,
+ "pedestalItems": [
+  {
+   "item": {
+    "item": "ars_nouveau:source_gem"
+   }
+  },
+  {
+   "item": {
+    "item": "behemothmoon:fragment_de_basalte"
+   }
+  },
+  {
+   "item": {
+    "item": "ars_nouveau:source_gem"
+   }
+  },
+  {
+   "item": {
+    "item": "behemothmoon:ecaille_de_vesh"
+   }
+  },
+  {
+   "item": {
+    "item": "ars_nouveau:source_gem"
+   }
+  },
+  {
+   "item": {
+    "item": "behemothmoon:fragment_de_basalte"
+   }
+  },
+  {
+   "item": {
+    "item": "ars_nouveau:source_gem"
+   }
+  },
+  {
+   "item": {
+    "item": "behemothmoon:ecaille_de_vesh"
+   }
+  }
+ ]
+}

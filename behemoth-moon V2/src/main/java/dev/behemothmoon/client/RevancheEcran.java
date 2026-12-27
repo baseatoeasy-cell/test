@@ -227,6 +227,12 @@ public final class RevancheEcran extends Screen {
             return;
         }
         String nom = "KHAR'ZUUL";
+        Component autre = null;
+        if (!page.boss().isEmpty()) { // (v2.44.0: the one a shard remembers)
+            var t = net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getValue(new net.minecraft.resources.ResourceLocation(page.boss()));
+            autre = t == null ? Component.literal(page.boss()) : t.getDescription();
+            nom = autre.getString().toUpperCase(java.util.Locale.ROOT);
+        }
         int y = (int) (height * 0.53F), ln = font.width(nom);
         g.pose().pushPose();
         g.pose().translate(cx, y, 0);
@@ -237,9 +243,9 @@ public final class RevancheEcran extends Screen {
         g.fill(cx + ln + 12, y + 7, cx + ln + 62, y + 8, al | SANG);
         y += 27;
         String q = switch (page.genre()) {
-            case Revanche.Page.INVITE -> Component.translatable("behemothmoon.revanche.invite", page.qui(), Component.translatable("behemothmoon.revanche.dur." + Durete.de(page.durete()).nom)).getString();
+            case Revanche.Page.INVITE -> Component.translatable(autre == null ? "behemothmoon.revanche.invite" : "behemothmoon.fusion.eclat.invite", page.qui(), Component.translatable("behemothmoon.revanche.dur." + Durete.de(page.durete()).nom)).getString();
             case Revanche.Page.RENTRER -> Component.translatable("behemothmoon.revanche.rentrer").getString();
-            default -> Component.translatable("behemothmoon.revanche.question").getString();
+            default -> Component.translatable(autre == null ? "behemothmoon.revanche.question" : "behemothmoon.fusion.eclat.question").getString();
         };
         for (FormattedCharSequence l : font.split(Component.literal(q), Math.min(width - 60, 380))) {
             g.drawString(font, l, cx - font.width(l) / 2, y, al | CLAIR, true);
@@ -290,11 +296,11 @@ public final class RevancheEcran extends Screen {
                 g.fill(px - 1, y + 24, px + 1, y + 30, 0xFF000000 | teintes[i]);
             }
             int yy = y + 37;
-            for (FormattedCharSequence l : font.split(Component.translatable("behemothmoon.revanche.dur." + d.nom + ".quoi"), LARGE - 14)) {
+            for (FormattedCharSequence l : font.split(Component.translatable((page.boss().isEmpty() ? "behemothmoon.revanche.dur." : "behemothmoon.fusion.eclat.dur.") + d.nom + ".quoi"), LARGE - 14)) {
                 g.drawString(font, l, x + LARGE / 2 - font.width(l) / 2, yy, al | SOMBRE, false);
                 yy += 10;
             }
-            List<FormattedCharSequence> xp = font.split(Component.translatable("behemothmoon.revanche.dur." + d.nom + ".xp"), LARGE - 10);
+            List<FormattedCharSequence> xp = font.split(Component.translatable((page.boss().isEmpty() ? "behemothmoon.revanche.dur." : "behemothmoon.fusion.eclat.dur.") + d.nom + ".xp"), LARGE - 10);
             yy = y + HAUT - 5 - 10 * xp.size();
             for (FormattedCharSequence l : xp) {
                 g.drawString(font, l, x + LARGE / 2 - font.width(l) / 2, yy, al | 0x9BEB52, true);

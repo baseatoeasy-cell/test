@@ -190,6 +190,11 @@ public final class Heritages {
          */
         @Override
         public Multimap<Attribute, AttributeModifier> getAttributeModifiers(EquipmentSlot slot, ItemStack stack) {
+            var all = siens(slot, stack);
+            return slot == getEquipmentSlot() && dev.behemothmoon.fusion.Transcendance.est(stack) ? dev.behemothmoon.fusion.Transcendance.monter(all) : all;
+        }
+
+        private Multimap<Attribute, AttributeModifier> siens(EquipmentSlot slot, ItemStack stack) {
             var base = super.getAttributeModifiers(slot, stack);
             if (slot != getEquipmentSlot() || tenue != Tenue.THALVEN && tenue != Tenue.YSMERA) {
                 return base;

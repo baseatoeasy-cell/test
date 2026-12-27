@@ -1,0 +1,34 @@
+{
+ "parent": "behemothmoon:greffe",
+ "display": {
+  "icon": {
+   "item": "behemothmoon:alliage_des_arts"
+  },
+  "title": {
+   "translate": "advancements.behemothmoon.transcendance.title"
+  },
+  "description": {
+   "translate": "advancements.behemothmoon.transcendance.description"
+  },
+  "frame": "challenge",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "fait": {
+   "trigger": "behemothmoon:event",
+   "conditions": {
+    "event": "transcendance"
+   }
+  }
+ },
+ "requirements": [
+  [
+   "fait"
+  ]
+ ],
+ "rewards": {
+  "experience": 1000
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "SHL",
+  "HAH",
+  "RHC"
+ ],
+ "key": {
+  "S": {
+   "item": "behemothmoon:selenite_block"
+  },
+  "L": {
+   "item": "behemothmoon:lunar_silver_block"
+  },
+  "R": {
+   "item": "behemothmoon:sanguinite_block"
+  },
+  "C": {
+   "item": "behemothmoon:syrkha_crystal"
+  },
+  "H": {
+   "item": "behemothmoon:heliorite"
+  },
+  "A": {
+   "item": "behemothmoon:alliage_des_arts"
+  }
+ },
+ "result": {
+  "item": "behemothmoon:prisme_des_mondes"
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "draconicevolution"
+  },
+  {
+   "type": "forge:mod_loaded",
+   "modid": "create"
+  },
+  {
+   "type": "forge:mod_loaded",
+   "modid": "mekanism"
+  },
+  {
+   "type": "forge:mod_loaded",
+   "modid": "ae2"
+  },
+  {
+   "type": "forge:mod_loaded",
+   "modid": "ars_nouveau"
+  },
+  {
+   "type": "forge:mod_loaded",
+   "modid": "mysticalagriculture"
+  },
+  {
+   "type": "forge:mod_loaded",
+   "modid": "mysticalagradditions"
+  }
+ ],
+ "type": "draconicevolution:fusion_crafting",
+ "tier": "DRACONIC",
+ "total_energy": 32000000,
+ "catalyst": {
+  "item": "behemothmoon:selenite_block"
+ },
+ "ingredients": [
+  {
+   "item": "behemothmoon:feuille_heliorite"
+  },
+  {
+   "item": "behemothmoon:heliorite_chargee"
+  },
+  {
+   "item": "behemothmoon:processeur_lunaire"
+  },
+  {
+   "item": "behemothmoon:ame_de_sanguinite"
+  },
+  {
+   "item": "mysticalagriculture:heliorite_essence"
+  },
+  {
+   "item": "behemothmoon:braise_de_vesh"
+  },
+  {
+   "tag": "forge:ingots/draconium_awakened"
+  },
+  {
+   "tag": "forge:ingots/draconium_awakened"
+  }
+ ],
+ "result": {
+  "item": "behemothmoon:alliage_des_arts"
+ }
+}

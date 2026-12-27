@@ -50,6 +50,8 @@ public final class Specialites {
     private static final Map<UUID, Integer> RAGE = new HashMap<>();
     private static final Map<UUID, Long> RAGE_FIN = new HashMap<>();
     private static final Map<UUID, Tenue> PORTEE = new HashMap<>();
+    /** v2.44.0 - whose suit is transcended: its gifts are worth a quarter more. */
+    private static final java.util.Set<UUID> HAUTE = new java.util.HashSet<>();
 
     private record Don(Attribute quoi, double combien, AttributeModifier.Operation comment) {
         UUID cle() {
@@ -86,7 +88,13 @@ public final class Specialites {
             return;
         }
         Tenue now = tenue(p), was = PORTEE.get(p.getUUID());
-        if (now != was) {
+        boolean haut = now != null && dev.behemothmoon.fusion.Transcendance.complete(p);
+        if (now != was || haut != HAUTE.contains(p.getUUID())) {
+            if (haut) {
+                HAUTE.add(p.getUUID());
+            } else {
+                HAUTE.remove(p.getUUID());
+            }
             if (was != null) {
                 for (Don d : dons(was)) {
                     var in = p.getAttribute(d.quoi);
@@ -102,7 +110,7 @@ public final class Specialites {
             for (Don d : dons(now)) { // (again after a death: the body is a new one)
                 var in = p.getAttribute(d.quoi);
                 if (in != null && in.getModifier(d.cle()) == null) {
-                    in.addTransientModifier(new AttributeModifier(d.cle(), "Heritage suit", d.combien, d.comment));
+                    in.addTransientModifier(new AttributeModifier(d.cle(), "Heritage suit", d.combien * (haut ? dev.behemothmoon.fusion.Transcendance.PLUS : 1), d.comment));
                 }
             }
         }
@@ -115,6 +123,7 @@ public final class Specialites {
         RAGE.remove(u);
         RAGE_FIN.remove(u);
         PORTEE.remove(u);
+        HAUTE.remove(u);
     }
 
     /** How many blows the colossus holds. */
@@ -124,6 +133,10 @@ public final class Specialites {
 
     /** What a suit adds to its wearer's powers. */
     static float elan(net.minecraft.world.entity.player.Player p) {
+        return (dev.behemothmoon.fusion.Transcendance.complete(p) ? (float) dev.behemothmoon.fusion.Transcendance.PLUS : 1) * sien(p);
+    }
+
+    private static float sien(net.minecraft.world.entity.player.Player p) {
         if (Heritages.complete(p, Tenue.KHAR_ZUUL)) {
             return 1.25F;
         }
@@ -138,7 +151,7 @@ public final class Specialites {
     /** What part of its recharge a power keeps, when its own suit is worn. */
     static float repos(ServerPlayer p, String objet) {
         Tenue t = objet.startsWith("astrolabe") ? Tenue.THALVEN : Heritages.de(objet);
-        return !Heritages.complete(p, t) ? 1 : switch (t) {
+        return !Heritages.complete(p, t) ? 1 : (dev.behemothmoon.fusion.Transcendance.complete(p) ? 0.85F : 1) * switch (t) {
             case THALVEN, LEGION, KHAR_ZUUL -> 0.7F;
             case KORVATH -> 0.8F;
             case YSMERA -> 0.6F;

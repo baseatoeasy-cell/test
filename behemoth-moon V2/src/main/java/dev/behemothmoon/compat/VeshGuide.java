@@ -134,6 +134,25 @@ final class VeshGuide {
                 v.add(reg.getVanillaRecipeFactory().createAnvilRecipe(avant, java.util.Collections.nCopies(avant.size(), braises(r + 1)), apres));
             }
         }
+        // v2.44.0: a graft on any weapon, the alloy on any piece of a boss's suit
+        List<ItemStack> lames = new ArrayList<>();
+        for (net.minecraft.world.item.Item i : net.minecraftforge.registries.ForgeRegistries.ITEMS) {
+            ItemStack s = new ItemStack(i);
+            if (lames.size() < 400 && i != Items.AIR && dev.behemothmoon.fusion.Greffes.recoit(s)) {
+                lames.add(s);
+            }
+        }
+        for (var t : dev.behemothmoon.heritage.Heritages.Tenue.values()) {
+            ItemStack g = BehemoonGuides.st("greffon_" + t.id);
+            v.add(reg.getVanillaRecipeFactory().createAnvilRecipe(lames, java.util.Collections.nCopies(lames.size(), g), lames.stream().map(s -> dev.behemothmoon.fusion.Greffes.avec(s, t)).toList()));
+        }
+        List<ItemStack> pieces = new ArrayList<>();
+        dev.behemothmoon.heritage.Heritages.ITEMS.getEntries().forEach(i -> {
+            if (i.get() instanceof dev.behemothmoon.heritage.Heritages.Piece) {
+                pieces.add(new ItemStack(i.get()));
+            }
+        });
+        v.add(reg.getVanillaRecipeFactory().createAnvilRecipe(pieces, java.util.Collections.nCopies(pieces.size(), BehemoonGuides.st("alliage_des_arts")), pieces.stream().map(dev.behemothmoon.fusion.Transcendance::avec).toList()));
         reg.addRecipes(RecipeTypes.ANVIL, v);
     }
 

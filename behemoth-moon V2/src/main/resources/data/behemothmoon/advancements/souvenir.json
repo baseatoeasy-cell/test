@@ -1,0 +1,34 @@
+{
+ "parent": "behemothmoon:kharzuul_first_victory",
+ "display": {
+  "icon": {
+   "item": "behemothmoon:eclat_de_memoire"
+  },
+  "title": {
+   "translate": "advancements.behemothmoon.souvenir.title"
+  },
+  "description": {
+   "translate": "advancements.behemothmoon.souvenir.description"
+  },
+  "frame": "challenge",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "fait": {
+   "trigger": "behemothmoon:event",
+   "conditions": {
+    "event": "souvenir"
+   }
+  }
+ },
+ "requirements": [
+  [
+   "fait"
+  ]
+ ],
+ "rewards": {
+  "experience": 500
+ }
+}

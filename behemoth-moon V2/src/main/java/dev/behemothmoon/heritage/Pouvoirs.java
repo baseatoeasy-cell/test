@@ -103,7 +103,7 @@ public final class Pouvoirs {
     }
 
     /** Messages after the gestures' own numbers: it stops; a chain holds (who, for how long) or breaks; a shock on the ground; marks and strikes of light; the shield's answer; the parry. */
-    public static final int FIN = 20, LIEN = 21, RUPTURE = 22, CHOC = 23, MARQUE = 24, FOUDRE = 25, RENVOI = 26, PARE = 27, RATTRAPE = 28, TOUCHE = 29, SERRER = 30, VIE = 31, OUVRE = 32;
+    public static final int FIN = 20, LIEN = 21, RUPTURE = 22, CHOC = 23, MARQUE = 24, FOUDRE = 25, RENVOI = 26, PARE = 27, RATTRAPE = 28, TOUCHE = 29, SERRER = 30, VIE = 31, OUVRE = 32, ECLIPSE = 33;
 
     /** Held this long before the hammer flies, the bow is full; the breath's longest time. */
     public static final int ARMER = 10, TENDRE = 20, SOUFFLER = 100;
@@ -606,6 +606,73 @@ public final class Pouvoirs {
         }
     }
 
+    // ------------------------------------------------------------------ v2.44.0: the same powers, small, in any weapon (fusion/Greffes)
+
+    /** A gesture is striking: what it does is not a blow of the weapon in hand. */
+    public static boolean enGeste() {
+        return balaie;
+    }
+
+    /** One graft lets its power go: v has just been struck, k is what the power is worth. */
+    public static void greffe(ServerPlayer p, LivingEntity v, Tenue t, float k) {
+        if (v.level() != p.level()) {
+            return;
+        }
+        ServerLevel w = p.serverLevel();
+        switch (t) {
+            case THALVEN -> { // the claw strikes again, and he goes on his way
+                montrer(p, TOUCHE, InteractionHand.MAIN_HAND, List.of(), List.of());
+                son(p, "creature.thalven.griffe", 1.35F);
+                if (victime(p, v)) {
+                    frapper(p, v, melee(p), k, 0);
+                    w.sendParticles(ParticleTypes.DRAGON_BREATH, v.getX(), v.getY(0.6), v.getZ(), 8, 0.2, 0.3, 0.2, 0.02);
+                }
+                p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 60, 0, false, false, true));
+            }
+            case KORVATH -> { // the ground answers
+                Vec3 at = v.position();
+                montrer(p, CHOC, InteractionHand.MAIN_HAND, List.of(34), List.of(at.add(0, 0.05, 0)));
+                w.playSound(null, v.blockPosition(), or("creature.korvath.taille", SoundEvents.ANVIL_LAND), SoundSource.PLAYERS, 0.9F, 1.1F);
+                for (LivingEntity e : autour(p, at, 3.5, x -> x == v ? victime(p, x) : passant(p, x))) {
+                    frapper(p, e, melee(p), k, 0.35);
+                }
+            }
+            case YSMERA -> { // her seal, then the lightning (foudre)
+                montrer(p, MARQUE, InteractionHand.MAIN_HAND, List.of(v.getId()), List.of(v.position()));
+            }
+            case LEGION -> { // the blade's fire flies on
+                son(p, "creature.chef_des_legions.lame", 1.2F);
+                Trait.croissant(p, Set.of(), k);
+                bruler(v, 4);
+            }
+            case KHAR_ZUUL -> { // a black sun opens, and draws them in
+                Vec3 at = v.position();
+                montrer(p, ECLIPSE, InteractionHand.MAIN_HAND, List.of(40), List.of(at));
+                w.playSound(null, v.blockPosition(), SoundEvents.WARDEN_SONIC_BOOM, SoundSource.PLAYERS, 0.5F, 1.5F);
+                for (LivingEntity e : autour(p, at, 4, x -> x == v ? victime(p, x) : passant(p, x))) {
+                    frapper(p, e, w.damageSources().indirectMagic(p, p), k * (e == v ? 1 : 0.6F), 0);
+                    if (e != v && !lourd(e)) {
+                        pousser(e, at.subtract(e.position()), 0.55, 0.12);
+                    }
+                }
+            }
+        }
+    }
+
+    /** The end of Ysmera's graft: it falls where the prey now stands, and gives back a little life. */
+    public static void foudre(ServerPlayer p, LivingEntity v, float k) {
+        if (v.level() != p.level() || v.isRemoved()) {
+            return;
+        }
+        Vec3 at = v.position();
+        for (LivingEntity e : autour(p, at, 1.8, x -> x == v ? victime(p, x) : passant(p, x))) {
+            frapper(p, e, p.damageSources().indirectMagic(p, p), k, 0);
+        }
+        p.heal(Math.min(3, k * 0.04F));
+        montrer(p, FOUDRE, InteractionHand.MAIN_HAND, List.of(), List.of(at));
+        p.level().playSound(null, at.x, at.y, at.z, or("creature.ysmera.chute", SoundEvents.LIGHTNING_BOLT_IMPACT), SoundSource.PLAYERS, 0.8F, 1.35F);
+    }
+
     // ------------------------------------------------------------------ who may be struck
 
     /** v2.38.0 - someone a power may strike: anyone, but his own beasts, his mount, his team, and those nothing can hurt. */
@@ -876,6 +943,11 @@ public final class Pouvoirs {
 
     static void noter(ServerPlayer p, String k, int ticks) {
         cahier(p).putLong(k, p.server.overworld().getGameTime() + ticks);
+    }
+
+    /** v2.44.0 - a rest of another kind, kept in the same book. */
+    public static void repos(ServerPlayer p, String k, int ticks) {
+        noter(p, k, ticks);
     }
 
     public static int attente(ServerPlayer p, String k) {

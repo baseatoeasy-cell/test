@@ -259,6 +259,9 @@ public final class HeritageAura {
             wind = wind.lengthSqr() < 1.0E-4 ? Vec3.ZERO : wind.normalize().scale(elan);
         }
         final int dos = Squelette.CORPS, tete = Squelette.TETE;
+        if (dev.behemothmoon.fusion.Transcendance.complete(p)) {
+            transcendee(g, c, ground, stands, own || swim, now, elan);
+        }
         switch (x.tenue) {
             case THALVEN -> {
                 sillage(g, c, x, elan, HeritageClient.VIOLET, HeritageClient.LILAS, partial, p, own);
@@ -390,6 +393,37 @@ public final class HeritageAura {
                 }
                 g.plein = false;
             }
+        }
+    }
+
+    /** The five arts, in the order of their bosses: Thalven, Korvath, Ysmera, the Legion, Khar'Zuul. */
+    private static final int[] ARTS = {0xB060FF, 0xFFB43C, 0xFF3A4C, 0xFF6A1E, 0x3CE0D0};
+
+    /** v2.44.0 - a transcended suit: a ring of five colours round his feet, and five crystals that turn about him, far out. */
+    private static void transcendee(Encre g, Corps c, Vec3 ground, boolean stands, boolean near, double now, double elan) {
+        double turn = now * 0.03;
+        if (stands) {
+            Vec3 o = ground.add(0, 0.02, 0);
+            for (int i = 0; i < 5; i++) {
+                for (int j = 0; j < 9; j++) {
+                    double a = turn + (i + j / 10.0) * Math.PI * 2 / 5, b = turn + (i + (j + 1) / 10.0) * Math.PI * 2 / 5, r = 1.52 + 0.06 * Math.sin(now * 0.08 + i);
+                    g.nappe(o.add(Math.cos(a) * r, 0, Math.sin(a) * r), o.add(Math.cos(a) * (r + 0.07), 0, Math.sin(a) * (r + 0.07)), o.add(Math.cos(b) * (r + 0.07), 0, Math.sin(b) * (r + 0.07)), o.add(Math.cos(b) * r, 0, Math.sin(b) * r), ARTS[i], 0.85, ARTS[i], 0.85);
+                    g.nappe(o.add(Math.cos(a) * (r + 0.07), 0, Math.sin(a) * (r + 0.07)), o.add(Math.cos(a) * (r + 0.42), 0, Math.sin(a) * (r + 0.42)), o.add(Math.cos(b) * (r + 0.42), 0, Math.sin(b) * (r + 0.42)), o.add(Math.cos(b) * (r + 0.07), 0, Math.sin(b) * (r + 0.07)), ARTS[i], 0.30, ARTS[i], 0);
+                }
+            }
+        }
+        if (near) {
+            return;
+        }
+        Vec3 heart = c.os(Squelette.CORPS, 0, 3, 0);
+        for (int i = 0; i < 5; i++) {
+            double a = -turn * 1.6 + i * Math.PI * 2 / 5, r = 1.42 + 0.12 * elan, h = 0.42 * Math.sin(now * 0.05 + i * 1.257);
+            Vec3 at = heart.add(Math.cos(a) * r, h, Math.sin(a) * r);
+            g.plein = true;
+            cristal(g, at, 0.075, 0.20, now * 0.06 + i, ARTS[i], 0xFFFFFF);
+            g.plein = false;
+            double b = a + 0.5, d = r * 0.99;
+            g.bande(at, heart.add(Math.cos(b) * d, 0.42 * Math.sin(now * 0.05 + i * 1.257 - 0.5), Math.sin(b) * d), 0.05, 0.004, ARTS[i], 0.8);
         }
     }
 

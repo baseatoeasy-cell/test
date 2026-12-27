@@ -28,7 +28,7 @@ import java.util.function.Supplier;
  */
 public final class Poignet {
 
-    private static Method inventaire, premier, casier, piles;
+    private static Method inventaire, premier, casier, piles, portes;
     private static boolean perdu;
 
     private Poignet() {
@@ -44,6 +44,7 @@ public final class Poignet {
             Class<?> api = Class.forName("top.theillusivec4.curios.api.CuriosApi"), all = Class.forName("top.theillusivec4.curios.api.type.capability.ICuriosItemHandler");
             premier = all.getMethod("findFirstCurio", Item.class);
             casier = all.getMethod("getStacksHandler", String.class);
+            portes = all.getMethod("getEquippedCurios");
             piles = Class.forName("top.theillusivec4.curios.api.type.inventory.ICurioStacksHandler").getMethod("getStacks");
             inventaire = api.getMethod("getCuriosInventory", LivingEntity.class);
         }
@@ -57,12 +58,37 @@ public final class Poignet {
 
     /** The bracelet worn at the wrist, or nothing. */
     public static ItemStack porte(LivingEntity e) {
+        return porte(e, Heritages.objet("ysmera_bracelet"));
+    }
+
+    /** v2.44.0 - everything worn in Curios's places. */
+    public static java.util.List<ItemStack> tous(LivingEntity e) {
+        java.util.List<ItemStack> l = new java.util.ArrayList<>();
+        if (existe()) {
+            try {
+                Object all = cases(e);
+                if (all != null && portes.invoke(all) instanceof net.minecraftforge.items.IItemHandler h) {
+                    for (int i = 0; i < h.getSlots(); i++) {
+                        if (!h.getStackInSlot(i).isEmpty()) {
+                            l.add(h.getStackInSlot(i));
+                        }
+                    }
+                }
+            } catch (ReflectiveOperationException | RuntimeException | LinkageError x) {
+                perdre(x);
+            }
+        }
+        return l;
+    }
+
+    /** This thing, worn in one of Curios's places, or nothing. */
+    public static ItemStack porte(LivingEntity e, Item quoi) {
         if (!existe()) {
             return ItemStack.EMPTY;
         }
         try {
             Object all = cases(e);
-            Object found = all == null ? null : ((Optional<?>) premier.invoke(all, Heritages.objet("ysmera_bracelet"))).orElse(null);
+            Object found = all == null ? null : ((Optional<?>) premier.invoke(all, quoi)).orElse(null);
             return found == null ? ItemStack.EMPTY : (ItemStack) found.getClass().getMethod("stack").invoke(found);
         } catch (ReflectiveOperationException | RuntimeException | LinkageError x) {
             perdre(x);
@@ -72,16 +98,21 @@ public final class Poignet {
 
     /** From the hand to the wrist, if a place is free. */
     static boolean passer(ServerPlayer p, ItemStack s) {
+        return passer(p, s, "bracelet", "behemothmoon.heritage.poignet");
+    }
+
+    /** From the hand to a place of this name; what is said, whether there was one or not (the same words and ".plein"). */
+    public static boolean passer(ServerPlayer p, ItemStack s, String place, String mots) {
         try {
             Object all = cases(p);
-            Object row = all == null ? null : ((Optional<?>) casier.invoke(all, "bracelet")).orElse(null);
+            Object row = all == null ? null : ((Optional<?>) casier.invoke(all, place)).orElse(null);
             if (row != null && piles.invoke(row) instanceof IItemHandlerModifiable h) {
                 for (int i = 0; i < h.getSlots(); i++) {
                     if (h.getStackInSlot(i).isEmpty()) {
                         h.setStackInSlot(i, s.copy());
                         s.setCount(0);
                         p.level().playSound(null, p.blockPosition(), SoundEvents.ARMOR_EQUIP_CHAIN, SoundSource.PLAYERS, 1.0F, 0.9F);
-                        p.displayClientMessage(Component.translatable("behemothmoon.heritage.poignet").withStyle(ChatFormatting.GOLD), true);
+                        p.displayClientMessage(Component.translatable(mots).withStyle(ChatFormatting.GOLD), true);
                         return true;
                     }
                 }
@@ -89,7 +120,7 @@ public final class Poignet {
         } catch (ReflectiveOperationException | RuntimeException | LinkageError x) {
             perdre(x);
         }
-        p.displayClientMessage(Component.translatable("behemothmoon.heritage.poignet.plein").withStyle(ChatFormatting.GRAY), true);
+        p.displayClientMessage(Component.translatable(mots + ".plein").withStyle(ChatFormatting.GRAY), true);
         return false;
     }
 

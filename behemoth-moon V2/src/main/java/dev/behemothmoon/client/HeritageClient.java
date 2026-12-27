@@ -128,7 +128,7 @@ public final class HeritageClient {
                     ECLATS.add(new Eclat(k, m.who(), m.since(), null, 0));
                 }
                 for (Vec3 v : m.at()) {
-                    ECLATS.add(new Eclat(k, m.who(), m.since(), v, k == Pouvoirs.CHOC && !m.ids().isEmpty() ? m.ids().get(0) / 10.0F : 0));
+                    ECLATS.add(new Eclat(k, m.who(), m.since(), v, (k == Pouvoirs.CHOC || k == Pouvoirs.ECLIPSE) && !m.ids().isEmpty() ? m.ids().get(0) / 10.0F : 0));
                 }
             }
         }
@@ -797,8 +797,8 @@ public final class HeritageClient {
                 }
                 choc(g, x.at.add(0, 0.06, 0), t, 1.9, RUBIS, OR);
             }
-            case Pouvoirs.RENVOI, Pouvoirs.VIE -> {
-                double wide = Pouvoirs.COEUR_LOIN;
+            case Pouvoirs.RENVOI, Pouvoirs.VIE, Pouvoirs.ECLIPSE -> {
+                double wide = x.kind == Pouvoirs.ECLIPSE ? x.size : Pouvoirs.COEUR_LOIN;
                 double k = 1 - doux(5, 18, t), r = wide * (1 - Math.pow(1 - Mth.clamp(t / 9, 0, 1), 2));
                 Vec3 o = x.at.add(0, 0.9, 0);
                 g.anneau(o, X, Z, r, 0.35 * k, SANG, 0.9 * k);

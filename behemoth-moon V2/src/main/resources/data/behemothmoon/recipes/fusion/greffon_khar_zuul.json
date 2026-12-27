@@ -1,0 +1,23 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "HMH",
+  "MBM",
+  "HMH"
+ ],
+ "key": {
+  "H": {
+   "item": "behemothmoon:heliorite"
+  },
+  "M": {
+   "item": "behemothmoon:sanguinite_block"
+  },
+  "B": {
+   "item": "behemothmoon:khar_zuul_meteor"
+  }
+ },
+ "result": {
+  "item": "behemothmoon:greffon_khar_zuul"
+ }
+}

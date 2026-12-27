@@ -1,0 +1,24 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "ae2"
+  }
+ ],
+ "type": "ae2:inscriber",
+ "mode": "press",
+ "ingredients": {
+  "top": {
+   "item": "behemothmoon:circuit_lunaire"
+  },
+  "middle": {
+   "item": "ae2:fluix_crystal"
+  },
+  "bottom": {
+   "item": "ae2:printed_silicon"
+  }
+ },
+ "result": {
+  "item": "behemothmoon:processeur_lunaire"
+ }
+}
