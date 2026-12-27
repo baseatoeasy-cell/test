@@ -406,7 +406,7 @@ public final class KharZuulScene {
         SousPack.profondeur(ciel, e.getProjectionMatrix());
         ciel.safeGetUniform("Temps").set(temps(p));
         ciel.safeGetUniform("Teinte").set(KharZuulTeinte.de(p));
-        ciel.safeGetUniform("Force").set(doux(f));
+        ciel.safeGetUniform("Force").set(doux(SousPack.actif() ? Math.min(1, 1.25F * f) : f)); // (a pack's blue would show through)
         ciel.safeGetUniform("Rage").set(Mth.lerp(p, rageO, rage));
         ciel.safeGetUniform("Trou").set((float) trou.x, (float) trou.y, (float) trou.z);
         ciel.safeGetUniform("Oeil").set(Mth.lerp(p, oeilO, oeil));
@@ -445,7 +445,7 @@ public final class KharZuulScene {
     @SubscribeEvent
     public static void flammes(net.minecraftforge.client.event.RenderBlockScreenEffectEvent e) {
         Minecraft mc = Minecraft.getInstance();
-        if (force < 0.5F || feu == null || mc.level == null || e.getOverlayType() != net.minecraftforge.client.event.RenderBlockScreenEffectEvent.OverlayType.FIRE) {
+        if (Math.max(force, VeshCiel.force()) < 0.5F || feu == null || mc.level == null || e.getOverlayType() != net.minecraftforge.client.event.RenderBlockScreenEffectEvent.OverlayType.FIRE) {
             return;
         }
         e.setCanceled(true);
