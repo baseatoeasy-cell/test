@@ -88,7 +88,7 @@ def build(n,scale,spp,frames):
     from mathutils import Matrix,Quaternion,Vector
     SC.FPS=FPS; sc=SC.reset((RES[0]*scale//100//2*2,RES[1]*scale//100//2*2),spp); f0,f1=min(frames),max(frames); S=Shot(n); SC.sky_group(); plans.PLANS[n][1](S); SC.world(1.); sun=SC.sun(7.); SC.fill(); G=S.G=Ground(S.L); tw=lambda f:S.clock(f/FPS)
     B.atlas(W+'atlas'); P,U,BR,K=S.L.mesh(); mat=SC.block_material(W+'atlas',0,0); SC.quads('terre',P,U,mat,burn=BR,kind=K)
-    t=time.time(); fr=sorted(set(q for f in frames for q in (f-1,f,f+1))); TW=np.array([tw(f) for f in fr]); T=np.arange(-.7,max(TW.max(),0)+.4,1/60.); k=0
+    t=time.time(); fr=sorted(set(q for f in frames for q in (f-1,f,f+1))); TW=np.array([tw(f) for f in fr]); T=np.arange(-.7,S.Tw+.4,1/60.); k=0
     for b in S.beings:
         if not seen(S,b,T,G): continue
         k+=1; Q,P=b.solve(T,G); V.write(b,T,fr,Q,P,TW); b.Tw,b.Qw,b.Pw=T,Q,P
@@ -142,8 +142,9 @@ def debris(S,SC,mat,f0,f1):
         if not ad.action: ac=bpy.data.actions.new('m'); sl=ac.slots.new('OBJECT','m'); ac.layers.new('l').strips.new(type='KEYFRAME').channelbag(sl,ensure=True); ad.action=ac; ad.action_slot=sl
         bag=ad.action.layers[0].strips[0].channelbags[0]; c=np.empty(len(fr)*2,np.float32); c[0::2]=fr
         for i in range(X.shape[1]): q=bag.fcurves.new(path,index=i); q.keyframe_points.add(len(fr)); c[1::2]=X[:,i]; q.keyframe_points.foreach_set('co',c); q.keyframe_points.foreach_set('interpolation',np.full(len(fr),0 if cst else 1,np.int32)); q.update()
-    n=0
-    for x,y,z,b,t0,cx,cy,near in S.debris:
+    n=0; TT=np.arange(0,8,1/120.)
+    for num,(x,y,z,b,t0,cx,cy,near) in enumerate(S.debris):
+        g=np.random.default_rng([3,num])       # the same flight whatever piece of the shot is being rendered
         if t0>T[-1]+.1: # not yet: a still cube
             o=bpy.data.objects.new('m',cube(b,t0)); co.objects.link(o); o.location=(x+.5,y+.5,z+.5); continue
         c=np.array([x+.5,y+.5,z+.5]); out=np.array([c[0]-cx,c[1]-cy]); out=out/(np.linalg.norm(out)+.3); parts=[(c,1.)] if g.random()<.45 else [(c+np.array(q)*.25,.5) for q in ((-1,-1,1),(1,-1,-1),(-1,1,-1),(1,1,1),(1,-1,1))]
@@ -151,8 +152,9 @@ def debris(S,SC,mat,f0,f1):
             o=bpy.data.objects.new('m',cube(b,t0)); co.objects.link(o); o.location=c; key(o,'scale',np.repeat((T<t0).astype(float)[:,None],3,1),True)
         for p,s in parts:
             o=bpy.data.objects.new('m',cube(b,t0)); co.objects.link(o); o.rotation_mode='QUATERNION'; sp=(3+9*g.random())*(1.25-min(1,max(0,near))); v=np.array([out[0]*sp+g.normal()*2,out[1]*sp+g.normal()*2-1,7+9*g.random()])*(1.15 if s<1 else .9); ax=g.normal(size=3); ax/=np.linalg.norm(ax); w=(g.random()*9+3)
-            u=np.maximum(T-t0,0); e=(1-np.exp(-.45*u))/.45; X=p[None]+v[None]*e[:,None]; X[:,2]=p[2]+v[2]*u-9*u*u; gz=S.ground(X[:,0],X[:,1])+s*.42; k=np.argmax((X[:,2]<gz)&(u>.12)) if ((X[:,2]<gz)&(u>.12)).any() else len(T)-1
-            X[k:]=X[k]; X[k:,2]=gz[k] if ((X[:,2]<=gz)&(u>.12)).any() else X[k,2]; a=w*np.minimum(u,u[k]); Q=np.concatenate([np.cos(a/2)[:,None],ax[None]*np.sin(a/2)[:,None]],1); key(o,'location',X); key(o,'rotation_quaternion',Q)
+            fly=lambda u:np.stack([p[0]+v[0]*(1-np.exp(-.45*u))/.45,p[1]+v[1]*(1-np.exp(-.45*u))/.45,p[2]+v[2]*u-9*u*u],1)
+            Y=fly(TT); low=(Y[:,2]<S.ground(Y[:,0],Y[:,1])+s*.42)&(TT>.12); ul=TT[int(np.argmax(low))] if low.any() else 8.
+            u=np.clip(T-t0,0,ul); X=fly(u); a=w*u; Q=np.concatenate([np.cos(a/2)[:,None],ax[None]*np.sin(a/2)[:,None]],1); key(o,'location',X); key(o,'rotation_quaternion',Q)
             key(o,'scale',np.repeat(((T>=t0).astype(float) if s<1 else np.ones(len(T)))[:,None]*s,3,1),True); n+=1
     print('debris',len(S.debris),n)
 def meta(S,frames):
