@@ -4040,14 +4040,17 @@ public final class SkyShots {
                 p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, avant);
                 log("q245 statue: " + r + ", " + w.getBlockState(statue));
                 dev.behemothmoon.kharzuul.Revanche.demander(p, statue);
-            }, 30);
+            }, 60);
             STEPS.add(mc2 -> {
+                log("q245 screen: " + mc2.screen);
                 RevancheEcran.montrerNiveaux();
-                return 14;
+                return 40;
             });
+            STEPS.add(mc2 -> shot(mc2, "scarlet_q245_niveaux"));
             STEPS.add(mc2 -> {
+                log("q245 screen: " + mc2.screen);
                 RevancheEcran.choisirNiveau(2);
-                return 20;
+                return 30;
             });
             say239(server, p -> {
                 try {
@@ -4114,7 +4117,8 @@ public final class SkyShots {
                 p.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
                 var o = server.overworld();
                 BlockPos s = o.getSharedSpawnPos();
-                p.teleportTo(o, s.getX() + 0.5, o.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, s.getX(), s.getZ()) + 1, s.getZ() + 0.5, 0, -10);
+                server.getGameRules().getRule(net.minecraft.world.level.GameRules.RULE_DAYLIGHT).set(true, server);
+                dev.behemothmoon.world.BifrostTravel.carry(p, o, new Vec3(s.getX() + 0.5, o.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, s.getX(), s.getZ()) + 1, s.getZ() + 0.5), 0, -10);
             }, 200);
             for (int i = 0; i < 9; i++) {
                 final int k = i;
@@ -4329,7 +4333,7 @@ public final class SkyShots {
             return;
         }
         // the pages of JEI, as U shows them
-        String[] pages = {"behemothmoon:crushed_raw_lunar_silver", "behemothmoon:dust_sanguinite", "behemothmoon:deep_heliorite_ore", "mysticalagriculture:heliorite_seeds", "mysticalagriculture:valcorne_seeds", "productivebees:stone_nest", "behemothmoon:behemoon_prediction", "behemothmoon:jade_sapling", "@vesh", "=behemothmoon:lunar_silver_ingot", "=behemothmoon:heliorite", "=mysticalagriculture:heliorite_seeds", "=behemothmoon:shard_sanguinite"};
+        String[] pages = {"behemothmoon:crushed_raw_lunar_silver", "behemothmoon:dust_sanguinite", "behemothmoon:deep_heliorite_ore", "mysticalagriculture:heliorite_seeds", "mysticalagriculture:valcorne_seeds", "productivebees:stone_nest", "behemothmoon:behemoon_prediction", "behemothmoon:jade_sapling", "@vesh", "=behemothmoon:lunar_silver_ingot", "=behemothmoon:heliorite", "=mysticalagriculture:heliorite_seeds", "=behemothmoon:shard_sanguinite", "=behemothmoon:plaque_trempe_3"};
         for (int i = 0; i < pages.length; i++) {
             String q = pages[i];
             final int k = i;

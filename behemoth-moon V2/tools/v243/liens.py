@@ -76,6 +76,18 @@ for d, t, n in (('', 350, 1), ('deep_', 450, 2)):
     rec(f'create/crushing/{d}selenite_ore', 'create', {'type': 'create:crushing', 'ingredients': [item(f'{B}{d}selenite_ore')], 'processingTime': t,
         'results': [item(B + 'selenite_gem', n), item(B + 'selenite_gem', chance=0.75 if n == 1 else 0.25), XP, item(DEEP if d else COBBLE, chance=0.125)]})
 
+# ------------------------------------------------------------------ 7. Create: the tempering plates I to III on a line, at the press's own price
+IN = B + 'plaque_inachevee'
+def plaque(n, start, *steps):
+    seq = []
+    for k in steps:
+        st = {'press': ('create:pressing', [item(IN)])}.get(k) or (('create:filling', [item(IN), {'fluid': 'minecraft:lava', 'nbt': {}, 'amount': k}]) if isinstance(k, int) else ('create:deploying', [item(IN), item(B + k)]))
+        seq.append({'type': st[0], 'ingredients': st[1], 'results': [item(IN)]})
+    rec(f'create/plaque_trempe_{n}', 'create', {'type': 'create:sequenced_assembly', 'ingredient': item(B + start), 'loops': 1, 'results': [item(f'{B}plaque_trempe_{n}')], 'sequence': seq, 'transitionalItem': item(IN)})
+plaque(1, 'sanguinite_ingot', 250, 'sanguinite_ingot', 'press', 'press')
+plaque(2, 'sanguinite_ingot', 'fragment_de_basalte', 500, 'sanguinite_ingot', 'press', 'sanguinite_ingot', 'press', 'sanguinite_ingot', 'press')
+plaque(3, 'sanguinite_block', 'coeur_de_lava_golem', 1000, 'press', 'ecaille_de_vesh', 'press', 'press')
+
 # ------------------------------------------------------------------ 6. Mekanism: x2 enriched, x3 purified, x4 injected; heliorite x2, by antimatter only
 def mek(kind, ing, out, n=1, amount=1, gas=None, ga=1):
     o = {'type': 'mekanism:' + kind}
@@ -229,5 +241,6 @@ for m in METAUX:
     put(f'assets/behemothmoon/models/item/crushed_raw_{m}.json', {'parent': 'item/generated', 'textures': {'layer0': f'{B}item/liens/crushed_raw_{m}'}})
     for k in ('dust', 'dirty_dust', 'clump', 'shard'):
         put(f'assets/behemothmoon/models/item/{k}_{m}.json', {'parent': 'item/generated', 'textures': {'layer0': f'{B}item/liens/{k}_{m}'}})
+put('assets/behemothmoon/models/item/plaque_inachevee.json', {'parent': 'item/generated', 'textures': {'layer0': B + 'item/liens/plaque_inachevee'}})
 put('assets/behemothmoon/models/item/behemoon_prediction.json', {'parent': 'item/generated', 'textures': {'layer0': B + 'item/liens/behemoon_prediction'}})
 print('liens: ' + str(sum(len(f) for _, _, f in os.walk(R))) + ' recipes')

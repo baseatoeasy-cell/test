@@ -9,6 +9,7 @@ for _k, _fr, _en in (("lunar_silver", "d'argent lunaire", "Lunar Silver"), ("san
         _I + "shard_" + _k: ("Fragment " + _fr, _en + " Shard"),
     })
 NAMES.update({
+    _I + "plaque_inachevee": ("Plaque inachevée", "Unfinished Plate"),
     _I + "behemoon_prediction": ("Prédiction généralisée de Béhémoon", "Generalized Behemoon Prediction"),
     "crop.behemothmoon.lunar_silver": ("Argent lunaire", "Lunar Silver"),
     "crop.behemothmoon.sanguinite": ("Sanguinite", "Sanguinite"),
@@ -38,6 +39,9 @@ NAMES.update({
     _J + "create": (
         "Create : les roues de concassage donnent de la matière concassée, 1,75 par minerai et 2,25 par minerai profond (ramasse-les avec Toucher de soie).\nLave-la ensuite avec un ventilateur derrière de l'eau : 9 pépites, et parfois une sélénite ou de la redstone en plus. Ou passe-la simplement au four.\nLa sélénite sort directement des roues, au même taux.",
         "Create: crushing wheels give crushed ore, 1.75 per ore and 2.25 per deep ore (gather them with Silk Touch).\nThen wash it with a fan behind water: 9 nuggets, and now and then a selenite gem or some redstone. Or simply smelt it.\nSelenite comes straight out of the wheels, at the same rate."),
+    _J + "plaques": (
+        "Create : une chaîne d'assemblage fabrique les plaques de trempe I, II et III, avec les mêmes matériaux que la presse de trempe et un peu de lave.\nDépôts ou tapis, déployeurs, bec verseur (lave) et presses, dans l'ordre que montre la recette (R sur la plaque). La plaque IV reste à la presse de trempe.",
+        "Create: an assembly line makes tempering plates I, II and III, from the same materials as the temper press and a little lava.\nDepots or belts, deployers, a spout (lava) and presses, in the order the recipe shows (R on the plate). Plate IV still belongs to the temper press."),
     _J + "mekanism": (
         "Mekanism, à partir d'un minerai ramassé avec Toucher de soie :\n×2 dans la chambre d'enrichissement (poussière) ;\n×3 dans la chambre de purification avec de l'oxygène (amas) ;\n×4 dans la chambre d'injection chimique avec du chlorure d'hydrogène (fragments).\nPuis la chaîne habituelle : fragment, amas, poussière sale, poussière, four. La sélénite s'arrête à ×2.",
         "Mekanism, from an ore gathered with Silk Touch:\nx2 in the enrichment chamber (dust);\nx3 in the purification chamber with oxygen (clumps);\nx4 in the chemical injection chamber with hydrogen chloride (shards).\nThen the usual chain: shard, clump, dirty dust, dust, furnace. Selenite stops at x2."),

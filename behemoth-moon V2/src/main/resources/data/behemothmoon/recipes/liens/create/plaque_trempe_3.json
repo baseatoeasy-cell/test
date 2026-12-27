@@ -1,0 +1,112 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "create"
+  }
+ ],
+ "type": "create:sequenced_assembly",
+ "ingredient": {
+  "item": "behemothmoon:sanguinite_block"
+ },
+ "loops": 1,
+ "results": [
+  {
+   "item": "behemothmoon:plaque_trempe_3"
+  }
+ ],
+ "sequence": [
+  {
+   "type": "create:deploying",
+   "ingredients": [
+    {
+     "item": "behemothmoon:plaque_inachevee"
+    },
+    {
+     "item": "behemothmoon:coeur_de_lava_golem"
+    }
+   ],
+   "results": [
+    {
+     "item": "behemothmoon:plaque_inachevee"
+    }
+   ]
+  },
+  {
+   "type": "create:filling",
+   "ingredients": [
+    {
+     "item": "behemothmoon:plaque_inachevee"
+    },
+    {
+     "fluid": "minecraft:lava",
+     "nbt": {},
+     "amount": 1000
+    }
+   ],
+   "results": [
+    {
+     "item": "behemothmoon:plaque_inachevee"
+    }
+   ]
+  },
+  {
+   "type": "create:pressing",
+   "ingredients": [
+    {
+     "item": "behemothmoon:plaque_inachevee"
+    }
+   ],
+   "results": [
+    {
+     "item": "behemothmoon:plaque_inachevee"
+    }
+   ]
+  },
+  {
+   "type": "create:deploying",
+   "ingredients": [
+    {
+     "item": "behemothmoon:plaque_inachevee"
+    },
+    {
+     "item": "behemothmoon:ecaille_de_vesh"
+    }
+   ],
+   "results": [
+    {
+     "item": "behemothmoon:plaque_inachevee"
+    }
+   ]
+  },
+  {
+   "type": "create:pressing",
+   "ingredients": [
+    {
+     "item": "behemothmoon:plaque_inachevee"
+    }
+   ],
+   "results": [
+    {
+     "item": "behemothmoon:plaque_inachevee"
+    }
+   ]
+  },
+  {
+   "type": "create:pressing",
+   "ingredients": [
+    {
+     "item": "behemothmoon:plaque_inachevee"
+    }
+   ],
+   "results": [
+    {
+     "item": "behemothmoon:plaque_inachevee"
+    }
+   ]
+  }
+ ],
+ "transitionalItem": {
+  "item": "behemothmoon:plaque_inachevee"
+ }
+}

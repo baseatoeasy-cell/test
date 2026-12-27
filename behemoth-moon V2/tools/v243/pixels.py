@@ -402,6 +402,26 @@ M['gem_vesh'] = '''
 ................'''
 
 
+# Create's way of an unfinished piece: the plate as the first blows leave it, still glowing where it is not flat
+M['plaque_inachevee'] = '''
+................
+................
+................
+..aaaa.aaaaaa...
+.abbbbabbbccba..
+.abccdbbcccdcba.
+.abcddcbcdcccba.
+.abbcddcccbbcba.
+..abccdedcbcba..
+.abccbdefdccba..
+.abcddcdedcbcba.
+.abcccbcddcccba.
+..abbbabccbbba..
+...aaa.aaaaaa...
+................
+................'''
+
+
 def rgb(h):
     return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4)) + (255,) if h else (255, 0, 255, 255)
 
@@ -440,6 +460,7 @@ for m in FLEURS:
     put(f'behemothmoon/textures/item/essence/{n}_essence', draw('essence_' + ESSENCES[m], PAL[m]))
     put(f'behemothmoon/textures/item/seeds/{n}_seeds', draw('seeds', PAL[m] if m != 'golem' else ('151318', '2f2c34', '4b4751', 'c4561c', 'ff9a3a', '')))
     put(f'behemothmoon/textures/block/flower/{n}_flower', draw('flower_' + FLEURS[m], PAL[m], 32, 2 if FLEURS[m] in ('bud', 'gem') else 1))
+put('behemothmoon/textures/item/liens/plaque_inachevee', draw('plaque_inachevee', ('17090d', '4a0f16', '7d1c22', 'a83028', 'ff8a3a', 'ffe08a')))
 put('behemothmoon/textures/item/liens/behemoon_prediction', draw('prediction', ('', '1f8a72', '3fcf9d', '9af5cf', '', ''), extra={'g': '101820', 'H': '8f3bb0', 'I': '6a2590', 'J': 'a5222a', 'K': '641018'}))
 for g, p in (('val', ('0e3b35', '167062', '27a887', '66e0b0', 'd9ffe8', 'ffffff')), ('croissant', ('231b4a', '43348c', '6e5ccb', 'a99af2', 'efeaff', 'ffffff')),
              ('legion', ('1a0a0e', '4a1018', '8a1a22', 'c93a32', 'ff9a78', 'ffcf5a')), ('vesh', ('1c0a22', '4f1147', '9a1d4e', 'e2434a', 'ffb35c', 'fff3b0'))):

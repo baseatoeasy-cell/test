@@ -66,6 +66,9 @@ public final class Liens {
                 }
             }
         }
+        if (la("create")) {
+            piece("plaque_inachevee");
+        }
         if (la("hostilenetworks")) {
             piece("behemoon_prediction");
         }
@@ -146,6 +149,7 @@ public final class Liens {
     private static final String MINES = "lunar_silver_ore deep_lunar_silver_ore sanguinite_ore deep_sanguinite_ore selenite_ore deep_selenite_ore ";
     public static final List<Page> PAGES = List.of(
             new Page("create", "create", MINES + "raw_lunar_silver raw_sanguinite crushed_raw_lunar_silver crushed_raw_sanguinite"),
+            new Page("plaques", "create", "plaque_inachevee plaque_trempe_1 plaque_trempe_2 plaque_trempe_3 presse_trempe"),
             new Page("mekanism", "mekanism", MINES + "raw_lunar_silver raw_sanguinite dust_lunar_silver dust_sanguinite dirty_dust_lunar_silver dirty_dust_sanguinite clump_lunar_silver clump_sanguinite shard_lunar_silver shard_sanguinite"),
             new Page("antimatiere", "mekanism", "deep_heliorite_ore heliorite"),
             new Page("graines", "mysticalagriculture", "lunar_silver_ingot sanguinite_ingot selenite_gem mysticalagriculture:lunar_silver_seeds mysticalagriculture:sanguinite_seeds mysticalagriculture:selenite_seeds"),

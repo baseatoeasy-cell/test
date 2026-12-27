@@ -1,0 +1,144 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "create"
+  }
+ ],
+ "type": "create:sequenced_assembly",
+ "ingredient": {
+  "item": "behemothmoon:sanguinite_ingot"
+ },
+ "loops": 1,
+ "results": [
+  {
+   "item": "behemothmoon:plaque_trempe_2"
+  }
+ ],
+ "sequence": [
+  {
+   "type": "create:deploying",
+   "ingredients": [
+    {
+     "item": "behemothmoon:plaque_inachevee"
+    },
+    {
+     "item": "behemothmoon:fragment_de_basalte"
+    }
+   ],
+   "results": [
+    {
+     "item": "behemothmoon:plaque_inachevee"
+    }
+   ]
+  },
+  {
+   "type": "create:filling",
+   "ingredients": [
+    {
+     "item": "behemothmoon:plaque_inachevee"
+    },
+    {
+     "fluid": "minecraft:lava",
+     "nbt": {},
+     "amount": 500
+    }
+   ],
+   "results": [
+    {
+     "item": "behemothmoon:plaque_inachevee"
+    }
+   ]
+  },
+  {
+   "type": "create:deploying",
+   "ingredients": [
+    {
+     "item": "behemothmoon:plaque_inachevee"
+    },
+    {
+     "item": "behemothmoon:sanguinite_ingot"
+    }
+   ],
+   "results": [
+    {
+     "item": "behemothmoon:plaque_inachevee"
+    }
+   ]
+  },
+  {
+   "type": "create:pressing",
+   "ingredients": [
+    {
+     "item": "behemothmoon:plaque_inachevee"
+    }
+   ],
+   "results": [
+    {
+     "item": "behemothmoon:plaque_inachevee"
+    }
+   ]
+  },
+  {
+   "type": "create:deploying",
+   "ingredients": [
+    {
+     "item": "behemothmoon:plaque_inachevee"
+    },
+    {
+     "item": "behemothmoon:sanguinite_ingot"
+    }
+   ],
+   "results": [
+    {
+     "item": "behemothmoon:plaque_inachevee"
+    }
+   ]
+  },
+  {
+   "type": "create:pressing",
+   "ingredients": [
+    {
+     "item": "behemothmoon:plaque_inachevee"
+    }
+   ],
+   "results": [
+    {
+     "item": "behemothmoon:plaque_inachevee"
+    }
+   ]
+  },
+  {
+   "type": "create:deploying",
+   "ingredients": [
+    {
+     "item": "behemothmoon:plaque_inachevee"
+    },
+    {
+     "item": "behemothmoon:sanguinite_ingot"
+    }
+   ],
+   "results": [
+    {
+     "item": "behemothmoon:plaque_inachevee"
+    }
+   ]
+  },
+  {
+   "type": "create:pressing",
+   "ingredients": [
+    {
+     "item": "behemothmoon:plaque_inachevee"
+    }
+   ],
+   "results": [
+    {
+     "item": "behemothmoon:plaque_inachevee"
+    }
+   ]
+  }
+ ],
+ "transitionalItem": {
+  "item": "behemothmoon:plaque_inachevee"
+ }
+}
