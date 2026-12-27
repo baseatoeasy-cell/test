@@ -284,9 +284,18 @@ jobs:
           # pack: pictures with Oculus and Complementary; without it, a film without shaders (film.vesh: the night of Vesh; film.court: a few
           # moments only; film.reprise: the world closed and opened again in the middle of it; none of them: Khar'Zuul)
           export EXTRA_JVM="-Dbehemothmoon.skyshots.film=true -Dbehemothmoon.skyshots.film.vesh=true -Dbehemothmoon.skyshots.film.pack=true -Dbehemothmoon.vesh.bras=ysmera"
-          TAILLE=1280x720
-          if echo "$EXTRA_JVM" | grep -q film.pack; then export LEGER=1 SILENCE=400; bash "behemoth-moon V2/tools/ci/avec_pack.sh" "$HOME/game" "behemoth-moon V2/tools/ci"; TAILLE=854x480; fi
-          bash "behemoth-moon V2/tools/ci/run_game.sh" plain $TAILLE 100
+          T="behemoth-moon V2/tools/ci"
+          if echo "$EXTRA_JVM" | grep -q film.pack; then
+            export SILENCE=240
+            for L in 1 2; do
+              LEGER=$L bash "$T/avec_pack.sh" "$HOME/game" "$T"
+              bash "$T/run_game.sh" plain 854x480 90
+              [ "$(grep -c "film: photo" plain-latest.log)" -gt 5 ] && break
+              cp plain-latest.log "essai-$L.log"
+            done
+          else
+            bash "$T/run_game.sh" plain 1280x720 75
+          fi
       - name: Its sounds, and publish on "builds-khar-zuul-film"
         if: always()
         run: |

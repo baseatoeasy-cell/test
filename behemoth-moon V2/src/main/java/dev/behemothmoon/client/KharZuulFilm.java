@@ -225,7 +225,6 @@ public final class KharZuulFilm {
             dernier.setLong(timer, Util.getMillis() - 1_000_000_000L);
             duree.setFloat(timer, 1.0E9F / (PACK && filme ? 1 : PACK ? 4 : 20.0F / 24.0F));
             if (PACK) {
-                mc.noRender = !filme;
                 long ms = System.currentTimeMillis();
                 if (ms - vuA > 4000) {
                     log("image en " + (ms - vuA) + " ms, " + (moment < 0 ? "" : MOMENTS.get(moment).nom) + " " + tick);
@@ -1063,7 +1062,14 @@ public final class KharZuulFilm {
     }
 
     private static void avancer(Minecraft mc) {
-        if (KharZuulBanc.OUI) {
+        avancerDUnPas(mc);
+        if (PACK && !fini) {
+            mc.noRender = !filme; // (without a picture there is no render event either: the clock is wound from here)
+        }
+    }
+
+    private static void avancerDUnPas(Minecraft mc) {
+        if (KharZuulBanc.OUI || PACK) {
             try {
                 dernier.setLong(timer, Util.getMillis() - 1_000_000_000L);
                 duree.setFloat(timer, 1.0E9F);
