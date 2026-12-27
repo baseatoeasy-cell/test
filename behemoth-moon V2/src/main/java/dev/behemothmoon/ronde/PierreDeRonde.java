@@ -239,7 +239,9 @@ public final class PierreDeRonde extends BaseEntityBlock {
         public Consigne consigne() {
             if (consigne == null) {
                 List<BlockPos> l = new ArrayList<>();
-                points.forEach(q -> l.add(monde(q)));
+                for (BlockPos q : points) {
+                    l.add(monde(q));
+                }
                 // a loop when he came back to where he started; the few steps from the stone to the round itself are left out of it
                 boolean boucle = false;
                 for (int i = 0; i < 4 && i + 4 <= l.size() && !boucle; i++) {
