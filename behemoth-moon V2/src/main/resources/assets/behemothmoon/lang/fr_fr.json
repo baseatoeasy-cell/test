@@ -4435,5 +4435,7 @@
   "behemothmoon.guide.braises.boss.legion": "Chef des Légions",
   "behemothmoon.guide.braises.boss.khar_zuul": "Khar'Zuul",
   "advancements.behemothmoon.jour_de_gloire.title": "Le jour leur appartient",
-  "advancements.behemothmoon.jour_de_gloire.description": "Voir se lever un Jour de Gloire"
+  "advancements.behemothmoon.jour_de_gloire.description": "Voir se lever un Jour de Gloire",
+  "behemothmoon.moon_merchant.landed.gloire": "%s, on a vu Vesh se briser depuis nos îles. Mon peuple te doit plus qu'une nuit. Viens, j'ai apporté ce que nous avons de meilleur.",
+  "behemothmoon.moon_merchant.incoming.gloire": "☾ Quelque chose tombe du ciel... droit sur vous."
 }

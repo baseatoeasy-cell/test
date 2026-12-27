@@ -4435,5 +4435,7 @@
   "behemothmoon.guide.braises.boss.legion": "Lord of the Legions",
   "behemothmoon.guide.braises.boss.khar_zuul": "Khar'Zuul",
   "advancements.behemothmoon.jour_de_gloire.title": "The day is theirs",
-  "advancements.behemothmoon.jour_de_gloire.description": "See a Day of Glory dawn"
+  "advancements.behemothmoon.jour_de_gloire.description": "See a Day of Glory dawn",
+  "behemothmoon.moon_merchant.landed.gloire": "%s, we saw Vesh break from our islands. My people owe you more than a night. Come, I have brought the best we have.",
+  "behemothmoon.moon_merchant.incoming.gloire": "☾ Something is falling from the sky... straight at you."
 }

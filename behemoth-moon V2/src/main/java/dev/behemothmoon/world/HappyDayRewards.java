@@ -214,7 +214,7 @@ public final class HappyDayRewards {
         int kills = data.killsOf(player.getUUID());
         int tier = tier(kills);
         player.sendSystemMessage(Component.literal("[").append(merchant.getDisplayName()).append("] ")
-                .append(Component.translatable("behemothmoon.moon_merchant.landed." + TIER_KEYS[tier - 1], player.getDisplayName(), kills)
+                .append(Component.translatable("behemothmoon.moon_merchant.landed." + (data.gloire ? "gloire" : TIER_KEYS[tier - 1]), player.getDisplayName(), kills)
                         .withStyle(s -> s.withColor(0xE9DDFF)))
                 .withStyle(s -> s.withColor(VIOLET)));
         player.sendSystemMessage(Component.translatable("behemothmoon.moon_merchant.hint").withStyle(s -> s.withColor(0x9C8AB8).withItalic(true)));

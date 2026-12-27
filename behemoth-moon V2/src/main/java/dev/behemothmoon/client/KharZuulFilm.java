@@ -283,7 +283,6 @@ public final class KharZuulFilm {
     static final boolean PACK = Boolean.getBoolean("behemothmoon.skyshots.film.pack");
     private static final int POSE = 5;
     private static long vuA;
-    private static int essais;
     private static final java.util.Map<String, double[]> PHOTOS = new java.util.HashMap<>();
 
     static {
@@ -1092,10 +1091,6 @@ public final class KharZuulFilm {
                 return;
             }
             Moment m = MOMENTS.get(moment);
-            if (Boolean.getBoolean("behemothmoon.skyshots.film.essai") && m.filme) {
-                dev.behemothmoon.client.fx.SousPack.essai = m.nom.equals("elle est la") ? essais++ : 1;
-                dev.behemothmoon.client.fx.SousPack.bavard = true;
-            }
             KharZuul k = roi();
             log("moment " + m.nom + " a " + String.format(Locale.ROOT, "%.1f", t) + " s, " + (k == null ? "sans lui" : k.clip() + " " + Math.round(100 * k.getHealth() / k.getMaxHealth()) + " %") + ", ecran " + (mc.screen == null ? "aucun" : mc.screen.getClass().getSimpleName()) + ", camera " + KharZuulCamera.etat());
             sons.println(String.format(Locale.ROOT, "P %.4f %s", t, m.nom));

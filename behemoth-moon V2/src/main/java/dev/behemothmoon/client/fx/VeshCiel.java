@@ -249,7 +249,7 @@ public final class VeshCiel {
     /** Under a shader pack: what its sun has lit (it stands where the moon is, see {@link #heure}) goes to blood and violet. */
     static void eclairer(float p) {
         float f = KharZuulScene.doux(Mth.lerp(p, forceO, force)), v = puissance(p);
-        SousPack.eclairer(f, new org.joml.Vector3f(1.30F, 0.34F, 1.18F), new org.joml.Vector3f(1.62F, 0.50F, 0.80F), 0.55F + 0.95F * v, 0.42F);
+        SousPack.eclairer(f, new org.joml.Vector3f(1.00F, 0.12F, 0.84F), new org.joml.Vector3f(1.50F, 0.20F, 0.40F), 0.55F + 0.85F * v, 0.34F);
     }
 
     // ------------------------------------------------------------------ the hour, for the shader packs
@@ -332,7 +332,7 @@ public final class VeshCiel {
         ciel.safeGetUniform("Eclat").set(eclat(p));
         PoseStack s = RenderSystem.getModelViewStack();
         s.pushPose();
-        s.mulPoseMatrix(e.getPoseStack().last().pose());
+        s.mulPoseMatrix(SousPack.vue(e));
         RenderSystem.applyModelViewMatrix();
         BufferBuilder b = Tesselator.getInstance().getBuilder();
         b.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION);
@@ -618,7 +618,7 @@ public final class VeshCiel {
             PoseStack s = RenderSystem.getModelViewStack();
             s.pushPose();
             s.setIdentity();
-            s.mulPoseMatrix(e.getPoseStack().last().pose());
+            s.mulPoseMatrix(SousPack.vue(e));
             RenderSystem.applyModelViewMatrix();
             BufferUploader.drawWithShader(fini);
             s.popPose();
