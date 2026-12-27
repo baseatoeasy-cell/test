@@ -69,7 +69,7 @@ class Land:
         front=9*(fbm(y/38.,y*0+3.3,5,3)-.5)*2
         s.w=np.clip((x-front)/34.+.5+ (fbm(x/9.,y/9.,11,3)-.5)*1.1,0,1)       # 0 Vale, 1 Legion
         flat=sm(26,75,np.abs(x))
-        h=(.95+1.7*flat)*(fbm(x/26.,y/26.,21,4)-.5)*2+ flat*( 26*np.maximum(0,fbm(x/46.,y/46.,31,4)-.33) )
+        war=1-sm(15,26,np.abs(x-front)); h=(.95+1.7*flat)*(fbm(x/26.,y/26.,21,4)-.5)*2*(1-war)+war*1.5*(fbm(x/70.,y/70.,23,2)-.5)*2+ flat*( 26*np.maximum(0,fbm(x/46.,y/46.,31,4)-.33) )
         red=26*np.maximum(0,fbm(x/40.,y/40.,41,4)-.4); red=np.floor(red/3.2)*3.2   # terraces of the Legion
         h=np.where(x>0,h*(1-flat)+flat*red*1.5,h)
         far=sm(70,150,y); h=h+far*14*np.maximum(0,fbm(x/30.,y/30.,51,3)-.35)*np.abs(x)/60

@@ -39,11 +39,19 @@ class Model:
     def sample(s,a,fps):
         bag=a.layers[0].strips[0].channelbags[0]; f0,f1=a.frame_range; n=max(2,int(round((f1-f0)/fps*60))+1); fr=np.linspace(f0,f1,n)
         d=np.zeros((n,len(s.bones),10),np.float32); d[:,:,3]=1; d[:,:,7:]=1; idx={b:i for i,b in enumerate(s.bones)}; off={'location':0,'rotation_quaternion':3,'scale':7}
+        qk={}
         for fc in bag.fcurves:
             if not fc.data_path.startswith('pose.bones'): continue
             b=fc.data_path.split('"')[1]; p=fc.data_path.rsplit('.',1)[1]
             if b not in idx or p not in off: continue
-            k=len(fc.keyframe_points); co=np.empty(k*2,np.float32); fc.keyframe_points.foreach_get('co',co); d[:,idx[b],off[p]+fc.array_index]=np.interp(fr,co[0::2],co[1::2])
+            k=len(fc.keyframe_points); co=np.empty(k*2,np.float32); fc.keyframe_points.foreach_get('co',co)
+            if p=='rotation_quaternion': qk.setdefault(b,{})[fc.array_index]=(co[0::2].copy(),co[1::2].copy()); continue
+            d[:,idx[b],off[p]+fc.array_index]=np.interp(fr,co[0::2],co[1::2])
+        for b,c in qk.items():      # the same sign from key to key, then between the keys
+            t=np.unique(np.concatenate([v[0] for v in c.values()])); K=np.stack([np.interp(t,*c[i]) if i in c else np.full(len(t),float(i==0)) for i in range(4)],1)
+            for i in range(1,len(K)):
+                if (K[i]*K[i-1]).sum()<0: K[i]*=-1
+            for i in range(4): d[:,idx[b],3+i]=np.interp(fr,t,K[:,i])
         q=d[:,:,3:7]; 
         for i in range(1,n): q[i]*=np.where((q[i]*q[i-1]).sum(-1,keepdims=True)<0,-1,1)
         q/=np.linalg.norm(q,axis=-1,keepdims=True)+1e-9; return d

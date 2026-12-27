@@ -54,7 +54,7 @@ def sweep(S,x,y,z,t0,a0,a1,r0=2.2,r1=17.,grow=.62,dur=.16,h=.55,col=(1.,.07,.03)
     """The great cut: a crescent that opens from angle a0 to a1 (degrees) then runs outwards."""
     def f(SC,fr,TW):
         n=56; A=np.radians(np.linspace(a0,a1,n+1))
-        for k,(w,hh,st,cc) in enumerate(((.16,1.,1.,col),(.05,.45,1.6,(1.,.55,.35)))):
+        for k,(w,hh,st,cc) in enumerate(((.16,1.,1.,col),(.05,.26,1.1,(1.,.42,.22)))):
             m=glow(SC,'taille%d'%k,cc,strength*st); Q=[];al=[]
             for i in range(n):
                 p=(i+.5)/n; e=math.sin(math.pi*min(1,p*1.02))**.6; c0,s0,c1,s1=math.cos(A[i]),math.sin(A[i]),math.cos(A[i+1]),math.sin(A[i+1]); wi=w*e; hi=h*hh*e

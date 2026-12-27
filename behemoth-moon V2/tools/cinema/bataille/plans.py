@@ -14,9 +14,21 @@ REACH={'lancier_jade':2.0,'briseur_ecarlate':1.85,'gardien_espadon':1.95,'gardie
 def sparks(S,t,x,y,z,n=24,v=3.8,col=(14.,8.,3.)):
     g=S.g; q=g.normal(size=(n,3))*v; S.sim.add(n,t0=t+g.random(n)*.03,life=.22+.4*g.random(n),x=x,y=y,z=z,vx=q[:,0],vy=q[:,1],vz=q[:,2]+2,drag=1.4,rise=-3.5,s0=.022,s1=.01,a=1.,kind=2,r=col[0],g=col[1],b=col[2])
 def flash(S,t,x,y,z,n=10,size=1.2,kind=0): g=S.g; q=g.normal(size=(n,3))*2; S.sim.add(n,t0=t+g.random(n)*.04,life=.2+.2*g.random(n),x=x,y=y,z=z,vx=q[:,0],vy=q[:,1],vz=q[:,2]+1,drag=3.,rise=1.,s0=size*.25,s1=size,heat=.95,a=.8,kind=kind)
+TG=np.arange(-.5,8,.12)
+def track(S,b):
+    if getattr(b,'_t',None) is None: b._t=np.asarray(b.xy(TG))[:,:2]
+    return b._t
+def free(S,b,r=.95):
+    """Is there room for that one, all along its way?"""
+    a=track(S,b); k=TG<=S.Tw+.2
+    for o in S.beings:
+        if hasattr(o,'c') or o is b: continue
+        d=np.abs(track(S,o)-a)[k]
+        if ((d[:,0]<r)&(d[:,1]<r)&(np.hypot(d[:,0],d[:,1])<r*(.5+.5*max(o.scale,b.scale)))).any(): return False
+    return True
 def duel(S,a,b,x,y,ang=0.,seed=0,first=None,dies=None,at=1e9,drift=(0.,0.),pace=1.,show=True,scale=(1.,1.),burnt=None,sep=0.,t0=-1.2):
     """Two fighters who really answer each other: strike, parry or recoil, breathe, strike back. dies: 'a' or 'b' at the time `at`."""
-    g=np.random.default_rng(seed); u=np.array([math.cos(math.radians(ang)),math.sin(math.radians(ang))]); D=(REACH.get(a,1.6)*scale[0]+REACH.get(b,1.6)*scale[1])/2+sep+g.random()*.15; c=lambda T:np.stack([x+drift[0]*T,y+drift[1]*T],1); ka=[(t0-1,0.)];kb=[(t0-1,0.)]; A=Being(a,None,face(u[0],u[1]),scale[0],seed=seed); E=Being(b,None,face(-u[0],-u[1]),scale[1],seed=seed+1); t=t0+g.random()*.9; who=first if first is not None else int(g.integers(2)); end=S.Tw+1.; dead=False
+    nh=len(S.hits); g=np.random.default_rng(seed); u=np.array([math.cos(math.radians(ang)),math.sin(math.radians(ang))]); D=(REACH.get(a,1.6)*scale[0]+REACH.get(b,1.6)*scale[1])/2+sep+g.random()*.15; c=lambda T:np.stack([x+drift[0]*T,y+drift[1]*T],1); ka=[(t0-1,0.)];kb=[(t0-1,0.)]; A=Being(a,None,face(u[0],u[1]),scale[0],seed=seed); E=Being(b,None,face(-u[0],-u[1]),scale[1],seed=seed+1); t=t0+g.random()*.9; who=first if first is not None else int(g.integers(2)); end=S.Tw+1.; dead=False
     while t<end and not dead:
         at_,df=((A,E) if who==0 else (E,A)); kA,kD=(ka,kb) if who==0 else (kb,ka); q=ATT[at_.name]; cl,hit,le,ta=q[int(g.integers(len(q)))]; tc=t+le/pace; kill=(dies is not None and tc+.5>at and who==(1 if dies=='a' else 0))
         if dies is not None and kill: tc=max(tc,at)
@@ -34,8 +46,12 @@ def duel(S,a,b,x,y,ang=0.,seed=0,first=None,dies=None,at=1e9,drift=(0.,0.),pace=
         t=tc+ta/pace*.75+.10+g.random()*.45; who=1-who if g.random()<.68 else who
     for k in (ka,kb): k.append((end+2,k[-1][1]))
     fa,fb=C(ka),C(kb); A.path=lambda T:c(T)+u*(-D/2+fa(T)); E.path=lambda T:c(T)-u*(-D/2+fb(T))
+    if show!='sur' and not(free(S,A) and free(S,E)): S.hits=S.hits[:nh]; return None
     for q in (A,E): S.beings.append(q); burn(S,q,burnt)
     return A,E
+def add(S,b,r=.85):
+    if free(S,b,r): S.beings.append(b)
+    return b
 def burn(S,b,burnt,v=1.,up=1.):
     """Fire that reaches a fighter throws it."""
     if not burnt: return b
@@ -62,7 +78,9 @@ def melee(S,y0,y1,seed=0,rows=(-2.6,0,2.6),gap=2.7,burnt=None,skip=None,reserve=
         f=front(y)
         if g.random()<reserve:
             x=f-7-g.random()*4; n=['archer_jade','archer_jade','prismiste_jade'][int(g.integers(3))]
-            if not(skip and skip(x,y)): S.beings.append(burn(S,Being(n,(x,y+g.random()),face(1,g.normal()*.12),seed=int(g.integers(1e6))).do(-1.5-g.random()*2,{'archer_jade':'archerie','prismiste_jade':'eclats'}[n],0,1.,loop=True),burnt))
+            
+            b=Being(n,(x,y+g.random()),face(1,g.normal()*.12),seed=int(g.integers(1e6))).do(-1.5-g.random()*2,{'archer_jade':'archerie','prismiste_jade':'eclats'}[n],0,1.,loop=True)
+            if not(skip and skip(x,y)) and free(S,b,1.): S.beings.append(burn(S,b,burnt))
         if g.random()<reserve:
             n='legionnaire_de_ligne' if g.random()<.7 else 'briseur_ecarlate'; x=f+6+g.random()*9
             if not(skip and skip(x,y)): run_in(S,n,(x,y+g.normal()*.5),(f+4.6+g.random()*1.2,y+g.normal()*.4),-1.5+g.random()*S.Tw*.7,seed=int(g.integers(1e6)),burnt=burnt)
@@ -77,7 +95,11 @@ def travel(p,q,t0,v,ease=.5):
         u=np.clip((np.asarray(T)-t0)/d,0,1); e=min(.45,ease/d); a=1/(1-e); s=np.where(u<e,a*u*u/(2*e),np.where(u>1-e,1-a*(1-u)**2/(2*e),a*(u-e/2))); return p+(q-p)*s[:,None]
     f.end=t0+d; return f
 def run_in(S,n,p,q,t0,v=None,seed=0,burnt=None,then=None):
-    g=np.random.default_rng(seed); v=v or {'briseur_ecarlate':3.1}.get(n,3.5)*(.95+.15*g.random()); b=Being(n,travel(p,q,t0,v),face(q[0]-p[0],q[1]-p[1]),seed=seed); S.beings.append(b); burn(S,b,burnt); return b
+    g=np.random.default_rng(seed); v=v or {'briseur_ecarlate':3.1}.get(n,3.5)*(.95+.15*g.random()); 
+    for k in range(9):           # looks for a way with nobody on it
+        w=((k+1)//2)*(.55 if k%2 else -.55); d=np.array([q[0]-p[0],q[1]-p[1]],float); d/=np.linalg.norm(d)+1e-6; o=np.array([-d[1],d[0]])*w; b=Being(n,travel(np.array(p[:2],float)+o,np.array(q[:2],float)+o-d*.35*(k//3),t0,v),face(d[0],d[1]),seed=seed)
+        if free(S,b,.9): S.beings.append(b); burn(S,b,burnt); return b
+    return b
 def stand(S,n,x,y,yaw,clip=None,t=-1.5,start=0.,speed=1.,scale=1.,loop=False,seed=None,**k):
     b=Being(n,(x,y),yaw,scale,seed=seed if seed is not None else int(S.g.integers(1e6)))
     if clip: b.do(t,clip,start,speed,loop=loop,**k)
@@ -162,7 +184,7 @@ def charge(S,y0,y1,gap0,tmeet,seed,rows=4,v=4.4):
     armies(S,y0,y1,gap0,gap0,seed=seed,rows=rows,mv=mv)
 def p04(S):
     """The Vale runs. We run with it."""
-    g=S.g; zone(S,(-30,14,-10,40,0,8),300); v=4.6; f=front(6); z=L0(S,f-16,4)
+    g=S.g; clear(S,-46,0,-16,3); zone(S,(-30,14,-10,40,0,8),300); v=4.6; f=front(6); z=L0(S,f-16,4)
     for r in range(4):
         for i in range(13):
             y=-1+i*1.9+(r%2)*.9+g.normal()*.25; n=[['lancier_jade','rempart_jade','gardien_espadon','lancier_jade','rempart_jade','eclaireuse_jade'],['lancier_jade','eclaireuse_jade','rempart_jade'],['lancier_jade','archer_jade'],['lancier_jade','rempart_jade']][r]; n=n[i%len(n)]; x=f-21-r*2.3+g.normal()*.35; vv=v*(.96+.08*g.random()); b=Being(n,lambda T,x=x,y=y,vv=vv:np.stack([x+vv*(np.asarray(T)+.7),y+.12*np.sin(np.asarray(T)*1.3+y)],1),90+g.normal()*4,1.04 if 'gardien' in n else 1.,seed=int(g.integers(1e6))); S.beings.append(b)
@@ -200,7 +222,7 @@ def p06(S):
     for r in range(3):
         for i in range(20):
             for s in (1,-1):
-                y=-2+i*2.3+g.random(); x0=front(y)-s*(6.4+r*2.2+4.4*tm); xe=front(y)-s*(4.4+r*1.8); n=['lancier_jade','rempart_jade'][int(g.integers(2))] if s==1 else ['legionnaire_de_ligne','briseur_ecarlate'][int(g.random()<.25)]; S.beings.append(Being(n,travel((x0-s*3,y),(xe,y),-1.4,4.4,.6),s*90,seed=int(g.integers(1e6))))
+                y=-2+i*2.3+g.random(); x0=front(y)-s*(6.4+r*2.2+4.4*tm); xe=front(y)-s*(4.4+r*1.8); n=['lancier_jade','rempart_jade'][int(g.integers(2))] if s==1 else ['legionnaire_de_ligne','briseur_ecarlate'][int(g.random()<.25)]; add(S,Being(n,travel((x0-s*3,y),(xe,y),-1.4,4.4,.6),s*90,seed=int(g.integers(1e6))))
     S.cam=C([(0,f-.6,-10.6,z+2.9),(.6,f-.3,-9.6,z+2.6),(1.8,f+.4,-8.4,z+2.1),(3.4,f+.8,-7.8,z+1.9)]); S.to=C([(0,f,3,z+1.5),(1.6,f+.1,3,z+1.3),(3.4,f,3,z+1.3)]); S.fov=lambda t:56-6*k01(.4,1.7,t); S.shake=lambda t:.3+1.2*math.exp(-max(0,t-.62)*2.4)*(t>.6)
 def hero_far(S,ys=(16,34),seed=2):
     for y in ys: colossus(S,front(y)+(-1 if y%4 else 1.2),y,seed+int(y))
@@ -221,10 +243,11 @@ def colossus(S,x,y,seed=0,ang=0,t0=-1.):
 def p07(S):
     """Down the line of the fight: every blow has its answer."""
     zone(S,(-16,18,-12,50,0,9),450); f=front(0); z=L0(S,f,0); lane=lambda x,y:abs(x-(front(y)-2.9))<2.5 and y<10.5
-    melee(S,-6,50,seed=11,gap=2.75,skip=lane,kills=.3); colossus(S,front(24)+3,25,4)
-    f1=front(3.5); a,b=duel(S,'gardien_espadon','briseur_ecarlate',f1-.1,2.2,8,71,first=0,dies='b',at=1.55,scale=(1.05,1.)); duel(S,'rempart_jade','legionnaire_de_ligne',f1-5.0,3.6,-160,72); duel(S,'lancier_jade','legionnaire_de_ligne',front(8)-.5,7.4,20,73,first=1); duel(S,'eclaireuse_jade','legionnaire_de_ligne',front(9)-6.2,9.6,150,74,dies='b',at=2.4)
+    colossus(S,front(24)+3,25,4)
+    f1=front(3.5); duel(S,'gardien_espadon','briseur_ecarlate',f1-.1,2.2,8,71,first=0,dies='b',at=1.55,scale=(1.05,1.)); duel(S,'rempart_jade','legionnaire_de_ligne',f1-5.0,3.6,-160,72); duel(S,'lancier_jade','legionnaire_de_ligne',front(8)-.5,7.4,20,73,first=1); duel(S,'eclaireuse_jade','legionnaire_de_ligne',front(9)-6.2,9.6,150,74,dies='b',at=2.4)
+    melee(S,1.5,50,seed=11,gap=2.75,skip=lane,kills=.3)
     for q in range(26): S.dust(-.5+q*.18,f-6+12*S.g.random(),2+26*S.g.random(),6,2,1.5,(.24,.19,.16),up=1.2,life=1.5,a=.17)
-    S.cam=C([(0,f-3.9,-6.6,z+2.3),(2.,f-3.5,-3.4,z+2.15),(4.,front(4)-3.1,0.2,z+2.25)]); S.to=C([(0,f-.6,3.,z+1.4),(2.,f-.9,6.,z+1.4),(4.,front(8)-1.0,10,z+1.6)]); S.fov=lambda t:58.; S.shake=lambda t:.30; lens(S,f-4,-4,z+4,700,(1.,.8,.62))
+    S.cam=C([(0,f-3.9,-6.6,z+2.3),(2.,f-3.5,-3.4,z+2.15),(4.,front(4)-3.7,-.8,z+2.25)]); S.to=C([(0,f-.6,3.,z+1.4),(2.,f-.9,6.,z+1.4),(4.,front(8)-1.0,10,z+1.6)]); S.fov=lambda t:58.; S.shake=lambda t:.30; lens(S,f-4,-4,z+4,700,(1.,.8,.62))
 def p08(S):
     """The archers and the prisms: a sky of jade."""
     import magie as X
@@ -235,7 +258,7 @@ def p08(S):
             if n=='archer_jade': b.do(tr-SHOT,'archerie',0,1.,fade=.3); A.append((tr,(x+.7,y,z+1.45+(L0(S,x,y)-z)),(front(y)+8+9*g.random(),y+g.normal()*4,0),30+3*g.random(),3.4+g.random()*1.4)); 
             else: b.do(tr-1.1,'eclats',0,1.,fade=.3)
             S.beings.append(b)
-    for q in range(46): x,y=front(4)-14-9*g.random(),-10+44*g.random(); A.append((1.0+.5*g.random(),(x,y,z+1.6),(front(y)+7+11*g.random(),y+g.normal()*4,0),31+3*g.random(),4.+2*g.random()))
+    for q in range(46): x,y=front(4)-26-8*g.random(),-2+38*g.random(); A.append((1.0+.5*g.random(),(x,y,z+1.6),(front(y)+7+11*g.random(),y+g.normal()*4,0),31+3*g.random(),4.+2*g.random()))
     A=[(t,a,(b[0],b[1],L0(S,b[0],b[1])-.1),v,h) for t,a,b,v,h in A]; X.arrows(S,A); melee(S,-4,40,seed=23,rows=(0,2.6),gap=3.,reserve=0.)
     for i in range(44): y=-6+42*g.random(); x=front(y)+6.5+10*g.random(); run_in(S,'legionnaire_de_ligne' if g.random()<.75 else 'briseur_ecarlate',(x,y),(front(y)+4.6+1.2*g.random(),y),-1.5+2.4*g.random(),seed=i)
     for t,x,y in ((2.0,9,6),(2.15,12,16),(2.35,8,24),(2.5,13,9)):
@@ -269,7 +292,7 @@ def p10(S):
     import scene
     d=np.array(scene.SKY['sun_dir'],float); d/=np.linalg.norm(d)
     for k,(t0,dx,h,v) in enumerate(((2.45,1.,30,40),(2.75,-12,38,38),(3.0,14,36,42))): b=drake(S,[(t0+q,f+dx+d[0]/d[2]*h,y0-v*q+d[1]/d[2]*h,h+z+2*math.sin(q*2+k)) for q in np.linspace(-3,2.5,7)],1.25,seed_=k) if False else drake(S,[(t0+q,f+dx+d[0]/d[2]*h,y0-v*q+d[1]/d[2]*h,h+z+2*math.sin(q*2+k)) for q in np.linspace(-3,2.5,7)],1.25); b.always=True
-    S.dark=lambda t:1-.45*k01(2.3,2.6,t)*(1-k01(2.8,3.2,t)); S.cam=C([(0,f-3.4,-3.4,z+1.5),(1.4,f-1.4,-3.6,z+1.4),(2.4,f+.2,-3.4,z+1.2),(3.6,f+.6,-3.5,z+1.1)]); S.to=C([(0,f+.2,y0,z+1.5),(1.4,f+.8,y0,z+1.5),(2.3,f+1.6,y0+1,z+1.8),(3.,f+1.8,y0+3,z+4.6),(3.6,f+1.8,y0+4,z+6.6)]); S.fov=lambda t:62.; S.shake=lambda t:.25+.7*math.exp(-abs(t-1.7)*6)
+    S.dark=lambda t:1-.45*k01(2.3,2.6,t)*(1-k01(2.8,3.2,t)); S.cam=C([(0,f-3.4,-3.4,z+1.5),(1.4,f-1.4,-3.6,z+1.4),(2.4,f+.2,-3.4,z+1.2),(3.6,f+.6,-3.5,z+1.1)]); S.to=C([(0,f+.2,y0,z+1.5),(1.4,f+.8,y0,z+1.5),(2.3,f+1.6,y0+1,z+1.8),(3.,f+2.6,y0+3,z+5.4),(3.6,f+3.6,y0+4,z+9.4)]); S.fov=lambda t:62.; S.shake=lambda t:.25+.7*math.exp(-abs(t-1.7)*6)
 # ============================================================================ III. wings
 def fire_path(t0,t1,y0,y1,x=lambda y:front(y)-3.4,r=5.2,n=120): return [(t0+(t1-t0)*q,x(y0+(y1-y0)*q),y0+(y1-y0)*q,r) for q in np.linspace(0,1,n)]
 def after_fire(S,y0=66,y1=-3.5): return S.scorch(fire_path(0,1,y0,y1),2.2,before=True)
@@ -304,13 +327,13 @@ def p12(S):
     melee(S,14,96,seed=21,rows=(1.6,4.2),gap=4.2,reserve=.6,burnt=bn,kills=.2)
     for i in range(14): y=30+i*4.4; run_in(S,['archer_jade','lancier_jade','rempart_jade'][i%3],(front(y)-6-3*(i%2),y),(front(y)-24,y+6),-.6+.1*i,4.2,seed=i,burnt=bn)
     v=(g0(1.5)-g0(1.4))/.1; at=lambda t:g0(t) if t0<=t<=t1 else g0(np.clip(t,t0,t1))+v*(t-np.clip(t,t0,t1)); K=[]
-    for t in np.linspace(-.9,3.9,11): x,y=at(t); K.append((t,x+8.5+1.4*math.sin(t*1.3)+9*k01(2.4,3.5,t),y-12,base+13.5+1.6*math.sin(t*1.9+1)+12*k01(2.3,3.5,t)))
+    for t in np.linspace(-.9,3.9,11): x,y=at(t); K.append((t,x+8.5+1.4*math.sin(t*1.3)+2.5*k01(2.4,3.5,t),y-12,base+13.5+1.6*math.sin(t*1.9+1)+9*k01(2.3,3.5,t)))
     d=drake(S,K,1.3,glide=lambda t:.85*k01(.2,.6,t)*(1-k01(1.35,1.6,t))+.5*k01(2.05,2.3,t)*(1-k01(2.4,2.6,t)),rate=1.1); spit(S,d,lambda t:np.array([*g0(t),L0(S,*g0(t))+.3]),t0,t1,rate=1300,speed=60,size=(.4,3.2),life=.6)
     S.blaze(s2,S.T,.9,hold=3.); S.blaze(scar,S.T,.38,hold=60,box=(-30,20,8,66),flame=.9); fires(S,[(front(y)-3.4,y) for y in (12,24,36,48,60)])
     for q in np.linspace(.05,1,7): tt=t0+(t1-t0)*q; x,y=g0(tt); h=L0(S,x,y); S.lamp(lambda t,x=x,y=y,h=h:np.array([x,y,h+1.8]),lambda t,tt=tt,q=q:0. if t<tt else 5200*(1+.28*wob(t,q*40,7))*k01(0,.12,t-tt))
     for q in np.linspace(0,1,30): tt=t0+(t1-t0)*q; x,y=g0(tt); S.dust(tt,x,y,10,8,3.,(.13,.10,.085),up=6,life=1.6,a=.4)
     for k,(dx,dy,h,dt) in enumerate(((30,14,20,0),(44,-22,30,.3),(12,48,27,.1))): drake(S,[(t,front(20)+dx+3*math.sin(t+k),20+dy+30*(t-dt),base+h+1.5*math.sin(t*1.7+k)) for t in (-1.2,.5,2,3.6,4.4)],1.2)
-    F=path_of(K); S.cam=lambda t:np.array([F(min(t,2.4))[0]+22.-1.6*t,F(t*.97)[1]+15.-3.6*t,base+13.5+2.0*t+.35*wob(t,2)]); S.to=lambda t:np.array([F(t)[0]-3.5,F(t)[1]+3.5,base+12.4+5.5*k01(1.9,3.0,t)]); S.fov=lambda t:63.; S.shake=lambda t:.18
+    F=path_of(K); S.cam=lambda t:np.array([F(min(t,2.4))[0]+22.-1.6*t,F(t*.97)[1]+15.-3.6*t,base+13.5+2.0*t+.35*wob(t,2)]); S.to=lambda t:np.array([F(t)[0]-3.5,F(t)[1]+3.5-1.5*k01(2.,3.,t),(base+12.4)*(1-k01(2.,2.8,t))+(F(t)[2]-.8)*k01(2.,2.8,t)]); S.fov=lambda t:63.; S.shake=lambda t:.18
 def lock(S,th,where,k=1,seed=0,scale=1.,fall=(7.,9.,-3.),spin=150.,fromd=(8.,-58.,6.),fromj=(-44.,-34.,-20.)):
     """Jade against scarlet: the claws close, and they fall together, turning around each other, belly to belly."""
     w=np.array(where,float); R=3.7*scale; ph0=math.radians(200 if k>0 else -20); ce=lambda u:w+np.stack([fall[0]*k*u,fall[1]*u*np.exp(-.25*u),fall[2]*u-3.9*u*u*(u>0)],-1); ph=lambda u:ph0+math.radians(spin)*k*(u+.35*u*u)
@@ -318,7 +341,7 @@ def lock(S,th,where,k=1,seed=0,scale=1.,fall=(7.,9.,-3.),spin=150.,fromd=(8.,-58
         c=C([(th-3.2,*(w+np.array([fr[0]*k,fr[1],fr[2]])*1.45)),(th-1.9,*(w+np.array([fr[0]*k,fr[1],fr[2]])*.80)),(th-.85,*(w+np.array([fr[0]*k,fr[1],fr[2]])*.33)),(th-.12,*(w+np.array([math.cos(ph0)*sign*R*1.3,math.sin(ph0)*sign*R*1.3,-.6*sign]))),(th+.25,*(w+np.array([math.cos(ph(.25))*sign*R,math.sin(ph(.25))*sign*R,-.9])))])
         def f(T):
             T=np.asarray(T,float); u=T-th; a=c(np.minimum(T,th+.25)); up=np.maximum(u,0); b=ce(up)+np.stack([np.cos(ph(up))*sign*R,np.sin(ph(up))*sign*R,.8*sign*np.sin(ph(up)*.7)],-1); m=M.sm(-.10,.25,u)[:,None]; return M.gauss(a*(1-m)+b*m,3.5)
-        def ori(t): u=max(0,t-th); h=math.degrees(ph(u))+(180 if sign>0 else 0); return h,52-10*u,18*sign*math.sin(u*2.4)+35*k*sign*M.sm(.6,1.8,u),k01(-.42,.06,t-th)
+        def ori(t): u=max(0,t-th); h=math.degrees(ph(u))+(180 if sign>0 else 0); return h,52-10*u,18*sign*math.sin(u*2.4)+35*k*sign*M.sm(.6,1.8,u),float(M.ss(-.85,.12,t-th))
         return f,ori
     a,oa=mk(1,fromd); b,ob=mk(-1,fromj); d=drake(S,a,1.22*scale,rate=lambda t:1.+.9*k01(-.5,.1,t-th)); d.ori=oa; j=jade(S,b,1.18*scale,rate=lambda t:1.05+.75*k01(-.7,.1,t-th)); j.ori=ob; d.always=j.always=True; d.phase=.1+seed*.3; j.phase=.6+seed*.2
     jaw(j,lambda t:k01(-.5,-.15,t-th)*(1-.75*k01(.02,.14,t-th))); jaw(d,lambda t:k01(-.05,.18,t-th)*(1-.4*k01(.9,1.3,t-th)))
@@ -351,7 +374,7 @@ def p14(S):
 def CAM14(t,jp): q=C([(-.2,17.,5.,2.),(.8,18.5,3.,2.6),(1.6,17.5,-7,4.5),(2.4,2.,-23.,8.),(3.6,-8,-33,11.)])(np.array([t]))[0]; return jp(t*.97)+q
 def p15(S):
     """Varkhun. The sky goes dark, it falls on them, and the ground rises."""
-    L=S.L; scar=after_fire(S); y0=28.; x0=front(y0)-1; base=float(L.z(-8,24)); TI=1.75
+    L=S.L; scar=after_fire(S); y0=28.; x0=front(y0)-1; base=float(L.z(-8,24)); TI=1.75; S.smoke=.4
     ring=[(TI+.02+q*.32,x0+math.cos(a)*q*13,y0+math.sin(a)*q*13,2.6+2*(1-q)) for q in np.linspace(0,1,14) for a in np.linspace(0,6.283,int(6+34*q),endpoint=False)]; s2=S.scorch(ring,1.7,tree=False); bn=Burnt(s2,(x0,y0)); S.blaze(scar,S.T,.34,hold=60,box=(-30,20,44,66)); S.blaze(scar,S.T,.10,hold=60,box=(-30,20,8,44),flame=.5); q=(s2[1]>y0+3); S.blaze(tuple(v[q] for v in s2),S.T,.14,hold=60,flame=.7); zone(S,(-30,30,-20,60,0,26),900); fires(S,[(front(y)-3.4,y) for y in (0,48,62)],2600)
     melee(S,-3,58,seed=44,gap=3.2,reserve=.8,burnt=bn,skip=lambda x,y:math.hypot(x-x0,y-y0)<4.5 or (abs(x-(x0-7))<2.6 and y<2))
     lock(S,-.6,(-24,54,base+36),1,3) if False else None
@@ -420,14 +443,14 @@ def p17(S):
 def p18(S):
     """Out of the smoke: Korvath, the right arm."""
     y0=26.; f=front(y0); flat(S,f-14,f+14,2,34); keep=lambda x,y:abs(x-f)<6.5 and -8<y<34; ruin(S,keep,3); zone(S,(-18,18,-6,44,0,10),700); v=1.51*1.4/1.8*1.15; k=Being('korvath',lambda T:np.stack([np.full(len(T),f),y0-v*(np.asarray(T)+.7)],1),0,1.4,seed=3); k.hide='eclat|onde|aur|traine'; k.phase=.3; S.beings.append(k); steps(S,k,1.3); g=S.g
-    n=460; T=-3+g.random(n)*(S.T+2.); x=f+(g.random(n)-.5)*24; y=y0-3.2+g.random(n)*7+0*T; d=np.abs(x-f); S.sim.add(n,t0=T,life=2.2+1.4*g.random(n),x=x,y=y,z=g.random(n)*1.6+L0(S,f,y0),vx=(x-f)*.10+g.normal(size=n)*.4,vy=-.5*g.random(n),vz=.8+1.6*g.random(n),drag=.5,rise=.7,s0=1.6,s1=3.6+2*g.random(n),a=.30,kind=1,r=.10,g=.066,b=.055)
+    n=460; T=-3+g.random(n)*(S.T+2.); x=f+(g.random(n)-.5)*24; y=y0-3.2+g.random(n)*7+0*T; d=np.abs(x-f); S.sim.add(n,t0=T,life=2.2+1.4*g.random(n),x=x,y=y,z=g.random(n)*1.6+L0(S,f,y0),vx=(x-f)*.10+g.normal(size=n)*.4,vy=-.5*g.random(n),vz=.8+1.6*g.random(n),drag=.5,rise=.7,s0=1.6,s1=3.6+2*g.random(n),a=.25,kind=1,r=.085,g=.060,b=.052)
     for i,(x,y,n_) in enumerate(((-3.9,14.4,'lancier_jade'),(-2.3,13.6,'rempart_jade'),(2.4,13.8,'rempart_jade'),(4.2,14.8,'lancier_jade'),(-5.9,16.,'archer_jade'),(6.1,16.2,'eclaireuse_jade'))): back(S,n_,(f+x,y),(f+x*1.12,y-4.2),.15+.12*i,1.25,face(-x*.06,1),seed=i)
     S.lamp(lambda t:np.array([f,y0+5,L0(S,f,y0)+5.]),lambda t:17000*(1+.15*wob(t,2,6)),(1.,.34,.10),3.); z=L0(S,f,9); S.cam=C([(0,f-1.2,5.6,z+1.9),(3.8,f-.4,4.2,z+1.5)]); S.to=C([(0,f,y0,z+3.6),(3.8,f,y0-4,z+4.0)]); S.fov=lambda t:47-3*k01(0,3.8,t); S.shake=tremor(S,.10,1.1)
 def p19(S):
     """The golem stands in his way. Once."""
     y0=16.; f=front(y0); TI=1.74; flat(S,f-16,f+14,-4,28); keep=lambda x,y:abs(x-f)<13 and y<24; ruin(S,keep,4); zone(S,(-18,18,-6,44,0,10),600); G_=Being('golem_de_selenite',None,90,1.3,seed=3); K=Being('korvath',None,-90,1.4,seed=2); K.hide='eclat|onde|aur|traine'; K.always=G_.always=True
     kx=C([(-2,4.6),(0,3.9),(.8,3.3),(TI,2.9),(6,2.9)]); gx=C([(-2,-9.),(0,-5.2),(.7,-2.9),(1.2,-1.5),(TI,-1.2),(5,-1.2)]); K.path=lambda T:np.stack([f+kx(T)[:,0],np.full(len(T),y0)],1); G_.path=lambda T:np.stack([f+gx(T)[:,0],np.full(len(T),y0)],1); K.do(-.25,'seisme',2.66-TI-.25,1.,4.35-2.66+TI+.25,fade=.35,out=.6); G_.do(.95,'soulever',.35,1.1,1.2,fade=.25); G_.blast(TI+.01,(-6.5,-.4),1.6,95,6); S.beings+=[G_,K]
-    ring=[(TI+.01+q*.42,f+.4+math.cos(a)*q*(15 if math.cos(a)<0 else 7),y0+math.sin(a)*q*9,1.7) for q in np.linspace(.05,1,13) for a in np.linspace(0,6.283,int(5+26*q),endpoint=False) if math.sin(a)*q*9>-3.2]; s2=S.scorch(ring,1.5); bn=Burnt(s2,(f+1,y0)); S.blaze(tuple(q[s2[1]>y0+1.5] for q in s2),S.T,.30,hold=2.5,flame=.8); g=S.g
+    ring=[(TI+.01+q*.42,f+.4+math.cos(a)*q*(15 if math.cos(a)<0 else 7),y0+math.sin(a)*q*9,1.7) for q in np.linspace(.05,1,13) for a in np.linspace(0,6.283,int(5+26*q),endpoint=False) if math.sin(a)*q*9>-3.2]; s2=S.scorch(ring,1.15); bn=Burnt(s2,(f+1,y0)); S.blaze(tuple(q[s2[1]>y0+1.5] for q in s2),S.T,.30,hold=2.5,flame=.8); g=S.g
     for i in range(17): a=math.radians(110+140*g.random()); r=6+7.*g.random(); x,y=f+math.cos(a)*r,y0+math.sin(a)*r*.8; b=back(S,['rempart_jade','lancier_jade','archer_jade','lancier_jade'][i%4],(x+1.4,y),(x-1.4,y),-.4+.5*g.random(),1.3,face(f+3-x,y0-y),seed=i); burn(S,b,bn,1.15)
     for i in range(12): y=y0-9+18*g.random(); stand(S,'legionnaire_de_ligne' if i%3 else 'briseur_ecarlate',f+9+5*g.random(),y,-90+g.normal()*8)
     n=240; an=g.random(n)*6.28; sp=6+18*g.random(n); z0=L0(S,f,y0); S.sim.add(n,t0=TI+g.random(n)*.05,life=.6+1.2*g.random(n),x=f+.4,y=y0,z=z0+.4,vx=np.cos(an)*sp,vy=np.sin(an)*sp,vz=4+12*g.random(n),drag=1.,rise=-5.,s0=.055,s1=.02,a=1.,kind=2,r=11.,g=3.2,b=.5,ground=z0); S.dust(TI,f,y0,90,26,3.2,(.13,.10,.085),up=4,life=1.1,a=.32,ring=2); flash(S,TI,f+.4,y0,z0+1,30,3.4)
@@ -448,7 +471,7 @@ def p20(S):
     for i in range(20): x=f-11+20*g.random(); y=6.5+7*g.random(); b=stand(S,['archer_jade','lancier_jade','rempart_jade','archer_jade','prismiste_jade'][i%5],x,y,face(f-x,y0-y)); gaze(b,lambda t:np.array([f,y0,zy(np.array([t]))[0,0]+3]),lambda t:.85*k01(.3,1.1,t),48); b.do(1.1+.3*g.random(),'archerie',.95,1.,1.6) if b.name=='archer_jade' else None
     R=lambda T,p,q:np.stack([np.stack([f+math.cos(p)*0+np.cos(T*q+p+k*2*math.pi/26)*(2.5+.25*np.sin(T+p)),y0+np.sin(T*q+p+k*2*math.pi/26)*(2.5+.25*np.sin(T+p)),zy(T)[:,0]+2.7+.9*np.sin(T*q+p*2+k*2*math.pi/26)*(1 if p<1 else -1)],1) for k in range(26)],1)
     X.chains(S,[(lambda T,p=p,q=q:R(np.asarray(T),p,q),lambda T:np.ones(len(T))*2,lambda T:.95*np.ones(len(T))) for p,q in ((0.,.7),(1.6,-.55))],size=.24,strength=4.)
-    S.lamp(lambda t:np.array([f-1.5,y0-5,zy(np.array([t]))[0,0]+3.5]),lambda t:1100*k01(0,1.,t),(1.,.62,.45),1.5); S.lamp(lambda t:np.array([f,y0+3,zy(np.array([t]))[0,0]+5]),lambda t:6000,(1.,.16,.06),2.); S.dark=lambda t:1-.42*k01(0,1.,t); z1=L0(S,f,2); S.cam=C([(0,f-5.,-1.2,z1+2.6),(2.4,f-3.6,.6,z1+3.6),(4.4,f-2.2,2.6,z1+4.6)]); S.to=C([(0,f,y0,z+21.),(1.4,f,y0,z+13.5),(2.6,f,y0,z+HOV+3.),(4.4,f,y0,z+HOV+3.3)]); S.fov=lambda t:52-16*k01(1.4,4.2,t); S.shake=lambda t:.05
+    S.lamp(lambda t:np.array([f-1.5,y0-5,zy(np.array([t]))[0,0]+3.5]),lambda t:1100*k01(0,1.,t),(1.,.62,.45),1.5); S.lamp(lambda t:np.array([f,y0+3,zy(np.array([t]))[0,0]+5]),lambda t:6000,(1.,.16,.06),2.); S.dark=lambda t:1-.42*k01(0,1.,t); z1=L0(S,f,2); S.cam=C([(0,f-5.,-1.2,z1+2.6),(2.4,f-3.6,.6,z1+3.6),(4.4,f-2.2,2.6,z1+4.6)]); S.to=C([(0,f,y0,z+21.),(1.4,f,y0,z+13.5),(2.6,f,y0,z+HOV+3.8),(4.4,f,y0,z+HOV+4.1)]); S.fov=lambda t:52-14*k01(1.4,4.2,t); S.shake=lambda t:.05
 def dangle(t0,t1,seed,amp=1.):
     """Lifted off its feet: arms and legs that search for a hold."""
     a=np.random.default_rng(seed).random(12)*6.28
@@ -469,8 +492,8 @@ def p21(S):
         L.append((pts,lambda T,tb=tb,th=th:M.sm(tb-.05,th,T)*1.1,lambda T,th=th:1-M.sm(th+2.1,th+2.5,T)))
         S.lamp(lambda t,b=b:b.Pw[int(np.clip((t-b.Tw[0])*60,0,len(b.Tw)-1)),b.sk.roles['chest']]+np.array([0,-1.2,.3]),lambda t,th=th:260*k01(th-.05,th+.1,t)*(1-k01(th+2.1,th+2.4,t)),(1.,.14,.06),.6); tt=th+2.32; S.dust(tt,f+x*.9,y+1.2,26,7,1.9,(.17,.12,.10),up=2.4,life=1.2,a=.34); sparks(S,tt,f+x*.9,y+1.2,q0+.4,26,5.,(10.,2.6,.5)); sparks(S,th,f+x,y,q0+1.4,20,4.,(12.,2.,.6))
     X.chains(S,L,size=.20,strength=5.)
-    for i in range(16): x=f-11+22*g.random(); y=1.5+5*g.random(); back(S,['lancier_jade','archer_jade','rempart_jade'][i%3],(x,y),(x-.6,y-4.5),1.0+.6*g.random(),2.,face(f-x,y0-y),seed=i)
-    S.lamp(lambda t:np.array([f-1.5,y0-5,z+HOV+3.5]),lambda t:900,(1.,.62,.45),1.5); S.dark=lambda t:.62; z1=L0(S,f,-2); S.cam=C([(0,f-6.2,-2.6,z1+1.7),(1.6,f-5.0,-2.2,z1+1.6),(3.8,f-3.2,-2.8,z1+1.5)]); S.to=C([(0,f-.2,y0,z+HOV+.4),(1.2,f-.4,y0-6,z+HOV-.6),(2.4,f-.2,y0-8,z+6.),(3.2,f,12,z+3.4),(3.8,f,12,z+3.)]); S.fov=lambda t:60.; S.shake=lambda t:.12+.9*k01(3.,3.2,t)*math.exp(-max(0,t-3.2)*2.5)
+    for i in range(16): x=f-11+22*g.random(); y=1.5+5*g.random(); back(S,['lancier_jade','archer_jade','rempart_jade'][i%3],(x,y),(x-.4,y-2.2),1.0+.6*g.random(),1.5,face(f-x,y0-y),seed=i)
+    S.lamp(lambda t:np.array([f-1.5,y0-5,z+HOV+3.5]),lambda t:480,(1.,.62,.45),1.5); S.dark=lambda t:.62; z1=L0(S,f,-2); S.cam=C([(0,f-6.2,-2.6,z1+1.7),(1.6,f-5.0,-2.2,z1+1.6),(3.8,f-3.2,-2.8,z1+1.5)]); S.to=C([(0,f-.2,y0,z+HOV+.4),(1.2,f-.4,y0-6,z+HOV-.6),(2.4,f-.2,y0-8,z+6.),(3.2,f,12,z+3.4),(3.8,f,12,z+3.)]); S.fov=lambda t:60.; S.shake=lambda t:.12+.9*k01(3.,3.2,t)*math.exp(-max(0,t-3.2)*2.5)
 def p22(S):
     """The sky burns at her word."""
     import magie as X
@@ -506,7 +529,7 @@ def p24(S):
     S.clock=lambda t:t if t<TI-.12 else TI-.12+(t-TI+.12)*.17 if t<TI+1.15 else TI-.12+1.27*.17+((t-TI-1.15)-(1-math.exp(-(t-TI-1.15)*2.2))/2.2*.83); S.Tw=S.clock(S.T)+.05
     for i,(a,n) in enumerate(((180,'gardien_espadon'),(150,'gardien_gantelets'),(212,'gardien_espadon'),(236,'gardien_gantelets'),(122,'gardien_espadon'),(262,'gardien_espadon'),(95,'gardien_gantelets'),(196,'lancier_jade'),(166,'rempart_jade'),(248,'lancier_jade'))):
         d=np.array([math.cos(math.radians(a)),math.sin(math.radians(a))]); r1=2.9+.35*(i%3)+(1.6 if i>6 else 0); r0=r1+7.6+.8*(i%2); tt=TI+.012*((a-95)%180)/18; b=Being(n,travel((f+d[0]*r0,y0+d[1]*r0),(f+d[0]*(r1-.5),y0+d[1]*(r1-.5)),TI-7.4/5.2-.12,5.2,.3),face(-d[0],-d[1]),1.08 if i<7 else 1.,seed=i); q=ATT[n][0]; b.do(TI-q[2]*.7,q[0],q[1]-q[2],1.,q[2]+q[3],fade=.2) if n!='gardien_gantelets' else b.do(TI-.62,'bond',.1,1.,1.4,fade=.15); b.blast(tt,d*(8.5+3*g.random())+np.array([-d[1],d[0]])*2.5,5.6+2.6*g.random(),(1 if i%2 else -1)*(210+130*g.random()),i+20); S.beings.append(b); S.hits.append((tt,f+d[0]*r1,y0+d[1]*r1,1.6)); sparks(S,tt,f+d[0]*r1,y0+d[1]*r1,z+1.6,40,6.,(13.,2.4,1.))
-    X.sweep(S,f,y0,z+1.75,TI-.05,60,330,r0=3.0,r1=15,grow=.5,dur=.10,life=.55); path=[(TI+.04+q*.30,f+math.cos(a)*(3+q*11),y0+math.sin(a)*(3+q*11),1.1) for q in np.linspace(0,1,10) for a in np.radians(np.linspace(75,325,int(12+34*q)))]; s2=S.scorch(path,.7,tree=False); S.blaze(tuple(q[s2[1]>y0+1] for q in s2),S.Tw,.30,hold=2.); S.dust(TI,f,y0,80,24,2.6,(.15,.10,.09),up=1.5,life=.9,a=.28,ring=3)
+    X.sweep(S,f,y0,z+1.75,TI-.05,60,330,r0=3.0,r1=11.5,grow=.5,dur=.10,life=.40); path=[(TI+.04+q*.30,f+math.cos(a)*(3+q*11),y0+math.sin(a)*(3+q*11),1.1) for q in np.linspace(0,1,10) for a in np.radians(np.linspace(75,325,int(12+34*q)))]; s2=S.scorch(path,.7,tree=False); S.blaze(tuple(q[s2[1]>y0+1] for q in s2),S.Tw,.30,hold=2.); S.dust(TI,f,y0,80,24,2.6,(.15,.10,.09),up=1.5,life=.9,a=.28,ring=3)
     S.lamp(lambda t:np.array([f-3,y0-3,z+2.]),lambda t:0. if t<TI-.05 else 24000*math.exp(-(t-TI+.05)*6)+1500,(1.,.12,.05),2.); lens(S,f-2,1.,z+4,700)
     for i in range(12): stand(S,'legionnaire_de_ligne' if i%3 else 'briseur_ecarlate',f+9+4*g.random(),y0-7+14*g.random(),-90+g.normal()*8)
     z1=L0(S,f,-2); S.cam=C([(0,f-4.6,-5.4,z1+1.9),(TI,f-2.8,-3.6,z1+1.45),(TI+1.2,f-.6,-3.6,z1+1.3),(4.8,f+.4,-3.0,z1+1.5)]); S.to=C([(0,f-1.6,y0,z+2.4),(TI,f-.6,y0,z+2.5),(TI+1.2,f-.4,y0,z+2.9),(4.8,f,y0,z+2.9)]); S.fov=lambda t:60-6*k01(0,TI,t); S.shake=lambda t:.12+(1.5*math.exp(-(t-TI)*2.2) if t>=TI else 0)
@@ -524,7 +547,7 @@ def lean(s_,k):
 def p26(S):
     """The horn of the retreat. Nobody is left behind who can still walk."""
     f=front(6); keep=lambda x,y:x<f-9; ruin(S,keep,11,.42,18,(-8,24,-16,60)); zone(S,(-36,10,-10,40,0,10),600); clear(S,-40,-12,-14,14); clear(S,-44,0,-9,3.,0); g=S.g; v=2.7; X0=f-10; 
-    for i in range(26): x=X0+3+13*g.random()-(i%3); y=3+20*g.random(); vv=v*(.95+.35*g.random()); n=['lancier_jade','archer_jade','rempart_jade','eclaireuse_jade','prismiste_jade','archer_jade'][i%6]; b=Being(n,lambda T,x=x,y=y,vv=vv:np.stack([x-vv*(np.asarray(T)+.7),y-.25*(np.asarray(T))],1),-90+g.normal()*7,seed=i); S.beings.append(b)
+    for i in range(26): x=X0+3+13*g.random()-(i%3); y=3+20*g.random(); vv=v*(.95+.35*g.random()); n=['lancier_jade','archer_jade','rempart_jade','eclaireuse_jade','prismiste_jade','archer_jade'][i%6]; b=Being(n,lambda T,x=x,y=y,vv=vv:np.stack([x-vv*(np.asarray(T)+.7),np.full(len(T),y)],1),-90+g.normal()*7,seed=i); add(S,b)
     for k,(x,y) in enumerate(((X0+4.6,1.4),(X0+8.4,4.6),(X0+12.,2.2))):    # one carries the other
         for q,(n,dy,l,kk) in enumerate((('lancier_jade',0.,-7,12),('rempart_jade' if k%2 else 'archer_jade',.74,13,22))): b=Being(n,lambda T,x=x,y=y,dy=dy,q=q:np.stack([x-1.95*(np.asarray(T)+.7)+(.06*np.sin(np.asarray(T)*6.5) if q else 0),np.full(len(T),y+dy)],1),-90,seed=k*2,guard=None); b.phase=.3*k; b.edits.append(lean(l,kk)); S.beings.append(b)
     S.beings.append(Being('cavalier_jade',lambda T:np.stack([X0+13-3.*(np.asarray(T)+.7),np.full(len(T),9.)],1),-90,seed=5)); s_=Being('soigneuse',lambda T:np.stack([X0+6.4-2.0*(np.asarray(T)+.7),np.full(len(T),3.0)],1),-90,seed=5); S.beings.append(s_)
@@ -540,11 +563,11 @@ def p27(S):
         for t in (.62+.09*(i%4),1.55+.07*i): q=ATT[b.name][0]; b.do(t-q[2],q[0],q[1]-q[2],1.,q[2]+q[3]); S.hits.append((t,f+.7,y0-4.1+i*1.3,1.4))
     n=60
     for t in np.arange(-.2,S.T,.12): S.sim.add(4,t0=t,life=1.,x=f+.5,y=y0-4.5+9*g.random(4),z=z+.4+1.8*g.random(4),vx=-.6,vy=0,vz=.7,drag=.8,rise=.4,s0=.04,s1=.02,a=1.,kind=2,r=.7,g=5.,b=3.4)
-    lens(S,f-5,2,z+4,700,(.8,.95,1.)); S.lamp(lambda t:np.array([f+7,y0,z+4]),lambda t:9000*(1+.2*wob(t,1,6)),(1.,.36,.10),2.); S.cam=C([(0,f-5.0,y0-6.6,z+1.8),(3.4,f-6.4,y0-5.4,z+1.7)]); S.to=C([(0,f+1.2,y0+.6,z+1.4),(3.4,f-.2,y0+.9,z+1.5)]); S.fov=lambda t:56.; S.shake=lambda t:.18+sum(.6*math.exp(-(t-q)*6) for q in(.65,1.6) if t>=q)
+    lens(S,f-5,2,z+4,700,(.8,.95,1.)); S.lamp(lambda t:np.array([f+7,y0,z+4]),lambda t:9000*(1+.2*wob(t,1,6)),(1.,.36,.10),2.); S.cam=C([(0,f-1.2,y0-9.4,z+1.7),(3.4,f-3.6,y0-8.9,z+1.7)]); S.to=C([(0,f+.7,y0,z+1.5),(3.4,f-.8,y0,z+1.5)]); S.fov=lambda t:56.; S.shake=lambda t:.18+sum(.6*math.exp(-(t-q)*6) for q in(.65,1.6) if t>=q)
 def p28(S):
     """The Vale is not dead: it goes back under its trees. Behind, four shadows before the blaze."""
     y0=16.; f=front(y0); keep=lambda x,y:x<f-7 or math.hypot(x-f-2,y-y0)<4.; S.smoke=.16; ruin(S,keep,13,.55,34,(-6,34,-24,64)); zone(S,(-40,30,-14,50,0,18),1100); g=S.g; z=L0(S,f,y0); cx=f-31; clear(S,cx-16,f-9,y0-13,y0+12); flat(S,f-16,f+14,y0-12,y0+12)
-    K=Being('korvath',(f-1,y0-5.2),-96,1.4,seed=2); K.hide='eclat|onde|aur|traine'; Y=Being('ysmera',lambda T:np.stack([np.full(len(T),f+1.),np.full(len(T),y0+6.2),z+3.4+.3*np.sin(np.asarray(T)*1.4)],1),-88,1.35,seed=1); Y.do(-3,'vol',0,.9,loop=True,hold=True,free=True,fade=.01); C_=Being('chef_des_legions',C([(-2,f+3.,y0),(0,f+1.,y0),(2.6,f-2.4,y0),(9,f-2.6,y0)]),-90,1.4,seed=2); S.beings+=[K,Y,C_]
+    K=Being('korvath',(f-1,y0-5.2),-96,1.4,seed=2); K.hide='eclat|onde|aur|traine'; Y=Being('ysmera',lambda T:np.stack([np.full(len(T),f+1.),np.full(len(T),y0+6.2),z+2.2+.3*np.sin(np.asarray(T)*1.4)],1),-88,1.35,seed=1); Y.do(-3,'vol',0,.9,loop=True,hold=True,free=True,fade=.01); C_=Being('chef_des_legions',C([(-2,f+3.,y0),(0,f+1.,y0),(2.6,f-2.4,y0),(9,f-2.6,y0)]),-90,1.4,seed=2); S.beings+=[K,Y,C_]
     vx,vy=f+17,y0+.5; [S.L.jade(int(cx+a),int(y0+b),H) for a,b,H in ((2,9,15),(0,-10,17),(-5,12,12),(-6,-13,13))]; v=Flier('varkhun',lambda T:np.tile([vx,vy,float(S.L.z(vx-4,vy))-1+112*1.08/16],(len(T),1)).astype(float),1.08,glide=lambda t:1.,heave=0.); v.do(-3,'idle',0,1.,loop=True,hold=True,fade=.01); v.do(2.5,'roar',.05,.85,fade=.6,out=.7); v.ori=lambda t:(180,0,0,1.); v.ground=lambda t:1.; v.always=True; S.beings.append(v)
     for k in range(4): drake(S,[(t,f+22+math.cos(k*1.6+t*.42)*(26+4*k),y0+6+math.sin(k*1.6+t*.42)*(30+3*k),z+28+5*k+3*math.sin(t+k)) for t in np.linspace(-1.5,9,12)],1.25)
     for r in range(3):
@@ -553,8 +576,8 @@ def p28(S):
             y=y0-20+i*2.8+g.normal()*.3; x=f+6+r*2.4+g.normal()*.3
             if abs(y-y0)>1.8: stand(S,'briseur_ecarlate' if (i+r)%4==1 else 'legionnaire_de_ligne',x,y,-90+g.normal()*5)
     for i in range(30):
-        x=cx+5+17*g.random(); y=y0-8+15*g.random(); vv=1.9+1.1*g.random(); n=['lancier_jade','archer_jade','rempart_jade','eclaireuse_jade','prismiste_jade','soigneuse'][i%6]; tx=-(0.18 if y>y0 else -.18); b=Being(n,lambda T,x=x,y=y,vv=vv,tx=tx:np.stack([x-vv*(np.asarray(T)+.7),y+(y-y0)*.03*(np.asarray(T)+.7)],1),-90+g.normal()*6,seed=i); b.always=True; S.beings.append(b)
+        x=cx+5+17*g.random(); y=y0-8+15*g.random(); vv=1.9+1.1*g.random(); n=['lancier_jade','archer_jade','rempart_jade','eclaireuse_jade','prismiste_jade','soigneuse'][i%6]; tx=-(0.18 if y>y0 else -.18); b=Being(n,lambda T,x=x,y=y,vv=vv,tx=tx:np.stack([x-vv*(np.asarray(T)+.7),y+(y-y0)*.03*(np.asarray(T)+.7)],1),-90+g.normal()*6,seed=i); b.always=True; add(S,b)
         if i%5==0: b.edits.append(lean(10,16))
     last=Being('gardien_espadon',C([(-2,cx+11,y0+2.6),(0,cx+9.6,y0+2.4),(1.6,cx+8.4,y0+2.3),(3.4,cx+8.2,y0+2.3),(4.4,cx+7.2,y0+2.4),(8,cx-2.5,y0+3.6)]),C([(-2,-90),(1.2,-90),(2.0,70),(3.3,70),(4.2,-90),(9,-90)]),1.08,seed=1); last.always=True; S.beings.append(last)
-    S.lamp(lambda t:np.array([f+7,y0-13,z+4]),lambda t:26000*(1+.12*wob(t,3,5)),(1.,.33,.08),4.); S.lamp(lambda t:np.array([f+8,y0+14,z+4]),lambda t:26000*(1+.12*wob(t,4,5)),(1.,.30,.07),4.); zc=max(L0(S,cx,y0),L0(S,cx+4,y0)); S.dark=lambda t:.8; S.cam=C([(0,cx+3.,y0-.5,zc+2.1),(3.2,cx+1.4,y0-.6,zc+2.5),(7.4,cx-6.5,y0-1.,zc+9.5)]); S.to=C([(0,f,y0+.4,z+5.4),(3.2,f,y0+.4,z+5.7),(7.4,f,y0+.6,z+6.6)]); S.fov=lambda t:40+4*k01(2,7,t); S.shake=lambda t:.07+.35*k01(3.1,3.5,t)*(1-k01(5.,5.8,t))
+    S.lamp(lambda t:np.array([f+7,y0-13,z+4]),lambda t:26000*(1+.12*wob(t,3,5)),(1.,.33,.08),4.); S.lamp(lambda t:np.array([f+8,y0+14,z+4]),lambda t:26000*(1+.12*wob(t,4,5)),(1.,.30,.07),4.); zc=max(L0(S,cx,y0),L0(S,cx+4,y0)); S.dark=lambda t:.8; S.cam=C([(0,cx+1.4,y0-.5,zc+4.3),(3.0,cx+.2,y0-.6,zc+4.5),(7.4,cx-6.5,y0-1.,zc+9.5)]); S.to=C([(0,f,y0+.4,z+2.6),(3.0,f,y0+.4,z+4.6),(7.4,f,y0+.6,z+6.6)]); S.fov=lambda t:52-5*k01(.5,4,t); S.shake=lambda t:.07+.35*k01(3.1,3.5,t)*(1-k01(5.,5.8,t))
 PLANS={1:(5.0,p01),2:(3.4,p02),3:(3.4,p03),4:(2.2,p04),5:(2.2,p05),6:(3.4,p06),7:(4.0,p07),8:(3.2,p08),9:(3.6,p09),10:(3.6,p10),11:(4.2,p11),12:(3.2,p12),13:(3.6,p13),14:(3.6,p14),15:(5.4,p15),16:(3.4,p16),17:(3.2,p17),18:(3.8,p18),19:(4.4,p19),20:(4.4,p20),21:(3.8,p21),22:(3.4,p22),23:(5.0,p23),24:(4.8,p24),25:(2.8,p25),26:(3.8,p26),27:(3.4,p27),28:(7.4,p28)}

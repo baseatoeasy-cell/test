@@ -17,6 +17,8 @@ def qmin(a,b):
     a=a/(np.linalg.norm(a,axis=-1,keepdims=True)+1e-9); b=b/(np.linalg.norm(b,axis=-1,keepdims=True)+1e-9); return qn(np.concatenate([1+1e-7+(a*b).sum(-1,keepdims=True),np.cross(a,b)],-1))
 def nl(a,b,w):
     b=np.where((a*b).sum(-1,keepdims=True)<0,-b,b); return qn(a*(1-w)+b*w)
+def slerp(a,b,w):
+    d=(a*b).sum(-1,keepdims=True); th=np.arccos(np.clip(d,-.9999,1)); sn=np.sin(th); f=sn>1e-4; return qn(np.where(f,(np.sin((1-w)*th)*a+np.sin(w*th)*b)/np.where(f,sn,1),a*(1-w)+b*w))
 def qpow(q,w): q=np.where(q[...,:1]<0,-q,q); return nl(np.broadcast_to(np.array([1.,0,0,0]),q.shape),q,w)
 def cont(q):
     """Same sign all along, over the first axis."""
@@ -131,6 +133,7 @@ def golem_link(names):
 def chains_of(names,par):
     """Rows of bones that trail: (indices, stiffness at the root, at the tip, damping, weight)."""
     out=[]; ch={}
+    if 'selle' in names: return out
     for i,p in enumerate(par): ch.setdefault(p,[]).append(i)
     def run(i):
         r=[i]
@@ -230,20 +233,23 @@ def gait(s,clip):
             on=np.nonzero(low&~np.roll(low,1))[0]; ph=(on[0]/len(P)) if len(on) else 0.
     s.cyc[key]=(known or max(.2,float(np.mean(best))*L),ph,L); return s.cyc[key]
 # ------------------------------------------------------------------ trailing parts
+def n_long(i): return len(i)>3
 def follow(s,Q,P,T,root,amount=1.,wind=None):
     """Second order lag of every chain, in a frame that travels with the body. Q,P in the world."""
     dt=T[1]-T[0]; sub=max(1,int(round(dt*240))); h=dt/sub
     ac=np.gradient(np.gradient(root,axis=0),axis=0)/dt**2; ac=gauss(ac,.05/dt); ac=np.clip(ac,-60,60)
     for idx,w0,w1,ze,wt in s.chains:
+        nm=s.names[idx[0]].lower(); lim=.75 if nm.startswith(('wing','aile','doigt')) else 1.1 if n_long(idx) else .7
         n=len(idx); D=P[:,idx]-root[:,None]; ln=np.array([s.len[j] for j in idx[1:]]+[s.len[idx[-1]] if n>1 else .4]); tipd=qr(Q[:,idx[-1]],np.broadcast_to(np.where(True,qr(qc(s.rq[idx[-1]]),(s.rp[idx[-1]]-s.rp[idx[-2]] if n>1 else np.array([0,0,-.4]))),0),(len(Q),3))); D=np.concatenate([D,(D[:,-1]+tipd)[:,None]],1)
         w=np.linspace(w0,w1,n+1); w=w/max(.55,amount); x=D[0].copy(); v=np.zeros_like(x); X=np.empty_like(D); X[0]=x; g=.012*np.linspace(0,1,n+1)[:,None]
         for f in range(1,len(D)):
             for q in range(sub):
                 d=D[f-1]+(D[f]-D[f-1])*((q+1)/sub); a=w[:,None]**2*(d-x)-2*ze*w[:,None]*(v-(D[f]-D[f-1])/dt*.55)-ac[f]*g*w1*2; v=v+a*h; x=x+v*h
             x[0]=D[f][0]; X[f]=x
-        X=D+(X-D)*wt; p=P[:,idx[0]].copy()
+        cl=np.concatenate([[.1],np.cumsum(np.linalg.norm(np.diff(D[0],axis=0),axis=1))])[None,:,None]*.75+1e-3; E=X-D; en=np.linalg.norm(E,axis=2,keepdims=True)+1e-9; E*=cl*np.tanh(en/cl)/en
+        X=D+E*wt; p=P[:,idx[0]].copy()
         for k,j in enumerate(idx):
-            d0=D[:,k+1]-D[:,k]; d1=X[:,k+1]+root-p; r=qmin(d0,d1); P[:,j]=p; Q0=Q[:,j].copy(); Q[:,j]=qm(r,Q0); L=np.linalg.norm(d0,axis=1,keepdims=True); p=p+d1/(np.linalg.norm(d1,axis=1,keepdims=True)+1e-9)*L
+            d0=D[:,k+1]-D[:,k]; d1=X[:,k+1]-X[:,k]; r=qmin(d0,d1); an=2*np.arccos(np.clip(np.abs(r[:,0]),0,1)); r=qpow(r,(lim*np.tanh(an/lim)/np.maximum(an,1e-4))[:,None]); P[:,j]=p; Q0=Q[:,j].copy(); Q[:,j]=qm(r,Q0); p=p+qr(r,d0)
             for c in np.nonzero(s.par==j)[0]:
                 if k+1<n and c==idx[k+1]: continue
                 drag(s,Q,P,c,j,Q0,D[:,k]+root)
@@ -269,26 +275,46 @@ def turn(s,Q,P,bone,ax,deg):
     i=s.idx[bone] if isinstance(bone,str) else bone; ax=np.broadcast_to(np.asarray(ax,float),(len(Q),3)); a=np.radians(np.broadcast_to(np.asarray(deg,float),(len(Q),)))[:,None]; r=np.concatenate([np.cos(a/2),np.sin(a/2)*ax/(np.linalg.norm(ax,axis=1,keepdims=True)+1e-9)],1); c=P[:,i].copy()
     for q in branch(s,i): P[:,q]=c+qr(r,P[:,q]-c); Q[:,q]=qm(r,Q[:,q])
 # ------------------------------------------------------------------ feet
-def legs(s,Q,P,T,ground,on,scale=1.):
-    """Feet that touch the ground do not move any more until they leave it. on: weight per frame."""
-    dt=T[1]-T[0]; r=s.roles
-    if 'hips' not in r or s.name.startswith('cavalier'): return Q,P
+def runs(m):
+    """First and last frame of every stretch of True."""
+    d=np.diff(np.concatenate([[0],m.astype(int),[0]])); return list(zip(np.nonzero(d==1)[0],np.nonzero(d==-1)[0]-1))
+def legs(s,Q,P,T,ground,on,scale=1.,root=None):
+    """Feet that touch the ground stay where they are until they leave it; a body that drifts takes real steps; hips sink for a low step."""
+    dt=T[1]-T[0]; r=s.roles; F=len(T)
+    if 'hips' not in r or s.name.startswith('cavalier') or not all(k+d in r for k in('thigh','shin','foot') for d in 'RL'): return Q,P
+    out={}; need=np.zeros(F); RZ=P[:,r['hips'],2]-s.rp[r['hips']][2]*scale if root is None else root[:,2]; RX=P[:,r['hips'],:2]
     for d in 'RL':
-        if not all(k+d in r for k in('thigh','shin','foot')): return
-        a,b,c=r['thigh'+d],r['shin'+d],r['foot'+d]; hgt=s.rp[c][2]*scale; A0=P[:,c].copy(); G=ground(A0[:,0],A0[:,1]); F=len(T); tgt=A0.copy(); lock=None; blend=0.; out=np.zeros(F); off=np.zeros(3)
-        up=A0[:,2]-G-hgt
-        for f in range(F):
-            low=up[f]<.055*scale+.03
-            if lock is None:
-                off*=math.exp(-dt/.055); tgt[f]=A0[f]+off
-                if low: lock=np.array([tgt[f][0],tgt[f][1],G[f]+hgt]); 
-                tgt[f][2]=max(tgt[f][2],G[f]+hgt*.98)
-            if lock is not None:
-                e=math.hypot(A0[f][0]-lock[0],A0[f][1]-lock[1])
-                if (up[f]>.09*scale+.045) or e>.42*scale: off=lock-A0[f]; off[2]=max(off[2],0)+ (0 if up[f]>.09*scale+.045 else .10*scale); lock=None; tgt[f]=A0[f]+off
-                else: z=lock.copy(); z[2]=lock[2]+max(0,up[f]*.6); tgt[f]=z
-        tgt=gauss(tgt,.012/dt); w=on[:,None]; tgt=A0+(tgt-A0)*w
-        H,K,A1=P[:,a].copy(),P[:,b].copy(),A0; l1=np.linalg.norm(K-H,axis=1); l2=np.linalg.norm(A1-K,axis=1); dv=tgt-H; dd=np.linalg.norm(dv,axis=1); lim=(l1+l2)*.998; m=np.minimum(dd,lim); dr=dv/(dd[:,None]+1e-9); tgt=H+dr*m[:,None]; x=(l1**2-l2**2+m**2)/(2*m+1e-9); y=np.sqrt(np.maximum(l1**2-x**2,0)); pole=(K-H)-dr*((K-H)*dr).sum(1,keepdims=True); pn=np.linalg.norm(pole,axis=1,keepdims=True); f0=qr(Q[:,r['hips']],np.broadcast_to(qr(qc(s.rq[r['hips']]),s.fwd),(F,3))); f0=f0-dr*(f0*dr).sum(1,keepdims=True); f0/=np.linalg.norm(f0,axis=1,keepdims=True)+1e-9; kk=np.clip(pn/(.12*l1[:,None]),0,1); pole=pole/(pn+1e-9)*kk+f0*(1-kk); pole/=np.linalg.norm(pole,axis=1,keepdims=True)+1e-9; K1=H+dr*x[:,None]+pole*y[:,None]
+        a,b,c=r['thigh'+d],r['shin'+d],r['foot'+d]; hgt=s.rp[c][2]*scale; A=P[:,c].copy(); rel=A[:,2]-RZ-hgt; low=rel<.045*scale+.02; low|=np.convolve(low,np.ones(3),'same')>=2; I=[]
+        for i,j in runs(low):
+            if j-i<2: continue
+            k=i; thr=(.40 if d=='R' else .30)*scale
+            while True:           # a planted foot that the body drags too far takes a step
+                e=np.linalg.norm(A[k:j+1,:2]-A[k,:2],axis=1); f=np.nonzero(e>thr)[0]
+                if not len(f): I.append([k,j,0]); break
+                m=k+int(f[0]); I.append([k,max(k,m-1),1]); k=m+max(2,int(.20/dt)); thr=.42*scale
+                if k>=j: break
+        O=np.zeros((F,3)); lift=np.zeros(F); W=np.zeros(F); prev=None
+        for i,j,step in I:
+            x=A[i:j+1,:2].mean(0); rx=RX[i:j+1].mean(0); g0=float(np.median(RZ[i:j+1])); g=float(ground(x[0],x[1])); 
+            for q in (.25,.5,.75,.95):       # not half on a step: the foot comes back under the body
+                if abs(g-g0)<.35: break
+                y=x+(rx-x)*q; h=float(ground(y[0],y[1]))
+                if abs(h-g0)<.35: x,g=y,h; break
+            else: g=g0
+            O[i:j+1,:2]=x-A[i:j+1,:2]; O[i:j+1,2]=g+hgt-A[i:j+1,2]+np.clip(rel[i:j+1],0,.05*scale)*.6; W[i:j+1]=1
+            p0=prev[1] if prev else -1
+            if prev and i-p0>1: u=np.arange(1,i-p0)/(i-p0); w=(u*u*(3-2*u))[:,None]; O[p0+1:i]=O[p0]*(1-w)+O[i]*w; lift[p0+1:i]=(np.sin(math.pi*u)*.13*scale if prev[2] else 0)
+            elif not prev and i>0: n=min(i,int(.18/dt)); u=(np.arange(n)+1)/(n+1); w=(u*u*(3-2*u))[:,None]; O[i-n:i]=O[i]*w
+            prev=(i,j,step)
+        if prev and prev[1]<F-1: n=min(F-1-prev[1],int(.18/dt)); u=(np.arange(n)+1)/(n+1); w=(1-u*u*(3-2*u))[:,None]; O[prev[1]+1:prev[1]+1+n]=O[prev[1]]*w
+        tgt=A+O; tgt[:,2]+=lift; gz=ground(tgt[:,0],tgt[:,1])+hgt; under=gauss(np.maximum(gz-tgt[:,2],0)*(np.abs(gz-hgt-RZ)<.45*scale+.2),.03/dt); tgt[:,2]+=under; tgt=gauss(tgt,.016/dt); tgt=A+(tgt-A)*on[:,None]
+        H,K=P[:,a],P[:,b]; L=(np.linalg.norm(K-H,axis=1)+np.linalg.norm(A-K,axis=1))*.995; h=np.linalg.norm((tgt-H)[:,:2],axis=1); need=np.maximum(need,(H[:,2]-tgt[:,2])-np.sqrt(np.maximum(L*L-h*h,(.25*L)**2))); out[d]=(tgt,A)
+    sink=gauss(np.clip(need,0,.42*scale),.05/dt)*on
+    if sink.max()>1e-3: P[...,2]-=sink[:,None]
+    for d in 'RL':
+        a,b,c=r['thigh'+d],r['shin'+d],r['foot'+d]; tgt,A0=out[d]; H,K,A1=P[:,a].copy(),P[:,b].copy(),P[:,c].copy(); top=H[:,2]-.34*(np.linalg.norm(K-H,axis=1)+np.linalg.norm(A1-K,axis=1)); hi=np.maximum(top,A1[:,2]); tgt=tgt.copy(); tgt[:,2]=hi-softplus((hi-tgt[:,2])/.1,3.)*.1; l1=np.linalg.norm(K-H,axis=1); l2=np.linalg.norm(A1-K,axis=1); dv=tgt-H; dd=np.linalg.norm(dv,axis=1); lim=l1+l2; m=lim*(1-softplus((lim*.985-dd)/lim)); m=np.maximum(m,np.abs(l1-l2)*1.05+.02); dr=dv/(dd[:,None]+1e-9); tgt=H+dr*m[:,None]; x=(l1**2-l2**2+m**2)/(2*m+1e-9); y=np.sqrt(np.maximum(l1**2-x**2,1e-6))
+        f0=qr(Q[:,r['hips']],np.broadcast_to(qr(qc(s.rq[r['hips']]),s.fwd),(F,3))); f0=f0-dr*(f0*dr).sum(1,keepdims=True); f0/=np.linalg.norm(f0,axis=1,keepdims=True)+1e-9; pole=(K-H)-dr*((K-H)*dr).sum(1,keepdims=True); side=(pole*f0).sum(1,keepdims=True); pole=pole-np.minimum(side,0)*f0+f0*.10*l1[:,None]; pole=gauss(pole,.02/dt); pole=pole-dr*(pole*dr).sum(1,keepdims=True); pole/=np.linalg.norm(pole,axis=1,keepdims=True)+1e-9; K1=H+dr*x[:,None]+pole*y[:,None]
         qf=Q[:,c].copy(); Q[:,a]=qm(qmin(K-H,K1-H),Q[:,a]); Q[:,b]=qm(qmin(A1-K,tgt-K1),Q[:,b]); P[:,b]=K1; P[:,c]=tgt; Q[:,c]=qf
     return Q,P
+def softplus(x,k=60.): return np.logaddexp(0,k*x)/k
 def pelvis(s,P,T,ground,pos): return pos

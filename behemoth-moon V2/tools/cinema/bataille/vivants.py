@@ -16,6 +16,10 @@ def skel(n):
         if n in('lancier_jade','rempart_jade','archer_jade','prismiste_jade','eclaireuse_jade','soigneuse','gardien_espadon','gardien_gantelets'):
             l=skel('legionnaire_de_ligne'); M.borrow(l,'chute',s); M.borrow(l,'impact',s)
             if 'course' not in s.clips: M.borrow(skel('eclaireuse_jade'),'course',s,arms=False)
+    if n=='cavalier_jade':       # the tail of the mount jumps in two clips: it follows the back, and sways
+        t,q=s.idx['valcorne_tronc'],s.idx['valcorne_queue']; Q0,P0=[x[0] for x in s.clips['marche'][:2]]; c=M.qc(Q0[t]); qr_=M.qm(c,Q0[q]); pr=M.qr(c,P0[q]-P0[t]); base=np.array([0,1.05,1.55])
+        for k in ('repos','salve'):
+            Q,P,SC=s.clips[k]; u=np.arange(len(Q))/60.; L=max(.1,(len(Q)-1)/60.); w=M.qaxis((0,1,0),.10*np.sin(u*2*math.pi*round(L/1.6)/L)); Q1=M.qm(w,np.broadcast_to(qr_,w.shape)); P1=M.qr(w,np.broadcast_to(pr-base,(len(Q),3)))+base; Q[:,q]=M.qm(Q[:,t],Q1); P[:,q]=P[:,t]+M.qr(Q[:,t],P1); s.cyc.pop(k,None)
     SK[n]=s; return s
 TIP=('espadon','epee','lance','arme','marteau','arbalete','cavalier.lance')
 def hits(s,clip):
@@ -59,14 +63,14 @@ class Being:
             u=st+(T-t0)*spd; x=k.at(c,u,lp); wt=ww*M.sm(t0,t0+fi,T)*(1 if hold else 1-M.sm(t1-.02,t1+fo,T)); mask=None
             if up: mask=upper(k)
             cur=blend(cur,x,wt,mask)
-        lq,lp,sc=cur; n=max(.3,.016/dt); lq=M.qn(M.gauss(M.cont(lq),n)); 
-        Q,P=k.world(lq,lp); P=P*s.scale; yq=M.qaxis((0,0,1),np.radians(yaw)); z=p[:,2] if p.shape[1]>2 else M.gauss(G(p[:,0],p[:,1]),.10/dt)
+        lq,lp,sc=cur; n=max(.3,.016/dt); lq=M.qn(M.gauss(M.cont(lq),n));  
+        Q,P=k.world(lq,lp); P=P*s.scale; yq=M.qaxis((0,0,1),np.radians(yaw)); g0=G(p[:,0],p[:,1]); still=1-M.sm(.1,.5,sp); z=p[:,2] if p.shape[1]>2 else M.gauss(g0*(1-still)+np.round(g0)*still,.13/dt)
         root=np.stack([p[:,0],p[:,1],z+s.off],1); Q=M.qm(yq[:,None],Q); P=M.qr(yq[:,None],P)+root[:,None]; s.root,s.yq=root,yq
         for e in s.edits: q=e(s,T,Q,P); Q,P=q if q is not None else (Q,P)
         s.sc=sc; on=np.ones(len(T))
         for a,b in s.free: on*=1-M.sm(a-.02,a+.08,T)*(1-M.sm(b-.05,b+.2,T) if b<1e8 else 1)
         if s.fate: on*=1-M.sm(s.fate[0]-.01,s.fate[0]+.04,T)
-        if on.max()>0: M.legs(k,Q,P,T,G,on,s.scale)
+        if on.max()>0: M.legs(k,Q,P,T,G,on,s.scale,s.root)
         if s.fate: Q,P=s.thrown(T,Q,P,G)
         if k.chains: Q,P=M.follow(k,Q,P,T,s.root,s.amount)
         if s.hide: s.sc=s.sc.copy(); s.sc[:,[i for i,n in enumerate(k.names) if re.match(s.hide,n)]]=1e-3
@@ -83,14 +87,17 @@ class Being:
         h=P[:,r['hips']].copy(); e=(1-np.exp(-.6*u))/.6; d=np.zeros((len(T),3)); d[:,:2]=v[:2]*e[:,None]; z0=h[i0,2]; gz=G(h[:,0]+d[:,0],h[:,1]+d[:,1])+.24*s.scale; fall=z0+up*u-9.2*u*u; land=np.argmax((fall<gz)&(u>.1)) if ((fall<gz)&(u>.1)).any() else len(T)-1; tl=u[land]; 
         slide=1-np.exp(-np.maximum(u-tl,0)*7); d[land:]=d[land]+np.concatenate([v[:2]*math.exp(-.6*tl)*.09,[0]])*slide[land:,None]; zz=np.where(np.arange(len(T))<land,fall,0); gz2=G(h[:,0]+d[:,0],h[:,1]+d[:,1])+.24*s.scale; bounce=np.maximum(0,1.1*np.sin(np.clip((u-tl)/.26,0,1)*math.pi))*.16; zz=np.where(np.arange(len(T))<land,fall,M.gauss(gz2,.03/(T[1]-T[0]))+bounce)
         d[:,2]=np.where(f,zz-h[:,2],0); end=90*np.sign(spin)+180*round((spin*tl-90*np.sign(spin))/180); an=np.where(u<tl,spin*u,0); q=M.sm(tl*.35,tl,u); an=np.where(u<tl,an*(1-q)+end*q,end); ax=M.qr(s.yq,np.broadcast_to(np.array([1.,.25*math.sin(a[9]),0]),(len(T),3))); R=np.concatenate([np.cos(np.radians(an)/2)[:,None],np.sin(np.radians(an)/2)[:,None]*ax/np.linalg.norm(ax,axis=1,keepdims=True)],1)
-        P=h[:,None]+d[:,None]+M.qr(R[:,None],P-h[:,None]); Q=M.qm(R[:,None],Q); low=(P[...,2]-G(P[...,0],P[...,1])-.10*s.scale).min(1); P[...,2]-=np.where(f&(u>tl*.6),np.minimum(M.gauss(low,.02/(T[1]-T[0])),0),0)[:,None]; s.root=s.root+d; return Q,P
+        P=h[:,None]+d[:,None]+M.qr(R[:,None],P-h[:,None]); Q=M.qm(R[:,None],Q); low=(P[...,2]-G(P[...,0],P[...,1])-.10*s.scale).min(1); P[...,2]-=(np.minimum(M.gauss(low,.04/(T[1]-T[0])),0)*M.sm(tl*.5,tl*.95,u)*f)[:,None]; s.root=s.root+d; return Q,P
     def bake(s,T,frames,G):
         """Keys the frames asked, from the whole shot."""
         Q,P=s.solve(T,G); write(s,T,frames,Q,P); return s
 def blend(a,b,w,mask=None):
-    w=np.asarray(w,float)[:,None,None]
+    """One way round for each fade: a turn never changes side half way."""
+    w1=np.asarray(w,float); w1=np.broadcast_to(w1,(len(a[0]),)); w=w1[:,None,None]; qa,qb=M.cont(a[0]),M.cont(b[0]); d=(qa*qb).sum(-1); sg=np.where(d<0,-1.,1.)
+    for i,j in M.runs((w1>.002)&(w1<.998)): sg[i:j+1]=np.where((d[i:j+1]*(w1[i:j+1]*(1-w1[i:j+1]))[:,None]).sum(0)<0,-1.,1.)
+    qb=qb*sg[...,None]
     if mask is not None: w=w*mask[None,:,None]
-    return M.nl(a[0],b[0],w),a[1]*(1-w)+b[1]*w,a[2]*(1-w)+b[2]*w
+    return M.qn(qa*(1-w)+qb*w),a[1]*(1-w)+b[1]*w,a[2]*(1-w)+b[2]*w
 def upper(k):
     if 'up' not in k.cyc: m=np.zeros(len(k.names)); c=k.roles.get('chest'); m[M.branch(k,c)]=1.; k.cyc['up']=m
     return k.cyc['up']
@@ -111,7 +118,7 @@ class Flier(Being):
         pit=climb*.85+np.radians(ev(s.pt)); rl=bk+np.radians(ev(s.roll)); yw=(hd-math.pi/2 if k.fwd[1]>0 else hd+math.pi/2)+np.radians(ev(s.yw)); sgn=1 if k.fwd[1]>0 else -1
         q=M.qm(M.qm(M.qaxis((0,0,1),yw),M.qaxis((1,0,0),pit*sgn)),M.qaxis((0,1,0),rl*sgn))
         if s.ori:      # held another way: heading, nose up, bank (degrees), and how much
-            O=np.array([s.ori(t) for t in T],float); w=M.gauss(O[:,3],.05/dt)[:,None]; h=np.radians(O[:,0])+(-math.pi/2 if sgn>0 else math.pi/2); q2=M.qm(M.qm(M.qaxis((0,0,1),h),M.qaxis((1,0,0),np.radians(O[:,1])*sgn)),M.qaxis((0,1,0),np.radians(O[:,2])*sgn)); q=M.qn(M.gauss(M.cont(M.nl(M.cont(q),q2,w)),.05/dt))
+            O=np.array([s.ori(t) for t in T],float); w=M.gauss(O[:,3],.05/dt)[:,None]; h=np.radians(O[:,0])+(-math.pi/2 if sgn>0 else math.pi/2); q2=M.qm(M.qm(M.qaxis((0,0,1),h),M.qaxis((1,0,0),np.radians(O[:,1])*sgn)),M.qaxis((0,1,0),np.radians(O[:,2])*sgn)); q=M.qn(M.gauss(M.cont(M.slerp(M.cont(q),M.cont(q2)*np.where((M.cont(q)*M.cont(q2)*(w*(1-w)+1e-6)).sum()<0,-1.,1.),w)),.05/dt))
         if s.ground: hv=hv*(1-ev(s.ground))
         root=p.copy(); root[:,2]+=hv; Q=M.qm(q[:,None],Q); P=M.qr(q[:,None],P)+root[:,None]; s.root,s.yq=root,q
         for e in s.edits: r=e(s,T,Q,P); Q,P=r if r is not None else (Q,P)
