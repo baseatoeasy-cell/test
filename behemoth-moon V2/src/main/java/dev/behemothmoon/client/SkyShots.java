@@ -2478,6 +2478,8 @@ public final class SkyShots {
             lord239(server, x, y, z, clear, part);
         } else if (part.startsWith("q240")) {
             combat240(server, x, y, z, part);
+        } else if (part.startsWith("q247")) {
+            fusions247(server, x, y, z, part);
         } else if (part.startsWith("q246")) {
             liens246(server, x, y, z, part);
         } else if (part.startsWith("q245")) {
@@ -4134,6 +4136,116 @@ public final class SkyShots {
     }
 
     /** v2.43.0: the links with the other mods, with those mods (q246a what they have read, the pieces, the crops and the bees in sight, the gems found; q246b the pages of JEI). */
+    /** v2.44.0: the scouts' blades (a round, a foe, the round again); then what melts the worlds together. */
+    private static void fusions247(MinecraftServer server, int x, int y, int z, String part) {
+        STEPS.add(mc2 -> {
+            mc2.options.hideGui = false;
+            return 2;
+        });
+        final int fy = y - 1;
+        var L = Behemoon.LEVEL;
+        if (part.startsWith("q247a")) {
+            java.util.Map<Integer, String> avant = new java.util.TreeMap<>();
+            java.util.function.Supplier<java.util.List<dev.behemothmoon.creature.BehemoonCreature>> elles = () -> server.getLevel(L).getEntitiesOfClass(dev.behemothmoon.creature.BehemoonCreature.class,
+                    new net.minecraft.world.phys.AABB(x - 60, y - 20, z - 60, x + 60, y + 30, z + 60), c -> c.baseSpecies().id.equals("garde_eclaireuse"));
+            java.util.function.Consumer<String> dire = quand -> {
+                for (var c : elles.get()) {
+                    if (!c.clip().equals(avant.put(c.getId(), c.clip()))) {
+                        log("q247 " + quand + " scout " + c.getId() + ": " + c.clip() + " v " + String.format("%.3f", c.getDeltaMovement().horizontalDistance()) + " foe " + (c.getTarget() == null ? "none" : c.getTarget().getType().toShortString()));
+                    }
+                }
+            };
+            say239(server, p -> {
+                var w = server.getLevel(L);
+                p.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
+                p.getInventory().clearContent();
+                w.getEntitiesOfClass(net.minecraft.world.entity.Mob.class, new net.minecraft.world.phys.AABB(p.blockPosition()).inflate(90)).forEach(net.minecraft.world.entity.Entity::discard);
+                for (BlockPos q : BlockPos.betweenClosed(x - 14, fy - 2, z - 8, x + 30, fy + 10, z + 16)) {
+                    w.setBlock(q, q.getY() <= fy ? net.minecraft.world.level.block.Blocks.SMOOTH_STONE.defaultBlockState() : net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2);
+                }
+                BlockPos a = new BlockPos(x - 8, fy, z + 5);
+                w.setBlock(a, dev.behemothmoon.registry.ModBlocks.RONDE_VAL.get().defaultBlockState().setValue(dev.behemothmoon.ronde.PierreDeRonde.FACING, net.minecraft.core.Direction.EAST), 3);
+                var e = (dev.behemothmoon.ronde.PierreDeRonde.Entite) w.getBlockEntity(a);
+                var t = e.saveWithFullMetadata();
+                t.putIntArray("Nombre", new int[]{0, 0, 0, 0, 0, 3, 0, 0, 0});
+                t.putInt("Mode", 2);
+                t.putBoolean("Colonne", true);
+                var l = new net.minecraft.nbt.ListTag();
+                for (int[] q : new int[][]{{3, 0}, {8, 0}, {13, 0}, {18, 0}, {23, 0}, {28, 0}, {28, 6}, {22, 6}, {16, 6}, {10, 6}, {4, 6}}) {
+                    l.add(net.minecraft.nbt.NbtUtils.writeBlockPos(new BlockPos(q[0], 1, q[1])));
+                }
+                t.put("Chemin", l);
+                e.load(t);
+                look(server, new Vec3(x + 0.5, y + 0.4, z - 0.5), new Vec3(x + 1.5, y + 1.0, z + 5));
+            }, 40);
+            for (int i = 0; i < 14; i++) {
+                final int k = i;
+                say239(server, p -> dire.accept("on the round"), 6);
+                if (i % 2 == 1) {
+                    STEPS.add(mc2 -> shot(mc2, "scarlet_q247_ronde_" + k));
+                }
+            }
+            say239(server, p -> { // close by, beside the first
+                var l = elles.get();
+                if (!l.isEmpty()) {
+                    var c = l.get(0);
+                    var v = c.getLookAngle();
+                    look(server, c.position().add(v.x * 2.2 + 1.6 * v.z, 0.2, v.z * 2.2 - 1.6 * v.x), c.position().add(0, 0.95, 0));
+                }
+            }, 4);
+            STEPS.add(mc2 -> shot(mc2, "scarlet_q247_pres"));
+            say239(server, p -> { // from behind
+                var l = elles.get();
+                if (!l.isEmpty()) {
+                    var c = l.get(l.size() - 1);
+                    var v = c.getLookAngle();
+                    look(server, c.position().add(-v.x * 2.2 - 1.2 * v.z, 0.3, -v.z * 2.2 + 1.2 * v.x), c.position().add(0, 0.95, 0));
+                }
+            }, 3);
+            STEPS.add(mc2 -> shot(mc2, "scarlet_q247_dos"));
+            say239(server, p -> { // a foe
+                var w = server.getLevel(L);
+                var c = elles.get().isEmpty() ? null : elles.get().get(0);
+                Vec3 at = c == null ? new Vec3(x + 6.5, y, z + 5.5) : c.position().add(c.getLookAngle().multiply(1, 0, 1).normalize().scale(8));
+                for (int i = 0; i < 2; i++) {
+                    var m = (net.minecraft.world.entity.Mob) net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getValue(BehemothMoon.id("legionnaire_de_ligne")).create(w);
+                    m.moveTo(at.x, y, at.z + i * 1.5, 180, 0);
+                    m.finalizeSpawn(w, w.getCurrentDifficultyAt(m.blockPosition()), net.minecraft.world.entity.MobSpawnType.COMMAND, null, null);
+                    w.addFreshEntity(m);
+                }
+                look(server, at.add(0, 2.2, -7), at.add(0, 0.5, 0));
+            }, 2);
+            for (int i = 0; i < 60; i++) {
+                final int k = i;
+                say239(server, p -> {
+                    dire.accept("with a foe");
+                    if (k == 45) {
+                        server.getLevel(L).getEntitiesOfClass(net.minecraft.world.entity.Mob.class, new net.minecraft.world.phys.AABB(p.blockPosition()).inflate(60), dev.behemothmoon.creature.LegionBrain::legion).forEach(net.minecraft.world.entity.Entity::discard);
+                        log("q247 the foes are gone");
+                    }
+                    if (k < 45 && k % 8 == 0 && !elles.get().isEmpty()) {
+                        Vec3 at = elles.get().get(0).position();
+                        look(server, at.add(1, 2.0, -6), at.add(0, 0.8, 0));
+                    }
+                }, k < 12 ? 2 : 6);
+                if (i < 12 && i % 2 == 0 || i % 9 == 0) {
+                    STEPS.add(mc2 -> shot(mc2, "scarlet_q247_combat_" + k));
+                }
+            }
+            say239(server, p -> dire.accept("after"), 60);
+            say239(server, p -> {
+                dire.accept("long after");
+                avant.forEach((k, v) -> log("q247 last " + k + " " + v));
+                if (!elles.get().isEmpty()) {
+                    Vec3 at = elles.get().get(0).position();
+                    look(server, at.add(2.5, 0.6, -2.5), at.add(0, 0.9, 0));
+                }
+            }, 6);
+            STEPS.add(mc2 -> shot(mc2, "scarlet_q247_apres"));
+            return;
+        }
+    }
+
     private static void liens246(MinecraftServer server, int x, int y, int z, String part) {
         STEPS.add(mc2 -> {
             mc2.options.hideGui = part.startsWith("q246a");
@@ -4146,7 +4258,7 @@ public final class SkyShots {
             say239(server, p -> {
                 for (var r : server.getRecipeManager().getRecipes()) {
                     var o = net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(r.getResultItem(server.registryAccess()).getItem());
-                    if (o != null && (o.getPath().equals("dimension_card") || o.getNamespace().equals("draconicevolution") && o.getPath().matches("chaotic_(sword|pickaxe|axe|shovel|hoe|bow|chestpiece|staff|capacitor)"))) {
+                    if (o != null && (o.getPath().matches("dimension_card|chaos_shard") || o.getNamespace().equals("draconicevolution") && o.getPath().matches("chaotic_(sword|pickaxe|axe|shovel|hoe|bow|chestpiece|staff|capacitor)"))) {
                         log("q246 " + o.getPath() + " by " + r.getId() + ": " + r.getIngredients().stream().map(i -> i.getItems().length == 0 ? "-" : i.getItems()[0].getItem().toString()).toList());
                     }
                 }
