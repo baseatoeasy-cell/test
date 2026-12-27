@@ -225,6 +225,11 @@ public final class KharZuulFilm {
             duree.setFloat(timer, 1.0E9F / (PACK && filme ? 1 : PACK ? 4 : 20.0F / 24.0F));
             if (PACK) {
                 mc.noRender = !filme;
+                long ms = System.currentTimeMillis();
+                if (ms - vuA > 4000) {
+                    log("image en " + (ms - vuA) + " ms, " + (moment < 0 ? "" : MOMENTS.get(moment).nom) + " " + tick);
+                }
+                vuA = ms;
             }
         } catch (Exception x) {
             BehemothMoon.LOGGER.error("[SkyShots] film", x);
@@ -276,7 +281,8 @@ public final class KharZuulFilm {
 
     /** Pictures only, for the shader packs (too slow here for a film): a few images at these instants, the last of them is the one to look at. */
     static final boolean PACK = Boolean.getBoolean("behemothmoon.skyshots.film.pack");
-    private static final int POSE = 8;
+    private static final int POSE = 5;
+    private static long vuA;
     private static final java.util.Map<String, double[]> PHOTOS = new java.util.HashMap<>();
 
     static {
@@ -841,7 +847,7 @@ public final class KharZuulFilm {
         moment("voyage", 14, false, () -> {
             mc.options.hideGui = false;
             mc.options.bobView().set(true);
-            mc.options.renderDistance().set(8);
+            mc.options.renderDistance().set(PACK ? 6 : 8);
             ordre("gamemode creative @s");
             ordre("execute in minecraft:overworld run tp @s 0 160 0");
             ordre("time set 4000");

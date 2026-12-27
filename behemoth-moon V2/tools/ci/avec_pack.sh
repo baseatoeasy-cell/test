@@ -7,3 +7,7 @@ PACK=$(python3 "$T/modrinth_get.py" complementary-reimagined "$G/shaderpacks" "$
 echo "shader pack: $PACK"
 printf 'enableShaders=true\nshaderPack=%s\n' "$PACK" > "$G/config/oculus.properties"
 cp "$G/config/oculus.properties" "$G/config/iris.properties"
+# (a processor paints here, not a graphics card: the same programs, with the pack's own lightest settings)
+[ -n "$LEGER" ] && printf 'SHADOW_QUALITY=0\nshadowDistance=64.0\nCLOUD_QUALITY=1\nSSAO_QUALI_DEFINE=0\nWATER_REFLECT_QUALITY=0\nBLOCK_REFLECT_QUALITY=0\nLIGHTSHAFT_QUALI_DEFINE=0\nFXAA_DEFINE=1\nENTITY_SHADOWS_DEFINE=-1\n' > "$G/shaderpacks/$PACK.txt"
+unzip -p "$G/shaderpacks/$PACK" shaders/lib/common.glsl 2>/dev/null | grep -nE "#define (SHADOW_QUALITY|CLOUD_QUALITY|SSAO_QUALI|WATER_REFLECT|LIGHTSHAFT|ENTITY_SHADOW|DETAIL_QUALITY|FXAA|SUN_ANGLE)|shadowDistance|shadowMapResolution" | head -30
+true

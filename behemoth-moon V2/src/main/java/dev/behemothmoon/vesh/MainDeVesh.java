@@ -37,10 +37,10 @@ public final class MainDeVesh extends Item {
         return true;
     }
 
-    /** Five of his bearer's blows, 160 at least. */
+    /** Fifteen of his bearer's blows, 480 at least (three times what it was: Alexandre, 27/12). */
     static float degats(Player p) {
         var a = p.getAttribute(Attributes.ATTACK_DAMAGE);
-        return Math.max(160, 5 * (float) (a == null ? 1 : a.getValue()));
+        return Math.max(480, 15 * (float) (a == null ? 1 : a.getValue()));
     }
 
     @Override

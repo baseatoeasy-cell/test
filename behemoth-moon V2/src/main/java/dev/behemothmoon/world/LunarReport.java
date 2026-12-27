@@ -71,7 +71,7 @@ public final class LunarReport {
             return Component.translatable("behemothmoon.status.moon_up", ECBridge.eventName(level, event), TimeUtil.duration(TimeUtil.ticksUntilDay(level)));
         }
         if (MoonTracker.isHappyDay(level)) {
-            return Component.translatable("behemothmoon.status.happy", TimeUtil.duration(TimeUtil.ticksUntilNight(level)))
+            return Component.translatable(MoonTracker.isGloryDay(level) ? "behemothmoon.status.gloire" : "behemothmoon.status.happy", TimeUtil.duration(TimeUtil.ticksUntilNight(level)))
                     .withStyle(s -> s.withColor(HAPPY_COLOR));
         }
         if (level.isDay()) {
@@ -133,6 +133,9 @@ public final class LunarReport {
         int kills = data.killsOf(player.getUUID());
         int tier = HappyDayRewards.tier(kills);
         List<Component> now = new ArrayList<>(base.nowLines());
+        if (MoonTracker.isGloryDay(overworld)) {
+            return base;
+        }
         now.add(Math.min(1, now.size()), Component.translatable("behemothmoon.almanac.your_kills", kills, tier, HappyDayRewards.tierName(tier))
                 .withStyle(net.minecraft.ChatFormatting.LIGHT_PURPLE));
         return base.withNowLines(now);

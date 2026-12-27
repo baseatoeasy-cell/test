@@ -165,6 +165,22 @@ public final class EmissaryEvents {
         return tier >= paliersLegendTier;
     }
 
+    private static int paliersAstralTier = 6;
+
+    /** v2.38.2-vesh2 (Alexandre, 27/12): the moon of Vesh is for the last tier of Paliers, Heros astral. True without Paliers. */
+    public static boolean astralHero(MinecraftServer server, UUID player) {
+        int tier = paliersTier(server, player);
+        if (tier == NO_PALIERS) {
+            return true;
+        }
+        try {
+            paliersAstralTier = Class.forName("dev.behemoon.paliers.Tier").getField("HEROS_ASTRAL").getInt(null);
+        } catch (ReflectiveOperationException | RuntimeException | LinkageError ignored) {
+            // keep 6
+        }
+        return tier >= paliersAstralTier;
+    }
+
     // ------------------------------------------------------------------ the arrival
 
     /** Every second (Overworld): sends the meteorite to whoever has fought enough moons, by day, outdoors (one try every 5 s). */

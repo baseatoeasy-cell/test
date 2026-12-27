@@ -235,7 +235,7 @@ public final class ClientSetup {
                 if (holder.hasEffect(ModEffects.BEHEMOTH_MOON.get())) {
                     return 1.0F;
                 }
-                return holder.hasEffect(ModEffects.HAPPY_DAY.get()) ? 0.5F : 0.0F;
+                return holder.hasEffect(ModEffects.HAPPY_DAY.get()) || holder.hasEffect(ModEffects.JOUR_DE_GLOIRE.get()) ? 0.5F : 0.0F;
             });
             ItemProperties.register(ModItems.LUNAR_ALMANAC.get(), BehemothMoon.id("awake"), (stack, level, entity, seed) -> {
                 LivingEntity holder = entity != null ? entity : Minecraft.getInstance().player;

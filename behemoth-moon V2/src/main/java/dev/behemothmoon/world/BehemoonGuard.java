@@ -131,6 +131,7 @@ public final class BehemoonGuard {
         for (ServerPlayer player : moon.players()) {
             player.removeEffect(dev.behemothmoon.registry.ModEffects.BEHEMOTH_MOON.get());
             player.removeEffect(dev.behemothmoon.registry.ModEffects.HAPPY_DAY.get());
+            player.removeEffect(dev.behemothmoon.registry.ModEffects.JOUR_DE_GLOIRE.get());
         }
         for (ServerPlayer player : moon.players()) {
             BlockPos centre = player.blockPosition();

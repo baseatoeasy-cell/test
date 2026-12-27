@@ -176,7 +176,7 @@ final class VeshFilm {
             LuneVesh.retenue = true;
             mc.options.hideGui = false;
             mc.options.bobView().set(true);
-            mc.options.renderDistance().set(10);
+            mc.options.renderDistance().set(KharZuulFilm.PACK ? 6 : 10);
             for (String o : new String[]{"gamemode creative @s", "execute in minecraft:overworld run tp @s 0 160 0", "time set 9000", "gamerule doMobSpawning false", "gamerule sendCommandFeedback false", "gamerule announceAdvancements false",
                     "gamerule doWeatherCycle false", "weather clear", "gamerule keepInventory true", "difficulty hard"}) {
                 KharZuulFilm.ordre(o);

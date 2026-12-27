@@ -25,7 +25,7 @@ public final class VeshCommandes {
                 .then(Commands.literal("avancer").executes(c -> avancer(c.getSource())))
                 .then(Commands.literal("poing").executes(c -> {
                     ServerPlayer p = c.getSource().getPlayerOrException();
-                    PoingDeVesh.tomber(p.serverLevel(), p.position().add(p.getLookAngle().multiply(1, 0, 1).normalize().scale(9)), null, 80);
+                    PoingDeVesh.tomber(p.serverLevel(), p.position().add(p.getLookAngle().multiply(1, 0, 1).normalize().scale(9)), null, Siege.POING);
                     return 1;
                 }))
                 .then(Commands.literal("coeur").executes(c -> {
@@ -44,13 +44,12 @@ public final class VeshCommandes {
                 .then(Commands.literal("etat").executes(c -> etat(c.getSource())));
     }
 
-    /** Whoever asks counts as having beaten him; the moon takes the next night, and that night falls now. */
+    /** Whoever asks counts as ready for this one night; the moon takes the next night, and that night falls now. */
     public static int ceSoir(CommandSourceStack s) throws CommandSyntaxException {
         ServerPlayer p = s.getPlayerOrException();
         ServerLevel w = p.server.overworld();
         VeshDonnees d = VeshDonnees.de(w);
-        d.ouverte = true;
-        d.vainqueurs.add(p.getUUID());
+        d.essais.add(p.getUUID());
         d.avancee.clear();
         d.jour = Long.MIN_VALUE;
         d.setDirty();

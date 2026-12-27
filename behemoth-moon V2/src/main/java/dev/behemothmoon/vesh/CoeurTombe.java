@@ -90,6 +90,7 @@ public final class CoeurTombe extends Entity {
         dev.behemothmoon.kharzuul.Revanche.donner(s, EXPERIENCE);
         Siege.son(w, position(), "creature.khar_zuul.coeur", 2.0F, 1.2F);
         dev.behemothmoon.kharzuul.Sorts.envoyer(w, position(), dev.behemothmoon.kharzuul.Sorts.ONDE, 9, 6, 1.0);
+        LuneVesh.vaincue(w, s);
         if (servis.containsAll(pour)) {
             finA = age + 200;
         }

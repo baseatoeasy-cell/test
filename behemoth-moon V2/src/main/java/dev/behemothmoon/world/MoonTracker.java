@@ -67,6 +67,7 @@ public final class MoonTracker {
 
     private static volatile boolean behemothActive = false;
     private static volatile boolean happyActive = false;
+    private static volatile boolean gloryActive = false;
     private static long currentSerial = 0;
     private static long lastSpawnTick = 0;
     /** True on a Behemoth night (from just before dusk): rain is not allowed. */
@@ -97,6 +98,25 @@ public final class MoonTracker {
     /** True during a Happy Day in this level (only the Overworld has it). */
     public static boolean isHappyDay(ServerLevel level) {
         return happyActive && isOverworld(level) && level.isDay();
+    }
+
+    /** True when this Happy Day is a Day of Glory: everything it gives is stronger. */
+    public static boolean isGloryDay(ServerLevel level) {
+        return gloryActive && isHappyDay(level);
+    }
+
+    /** v2.38.2-vesh2 - the moon of Vesh was broken in the night: the day is his who broke it. */
+    public static void gloire(ServerLevel level) {
+        BehemothSavedData data = BehemothSavedData.get(level);
+        if (!BMConfig.getB(BMConfig.GLOIRE_ENABLED)) {
+            return;
+        }
+        if (data.happyActive) {
+            endHappyDay(level, data);
+        }
+        data.gloire = gloryActive = true;
+        startHappyDay(level, data);
+        ModTriggers.awardAll(level, "jour_de_gloire");
     }
 
     // ------------------------------------------------------------------ main loop
@@ -255,6 +275,7 @@ public final class MoonTracker {
             }
         }
         happyActive = data.happyActive;
+        gloryActive = data.gloire;
     }
 
     private static void roar(ServerLevel level, long serial) {
@@ -277,7 +298,11 @@ public final class MoonTracker {
         data.remember(data.happyHistory, dayIndex(level));
         happyActive = true;
 
-        broadcast(level, BMConfig.HAPPY_START_MESSAGE, "behemothmoon.happy.start_message", true);
+        if (data.gloire) {
+            glory(level, "behemothmoon.gloire.start_message", true);
+        } else {
+            broadcast(level, BMConfig.HAPPY_START_MESSAGE, "behemothmoon.happy.start_message", true);
+        }
 
         RandomSource random = level.random;
         for (ServerPlayer player : level.players()) {
@@ -336,18 +361,24 @@ public final class MoonTracker {
         data.happyActive = false;
         data.setDirty();
         happyActive = false;
-        broadcast(level, BMConfig.HAPPY_END_MESSAGE, "behemothmoon.happy.end_message", false);
+        if (data.gloire) {
+            glory(level, "behemothmoon.gloire.end_message", false);
+        } else {
+            broadcast(level, BMConfig.HAPPY_END_MESSAGE, "behemothmoon.happy.end_message", false);
+        }
+        data.gloire = gloryActive = false;
         HappyDayRewards.sendMerchantsAway(level); // both merchants leave with the Happy Day
         MobEffect happy = ModEffects.HAPPY_DAY.get();
         for (ServerPlayer player : level.players()) {
             player.removeEffect(happy);
+            player.removeEffect(ModEffects.JOUR_DE_GLOIRE.get());
         }
     }
 
     private static void applyHappyEffects(ServerLevel level) {
         int untilDusk = (int) Math.max(BUFF_TICKS, TimeUtil.ticksUntilNight(level));
-        MobEffect happy = ModEffects.HAPPY_DAY.get();
-        List<BMConfig.EffectEntry> effects = BMConfig.happyEffects();
+        MobEffect happy = gloryActive ? ModEffects.JOUR_DE_GLOIRE.get() : ModEffects.HAPPY_DAY.get();
+        List<BMConfig.EffectEntry> effects = gloryActive ? BMConfig.gloryEffects() : BMConfig.happyEffects();
         for (ServerPlayer player : level.players()) {
             if (!player.isAlive()) {
                 continue;
@@ -398,6 +429,14 @@ public final class MoonTracker {
             fireworks.put("Explosions", explosions);
 
             level.addFreshEntity(new FireworkRocketEntity(level, x + 0.5, y + 0.5, z + 0.5, rocket));
+        }
+    }
+
+    private static void glory(ServerLevel level, String key, boolean bold) {
+        for (ServerPlayer player : level.getServer().getPlayerList().getPlayers()) {
+            if (!Behemoon.is(player.level())) {
+                player.sendSystemMessage(Component.translatable(key).withStyle(s -> s.withColor(0xFF6A8E).withBold(bold)));
+            }
         }
     }
 
@@ -527,7 +566,7 @@ public final class MoonTracker {
         }
         Player killer = event.getAttackingPlayer();
         if (killer != null && isHappyDay(level)) {
-            multiplier *= BMConfig.getD(BMConfig.HAPPY_XP_MULTIPLIER);
+            multiplier *= BMConfig.getD(isGloryDay(level) ? BMConfig.GLOIRE_XP : BMConfig.HAPPY_XP_MULTIPLIER);
         }
         if (multiplier != 1.0) {
             event.setDroppedExperience((int) Math.round(event.getDroppedExperience() * multiplier));
@@ -541,6 +580,7 @@ public final class MoonTracker {
         BehemothSavedData data = BehemothSavedData.get(event.getServer().overworld());
         behemothActive = data.behemothActive;
         happyActive = data.happyActive;
+        gloryActive = data.gloire;
         currentSerial = data.moonSerial;
         SpawnReport.logReport();
     }
@@ -549,6 +589,7 @@ public final class MoonTracker {
     public static void onServerStopped(ServerStoppedEvent event) {
         behemothActive = false;
         happyActive = false;
+        gloryActive = false;
         currentSerial = 0;
         lastSpawnTick = 0;
         holdSkies = false;

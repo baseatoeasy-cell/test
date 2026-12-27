@@ -47,15 +47,15 @@ public class LunarFortuneModifier extends LootModifier {
         ItemStack tool = context.getParamOrNull(LootContextParams.TOOL);
         Entity breaker = context.getParamOrNull(LootContextParams.THIS_ENTITY);
         Vec3 origin = context.getParamOrNull(LootContextParams.ORIGIN);
-        if (state == null || tool == null || tool.isEmpty() || origin == null || !(breaker instanceof Player)
-                || !BMConfig.getB(BMConfig.HAPPY_FORTUNE)) {
+        if (state == null || tool == null || tool.isEmpty() || origin == null || !(breaker instanceof Player)) {
             return generatedLoot;
         }
         ServerLevel level = context.getLevel();
         if (!MoonTracker.isHappyDay(level)) {
             return generatedLoot;
         }
-        if (tool.getEnchantmentLevel(Enchantments.SILK_TOUCH) > 0 || tool.getEnchantmentLevel(Enchantments.BLOCK_FORTUNE) >= 3) {
+        int fortune = MoonTracker.isGloryDay(level) ? BMConfig.getI(BMConfig.GLOIRE_FORTUNE) : BMConfig.getB(BMConfig.HAPPY_FORTUNE) ? 3 : 0;
+        if (tool.getEnchantmentLevel(Enchantments.SILK_TOUCH) > 0 || tool.getEnchantmentLevel(Enchantments.BLOCK_FORTUNE) >= fortune) {
             return generatedLoot;
         }
         ResourceLocation tableId = state.getBlock().getLootTable();
@@ -68,7 +68,7 @@ public class LunarFortuneModifier extends LootModifier {
         }
         ItemStack lucky = tool.copy();
         Map<Enchantment, Integer> enchantments = EnchantmentHelper.getEnchantments(lucky);
-        enchantments.put(Enchantments.BLOCK_FORTUNE, 3);
+        enchantments.put(Enchantments.BLOCK_FORTUNE, fortune);
         EnchantmentHelper.setEnchantments(enchantments, lucky);
 
         LootParams.Builder params = new LootParams.Builder(level)

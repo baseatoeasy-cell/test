@@ -19,10 +19,14 @@ public final class VeshDonnees extends SavedData {
     public static final int VAINCU = 4, RENDU = 5;
     private static final String NOM = "behemothmoon_vesh";
 
-    /** Khar'Zuul has been beaten once in this world: from then on the moon may come. */
+    /** Someone of this world has beaten Khar'Zuul and reached the last tier of Paliers: from then on the moon may come. */
     public boolean ouverte;
     /** Those who have beaten him (the moon answers to them). */
     public final Set<UUID> vainqueurs = new HashSet<>();
+    /** Those for whom a command has called it, for one night: they count as ready. */
+    public final Set<UUID> essais = new HashSet<>();
+    /** Broken this night: the day that comes is a Day of Glory. */
+    public boolean brisee;
     /** The moon is up; how many of them this world has seen; the day it rose. */
     public boolean levee;
     public long numero;
@@ -38,12 +42,16 @@ public final class VeshDonnees extends SavedData {
 
     private static VeshDonnees lire(CompoundTag t) {
         VeshDonnees d = new VeshDonnees();
-        d.ouverte = t.getBoolean("ouverte");
+        d.ouverte = t.getBoolean("astrale"); // (before vesh2 it opened for whoever had beaten him: asked again)
+        d.brisee = t.getBoolean("brisee");
         d.levee = t.getBoolean("levee");
         d.numero = t.getLong("numero");
         d.jour = t.contains("jour") ? t.getLong("jour") : Long.MIN_VALUE;
         for (Tag u : t.getList("vainqueurs", Tag.TAG_INT_ARRAY)) {
             d.vainqueurs.add(NbtUtils.loadUUID(u));
+        }
+        for (Tag u : t.getList("essais", Tag.TAG_INT_ARRAY)) {
+            d.essais.add(NbtUtils.loadUUID(u));
         }
         lire(t.getCompound("avancee"), d.avancee);
         lire(t.getCompound("patience"), d.patience);
@@ -67,7 +75,11 @@ public final class VeshDonnees extends SavedData {
 
     @Override
     public CompoundTag save(CompoundTag t) {
-        t.putBoolean("ouverte", ouverte);
+        t.putBoolean("astrale", ouverte);
+        t.putBoolean("brisee", brisee);
+        ListTag q = new ListTag();
+        essais.forEach(u -> q.add(NbtUtils.createUUID(u)));
+        t.put("essais", q);
         t.putBoolean("levee", levee);
         t.putLong("numero", numero);
         t.putLong("jour", jour);
