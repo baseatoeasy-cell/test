@@ -1,0 +1,29 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "aeinfinitybooster"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "RNR",
+  "NAN",
+  "RNR"
+ ],
+ "key": {
+  "R": {
+   "item": "aeinfinitybooster:infinity_card"
+  },
+  "N": {
+   "item": "minecraft:nether_star"
+  },
+  "A": {
+   "item": "behemothmoon:selenian_heart"
+  }
+ },
+ "result": {
+  "item": "aeinfinitybooster:dimension_card"
+ }
+}

@@ -236,6 +236,19 @@ for g, bonus in GEMS.items():
     put(f'data/behemothmoon/gems/{g}.json', {'conditions': mod('apotheosis'), 'weight': 8 if g != 'vesh' else 3, 'quality': 1.5, 'dimensions': [B + 'behemoon'], 'unique': True, 'min_rarity': 'rare' if g != 'vesh' else 'epic', 'bonuses': bonus})
     put(f'assets/apotheosis/models/item/gems/{g}.json', {'parent': 'item/generated', 'textures': {'layer0': f'{B}item/gems/{g}'}})
 
+# ------------------------------------------------------------------ 13, 14. what replaces another mod's own recipe (liens/Recettes.java)
+rec('remplace/aeinfinitybooster/dimension_card', 'aeinfinitybooster', {'type': 'minecraft:crafting_shaped', 'category': 'misc', 'pattern': ['RNR', 'NAN', 'RNR'],
+    'key': {'R': item('aeinfinitybooster:infinity_card'), 'N': item('minecraft:nether_star'), 'A': item(B + 'selenian_heart')}, 'result': item('aeinfinitybooster:dimension_card')})
+DE = 'draconicevolution:'
+AWK = {'tag': 'forge:ingots/draconium_awakened'}; FRAG = item(B + 'khar_zuul_meteor')
+for o in ('sword', 'pickaxe', 'axe', 'shovel', 'hoe', 'bow', 'chestpiece'):
+    rec(f'remplace/draconicevolution/chaotic_{o}', 'draconicevolution', {'type': DE + 'fusion_crafting', 'catalyst': item(DE + 'draconic_' + o), 'tier': 'CHAOTIC', 'total_energy': 128000000,
+        'ingredients': [AWK, item(DE + 'chaotic_core'), AWK, FRAG, AWK, AWK, item(DE + 'chaotic_energy_core'), AWK], 'result': item(f'{DE}chaotic_{o}')})
+# (the staff made from a chaotic pickaxe, sword and shovel has paid already; the one raised from the draconic staff has not)
+rec('remplace/draconicevolution/chaotic_staff_alt', 'draconicevolution', {'type': DE + 'fusion_crafting', 'catalyst': item(DE + 'draconic_staff'), 'tier': 'CHAOTIC', 'total_energy': 1024000000,
+    'ingredients': [item(DE + 'medium_chaos_frag'), item(DE + 'chaotic_core'), item(DE + 'medium_chaos_frag'), item(DE + 'chaotic_energy_core'), item(DE + 'awakened_core'), item(DE + 'awakened_core'), item(DE + 'large_chaos_frag'),
+                    item(DE + 'chaotic_energy_core'), item(DE + 'large_chaos_frag'), item(DE + 'chaotic_energy_core'), FRAG, FRAG, FRAG], 'result': item(DE + 'chaotic_staff')})
+
 # ------------------------------------------------------------------ models of our own pieces
 for m in METAUX:
     put(f'assets/behemothmoon/models/item/crushed_raw_{m}.json', {'parent': 'item/generated', 'textures': {'layer0': f'{B}item/liens/crushed_raw_{m}'}})

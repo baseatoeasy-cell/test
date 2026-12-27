@@ -4142,6 +4142,17 @@ public final class SkyShots {
         final int fy = y - 1;
         var L = Behemoon.LEVEL;
         java.util.function.Function<String, net.minecraft.world.item.Item> item = n -> net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation(n));
+        if (part.startsWith("q246c")) { // the crafts of other mods that now ask for something of Behemoon
+            say239(server, p -> {
+                for (var r : server.getRecipeManager().getRecipes()) {
+                    var o = net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(r.getResultItem(server.registryAccess()).getItem());
+                    if (o != null && (o.getPath().equals("dimension_card") || o.getNamespace().equals("draconicevolution") && o.getPath().matches("chaotic_(sword|pickaxe|axe|shovel|hoe|bow|chestpiece|staff|capacitor)"))) {
+                        log("q246 " + o.getPath() + " by " + r.getId() + ": " + r.getIngredients().stream().map(i -> i.getItems().length == 0 ? "-" : i.getItems()[0].getItem().toString()).toList());
+                    }
+                }
+            }, 10);
+            return;
+        }
         if (part.startsWith("q246a")) {
             say239(server, p -> {
                 p.setGameMode(net.minecraft.world.level.GameType.CREATIVE);

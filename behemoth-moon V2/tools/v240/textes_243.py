@@ -66,6 +66,12 @@ NAMES.update({
     _J + "pots": (
         "Botany Pots : l'orge d'Ilun, le seigle des embruns et le prunellier du Croissant poussent en pot, dans toute terre ou terre labourée.\nLe jade veut la terre du Val : terre, herbe ou terre labourée sélénienne. Dans un pot, la terre labourée sélénienne fait pousser 15 % plus vite.",
         "Botany Pots: Ilun barley, spray rye and the Crescent blackthorn grow in a pot, in any dirt or farmland.\nJade wants the Vale's soil: Selenian soil, grass or farmland. In a pot, Selenian farmland grows things 15% faster."),
+    _J + "reseau": (
+        "Applied Energistics 2 : la carte de dimension demande maintenant un Astre du Passage, à la place de l'œil de l'Ender.\nPosée dans un point d'accès sans fil, elle ouvre ta base depuis Béhémoon.",
+        "Applied Energistics 2: the dimension card now asks for a Star of Passage, instead of the eye of ender.\nIn a wireless access point, it opens your base from Behemoon."),
+    _J + "chaos": (
+        "Draconic Evolution : chaque pièce de l'équipement chaotique (épée, pioche, hache, pelle, houe, arc, plastron) demande en plus un Fragment du monde perdu de Khar'Zuul.\nLe bâton fait à partir d'outils chaotiques n'en demande pas d'autre ; celui tiré du bâton draconique en demande 3.",
+        "Draconic Evolution: each piece of chaotic gear (sword, pickaxe, axe, shovel, hoe, bow, chestpiece) also asks for one of Khar'Zuul's Lost World Fragments.\nThe staff made from chaotic tools asks for no more; the one raised from the draconic staff asks for 3."),
     _J + "gemmes": (
         "Apotheosis : quatre gemmes ne se trouvent que sur Béhémoon.\nVal (vie, soin, minage) : en minant les minerais du Val, sans Toucher de soie (1,5 %).\nCroissant (froid, arc, vitesse) : sur les bêtes qui t'attaquent dans les îles de Régolithe (4,5 %).\nLégion (percée, critique, armure) : sur les soldats et les bêtes des Terres écarlates (4,5 %).\nVesh (feu, coup fatal) : sur le Drake de Vesh (20 %), toujours épique ou mieux.\nPose-les dans un équipement à châsses, à la table de forge.",
         "Apotheosis: four gems are only found on Behemoon.\nVale (life, healing, mining): from the ores of the Vale, without Silk Touch (1.5%).\nCrescent (cold, bow, speed): on the beasts that attack you in the Regolith isles (4.5%).\nLegion (pierce, critical, armour): on the soldiers and beasts of the Scarlet Lands (4.5%).\nVesh (fire, last blow): on the Drake of Vesh (20%), always epic or better.\nSet them in socketed gear at the smithing table."),

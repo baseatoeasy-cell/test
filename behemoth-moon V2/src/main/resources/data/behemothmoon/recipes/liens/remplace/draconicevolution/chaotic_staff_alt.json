@@ -1,0 +1,58 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "draconicevolution"
+  }
+ ],
+ "type": "draconicevolution:fusion_crafting",
+ "catalyst": {
+  "item": "draconicevolution:draconic_staff"
+ },
+ "tier": "CHAOTIC",
+ "total_energy": 1024000000,
+ "ingredients": [
+  {
+   "item": "draconicevolution:medium_chaos_frag"
+  },
+  {
+   "item": "draconicevolution:chaotic_core"
+  },
+  {
+   "item": "draconicevolution:medium_chaos_frag"
+  },
+  {
+   "item": "draconicevolution:chaotic_energy_core"
+  },
+  {
+   "item": "draconicevolution:awakened_core"
+  },
+  {
+   "item": "draconicevolution:awakened_core"
+  },
+  {
+   "item": "draconicevolution:large_chaos_frag"
+  },
+  {
+   "item": "draconicevolution:chaotic_energy_core"
+  },
+  {
+   "item": "draconicevolution:large_chaos_frag"
+  },
+  {
+   "item": "draconicevolution:chaotic_energy_core"
+  },
+  {
+   "item": "behemothmoon:khar_zuul_meteor"
+  },
+  {
+   "item": "behemothmoon:khar_zuul_meteor"
+  },
+  {
+   "item": "behemothmoon:khar_zuul_meteor"
+  }
+ ],
+ "result": {
+  "item": "draconicevolution:chaotic_staff"
+ }
+}
