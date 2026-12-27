@@ -1,0 +1,50 @@
+P 0.0000 voyage
+P 0.0000 la rive
+P 0.0000 ce soir
+P 0.0000 l'attendre
+P 0.0000 elle se leve
+P 0.0000 elle monte, sans film
+P 0.0000 elle monte
+P 0.0000 elle monte encore, sans film
+P 0.0000 elle est la
+P 0.0000 la terre
+P 0.0000 la plaine
+P 0.0000 le siege, avant
+P 0.0000 le siege
+P 0.0000 on attend l'ancre
+P 0.0000 une ancre tombe
+P 0.0000 vers une ancre
+P 0.0000 sa garde
+P 9.0000 un mur devant le Titan
+P 9.0000 la garde tombee, avant
+P 9.0000 on la frappe
+P 9.0000 elle cede
+P 9.0000 le poing, avant
+P 9.0000 le poing
+P 9.0000 les autres
+P 9.0000 avant le bras
+P 9.0000 le bras droit
+P 9.0000 contre lui
+P 9.0000 il tombe
+P 9.0000 la lune se brise
+P 23.0000 vers le coeur
+P 23.0000 le coeur
+P 23.0000 on l'ouvre
+P 26.5000 le jour se leve
+P 34.5000 la Main, avant
+P 34.5000 la Main
+P 39.9167 l'almanach, avant
+P 39.9167 l'almanach
+P 46.9167 on le ferme
+P 46.9167 JEI, les braises
+P 72.9167 JEI ferme
+P 72.9167 fin
+P 72.9167 palier 0
+P 72.9167 palier 1
+P 72.9167 palier 2
+P 72.9167 palier 3
+P 72.9167 palier 4
+P 72.9167 palier, fin
+P 72.9167 palier, ouverte
+P 72.9167 les rangs
+P 72.9167 fin des fins
