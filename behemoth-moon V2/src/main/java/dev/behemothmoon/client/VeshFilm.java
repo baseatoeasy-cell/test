@@ -419,12 +419,12 @@ final class VeshFilm {
         moment("on le ferme", 0.5, false, () -> mc.setScreen(null), null);
         // the embers of Vesh in JEI (when it is there): U on an ember, then each page
         if (net.minecraftforge.fml.ModList.get().isLoaded("jei")) {
-            moment("JEI, les braises", 13, true, () -> log("JEI : " + dev.behemothmoon.compat.BehemoonJei.showUses(new ItemStack(VeshRegistre.BRAISE.get()))), i -> {
-                if (i == 30) {
+            moment("JEI, les braises", 26, true, () -> log("JEI : " + dev.behemothmoon.compat.BehemoonJei.showUses(new ItemStack(VeshRegistre.BRAISE.get()))), i -> {
+                if (i == 20) {
                     dev.behemothmoon.compat.BehemoonJei.montrerBraises(false);
-                } else if (i == 180) {
-                    dev.behemothmoon.compat.BehemoonJei.montrerBraises(true);
-                } else if (i > 30 && i % 40 == 30 && mc.screen != null) {
+                } else if (i > 20 && i % 120 == 20) {
+                    log("JEI, onglet suivant : " + dev.behemothmoon.compat.BehemoonJei.montrerBraises(true));
+                } else if (i > 20 && i % 40 == 20 && mc.screen != null) {
                     mc.screen.keyPressed(org.lwjgl.glfw.GLFW.GLFW_KEY_PAGE_DOWN, 0, 0);
                 }
             });

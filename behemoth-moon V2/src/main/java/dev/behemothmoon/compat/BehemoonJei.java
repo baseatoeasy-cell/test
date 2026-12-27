@@ -170,21 +170,32 @@ public class BehemoonJei implements IModPlugin {
                 new ItemStack(ForgeRegistries.ITEMS.getValue(BehemothMoon.id(egg))))));
     }
 
-    /** (For the tests: the embers' own tab, then their pages among the regional anvils'.) */
-    public static void montrerBraises(boolean enclumes) {
+    /** (For the tests: what U shows on an ember, then one tab further each time.) */
+    public static String montrerBraises(boolean suivant) {
         var rt = (mezz.jei.api.runtime.IJeiRuntime) runtime;
-        if (enclumes) {
-            var f = rt.getJeiHelpers().getFocusFactory().createFocus(mezz.jei.api.recipe.RecipeIngredientRole.INPUT, mezz.jei.api.constants.VanillaTypes.ITEM_STACK, new ItemStack(dev.behemothmoon.vesh.VeshRegistre.BRAISE.get()));
-            rt.getRecipeManager().createRecipeCategoryLookup().limitTypes(java.util.List.of(BehemoonGuides.ANVIL)).get().findFirst()
-                    .ifPresent(c -> page(rt, c, VeshGuide.enclumes(), f));
-        } else {
-            rt.getRecipesGui().showTypes(java.util.List.of(VeshGuide.TYPE));
+        if (!suivant) {
+            rt.getRecipesGui().show(java.util.List.of(rt.getJeiHelpers().getFocusFactory().createFocus(mezz.jei.api.recipe.RecipeIngredientRole.INPUT, mezz.jei.api.constants.VanillaTypes.ITEM_STACK,
+                    new ItemStack(dev.behemothmoon.vesh.VeshRegistre.BRAISE.get()))));
+            return "";
         }
-    }
-
-    @SuppressWarnings("unchecked")
-    private static <T> void page(mezz.jei.api.runtime.IJeiRuntime rt, mezz.jei.api.recipe.category.IRecipeCategory<?> c, java.util.List<T> pages, mezz.jei.api.recipe.IFocus<?> f) {
-        rt.getRecipesGui().showRecipes((mezz.jei.api.recipe.category.IRecipeCategory<T>) c, pages, java.util.List.of(f));
+        try { // (JEI gives no way to turn its tabs from outside: by its own logic, whatever its version)
+            Object gui = rt.getRecipesGui();
+            for (var f : gui.getClass().getDeclaredFields()) {
+                if (f.getName().equals("logic")) {
+                    f.setAccessible(true);
+                    Object l = f.get(gui);
+                    var m = l.getClass().getMethod("nextRecipeCategory");
+                    m.setAccessible(true);
+                    m.invoke(l);
+                    var c = l.getClass().getMethod("getSelectedRecipeCategory");
+                    c.setAccessible(true);
+                    return ((mezz.jei.api.recipe.category.IRecipeCategory<?>) c.invoke(l)).getTitle().getString();
+                }
+            }
+        } catch (ReflectiveOperationException e) {
+            return e.toString();
+        }
+        return "?";
     }
 
     /** How many information pages JEI has for an item (its uses, U). */
