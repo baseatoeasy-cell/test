@@ -222,7 +222,7 @@ def borrow(src,clip,dst,name=None,arms=True,carry=.35):
         WP[:,i]=WP[:,p]+qr(WQ[:,p],LP[:,i]); WQ[:,i]=TQ.get(i,qm(WQ[:,p],LQ[:,i]))
     dst.add(name,WQ,WP,np.ones((F,len(dst.names),3)))
 # ------------------------------------------------------------------ gait
-STRIDE={('cavalier_de_bronze','Pas'):1.05,('cavalier_de_bronze','Galop'):3.4,('cavalier_de_bronze','Trot'):2.,('cavalier_jade','marche'):1.15,('cavalier_jade','trot'):2.,('molosse_de_garde_de_korvath','marche'):.8,('molosse_de_garde_de_korvath','course'):3.,**{(n,'course'):1.75 for n in('lancier_jade','rempart_jade','archer_jade','prismiste_jade','soigneuse')}}
+STRIDE={('cavalier_de_bronze','Pas'):1.05,('cavalier_de_bronze','Galop'):3.4,('cavalier_de_bronze','Trot'):2.,('cavalier_jade','marche'):1.15,('cavalier_jade','trot'):3.3,('molosse_de_garde_de_korvath','marche'):.8,('molosse_de_garde_de_korvath','course'):3.,**{(n,'course'):1.75 for n in('lancier_jade','rempart_jade','archer_jade','prismiste_jade','soigneuse')}}
 def gait(s,clip):
     """Metres a cycle covers, and the phase where the right foot lands."""
     key='g_'+clip

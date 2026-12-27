@@ -92,7 +92,7 @@ def p09(S):
     f=front(8); z=L0(S,f,8); zone(S,(-24,24,-8,40,0,9),450); g=S.g; tm=1.35; S.clock=lambda t:t if t<1.25 else 1.25+(t-1.25)*.38 if t<2.4 else 1.687+(t-2.4)*.38+.31*max(0,t-2.6)**1.5; S.Tw=S.clock(S.T); K=0
     for i in range(16):
         y=.6+(i%8)*3.1+(i//8)*1.5; tt=tm+.05*(i%8)+.42*(i//8)+.05*g.random(); a=('cavalier_jade','cavalier_ivoire','cavalier')[i%3]; b='tusker' if i%3==1 else 'cavalier_de_bronze'; xm=front(8)+g.normal()*.3; dl=-.95 if i%2 else .95
-        for s,n,v,o in ((1,a,8.2,dl),(-1,b,7. if b=='tusker' else 8.4,-dl)):
+        for s,n,v,o in ((1,a,6.6,dl),(-1,b,6. if b=='tusker' else 7.2,-dl)):
             gap=1.9 if n!='tusker' else 2.3; f_=lambda T,s=s,v=v,tt=tt,y=y,o=o,gap=gap,xm=xm,n=n:np.stack([xm+s*np.where(np.asarray(T)<tt+.45*(o*s>0)*0,v*(np.asarray(T)-tt),v*(np.asarray(T)-tt)*(.55 if n!='tusker' else .8))-s*gap*.5,np.full(len(np.asarray(T)),y+o)],1)
             def path(T,f_=f_): r=f_(T); return np.concatenate([M.gauss(r[:,:1],6.),r[:,1:]],1) if len(r)>8 else r
             c=Being(n,path,90*s,1.05,seed=i*2+(s<0)); 
@@ -102,8 +102,8 @@ def p09(S):
         sparks(S,tt,xm,y,z+2.1,60,6.); S.dust(tt,xm,y,9,6,1.5,(.24,.19,.15),up=2,life=1.,a=.18); flash(S,tt,xm,y,z+2.,8,1.4); S.hits.append((tt,xm,y,2.1))
         S.lamp(lambda t,y=y:np.array([xm,y-1.4,z+2.4]),lambda t,tt=tt:0. if t<tt else 1500*math.exp(-(t-tt)*9),(1.,.75,.45),.7)
     for i in range(16):
-        y=30+i*3.3; [A.unit(S,n,sd,24-8*0,y,y+.1,1,9,1,i,('run',8.,0)) for sd,n in ((0,'cavalier_jade'),(1,'cavalier_de_bronze'))]
-    for q in range(60): t=-.4+q*.03; s=1 if q%2 else -1; S.dust(t,f-s*(8.2*max(0,tm-t)+4+4*g.random()),32*g.random()+2,5,2.,1.5,(.24,.19,.15),up=1.5,life=.8,a=.15)
+        y=30+i*3.3; [A.unit(S,n,sd,24-8*0,y,y+.1,1,9,1,i,('run',6.8,0)) for sd,n in ((0,'cavalier_jade'),(1,'cavalier_de_bronze'))]
+    for q in range(60): t=-.4+q*.03; s=1 if q%2 else -1; S.dust(t,f-s*(6.6*max(0,tm-t)+4+4*g.random()),32*g.random()+2,5,2.,1.5,(.24,.19,.15),up=1.5,life=.8,a=.15)
     A.host(S,0,-20,90,21,3); A.host(S,1,-20,90,21,4); A.standards(S,None,0,-20,90,21); A.standards(S,None,1,-20,90,21)
     S.cam=C([(0,f-4.6,-14.2,z+2.3),(1.25,f-1.2,-9.6,z+1.8),(3.6,f-1.8,-8.2,z+2.2)]); S.to=C([(0,f-1.5,8,z+2.6),(1.25,f+.1,8,z+2.3),(3.6,f+.2,8,z+2.4)]); S.fov=lambda t:62-8*k01(.2,1.4,t); S.shake=lambda t:.35+1.3*math.exp(-max(0,t-1.3)*2.6)*(t>1.3)
 def p10(S):

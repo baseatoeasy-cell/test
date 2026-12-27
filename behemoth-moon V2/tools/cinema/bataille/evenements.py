@@ -2,7 +2,7 @@
 import sys,json,math,numpy as np
 import plateau as P; sys.modules['plateau']=P
 import bpy,scene as SC,plans
-P.LEN.update({k:v[0] for k,v in plans.PLANS.items()}); out=[]; t0=0.; cuts=[]
+P.LEN.update({k:v[0] for k,v in plans.PLANS.items()}); out=[]; MK={}; t0=0.; cuts=[]
 for n in sorted(plans.PLANS):
     SC.FPS=60; SC.reset(); SC.sky_group(); plans.V.SK.clear(); plans.V.Z.Model.cache.clear(); plans.V.Z.Wyvern.cache.clear(); plans.V.MESH.clear(); S=P.Shot(n); plans.PLANS[n][1](S); G=S.G=P.Ground(S.L); F=np.arange(0,S.T,1/60.); TW=np.array([S.clock(t) for t in F]); cuts.append((n,round(t0,3),S.T))
     def ev(tw,kind,x,y,z):
@@ -20,5 +20,6 @@ for n in sorted(plans.PLANS):
             if getattr(b,'keep',False): Q,X=b.solve(T,G); b.Tw,b.Qw,b.Pw=T,Q,X
         for f in S.late: f(S)
         for t,_ in S.steps: ev(t,'pas',0,0,0)
+    for k,w in getattr(S,'marks',{}).items(): MK[k]=round(t0+float(np.interp(w,TW,F)),3)
     t0+=S.T
-json.dump(dict(cuts=cuts,ev=sorted(out)),open(sys.argv[1],'w')); print(len(out),cuts)
+json.dump(dict(cuts=cuts,ev=sorted(out),marks=MK),open(sys.argv[1],'w')); print(len(out),cuts)
