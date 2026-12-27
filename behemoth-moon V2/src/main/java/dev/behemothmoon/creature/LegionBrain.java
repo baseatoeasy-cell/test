@@ -141,6 +141,7 @@ public final class LegionBrain {
         if (m.baseSpecies().id.equals("legionnaire_de_ligne")) {
             goals.addGoal(0, new dev.behemothmoon.legion.Baliste.Tir(m));
         }
+        goals.addGoal(4, new dev.behemothmoon.ronde.Soldats.Consignes(m)); // v2.41.0 - the orders of his round stone, if he has one
         if (b.has("patrol")) {
             goals.addGoal(5, new PatrolGoal(m));
         }
@@ -1749,7 +1750,7 @@ public final class LegionBrain {
 
         @Override
         public boolean canUse() {
-            return m.getTarget() == null && !m.busy() && Math.floorMod(m.level().getGameTime() - m.getId(), 20L) < 2 && !(TuskerLife.is(m) && TuskerLife.calmed(m));
+            return m.pierre == null && m.getTarget() == null && !m.busy() && Math.floorMod(m.level().getGameTime() - m.getId(), 20L) < 2 && !(TuskerLife.is(m) && TuskerLife.calmed(m));
         }
 
         @Override
@@ -1834,7 +1835,7 @@ public final class LegionBrain {
             if (m.home == null) {
                 m.home = m.blockPosition();
             }
-            if (m.baseSpecies().behavior.has("patrol") && !(TuskerLife.is(m) && TuskerLife.calmed(m)) || m.isLeashed() || m.baby()) {
+            if (m.pierre != null || m.baseSpecies().behavior.has("patrol") && !(TuskerLife.is(m) && TuskerLife.calmed(m)) || m.isLeashed() || m.baby()) {
                 return false;
             }
             // v2.35.0 - those who make rounds (soldiers, golem) come back from beyond them

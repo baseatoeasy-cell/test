@@ -1,9 +1,19 @@
 name: Khar'Zuul (trial)
 
 # Khar'Zuul lives on the "khar-zuul" branch only. The jar and the report of the automatic trial are published on
-# "essai-khar-zuul". main, its version and the "builds" branch are not touched.
+# "essai-khar-zuul" when started by hand on main, on "builds-khar-zuul" at each push on the branch "khar-zuul".
+# main, its version and the "builds" branch are not touched.
 on:
+  push:
+    branches: [khar-zuul]
   workflow_dispatch:
+    inputs:
+      travail:
+        description: "essai: the trial on a server alone, nothing published (its report is in the log)"
+        default: ""
+
+env:
+  OU: ${{ github.ref_name == 'khar-zuul' && 'builds' || 'essai' }}-khar-zuul
 
 permissions:
   contents: write
@@ -29,6 +39,7 @@ jobs:
           ./gradlew build --no-daemon 2>&1 | tee /tmp/out/compilation.txt
           cp build/libs/*.jar /tmp/out/
           rm -f /tmp/out/*-sources.jar /tmp/out/*-slim.jar
+          pip install -q pyoxipng deflate && python3 tools/ci/alleger.py /tmp/out/*.jar
       - name: Trial on a real server (both lives, automatic players)
         if: success()
         working-directory: "behemoth-moon V2"
@@ -40,26 +51,32 @@ jobs:
           mkdir -p run
           echo "eula=true" > run/eula.txt
           printf "online-mode=false\nspawn-protection=0\nlevel-type=minecraft\\\\:flat\ndifficulty=hard\nmax-tick-time=-1\n" > run/server.properties
-          timeout 1500 ./gradlew runServer --no-daemon > /tmp/out/serveur.txt 2>&1 || true
+          ulimit -f 1048576   # (1 GiB a file: a server that repeats itself must not fill the disk and take the machine with it)
+          (while sleep 60; do date -u +%T; free -m | sed -n 2p; df -h / | tail -1; tail -n 1 run/kharzuul-essai.txt | cut -c1-200; ls -l run/logs/latest.log; done) & SUIVI=$!
+          timeout -k 30 1500 ./gradlew runServer --no-daemon > /tmp/out/serveur.txt 2>&1 || true
+          kill $SUIVI || true
+          pkill -9 -f fml.loading || true
+          tail -n 25 run/kharzuul-essai.txt | cut -c1-220; tail -n 15 /tmp/out/serveur.txt | cut -c1-300
           cp run/kharzuul-essai.txt /tmp/out/essai.txt || true
           grep -nE "ERROR|Exception|Caused by|at dev.behemothmoon.kharzuul" run/logs/latest.log | head -80 > /tmp/out/erreurs.txt || true
           tail -c 60000 /tmp/out/serveur.txt > /tmp/out/s && mv /tmp/out/s /tmp/out/serveur.txt
           cp /tmp/mods.toml src/main/resources/META-INF/mods.toml
       - name: Publish on "essai-khar-zuul"
-        if: always()
+        if: always() && inputs.travail != 'essai'
         run: |
           mkdir -p /tmp/out && cd /tmp/out
           ls -l *.jar > taille.txt || true
           # GitHub refuses a file over 100 MiB: the reports must be published all the same
           find . -name "*.jar" -size +99M -exec sh -c 'split -b 60M "$1" "$1.partie-" && rm "$1"' _ {} \;
-          git init -q -b essai-khar-zuul
+          git init -q -b "$OU"
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
           git add -A
           git commit -q -m "Khar'Zuul test build of ${GITHUB_SHA}"
-          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" essai-khar-zuul
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" "$OU"
 
   vues:
+    if: inputs.travail != 'essai'
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
@@ -134,15 +151,16 @@ jobs:
           cp "$G"/screenshots/*.txt /tmp/out/ 2>/dev/null || true
           [ -f plain-latest.log ] && grep -E "SkyShots|CHAT|khar_zuul|Sound|ERROR|Exception|Caused|at dev.behemothmoon|WARN.*ehemo|hader" plain-latest.log | head -600 > /tmp/out/journal.txt
           cd /tmp/out
-          git init -q -b essai-khar-zuul-vues
+          git init -q -b "${OU}-vues"
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
           touch LISEZMOI.txt
           git add -A
           git commit -q -m "Khar'Zuul in the game, ${GITHUB_SHA}"
-          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" essai-khar-zuul-vues
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" "${OU}-vues"
 
   banc:
+    if: inputs.travail != 'essai'
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
@@ -213,15 +231,16 @@ jobs:
           [ -f plain-latest.log ] || tail -30 plain.log
           [ -f plain-latest.log ] && grep -E "SkyShots|CHAT|khar_zuul|Paliers menu|ERROR|Exception|Caused|at dev.behemothmoon|at net.minecraft" plain-latest.log | head -1500 > /tmp/out/journal.txt
           cd /tmp/out
-          git init -q -b essai-khar-zuul-banc
+          git init -q -b "${OU}-banc"
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
           touch LISEZMOI.txt
           git add -A
           git commit -q -m "Khar'Zuul, every attack measured, ${GITHUB_SHA}"
-          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" essai-khar-zuul-banc
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" "${OU}-banc"
 
   film:
+    if: inputs.travail != 'essai'
     runs-on: ubuntu-24.04
     timeout-minutes: 150
     strategy:
@@ -240,6 +259,8 @@ jobs:
         run: |
           chmod +x ./gradlew
           ./gradlew build --no-daemon -q
+          rm -f build/libs/*-sources.jar build/libs/*-slim.jar
+          pip install -q pyoxipng deflate && python3 tools/ci/alleger.py build/libs/*.jar   # (the very jar that is delivered)
       - name: Tools (virtual screen, software OpenGL, launcher)
         run: |
           sudo apt-get update -q
@@ -291,6 +312,7 @@ jobs:
           else
             export EXTRA_JVM="-Dbehemothmoon.skyshots.film=true -Dbehemothmoon.skyshots.film.vesh=true -Dbehemothmoon.skyshots.film.court=true -Dbehemothmoon.vesh.bras=korvath"
             python3 "behemoth-moon V2/tools/ci/modrinth_get.py" jei "$HOME/game/mods" 15.2.0. || true
+            git clone -q --depth 1 -b builds https://github.com/baseatoeasy-cell/palier-mod /tmp/paliers && cp /tmp/paliers/paliers-*.jar "$HOME/game/mods/"
           fi
           T="behemoth-moon V2/tools/ci"
           if echo "$EXTRA_JVM" | grep -q film.pack; then
@@ -317,10 +339,10 @@ jobs:
           [ -f plain-latest.log ] || tail -30 plain.log
           [ -f plain-latest.log ] && grep -E "SkyShots|CHAT|khar_zuul|Paliers menu|ERROR|Exception|Caused|at dev.behemothmoon|at net.minecraft|WARN.*ehemo|hader" plain-latest.log | head -900 > /tmp/out/journal.txt
           cd /tmp/out
-          git init -q -b essai-khar-zuul-film-${{ matrix.mode }}
+          git init -q -b "${OU}-film-${{ matrix.mode }}"
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
           touch LISEZMOI.txt
           git add -A
           git commit -q -m "Khar'Zuul filmed in the game, ${GITHUB_SHA}"
-          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" essai-khar-zuul-film-${{ matrix.mode }}
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" "${OU}-film-${{ matrix.mode }}"

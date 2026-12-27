@@ -100,6 +100,11 @@ public final class ModItems {
             }, new Item.Properties().rarity(Rarity.EPIC).fireResistant()));
         }
     }
+    /** v2.41.0 - the round stones (ronde/PierreDeRonde). */
+    public static final RegistryObject<Item> RONDE_LEGION = ITEMS.register("pierre_de_ronde_legion",
+            () -> new dev.behemothmoon.ronde.PierreDeRonde.Objet(ModBlocks.RONDE_LEGION.get(), new Item.Properties().rarity(Rarity.EPIC).fireResistant()));
+    public static final RegistryObject<Item> RONDE_VAL = ITEMS.register("pierre_de_ronde_val",
+            () -> new dev.behemothmoon.ronde.PierreDeRonde.Objet(ModBlocks.RONDE_VAL.get(), new Item.Properties().rarity(Rarity.EPIC).fireResistant()));
     /** Khar'Zuul in stone: he leaves it when his door closes. */
     public static final RegistryObject<Item> STATUE_KHAR_ZUUL = ITEMS.register("statue_de_khar_zuul",
             () -> new dev.behemothmoon.block.StatueBlock.Objet(ModBlocks.STATUE_KHAR_ZUUL.get(), new Item.Properties().stacksTo(16).rarity(Rarity.EPIC).fireResistant()));

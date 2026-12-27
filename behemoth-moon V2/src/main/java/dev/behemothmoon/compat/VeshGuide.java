@@ -43,7 +43,7 @@ final class VeshGuide {
     private static final String[][] ARMES = {{"thalven_claw"}, {"korvath_hammer", "korvath_horn"}, {"ysmera_grimoire", "ysmera_bracelet"}, {"legion_sword", "legion_dragon"}, {"khar_zuul_bow", "khar_zuul_heart"}};
     private static final String[] ENCLUMES = {"", "enclume_selenite", "enclume_argent_lunaire", "enclume_sanguinite", "enclume_heliorite"};
     private static final int[][] NIVEAUX = {{10, 20, 30}, {5, 10, 15}, {10, 20, 30}, {10, 20, 30}, {3, 5, 8}};
-    private static final int W = 178, H = 112, ROUGE = 0xFF9C1236, ENCRE = 0xFF404040, GRIS = 0xFF6A6A6A;
+    private static final int W = 178, H = 121, ROUGE = 0xFF9C1236, ENCRE = 0xFF404040, GRIS = 0xFF6A6A6A;
 
     private VeshGuide() {
     }
@@ -119,7 +119,7 @@ final class VeshGuide {
 
     static void recipes(IRecipeRegistration reg) {
         List<Page> l = new ArrayList<>();
-        for (String s : new String[]{"armes", "armures", "quoi", "enclumes", "venue"}) {
+        for (String s : new String[]{"quoi", "armes", "armures", "enclumes", "venue"}) {
             l.add(new Page(s));
         }
         reg.addRecipes(TYPE, l);
@@ -176,6 +176,9 @@ final class VeshGuide {
 
         @Override
         public void setRecipe(IRecipeLayoutBuilder b, Page r, IFocusGroup f) {
+            // (all five pages, whether one asks what the embers are for or where they come from)
+            b.addInvisibleIngredients(RecipeIngredientRole.INPUT).addItemStack(braises(1));
+            b.addInvisibleIngredients(RecipeIngredientRole.OUTPUT).addItemStack(braises(1));
             switch (r.quoi) {
                 case "armes", "armures" -> {
                     for (int i = 0; i < Braises.MAX; i++) {
@@ -199,7 +202,6 @@ final class VeshGuide {
                     for (int i = 0; i < ENCLUMES.length; i++) {
                         mettre(b, RecipeIngredientRole.CATALYST, 3, 15 + 19 * i, List.of(enclume(ENCLUMES[i])));
                     }
-                    b.addInvisibleIngredients(RecipeIngredientRole.INPUT).addItemStack(braises(1));
                 }
                 default -> {
                     mettre(b, RecipeIngredientRole.INPUT, 3, 20, List.of(BehemoonGuides.st("seal_vesh_moon")));

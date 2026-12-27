@@ -2478,6 +2478,8 @@ public final class SkyShots {
             lord239(server, x, y, z, clear, part);
         } else if (part.startsWith("q240")) {
             combat240(server, x, y, z, part);
+        } else if (part.startsWith("q243")) {
+            rondes243(server, x, y, z, part);
         } else if (part.startsWith("q242")) {
             reunion242(server, x, y, z, part);
         } else if (part.startsWith("q241")) {

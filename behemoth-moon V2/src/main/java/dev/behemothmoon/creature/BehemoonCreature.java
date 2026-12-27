@@ -460,6 +460,9 @@ public class BehemoonCreature extends PathfinderMob {
     @Override
     protected void customServerAiStep() {
         super.customServerAiStep();
+        if (pierre != null && tickCount % 40 == 3) {
+            dev.behemothmoon.ronde.Soldats.verifier(this);
+        }
         if (tickCount % 20 == 0 && baseSpecies().behavior.has("mend") && getHealth() < getMaxHealth() && tickCount - getLastHurtByMobTimestamp() > 120) {
             heal(getMaxHealth() * LegionBrain.f(baseSpecies().behavior, "mend", 0.0F)); // v2.36.0 - left in peace, the golem closes its cracks
         }
@@ -811,6 +814,13 @@ public class BehemoonCreature extends PathfinderMob {
     private float yawRate;
     /** Territory anchor (Dragon) and trust gained with fodder (Valcorne). */
     public net.minecraft.core.BlockPos home;
+    /** v2.41.0 - the round stone he belongs to (ronde/PierreDeRonde), his rank among its soldiers, how far apart they stand, its orders. */
+    public net.minecraft.core.BlockPos pierre;
+    public int rang, effectif;
+    public double ecart = 1.6;
+    public dev.behemothmoon.ronde.PierreDeRonde.Consigne consigne;
+    /** Laid down with a building that was saved with its soldiers: not one of them. */
+    public boolean copie;
     public int habituation;
     /** v2.20.0 - Valcorne husbandry (ValcorneLife): feeding, pairing, recovery, growth, moult; game-time deadlines. */
     public long lastFeed = -1000L;
@@ -1143,6 +1153,10 @@ public class BehemoonCreature extends PathfinderMob {
         if (home != null) {
             tag.putLong("Home", home.asLong());
         }
+        if (pierre != null) {
+            tag.putLong("PierreDeRonde", pierre.asLong());
+            tag.putUUID("PierreMoi", getUUID());
+        }
         if (habituation > 0) {
             tag.putInt("Habituation", habituation);
         }
@@ -1187,6 +1201,10 @@ public class BehemoonCreature extends PathfinderMob {
         tailAt = tag.contains("TailAt") ? tag.getLong("TailAt") : -1L;
         if (tag.contains("Home")) {
             home = net.minecraft.core.BlockPos.of(tag.getLong("Home"));
+        }
+        if (tag.contains("PierreDeRonde")) {
+            pierre = net.minecraft.core.BlockPos.of(tag.getLong("PierreDeRonde"));
+            copie = !tag.hasUUID("PierreMoi") || !tag.getUUID("PierreMoi").equals(getUUID());
         }
         habituation = tag.getInt("Habituation");
         if (tag.contains("MoultNext")) {

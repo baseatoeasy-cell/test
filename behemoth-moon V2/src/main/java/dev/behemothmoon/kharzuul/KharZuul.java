@@ -3372,8 +3372,17 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
             note("mort");
             trone(0);
             vainqueurs.clear();
+            // (v2.41.0: counted again at this very instant, and in creative too, as for his first victory: beaten by a command before his first
+            // second of fight, or by someone building in creative, he left his statue and nothing else - Alexandre, 27/12)
+            for (ServerPlayer p : ((ServerLevel) level()).players()) {
+                if (!p.isSpectator() && (presents.contains(p) || p.isAlive() && p.distanceToSqr(this) < ARENE * ARENE)) {
+                    vainqueurs.add(p.getUUID());
+                }
+            }
             for (ServerPlayer p : presents) {
-                vainqueurs.add(p.getUUID());
+                if (!vainqueurs.contains(p.getUUID())) {
+                    vainqueurs.add(p.getUUID());
+                }
             }
             if (siege() != null && combat == null) {
                 dev.behemothmoon.boussole.Boussole.Trones.noter((ServerLevel) level(), BlockPos.containing(siege()), false);

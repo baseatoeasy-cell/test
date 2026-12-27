@@ -68,6 +68,8 @@ public final class ModCreativeTabs {
                 for (var v : java.util.List.of(ModBlocks.VEILLE_KORVATH, ModBlocks.VEILLE_YSMERA, ModBlocks.VEILLE_CHEF, ModBlocks.VEILLE_THALVEN, ModBlocks.VEILLE_KHAR_ZUUL)) {
                     output.accept(v.get());
                 }
+                output.accept(ModItems.RONDE_LEGION.get());
+                output.accept(ModItems.RONDE_VAL.get());
                 output.accept(ModItems.STATUE_KHAR_ZUUL.get());
                 output.accept(ModItems.STATUE_FENWILLOW.get());
                 dev.behemothmoon.val.Meubles.objets().forEach(output::accept);

@@ -359,7 +359,7 @@ public final class ValArts {
             if (next == 0) {
                 next = now + 40 + m.getRandom().nextInt(80);
             }
-            if (now < next || m.getTarget() != null || m.busy() || m.isLeashed() || m.sitting) {
+            if (m.pierre != null || now < next || m.getTarget() != null || m.busy() || m.isLeashed() || m.sitting) {
                 return false;
             }
             if (m.home == null) {

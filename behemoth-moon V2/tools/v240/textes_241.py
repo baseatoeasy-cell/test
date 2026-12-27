@@ -1,0 +1,48 @@
+# v2.41.0 - the round stones (ronde/PierreDeRonde), and what the last days have brought
+_R = "behemothmoon.ronde."
+NAMES.update({
+    "block.behemothmoon.pierre_de_ronde_legion": ("Pierre de ronde de la Légion", "Legion Patrol Stone"),
+    "block.behemothmoon.pierre_de_ronde_val": ("Pierre de ronde du Val", "Vale Patrol Stone"),
+    _R + "objet.1": ("Outil de construction, en créatif seulement", "A building tool, in creative only"),
+    _R + "objet.2": ("Clic droit : choisir les soldats et ce qu'ils font", "Right-click: choose the soldiers and what they do"),
+    _R + "objet.3": ("En main : montre les rondes autour de toi", "In hand: shows the patrols around you"),
+    _R + "que": ("Que font-ils ?", "What do they do?"),
+    _R + "mort": ("S'ils meurent", "If they die"),
+    _R + "mode.0": ("Montent la garde", "Stand guard"),
+    _R + "mode.1": ("Rôdent autour", "Roam around"),
+    _R + "mode.2": ("Font une ronde", "Walk a patrol"),
+    _R + "rayon": ("Jusqu'à %s blocs", "Up to %s blocks"),
+    _R + "colonne": ("Ensemble, en colonne", "Together, in a column"),
+    _R + "espaces": ("Séparés, tout le long", "Apart, all along it"),
+    _R + "tracer": ("Tracer le chemin", "Trace the way"),
+    _R + "retracer": ("Refaire le chemin (%s points)", "Trace it again (%s points)"),
+    _R + "releve.0": ("Ne reviennent jamais", "They never come back"),
+    _R + "releve.1": ("Reviennent après 1 jour", "They come back after 1 day"),
+    _R + "releve.2": ("Reviennent après 3 jours", "They come back after 3 days"),
+    _R + "releve.3": ("Reviennent après 7 jours", "They come back after 7 days"),
+    _R + "relever": ("Faire revenir les morts (%s)", "Bring back the fallen (%s)"),
+    _R + "fini": ("Terminé", "Done"),
+    _R + "aide.0": ("Ils se tiennent devant la pierre, en ligne, et regardent où va la flèche.", "They stand before the stone, in a line, and look where the arrow points."),
+    _R + "aide.1": ("Ils se promènent autour de la pierre, avec des pauses, sans sortir du cercle.", "They wander around the stone, with halts, and stay inside the circle."),
+    _R + "aide.2": ("Clique sur le chemin, marche là où ils doivent passer, puis accroupis-toi pour finir.", "Click the way, walk where they must go, then crouch to finish."),
+    _R + "vide": ("Aucun soldat : clique sur un +", "No soldier: click a +"),
+    _R + "etat": ("%s soldat(s) en place", "%s soldier(s) in place"),
+    _R + "etat.releve": ("%s soldat(s) en place, %s attendu(s)", "%s soldier(s) in place, %s awaited"),
+    _R + "sans_place": ("Pas la place ici pour : %s", "No room here for: %s"),
+    _R + "coince": ("%s ne passe pas au point %s", "%s cannot get through at point %s"),
+    _R + "trace.debut": ("Marche là où les soldats doivent passer. Accroupis-toi (au sol) pour finir. Près du départ : la ronde fait une boucle ; ailleurs : ils font l'aller-retour.",
+                         "Walk where the soldiers must go. Crouch (on the ground) to finish. Near the start: the patrol is a loop; elsewhere: they go back and forth."),
+    _R + "trace.marche": ("Ronde : %s points · accroupis-toi pour finir", "Patrol: %s points · crouch to finish"),
+    _R + "trace.court": ("Chemin trop court : il faut marcher un peu plus. Rien n'a changé.", "Too short: walk a little farther. Nothing has changed."),
+    _R + "trace.loin": ("Tu es trop loin de la pierre : tracé annulé.", "You are too far from the stone: tracing cancelled."),
+    _R + "trace.boucle": ("Ronde enregistrée : %s points, en boucle.", "Patrol saved: %s points, a loop."),
+    _R + "trace.retour": ("Ronde enregistrée : %s points, en aller-retour.", "Patrol saved: %s points, back and forth."),
+})
+_F = ["Outil pour ceux qui construisent en créatif. En survie, ce n'est qu'une pierre sculptée : elle ne fait rien et ne se casse pas. Pose-la dans le sol, la flèche là où les soldats doivent regarder, puis fais un clic droit.",
+      "Dans le menu : − et + choisissent %s. Ils montent la garde, rôdent autour, ou font une ronde. Pour une ronde, clique sur « Tracer le chemin », marche là où ils doivent passer, puis accroupis-toi. Tiens une pierre en main pour revoir les chemins.",
+      "Enregistrée avec un bloc de structure, la pierre garde tout, même tournée. Ses soldats arrivent quand un joueur approche à 64 blocs. Morts, ils reviennent après le temps choisi, jamais sous les yeux d'un joueur. Casser la pierre (en créatif) les renvoie."]
+_E = ["A tool for those who build in creative. In survival it is only a carved stone: it does nothing and cannot be broken. Set it in the ground, its arrow where the soldiers must look, then right-click it.",
+      "In the menu: − and + choose %s. They stand guard, roam around, or walk a patrol. For a patrol, click \"Trace the way\", walk where they must go, then crouch. Hold a stone in hand to see the ways again.",
+      "Saved with a structure block, the stone keeps everything, even turned. Its soldiers come when a player is within 64 blocks. Dead, they come back after the chosen time, never before a player's eyes. Breaking the stone (in creative) sends them away."]
+for _i, _wf, _we in (("pierre_de_ronde_legion", "les soldats de la Légion", "the soldiers of the Legion"), ("pierre_de_ronde_val", "les soldats du Val", "the soldiers of the Vale")):
+    page(_i, [x.replace("%s", _wf) for x in _F], [x.replace("%s", _we) for x in _E])

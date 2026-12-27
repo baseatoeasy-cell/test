@@ -1,0 +1,73 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "behemothmoon:block/val/pierre",
+    "cote": "behemothmoon:block/val/liseret_jade",
+    "signe": "behemothmoon:block/val/pierre_de_ronde_val",
+    "lueur": "behemothmoon:block/val/pierre_de_ronde_val_lueur"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cote",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#cote",
+          "cullface": "south"
+        },
+        "east": {
+          "texture": "#cote",
+          "cullface": "east"
+        },
+        "west": {
+          "texture": "#cote",
+          "cullface": "west"
+        },
+        "down": {
+          "texture": "#cote",
+          "cullface": "down"
+        },
+        "up": {
+          "texture": "#signe",
+          "cullface": "up"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        16.02,
+        0
+      ],
+      "to": [
+        16,
+        16.02,
+        16
+      ],
+      "shade": false,
+      "faces": {
+        "up": {
+          "texture": "#lueur",
+          "forge_data": {
+            "block_light": 15,
+            "sky_light": 15,
+            "ambient_occlusion": false
+          }
+        }
+      }
+    }
+  ]
+}

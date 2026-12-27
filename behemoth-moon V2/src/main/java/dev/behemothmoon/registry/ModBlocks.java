@@ -92,6 +92,13 @@ public final class ModBlocks {
     public static final RegistryObject<BlockEntityType<dev.behemothmoon.block.VeilleBlock.Entite>> VEILLE = BLOCK_ENTITIES.register("veille",
             () -> BlockEntityType.Builder.of(dev.behemothmoon.block.VeilleBlock.Entite::new, VEILLE_KORVATH.get(), VEILLE_YSMERA.get(), VEILLE_CHEF.get(), VEILLE_THALVEN.get(), VEILLE_KHAR_ZUUL.get()).build(null));
 
+    /** v2.41.0 - the round stones (ronde/PierreDeRonde): in creative they give soldiers their orders, in survival they are carved stones. */
+    public static final RegistryObject<Block> RONDE_LEGION = BLOCKS.register("pierre_de_ronde_legion", () -> new dev.behemothmoon.ronde.PierreDeRonde(dev.behemothmoon.ronde.PierreDeRonde.LEGION));
+    public static final RegistryObject<Block> RONDE_VAL = BLOCKS.register("pierre_de_ronde_val", () -> new dev.behemothmoon.ronde.PierreDeRonde(dev.behemothmoon.ronde.PierreDeRonde.VAL));
+    @SuppressWarnings("DataFlowIssue")
+    public static final RegistryObject<BlockEntityType<dev.behemothmoon.ronde.PierreDeRonde.Entite>> RONDE = BLOCK_ENTITIES.register("pierre_de_ronde",
+            () -> BlockEntityType.Builder.of(dev.behemothmoon.ronde.PierreDeRonde.Entite::new, RONDE_LEGION.get(), RONDE_VAL.get()).build(null));
+
     /** v2.36.0 - the ballista (legion/Baliste); its block is registered with the Legion's architecture. */
     public static final RegistryObject<BlockEntityType<dev.behemothmoon.legion.Baliste.Affut>> BALISTE = BLOCK_ENTITIES.register("baliste",
             () -> BlockEntityType.Builder.of(dev.behemothmoon.legion.Baliste.Affut::new, ForgeRegistries.BLOCKS.getValue(BehemothMoon.id("legion_baliste"))).build(null));
