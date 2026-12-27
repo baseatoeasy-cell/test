@@ -48,7 +48,7 @@ final class VeshFilm {
     }
 
     private static void moment(String nom, double s, boolean f, Runnable debut, IntConsumer chaque) {
-        KharZuulFilm.moment(nom, s, f && (!VUES || COURT.contains(nom)), debut, chaque);
+        KharZuulFilm.moment(nom, s, f && (KharZuulFilm.PACK || !VUES || COURT.contains(nom)), debut, chaque);
     }
 
     private static boolean mer(ServerLevel w, int x, int z) {

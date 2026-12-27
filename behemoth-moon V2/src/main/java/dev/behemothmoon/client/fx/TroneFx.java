@@ -193,7 +193,7 @@ public final class TroneFx {
     /** The dome of the sky takes the colour of blood: a veil over whatever this world draws up there, thicker at the horizon. */
     @SubscribeEvent
     public static void voile(net.minecraftforge.client.event.RenderLevelStageEvent e) {
-        if (e.getStage() != net.minecraftforge.client.event.RenderLevelStageEvent.Stage.AFTER_SKY || rouge < 0.01F) {
+        if (e.getStage() != net.minecraftforge.client.event.RenderLevelStageEvent.Stage.AFTER_SKY || rouge < 0.01F || SousPack.actif()) { // (a pack cuts this dome in flat facets: KharZuulScene's sky is there)
             return;
         }
         com.mojang.blaze3d.systems.RenderSystem.enableBlend();

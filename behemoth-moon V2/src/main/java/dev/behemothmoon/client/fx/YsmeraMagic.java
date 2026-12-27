@@ -276,7 +276,7 @@ public final class YsmeraMagic {
 
         @SubscribeEvent
         public static void render(RenderLevelStageEvent e) {
-            if (e.getStage() != RenderLevelStageEvent.Stage.AFTER_PARTICLES) {
+            if (!SousPack.etape(e, RenderLevelStageEvent.Stage.AFTER_PARTICLES)) {
                 return;
             }
             Minecraft mc = Minecraft.getInstance();
