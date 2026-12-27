@@ -649,7 +649,8 @@ public final class Revanche extends SavedData {
         try {
             p.stopRiding();
             boolean ailleurs = p.level() != w;
-            p.teleportTo(w, o.x, o.y, o.z, yaw, pitch);
+            // (v2.42.0: from a statue that stands on Behemoon, and back to it, the guard of the moon must know that this way is ours)
+            dev.behemothmoon.world.BifrostTravel.carry(p, w, o, yaw, pitch);
             if (ailleurs) {
                 // (what the game forgets to tell the player's screen when he changes worlds this way)
                 p.giveExperiencePoints(0);

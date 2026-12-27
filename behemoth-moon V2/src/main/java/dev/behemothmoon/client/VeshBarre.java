@@ -149,6 +149,9 @@ public final class VeshBarre {
         pose.popPose();
         // her anchors
         for (int i = 0; i < 3; i++) {
+            if (bras && eclat[i] <= 0) {
+                continue; // (all three are gone when one of his arms comes down)
+            }
             int ax = x + CX + (i - 1) * 26 - 4, ay = y + (i == 1 ? 43 : 33);
             boolean mort = i < brisees;
             g.blit(ART, ax, ay, mort ? 122 : 110, 52, 10, 13, 256, 192);
@@ -167,13 +170,13 @@ public final class VeshBarre {
         }
         // her name on the left, the hour on the right
         String nom = Component.translatable("behemothmoon.vesh.barre.nom").getString();
-        int ty = y + 31, tx = x + 20;
+        int ty = y + 31, tx = x + 7;
         for (char l : nom.toCharArray()) {
             g.drawString(mc.font, String.valueOf(l), tx, ty, 0xFFFF7FB0, true);
             tx += mc.font.width(String.valueOf(l)) + 1;
         }
         Component quoi = bras ? mot(a, 0) : Component.translatable("behemothmoon.vesh.barre.compte", casse), aube = Component.translatable("behemothmoon.vesh.barre.aube", heure);
-        petit(g, mc, quoi, x + 20, ty + 11, 0xFFD9B4C6, false);
+        petit(g, mc, quoi, x + 7, ty + 11, 0xFFD9B4C6, false);
         petit(g, mc, aube, x + L - 20, ty + 1, nuit < 0.2F ? 0xFFFFD27A : 0xFFD9B4C6, true);
         pose.popPose();
         e.setIncrement(Math.max(12, (int) ((H + 12) * u)));
