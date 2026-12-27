@@ -892,7 +892,8 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
             return InteractionResult.PASS;
         }
         if (combat != null) {
-            return InteractionResult.PASS; // (in the memory of the stone there is nothing left to say)
+            // (in the memory of the stone there is nothing left to say: the hand laid on him wakes him - v2.42.0)
+            return hand == InteractionHand.MAIN_HAND && assis() && (level().isClientSide || p instanceof ServerPlayer x && Revanche.toucher(this, x)) ? InteractionResult.sidedSuccess(level().isClientSide) : InteractionResult.PASS;
         }
         if (assis()) {
             if (hand == InteractionHand.MAIN_HAND && p instanceof ServerPlayer x) {
@@ -928,6 +929,8 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
             if (assis()) {
                 if (combat == null && qui instanceof ServerPlayer p && audience.etat() == Audience.Etat.DORT && p.distanceToSqr(siege()) < 14 * 14) {
                     audience.ouvrir(p, true);
+                } else if (combat != null && qui instanceof ServerPlayer p) {
+                    Revanche.toucher(this, p); // (a blow wakes him as well as a hand)
                 }
             } else if (qui instanceof Player p) {
                 commencer(p);
@@ -3570,8 +3573,8 @@ public final class KharZuul extends BehemoonCreature implements dev.behemothmoon
         }
         if (t >= species().duration(ADIEU) && !isRemoved()) {
             note("il est parti");
-            Revanche.recompenser(w, vainqueurs, durete, porte.add(0, 3, 0));
             Vec3 sol = porte.add(f.scale(3));
+            Revanche.recompenser(w, vainqueurs, durete, porte.add(0, 3, 0), combat, sol);
             if (combat != null) {
                 combat.vaincu(); // (his statue already stands: this was its memory)
             } else {

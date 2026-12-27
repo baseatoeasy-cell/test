@@ -89,6 +89,12 @@ public final class Revanche extends SavedData {
 
     private final Map<UUID, Retour> retours = new HashMap<>();
 
+    /** v2.42.0 - what did not fit in someone's bag: it waits for him at the foot of the statue he left from. */
+    private record Reste(ResourceLocation monde, BlockPos statue, List<net.minecraft.world.item.ItemStack> quoi) {
+    }
+
+    private final Map<UUID, Reste> restes = new HashMap<>();
+
     private static Revanche livre(MinecraftServer s) {
         return s.overworld().getDataStorage().computeIfAbsent(Revanche::lire, Revanche::new, "behemothmoon_memoire");
     }
@@ -99,11 +105,29 @@ public final class Revanche extends SavedData {
             CompoundTag c = (CompoundTag) u;
             r.retours.put(c.getUUID("Qui"), new Retour(new ResourceLocation(c.getString("Monde")), c.getDouble("X"), c.getDouble("Y"), c.getDouble("Z"), c.getFloat("Cap")));
         }
+        for (Tag u : t.getList("Restes", Tag.TAG_COMPOUND)) {
+            CompoundTag c = (CompoundTag) u;
+            List<net.minecraft.world.item.ItemStack> q = new ArrayList<>();
+            c.getList("Quoi", Tag.TAG_COMPOUND).forEach(i -> q.add(net.minecraft.world.item.ItemStack.of((CompoundTag) i)));
+            r.restes.put(c.getUUID("Qui"), new Reste(new ResourceLocation(c.getString("Monde")), BlockPos.of(c.getLong("Statue")), q));
+        }
         return r;
     }
 
     @Override
     public CompoundTag save(CompoundTag t) {
+        ListTag d = new ListTag();
+        restes.forEach((k, v) -> {
+            CompoundTag c = new CompoundTag();
+            c.putUUID("Qui", k);
+            c.putString("Monde", v.monde.toString());
+            c.putLong("Statue", v.statue.asLong());
+            ListTag q = new ListTag();
+            v.quoi.forEach(i -> q.add(i.save(new CompoundTag())));
+            c.put("Quoi", q);
+            d.add(c);
+        });
+        t.put("Restes", d);
         ListTag l = new ListTag();
         retours.forEach((k, v) -> {
             CompoundTag c = new CompoundTag();
@@ -121,7 +145,7 @@ public final class Revanche extends SavedData {
 
     // ------------------------------------------------------------------ one fight
 
-    private enum Etat { APPEL, COULOIR, PORTE, COMBAT, FIN }
+    private enum Etat { APPEL, COULOIR, ATTENTE, PORTE, COMBAT, FIN }
 
     private static final List<Combat> COMBATS = new ArrayList<>();
     /** Those to be sent back on the next tick, and why. */
@@ -217,7 +241,7 @@ public final class Revanche extends SavedData {
     public static void demander(ServerPlayer p, BlockPos statue) {
         if (p.level().dimension() == MONDE) {
             Combat c = de(p);
-            if (c == null || c.etat == Etat.COULOIR || p.isCreative()) {
+            if (c == null || (c.etat == Etat.COULOIR || c.etat == Etat.ATTENTE) || p.isCreative()) {
                 page(p, new Page(Page.RENTRER, statue, "", (byte) 1, 0));
             }
             return;
@@ -245,7 +269,7 @@ public final class Revanche extends SavedData {
             }
             case Choix.RENTRER -> {
                 Combat c = de(p);
-                if (p.level().dimension() == MONDE && (c == null || c.etat == Etat.COULOIR || p.isCreative())) {
+                if (p.level().dimension() == MONDE && (c == null || (c.etat == Etat.COULOIR || c.etat == Etat.ATTENTE) || p.isCreative())) {
                     RENVOIS.put(p.getUUID(), "rentre");
                 }
             }
@@ -356,6 +380,7 @@ public final class Revanche extends SavedData {
         }
         switch (c.etat) {
             case COULOIR -> couloir(w, c, l);
+            case ATTENTE -> attente(w, c, l);
             case PORTE -> porte(w, c, l);
             case COMBAT -> {
                 if (c.roi == null || c.roi.isRemoved()) {
@@ -473,14 +498,56 @@ public final class Revanche extends SavedData {
         if (dans > 0 && c.premier < 0) {
             c.premier = c.t;
         }
-        if (c.roi != null && (dans == l.size() || c.premier >= 0 && c.t - c.premier > 240)) {
-            for (ServerPlayer p : l) {
-                if (p.getZ() - c.centre.getZ() - 0.5 <= -41) {
-                    aller(p, w, c.en(0, 0, -38), 0, 0); // (he was dragging behind)
-                }
-            }
-            c.etat = Etat.PORTE;
+        if (c.roi != null && dans > 0) {
+            c.etat = Etat.ATTENTE;
             c.t = 0;
+        }
+    }
+
+    /**
+     * v2.42.0 (Alexandre, 27/12: "on peut pas trop explorer ... faut qu'on interagisse avec lui"): the arena lights up, he stays on his throne and
+     * the way back stays open. Nothing begins before one of them goes and touches him.
+     */
+    private static void attente(ServerLevel w, Combat c, List<ServerPlayer> l) {
+        if (c.t >= 4 && c.t < 4 + 9 * 6 && (c.t - 4) % 9 == 0) {
+            foyers(w, c, (c.t - 4) / 9);
+        }
+        if (c.t == 70) {
+            parole(l, "revanche_" + c.durete.nom);
+        }
+        if (c.t > 150 && c.t % 40 == 0) {
+            for (ServerPlayer p : l) {
+                p.displayClientMessage(Component.translatable("behemothmoon.revanche.attente").withStyle(x -> x.withColor(c.durete.motEn())), true);
+            }
+        }
+        if (c.roi == null || c.roi.isRemoved()) {
+            c.vaincu();
+        }
+    }
+
+    /** Someone has touched him, in the memory of the stone: the way closes, and he rises. */
+    static boolean toucher(KharZuul k, ServerPlayer p) {
+        Combat c = k.combat;
+        if (c == null || c.etat != Etat.ATTENTE || !c.dedans.contains(p.getUUID()) || c.t < 20) {
+            return false;
+        }
+        MinecraftServer s = p.server;
+        for (ServerPlayer x : c.presents(s, p.serverLevel())) {
+            if (x.getZ() - c.centre.getZ() - 0.5 <= -41) {
+                aller(x, p.serverLevel(), c.en(0, 0, -38), 0, 0); // (he was still in the corridor)
+            }
+        }
+        c.etat = Etat.PORTE;
+        c.t = 0;
+        KharZuul.note("revanche : " + p.getGameProfile().getName() + " l'a touche");
+        return true;
+    }
+
+    private static void foyers(ServerLevel w, Combat c, int i) {
+        Lieu.Eveil e = Lieu.arene(c.durete == Durete.CAUCHEMAR).get(i);
+        eveiller(w, c, e, 1.5, 11, 26);
+        for (BlockPos q : e.feux()) {
+            w.playSound(null, c.centre.offset(q), SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 4.0F, 0.5F + 0.04F * i);
         }
     }
 
@@ -516,17 +583,7 @@ public final class Revanche extends SavedData {
         if (c.t == 28) {
             w.playSound(null, c.centre.offset(0, 2, Lieu.PORTE), son("poing"), SoundSource.HOSTILE, 3.0F, 0.7F);
         }
-        if (c.t >= 34 && c.t < 34 + 9 * 6 && (c.t - 34) % 9 == 0) {
-            Lieu.Eveil e = Lieu.arene(c.durete == Durete.CAUCHEMAR).get((c.t - 34) / 9);
-            eveiller(w, c, e, 1.5, 11, 26);
-            for (BlockPos q : e.feux()) {
-                w.playSound(null, c.centre.offset(q), SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 4.0F, 0.5F + 0.04F * ((c.t - 34) / 9));
-            }
-        }
-        if (c.t == 92) {
-            parole(l, "revanche_" + c.durete.nom);
-        }
-        if (c.t == 156) {
+        if (c.t == 50) {
             if (c.roi == null || c.roi.isRemoved()) {
                 c.vaincu();
                 return;
@@ -553,7 +610,7 @@ public final class Revanche extends SavedData {
                 continue;
             }
             double x = p.getX() - c.centre.getX() - 0.5, y = p.getY() - c.centre.getY(), z = p.getZ() - c.centre.getZ() - 0.5;
-            if (c.etat == Etat.COULOIR) {
+            if ((c.etat == Etat.COULOIR || c.etat == Etat.ATTENTE)) {
                 if (y < -3 || !Lieu.dedans(Mth.floor(x + 0.5), Mth.floor(z + 0.5))) {
                     aller(p, p.serverLevel(), c.en(0, 0, Lieu.SALLE), 0, 0);
                     p.fallDistance = 0;
@@ -625,6 +682,15 @@ public final class Revanche extends SavedData {
         aller(p, w, new Vec3(v.x, v.y, v.z), v.yaw, 0);
         p.fallDistance = 0;
         p.clearFire();
+        Reste q = r.restes.remove(p.getUUID());
+        if (q != null) {
+            ServerLevel la = p.server.getLevel(ResourceKey.create(Registries.DIMENSION, q.monde));
+            Vec3 pied = Vec3.atBottomCenterOf(q.statue);
+            // (before the statue, on the side he comes back to)
+            Vec3 vers = la == w ? p.position().subtract(pied).multiply(1, 0, 1) : Vec3.ZERO;
+            deposer(la == null ? w : la, la == null ? p.position() : pied.add(vers.length() < 0.1 ? Vec3.ZERO : vers.normalize().scale(Math.min(4, vers.length()))).add(0, 0.6, 0), p, q.quoi);
+            r.setDirty();
+        }
         if (quoi.equals("mort")) {
             titre(p, 6, 60, 24, Component.translatable("behemothmoon.revanche.mort").withStyle(ChatFormatting.DARK_RED), Component.translatable("behemothmoon.revanche.mort.2").withStyle(ChatFormatting.GRAY));
         }
@@ -666,12 +732,27 @@ public final class Revanche extends SavedData {
     private static final List<Du> DUS = new ArrayList<>();
 
     /** Each of those who beat him receives the whole of it: it falls from where his door was, and goes to them for five seconds. */
-    static void recompenser(ServerLevel w, List<UUID> qui, Durete d, Vec3 ou) {
+    static void recompenser(ServerLevel w, List<UUID> qui, Durete d, Vec3 ou, @org.jetbrains.annotations.Nullable Combat c, Vec3 statue) {
         int n = 0;
         for (UUID u : qui) {
             if (w.getServer().getPlayerList().getPlayer(u) != null) {
                 DUS.add(new Du(u, d.points, d.niveaux));
-                laisser(w, w.getServer().getPlayerList().getPlayer(u), d);
+                ServerPlayer p = w.getServer().getPlayerList().getPlayer(u);
+                List<net.minecraft.world.item.ItemStack> trop = new ArrayList<>();
+                laisser(w, p, d, trop);
+                if (!trop.isEmpty()) {
+                    p.sendSystemMessage(Component.translatable("behemothmoon.kharzuul.butin.plein").withStyle(ChatFormatting.GOLD));
+                    if (c != null) {
+                        livre(w.getServer()).restes.merge(u, new Reste(c.dehors.dimension().location(), c.statue, trop), (a, b) -> {
+                            List<net.minecraft.world.item.ItemStack> l = new ArrayList<>(a.quoi);
+                            l.addAll(b.quoi);
+                            return new Reste(b.monde, b.statue, l);
+                        });
+                        livre(w.getServer()).setDirty();
+                    } else {
+                        deposer(w, statue.add(0, 0.6, 0), p, trop);
+                    }
+                }
                 n++;
             }
         }
@@ -689,7 +770,7 @@ public final class Revanche extends SavedData {
      * v2.40.0 - what he leaves to this one: a table for the first victory, then one for each difficulty (loot_tables/butin/khar_zuul*). Rare,
      * and less so the harder he fights (Alexandre, 27/12). Given in hand: the place is closed a few seconds later.
      */
-    public static List<net.minecraft.world.item.ItemStack> laisser(ServerLevel w, ServerPlayer p, Durete d) {
+    public static List<net.minecraft.world.item.ItemStack> laisser(ServerLevel w, ServerPlayer p, Durete d, List<net.minecraft.world.item.ItemStack> trop) {
         net.minecraft.nbt.CompoundTag all = p.getPersistentData(), keep = all.getCompound(Player.PERSISTED_NBT_TAG);
         boolean first = d == Durete.PREMIERE && !keep.getBoolean(DEJA);
         if (first) {
@@ -707,11 +788,29 @@ public final class Revanche extends SavedData {
         net.minecraft.network.chat.MutableComponent names = Component.empty();
         for (net.minecraft.world.item.ItemStack i : l) {
             names.append(names.getSiblings().isEmpty() ? "" : ", ").append(i.getDisplayName());
-            net.minecraftforge.items.ItemHandlerHelper.giveItemToPlayer(p, i.copy());
+            // (into his bag; what does not fit is laid by the statue, never on the ground of a place that is about to close)
+            net.minecraft.world.item.ItemStack reste = net.minecraftforge.items.ItemHandlerHelper.insertItemStacked(new net.minecraftforge.items.wrapper.PlayerMainInvWrapper(p.getInventory()), i.copy(), false);
+            if (!reste.isEmpty()) {
+                trop.add(reste);
+            }
         }
         p.sendSystemMessage((l.isEmpty() ? Component.translatable("behemothmoon.kharzuul.butin.rien") : Component.translatable("behemothmoon.kharzuul.butin", names)).withStyle(x -> x.withColor(l.isEmpty() ? 0x9A8C8C : 0xFF6A5A)));
         KharZuul.note("butin " + table + " : " + l);
         return l;
+    }
+
+    /** By the statue, for him alone; it shines, and does not fade. */
+    private static void deposer(ServerLevel w, Vec3 ou, ServerPlayer p, List<net.minecraft.world.item.ItemStack> l) {
+        for (net.minecraft.world.item.ItemStack i : l) {
+            net.minecraft.world.entity.item.ItemEntity e = new net.minecraft.world.entity.item.ItemEntity(w, ou.x, ou.y, ou.z, i.copy(), (w.random.nextDouble() - 0.5) * 0.1, 0.15, (w.random.nextDouble() - 0.5) * 0.1);
+            e.setTarget(p.getUUID());
+            e.setUnlimitedLifetime();
+            e.setGlowingTag(true);
+            e.setInvulnerable(true);
+            e.setDefaultPickUpDelay();
+            w.addFreshEntity(e);
+        }
+        KharZuul.note("butin pose : " + l + " en " + BlockPos.containing(ou).toShortString());
     }
 
     /** Points of experience for one player, over five seconds. */

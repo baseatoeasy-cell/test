@@ -181,7 +181,7 @@ public final class SkyShots {
             return;
         }
         String name = mc.screen.getClass().getSimpleName();
-        if (name.contains("Loading") || name.contains("Receiving") || name.contains("Progress") || name.contains("Connect") || name.equals("RondeEcran") || name.equals("ReinforcerScreen")) {
+        if (name.contains("Loading") || name.contains("Receiving") || name.contains("Progress") || name.contains("Connect") || name.equals("RondeEcran") || name.equals("RevancheEcran") || name.equals("ReinforcerScreen")) {
             return;
         }
         log("closing a stray screen: " + mc.screen.getClass().getName());
@@ -2478,6 +2478,8 @@ public final class SkyShots {
             lord239(server, x, y, z, clear, part);
         } else if (part.startsWith("q240")) {
             combat240(server, x, y, z, part);
+        } else if (part.startsWith("q245")) {
+            soir245(server, x, y, z, part);
         } else if (part.startsWith("q244")) {
             renforceur244(server, x, y, z);
         } else if (part.startsWith("q243")) {
@@ -3877,6 +3879,241 @@ public final class SkyShots {
         p.removeAllEffects();
     }
 
+    /** Another player, without a screen: put in the world as the game's own tests do. */
+    private static ServerPlayer second245(MinecraftServer server, net.minecraft.server.level.ServerLevel w, Vec3 at, String name) {
+        ServerPlayer q = new ServerPlayer(server, w, new com.mojang.authlib.GameProfile(java.util.UUID.nameUUIDFromBytes(name.getBytes()), name));
+        var c = new net.minecraft.network.Connection(net.minecraft.network.protocol.PacketFlow.SERVERBOUND);
+        var ch = new io.netty.channel.embedded.EmbeddedChannel(c);
+        ch.attr(net.minecraft.network.Connection.ATTRIBUTE_PROTOCOL).set(net.minecraft.network.ConnectionProtocol.PLAY);
+        server.getPlayerList().placeNewPlayer(c, q);
+        q.teleportTo(w, at.x, at.y, at.z, 0, 0);
+        q.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+        q.setInvulnerable(true);
+        return q;
+    }
+
+    /** v2.42.0: a round over steps, slabs, stairs, sand and through a door (q245a); the memory of the stone in Nightmare, a full bag, a second player (q245b); the moon's bar (q245c). */
+    private static void soir245(MinecraftServer server, int x, int y, int z, String part) {
+        STEPS.add(mc2 -> {
+            mc2.options.hideGui = false;
+            return 2;
+        });
+        final int fy = y - 1;
+        var L = Behemoon.LEVEL;
+        if (part.startsWith("q245a")) {
+            BlockPos a = new BlockPos(x, fy, z);
+            java.util.Map<java.util.UUID, java.util.Set<Integer>> vus = new java.util.HashMap<>();
+            java.util.List<BlockPos> way = new java.util.ArrayList<>();
+            say239(server, p -> {
+                var w = server.getLevel(L);
+                p.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
+                p.getInventory().clearContent();
+                var S = net.minecraft.world.level.block.Blocks.SAND.defaultBlockState();
+                for (BlockPos q : BlockPos.betweenClosed(x - 12, fy - 3, z - 8, x + 44, fy + 14, z + 26)) {
+                    w.setBlock(q, q.getY() <= fy ? net.minecraft.world.level.block.Blocks.SANDSTONE.defaultBlockState() : net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2);
+                }
+                w.getEntitiesOfClass(net.minecraft.world.entity.Mob.class, new net.minecraft.world.phys.AABB(p.blockPosition()).inflate(90)).forEach(net.minecraft.world.entity.Entity::discard);
+                // along x, seven wide: up four steps of sand, down; a stair and slabs; a wall with a door
+                java.util.function.BiConsumer<Integer, Integer> pile = (dx, h) -> {
+                    for (int dz = -3; dz <= 3; dz++) {
+                        for (int k = 1; k <= h; k++) {
+                            w.setBlock(new BlockPos(x + dx, fy + k, z + dz), k == h ? S : net.minecraft.world.level.block.Blocks.SANDSTONE.defaultBlockState(), 2);
+                        }
+                        if ((dx + dz) % 2 == 0) {
+                            w.setBlock(new BlockPos(x + dx, fy + h + 1, z + dz), net.minecraft.world.level.block.Blocks.DEAD_BUSH.defaultBlockState(), 2);
+                        }
+                    }
+                };
+                int[] h = {1, 1, 2, 2, 3, 3, 4, 4, 4, 3, 2, 2, 1, 1};
+                for (int i = 0; i < h.length; i++) {
+                    pile.accept(5 + i, h[i]);
+                }
+                for (int dz = -3; dz <= 3; dz++) {
+                    for (int i = 0; i < 3; i++) {
+                        w.setBlock(new BlockPos(x + 22 + i, fy + 1 + i, z + dz), net.minecraft.world.level.block.Blocks.STONE_BRICK_STAIRS.defaultBlockState().setValue(net.minecraft.world.level.block.StairBlock.FACING, net.minecraft.core.Direction.EAST), 2);
+                        for (int k = 1; k <= i; k++) {
+                            w.setBlock(new BlockPos(x + 22 + i, fy + k, z + dz), net.minecraft.world.level.block.Blocks.STONE_BRICKS.defaultBlockState(), 2);
+                        }
+                    }
+                    for (int i = 0; i < 4; i++) { // then down by half blocks
+                        w.setBlock(new BlockPos(x + 25 + i * 2, fy + 1 + (5 - 2 * i + 1) / 2 - 1 + (i == 3 ? 0 : 0), z + dz), net.minecraft.world.level.block.Blocks.STONE_BRICK_SLAB.defaultBlockState(), 2);
+                        for (int k = 1; k < 1 + (5 - 2 * i + 1) / 2 - 1; k++) {
+                            w.setBlock(new BlockPos(x + 25 + i * 2, fy + k, z + dz), net.minecraft.world.level.block.Blocks.STONE_BRICKS.defaultBlockState(), 2);
+                            w.setBlock(new BlockPos(x + 26 + i * 2, fy + k, z + dz), net.minecraft.world.level.block.Blocks.STONE_BRICKS.defaultBlockState(), 2);
+                        }
+                    }
+                }
+                if (part.endsWith("p")) { // a wall right across, one door
+                    for (int dz = -8; dz <= 26; dz++) {
+                        for (int k = 1; k <= 4; k++) {
+                            w.setBlock(new BlockPos(x + 36, fy + k, z + dz), net.minecraft.world.level.block.Blocks.STONE_BRICKS.defaultBlockState(), 2);
+                        }
+                    }
+                    var d = net.minecraft.world.level.block.Blocks.OAK_DOOR.defaultBlockState().setValue(net.minecraft.world.level.block.DoorBlock.FACING, net.minecraft.core.Direction.EAST);
+                    w.setBlock(new BlockPos(x + 36, fy + 1, z), d, 3);
+                    w.setBlock(new BlockPos(x + 36, fy + 2, z), d.setValue(net.minecraft.world.level.block.DoorBlock.HALF, net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER), 3);
+                }
+                w.setBlock(a, dev.behemothmoon.registry.ModBlocks.RONDE_LEGION.get().defaultBlockState().setValue(dev.behemothmoon.ronde.PierreDeRonde.FACING, net.minecraft.core.Direction.EAST), 3);
+                var e = (dev.behemothmoon.ronde.PierreDeRonde.Entite) w.getBlockEntity(a);
+                var t = e.saveWithFullMetadata();
+                t.putIntArray("Nombre", part.endsWith("p") ? new int[]{3, 0, 1, 0, 0, 0, 0, 0, 0} : new int[]{2, 2, 0, 0, 0, 1, 0, 0, 1});
+                t.putInt("Mode", 2);
+                t.putBoolean("Colonne", true);
+                var l = new net.minecraft.nbt.ListTag();
+                java.util.List<int[]> flat = new java.util.ArrayList<>();
+                for (int dx = 2; dx <= 40; dx += 4) {
+                    flat.add(new int[]{dx, 0});
+                }
+                if (!part.endsWith("p")) {
+                    for (int dz = 6; dz <= 14; dz += 4) {
+                        flat.add(new int[]{41, dz});
+                    }
+                    for (int dx = 37; dx >= 1; dx -= 4) {
+                        flat.add(new int[]{dx, 14});
+                    }
+                    flat.add(new int[]{0, 9});
+                    flat.add(new int[]{0, 4});
+                }
+                for (int[] q : flat) {
+                    int top = w.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, x + q[0], z + q[1]);
+                    way.add(new BlockPos(x + q[0], top, z + q[1]));
+                    l.add(net.minecraft.nbt.NbtUtils.writeBlockPos(new BlockPos(q[0], top - fy, q[1])));
+                }
+                t.put("Chemin", l);
+                e.load(t);
+                look(server, new Vec3(x + 18.5, y + 12, z - 16), new Vec3(x + 20.5, y + 1, z + 5));
+            }, 40);
+            for (int i = 0; i < 60; i++) {
+                final int k = i;
+                say239(server, p -> {
+                    var w = server.getLevel(L);
+                    var e = (dev.behemothmoon.ronde.PierreDeRonde.Entite) w.getBlockEntity(a);
+                    StringBuilder b = new StringBuilder();
+                    for (java.util.UUID u : e.soldats()) {
+                        if (w.getEntity(u) instanceof dev.behemothmoon.creature.BehemoonCreature m) {
+                            for (int q = 0; q < way.size(); q++) {
+                                if (m.distanceToSqr(Vec3.atBottomCenterOf(way.get(q))) < 9) {
+                                    vus.computeIfAbsent(u, o -> new java.util.TreeSet<>()).add(q + 1);
+                                }
+                            }
+                            b.append(String.format(" %s#%d(%.0f %.1f %.0f)", m.baseSpecies().id.split("_")[0], m.rang, m.getX() - x, m.getY() - fy - 1, m.getZ() - z));
+                        }
+                    }
+                    if (k % 6 == 5) {
+                        log("q245 " + (k + 1) * 2 + " s:" + b);
+                    }
+                    if (k == 59) {
+                        for (java.util.UUID u : e.soldats()) {
+                            log("q245 seen by " + (w.getEntity(u) instanceof dev.behemothmoon.creature.BehemoonCreature m ? m.baseSpecies().id : "?") + ": " + vus.getOrDefault(u, java.util.Set.of()).size() + " points of " + way.size() + " " + vus.get(u));
+                        }
+                    }
+                }, 40);
+                if (k == 8 || k == 16) {
+                    STEPS.add(mc2 -> shot(mc2, "scarlet_q245_marches_" + k));
+                }
+            }
+        }
+        if (part.startsWith("q245b")) {
+            BlockPos statue = new BlockPos(x, y, z + 14);
+            ServerPlayer[] deux = new ServerPlayer[1];
+            java.util.function.BiConsumer<String, ServerPlayer> bag = (s, p) -> log("q245 " + s + ", " + p.getGameProfile().getName() + ": " + p.getInventory().items.stream().filter(i -> !i.isEmpty() && !i.is(net.minecraft.world.item.Items.DIRT)).toList() + ", dirt " + p.getInventory().countItem(net.minecraft.world.item.Items.DIRT)
+                    + ", in " + p.level().dimension().location().getPath() + " at " + p.blockPosition().toShortString());
+            say239(server, p -> {
+                survive239(p);
+                p.getInventory().clearContent();
+                look(server, new Vec3(x + 0.5, y, z + 4.5), new Vec3(x + 0.5, y + 2, z + 12));
+                for (int i = 0; i < 36; i++) {
+                    p.getInventory().items.set(i, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIRT, 64));
+                }
+                deux[0] = second245(server, server.getLevel(L), new Vec3(x + 2.5, y, z + 4.5), "Compagnon");
+                deux[0].getInventory().clearContent();
+                dev.behemothmoon.kharzuul.Revanche.demander(p, statue);
+            }, 30);
+            STEPS.add(mc2 -> {
+                RevancheEcran.montrerNiveaux();
+                return 14;
+            });
+            STEPS.add(mc2 -> {
+                RevancheEcran.choisirNiveau(2);
+                return 20;
+            });
+            say239(server, p -> {
+                try {
+                    var m = dev.behemothmoon.kharzuul.Revanche.class.getDeclaredMethod("repondre", ServerPlayer.class, dev.behemothmoon.kharzuul.Revanche.Choix.class);
+                    m.setAccessible(true);
+                    m.invoke(null, deux[0], new dev.behemothmoon.kharzuul.Revanche.Choix(dev.behemothmoon.kharzuul.Revanche.Choix.OUI, statue, 0));
+                } catch (ReflectiveOperationException e) {
+                    log("q245 " + e);
+                }
+            }, 320);
+            java.util.function.Function<ServerPlayer, dev.behemothmoon.kharzuul.KharZuul> roi = p -> p.serverLevel().getEntitiesOfClass(dev.behemothmoon.kharzuul.KharZuul.class, p.getBoundingBox().inflate(300)).stream().findFirst().orElse(null);
+            say239(server, p -> {
+                bag.accept("in the small room", p);
+                bag.accept("in the small room", deux[0]);
+            }, 60);
+            STEPS.add(mc2 -> {
+                mc2.setScreen(null);
+                return 2;
+            });
+            say239(server, p -> { // to the edge of the arena, all lands loaded on the way
+                p.connection.teleport(p.getX(), p.getY(), Math.round(p.getZ() / 512) * 512 + 0.5 - 60, 0, 0);
+            }, 100);
+            say239(server, p -> p.connection.teleport(p.getX(), p.getY(), p.getZ() + 26, 0, 0), 340);
+            say239(server, p -> {
+                var k = roi.apply(p);
+                log("q245 seventeen seconds in the arena, untouched: " + (k == null ? "no one" : "seated " + k.assis() + ", " + k.etat()) + ", at " + (k == null ? "" : String.format("%.0f", k.distanceTo(p))) + " blocks");
+            }, 4);
+            STEPS.add(mc2 -> shot(mc2, "scarlet_q245_attente"));
+            say239(server, p -> { // back to the corridor and again to him: nothing holds him
+                p.connection.teleport(p.getX(), p.getY(), p.getZ() - 40, 180, 0);
+            }, 40);
+            say239(server, p -> {
+                log("q245 back in the corridor: " + p.blockPosition().toShortString());
+                var k = roi.apply(p);
+                p.connection.teleport(k.getX(), k.getY(), k.getZ() - 9, 0, -20);
+            }, 30);
+            say239(server, p -> log("q245 touched: " + p.interactOn(roi.apply(p), net.minecraft.world.InteractionHand.MAIN_HAND)), 260);
+            say239(server, p -> log("q245 thirteen seconds later: " + roi.apply(p).etat() + ", seated " + roi.apply(p).assis()), 60);
+            STEPS.add(mc2 -> shot(mc2, "scarlet_q245_combat"));
+            say239(server, p -> server.getCommands().performPrefixedCommand(p.createCommandSourceStack().withPermission(4), "behemothmoon kharzuul vaincre"), 700);
+            say239(server, p -> {
+                bag.accept("just after he has left", p);
+                bag.accept("just after he has left", deux[0]);
+            }, 420);
+            say239(server, p -> {
+                bag.accept("home", p);
+                bag.accept("home", deux[0]);
+                log("q245 by the statue: " + server.getLevel(L).getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(statue).inflate(9)).stream().map(i -> i.getItem() + " at " + i.blockPosition().subtract(statue).toShortString()).toList());
+            }, 4);
+            STEPS.add(mc2 -> shot(mc2, "scarlet_q245_statue"));
+            say239(server, p -> {
+                for (int i = 9; i < 36; i++) {
+                    p.getInventory().items.set(i, net.minecraft.world.item.ItemStack.EMPTY);
+                }
+                server.getLevel(L).getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(statue).inflate(9)).stream().findFirst().ifPresent(i -> p.connection.teleport(i.getX(), i.getY(), i.getZ(), 0, 0));
+            }, 30);
+            say239(server, p -> {
+                bag.accept("picked up", p);
+                server.getPlayerList().remove(deux[0]);
+            }, 4);
+        }
+        if (part.startsWith("q245c")) {
+            say239(server, p -> {
+                p.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
+                var o = server.overworld();
+                BlockPos s = o.getSharedSpawnPos();
+                p.teleportTo(o, s.getX() + 0.5, o.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, s.getX(), s.getZ()) + 1, s.getZ() + 0.5, 0, -10);
+            }, 200);
+            for (int i = 0; i < 9; i++) {
+                final int k = i;
+                say239(server, p -> server.getCommands().performPrefixedCommand(p.createCommandSourceStack().withPermission(4), "behemothmoon vesh " + (k == 0 ? "ce_soir" : "avancer")), k == 0 ? 500 : 60);
+                STEPS.add(mc2 -> shot(mc2, "scarlet_q245_barre_" + k));
+                say239(server, p -> server.getCommands().performPrefixedCommand(p.createCommandSourceStack().withPermission(4), "behemothmoon vesh etat"), 100);
+                STEPS.add(mc2 -> shot(mc2, "scarlet_q245_barre_" + k + "b"));
+            }
+        }
+    }
+
     /** v2.41.0: the Reinforcer (his other mod) on Behemoon's gear, beside an iron sword; its page in JEI. */
     private static void renforceur244(MinecraftServer server, int x, int y, int z) {
         BlockPos a = new BlockPos(x, y, z + 3);
@@ -4361,7 +4598,7 @@ public final class SkyShots {
                     }
                     p.getInventory().clearContent();
                     for (var d : new dev.behemothmoon.kharzuul.Durete[]{dev.behemothmoon.kharzuul.Durete.PREMIERE, dev.behemothmoon.kharzuul.Durete.PREMIERE, dev.behemothmoon.kharzuul.Durete.NORMAL, dev.behemothmoon.kharzuul.Durete.CAUCHEMAR, dev.behemothmoon.kharzuul.Durete.CAUCHEMAR}) {
-                        log("q242 left after " + d + ": " + dev.behemothmoon.kharzuul.Revanche.laisser(w, p, d));
+                        log("q242 left after " + d + ": " + dev.behemothmoon.kharzuul.Revanche.laisser(w, p, d, new java.util.ArrayList<>()));
                     }
                     log("q242 in his bag: " + p.getInventory().items.stream().filter(s -> !s.isEmpty()).toList());
                 });

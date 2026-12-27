@@ -271,9 +271,18 @@ public final class Siege {
             presents(w).forEach(barre::addPlayer);
         }
         long reste = LuneVesh.reste(w);
-        barre.setProgress((float) Mth.clamp(reste / (double) total, 0, 1));
+        // v2.42.0 - her life: a quarter in each anchor, the last one in the right arm (the night that is left goes with the name: client/VeshBarre)
+        float vie = 1;
+        for (Poste q : postes) {
+            vie -= 0.25F * (q.etat == 3 ? 1 : q.etat == 2 && q.ancre != null && w.getEntity(q.ancre) instanceof AncreVesh x ? 1 - x.vie() : 0);
+        }
+        if (acte == EtatVesh.BRAS) {
+            vie = 0.25F * (brasId != null && w.getEntity(brasId) instanceof LivingEntity x ? Mth.clamp(x.getHealth() / x.getMaxHealth(), 0, 1) : 1);
+        }
+        barre.setProgress(Mth.clamp(vie, 0, 1));
+        int nuit = (int) Math.round(100 * Mth.clamp(reste / (double) total, 0, 1));
         String h = String.format("%d:%02d", reste / 1200, reste / 20 % 60);
-        barre.setName(acte == EtatVesh.BRAS ? Component.translatable("behemothmoon.vesh.barre.bras", brasNom(), h) : Component.translatable("behemothmoon.vesh.barre.ancres", brisees, h));
+        barre.setName(acte == EtatVesh.BRAS ? Component.translatable("behemothmoon.vesh.barre.bras", brasNom(), h, nuit) : Component.translatable("behemothmoon.vesh.barre.ancres", brisees, h, nuit));
         // those the ground has swallowed count as gone
         vagues.removeIf(u -> !(w.getEntity(u) instanceof LivingEntity e) || !e.isAlive());
         for (UUID u : vagues) {

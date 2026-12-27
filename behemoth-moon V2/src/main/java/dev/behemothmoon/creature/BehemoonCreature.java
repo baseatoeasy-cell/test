@@ -285,7 +285,17 @@ public class BehemoonCreature extends PathfinderMob {
             setPathfindingMalus(net.minecraft.world.level.pathfinder.BlockPathTypes.WATER, 0.0F);
             setPathfindingMalus(net.minecraft.world.level.pathfinder.BlockPathTypes.WATER_BORDER, 0.0F);
         }
-        return super.createNavigation(level);
+        // v2.42.0 - a way asked for in mid-jump cannot be drawn, and the game then forgets the one that was being followed: whoever asked again
+        // while hopping up a step fell back at its foot, for ever (Alexandre, 27/12: "il y a des blocs, ils les sautent pas")
+        return new net.minecraft.world.entity.ai.navigation.GroundPathNavigation(this, level) {
+            @Override
+            public boolean moveTo(@org.jetbrains.annotations.Nullable net.minecraft.world.level.pathfinder.Path p, double speed) {
+                if (p == null && !canUpdatePath() && path != null && !path.isDone()) {
+                    return true;
+                }
+                return super.moveTo(p, speed);
+            }
+        };
     }
 
     public boolean swimmer() {

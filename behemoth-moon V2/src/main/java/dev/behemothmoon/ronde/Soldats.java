@@ -87,7 +87,33 @@ public final class Soldats {
             m.discard();
         } else {
             m.consigne = e.consigne();
+            equiper(m);
             m.rang = e.rangDe(m.getUUID()); // (kept too when no one is near the stone itself)
+        }
+    }
+
+    /** What a soldier on duty in a building needs: the heavy ones walk up a step instead of hopping, those who fit through a door open it. */
+    static void equiper(BehemoonCreature m) {
+        if (m.getBbWidth() >= 1.15F && m.maxUpStep() < 1.0F) {
+            m.setMaxUpStep(1.0F);
+        }
+        if (m.getBbWidth() < 1.0F && m.getNavigation() instanceof net.minecraft.world.entity.ai.navigation.GroundPathNavigation g && !g.canOpenDoors()) {
+            g.setCanOpenDoors(true);
+        }
+    }
+
+    /** The doors on his way, closed again behind him (only for the soldiers of a stone, at peace). */
+    public static final class Portes extends net.minecraft.world.entity.ai.goal.OpenDoorGoal {
+        private final BehemoonCreature m;
+
+        public Portes(BehemoonCreature m) {
+            super(m, true);
+            this.m = m;
+        }
+
+        @Override
+        public boolean canUse() {
+            return m.pierre != null && m.getTarget() == null && m.getBbWidth() < 1.0F && super.canUse();
         }
     }
 
@@ -114,7 +140,8 @@ public final class Soldats {
     /** On guard before the stone, roaming around it, or on the way it remembers: until there is someone to fight. */
     public static final class Consignes extends Goal {
         private final BehemoonCreature m;
-        private long suite, chemin, regard;
+        private long suite, chemin, regard, attente;
+        private boolean seul;
         private int pas = -1, sens = 1, echecs;
         private double restant = Double.MAX_VALUE;
         private long progres;
@@ -273,11 +300,19 @@ public final class Soldats {
                 m.home = m.blockPosition(); // (he chases no farther from the way than from a post)
             }
             BehemoonCreature avant = c.colonne() && e != null ? e.avant(w, m) : null;
+            boolean derriere = avant != null && avant.distanceToSqr(m) > (seul ? 6 * 6 : 12 * 12);
+            if (derriere != seul) {
+                seul = derriere;
+                pas = -1;
+            }
+            if (seul) {
+                avant = null; // (left behind: he follows the way itself, faster, until he has caught up)
+            }
             if (avant != null) {
                 // his place in the column: two steps behind the one ahead
                 double gap = 1.3 + (m.getBbWidth() + avant.getBbWidth()) / 2, d = m.distanceTo(avant);
-                if (d > gap + 0.5 && now >= chemin) {
-                    chemin = now + 8;
+                if (d > gap + 0.5 && now >= chemin && m.onGround()) {
+                    chemin = now + 10;
                     m.getNavigation().moveTo(avant, m.walkModifier() * (d > gap + 5 ? 1.7 : d > gap + 2 ? 1.35 : 1.08));
                 } else if (d < gap) {
                     m.getNavigation().stop();
@@ -287,7 +322,10 @@ public final class Soldats {
             }
             int n = c.chemin().size();
             if (pas < 0 || pas >= n) {
-                if (c.colonne() && e != null && e.pas >= 0 && e.pas < n && m.distanceToSqr(Vec3.atBottomCenterOf(c.chemin().get(e.pas))) < 24 * 24) {
+                if (seul && e != null) {
+                    pas = proche(c);
+                    sens = e.sens;
+                } else if (c.colonne() && e != null && e.pas >= 0 && e.pas < n && m.distanceToSqr(Vec3.atBottomCenterOf(c.chemin().get(e.pas))) < 24 * 24) {
                     pas = e.pas; // (he takes the lead where the other left it)
                     sens = e.sens;
                 } else {
@@ -320,21 +358,28 @@ public final class Soldats {
                 avancer(c, e, now);
                 return;
             }
-            if (c.colonne() && e != null && now >= regard) {
+            if (c.colonne() && !seul && e != null && now >= regard) {
                 regard = now + 10;
                 BehemoonCreature apres = e.apres(w, m);
                 if (apres != null && apres.distanceToSqr(m) > 8 * 8 && apres.distanceToSqr(m) < 40 * 40) {
-                    m.getNavigation().stop(); // he waits for his men
-                    progres = now;
-                    chemin = now + 10;
-                    return;
+                    if (attente == 0) {
+                        attente = now;
+                    }
+                    if (now - attente < 160) {
+                        m.getNavigation().stop(); // he waits for his men, eight seconds at most: one who is stuck does not hold up the round
+                        progres = now;
+                        chemin = now + 10;
+                        return;
+                    }
+                } else {
+                    attente = 0;
                 }
             }
-            if (now >= chemin || m.getNavigation().isDone()) {
+            if (m.onGround() && (now >= chemin || m.getNavigation().isDone())) {
                 chemin = now + 30;
                 Path p = m.getNavigation().createPath(q, 0);
-                if (p == null || !m.getNavigation().moveTo(p, m.walkModifier())) {
-                    m.getNavigation().moveTo(v.x, v.y, v.z, m.walkModifier());
+                if (p == null || !m.getNavigation().moveTo(p, m.walkModifier() * (seul ? 1.5 : 1))) {
+                    m.getNavigation().moveTo(v.x, v.y, v.z, m.walkModifier() * (seul ? 1.5 : 1));
                 }
             }
         }
@@ -353,7 +398,7 @@ public final class Soldats {
             restant = Double.MAX_VALUE;
             progres = Math.max(now, suite);
             chemin = 0;
-            if (c.colonne() && e != null) {
+            if (c.colonne() && !seul && e != null) {
                 e.pas = pas;
                 e.sens = sens;
             }

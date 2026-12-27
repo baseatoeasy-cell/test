@@ -141,6 +141,7 @@ public final class LegionBrain {
         if (m.baseSpecies().id.equals("legionnaire_de_ligne")) {
             goals.addGoal(0, new dev.behemothmoon.legion.Baliste.Tir(m));
         }
+        goals.addGoal(3, new dev.behemothmoon.ronde.Soldats.Portes(m));
         goals.addGoal(4, new dev.behemothmoon.ronde.Soldats.Consignes(m)); // v2.41.0 - the orders of his round stone, if he has one
         if (b.has("patrol")) {
             goals.addGoal(5, new PatrolGoal(m));

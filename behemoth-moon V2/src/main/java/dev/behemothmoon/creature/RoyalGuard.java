@@ -71,6 +71,7 @@ public final class RoyalGuard {
     static void install(BehemoonCreature m, GoalSelector goals, GoalSelector targets) {
         m.setPersistenceRequired();
         JsonObject b = m.baseSpecies().behavior;
+        goals.addGoal(3, new dev.behemothmoon.ronde.Soldats.Portes(m));
         goals.addGoal(4, new dev.behemothmoon.ronde.Soldats.Consignes(m)); // v2.41.0 - the orders of his round stone, if he has one
         goals.addGoal(6, new LegionBrain.PostGoal(m));
         if (b.has("round")) {

@@ -456,6 +456,7 @@ public final class PierreDeRonde extends BaseEntityBlock {
             m.yBodyRot = yaw;
             ForgeEventFactory.onFinalizeSpawn(m, w, w.getCurrentDifficultyAt(m.blockPosition()), MobSpawnType.STRUCTURE, null, null);
             m.setPersistenceRequired();
+            Soldats.equiper(m);
             m.pierre = worldPosition.immutable();
             m.home = m.blockPosition();
             m.consigne = c;
