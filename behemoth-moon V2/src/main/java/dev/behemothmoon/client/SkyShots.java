@@ -1200,8 +1200,11 @@ public final class SkyShots {
                     t.signalAt = p.position();
                 }
             });
-            CLIPS_SEEN.clear();
-            watchClips = true;
+            STEPS.add(mc2 -> {
+                CLIPS_SEEN.clear();
+                watchClips = true;
+                return 2;
+            });
             yaw = 180.0F;
             pitch = 5.0F;
             return 10;
@@ -1399,8 +1402,11 @@ public final class SkyShots {
                 p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.NIGHT_VISION, 20 * 600, 0, false, false));
                 p.teleportTo(moon, x + 14.5, y + 5, z - 12.5, 135.0F, 14.0F);
             });
-            CLIPS_SEEN.clear();
-            watchClips = true;
+            STEPS.add(mc2 -> {
+                CLIPS_SEEN.clear();
+                watchClips = true;
+                return 2;
+            });
             yaw = 135.0F;
             pitch = 14.0F;
             return 240;
@@ -4146,8 +4152,11 @@ public final class SkyShots {
         var L = Behemoon.LEVEL;
         if (part.startsWith("q247a")) {
             java.util.Map<Integer, String> avant = new java.util.TreeMap<>();
-            CLIPS_SEEN.clear();
-            watchClips = true;
+            STEPS.add(mc2 -> {
+                CLIPS_SEEN.clear();
+                watchClips = true;
+                return 2;
+            });
             java.util.function.Supplier<java.util.List<dev.behemothmoon.creature.BehemoonCreature>> elles = () -> server.getLevel(L).getEntitiesOfClass(dev.behemothmoon.creature.BehemoonCreature.class,
                     new net.minecraft.world.phys.AABB(x - 60, y - 20, z - 60, x + 60, y + 30, z + 60), c -> c.baseSpecies().id.equals("garde_eclaireuse"));
             java.util.function.Consumer<String> dire = quand -> {
@@ -4238,7 +4247,7 @@ public final class SkyShots {
             say239(server, p -> {
                 dire.accept("long after");
                 avant.forEach((k, v) -> log("q247 last " + k + " " + v));
-                clipsLog("q247 every clip of", "garde_eclaireuse");
+                CLIPS_SEEN.forEach((k, v) -> log("q247 every clip of " + k + ": " + v));
                 if (!elles.get().isEmpty()) {
                     Vec3 at = elles.get().get(0).position();
                     look(server, at.add(2.5, 0.6, -2.5), at.add(0, 0.9, 0));
@@ -9678,8 +9687,11 @@ public final class SkyShots {
                 p.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
                 p.teleportTo(moon, a[0] + 0.5, a[1] + 6, a[2] + 12.5, 180.0F, 20.0F);
             });
-            CLIPS_SEEN.clear();
-            watchClips = true;
+            STEPS.add(mc2 -> {
+                CLIPS_SEEN.clear();
+                watchClips = true;
+                return 2;
+            });
             return 300;
         });
         STEPS.add(mc2 -> {
@@ -9840,8 +9852,11 @@ public final class SkyShots {
                 p.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
                 p.teleportTo(moon, a[0] + 0.5, a[1] + 12, a[2] + 20.5, 180.0F, 25.0F);
             });
-            CLIPS_SEEN.clear();
-            watchClips = true;
+            STEPS.add(mc2 -> {
+                CLIPS_SEEN.clear();
+                watchClips = true;
+                return 2;
+            });
             return 600;
         });
         STEPS.add(mc2 -> shot(mc2, "scarlet_scavengers"));
@@ -9894,8 +9909,11 @@ public final class SkyShots {
                 p.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
                 p.teleportTo(moon, a[0] + 12.5, a[1] + 2, a[2] + 0.5, 90.0F, -10.0F);
             });
-            CLIPS_SEEN.clear();
-            watchClips = true;
+            STEPS.add(mc2 -> {
+                CLIPS_SEEN.clear();
+                watchClips = true;
+                return 2;
+            });
             return 100;
         });
         STEPS.add(mc2 -> {
@@ -10094,8 +10112,11 @@ public final class SkyShots {
                         + ", drakes " + d.stream().map(e -> String.format("%.0f from the nest, home %s, airborne %s", e.position().distanceTo(Vec3.atCenterOf(c)),
                         e.home == null ? "-" : e.home.toShortString(), e.airborne())).toList());
             });
-            CLIPS_SEEN.clear();
-            watchClips = true;
+            STEPS.add(mc2 -> {
+                CLIPS_SEEN.clear();
+                watchClips = true;
+                return 2;
+            });
             return 1200;
         });
         STEPS.add(mc2 -> {
@@ -10132,8 +10153,11 @@ public final class SkyShots {
                 log("scarlet sea depth " + depth);
             });
             HEARD.clear();
-            CLIPS_SEEN.clear();
-            watchClips = true;
+            STEPS.add(mc2 -> {
+                CLIPS_SEEN.clear();
+                watchClips = true;
+                return 2;
+            });
             return 300;
         });
         STEPS.add(mc2 -> sea[0] == null ? 1 : shot(mc2, "scarlet_mosasaure"));
@@ -10233,8 +10257,11 @@ public final class SkyShots {
                     put(moon, "meduse_lanterne", w.getX() + 6.5 + i, w.getY() - 3, w.getZ() + 4.5, 0.0F);
                 }
             });
-            CLIPS_SEEN.clear();
-            watchClips = true;
+            STEPS.add(mc2 -> {
+                CLIPS_SEEN.clear();
+                watchClips = true;
+                return 2;
+            });
             yaw = 0.0F;
             pitch = 20.0F;
             return teleport(mc2, Vec3.atCenterOf(w).add(0, 10, -24)) ? 100 : 1;
