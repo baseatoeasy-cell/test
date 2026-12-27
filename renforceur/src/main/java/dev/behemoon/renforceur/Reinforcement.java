@@ -60,6 +60,11 @@ public final class Reinforcement {
         return id.getNamespace().equals("behemothmoon") || id.getPath().contains("behemoth");
     }
 
+    /** What every stat of this item is multiplied by once reinforced: 2, or 1.5 for Behemoon's gear. */
+    public static double factor(ItemStack stack) {
+        return isBehemoth(stack) ? 1.0 + RenforceurConfig.BEHEMOON_BONUS.get() / 100.0 : 2.0;
+    }
+
     /** Armour and weapons. */
     public static boolean isEligible(ItemStack stack) {
         if (stack.is(UNREINFORCEABLE)) return false;
@@ -79,7 +84,7 @@ public final class Reinforcement {
     public static Status status(ItemStack target, ItemStack first, ItemStack second, Cost cost, Player player) {
         if (target.isEmpty()) return Status.EMPTY;
         if (isReinforced(target)) return Status.ALREADY;
-        if (isBehemoth(target)) return Status.BEHEMOTH;
+        if (isBehemoth(target) && RenforceurConfig.BEHEMOON_BONUS.get() <= 0) return Status.BEHEMOTH;
         if (!isEligible(target)) return Status.INVALID;
         if (!Cost.matches(cost.first(), cost.firstCount(), first) || !Cost.matches(cost.second(), cost.secondCount(), second)) {
             return Status.MATERIALS;
@@ -89,14 +94,14 @@ public final class Reinforcement {
     }
 
     /**
-     * Doubles every positive modifier (armor, toughness, damage, bonuses added by other mods...).
+     * Multiplies every positive modifier (armor, toughness, damage, bonuses added by other mods...).
      * Negative base offsets (sword attack speed) are kept, otherwise weapons would get slower.
      * The same UUIDs are kept, so tooltips still show e.g. "13 Attack Damage" on a single line.
      */
-    public static Multimap<Attribute, AttributeModifier> doubled(Multimap<Attribute, AttributeModifier> source) {
+    public static Multimap<Attribute, AttributeModifier> raised(Multimap<Attribute, AttributeModifier> source, double factor) {
         Multimap<Attribute, AttributeModifier> out = LinkedHashMultimap.create();
         source.forEach((attribute, mod) -> out.put(attribute, mod.getAmount() > 0
-                ? new AttributeModifier(mod.getId(), mod.getName(), mod.getAmount() * 2.0, mod.getOperation())
+                ? new AttributeModifier(mod.getId(), mod.getName(), mod.getAmount() * factor, mod.getOperation())
                 : mod));
         return out;
     }

@@ -25,9 +25,14 @@
   "advancements.renforceur.blessed_blade.description": "Tuer une créature avec une arme renforcée",
   "advancements.renforceur.legend.title": "Forgeron légendaire",
   "advancements.renforceur.legend.description": "Renforcer 10 objets",
-  "advancements.renforceur.forbidden.title": "Même pas en rêve",
-  "advancements.renforceur.forbidden.description": "Essayer de renforcer un objet de Béhémoth",
+  "advancements.renforceur.forbidden.title": "Au-delà du possible",
+  "advancements.renforceur.forbidden.description": "Renforcer un objet de Béhémoon",
   "advancements.renforceur.greedy.title": "Jamais assez",
   "advancements.renforceur.greedy.description": "Essayer de renforcer un objet deux fois",
-  "tooltip.renforceur.reinforced_stats": "✦ Renforcé : toutes les stats ×2"
+  "tooltip.renforceur.reinforced_stats": "✦ Renforcé : toutes les stats ×2",
+  "gui.renforceur.status.ready_behemoon": "Prêt : +%s %% sur toutes les stats",
+  "tooltip.renforceur.reinforced_stats_behemoon": "✦ Renforcé : toutes les stats +%s %%",
+  "jei.renforceur.info": "Pose une arme ou une pièce d'armure, puis le prix : toutes ses statistiques et sa durabilité sont doublées. Une seule fois par objet.",
+  "jei.renforceur.info.behemoon": "Sur l'équipement de Béhémoon et de Béhémoth : +%s %% au lieu du double, et un prix bien plus haut.",
+  "jei.renforceur.price": "Prix : %s niveaux, %s × %s et %s × %s."
 }

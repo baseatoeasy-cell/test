@@ -25,9 +25,14 @@
   "advancements.renforceur.blessed_blade.description": "Kill a creature with a reinforced weapon",
   "advancements.renforceur.legend.title": "Legendary Smith",
   "advancements.renforceur.legend.description": "Reinforce 10 items",
-  "advancements.renforceur.forbidden.title": "Not Even in Your Dreams",
-  "advancements.renforceur.forbidden.description": "Try to reinforce a Behemoth item",
+  "advancements.renforceur.forbidden.title": "Beyond the Possible",
+  "advancements.renforceur.forbidden.description": "Reinforce an item from Behemoon",
   "advancements.renforceur.greedy.title": "Never Enough",
   "advancements.renforceur.greedy.description": "Try to reinforce an item twice",
-  "tooltip.renforceur.reinforced_stats": "✦ Reinforced: all stats ×2"
+  "tooltip.renforceur.reinforced_stats": "✦ Reinforced: all stats ×2",
+  "gui.renforceur.status.ready_behemoon": "Ready: +%s%% to every stat",
+  "tooltip.renforceur.reinforced_stats_behemoon": "✦ Reinforced: every stat +%s%%",
+  "jei.renforceur.info": "Lay down a weapon or a piece of armor, then the price: all its stats and its durability are doubled. Only once per item.",
+  "jei.renforceur.info.behemoon": "On gear from Behemoon and the Behemoth: +%s%% instead of double, and a far higher price.",
+  "jei.renforceur.price": "Price: %s levels, %s × %s and %s × %s."
 }

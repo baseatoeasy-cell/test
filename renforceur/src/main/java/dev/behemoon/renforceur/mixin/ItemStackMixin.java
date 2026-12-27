@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
- * Reinforced items: every stat doubled, twice the durability (and a durability bar that matches).
+ * Reinforced items: every stat and the durability doubled (Behemoon's gear: +50 %) (and a durability bar that matches).
  * High priority so this runs after other mods' mixins on the same methods.
  */
 @Mixin(value = ItemStack.class, priority = 2000)
@@ -25,15 +25,17 @@ public abstract class ItemStackMixin {
      */
     @Inject(method = "getAttributeModifiers", at = @At("RETURN"), cancellable = true)
     private void renforceur$doubleStats(EquipmentSlot slot, CallbackInfoReturnable<Multimap<Attribute, AttributeModifier>> cir) {
-        if (Reinforcement.isReinforced((ItemStack) (Object) this)) {
-            cir.setReturnValue(Reinforcement.doubled(cir.getReturnValue()));
+        ItemStack self = (ItemStack) (Object) this;
+        if (Reinforcement.isReinforced(self)) {
+            cir.setReturnValue(Reinforcement.raised(cir.getReturnValue(), Reinforcement.factor(self)));
         }
     }
 
     @Inject(method = "getMaxDamage", at = @At("RETURN"), cancellable = true)
     private void renforceur$doubleMaxDamage(CallbackInfoReturnable<Integer> cir) {
-        if (Reinforcement.isReinforced((ItemStack) (Object) this)) {
-            cir.setReturnValue(cir.getReturnValue() * 2);
+        ItemStack self = (ItemStack) (Object) this;
+        if (Reinforcement.isReinforced(self)) {
+            cir.setReturnValue((int) Math.round(cir.getReturnValue() * Reinforcement.factor(self)));
         }
     }
 

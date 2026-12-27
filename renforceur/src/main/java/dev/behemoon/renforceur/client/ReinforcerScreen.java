@@ -78,7 +78,10 @@ public class ReinforcerScreen extends AbstractContainerScreen<ReinforcerMenu> {
             case EMPTY -> 0x404040;
             default -> 0xB71C1C;
         };
-        Component text = Component.translatable(status.key());
+        ItemStack target = menu.getSlot(ReinforcerMenu.TARGET).getItem();
+        Component text = status == Reinforcement.Status.READY && Reinforcement.isBehemoth(target)
+                ? Component.translatable("gui.renforceur.status.ready_behemoon", (int) Math.round(Reinforcement.factor(target) * 100 - 100))
+                : Component.translatable(status.key());
         g.drawString(font, text, (imageWidth - font.width(text)) / 2, 20, color, false);
 
         Reinforcement.Cost c = menu.cost();

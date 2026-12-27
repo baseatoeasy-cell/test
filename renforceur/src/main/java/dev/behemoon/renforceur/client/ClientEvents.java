@@ -51,7 +51,9 @@ public final class ClientEvents {
                 if (isAttributeLine(lines.get(i))) last = i;
             }
             if (last >= 0) {
-                lines.add(last + 1, Component.literal(" ").append(Component.translatable("tooltip.renforceur.reinforced_stats"))
+                lines.add(last + 1, Component.literal(" ").append(Reinforcement.isBehemoth(event.getItemStack())
+                                ? Component.translatable("tooltip.renforceur.reinforced_stats_behemoon", (int) Math.round(Reinforcement.factor(event.getItemStack()) * 100 - 100))
+                                : Component.translatable("tooltip.renforceur.reinforced_stats"))
                         .withStyle(ChatFormatting.GOLD));
             }
         }

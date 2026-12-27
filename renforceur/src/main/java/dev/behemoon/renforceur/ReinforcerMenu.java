@@ -25,7 +25,7 @@ public class ReinforcerMenu extends AbstractContainerMenu {
     public static final int TARGET = 0, FIRST = 1, SECOND = 2;
     private static final int INV_START = 3, HOTBAR_START = 30, INV_END = 39;
 
-    // data: levels, firstId low/high, firstCount, secondId low/high, secondCount
+    // data, twice (ordinary gear, then Behemoon's): levels, firstId low/high, firstCount, secondId low/high, secondCount
     // (ids are split in two because container data is sent as 16-bit values)
     private final ContainerData data;
     private final ContainerLevelAccess access;
@@ -40,7 +40,7 @@ public class ReinforcerMenu extends AbstractContainerMenu {
 
     /** Client side. */
     public ReinforcerMenu(int id, Inventory inv) {
-        this(id, inv, ContainerLevelAccess.NULL, new SimpleContainerData(7));
+        this(id, inv, ContainerLevelAccess.NULL, new SimpleContainerData(14));
     }
 
     /** Server side. */
@@ -50,7 +50,7 @@ public class ReinforcerMenu extends AbstractContainerMenu {
 
     private ReinforcerMenu(int id, Inventory inv, ContainerLevelAccess access, ContainerData data) {
         super(Renforceur.MENU.get(), id);
-        checkContainerDataCount(data, 7);
+        checkContainerDataCount(data, 14);
         this.data = data;
         this.access = access;
         this.player = inv.player;
@@ -76,17 +76,19 @@ public class ReinforcerMenu extends AbstractContainerMenu {
     }
 
     private static ContainerData fromConfig() {
-        Reinforcement.Cost c = RenforceurConfig.cost();
-        SimpleContainerData d = new SimpleContainerData(7);
-        int a = BuiltInRegistries.ITEM.getId(c.first());
-        int b = BuiltInRegistries.ITEM.getId(c.second());
-        d.set(0, c.levels());
-        d.set(1, a & 0xFFFF);
-        d.set(2, a >>> 16);
-        d.set(3, c.firstCount());
-        d.set(4, b & 0xFFFF);
-        d.set(5, b >>> 16);
-        d.set(6, c.secondCount());
+        SimpleContainerData d = new SimpleContainerData(14);
+        for (int k = 0; k < 14; k += 7) {
+            Reinforcement.Cost c = RenforceurConfig.cost(k > 0);
+            int a = BuiltInRegistries.ITEM.getId(c.first());
+            int b = BuiltInRegistries.ITEM.getId(c.second());
+            d.set(k, c.levels());
+            d.set(k + 1, a & 0xFFFF);
+            d.set(k + 2, a >>> 16);
+            d.set(k + 3, c.firstCount());
+            d.set(k + 4, b & 0xFFFF);
+            d.set(k + 5, b >>> 16);
+            d.set(k + 6, c.secondCount());
+        }
         return d;
     }
 
@@ -96,12 +98,18 @@ public class ReinforcerMenu extends AbstractContainerMenu {
         return BuiltInRegistries.ITEM.byId(id);
     }
 
+    /** The price of what lies in the first slot. */
     public Reinforcement.Cost cost() {
-        int firstCount = data.get(3);
-        int secondCount = data.get(6);
-        return new Reinforcement.Cost(data.get(0),
-                itemFrom(1, 2, firstCount), firstCount,
-                itemFrom(4, 5, secondCount), secondCount);
+        return cost(Reinforcement.isBehemoth(input.getItem(TARGET)));
+    }
+
+    private Reinforcement.Cost cost(boolean behemoon) {
+        int k = behemoon ? 7 : 0;
+        int firstCount = data.get(k + 3);
+        int secondCount = data.get(k + 6);
+        return new Reinforcement.Cost(data.get(k),
+                itemFrom(k + 1, k + 2, firstCount), firstCount,
+                itemFrom(k + 4, k + 5, secondCount), secondCount);
     }
 
     public Reinforcement.Status status(Player who) {
@@ -118,7 +126,6 @@ public class ReinforcerMenu extends AbstractContainerMenu {
                 access.execute((level, pos) -> level.playSound(null, pos, Renforceur.DENY_SOUND.get(), SoundSource.BLOCKS, 1.0F, 1.0F));
                 if (who instanceof ServerPlayer sp) {
                     if (status == Reinforcement.Status.ALREADY) Renforceur.TRIGGER.trigger(sp, "already", 0);
-                    if (status == Reinforcement.Status.BEHEMOTH) Renforceur.TRIGGER.trigger(sp, "behemoth", 0);
                 }
             }
             return false;
@@ -148,6 +155,7 @@ public class ReinforcerMenu extends AbstractContainerMenu {
             data.putInt("RenforceurTotal", total);
             sp.getPersistentData().put(Player.PERSISTED_NBT_TAG, data);
             Renforceur.TRIGGER.trigger(sp, "success", total);
+            if (Reinforcement.isBehemoth(result)) Renforceur.TRIGGER.trigger(sp, "behemoth", 0);
         }
         who.displayClientMessage(Component.translatable("gui.renforceur.done", result.getHoverName()).withStyle(ChatFormatting.GOLD), false);
         broadcastChanges();
@@ -175,10 +183,14 @@ public class ReinforcerMenu extends AbstractContainerMenu {
         if (index < INV_START) {
             if (!moveItemStackTo(stack, INV_START, INV_END, true)) return ItemStack.EMPTY;
         } else {
-            Reinforcement.Cost c = cost();
             boolean moved = false;
-            if (c.firstCount() > 0 && stack.is(c.first())) moved = moveItemStackTo(stack, FIRST, FIRST + 1, false);
-            if (!moved && c.secondCount() > 0 && stack.is(c.second())) moved = moveItemStackTo(stack, SECOND, SECOND + 1, false);
+            // the price of the item already laid down; without one, either price
+            boolean known = slots.get(TARGET).hasItem(), high = known && Reinforcement.isBehemoth(input.getItem(TARGET));
+            for (boolean behemoon : known ? new boolean[]{high} : new boolean[]{false, true}) {
+                Reinforcement.Cost c = cost(behemoon);
+                if (!moved && c.firstCount() > 0 && stack.is(c.first())) moved = moveItemStackTo(stack, FIRST, FIRST + 1, false);
+                if (!moved && c.secondCount() > 0 && stack.is(c.second())) moved = moveItemStackTo(stack, SECOND, SECOND + 1, false);
+            }
             if (!moved && !slots.get(TARGET).hasItem()) moved = moveItemStackTo(stack, TARGET, TARGET + 1, false);
             if (!moved) {
                 moved = index < HOTBAR_START
