@@ -1,0 +1,68 @@
+land vale: closest at 672, 100, 640, heart at 763, 100, 731 (reach 128)
+land vale at 763, 78, 731, camera at y=86
+land regolith: closest at 0, 100, 0, heart at 0, 100, 0 (reach 192)
+land regolith at 0, 100, 0, camera at y=69
+land wastes: closest at -832, 100, -768, heart at -923, 100, -859 (reach 128)
+land wastes at -923, 102, -859, camera at y=114
+land sea: closest at -896, 100, -672, heart at -1117, 100, -487 (reach 128)
+land sea at -1117, 63, -487, camera at y=69
+shaders in use: false, dome: color
+scarlet site -922 102 -858, cave BlockPos{x=-915, y=17, z=-854}, sea BlockPos{x=-921, y=63, z=-609}
+scarlet plan: 124 steps
+teleported to -921 103 -845 ok=true
+q235 advancements loaded: 201, recipes 531
+q247 statue: CONSUME
+q247 a shard would keep minecraft:wither, life 300.0
+q247 a shard would keep cataclysm:ender_guardian, life 333.0
+q247 a shard would keep cataclysm:netherite_monstrosity, life 600.0
+q247 a shard would keep cataclysm:ignis, life 450.0
+q247 a shard would keep cataclysm:the_harbinger, life 390.0
+q247 a shard would keep cataclysm:the_leviathan, life 400.0
+q247 a shard would keep cataclysm:ancient_remnant, life 450.0
+q247 a shard would keep cataclysm:maledictus, life 420.0
+q247 a shard would keep cataclysm:scylla, life 390.0
+q235 152 wound: ignis -18.4 by player
+q247 cataclysm:ignis fell true, life 0.0: shard Memory: Ignis {Souvenir:"cataclysm:ignis"}
+q235 224 wound: glow_squid -2.0 by axolotl
+q235 250 wound: glow_squid -2.0 by axolotl
+q235 283 wound: glow_squid -2.0 by axolotl
+q235 304 wound: glow_squid -2.0 by axolotl
+q235 325 wound: glow_squid -2.0 by axolotl
+shot plain_scarlet_q247_ecran_0.png  sky=3.710 ms/frame over 83 frames  fps=7  land=scarlet_wastes  dome=color
+q247 screen: dev.behemothmoon.client.RevancheEcran@5f99ff48
+shot plain_scarlet_q247_niveaux_0.png  sky=1.903 ms/frame over 15 frames  fps=8  land=scarlet_wastes  dome=color
+q247 gone to behemothmoon:memoire, heliorites left 4
+q247 in the arena, untouched: [ignis still true life 450.0/450.0 at 26]
+shot plain_scarlet_q247_attente_0.png  sky=1.755 ms/frame over 83 frames  fps=11  land=memoire  dome=color
+q247 touched: PASS
+shot plain_scarlet_q247_combat_souvenir_0.png  sky=0.000 ms/frame over 0 frames  fps=11  land=memoire  dome=color
+q247 he fights: [ignis still false foe SkyTester at 2]
+q235 1293 wound: player -180.0 by ignis
+q247 a blow of 100 from him takes 180.0
+q247 a blow of 20 to him takes 0.0
+q247 brought back: [1 blocks from the middle]
+q235 1524 wound: ignis -10.1 by player
+q247 beaten: [], on the ground [1 ignitium_ingot, 1 ignitium_ingot, 1 ignitium_ingot, 1 ignitium_ingot, 1 ignitium_ingot, 1 ignitium_ingot]
+q247 home: behemothmoon:behemoon at 0, 0, -9 from the statue, levels 133, bag [1 eclat_de_memoire, 6 ignitium_ingot, 4 heliorite]
+q235 1974 wound: wither -1936.0 by player
+q247 minecraft:wither fell true, life 0.0: shard Memory: Wither {Souvenir:"minecraft:wither"}
+shot plain_scarlet_q247_ecran_1.png  sky=1.108 ms/frame over 188 frames  fps=19  land=scarlet_wastes  dome=color
+q247 screen: dev.behemothmoon.client.RevancheEcran@43cc56e9
+shot plain_scarlet_q247_niveaux_1.png  sky=0.908 ms/frame over 34 frames  fps=18  land=scarlet_wastes  dome=color
+q247 gone to behemothmoon:memoire, heliorites left 4
+q247 in the arena, untouched: [wither still true life 300.0/300.0 at 26]
+shot plain_scarlet_q247_attente_1.png  sky=1.049 ms/frame over 29 frames  fps=12  land=memoire  dome=color
+q247 touched: PASS
+shot plain_scarlet_q247_combat_souvenir_1.png  sky=0.000 ms/frame over 0 frames  fps=12  land=memoire  dome=color
+q247 he fights: [wither still false foe SkyTester at 8]
+q235 3017 wound: player -180.0 by wither
+q247 a blow of 100 from him takes 180.0
+q235 3017 wound: wither -11.6 by player
+q247 a blow of 20 to him takes 11.6
+q247 brought back: [1 blocks from the middle]
+q235 3054 wound: wither -1161.6 by player
+q247 beaten: [], on the ground [1 moon_violet, 1 violet_vines, 1 violet_vines, 1 violet_vines]
+q247 home: behemothmoon:behemoon at 0, 0, -9 from the statue, levels 132, bag [1 eclat_de_memoire, 2 nether_star, 1 skillbook, 1 skillbook, 4 heliorite]
+q247 without a heliorite: still in behemothmoon:behemoon
+q235 done
+done
