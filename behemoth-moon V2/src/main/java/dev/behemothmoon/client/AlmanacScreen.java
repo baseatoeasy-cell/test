@@ -303,7 +303,7 @@ public class AlmanacScreen extends Screen {
             out.add(new Para(t("home.behemoth_now"), ACCENT, false));
         } else if (data.happyActive()) {
             out.add(new Spacer(4));
-            out.add(new Para(t("home.happy_now"), GOLD, false));
+            out.add(new Para(t(gloire() ? "home.gloire_now" : "home.happy_now"), GOLD, false));
         }
         emissary(out);
         out.add(new PageBreak());
@@ -449,10 +449,15 @@ public class AlmanacScreen extends Screen {
         out.add(new Para(t("codex.presence.dusk.lore"), 0x8A1622, false));
     }
 
+    private static boolean gloire() {
+        var p = net.minecraft.client.Minecraft.getInstance().player;
+        return p != null && p.hasEffect(dev.behemothmoon.registry.ModEffects.JOUR_DE_GLOIRE.get());
+    }
+
     private void buildHappy(List<Element> out) {
         out.add(new Title(Chapter.HAPPY.title()));
         if (data.happyActive()) {
-            out.add(new Para(t("home.happy_now"), GOLD, false));
+            out.add(new Para(t(gloire() ? "home.gloire_now" : "home.happy_now"), GOLD, false));
             out.add(new Spacer(4));
         }
         out.add(new Para(t("happy.lore").copy().withStyle(ChatFormatting.ITALIC), INK, false));

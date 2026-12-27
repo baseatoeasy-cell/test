@@ -148,6 +148,10 @@ public final class KharZuulFilm {
             KharZuulBanc.scenario(mc);
         } else if (Boolean.getBoolean("behemothmoon.skyshots.film.vesh")) {
             VeshFilm.scenario(mc);
+            if (PACK) {
+                scenarioDuCombat(mc);
+                finDuPack();
+            }
         } else {
             scenario(mc);
         }
@@ -209,13 +213,24 @@ public final class KharZuulFilm {
                 sons.println(String.format(Locale.ROOT, "L %.4f %.2f %.2f %.2f %.1f", images / 24.0, c.getPosition().x, c.getPosition().y, c.getPosition().z, c.getYRot()));
                 images++;
                 t = images / 24.0;
+                if (PACK && images % POSE == 0) {
+                    log("photo " + images / POSE + " : " + MOMENTS.get(moment).nom + ", " + dev.behemothmoon.client.fx.SousPack.sonde() + ", " + KharZuulScene.etat() + ", " + dev.behemothmoon.client.fx.VeshCiel.etat());
+                }
                 if (images % 120 == 0) {
                     log(String.format(Locale.ROOT, "%d images (%.0f s), %.1f par seconde, moment %s, %s", images, t, 1000.0 * images / Math.max(1, System.currentTimeMillis() - mur), MOMENTS.get(moment).nom, KharZuulScene.etat() + ", " + dev.behemothmoon.client.fx.VeshCiel.etat()));
                 }
             }
             // the next image is a twenty-fourth of a second later, whatever the clock on the wall says
             dernier.setLong(timer, Util.getMillis() - 1_000_000_000L);
-            duree.setFloat(timer, 1.0E9F / (20.0F / 24.0F));
+            duree.setFloat(timer, 1.0E9F / (PACK && filme ? 1 : PACK ? 4 : 20.0F / 24.0F));
+            if (PACK) {
+                mc.noRender = !filme;
+                long ms = System.currentTimeMillis();
+                if (ms - vuA > 4000) {
+                    log("image en " + (ms - vuA) + " ms, " + (moment < 0 ? "" : MOMENTS.get(moment).nom) + " " + tick);
+                }
+                vuA = ms;
+            }
         } catch (Exception x) {
             BehemothMoon.LOGGER.error("[SkyShots] film", x);
             finir(mc);
@@ -264,8 +279,66 @@ public final class KharZuulFilm {
     /** The moment that runs is over before its time. */
     static volatile boolean passer;
 
+    /** Pictures only, for the shader packs (too slow here for a film): a few images at these instants, the last of them is the one to look at. */
+    static final boolean PACK = Boolean.getBoolean("behemothmoon.skyshots.film.pack");
+    private static final int POSE = 5;
+    private static long vuA;
+    private static final java.util.Map<String, double[]> PHOTOS = new java.util.HashMap<>();
+
+    static {
+        photo("elle se leve", 5);
+        photo("elle est la", 1, 6);
+        photo("la terre", 2, 4.5);
+        photo("une ancre tombe", 1.3, 2.5, 4);
+        photo("sa garde", 4);
+        photo("le poing", 1.6, 2.4, 3.2);
+        photo("le bras droit", 8.4, 11);
+        photo("contre lui", 2, 5);
+        photo("la lune se brise", 3, 5.5, 13);
+        photo("le coeur", 1.5);
+        photo("la Main", 2.0, 2.6);
+        photo("approche", 1.5);
+        photo("dit menace_1", 2.5);
+        photo("il se leve", 2.3, 4.2, 8, 12);
+        photo("phase 1, a l'arc", 5, 12);
+        photo("les morts", 9);
+        photo("les ombres", 8);
+        photo("la nuit", 5);
+        photo("chute", 8);
+        photo("renaissance", 2, 7, 12);
+        photo("meteorites", 4);
+        photo("vol", 8, 16);
+        photo("foudre", 3);
+        photo("wyvernes", 6);
+        photo("rayon", 4.6);
+        photo("aneantissement", 5.5);
+        photo("marteau", 3.6, 4.6);
+        photo("ses poings", 2.2, 2.8);
+        photo("son depart", 14, 24);
+    }
+
+    private static void photo(String nom, double... quand) {
+        PHOTOS.put(nom, quand);
+    }
+
     static void moment(String nom, double secondes, boolean f, Runnable debut, IntConsumer chaque) {
-        MOMENTS.add(new Moment(nom, (int) Math.round(secondes * 20), f, debut == null ? () -> {
+        if (PACK && f) {
+            int de = 0, fin = (int) Math.round(secondes * 20);
+            for (double q : PHOTOS.getOrDefault(nom, new double[0])) {
+                int a = Math.max(de + 1, (int) Math.round(q * 20) - 6);
+                morceau(nom, a - de, false, de == 0 ? debut : null, chaque, de);
+                morceau(nom, POSE, true, null, chaque, a);
+                de = a + POSE;
+            }
+            morceau(nom, Math.max(1, fin - de), false, de == 0 ? debut : null, chaque, de);
+            return;
+        }
+        morceau(nom, (int) Math.round(secondes * 20), f, debut, chaque, 0);
+    }
+
+    private static void morceau(String nom, int ticks, boolean f, Runnable debut, IntConsumer suite, int de) {
+        IntConsumer chaque = suite == null || de == 0 ? suite : i -> suite.accept(i + de);
+        MOMENTS.add(new Moment(nom, ticks, f, debut == null ? () -> {
         } : debut, chaque == null ? i -> {
         } : chaque));
     }
@@ -749,6 +822,24 @@ public final class KharZuulFilm {
 
     private static net.minecraft.core.BlockPos statue = net.minecraft.core.BlockPos.ZERO;
 
+    private static void finDuPack() {
+        moment("ses poings, avant", 3, false, () -> {
+            joue(Jeu.RIEN, false);
+            phase(2, 3);
+            serveur((p, k) -> soigner(p));
+        }, i -> sansAiles(i % 10 == 4));
+        moment("ses poings", 4.2, true, () -> {
+            regardHaut = 0.58;
+            revenir(22);
+            attaque("PORTAILS");
+        }, KharZuulFilm::panser);
+        moment("son depart", 34, true, () -> {
+            regardHaut = 0.8;
+            ordre("behemothmoon kharzuul vaincre");
+        }, null);
+        moment("fin de tout", 1, false, null, null);
+    }
+
     /** The film of the 23rd of December, kept: the whole fight, from his throne to the hammer. */
     private static void scenarioDuCombat(Minecraft mc) {
         pourDeVrai = false;
@@ -756,7 +847,7 @@ public final class KharZuulFilm {
         moment("voyage", 14, false, () -> {
             mc.options.hideGui = false;
             mc.options.bobView().set(true);
-            mc.options.renderDistance().set(8);
+            mc.options.renderDistance().set(PACK ? 6 : 8);
             ordre("gamemode creative @s");
             ordre("execute in minecraft:overworld run tp @s 0 160 0");
             ordre("time set 4000");

@@ -35,8 +35,10 @@ public final class BMConfig {
     public static final ForgeConfigSpec.BooleanValue CYCLE_ENABLED;
     public static final ForgeConfigSpec.IntValue CYCLE_INTERVAL;
     /** The moon of Vesh. */
-    public static final ForgeConfigSpec.BooleanValue VESH_ENABLED, VESH_SIEGE, VESH_LONGUE;
-    public static final ForgeConfigSpec.DoubleValue VESH_CHANCE;
+    public static final ForgeConfigSpec.BooleanValue VESH_ENABLED, VESH_SIEGE, VESH_LONGUE, GLOIRE_ENABLED;
+    public static final ForgeConfigSpec.DoubleValue VESH_CHANCE, GLOIRE_XP, GLOIRE_CROPS;
+    public static final ForgeConfigSpec.IntValue GLOIRE_FORTUNE;
+    public static final ForgeConfigSpec.ConfigValue<List<? extends String>> GLOIRE_EFFECTS;
     public static final ForgeConfigSpec.ConfigValue<List<? extends String>> CYCLE_WEIGHTS;
 
     // ---------------- Arsenal ----------------
@@ -453,6 +455,22 @@ public final class BMConfig {
         VESH_CHANCE = b.comment("Chance per night, once Khar'Zuul has been beaten (0.01 = 1%).").defineInRange("chance_per_night", 0.01, 0.0, 1.0);
         VESH_SIEGE = b.comment("The night of combat for those who have beaten him (false: only the sky).").define("siege", true);
         VESH_LONGUE = b.comment("That night lasts twice as long.").define("long_night", true);
+        b.comment(" The Day of Glory: the day after the moon of Vesh has been broken. All of the Happy Day, only stronger.").push("day_of_glory");
+        GLOIRE_ENABLED = b.define("enabled", true);
+        GLOIRE_EFFECTS = b.comment("Effects given to every player in the Overworld during the whole day. Format: \"modid:effect, amplifier\" (0 = level I).")
+                .defineListAllowEmpty("effects", List.of(
+                        "minecraft:haste, 2",
+                        "minecraft:speed, 1",
+                        "minecraft:luck, 3",
+                        "minecraft:hero_of_the_village, 2",
+                        "minecraft:strength, 1",
+                        "minecraft:resistance, 0",
+                        "minecraft:regeneration, 0"
+                ), o -> o instanceof String s && EFFECT_ENTRY.matcher(s).matches());
+        GLOIRE_XP = b.comment("XP multiplier for mobs killed by players (Happy Day: 2).").defineInRange("xp_multiplier", 4.0, 0.0, 100.0);
+        GLOIRE_CROPS = b.comment("Drop multiplier for fully grown crops (Happy Day: 2).").defineInRange("crop_multiplier", 4.0, 1.0, 16.0);
+        GLOIRE_FORTUNE = b.comment("Every block mined drops as with this level of Fortune (Happy Day: 3; 0 = off).").defineInRange("fortune", 5, 0, 10);
+        b.pop();
         b.pop();
 
         b.comment(
@@ -921,8 +939,16 @@ public final class BMConfig {
     }
 
     public static List<EffectEntry> happyEffects() {
+        return effects(get(HAPPY_EFFECTS));
+    }
+
+    public static List<EffectEntry> gloryEffects() {
+        return effects(get(GLOIRE_EFFECTS));
+    }
+
+    private static List<EffectEntry> effects(List<? extends String> raws) {
         List<EffectEntry> out = new ArrayList<>();
-        for (String raw : get(HAPPY_EFFECTS)) {
+        for (String raw : raws) {
             String[] parts = raw.split(",");
             ResourceLocation id = ResourceLocation.tryParse(parts[0].trim());
             if (id == null) {

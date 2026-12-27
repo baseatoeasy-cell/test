@@ -56,7 +56,7 @@ public class LunarSealItem extends Item {
         }
         ServerLevel overworld = serverPlayer.server.overworld();
         boolean vesh = moon.equals(dev.behemothmoon.vesh.LuneVesh.ID);
-        if (vesh && !dev.behemothmoon.vesh.LuneVesh.vainqueur(serverPlayer) && !player.getAbilities().instabuild) {
+        if (vesh && !dev.behemothmoon.vesh.LuneVesh.pret(serverPlayer) && !player.getAbilities().instabuild) {
             serverPlayer.displayClientMessage(Component.translatable("behemothmoon.seal.fail.vesh").withStyle(s -> s.withColor(0xE0355F)), true);
             level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.AMETHYST_BLOCK_HIT, SoundSource.PLAYERS, 1.0F, 0.5F);
             return InteractionResultHolder.fail(stack);

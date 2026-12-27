@@ -232,6 +232,9 @@ public final class VeshCiel {
 
     @SubscribeEvent
     public static void rendu(RenderLevelStageEvent e) {
+        if (SousPack.actif()) {
+            return; // (KharZuulScene does it all once the pack has finished)
+        }
         if (e.getStage() == RenderLevelStageEvent.Stage.AFTER_SKY) {
             ciel(e);
         } else if (e.getStage() == RenderLevelStageEvent.Stage.AFTER_TRANSLUCENT_BLOCKS) {
@@ -239,12 +242,75 @@ public final class VeshCiel {
         }
     }
 
+    static void eau(RenderLevelStageEvent e) {
+        Eau.dessiner(e);
+    }
+
+    /** Under a shader pack: what its sun has lit (it stands where the moon is, see {@link #heure}) goes to blood and violet. */
+    static void eclairer(float p) {
+        float f = KharZuulScene.doux(Mth.lerp(p, forceO, force)), v = puissance(p);
+        SousPack.eclairer(f, new org.joml.Vector3f(1.30F, 0.34F, 1.18F), new org.joml.Vector3f(1.62F, 0.50F, 0.80F), 0.55F + 0.95F * v, 0.42F);
+    }
+
+    // ------------------------------------------------------------------ the hour, for the shader packs
+
+    private static long vraieHeure = Long.MIN_VALUE;
+
+    /**
+     * A shader pack lights the world from its sun: for the time of the picture, and only on this screen, the sun is where the moon of Vesh
+     * is. The shadows fall away from her, the water shines under her, and she gives as much light as the day.
+     */
+    @SubscribeEvent
+    public static void heure(TickEvent.RenderTickEvent e) {
+        ClientLevel l = Minecraft.getInstance().level;
+        if (e.phase == TickEvent.Phase.END) {
+            rendre();
+            return;
+        }
+        if (l == null || !SousPack.actif() || l.dimension() != Level.OVERWORLD || force < 0.12F) {
+            return;
+        }
+        float p = e.renderTickTime, h = hauteur(p);
+        // (as she goes, the true hour comes back)
+        double vrai = l.dimensionType().timeOfDay(l.getDayTime()), but = 0.75 + h / (2 * Math.PI);
+        if (etat.lever() < 0) {
+            double q = Mth.clamp((force - 0.12F) / 0.6F, 0, 1), d = vrai - but;
+            but += (d - Math.round(d)) * (1 - q);
+        }
+        vraieHeure = l.getDayTime();
+        l.getLevelData().setDayTime(Math.floorDiv(vraieHeure, 24000L) * 24000L + heureDe(but));
+    }
+
+    static void rendre() {
+        ClientLevel l = Minecraft.getInstance().level;
+        if (vraieHeure != Long.MIN_VALUE) {
+            if (l != null) {
+                l.getLevelData().setDayTime(vraieHeure);
+            }
+            vraieHeure = Long.MIN_VALUE;
+        }
+    }
+
+    /** The tick of the day at which the sun is there (0 to 1: a turn, from noon; the inverse of DimensionType.timeOfDay). */
+    private static long heureDe(double tour) {
+        double t = tour - Math.floor(tour), a = 0, b = 1;
+        for (int i = 0; i < 24; i++) {
+            double m = (a + b) / 2;
+            if ((m * 2 + 0.5 - Math.cos(m * Math.PI) / 2) / 3 < t) {
+                a = m;
+            } else {
+                b = m;
+            }
+        }
+        return Math.floorMod(Math.round((a + 0.25) * 24000), 24000L);
+    }
+
     private static float temps(float partial) {
         ClientLevel l = Minecraft.getInstance().level;
         return l == null ? 0 : (Math.floorMod(l.getGameTime() - Math.max(0, lever), 48000L) + partial) / 20.0F;
     }
 
-    private static void ciel(RenderLevelStageEvent e) {
+    static void ciel(RenderLevelStageEvent e) {
         float p = e.getPartialTick(), f = Mth.lerp(p, forceO, force);
         if (ciel == null || f < 0.004F || e.getCamera().getFluidInCamera() != FogType.NONE) {
             return;
@@ -256,6 +322,7 @@ public final class VeshCiel {
         RenderSystem.disableDepthTest();
         RenderSystem.depthMask(false);
         RenderSystem.setShader(() -> ciel);
+        SousPack.profondeur(ciel, e.getProjectionMatrix());
         ciel.safeGetUniform("Temps").set(temps(p));
         ciel.safeGetUniform("Force").set(KharZuulScene.doux(f));
         ciel.safeGetUniform("Lune").set((float) l.x, (float) l.y, (float) l.z);
@@ -281,10 +348,12 @@ public final class VeshCiel {
         BufferUploader.drawWithShader(b.end());
         s.popPose();
         RenderSystem.applyModelViewMatrix();
-        RenderSystem.depthMask(true);
-        RenderSystem.enableDepthTest();
-        RenderSystem.enableCull();
         RenderSystem.defaultBlendFunc();
+        if (!SousPack.peint()) {
+            RenderSystem.depthMask(true);
+            RenderSystem.enableDepthTest();
+            RenderSystem.enableCull();
+        }
     }
 
     /** The colour of its horizon where one looks (the same sum as in the shader), for what the distance hides. */
@@ -513,7 +582,8 @@ public final class VeshCiel {
             b.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION);
             for (float[][] c : NAPPES.values()) {
                 for (float[] q : c) {
-                    float y = (float) (q[4] - o.y), xa = (float) (q[0] - o.x), za = (float) (q[1] - o.z), xb = (float) (q[2] - o.x), zb = (float) (q[3] - o.z);
+                    float y = (float) (q[4] - o.y) + (SousPack.actif() ? 0.10F : 0), // (the packs' water has waves)
+                            xa = (float) (q[0] - o.x), za = (float) (q[1] - o.z), xb = (float) (q[2] - o.x), zb = (float) (q[3] - o.z);
                     if (y > 0) {
                         continue; // (seen from below)
                     }

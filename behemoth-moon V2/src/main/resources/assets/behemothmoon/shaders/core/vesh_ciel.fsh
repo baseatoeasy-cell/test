@@ -15,7 +15,26 @@ uniform float Vie;
 // 0: whole; to 1: it breaks
 uniform float Eclat;
 
+// under a shader pack: painted over its finished picture, behind what it drew (Sampler0: the depth), and over the furthest of it
+uniform sampler2D Sampler0;
+uniform float Pack;
+uniform mat4 InvProj;
+uniform vec2 Ecran;
+uniform vec2 Loin;
+
 out vec4 fragColor;
+
+float derriere() {
+    if (Pack < 0.5) {
+        return 1.0;
+    }
+    float z = texelFetch(Sampler0, ivec2(gl_FragCoord.xy), 0).r;
+    if (z >= 1.0) {
+        return 1.0;
+    }
+    vec4 v = InvProj * vec4(gl_FragCoord.xy / Ecran * 2.0 - 1.0, z * 2.0 - 1.0, 1.0);
+    return smoothstep(Loin.x, Loin.y, length(v.xyz / v.w));
+}
 
 float h(vec2 p) {
     p = fract(p * vec2(0.1031, 0.1030));
@@ -85,6 +104,10 @@ vec3 feu(float k) {
 }
 
 void main() {
+    float place = derriere();
+    if (place <= 0.004) {
+        discard;
+    }
     vec3 d = normalize(dir);
     vec3 ld = normalize(cross(vec3(0, 1, 0), Lune)), lh = cross(Lune, ld);
     float c = dot(d, Lune), ang = acos(clamp(c, -1.0, 1.0)), t = Temps;
@@ -110,13 +133,16 @@ void main() {
     }
     // the ring of what is left of it
     float ca = cos(-0.36), sa = sin(-0.36), large = 1.0 + 0.9 * Eclat;
-    vec2 R = vec2(X.x * ca - X.y * sa, (X.x * sa + X.y * ca) / 0.235) / large;
+    // (laid out by angles, not by the plane before the moon: that one stops short at a quarter turn, and the ring was cut there)
+    vec2 A = vec2(dot(d, ld), dot(d, lh));
+    A *= ang / (max(length(A), 1e-4) * Rayon);
+    vec2 R = vec2(A.x * ca - A.y * sa, (A.x * sa + A.y * ca) / 0.235) / large;
     float rr = length(R), aa = 0.0;
     vec3 an = vec3(0.0);
     if (rr > 1.28 && rr < 2.35) {
         float a = atan(R.y, R.x) + t * 0.018 / rr, bande = 0.35 + 0.98 * n(vec2(rr * 17.0, 3.0));
         float grains = fbm(vec2(a * 46.0, rr * 30.0), 3), roc = smoothstep(0.42, 0.52, grains);
-        aa = smoothstep(1.28, 1.42, rr) * (1.0 - smoothstep(2.0, 2.35, rr)) * clamp(bande * 0.38 + roc * 0.75, 0.0, 1.0) * 0.88 * (1.0 - 0.7 * Eclat);
+        aa = smoothstep(1.28, 1.42, rr) * (1.0 - smoothstep(2.0, 2.35, rr)) * clamp(bande * 0.38 + roc * 0.75, 0.0, 1.0) * 0.88 * (1.0 - smoothstep(0.30, 1.0, Eclat)) * (1.0 - smoothstep(1.7, 2.5, ang));
         an = vec3(0.035, 0.004, 0.030) + vif * vec3(1.9, 0.17, 0.30) * (0.06 + 0.80 * roc * n(vec2(a * 90.0, rr * 60.0))) * (1.7 - 0.45 * rr);
     }
     if (q < 1.0 + 1.6 * Eclat) {
@@ -153,8 +179,9 @@ void main() {
         float k = smoothstep(0.30 + r * 1.15, 0.66 + r, fl) * exp(-r * 4.2);
         s += (feu(k * 1.55) + vec3(2.2, 0.24, 0.24) * exp(-r * 24.0) * 0.75 + vec3(1.2, 0.03, 0.22) * exp(-r * 7.0) * 0.40) * (0.35 + 0.65 * Vie) * (1.0 - 2.0 * Eclat);
     }
-    if (aa > 0.0 && (R.y < 0.0 || q > 1.0)) {
-        s = mix(s, an, aa);
+    if (aa > 0.0) {
+        // (behind the moon; nothing hides it any more where she has come apart)
+        s = mix(s, an, aa * (R.y < 0.0 || q > 1.0 ? 1.0 : smoothstep(0.25, 0.60, Eclat)));
     }
     // the light it breaks with
     if (Eclat > 0.0) {
@@ -165,5 +192,5 @@ void main() {
     }
     s = clamp(s * (2.51 * s + 0.03) / (s * (2.43 * s + 0.59) + 0.14), 0.0, 1.0);
     s = pow(s, vec3(1.0 / 2.2)) + (h(gl_FragCoord.xy) - 0.5) / 255.0;
-    fragColor = vec4(s, Force * smoothstep(-0.30, -0.02, d.y + 0.06));
+    fragColor = vec4(s, Force * place * max(Pack, smoothstep(-0.30, -0.02, d.y + 0.06)));
 }

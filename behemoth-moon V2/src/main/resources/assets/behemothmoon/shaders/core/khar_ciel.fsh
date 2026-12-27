@@ -27,7 +27,26 @@ vec3 teinter(vec3 c) {
     return Teinte < 1.0 ? mix(c, sang, Teinte) : mix(sang, nuit, Teinte - 1.0);
 }
 
+// under a shader pack: painted over its finished picture, behind what it drew (Sampler0: the depth), and over the furthest of it
+uniform sampler2D Sampler0;
+uniform float Pack;
+uniform mat4 InvProj;
+uniform vec2 Ecran;
+uniform vec2 Loin;
+
 out vec4 fragColor;
+
+float derriere() {
+    if (Pack < 0.5) {
+        return 1.0;
+    }
+    float z = texelFetch(Sampler0, ivec2(gl_FragCoord.xy), 0).r;
+    if (z >= 1.0) {
+        return 1.0;
+    }
+    vec4 v = InvProj * vec4(gl_FragCoord.xy / Ecran * 2.0 - 1.0, z * 2.0 - 1.0, 1.0);
+    return smoothstep(Loin.x, Loin.y, length(v.xyz / v.w));
+}
 
 float h(vec2 p) {
     p = fract(p * vec2(0.1031, 0.1030));
@@ -52,6 +71,10 @@ float fbm(vec2 p) {
 }
 
 void main() {
+    float place = derriere();
+    if (place <= 0.004) {
+        discard;
+    }
     vec3 d = normalize(dir);
     float y = max(d.y, 0.0);
     // the horizon burns, the top of the sky is a wound
@@ -82,5 +105,5 @@ void main() {
     // the lightning lights the clouds from within, more where it strikes
     float pres = exp(-pow(acos(clamp(dot(d, Foudre), -1.0, 1.0)), 2.0) * 1.8);
     c += Eclair * vec3(1.0, 0.55, 0.42) * (0.08 + 0.80 * pres) * mix(0.45, 0.30 + 1.1 * smoothstep(0.35, 0.75, g), voile);
-    fragColor = vec4(teinter(c), Force * smoothstep(-0.30, -0.02, d.y + 0.06));
+    fragColor = vec4(teinter(c), Force * place * max(Pack, smoothstep(-0.30, -0.02, d.y + 0.06)));
 }

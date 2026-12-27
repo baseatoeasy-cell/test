@@ -9,7 +9,11 @@
     "attributes": [
         "Position"
     ],
-    "samplers": [],
+    "samplers": [
+        {
+            "name": "Sampler0"
+        }
+    ],
     "uniforms": [
         {
             "name": "ModelViewMat",
@@ -123,6 +127,55 @@
             "count": 1,
             "values": [
                 0.0
+            ]
+        },
+        {
+            "name": "Pack",
+            "type": "float",
+            "count": 1,
+            "values": [
+                0.0
+            ]
+        },
+        {
+            "name": "InvProj",
+            "type": "matrix4x4",
+            "count": 16,
+            "values": [
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+            ]
+        },
+        {
+            "name": "Ecran",
+            "type": "float",
+            "count": 2,
+            "values": [
+                1.0,
+                1.0
+            ]
+        },
+        {
+            "name": "Loin",
+            "type": "float",
+            "count": 2,
+            "values": [
+                100.0,
+                160.0
             ]
         }
     ]

@@ -341,13 +341,45 @@ public final class KharZuulScene {
 
     // ------------------------------------------------------------------ the sky, the light
 
-    @SubscribeEvent
+    @SubscribeEvent(priority = EventPriority.HIGH)
     public static void rendu(RenderLevelStageEvent e) {
-        if (e.getStage() == RenderLevelStageEvent.Stage.AFTER_SKY) {
+        if (SousPack.actif()) {
+            if (e.getStage() == RenderLevelStageEvent.Stage.AFTER_LEVEL) {
+                dessus(e);
+            }
+        } else if (e.getStage() == RenderLevelStageEvent.Stage.AFTER_SKY) {
             ciel(e);
         } else if (e.getStage() == RenderLevelStageEvent.Stage.AFTER_WEATHER) {
             feux(e);
         }
+    }
+
+    /** Under a shader pack: everything at once, over its finished picture. The light first, then the skies, then what burns. */
+    private static void dessus(RenderLevelStageEvent e) {
+        float p = e.getPartialTick(), f = Mth.lerp(p, forceO, force);
+        if (Minecraft.getInstance().level == null) {
+            return;
+        }
+        if ((f >= 0.004F || VeshCiel.force() >= 0.004F) && SousPack.ouvrir()) {
+            try {
+                VeshCiel.eclairer(p);
+                VeshCiel.ciel(e);
+                eclairer(f, p);
+                ciel(e);
+            } finally {
+                SousPack.fermer();
+            }
+        }
+        VeshCiel.eau(e);
+        feux(e);
+    }
+
+    /** What {@link #penombre} does to the plain game, on a picture that has its own suns and shadows. */
+    private static void eclairer(float f, float p) {
+        float n = KharZuulTeinte.de(p), dur = Mth.clamp(n, 0, 1), nuit = Mth.clamp(n - 1, 0, 1), ec = Mth.lerp(p, eclairO, eclair);
+        Vector3f sombre = new Vector3f(1.35F, 0.42F, 0.46F).lerp(new Vector3f(1.40F, 0.30F, 0.36F), dur).lerp(new Vector3f(0.85F, 0.34F, 1.45F), nuit);
+        Vector3f clair = new Vector3f(1.30F, 0.80F, 0.66F).lerp(new Vector3f(1.42F, 0.68F, 0.54F), dur).lerp(new Vector3f(1.05F, 0.70F, 1.42F), nuit);
+        SousPack.eclairer(doux(f), sombre, clair, Mth.lerp(Mth.lerp(p, rageO, rage), 0.62F, 0.44F) * (1 + 1.1F * ec), 0.62F);
     }
 
     private static float temps(float partial) {
@@ -366,6 +398,7 @@ public final class KharZuulScene {
         RenderSystem.disableDepthTest();
         RenderSystem.depthMask(false);
         RenderSystem.setShader(() -> ciel);
+        SousPack.profondeur(ciel, e.getProjectionMatrix());
         ciel.safeGetUniform("Temps").set(temps(p));
         ciel.safeGetUniform("Teinte").set(KharZuulTeinte.de(p));
         ciel.safeGetUniform("Force").set(doux(f));
@@ -392,10 +425,12 @@ public final class KharZuulScene {
         BufferUploader.drawWithShader(b.end());
         s.popPose();
         RenderSystem.applyModelViewMatrix();
-        RenderSystem.depthMask(true);
-        RenderSystem.enableDepthTest();
-        RenderSystem.enableCull();
         RenderSystem.defaultBlendFunc();
+        if (!SousPack.peint()) {
+            RenderSystem.depthMask(true);
+            RenderSystem.enableDepthTest();
+            RenderSystem.enableCull();
+        }
     }
 
     private static float brule;
@@ -716,8 +751,10 @@ public final class KharZuulScene {
             return;
         }
         RenderSystem.depthMask(false);
-        VeshCiel.exposer(p);
-        penombre(e, f);
+        if (!SousPack.actif()) {
+            VeshCiel.exposer(p);
+            penombre(e, f);
+        }
         // (four minutes, then again: everything in the shader comes back to the same place by then)
         float t = ((mc.level.getGameTime() % 4800L) + p) / 20.0F;
         long now = mc.level.getGameTime();

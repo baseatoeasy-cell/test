@@ -52,7 +52,11 @@ import java.util.UUID;
 public final class Siege {
 
     static final int RAYON = 112;
-    private static final int VAGUE = 1500, CHUTE = 46;
+    private static final int VAGUE = 1300, CHUTE = 46;
+    /** What his fist does in the middle, before the armour (three times the first version). */
+    static final float POING = 240;
+    /** Those of this night, against the same ones met elsewhere. */
+    private static final double VIE = 0.25, FORCE = 0.20;
     /** What the last act needs at least (ticks). */
     private static final long FIN = 8400;
 
@@ -77,6 +81,7 @@ public final class Siege {
     private final Set<UUID> membres = new HashSet<>();
     private final Set<UUID> tous = new HashSet<>();
     private final Set<UUID> vagues = new HashSet<>();
+    private final Set<UUID> drakes = new HashSet<>();
     private final List<Poste> postes = new ArrayList<>();
     private final ServerBossEvent barre = new ServerBossEvent(Component.empty(), BossEvent.BossBarColor.PURPLE, BossEvent.BossBarOverlay.PROGRESS);
     private final RandomSource r = RandomSource.create();
@@ -363,23 +368,39 @@ public final class Siege {
                 for (int i = 0; i < plus; i++) {
                     l.add(i % 2 == 0 ? "graveur_des_sceaux" : "aiguilleur_de_sang");
                 }
-                var d = fr.behemoon.syrkha.SyrkhaModule.DRAGON.get().create(w);
-                if (d != null) {
-                    d.moveTo(q.lieu.x - 6, w.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Mth.floor(q.lieu.x - 6), Mth.floor(q.lieu.z)), q.lieu.z, r.nextFloat() * 360, 0);
-                    ajouter(w, d, q.garde);
-                    ServerPlayer p = proche(w, q.lieu, 90);
-                    if (p != null && !p.isCreative()) {
-                        d.setTarget(p);
-                    }
-                }
+                drake(w, q.lieu.add(5, 0, 5), q.garde, 1);
             }
         }
+        // (Alexandre, 27/12: not enough dragons - one over each anchor, two over the last)
+        drake(w, q.lieu.add(-6, 0, 0), q.garde, q.genre == 2 ? 1 : 0.6);
         for (int i = 0; i < l.size(); i++) {
             Mob m = lever(w, l.get(i), q.lieu, 3.5 + 0.35 * i, 9, 6.283 * i / l.size());
             if (m != null) {
                 q.garde.add(m.getUUID());
             }
         }
+    }
+
+    /** A Drake of Vesh, after whoever is nearest. */
+    private Mob drake(ServerLevel w, Vec3 c, Set<UUID> dans, double part) {
+        var d = fr.behemoon.syrkha.SyrkhaModule.DRAGON.get().create(w);
+        if (d == null) {
+            return null;
+        }
+        d.moveTo(c.x, w.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Mth.floor(c.x), Mth.floor(c.z)), c.z, r.nextFloat() * 360, 0);
+        if (part < 1) {
+            d.getAttribute(Attributes.MAX_HEALTH).addPermanentModifier(new AttributeModifier(UUID.fromString("5e54a1c0-0000-4e55-8000-0000000000b2"), "vesh drake", part - 1, AttributeModifier.Operation.MULTIPLY_TOTAL));
+            d.setHealth(d.getMaxHealth());
+        }
+        if (!ajouter(w, d, dans)) {
+            return null;
+        }
+        drakes.add(d.getUUID());
+        ServerPlayer p = proche(w, c, 110);
+        if (p != null && !p.isCreative()) {
+            d.setTarget(p);
+        }
+        return d;
     }
 
     /** Broken by whoever struck it. */
@@ -470,6 +491,11 @@ public final class Siege {
         marquer(m);
         m.finalizeSpawn(w, w.getCurrentDifficultyAt(m.blockPosition()), MobSpawnType.MOB_SUMMONED, null, null);
         m.setPersistenceRequired();
+        if (dans != null) {
+            plus(m, Attributes.MAX_HEALTH, "5e54a1c0-0000-4e55-8000-0000000000b3", VIE);
+            plus(m, Attributes.ATTACK_DAMAGE, "5e54a1c0-0000-4e55-8000-0000000000b4", FORCE);
+            m.setHealth(m.getMaxHealth());
+        }
         if (m instanceof BehemoonCreature c) {
             c.home = m.blockPosition();
         }
@@ -477,8 +503,17 @@ public final class Siege {
             tous.remove(m.getUUID());
             return false;
         }
-        dans.add(m.getUUID());
+        if (dans != null) {
+            dans.add(m.getUUID());
+        }
         return true;
+    }
+
+    private static void plus(Mob m, net.minecraft.world.entity.ai.attributes.Attribute a, String id, double k) {
+        var i = m.getAttribute(a);
+        if (i != null && i.getModifier(UUID.fromString(id)) == null) {
+            i.addPermanentModifier(new AttributeModifier(UUID.fromString(id), "vesh night", k, AttributeModifier.Operation.MULTIPLY_TOTAL));
+        }
     }
 
     /** One of the Legion comes out of the ground in a column of fire, somewhere round a point. */
@@ -536,7 +571,7 @@ public final class Siege {
         if (p == null || LuneVesh.reste(w) < 500) {
             return;
         }
-        int plafond = (int) Math.round(14 * foule());
+        int plafond = (int) Math.round(18 * foule());
         List<String> l = new ArrayList<>(acte == EtatVesh.BRAS ? List.of("legionnaire_de_ligne", "legionnaire_de_ligne", "legionnaire_de_ligne") : List.of("legionnaire_de_ligne", "briseur_ecarlate", "legionnaire_de_ligne", "legionnaire_de_ligne"));
         if (acte == EtatVesh.ANCRES && brisees > 0) {
             l.addAll(List.of("cavalier_de_bronze", "aiguilleur_de_sang"));
@@ -554,6 +589,14 @@ public final class Siege {
                 if (!p.isCreative()) {
                     m.setTarget(p);
                 }
+            }
+        }
+        // from the first broken anchor on, the waves have wings; beside the right arm too
+        drakes.removeIf(u -> !(w.getEntity(u) instanceof LivingEntity e) || !e.isAlive());
+        if ((brisees > 0 || acte == EtatVesh.BRAS) && drakes.size() < 2 + (int) Math.round(foule() - 1)) {
+            Vec3 c = p.position().add(Math.cos(an) * 34, 0, Math.sin(an) * 34);
+            if (w.hasChunkAt(BlockPos.containing(c)) && drake(w, c, vagues, 0.6) != null) {
+                venus++;
             }
         }
         if (venus > 0) {
@@ -587,7 +630,7 @@ public final class Siege {
         Vec3 v = p.position().add(p.getDeltaMovement().multiply(6, 0, 6));
         Double y = sol(w, v.x, v.z, p.getY());
         if (y != null) {
-            PoingDeVesh.tomber(w, new Vec3(v.x, y, v.z), null, 80);
+            PoingDeVesh.tomber(w, new Vec3(v.x, y, v.z), null, POING);
         }
     }
 
@@ -658,8 +701,7 @@ public final class Siege {
                 return;
             }
             m.moveTo(descente.x, descente.y, descente.z, m.yawTo(p.position()), 0);
-            Set<UUID> l = new HashSet<>();
-            if (!ajouter(w, m, l)) {
+            if (!ajouter(w, m, null)) { // (he is what he is: only his company is stronger)
                 arrive = t + 60;
                 descente = null;
                 return;
@@ -752,6 +794,7 @@ public final class Siege {
         tous.clear();
         vagues.clear();
         VeshDonnees d = VeshDonnees.de(w);
+        d.brisee = true;
         for (ServerPlayer p : presents(w)) {
             ModTriggers.award(p, "vesh_moon_won");
             p.playNotifySound(SoundEvent.createVariableRangeEvent(BehemothMoon.id("vesh_brise")), SoundSource.AMBIENT, 1.0F, 1.0F);

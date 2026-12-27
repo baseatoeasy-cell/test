@@ -71,19 +71,24 @@ public final class LuneVesh {
                 d.setDirty();
             }
         }
-        if (d.ouverte || !BMConfig.getB(BMConfig.VESH_ENABLED)) {
+        qui.forEach(p -> ouvrir(w, p));
+    }
+
+    /** The first one who is ready: his moon rises the next night. */
+    private static void ouvrir(ServerLevel w, ServerPlayer p) {
+        VeshDonnees d = VeshDonnees.de(w);
+        if (d.ouverte || !BMConfig.getB(BMConfig.VESH_ENABLED) || !vainqueur(p) || !dev.behemothmoon.world.EmissaryEvents.astralHero(p.server, p.getUUID())) {
             return;
         }
         d.ouverte = true;
         d.setDirty();
-        ServerLevel monde = w.getServer().overworld();
-        if (MoonScheduler.imposer(monde, ID)) {
+        if (MoonScheduler.imposer(w.getServer().overworld(), ID)) {
             w.getServer().getPlayerList().broadcastSystemMessage(Component.translatable("behemothmoon.vesh.annonce").withStyle(ChatFormatting.DARK_RED, ChatFormatting.ITALIC), false);
         }
     }
 
     /** Has this player beaten Khar'Zuul? (Those who had done it before this moon existed have the advancement.) */
-    public static boolean vainqueur(ServerPlayer p) {
+    private static boolean vainqueur(ServerPlayer p) {
         VeshDonnees d = VeshDonnees.de(p.serverLevel());
         if (d.vainqueurs.contains(p.getUUID())) {
             return true;
@@ -91,11 +96,15 @@ public final class LuneVesh {
         var a = p.server.getAdvancements().getAdvancement(BehemothMoon.id("kharzuul_first_victory"));
         if (a != null && p.getAdvancements().getOrStartProgress(a).isDone()) {
             d.vainqueurs.add(p.getUUID());
-            d.ouverte = true;
             d.setDirty();
             return true;
         }
         return false;
+    }
+
+    /** Does the moon answer this one? He has beaten Khar'Zuul and is an Astral Hero (Paliers); or a command says so for tonight. */
+    public static boolean pret(ServerPlayer p) {
+        return VeshDonnees.de(p.serverLevel()).essais.contains(p.getUUID()) || vainqueur(p) && dev.behemothmoon.world.EmissaryEvents.astralHero(p.server, p.getUUID());
     }
 
     /** Its own draw, apart from the others' weights: the rarest of all. */
@@ -139,8 +148,16 @@ public final class LuneVesh {
         if (t % 20 == 7) {
             suivre(w, t);
         }
+        if (t % 100 == 31) {
+            for (ServerPlayer p : w.getServer().getPlayerList().getPlayers()) {
+                ouvrir(w, p);
+            }
+        }
+        if (aube > 0) {
+            avancerLeJour(w);
+        }
         if (lever >= 0) {
-            if (ralentie(w) && (t & 1) == 0 && w.getGameRules().getBoolean(net.minecraft.world.level.GameRules.RULE_DAYLIGHT)) {
+            if (aube == 0 && ralentie(w) && (t & 1) == 0 && w.getGameRules().getBoolean(net.minecraft.world.level.GameRules.RULE_DAYLIGHT)) {
                 w.setDayTime(w.getDayTime() - 1);
             }
             for (Iterator<Siege> i = SIEGES.iterator(); i.hasNext(); ) {
@@ -159,6 +176,42 @@ public final class LuneVesh {
         }
     }
 
+    // ------------------------------------------------------------------ the day it gives back
+
+    private static final int LEVER_DU_JOUR = 110;
+    /** Ticks left of the sunrise that is hurried on; where it started, where it ends. */
+    private static int aube;
+    private static long aubeDe, aubeA;
+
+    /** Its heart has been taken: the night has nothing left to hold on to (Alexandre, 27/12). */
+    static void vaincue(ServerLevel w, ServerPlayer qui) {
+        if (lever < 0 || aube > 0 || w.isDay()) {
+            return;
+        }
+        VeshDonnees d = VeshDonnees.de(w);
+        d.brisee = true;
+        d.setDirty();
+        for (ServerPlayer p : w.getServer().getPlayerList().getPlayers()) {
+            if (p.level() == w) {
+                p.sendSystemMessage(Component.translatable("behemothmoon.vesh.vaincue").withStyle(s -> s.withColor(0xFF9BB5).withItalic(true)));
+            }
+        }
+        aube = LEVER_DU_JOUR;
+        aubeDe = w.getDayTime();
+        aubeA = (Math.floorDiv(aubeDe, 24000L) + 1) * 24000L + 700; // (the sun low in the east, where the moon was)
+    }
+
+    private static void avancerLeJour(ServerLevel w) {
+        aube--;
+        double k = 1 - aube / (double) LEVER_DU_JOUR;
+        k = k * k * (3 - 2 * k);
+        w.setDayTime(aubeDe + Math.round((aubeA - aubeDe) * k));
+        var m = new net.minecraft.network.protocol.game.ClientboundSetTimePacket(w.getGameTime(), w.getDayTime(), w.getGameRules().getBoolean(net.minecraft.world.level.GameRules.RULE_DAYLIGHT));
+        for (ServerPlayer p : w.players()) {
+            p.connection.send(m);
+        }
+    }
+
     private static void suivre(ServerLevel w, long t) {
         VeshDonnees d = VeshDonnees.de(w);
         boolean la = !w.isDay() && ECBridge.available(w) && ID.equals(ECBridge.currentEvent(w));
@@ -167,6 +220,7 @@ public final class LuneVesh {
             if (!d.levee || d.jour != jour) {
                 d.numero++;
                 d.avancee.clear();
+                d.brisee = false;
                 d.jour = jour;
                 lever = t;
             } else {
@@ -179,15 +233,21 @@ public final class LuneVesh {
                 ModTriggers.award(p, "vesh_moon_seen");
             }
         } else if (!la && lever >= 0) {
-            boolean aube = w.isDay();
+            boolean jour = w.isDay();
             for (Siege s : SIEGES) {
-                s.finir(w, aube);
+                s.finir(w, jour);
             }
             SIEGES.clear();
             lever = -1;
             d.levee = false;
+            d.essais.clear();
+            boolean gloire = d.brisee && jour;
+            d.brisee = false;
             d.setDirty();
             balayer(w);
+            if (gloire) {
+                dev.behemothmoon.world.MoonTracker.gloire(w);
+            }
         }
         if (lever < 0) {
             return;
@@ -196,7 +256,7 @@ public final class LuneVesh {
         if (!retenue && t - lever >= MONTEE && BMConfig.getB(BMConfig.VESH_SIEGE) && w.getDifficulty() != net.minecraft.world.Difficulty.PEACEFUL) {
             for (ServerPlayer p : w.players()) {
                 int n = d.avancee.getOrDefault(p.getUUID(), 0);
-                if (SIEGES.size() >= 4 || !p.isAlive() || p.isSpectator() || SIEGES.stream().anyMatch(s -> s.concerne(p)) || !vainqueur(p) || n >= VeshDonnees.RENDU || n < VeshDonnees.VAINCU && reste(w) <= 1200) {
+                if (SIEGES.size() >= 4 || !p.isAlive() || p.isSpectator() || SIEGES.stream().anyMatch(s -> s.concerne(p)) || !pret(p) || n >= VeshDonnees.RENDU || n < VeshDonnees.VAINCU && reste(w) <= 1200) {
                     continue;
                 }
                 if (n < VeshDonnees.VAINCU && w.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, p.getBlockX(), p.getBlockZ()) > p.getY() + 12) {
@@ -314,6 +374,7 @@ public final class LuneVesh {
 
     @SubscribeEvent
     public static void arret(ServerStoppedEvent e) {
+        aube = 0;
         SIEGES.clear();
         VUS.clear();
         CHASSES.clear();

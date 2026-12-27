@@ -95,6 +95,11 @@ public final class HappyDayRewards {
         return tier;
     }
 
+    /** On a Day of Glory everyone is a legend. */
+    private static int tierOf(BehemothSavedData data, UUID id) {
+        return data.gloire ? 4 : tier(data.killsOf(id));
+    }
+
     public static Component tierName(int tier) {
         return Component.translatable("behemothmoon.tier." + TIER_KEYS[Mth.clamp(tier, 1, 4) - 1]);
     }
@@ -162,8 +167,9 @@ public final class HappyDayRewards {
     // ------------------------------------------------------------------ armor
 
     private static void repair(ServerLevel level, ServerPlayer player, int kills) {
-        int tier = tier(kills);
-        int percent = BMConfig.tierValue(BMConfig.REPAIR_PERCENTS, tier, 25 * tier);
+        boolean gloire = BehemothSavedData.get(level).gloire;
+        int tier = gloire ? 4 : tier(kills);
+        int percent = gloire ? 100 : BMConfig.tierValue(BMConfig.REPAIR_PERCENTS, tier, 25 * tier);
         boolean wearsArmor = false;
         int mended = 0;
         for (EquipmentSlot slot : new EquipmentSlot[]{EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET}) {
@@ -193,6 +199,9 @@ public final class HappyDayRewards {
             }
         }
         player.sendSystemMessage(Component.literal("☾ ").append(message).withStyle(s -> s.withColor(VIOLET)));
+        if (gloire) {
+            return;
+        }
         player.sendSystemMessage(Component.translatable("behemothmoon.repair.night", kills, tier, tierName(tier))
                 .withStyle(s -> s.withColor(0xB9A6D6).withItalic(true)));
     }
@@ -244,10 +253,10 @@ public final class HappyDayRewards {
         BehemothSavedData data = BehemothSavedData.get(level);
         UUID id = player.getUUID();
         int kills = data.killsOf(id);
-        int tier = tier(kills);
+        int tier = tierOf(data, id);
         List<Component> speech = new ArrayList<>();
         speech.add(Component.translatable("behemothmoon.moon_merchant.speech." + TIER_KEYS[tier - 1], player.getDisplayName()));
-        speech.add(Component.translatable("behemothmoon.moon_merchant.speech.kills", kills));
+        speech.add(data.gloire ? Component.translatable("behemothmoon.moon_merchant.speech.gloire") : Component.translatable("behemothmoon.moon_merchant.speech.kills", kills));
         List<ItemStack> gift = data.giftClaimed.contains(id) ? List.of() : giftFor(level, player, data, tier);
         List<MoonMerchantView.Offer> offers = new ArrayList<>();
         List<BMConfig.TradeEntry> shop = BMConfig.moonShop();
@@ -339,7 +348,7 @@ public final class HappyDayRewards {
         if (data.giftClaimed.contains(id)) {
             return;
         }
-        int tier = tier(data.killsOf(id));
+        int tier = tierOf(data, id);
         for (ItemStack stack : giftFor(level, player, data, tier)) {
             give(player, stack.copy());
         }

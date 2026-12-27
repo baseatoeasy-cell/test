@@ -36,7 +36,7 @@ public class HappyDayCropModifier extends LootModifier {
         if (!MoonTracker.isHappyDay(context.getLevel())) {
             return generatedLoot;
         }
-        double multiplier = BMConfig.getD(BMConfig.HAPPY_CROP_MULTIPLIER);
+        double multiplier = BMConfig.getD(MoonTracker.isGloryDay(context.getLevel()) ? BMConfig.GLOIRE_CROPS : BMConfig.HAPPY_CROP_MULTIPLIER);
         if (multiplier <= 1.0) {
             return generatedLoot;
         }

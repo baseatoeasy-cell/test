@@ -24,7 +24,7 @@ import net.minecraftforge.fml.common.Mod;
 import java.util.List;
 import java.util.UUID;
 
-/** A heart more, for good: ten of them at most, kept through death. */
+/** Two hearts more, for good (Alexandre, 27/12: two by two): ten times at most, kept through death. */
 @Mod.EventBusSubscriber(modid = BehemothMoon.MOD_ID)
 public final class CoeurDeVesh extends Item {
 
@@ -55,7 +55,7 @@ public final class CoeurDeVesh extends Item {
         a.removeModifier(MODIF);
         int n = coeurs(p);
         if (n > 0) {
-            a.addPermanentModifier(new AttributeModifier(MODIF, "Hearts of Vesh", 2.0 * n, AttributeModifier.Operation.ADDITION));
+            a.addPermanentModifier(new AttributeModifier(MODIF, "Hearts of Vesh", 4.0 * n, AttributeModifier.Operation.ADDITION));
         }
     }
 
@@ -76,7 +76,7 @@ public final class CoeurDeVesh extends Item {
             return InteractionResultHolder.fail(s);
         }
         mettre(q, n + 1);
-        q.heal(2);
+        q.heal(4);
         if (!q.getAbilities().instabuild) {
             s.shrink(1);
         }
@@ -100,7 +100,7 @@ public final class CoeurDeVesh extends Item {
     public static void entree(PlayerEvent.PlayerLoggedInEvent e) {
         appliquer(e.getEntity());
         if (e.getEntity() instanceof ServerPlayer p) {
-            LuneVesh.vainqueur(p);
+            LuneVesh.pret(p);
         }
     }
 

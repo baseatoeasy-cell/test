@@ -30,6 +30,8 @@ public class BehemothSavedData extends SavedData {
     public boolean happyPending = false;
     /** A Happy Day is running right now. */
     public boolean happyActive = false;
+    /** This Happy Day is a Day of Glory (the moon of Vesh was broken in the night). */
+    public boolean gloire = false;
     /** Day indices of past Behemoth Moons and Happy Days, most recent first. */
     public final List<Long> behemothHistory = new ArrayList<>();
     public final List<Long> happyHistory = new ArrayList<>();
@@ -74,6 +76,7 @@ public class BehemothSavedData extends SavedData {
         data.lastBehemothDay = tag.contains("lastBehemothDay") ? tag.getLong("lastBehemothDay") : Long.MIN_VALUE;
         data.happyPending = tag.getBoolean("happyPending");
         data.happyActive = tag.getBoolean("happyActive");
+        data.gloire = tag.getBoolean("gloire");
         data.waveSerial = tag.contains("waveSerial") ? tag.getLong("waveSerial") : -1;
         data.moonStartTick = tag.getLong("moonStartTick");
         if (tag.contains("dawnKey")) {
@@ -145,6 +148,7 @@ public class BehemothSavedData extends SavedData {
         tag.putLong("lastBehemothDay", lastBehemothDay);
         tag.putBoolean("happyPending", happyPending);
         tag.putBoolean("happyActive", happyActive);
+        tag.putBoolean("gloire", gloire);
         tag.putLong("waveSerial", waveSerial);
         tag.putLong("moonStartTick", moonStartTick);
         tag.putLong("dawnKey", dawnKey);

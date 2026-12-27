@@ -64,7 +64,7 @@ public final class KharZuulAura {
     /** From the renderer: this creature is on this image, in this pose. */
     public static void prendre(BehemoonCreature e, GlbModels.Loaded modele, GlbPose pose, Matrix4f m, float coupe, float droit, float gauche) {
         courante = null;
-        if (!(e instanceof KharZuul || e instanceof Ombre) || aura == null) {
+        if (!(e instanceof KharZuul || e instanceof Ombre) || aura == null || SousPack.ombre()) {
             return;
         }
         Prise p = PRISES.computeIfAbsent(e, x -> new Prise());
