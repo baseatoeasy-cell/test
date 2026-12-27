@@ -94,7 +94,7 @@ public final class Traces {
         e.mode = PierreDeRonde.RONDE;
         e.change();
         w.playSound(null, p.blockPosition(), SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.5F, 1.6F);
-        p.sendSystemMessage(Component.translatable(e.consigne().boucle() ? "behemothmoon.ronde.trace.boucle" : "behemothmoon.ronde.trace.retour", t.points.size()).withStyle(ChatFormatting.GREEN));
+        p.sendSystemMessage(Component.translatable(e.consigne().boucle() ? "behemothmoon.ronde.trace.boucle" : "behemothmoon.ronde.trace.retour", e.consigne().chemin().size()).withStyle(ChatFormatting.GREEN));
         montrer(p);
         RondeReseau.ouvrir(p, e);
     }

@@ -240,7 +240,14 @@ public final class PierreDeRonde extends BaseEntityBlock {
             if (consigne == null) {
                 List<BlockPos> l = new ArrayList<>();
                 points.forEach(q -> l.add(monde(q)));
-                boolean boucle = l.size() > 3 && l.get(0).distSqr(l.get(l.size() - 1)) <= 7 * 7;
+                // a loop when he came back to where he started; the few steps from the stone to the round itself are left out of it
+                boolean boucle = false;
+                for (int i = 0; i < 4 && i + 4 <= l.size() && !boucle; i++) {
+                    if (l.get(i).distSqr(l.get(l.size() - 1)) <= 6.5 * 6.5) {
+                        boucle = true;
+                        l = l.subList(i, l.size());
+                    }
+                }
                 // (a round that has not been traced yet: they roam around the stone meanwhile)
                 consigne = new Consigne(worldPosition, getBlockState().getValue(FACING), mode == RONDE && l.size() < 2 ? RODE : mode, RAYONS[Mth.clamp(rayon, 0, 3)], colonne, List.copyOf(l), boucle);
             }
@@ -456,6 +463,15 @@ public final class PierreDeRonde extends BaseEntityBlock {
                 return -1;
             }
             return 1;
+        }
+
+        int rangDe(UUID id) {
+            for (int i = 0; i < soldats.size(); i++) {
+                if (soldats.get(i).id.equals(id)) {
+                    return i;
+                }
+            }
+            return 0;
         }
 
         int typeDe(UUID id) {

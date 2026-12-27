@@ -181,7 +181,7 @@ public final class SkyShots {
             return;
         }
         String name = mc.screen.getClass().getSimpleName();
-        if (name.contains("Loading") || name.contains("Receiving") || name.contains("Progress") || name.contains("Connect") || name.equals("RondeEcran")) {
+        if (name.contains("Loading") || name.contains("Receiving") || name.contains("Progress") || name.contains("Connect") || name.equals("RondeEcran") || name.equals("ReinforcerScreen")) {
             return;
         }
         log("closing a stray screen: " + mc.screen.getClass().getName());
@@ -2478,6 +2478,8 @@ public final class SkyShots {
             lord239(server, x, y, z, clear, part);
         } else if (part.startsWith("q240")) {
             combat240(server, x, y, z, part);
+        } else if (part.startsWith("q244")) {
+            renforceur244(server, x, y, z);
         } else if (part.startsWith("q243")) {
             rondes243(server, x, y, z, part);
         } else if (part.startsWith("q242")) {
@@ -3873,6 +3875,54 @@ public final class SkyShots {
         p.onUpdateAbilities();
         p.setInvulnerable(true);
         p.removeAllEffects();
+    }
+
+    /** v2.41.0: the Reinforcer (his other mod) on Behemoon's gear, beside an iron sword; its page in JEI. */
+    private static void renforceur244(MinecraftServer server, int x, int y, int z) {
+        BlockPos a = new BlockPos(x, y, z + 3);
+        java.util.function.BiFunction<net.minecraft.world.item.ItemStack, net.minecraft.world.entity.EquipmentSlot, String> stats = (s, slot) -> {
+            StringBuilder b = new StringBuilder(s.getItem() + " durability " + s.getMaxDamage());
+            s.getAttributeModifiers(slot).forEach((k, v) -> b.append(String.format(", %s %.2f", k.getDescriptionId().replaceAll(".*\\.", ""), v.getAmount())));
+            return b.toString();
+        };
+        say239(server, p -> {
+            survive239(p);
+            p.getInventory().clearContent();
+            p.setExperienceLevels(400);
+            var block = net.minecraftforge.registries.ForgeRegistries.BLOCKS.getValue(new net.minecraft.resources.ResourceLocation("renforceur", "reinforcer"));
+            p.serverLevel().setBlock(a, block.defaultBlockState(), 3);
+            look(server, new Vec3(x + 0.5, y, z + 0.5), new Vec3(x + 0.5, y + 0.6, z + 3.5));
+        }, 20);
+        Object[][] what = {{"minecraft:iron_sword", net.minecraft.world.entity.EquipmentSlot.MAINHAND, "behemothmoon:behemoth_ingot", 2, "minecraft:nether_star", 1},
+                {"behemothmoon:heliorite_chestplate", net.minecraft.world.entity.EquipmentSlot.CHEST, "behemothmoon:heliorite", 8, "behemothmoon:syrkha_crystal", 1},
+                {"behemothmoon:khar_zuul_chestplate", net.minecraft.world.entity.EquipmentSlot.CHEST, "behemothmoon:heliorite", 8, "behemothmoon:syrkha_crystal", 1}};
+        for (int i = 0; i < what.length; i++) {
+            Object[] o = what[i];
+            java.util.function.Function<Object, net.minecraft.world.item.Item> item = n -> net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation((String) n));
+            final int k = i;
+            say239(server, p -> {
+                p.setExperienceLevels(160);
+                p.serverLevel().getBlockState(a).use(p.serverLevel(), p, net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.phys.BlockHitResult(Vec3.atCenterOf(a), net.minecraft.core.Direction.UP, a, false));
+                var m = p.containerMenu;
+                var t = new net.minecraft.world.item.ItemStack(item.apply(o[0]));
+                log("q244 before: " + stats.apply(t, (net.minecraft.world.entity.EquipmentSlot) o[1]));
+                m.getSlot(0).set(t);
+                m.getSlot(1).set(new net.minecraft.world.item.ItemStack(item.apply(o[2]), (int) o[3]));
+                m.getSlot(2).set(new net.minecraft.world.item.ItemStack(item.apply(o[4]), (int) o[5]));
+                m.broadcastChanges();
+            }, 14);
+            STEPS.add(mc2 -> shot(mc2, "scarlet_q244_prix_" + k));
+            say239(server, p -> {
+                var m = p.containerMenu;
+                boolean done = m.clickMenuButton(p, 0);
+                log("q244 reinforced " + done + ", levels left " + p.experienceLevel + ", price left " + m.getSlot(1).getItem() + " " + m.getSlot(2).getItem());
+                log("q244 after: " + stats.apply(m.getSlot(0).getItem(), (net.minecraft.world.entity.EquipmentSlot) o[1]));
+                log("q244 twice: " + m.clickMenuButton(p, 0));
+                m.getSlot(0).set(net.minecraft.world.item.ItemStack.EMPTY);
+                p.closeContainer();
+            }, 10);
+        }
+        say239(server, p -> log("q244 advancement: " + p.getAdvancements().getOrStartProgress(server.getAdvancements().getAdvancement(new net.minecraft.resources.ResourceLocation("renforceur", "forbidden"))).isDone()), 4);
     }
 
     /** v2.41.0: the round stones (q243a the menu and the three orders, b copied in a building, seen again after a trip, c the Val against a foe); q243d his spoils exactly as Alexandre asked for them. */

@@ -87,6 +87,7 @@ public final class Soldats {
             m.discard();
         } else {
             m.consigne = e.consigne();
+            m.rang = e.rangDe(m.getUUID()); // (kept too when no one is near the stone itself)
         }
     }
 
@@ -190,16 +191,19 @@ public final class Soldats {
             }
             m.home = BlockPos.containing(poste);
             double dx = poste.x - m.getX(), dz = poste.z - m.getZ(), d = dx * dx + dz * dz;
-            if (d > 1.0) {
+            if (d > 2.25) {
                 if (now >= chemin) {
                     chemin = now + 20;
                     m.getNavigation().moveTo(poste.x, poste.y, poste.z, m.walkModifier());
                 }
-                suite = now + 30;
+                suite = now + 40;
                 return;
             }
             m.getNavigation().stop();
-            if (d > 0.1 && now < suite) { // (the last step, for a second and a half at most)
+            if (d > 0.3 && now > suite + 200) {
+                suite = now + 40; // (pushed aside: he steps back to his place)
+            }
+            if (d > 0.1 && now < suite) { // (the last steps, for two seconds at most: a path ends a block away)
                 m.getMoveControl().setWantedPosition(poste.x, m.getY(), poste.z, m.walkModifier() * 0.7);
                 return;
             }
