@@ -1,0 +1,900 @@
+[13:44:54] [main/WARN]: Error loading class: mekanism/client/render/entity/RenderFlame (java.lang.ClassNotFoundException: mekanism.client.render.entity.RenderFlame)
+[13:44:54] [main/WARN]: Error loading class: mekanism/client/render/armor/MekaSuitArmor (java.lang.ClassNotFoundException: mekanism.client.render.armor.MekaSuitArmor)
+[13:44:59] [Render thread/ERROR]: Failed to verify authentication
+com.mojang.authlib.exceptions.InvalidCredentialsException: Status: 401
+	at com.mojang.authlib.exceptions.MinecraftClientHttpException.toAuthenticationException(MinecraftClientHttpException.java:56) ~[authlib-4.0.43.jar%2399!/:?]
+	at net.minecraft.client.Minecraft.m_193585_(Minecraft.java:649) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.Minecraft.<init>(Minecraft.java:413) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.main.Main.main(Main.java:182) ~[forge-1.20.1-47.4.0.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:111) ~[fmlloader-1.20.1-47.4.0.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:99) ~[fmlloader-1.20.1-47.4.0.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonClientLaunchHandler.lambda$makeService$0(CommonClientLaunchHandler.java:25) ~[fmlloader-1.20.1-47.4.0.jar:?]
+Caused by: com.mojang.authlib.exceptions.MinecraftClientHttpException: Status: 401
+[13:44:59] [Render thread/ERROR]: Mod mixin into Embeddium internals detected. This instance is now tainted. The Embeddium team does not provide any guarantee of support for issues encountered while such mods are installed.
+[13:45:02] [Render thread/INFO]: Using shaderpack: ComplementaryReimagined_r5.10.1.zip
+[13:45:05] [modloading-worker-0/WARN]: Configuration file /home/runner/game/config/behemothmoon-common.toml is not correct. Correcting
+[13:45:05] [modloading-worker-0/WARN]: Incorrect key behemoth_moon was corrected from null to its default, SimpleCommentedConfig:{}. 
+[13:45:05] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.frequency was corrected from null to its default, SimpleCommentedConfig:{}. 
+[13:45:05] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.frequency.chance was corrected from null to its default, 0.06. 
+[13:45:05] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.frequency.min_nights_between was corrected from null to its default, 12. 
+[13:45:05] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.frequency.valid_moon_phases was corrected from null to its default, [0, 1, 2, 3, 4, 5, 6, 7]. 
+[13:45:05] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.frequency.block_sleeping was corrected from null to its default, true. 
+[13:45:05] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns was corrected from null to its default, SimpleCommentedConfig:{}. 
+[13:45:05] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.ground_mobs was corrected from null to its default, [mutantmonsters:mutant_zombie, 12, 1, 1, mutantmonsters:mutant_skeleton, 12, 1, 1, mutantmonsters:mutant_creeper, 9, 1, 1, mutantmonsters:mutant_enderman, 7, 1, 1, born_in_chaos_v1:nightmare_stalker, 9, 1, 1, born_in_chaos_v1:lifestealer, 9, 1, 1, born_in_chaos_v1:scarlet_persecutor, 9, 1, 1, born_in_chaos_v1:skeleton_thrasher, 10, 1, 2, born_in_chaos_v1:zombie_bruiser, 10, 1, 2, mowziesmobs:umvuthana_raptor, 5, 1, 1, mowziesmobs:frostmaw, 2, 1, 1]. 
+[13:45:05] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.flying_mobs was corrected from null to its default, [iceandfire:stymphalian_bird, 6, 1, 2, saintsdragons:latcher, 8, 1, 2, saintsdragons:whettled, 8, 1, 2, mowziesmobs:naga, 6, 1, 1, alexscaves:vesper, 6, 1, 2, aether:zephyr, 5, 1, 1, twilightforest:wraith, 5, 1, 2, twilightforest:carminite_ghastguard, 3, 1, 1, minecraft:phantom, 6, 2, 3, minecraft:blaze, 4, 1, 2]. 
+[13:45:05] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.sea_mobs was corrected from null to its default, [cataclysm:deepling_brute, 10, 1, 2, cataclysm:deepling_angler, 8, 1, 2, cataclysm:deepling_warlock, 5, 1, 1, cataclysm:deepling_priest, 5, 1, 1, cataclysm:lionfish, 6, 1, 3, cataclysm:coralssus, 2, 1, 1, upgrade_aquatic:great_thrasher, 5, 1, 1, upgrade_aquatic:thrasher, 9, 1, 2, alexscaves:deep_one_knight, 7, 1, 2, alexscaves:deep_one_mage, 4, 1, 1, alexscaves:deep_one, 6, 1, 2, aquamirae:maw, 7, 1, 2, aquamirae:anglerfish, 7, 1, 2, aquamirae:eel, 4, 1, 1, undergarden:gwib, 5, 1, 2, deeperdarker:angler_fish, 4, 1, 2, minecraft:drowned, 5, 2, 3, minecraft:guardian, 4, 1, 2, iceandfire:siren, 3, 1, 1, iceandfire:sea_serpent, 2, 1, 1]. 
+[13:45:05] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.cave_mobs was corrected from null to its default, [alexscaves:vallumraptor, 5, 2, 3, alexscaves:tremorsaurus, 3, 1, 1, alexscaves:underzealot, 5, 1, 2, alexscaves:watcher, 3, 1, 1, alexscaves:corrodent, 5, 1, 2, alexscaves:magnetron, 3, 1, 1, alexscaves:teletor, 3, 1, 1, alexscaves:boundroid, 2, 1, 1, alexscaves:brainiac, 3, 1, 1, alexscaves:caniac, 3, 1, 2, alexscaves:licowitch, 2, 1, 1, alexscaves:forsaken, 1, 1, 1, deeperdarker:shattered, 5, 1, 2, deeperdarker:sculk_centipede, 4, 1, 2, deeperdarker:sludge, 3, 1, 1, deeperdarker:stalker, 2, 1, 1, undergarden:rotling, 4, 2, 3, undergarden:rotwalker, 5, 1, 2, undergarden:rotbeast, 2, 1, 1, undergarden:nargoyle, 3, 1, 1, undergarden:muncher, 3, 1, 2, undergarden:sploogie, 3, 1, 2, undergarden:forgotten, 4, 1, 2, twilightforest:troll, 4, 1, 2, twilightforest:minotaur, 4, 1, 2, twilightforest:king_spider, 3, 1, 1, twilightforest:fire_beetle, 3, 1, 2, twilightforest:pinch_beetle, 3, 1, 2, twilightforest:redcap, 3, 2, 3, twilightforest:blockchain_goblin, 3, 1, 1, twilightforest:lower_goblin_knight, 2, 1, 1, iceandfire:myrmex_soldier, 3, 1, 2, iceandfire:myrmex_sentinel, 2, 1, 1, iceandfire:dread_ghoul, 4, 1, 2, iceandfire:dread_thrall, 4, 2, 3, iceandfire:dread_knight, 2, 1, 1, iceandfire:dread_scuttler, 2, 1, 1, cataclysm:amethyst_crab, 2, 1, 1, cataclysm:koboleton, 4, 1, 2]. 
+[13:45:05] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.burrower_weight was corrected from null to its default, 10. 
+[13:45:05] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.deep_burrower_weight was corrected from null to its default, 4. 
+[13:45:05] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.deep_burrower_digs was corrected from null to its default, true. 
+[13:45:05] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.endgels_enabled was corrected from null to its default, true. 
+[13:45:05] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.endgels_min was corrected from null to its default, 1. 
+[13:45:05] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.endgels_max was corrected from null to its default, 2. 
+[13:45:05] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.deep_burrower_natural_spawns was corrected from null to its default, true. 
+[13:45:05] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.deep_burrower_max_y was corrected from null to its default, 0. 
+[13:45:05] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.deep_burrower_natural_chance was corrected from null to its default, 1.0. 
+[13:45:05] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.deep_burrower_biome_blacklist was corrected from null to its default, [alexscaves:*, minecraft:deep_dark, biomesoplenty:glowing_grotto, biomesoplenty:spider_nest, regions_unexplored:ancient_delta, regions_unexplored:bioshroom_caves, regions_unexplored:prismachasm, regions_unexplored:redstone_caves, deeperdarker:*, undergarden:*]. 
+[13:45:05] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.wave_ravagers was corrected from null to its default, 1. 
+[13:45:05] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.wave_stalkers was corrected from null to its default, 4. 
+[13:45:05] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.max_mobs_per_player was corrected from null to its default, 10. 
+[13:45:05] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.flying_share was corrected from null to its default, 0.25. 
+[13:45:05] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.spawn_interval_seconds was corrected from null to its default, 4. 
+[13:45:05] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.spawn_distance_min was corrected from null to its default, 24. 
+[13:45:05] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.spawn_distance_max was corrected from null to its default, 48. 
+[13:45:05] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.xp_multiplier was corrected from null to its default, 2.0. 
+[13:45:05] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.despawn_when_moon_ends was corrected from null to its default, true. 
+[13:45:05] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.waves_enabled was corrected from null to its default, true. 
+[13:45:05] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.wave_count was corrected from null to its default, 5. 
+[13:45:05] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.wave_seconds was corrected from null to its default, 120. 
+[13:45:05] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.wave_stat_bonus was corrected from null to its default, 0.15. 
+[13:45:05] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.wave_spawn_boost was corrected from null to its default, 0.5. 
+[13:45:05] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.wave_interval_cut was corrected from null to its default, 0.15. 
+[13:45:05] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.hunt_range was corrected from null to its default, 64.0. 
+[13:45:05] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.clear_skies was corrected from null to its default, true. 
+[13:45:05] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.messages was corrected from null to its default, SimpleCommentedConfig:{}. 
+[13:45:05] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.messages.name was corrected from null to its default, Behemoth Moon. 
+[13:45:05] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.messages.rise_message was corrected from null to its default, The Heavy Hitters Are Out.... 
+[13:45:05] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.messages.set_message was corrected from null to its default, The Behemoth Moon fades. The heavy hitters retreat into the dark.. 
+[13:45:05] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.messages.color was corrected from null to its default, c2185b. 
+[13:45:05] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.visuals_and_sounds was corrected from null to its default, SimpleCommentedConfig:{}. 
+[13:45:05] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.visuals_and_sounds.heritage_auras was corrected from null to its default, true. 
+[13:45:05] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.visuals_and_sounds.moon_color was corrected from null to its default, d81b72. 
+[13:45:05] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.visuals_and_sounds.sky_light_color was corrected from null to its default, 7a1060. 
+[13:45:05] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.visuals_and_sounds.moon_size was corrected from null to its default, 34.0. 
+[13:45:05] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.visuals_and_sounds.custom_moon_texture was corrected from null to its default, true. 
+[13:45:05] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.visuals_and_sounds.rise_sound was corrected from null to its default, true. 
+[13:45:05] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.visuals_and_sounds.rise_sound_volume was corrected from null to its default, 1.0. 
+[13:45:05] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.visuals_and_sounds.ambient_music was corrected from null to its default, true. 
+[13:45:05] [modloading-worker-0/WARN]: Incorrect key moon_cycle.moon_weights was corrected from null to its default, [behemothmoon:behemoth_moon, 21, enhancedcelestials:super_blood_moon, 15, enhancedcelestials:super_blue_moon, 15, enhancedcelestials:super_harvest_moon, 15, enhancedcelestials:super_moon, 15, enhancedcelestials:blood_moon, 40, enhancedcelestials:blue_moon, 40, enhancedcelestials:harvest_moon, 40, behemothmoon:ordinary_night, 99]. 
+[13:45:05] [modloading-worker-0/WARN]: Incorrect key happy_day.start_message was corrected from null to its default, ☀ A Happy Day dawns! The survivors of the Behemoth Moon are blessed.. 
+[13:45:05] [modloading-worker-0/WARN]: Incorrect key happy_day.moon_merchant.offers was corrected from null to its default, [behemothmoon:behemoth_shard, 3, minecraft:emerald, 8, 10, behemothmoon:behemoth_ingot, 1, minecraft:emerald_block, 3, 3, behemothmoon:behemoth_block, 8, minecraft:emerald, 10, 4, behemothmoon:blank_lunar_seal, 2, behemothmoon:behemoth_shard, 4, 4, behemothmoon:seal_super_moon, 1, behemothmoon:behemoth_shard, 8, 2, behemothmoon:seal_harvest_moon, 1, behemothmoon:behemoth_shard, 8, 2, behemothmoon:seal_blue_moon, 1, behemothmoon:behemoth_shard, 8, 2, behemothmoon:seal_blood_moon, 1, behemothmoon:behemoth_shard, 8, 2, behemothmoon:seal_super_harvest_moon, 1, behemothmoon:behemoth_shard, 14, 1, behemothmoon:seal_super_blue_moon, 1, behemothmoon:behemoth_shard, 14, 1, behemothmoon:seal_super_blood_moon, 1, behemothmoon:behemoth_shard, 14, 1, behemothmoon:seal_behemoth_moon, 1, behemothmoon:behemoth_shard, 24, 1]. 
+[13:45:06] [Worker-Main-2/WARN]: Texture behemothmoon:item/encensoir_frondes with size 24x24 limits mip level from 4 to 3
+[13:45:09] [Render thread/WARN]: Shader rendertype_entity_translucent_emissive could not find sampler named Sampler2 in the specified shader program.
+[13:45:10] [Worker-Main-2/ERROR]: GET request failed. Response Code: 301
+[13:45:10] [Realms Notification Availability checker #1/INFO]: Could not authorize you against Realms server: javax.ws.rs.BadRequestException: Invalid session
+java.lang.RuntimeException: Unknown variable: BIOME_PALE_GARDEN
+	at net.irisshaders.iris.uniforms.custom.CustomUniforms.<init>(CustomUniforms.java:62) ~[oculus-mc1.20.1-1.8.0.jar%23159!/:?]
+	at net.irisshaders.iris.uniforms.custom.CustomUniforms$Builder.build(CustomUniforms.java:334) ~[oculus-mc1.20.1-1.8.0.jar%23159!/:?]
+	at net.irisshaders.iris.uniforms.custom.CustomUniforms$Builder.build(CustomUniforms.java:345) ~[oculus-mc1.20.1-1.8.0.jar%23159!/:?]
+	at net.irisshaders.iris.pipeline.IrisRenderingPipeline.<init>(IrisRenderingPipeline.java:263) ~[oculus-mc1.20.1-1.8.0.jar%23159!/:?]
+	at net.irisshaders.iris.Iris.createPipeline(Iris.java:623) ~[oculus-mc1.20.1-1.8.0.jar%23159!/:?]
+	at net.irisshaders.iris.pipeline.PipelineManager.preparePipeline(PipelineManager.java:33) ~[oculus-mc1.20.1-1.8.0.jar%23159!/:?]
+	at net.irisshaders.iris.Iris.onLoadingComplete(Iris.java:181) ~[oculus-mc1.20.1-1.8.0.jar%23159!/:?]
+	at net.minecraft.client.gui.screens.TitleScreen.handler$zgi000$iris$firstInit(TitleScreen.java:523) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.gui.screens.TitleScreen.m_7856_(TitleScreen.java:155) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.gui.screens.Screen.m_6575_(Screen.java:321) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.Minecraft.m_91152_(Minecraft.java:1007) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.Minecraft.m_278684_(Minecraft.java:603) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.Minecraft.lambda$new$4(Minecraft.java:583) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.Util.m_137521_(Util.java:421) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.Minecraft.lambda$new$5(Minecraft.java:564) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.gui.screens.LoadingOverlay.m_88315_(LoadingOverlay.java:138) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.renderer.GameRenderer.m_109093_(GameRenderer.java:954) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.Minecraft.m_91383_(Minecraft.java:1146) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.Minecraft.m_91374_(Minecraft.java:718) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.main.Main.main(Main.java:218) ~[forge-1.20.1-47.4.0.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:111) ~[fmlloader-1.20.1-47.4.0.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:99) ~[fmlloader-1.20.1-47.4.0.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonClientLaunchHandler.lambda$makeService$0(CommonClientLaunchHandler.java:25) ~[fmlloader-1.20.1-47.4.0.jar:?]
+java.lang.RuntimeException: Unknown variable: BIOME_SULFUR_CAVES
+	at net.irisshaders.iris.uniforms.custom.CustomUniforms.<init>(CustomUniforms.java:62) ~[oculus-mc1.20.1-1.8.0.jar%23159!/:?]
+	at net.irisshaders.iris.uniforms.custom.CustomUniforms$Builder.build(CustomUniforms.java:334) ~[oculus-mc1.20.1-1.8.0.jar%23159!/:?]
+	at net.irisshaders.iris.uniforms.custom.CustomUniforms$Builder.build(CustomUniforms.java:345) ~[oculus-mc1.20.1-1.8.0.jar%23159!/:?]
+	at net.irisshaders.iris.pipeline.IrisRenderingPipeline.<init>(IrisRenderingPipeline.java:263) ~[oculus-mc1.20.1-1.8.0.jar%23159!/:?]
+	at net.irisshaders.iris.Iris.createPipeline(Iris.java:623) ~[oculus-mc1.20.1-1.8.0.jar%23159!/:?]
+	at net.irisshaders.iris.pipeline.PipelineManager.preparePipeline(PipelineManager.java:33) ~[oculus-mc1.20.1-1.8.0.jar%23159!/:?]
+	at net.irisshaders.iris.Iris.onLoadingComplete(Iris.java:181) ~[oculus-mc1.20.1-1.8.0.jar%23159!/:?]
+	at net.minecraft.client.gui.screens.TitleScreen.handler$zgi000$iris$firstInit(TitleScreen.java:523) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.gui.screens.TitleScreen.m_7856_(TitleScreen.java:155) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.gui.screens.Screen.m_6575_(Screen.java:321) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.Minecraft.m_91152_(Minecraft.java:1007) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.Minecraft.m_278684_(Minecraft.java:603) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.Minecraft.lambda$new$4(Minecraft.java:583) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.Util.m_137521_(Util.java:421) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.Minecraft.lambda$new$5(Minecraft.java:564) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.gui.screens.LoadingOverlay.m_88315_(LoadingOverlay.java:138) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.renderer.GameRenderer.m_109093_(GameRenderer.java:954) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.Minecraft.m_91383_(Minecraft.java:1146) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.Minecraft.m_91374_(Minecraft.java:718) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.main.Main.main(Main.java:218) ~[forge-1.20.1-47.4.0.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:111) ~[fmlloader-1.20.1-47.4.0.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:99) ~[fmlloader-1.20.1-47.4.0.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonClientLaunchHandler.lambda$makeService$0(CommonClientLaunchHandler.java:25) ~[fmlloader-1.20.1-47.4.0.jar:?]
+java.lang.RuntimeException: Unknown variable: BIOME_ICE_CAVES
+	at net.irisshaders.iris.uniforms.custom.CustomUniforms.<init>(CustomUniforms.java:62) ~[oculus-mc1.20.1-1.8.0.jar%23159!/:?]
+	at net.irisshaders.iris.uniforms.custom.CustomUniforms$Builder.build(CustomUniforms.java:334) ~[oculus-mc1.20.1-1.8.0.jar%23159!/:?]
+	at net.irisshaders.iris.uniforms.custom.CustomUniforms$Builder.build(CustomUniforms.java:345) ~[oculus-mc1.20.1-1.8.0.jar%23159!/:?]
+	at net.irisshaders.iris.pipeline.IrisRenderingPipeline.<init>(IrisRenderingPipeline.java:263) ~[oculus-mc1.20.1-1.8.0.jar%23159!/:?]
+	at net.irisshaders.iris.Iris.createPipeline(Iris.java:623) ~[oculus-mc1.20.1-1.8.0.jar%23159!/:?]
+	at net.irisshaders.iris.pipeline.PipelineManager.preparePipeline(PipelineManager.java:33) ~[oculus-mc1.20.1-1.8.0.jar%23159!/:?]
+	at net.irisshaders.iris.Iris.onLoadingComplete(Iris.java:181) ~[oculus-mc1.20.1-1.8.0.jar%23159!/:?]
+	at net.minecraft.client.gui.screens.TitleScreen.handler$zgi000$iris$firstInit(TitleScreen.java:523) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.gui.screens.TitleScreen.m_7856_(TitleScreen.java:155) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.gui.screens.Screen.m_6575_(Screen.java:321) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.Minecraft.m_91152_(Minecraft.java:1007) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.Minecraft.m_278684_(Minecraft.java:603) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.Minecraft.lambda$new$4(Minecraft.java:583) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.Util.m_137521_(Util.java:421) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.Minecraft.lambda$new$5(Minecraft.java:564) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.gui.screens.LoadingOverlay.m_88315_(LoadingOverlay.java:138) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.renderer.GameRenderer.m_109093_(GameRenderer.java:954) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.Minecraft.m_91383_(Minecraft.java:1146) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.Minecraft.m_91374_(Minecraft.java:718) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.main.Main.main(Main.java:218) ~[forge-1.20.1-47.4.0.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:111) ~[fmlloader-1.20.1-47.4.0.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:99) ~[fmlloader-1.20.1-47.4.0.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonClientLaunchHandler.lambda$makeService$0(CommonClientLaunchHandler.java:25) ~[fmlloader-1.20.1-47.4.0.jar:?]
+java.lang.RuntimeException: Unknown variable: endFlashIntensity
+	at net.irisshaders.iris.uniforms.custom.CustomUniforms.<init>(CustomUniforms.java:62) ~[oculus-mc1.20.1-1.8.0.jar%23159!/:?]
+	at net.irisshaders.iris.uniforms.custom.CustomUniforms$Builder.build(CustomUniforms.java:334) ~[oculus-mc1.20.1-1.8.0.jar%23159!/:?]
+	at net.irisshaders.iris.uniforms.custom.CustomUniforms$Builder.build(CustomUniforms.java:345) ~[oculus-mc1.20.1-1.8.0.jar%23159!/:?]
+	at net.irisshaders.iris.pipeline.IrisRenderingPipeline.<init>(IrisRenderingPipeline.java:263) ~[oculus-mc1.20.1-1.8.0.jar%23159!/:?]
+	at net.irisshaders.iris.Iris.createPipeline(Iris.java:623) ~[oculus-mc1.20.1-1.8.0.jar%23159!/:?]
+	at net.irisshaders.iris.pipeline.PipelineManager.preparePipeline(PipelineManager.java:33) ~[oculus-mc1.20.1-1.8.0.jar%23159!/:?]
+	at net.irisshaders.iris.Iris.onLoadingComplete(Iris.java:181) ~[oculus-mc1.20.1-1.8.0.jar%23159!/:?]
+	at net.minecraft.client.gui.screens.TitleScreen.handler$zgi000$iris$firstInit(TitleScreen.java:523) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.gui.screens.TitleScreen.m_7856_(TitleScreen.java:155) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.gui.screens.Screen.m_6575_(Screen.java:321) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.Minecraft.m_91152_(Minecraft.java:1007) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.Minecraft.m_278684_(Minecraft.java:603) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.Minecraft.lambda$new$4(Minecraft.java:583) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.Util.m_137521_(Util.java:421) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.Minecraft.lambda$new$5(Minecraft.java:564) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.gui.screens.LoadingOverlay.m_88315_(LoadingOverlay.java:138) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.renderer.GameRenderer.m_109093_(GameRenderer.java:954) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.Minecraft.m_91383_(Minecraft.java:1146) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.Minecraft.m_91374_(Minecraft.java:718) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.main.Main.main(Main.java:218) ~[forge-1.20.1-47.4.0.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:111) ~[fmlloader-1.20.1-47.4.0.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:99) ~[fmlloader-1.20.1-47.4.0.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonClientLaunchHandler.lambda$makeService$0(CommonClientLaunchHandler.java:25) ~[fmlloader-1.20.1-47.4.0.jar:?]
+[13:45:16] [Render thread/INFO]: [SkyShots] creating the test world
+[13:45:16] [Render thread/WARN]: Creating a MAX function between two non-overlapping inputs: HolderHolder[function=Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/factor]=Marker[type=FlatCache, wrapped=HolderHolder[function=Direct{Marker[type=Cache2D, wrapped=HolderHolder[function=Direct{Ap2[type=ADD, argument1=HolderHolder[function=Direct{Constant[value=10.0]}], argument2=HolderHolder[function=Direct{Ap2[type=MUL, argument1=HolderHolder[function=Direct{INSTANCE}], argument2=HolderHolder[function=Direct{Ap2[type=ADD, argument1=HolderHolder[function=Direct{Constant[value=-10.0]}], argument2=HolderHolder[function=Direct{Spline[spline=Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/continents]=Marker[type=FlatCache, wrapped=HolderHolder[function=Direct{Spline[spline=Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/temperature]=null}], locations=[F@4e1dbc0e, values=[Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_continents]=null}], locations=[F@41574c80, values=[Constant[value=-0.32], Constant[value=0.78]], derivatives=[F@4fb3de55, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_continents]=null}], locations=[F@19c17f7e, values=[Constant[value=-0.62], Constant[value=-0.35], Constant[value=-0.12], Constant[value=0.12], Constant[value=0.45]], derivatives=[F@3a9f5d84, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_continents]=null}], locations=[F@4157251b, values=[Constant[value=-0.62], Constant[value=-0.35], Constant[value=-0.12], Constant[value=0.12], Constant[value=0.45]], derivatives=[F@10c70a12, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_continents]=null}], locations=[F@26fbdfb, values=[Constant[value=-0.71], Constant[value=1.05]], derivatives=[F@42dca34f, minValue=-Infinity, maxValue=Infinity]], derivatives=[F@3adb29f2, minValue=-Infinity, maxValue=Infinity]]}]]}], locations=[F@12642321, values=[Constant[value=3.95], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/erosion]=Marker[type=FlatCache, wrapped=HolderHolder[function=Direct{Spline[spline=Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/temperature]=null}], locations=[F@6d1bc4f3, values=[Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@4a7ac4c4, values=[Constant[value=-0.07], Constant[value=0.43]], derivatives=[F@290de0c0, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@1a43a3eb, values=[Constant[value=-0.88], Constant[value=-0.12]], derivatives=[F@294cd00c, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@358c7d05, values=[Constant[value=-0.88], Constant[value=-0.12]], derivatives=[F@73419094, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@749a29ec, values=[Constant[value=-1.05], Constant[value=-0.05]], derivatives=[F@3b995bc3, minValue=-Infinity, maxValue=Infinity]], derivatives=[F@6dab7de0, minValue=-Infinity, maxValue=Infinity]]}]]}], locations=[F@129195f1, values=[Multipoint[coordinate=weirdness, locations=[F@37e10b06, values=[Constant[value=6.3], Constant[value=6.25]], derivatives=[F@46d7197a, minValue=6.25, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@7025383d, values=[Constant[value=6.3], Constant[value=2.67]], derivatives=[F@6e8515d5, minValue=2.67, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@51838a38, values=[Constant[value=6.3], Constant[value=6.25]], derivatives=[F@2fe155bb, minValue=6.25, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@765c64aa, values=[Constant[value=6.3], Constant[value=6.25]], derivatives=[F@30b1fc09, minValue=6.25, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@7d2e726d, values=[Constant[value=2.67], Constant[value=6.3]], derivatives=[F@5847acfe, minValue=2.67, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@4dabfa68, values=[Constant[value=6.3], Constant[value=6.25]], derivatives=[F@72c51660, minValue=6.25, maxValue=6.3], Constant[value=6.25], Multipoint[coordinate=ridges, locations=[F@7cf6bf4f, values=[Constant[value=6.25], Multipoint[coordinate=weirdness, locations=[F@1933dc73, values=[Constant[value=6.25], Constant[value=0.625]], derivatives=[F@b591d87, minValue=0.625, maxValue=6.25]], derivatives=[F@51757c9a, minValue=0.625, maxValue=6.25], Multipoint[coordinate=ridges, locations=[F@1830bd3c, values=[Constant[value=6.25], Multipoint[coordinate=weirdness, locations=[F@1f672a0d, values=[Constant[value=6.25], Constant[value=0.625]], derivatives=[F@5c11a943, minValue=0.625, maxValue=6.25]], derivatives=[F@267a9ff7, minValue=0.625, maxValue=6.25], Constant[value=6.25]], derivatives=[F@3b3e0f59, minValue=0.625, maxValue=6.3], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/erosion]=Marker[type=FlatCache, wrapped=HolderHolder[function=Direct{Spline[spline=Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/temperature]=null}], locations=[F@6d1bc4f3, values=[Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@4a7ac4c4, values=[Constant[value=-0.07], Constant[value=0.43]], derivatives=[F@290de0c0, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@1a43a3eb, values=[Constant[value=-0.88], Constant[value=-0.12]], derivatives=[F@294cd00c, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@358c7d05, values=[Constant[value=-0.88], Constant[value=-0.12]], derivatives=[F@73419094, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@749a29ec, values=[Constant[value=-1.05], Constant[value=-0.05]], derivatives=[F@3b995bc3, minValue=-Infinity, maxValue=Infinity]], derivatives=[F@6dab7de0, minValue=-Infinity, maxValue=Infinity]]}]]}], locations=[F@1daf7d71, values=[Multipoint[coordinate=weirdness, locations=[F@4c258436, values=[Constant[value=6.3], Constant[value=5.47]], derivatives=[F@3ed22f62, minValue=5.47, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@755dab26, values=[Constant[value=6.3], Constant[value=2.67]], derivatives=[F@13ff0409, minValue=2.67, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@739b3674, values=[Constant[value=6.3], Constant[value=5.47]], derivatives=[F@5c9dae5a, minValue=5.47, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@44812a74, values=[Constant[value=6.3], Constant[value=5.47]], derivatives=[F@2fb5a1a1, minValue=5.47, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@5371ab5, values=[Constant[value=2.67], Constant[value=6.3]], derivatives=[F@34e99b37, minValue=2.67, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@79f6d554, values=[Constant[value=6.3], Constant[value=5.47]], derivatives=[F@7bcccb62, minValue=5.47, maxValue=6.3], Constant[value=5.47], Multipoint[coordinate=ridges, locations=[F@4613841c, values=[Constant[value=5.47], Multipoint[coordinate=weirdness, locations=[F@3edb8fca, values=[Constant[value=5.47], Constant[value=0.625]], derivatives=[F@7148a130, minValue=0.625, maxValue=5.47]], derivatives=[F@6c42f3a0, minValue=0.625, maxValue=5.47], Multipoint[coordinate=ridges, locations=[F@362ba950, values=[Constant[value=5.47], Multipoint[coordinate=weirdness, locations=[F@546cd580, values=[Constant[value=5.47], Constant[value=0.625]], derivatives=[F@6099af1c, minValue=0.625, maxValue=5.47]], derivatives=[F@1b3d8f5c, minValue=0.625, maxValue=5.47], Constant[value=5.47]], derivatives=[F@7037c442, minValue=0.625, maxValue=6.3], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/erosion]=Marker[type=FlatCache, wrapped=HolderHolder[function=Direct{Spline[spline=Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/temperature]=null}], locations=[F@6d1bc4f3, values=[Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@4a7ac4c4, values=[Constant[value=-0.07], Constant[value=0.43]], derivatives=[F@290de0c0, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@1a43a3eb, values=[Constant[value=-0.88], Constant[value=-0.12]], derivatives=[F@294cd00c, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@358c7d05, values=[Constant[value=-0.88], Constant[value=-0.12]], derivatives=[F@73419094, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@749a29ec, values=[Constant[value=-1.05], Constant[value=-0.05]], derivatives=[F@3b995bc3, minValue=-Infinity, maxValue=Infinity]], derivatives=[F@6dab7de0, minValue=-Infinity, maxValue=Infinity]]}]]}], locations=[F@4245df11, values=[Multipoint[coordinate=weirdness, locations=[F@6f09690a, values=[Constant[value=6.3], Constant[value=5.08]], derivatives=[F@18b94cd8, minValue=5.08, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@56629e59, values=[Constant[value=6.3], Constant[value=2.67]], derivatives=[F@3a337ed3, minValue=2.67, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@1e5611a6, values=[Constant[value=6.3], Constant[value=5.08]], derivatives=[F@4cdb5138, minValue=5.08, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@e098eac, values=[Constant[value=6.3], Constant[value=5.08]], derivatives=[F@2fedbc58, minValue=5.08, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@1185322, values=[Constant[value=2.67], Constant[value=6.3]], derivatives=[F@175c80a8, minValue=2.67, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@55e20001, values=[Constant[value=6.3], Constant[value=5.08]], derivatives=[F@172f7999, minValue=5.08, maxValue=6.3], Constant[value=5.08], Multipoint[coordinate=ridges, locations=[F@54eda91d, values=[Constant[value=5.08], Multipoint[coordinate=weirdness, locations=[F@27c72ae8, values=[Constant[value=5.08], Constant[value=0.625]], derivatives=[F@6260d419, minValue=0.625, maxValue=5.08]], derivatives=[F@e6f9a7d, minValue=0.625, maxValue=5.08], Multipoint[coordinate=ridges, locations=[F@37737fec, values=[Constant[value=5.08], Multipoint[coordinate=weirdness, locations=[F@297d9380, values=[Constant[value=5.08], Constant[value=0.625]], derivatives=[F@4d594aaa, minValue=0.625, maxValue=5.08]], derivatives=[F@3f979d0e, minValue=0.625, maxValue=5.08], Constant[value=5.08]], derivatives=[F@1337190f, minValue=0.625, maxValue=6.3], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/erosion]=Marker[type=FlatCache, wrapped=HolderHolder[function=Direct{Spline[spline=Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/temperature]=null}], locations=[F@6d1bc4f3, values=[Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@4a7ac4c4, values=[Constant[value=-0.07], Constant[value=0.43]], derivatives=[F@290de0c0, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@1a43a3eb, values=[Constant[value=-0.88], Constant[value=-0.12]], derivatives=[F@294cd00c, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@358c7d05, values=[Constant[value=-0.88], Constant[value=-0.12]], derivatives=[F@73419094, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@749a29ec, values=[Constant[value=-1.05], Constant[value=-0.05]], derivatives=[F@3b995bc3, minValue=-Infinity, maxValue=Infinity]], derivatives=[F@6dab7de0, minValue=-Infinity, maxValue=Infinity]]}]]}], locations=[F@5613797a, values=[Multipoint[coordinate=weirdness, locations=[F@51186508, values=[Constant[value=6.3], Constant[value=4.69]], derivatives=[F@5264fdc8, minValue=4.69, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@79b069ea, values=[Constant[value=6.3], Constant[value=2.67]], derivatives=[F@34a5170f, minValue=2.67, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@260714b6, values=[Constant[value=6.3], Constant[value=4.69]], derivatives=[F@53f82703, minValue=4.69, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@29fdebaf, values=[Constant[value=6.3], Constant[value=4.69]], derivatives=[F@357c8cf0, minValue=4.69, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@2bc08c4d, values=[Constant[value=2.67], Constant[value=6.3]], derivatives=[F@39927609, minValue=2.67, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@7f745207, values=[Constant[value=6.3], Constant[value=4.69]], derivatives=[F@2ebe5a15, minValue=4.69, maxValue=6.3], Multipoint[coordinate=ridges, locations=[F@133196b, values=[Multipoint[coordinate=weirdness, locations=[F@2b3b057a, values=[Constant[value=6.3], Constant[value=4.69]], derivatives=[F@76828e70, minValue=4.69, maxValue=6.3], Constant[value=1.56]], derivatives=[F@2a301c47, minValue=1.56, maxValue=6.3], Multipoint[coordinate=ridges, locations=[F@3351b02b, values=[Multipoint[coordinate=weirdness, locations=[F@40b273ee, values=[Constant[value=6.3], Constant[value=4.69]], derivatives=[F@22219486, minValue=4.69, maxValue=6.3], Constant[value=1.56]], derivatives=[F@8d976a1, minValue=1.56, maxValue=6.3], Multipoint[coordinate=ridges, locations=[F@36b75f79, values=[Multipoint[coordinate=weirdness, locations=[F@65c97742, values=[Constant[value=6.3], Constant[value=4.69]], derivatives=[F@4be25ad9, minValue=4.69, maxValue=6.3], Constant[value=1.37]], derivatives=[F@8cd517a, minValue=1.37, maxValue=6.3], Multipoint[coordinate=ridges, locations=[F@40d9b8d, values=[Multipoint[coordinate=weirdness, locations=[F@2a508f29, values=[Constant[value=6.3], Constant[value=4.69]], derivatives=[F@73bd2c28, minValue=4.69, maxValue=6.3], Constant[value=1.37]], derivatives=[F@1119f5a4, minValue=1.37, maxValue=6.3], Constant[value=4.69]], derivatives=[F@79a0d5f9, minValue=1.37, maxValue=6.3]], derivatives=[F@57273423, minValue=0.625, maxValue=6.3]]}], minValue=-9.375, maxValue=-3.6999998092651367]}], minValue=-9.375, maxValue=-3.6999998092651367]}], minValue=0.625, maxValue=6.300000190734863]}]]}]]}] and HolderHolder[function=Direct{Constant[value=6.5]}]
+[13:45:17] [Render thread/INFO]: [Behemoon] shader loader found (Iris API): the sky adapts when a shader pack is on
+[13:45:43] [Server thread/WARN]: Behemoth Moon: mob 'mutantmonsters:mutant_zombie' not found (mod not installed or wrong id) - skipped.
+[13:45:43] [Server thread/WARN]: Behemoth Moon: mob 'mutantmonsters:mutant_skeleton' not found (mod not installed or wrong id) - skipped.
+[13:45:43] [Server thread/WARN]: Behemoth Moon: mob 'mutantmonsters:mutant_creeper' not found (mod not installed or wrong id) - skipped.
+[13:45:43] [Server thread/WARN]: Behemoth Moon: mob 'mutantmonsters:mutant_enderman' not found (mod not installed or wrong id) - skipped.
+[13:45:43] [Server thread/WARN]: Behemoth Moon: mob 'born_in_chaos_v1:nightmare_stalker' not found (mod not installed or wrong id) - skipped.
+[13:45:43] [Server thread/WARN]: Behemoth Moon: mob 'born_in_chaos_v1:lifestealer' not found (mod not installed or wrong id) - skipped.
+[13:45:43] [Server thread/WARN]: Behemoth Moon: mob 'born_in_chaos_v1:scarlet_persecutor' not found (mod not installed or wrong id) - skipped.
+[13:45:43] [Server thread/WARN]: Behemoth Moon: mob 'born_in_chaos_v1:skeleton_thrasher' not found (mod not installed or wrong id) - skipped.
+[13:45:43] [Server thread/WARN]: Behemoth Moon: mob 'born_in_chaos_v1:zombie_bruiser' not found (mod not installed or wrong id) - skipped.
+[13:45:43] [Server thread/WARN]: Behemoth Moon: mob 'mowziesmobs:umvuthana_raptor' not found (mod not installed or wrong id) - skipped.
+[13:45:43] [Server thread/WARN]: Behemoth Moon: mob 'mowziesmobs:frostmaw' not found (mod not installed or wrong id) - skipped.
+[13:45:43] [Server thread/WARN]: Behemoth Moon: mob 'iceandfire:stymphalian_bird' not found (mod not installed or wrong id) - skipped.
+[13:45:43] [Server thread/WARN]: Behemoth Moon: mob 'saintsdragons:latcher' not found (mod not installed or wrong id) - skipped.
+[13:45:43] [Server thread/WARN]: Behemoth Moon: mob 'saintsdragons:whettled' not found (mod not installed or wrong id) - skipped.
+[13:45:43] [Server thread/WARN]: Behemoth Moon: mob 'mowziesmobs:naga' not found (mod not installed or wrong id) - skipped.
+[13:45:43] [Server thread/WARN]: Behemoth Moon: mob 'alexscaves:vesper' not found (mod not installed or wrong id) - skipped.
+[13:45:43] [Server thread/WARN]: Behemoth Moon: mob 'aether:zephyr' not found (mod not installed or wrong id) - skipped.
+[13:45:43] [Server thread/WARN]: Behemoth Moon: mob 'twilightforest:wraith' not found (mod not installed or wrong id) - skipped.
+[13:45:43] [Server thread/WARN]: Behemoth Moon: mob 'twilightforest:carminite_ghastguard' not found (mod not installed or wrong id) - skipped.
+[13:45:43] [Server thread/WARN]: Behemoth Moon: mob 'cataclysm:deepling_brute' not found (mod not installed or wrong id) - skipped.
+[13:45:43] [Server thread/WARN]: Behemoth Moon: mob 'cataclysm:deepling_angler' not found (mod not installed or wrong id) - skipped.
+[13:45:43] [Server thread/WARN]: Behemoth Moon: mob 'cataclysm:deepling_warlock' not found (mod not installed or wrong id) - skipped.
+[13:45:43] [Server thread/WARN]: Behemoth Moon: mob 'cataclysm:deepling_priest' not found (mod not installed or wrong id) - skipped.
+[13:45:43] [Server thread/WARN]: Behemoth Moon: mob 'cataclysm:lionfish' not found (mod not installed or wrong id) - skipped.
+[13:45:43] [Server thread/WARN]: Behemoth Moon: mob 'cataclysm:coralssus' not found (mod not installed or wrong id) - skipped.
+[13:45:43] [Server thread/WARN]: Behemoth Moon: mob 'upgrade_aquatic:great_thrasher' not found (mod not installed or wrong id) - skipped.
+[13:45:43] [Server thread/WARN]: Behemoth Moon: mob 'upgrade_aquatic:thrasher' not found (mod not installed or wrong id) - skipped.
+[13:45:43] [Server thread/WARN]: Behemoth Moon: mob 'alexscaves:deep_one_knight' not found (mod not installed or wrong id) - skipped.
+[13:45:43] [Server thread/WARN]: Behemoth Moon: mob 'alexscaves:deep_one_mage' not found (mod not installed or wrong id) - skipped.
+[13:45:43] [Server thread/WARN]: Behemoth Moon: mob 'alexscaves:deep_one' not found (mod not installed or wrong id) - skipped.
+[13:45:43] [Server thread/WARN]: Behemoth Moon: mob 'aquamirae:maw' not found (mod not installed or wrong id) - skipped.
+[13:45:43] [Server thread/WARN]: Behemoth Moon: mob 'aquamirae:anglerfish' not found (mod not installed or wrong id) - skipped.
+[13:45:43] [Server thread/WARN]: Behemoth Moon: mob 'aquamirae:eel' not found (mod not installed or wrong id) - skipped.
+[13:45:43] [Server thread/WARN]: Behemoth Moon: mob 'undergarden:gwib' not found (mod not installed or wrong id) - skipped.
+[13:45:43] [Server thread/WARN]: Behemoth Moon: mob 'deeperdarker:angler_fish' not found (mod not installed or wrong id) - skipped.
+[13:45:43] [Server thread/WARN]: Behemoth Moon: mob 'iceandfire:siren' not found (mod not installed or wrong id) - skipped.
+[13:45:43] [Server thread/WARN]: Behemoth Moon: mob 'iceandfire:sea_serpent' not found (mod not installed or wrong id) - skipped.
+[13:45:43] [Server thread/WARN]: Behemoth Moon: mob 'alexscaves:vallumraptor' not found (mod not installed or wrong id) - skipped.
+[13:45:43] [Server thread/WARN]: Behemoth Moon: mob 'alexscaves:tremorsaurus' not found (mod not installed or wrong id) - skipped.
+[13:45:43] [Server thread/WARN]: Behemoth Moon: mob 'alexscaves:underzealot' not found (mod not installed or wrong id) - skipped.
+[13:45:43] [Server thread/WARN]: Behemoth Moon: mob 'alexscaves:watcher' not found (mod not installed or wrong id) - skipped.
+[13:45:43] [Server thread/WARN]: Behemoth Moon: mob 'alexscaves:corrodent' not found (mod not installed or wrong id) - skipped.
+[13:45:43] [Server thread/WARN]: Behemoth Moon: mob 'alexscaves:magnetron' not found (mod not installed or wrong id) - skipped.
+[13:45:43] [Server thread/WARN]: Behemoth Moon: mob 'alexscaves:teletor' not found (mod not installed or wrong id) - skipped.
+[13:45:43] [Server thread/WARN]: Behemoth Moon: mob 'alexscaves:boundroid' not found (mod not installed or wrong id) - skipped.
+[13:45:43] [Server thread/WARN]: Behemoth Moon: mob 'alexscaves:brainiac' not found (mod not installed or wrong id) - skipped.
+[13:45:43] [Server thread/WARN]: Behemoth Moon: mob 'alexscaves:caniac' not found (mod not installed or wrong id) - skipped.
+[13:45:43] [Server thread/WARN]: Behemoth Moon: mob 'alexscaves:licowitch' not found (mod not installed or wrong id) - skipped.
+[13:45:43] [Server thread/WARN]: Behemoth Moon: mob 'alexscaves:forsaken' not found (mod not installed or wrong id) - skipped.
+[13:45:43] [Server thread/WARN]: Behemoth Moon: mob 'deeperdarker:shattered' not found (mod not installed or wrong id) - skipped.
+[13:45:43] [Server thread/WARN]: Behemoth Moon: mob 'deeperdarker:sculk_centipede' not found (mod not installed or wrong id) - skipped.
+[13:45:43] [Server thread/WARN]: Behemoth Moon: mob 'deeperdarker:sludge' not found (mod not installed or wrong id) - skipped.
+[13:45:43] [Server thread/WARN]: Behemoth Moon: mob 'deeperdarker:stalker' not found (mod not installed or wrong id) - skipped.
+[13:45:43] [Server thread/WARN]: Behemoth Moon: mob 'undergarden:rotling' not found (mod not installed or wrong id) - skipped.
+[13:45:43] [Server thread/WARN]: Behemoth Moon: mob 'undergarden:rotwalker' not found (mod not installed or wrong id) - skipped.
+[13:45:43] [Server thread/WARN]: Behemoth Moon: mob 'undergarden:rotbeast' not found (mod not installed or wrong id) - skipped.
+[13:45:43] [Server thread/WARN]: Behemoth Moon: mob 'undergarden:nargoyle' not found (mod not installed or wrong id) - skipped.
+[13:45:43] [Server thread/WARN]: Behemoth Moon: mob 'undergarden:muncher' not found (mod not installed or wrong id) - skipped.
+[13:45:43] [Server thread/WARN]: Behemoth Moon: mob 'undergarden:sploogie' not found (mod not installed or wrong id) - skipped.
+[13:45:43] [Server thread/WARN]: Behemoth Moon: mob 'undergarden:forgotten' not found (mod not installed or wrong id) - skipped.
+[13:45:43] [Server thread/WARN]: Behemoth Moon: mob 'twilightforest:troll' not found (mod not installed or wrong id) - skipped.
+[13:45:43] [Server thread/WARN]: Behemoth Moon: mob 'twilightforest:minotaur' not found (mod not installed or wrong id) - skipped.
+[13:45:43] [Server thread/WARN]: Behemoth Moon: mob 'twilightforest:king_spider' not found (mod not installed or wrong id) - skipped.
+[13:45:43] [Server thread/WARN]: Behemoth Moon: mob 'twilightforest:fire_beetle' not found (mod not installed or wrong id) - skipped.
+[13:45:43] [Server thread/WARN]: Behemoth Moon: mob 'twilightforest:pinch_beetle' not found (mod not installed or wrong id) - skipped.
+[13:45:43] [Server thread/WARN]: Behemoth Moon: mob 'twilightforest:redcap' not found (mod not installed or wrong id) - skipped.
+[13:45:43] [Server thread/WARN]: Behemoth Moon: mob 'twilightforest:blockchain_goblin' not found (mod not installed or wrong id) - skipped.
+[13:45:43] [Server thread/WARN]: Behemoth Moon: mob 'twilightforest:lower_goblin_knight' not found (mod not installed or wrong id) - skipped.
+[13:45:43] [Server thread/WARN]: Behemoth Moon: mob 'iceandfire:myrmex_soldier' not found (mod not installed or wrong id) - skipped.
+[13:45:43] [Server thread/WARN]: Behemoth Moon: mob 'iceandfire:myrmex_sentinel' not found (mod not installed or wrong id) - skipped.
+[13:45:43] [Server thread/WARN]: Behemoth Moon: mob 'iceandfire:dread_ghoul' not found (mod not installed or wrong id) - skipped.
+[13:45:43] [Server thread/WARN]: Behemoth Moon: mob 'iceandfire:dread_thrall' not found (mod not installed or wrong id) - skipped.
+[13:45:43] [Server thread/WARN]: Behemoth Moon: mob 'iceandfire:dread_knight' not found (mod not installed or wrong id) - skipped.
+[13:45:43] [Server thread/WARN]: Behemoth Moon: mob 'iceandfire:dread_scuttler' not found (mod not installed or wrong id) - skipped.
+[13:45:43] [Server thread/WARN]: Behemoth Moon: mob 'cataclysm:amethyst_crab' not found (mod not installed or wrong id) - skipped.
+[13:45:43] [Server thread/WARN]: Behemoth Moon: mob 'cataclysm:koboleton' not found (mod not installed or wrong id) - skipped.
+[13:45:43] [Server thread/WARN]: Behemoth Moon: no mob at all with the namespace 'aether' (is the mod installed? is its id different?).
+[13:45:43] [Server thread/WARN]: Behemoth Moon: no mob at all with the namespace 'alexscaves' (is the mod installed? is its id different?).
+[13:45:43] [Server thread/WARN]: Behemoth Moon: no mob at all with the namespace 'aquamirae' (is the mod installed? is its id different?).
+[13:45:43] [Server thread/WARN]: Behemoth Moon: no mob at all with the namespace 'born_in_chaos_v1' (is the mod installed? is its id different?).
+[13:45:43] [Server thread/WARN]: Behemoth Moon: no mob at all with the namespace 'cataclysm' (is the mod installed? is its id different?).
+[13:45:43] [Server thread/WARN]: Behemoth Moon: no mob at all with the namespace 'deeperdarker' (is the mod installed? is its id different?).
+[13:45:43] [Server thread/WARN]: Behemoth Moon: no mob at all with the namespace 'iceandfire' (is the mod installed? is its id different?).
+[13:45:43] [Server thread/WARN]: Behemoth Moon: no mob at all with the namespace 'mowziesmobs' (is the mod installed? is its id different?).
+[13:45:43] [Server thread/WARN]: Behemoth Moon: no mob at all with the namespace 'mutantmonsters' (is the mod installed? is its id different?).
+[13:45:43] [Server thread/WARN]: Behemoth Moon: no mob at all with the namespace 'saintsdragons' (is the mod installed? is its id different?).
+[13:45:43] [Server thread/WARN]: Behemoth Moon: no mob at all with the namespace 'twilightforest' (is the mod installed? is its id different?).
+[13:45:43] [Server thread/WARN]: Behemoth Moon: no mob at all with the namespace 'undergarden' (is the mod installed? is its id different?).
+[13:45:43] [Server thread/WARN]: Behemoth Moon: no mob at all with the namespace 'upgrade_aquatic' (is the mod installed? is its id different?).
+java.lang.RuntimeException: Unknown variable: BIOME_PALE_GARDEN
+	at net.irisshaders.iris.uniforms.custom.CustomUniforms.<init>(CustomUniforms.java:62) ~[oculus-mc1.20.1-1.8.0.jar%23159!/:?]
+	at net.irisshaders.iris.uniforms.custom.CustomUniforms$Builder.build(CustomUniforms.java:334) ~[oculus-mc1.20.1-1.8.0.jar%23159!/:?]
+	at net.irisshaders.iris.uniforms.custom.CustomUniforms$Builder.build(CustomUniforms.java:345) ~[oculus-mc1.20.1-1.8.0.jar%23159!/:?]
+	at net.irisshaders.iris.pipeline.IrisRenderingPipeline.<init>(IrisRenderingPipeline.java:263) ~[oculus-mc1.20.1-1.8.0.jar%23159!/:?]
+	at net.irisshaders.iris.Iris.createPipeline(Iris.java:623) ~[oculus-mc1.20.1-1.8.0.jar%23159!/:?]
+	at net.irisshaders.iris.pipeline.PipelineManager.preparePipeline(PipelineManager.java:33) ~[oculus-mc1.20.1-1.8.0.jar%23159!/:?]
+	at net.minecraft.client.Minecraft.handler$zfm000$iris$resetPipeline(Minecraft.java:2964) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.Minecraft.m_91324_(Minecraft.java) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.Minecraft.m_91156_(Minecraft.java:2078) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.multiplayer.ClientPacketListener.m_5998_(ClientPacketListener.java:404) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.network.protocol.game.ClientboundLoginPacket.m_5797_(ClientboundLoginPacket.java:95) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.network.protocol.game.ClientboundLoginPacket.m_5797_(ClientboundLoginPacket.java:25) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.network.protocol.PacketUtils.m_263899_(PacketUtils.java:22) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.util.thread.BlockableEventLoop.m_6367_(BlockableEventLoop.java:156) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.util.thread.ReentrantBlockableEventLoop.m_6367_(ReentrantBlockableEventLoop.java:23) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.util.thread.BlockableEventLoop.m_7245_(BlockableEventLoop.java:130) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.util.thread.BlockableEventLoop.m_18699_(BlockableEventLoop.java:115) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.Minecraft.m_91383_(Minecraft.java:1106) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.Minecraft.m_91374_(Minecraft.java:718) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.main.Main.main(Main.java:218) ~[forge-1.20.1-47.4.0.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:111) ~[fmlloader-1.20.1-47.4.0.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:99) ~[fmlloader-1.20.1-47.4.0.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonClientLaunchHandler.lambda$makeService$0(CommonClientLaunchHandler.java:25) ~[fmlloader-1.20.1-47.4.0.jar:?]
+java.lang.RuntimeException: Unknown variable: BIOME_SULFUR_CAVES
+	at net.irisshaders.iris.uniforms.custom.CustomUniforms.<init>(CustomUniforms.java:62) ~[oculus-mc1.20.1-1.8.0.jar%23159!/:?]
+	at net.irisshaders.iris.uniforms.custom.CustomUniforms$Builder.build(CustomUniforms.java:334) ~[oculus-mc1.20.1-1.8.0.jar%23159!/:?]
+	at net.irisshaders.iris.uniforms.custom.CustomUniforms$Builder.build(CustomUniforms.java:345) ~[oculus-mc1.20.1-1.8.0.jar%23159!/:?]
+	at net.irisshaders.iris.pipeline.IrisRenderingPipeline.<init>(IrisRenderingPipeline.java:263) ~[oculus-mc1.20.1-1.8.0.jar%23159!/:?]
+	at net.irisshaders.iris.Iris.createPipeline(Iris.java:623) ~[oculus-mc1.20.1-1.8.0.jar%23159!/:?]
+	at net.irisshaders.iris.pipeline.PipelineManager.preparePipeline(PipelineManager.java:33) ~[oculus-mc1.20.1-1.8.0.jar%23159!/:?]
+	at net.minecraft.client.Minecraft.handler$zfm000$iris$resetPipeline(Minecraft.java:2964) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.Minecraft.m_91324_(Minecraft.java) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.Minecraft.m_91156_(Minecraft.java:2078) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.multiplayer.ClientPacketListener.m_5998_(ClientPacketListener.java:404) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.network.protocol.game.ClientboundLoginPacket.m_5797_(ClientboundLoginPacket.java:95) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.network.protocol.game.ClientboundLoginPacket.m_5797_(ClientboundLoginPacket.java:25) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.network.protocol.PacketUtils.m_263899_(PacketUtils.java:22) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.util.thread.BlockableEventLoop.m_6367_(BlockableEventLoop.java:156) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.util.thread.ReentrantBlockableEventLoop.m_6367_(ReentrantBlockableEventLoop.java:23) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.util.thread.BlockableEventLoop.m_7245_(BlockableEventLoop.java:130) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.util.thread.BlockableEventLoop.m_18699_(BlockableEventLoop.java:115) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.Minecraft.m_91383_(Minecraft.java:1106) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.Minecraft.m_91374_(Minecraft.java:718) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.main.Main.main(Main.java:218) ~[forge-1.20.1-47.4.0.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:111) ~[fmlloader-1.20.1-47.4.0.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:99) ~[fmlloader-1.20.1-47.4.0.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonClientLaunchHandler.lambda$makeService$0(CommonClientLaunchHandler.java:25) ~[fmlloader-1.20.1-47.4.0.jar:?]
+java.lang.RuntimeException: Unknown variable: BIOME_ICE_CAVES
+	at net.irisshaders.iris.uniforms.custom.CustomUniforms.<init>(CustomUniforms.java:62) ~[oculus-mc1.20.1-1.8.0.jar%23159!/:?]
+	at net.irisshaders.iris.uniforms.custom.CustomUniforms$Builder.build(CustomUniforms.java:334) ~[oculus-mc1.20.1-1.8.0.jar%23159!/:?]
+	at net.irisshaders.iris.uniforms.custom.CustomUniforms$Builder.build(CustomUniforms.java:345) ~[oculus-mc1.20.1-1.8.0.jar%23159!/:?]
+	at net.irisshaders.iris.pipeline.IrisRenderingPipeline.<init>(IrisRenderingPipeline.java:263) ~[oculus-mc1.20.1-1.8.0.jar%23159!/:?]
+	at net.irisshaders.iris.Iris.createPipeline(Iris.java:623) ~[oculus-mc1.20.1-1.8.0.jar%23159!/:?]
+	at net.irisshaders.iris.pipeline.PipelineManager.preparePipeline(PipelineManager.java:33) ~[oculus-mc1.20.1-1.8.0.jar%23159!/:?]
+	at net.minecraft.client.Minecraft.handler$zfm000$iris$resetPipeline(Minecraft.java:2964) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.Minecraft.m_91324_(Minecraft.java) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.Minecraft.m_91156_(Minecraft.java:2078) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.multiplayer.ClientPacketListener.m_5998_(ClientPacketListener.java:404) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.network.protocol.game.ClientboundLoginPacket.m_5797_(ClientboundLoginPacket.java:95) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.network.protocol.game.ClientboundLoginPacket.m_5797_(ClientboundLoginPacket.java:25) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.network.protocol.PacketUtils.m_263899_(PacketUtils.java:22) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.util.thread.BlockableEventLoop.m_6367_(BlockableEventLoop.java:156) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.util.thread.ReentrantBlockableEventLoop.m_6367_(ReentrantBlockableEventLoop.java:23) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.util.thread.BlockableEventLoop.m_7245_(BlockableEventLoop.java:130) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.util.thread.BlockableEventLoop.m_18699_(BlockableEventLoop.java:115) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.Minecraft.m_91383_(Minecraft.java:1106) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.Minecraft.m_91374_(Minecraft.java:718) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.main.Main.main(Main.java:218) ~[forge-1.20.1-47.4.0.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:111) ~[fmlloader-1.20.1-47.4.0.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:99) ~[fmlloader-1.20.1-47.4.0.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonClientLaunchHandler.lambda$makeService$0(CommonClientLaunchHandler.java:25) ~[fmlloader-1.20.1-47.4.0.jar:?]
+java.lang.RuntimeException: Unknown variable: endFlashIntensity
+	at net.irisshaders.iris.uniforms.custom.CustomUniforms.<init>(CustomUniforms.java:62) ~[oculus-mc1.20.1-1.8.0.jar%23159!/:?]
+	at net.irisshaders.iris.uniforms.custom.CustomUniforms$Builder.build(CustomUniforms.java:334) ~[oculus-mc1.20.1-1.8.0.jar%23159!/:?]
+	at net.irisshaders.iris.uniforms.custom.CustomUniforms$Builder.build(CustomUniforms.java:345) ~[oculus-mc1.20.1-1.8.0.jar%23159!/:?]
+	at net.irisshaders.iris.pipeline.IrisRenderingPipeline.<init>(IrisRenderingPipeline.java:263) ~[oculus-mc1.20.1-1.8.0.jar%23159!/:?]
+	at net.irisshaders.iris.Iris.createPipeline(Iris.java:623) ~[oculus-mc1.20.1-1.8.0.jar%23159!/:?]
+	at net.irisshaders.iris.pipeline.PipelineManager.preparePipeline(PipelineManager.java:33) ~[oculus-mc1.20.1-1.8.0.jar%23159!/:?]
+	at net.minecraft.client.Minecraft.handler$zfm000$iris$resetPipeline(Minecraft.java:2964) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.Minecraft.m_91324_(Minecraft.java) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.Minecraft.m_91156_(Minecraft.java:2078) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.multiplayer.ClientPacketListener.m_5998_(ClientPacketListener.java:404) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.network.protocol.game.ClientboundLoginPacket.m_5797_(ClientboundLoginPacket.java:95) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.network.protocol.game.ClientboundLoginPacket.m_5797_(ClientboundLoginPacket.java:25) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.network.protocol.PacketUtils.m_263899_(PacketUtils.java:22) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.util.thread.BlockableEventLoop.m_6367_(BlockableEventLoop.java:156) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.util.thread.ReentrantBlockableEventLoop.m_6367_(ReentrantBlockableEventLoop.java:23) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.util.thread.BlockableEventLoop.m_7245_(BlockableEventLoop.java:130) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.util.thread.BlockableEventLoop.m_18699_(BlockableEventLoop.java:115) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.Minecraft.m_91383_(Minecraft.java:1106) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.Minecraft.m_91374_(Minecraft.java:718) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.main.Main.main(Main.java:218) ~[forge-1.20.1-47.4.0.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:111) ~[fmlloader-1.20.1-47.4.0.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:99) ~[fmlloader-1.20.1-47.4.0.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonClientLaunchHandler.lambda$makeService$0(CommonClientLaunchHandler.java:25) ~[fmlloader-1.20.1-47.4.0.jar:?]
+[13:45:47] [Render thread/WARN]: Mod(s) [oculus] are modifying Embeddium class me.jellysquid.mods.sodium.client.render.chunk.ShaderChunkRenderer, which may cause instability.
+[13:45:47] [Render thread/WARN]: Error loading class: net/fabricmc/fabric/api/blockview/v2/FabricBlockView (java.lang.ClassNotFoundException: net.fabricmc.fabric.api.blockview.v2.FabricBlockView)
+[13:45:47] [Render thread/WARN]: Error loading class: net/fabricmc/fabric/api/rendering/data/v1/RenderAttachedBlockView (java.lang.ClassNotFoundException: net.fabricmc.fabric.api.rendering.data.v1.RenderAttachedBlockView)
+[13:45:48] [Render thread/WARN]: Mod(s) [oculus] are modifying Embeddium class me.jellysquid.mods.sodium.client.gl.shader.ShaderType, which may cause instability.
+[13:45:48] [Render thread/WARN]: Shader compilation log for iris:sodium-terrain-shadow.vsh: 0:449(15): warning: `lmCoord' used uninitialized
+[13:45:48] [Render thread/WARN]: Mod(s) [oculus] are modifying Embeddium class me.jellysquid.mods.sodium.client.gl.shader.GlProgram, which may cause instability.
+[13:45:48] [Render thread/WARN]: Shader compilation log for iris:sodium-terrain-gbuffer_solid.vsh: 0:457(15): warning: `lmCoord' used uninitialized
+[13:45:49] [Render thread/WARN]: Shader compilation log for iris:sodium-terrain-gbuffer_translucent.vsh: 0:458(15): warning: `lmCoord' used uninitialized
+[13:46:02] [Render thread/INFO]: [SkyShots] film: on tourne en 854x480, 182 moments, horloge true
+[13:46:02] [Render thread/INFO]: [SkyShots] film: moment voyage a 0.0 s, sans lui, ecran aucun, camera null 
+[13:46:06] [Render thread/INFO]: [System] [CHAT] [SkyTester : SkyTester s'est fait téléporter en 0.500000, 160.000000, 0.500000]
+[13:46:06] [Render thread/INFO]: [System] [CHAT] [SkyTester : Le temps a été fixé à 9000 ticks]
+[13:46:06] [Render thread/INFO]: [System] [CHAT] [SkyTester : La règle de jeu doMobSpawning est maintenant définie sur "false"]
+[13:46:16] [Server thread/INFO]: [SkyShots] film: rive BlockPos{x=155, y=66, z=200}, plaine BlockPos{x=-677, y=70, z=724}
+[13:46:32] [Render thread/INFO]: [SkyShots] film: moment la rive a 0.0 s, sans lui, ecran aucun, camera null 
+[13:46:46] [Render thread/INFO]: [SkyShots] film: moment ce soir a 0.0 s, sans lui, ecran aucun, camera null 
+[13:46:47] [Render thread/INFO]: [System] [CHAT] La Lune de Vesh se lève. La nuit ne lui résiste plus.
+[13:46:49] [Render thread/INFO]: [SkyShots] film: moment l'attendre a 0.0 s, sans lui, ecran aucun, camera null 
+[13:46:54] [Render thread/INFO]: [SkyShots] film: moment elle se leve a 0.0 s, sans lui, ecran aucun, camera null 
+[13:46:59] [Render thread/INFO]: [SkyShots] film: moment elle se leve a 0.0 s, sans lui, ecran aucun, camera null 
+[13:46:59] [Render thread/INFO]: [SkyShots] film: image en 1798379219867 ms, elle se leve 1
+[13:47:00] [Render thread/INFO]: [SkyShots] film: photo 1 : elle se leve, pack true, profondeur 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000, ciel 0.00 rage 0.00 oeil 0.00 sorts 0 quads 50, vesh force 0.83 vie 1.00 acte 0 ancres 0 eau 0 lumiere oui
+[13:47:00] [Render thread/INFO]: [SkyShots] film: moment elle se leve a 0.2 s, sans lui, ecran aucun, camera null 
+[13:47:02] [Render thread/INFO]: [SkyShots] film: moment elle monte, sans film a 0.2 s, sans lui, ecran aucun, camera null 
+[13:47:14] [Render thread/INFO]: [SkyShots] film: moment elle monte a 0.2 s, sans lui, ecran aucun, camera null 
+[13:47:21] [Render thread/INFO]: [SkyShots] film: moment elle monte encore, sans film a 0.2 s, sans lui, ecran aucun, camera null 
+[13:47:33] [Render thread/INFO]: [SkyShots] film: moment elle est la a 0.2 s, sans lui, ecran aucun, camera null 
+[13:47:34] [Render thread/INFO]: [SkyShots] film: moment elle est la a 0.2 s, sans lui, ecran aucun, camera null 
+[13:47:34] [Render thread/INFO]: [SkyShots] film: image en 33965 ms, elle est la 1
+[13:47:37] [Render thread/INFO]: [SkyShots] film: photo 2 : elle est la, pack true, profondeur 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000, ciel 0.00 rage 0.00 oeil 0.00 sorts 0 quads 51, vesh force 1.00 vie 1.00 acte 0 ancres 0 eau 269 lumiere oui
+[13:47:37] [Render thread/INFO]: [SkyShots] film: moment elle est la a 0.4 s, sans lui, ecran aucun, camera null 
+[13:47:41] [Render thread/INFO]: [SkyShots] film: moment elle est la a 0.4 s, sans lui, ecran aucun, camera null 
+[13:47:41] [Render thread/INFO]: [SkyShots] film: image en 4730 ms, elle est la 1
+[13:47:42] [Render thread/INFO]: [SkyShots] film: photo 3 : elle est la, pack true, profondeur 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000, ciel 0.00 rage 0.00 oeil 0.00 sorts 0 quads 53, vesh force 1.00 vie 1.00 acte 0 ancres 0 eau 269 lumiere oui
+[13:47:42] [Render thread/INFO]: [SkyShots] film: moment elle est la a 0.6 s, sans lui, ecran aucun, camera null 
+[13:47:43] [Render thread/INFO]: [SkyShots] film: moment la terre a 0.6 s, sans lui, ecran aucun, camera null 
+[13:47:44] [Render thread/INFO]: [SkyShots] film: moment la terre a 0.6 s, sans lui, ecran aucun, camera null 
+[13:47:45] [Render thread/INFO]: [SkyShots] film: photo 4 : la terre, pack true, profondeur 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000, ciel 0.00 rage 0.00 oeil 0.00 sorts 0 quads 49, vesh force 1.00 vie 1.00 acte 0 ancres 0 eau 269 lumiere oui
+[13:47:45] [Render thread/INFO]: [SkyShots] film: moment la terre a 0.8 s, sans lui, ecran aucun, camera null 
+[13:47:47] [Render thread/INFO]: [SkyShots] film: moment la terre a 0.8 s, sans lui, ecran aucun, camera null 
+[13:47:47] [Render thread/INFO]: [SkyShots] film: photo 5 : la terre, pack true, profondeur 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000, ciel 0.00 rage 0.00 oeil 0.00 sorts 0 quads 44, vesh force 1.00 vie 1.00 acte 0 ancres 0 eau 269 lumiere oui
+[13:47:47] [Render thread/INFO]: [SkyShots] film: moment la terre a 1.0 s, sans lui, ecran aucun, camera null 
+[13:47:49] [Render thread/INFO]: [SkyShots] film: moment la plaine a 1.0 s, sans lui, ecran aucun, camera null 
+[13:48:03] [Render thread/INFO]: [SkyShots] film: moment le siege, avant a 1.0 s, sans lui, ecran aucun, camera null 
+[13:48:05] [Render thread/INFO]: [SkyShots] film: moment le siege a 1.0 s, sans lui, ecran aucun, camera null 
+[13:48:05] [Render thread/INFO]: [System] [CHAT] Trois ancres tombent autour de toi. Abats la garde de chacune, puis brise-la.
+[13:48:06] [Server thread/INFO]: [SkyShots] film: siege : acte 1, ancres 0/3, siens 0, vagues 0, bras -
+[13:48:08] [Server thread/INFO]: [SkyShots] film: siege : acte 1, ancres 0/3, siens 0, vagues 0, bras -
+[13:48:10] [Render thread/INFO]: [SkyShots] film: moment on attend l'ancre a 1.0 s, sans lui, ecran aucun, camera null 
+[13:48:10] [Render thread/INFO]: [SkyShots] film: moment une ancre tombe a 1.0 s, sans lui, ecran aucun, camera null 
+[13:48:11] [Render thread/INFO]: [SkyShots] film: moment une ancre tombe a 1.0 s, sans lui, ecran aucun, camera null 
+[13:48:11] [Server thread/INFO]: [SkyShots] film: siege : acte 1, ancres 0/3, siens 0, vagues 0, bras -
+[13:48:12] [Render thread/INFO]: [SkyShots] film: image en 24544 ms, une ancre tombe 1
+[13:48:13] [Render thread/INFO]: [SkyShots] film: photo 6 : une ancre tombe, pack true, profondeur 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000, ciel 0.00 rage 0.00 oeil 0.00 sorts 1 quads 140, vesh force 1.00 vie 1.00 acte 1 ancres 0 eau 273 lumiere oui
+[13:48:13] [Render thread/INFO]: [SkyShots] film: moment une ancre tombe a 1.3 s, sans lui, ecran aucun, camera null 
+[13:48:13] [Render thread/INFO]: [SkyShots] film: moment une ancre tombe a 1.3 s, sans lui, ecran aucun, camera null 
+[13:48:16] [Render thread/INFO]: [SkyShots] film: photo 7 : une ancre tombe, pack true, profondeur 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000, ciel 0.00 rage 0.00 oeil 0.00 sorts 8 quads 572, vesh force 1.00 vie 1.00 acte 1 ancres 0 eau 58 lumiere oui
+[13:48:16] [Render thread/INFO]: [SkyShots] film: moment une ancre tombe a 1.5 s, sans lui, ecran aucun, camera null 
+[13:48:16] [Server thread/INFO]: [SkyShots] film: siege : acte 1, ancres 0/3, siens 9, vagues 0, bras -
+[13:48:16] [Server thread/INFO]: [SkyShots] film: 1.46 coup de 2.9 sur 20.0, de drake_de_vesh
+[13:48:16] [Render thread/INFO]: [SkyShots] film: moment une ancre tombe a 1.5 s, sans lui, ecran aucun, camera null 
+[13:48:19] [Render thread/INFO]: [SkyShots] film: photo 8 : une ancre tombe, pack true, profondeur 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000, ciel 0.00 rage 0.00 oeil 0.00 sorts 2 quads 630, vesh force 1.00 vie 1.00 acte 1 ancres 0 eau 237 lumiere oui
+[13:48:19] [Render thread/INFO]: [SkyShots] film: moment une ancre tombe a 1.7 s, sans lui, ecran aucun, camera null 
+[13:48:19] [Server thread/INFO]: [SkyShots] film: 1.67 coup de 0.0 sur 20.0, de inFire
+[13:48:19] [Server thread/INFO]: [SkyShots] film: 1.67 coup de 3.6 sur 20.0, de drake_de_vesh
+[13:48:19] [Server thread/INFO]: [SkyShots] film: 1.67 coup de 0.0 sur 20.0, de inFire
+[13:48:19] [Render thread/INFO]: [SkyShots] film: moment vers une ancre a 1.7 s, sans lui, ecran aucun, camera null 
+[13:48:19] [Server thread/INFO]: [SkyShots] film: ancres : [(-729.5, 66.0, 696.5), (-649.5, 63.0, 679.5)]
+[13:48:19] [Server thread/INFO]: [SkyShots] film: siege : acte 1, ancres 0/3, siens 15, vagues 0, bras -
+[13:48:20] [Server thread/INFO]: [SkyShots] film: 1.67 coup de 0.3 sur 20.0, de aiguilleur_de_sang
+[13:48:20] [Server thread/INFO]: [SkyShots] film: 1.67 coup de 0.3 sur 20.0, de aiguilleur_de_sang
+[13:48:21] [Render thread/INFO]: [SkyShots] film: moment sa garde a 1.7 s, sans lui, ecran aucun, camera null 
+[13:48:21] [Server thread/INFO]: [SkyShots] film: 1.67 coup de 0.9 sur 20.0, de drake_de_vesh
+[13:48:22] [Server thread/INFO]: [SkyShots] film: siege : acte 1, ancres 0/3, siens 21, vagues 0, bras -
+[13:48:23] [Server thread/INFO]: [SkyShots] film: 1.67 coup de 1.5 sur 20.0, de drake_de_vesh
+[13:48:24] [Server thread/INFO]: [SkyShots] film: siege : acte 1, ancres 0/3, siens 21, vagues 0, bras -
+[13:48:24] [Server thread/INFO]: [SkyShots] film: 1.67 coup de 1.9 sur 20.0, de briseur_ecarlate
+[13:48:24] [Render thread/INFO]: [SkyShots] film: moment sa garde a 1.7 s, sans lui, ecran aucun, camera null 
+[13:48:26] [Render thread/INFO]: [SkyShots] film: image en 7064 ms, sa garde 1
+[13:48:27] [Render thread/INFO]: [SkyShots] film: photo 9 : sa garde, pack true, profondeur 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000, ciel 0.00 rage 0.00 oeil 0.00 sorts 0 quads 552, vesh force 1.00 vie 1.00 acte 1 ancres 0 eau 297 lumiere oui
+[13:48:27] [Render thread/INFO]: [SkyShots] film: moment sa garde a 1.9 s, sans lui, ecran aucun, camera null 
+[13:48:27] [Server thread/INFO]: [SkyShots] film: 1.88 coup de 1.5 sur 20.0, de drake_de_vesh
+[13:48:27] [Server thread/INFO]: [SkyShots] film: 1.88 coup de 1.5 sur 20.0, de drake_de_vesh
+[13:48:27] [Server thread/INFO]: [SkyShots] film: siege : acte 1, ancres 0/3, siens 21, vagues 0, bras -
+[13:48:27] [Server thread/INFO]: [SkyShots] film: 1.88 coup de 1.5 sur 20.0, de drake_de_vesh
+[13:48:27] [Server thread/INFO]: [SkyShots] film: 1.88 coup de 0.3 sur 20.0, de drake_de_vesh
+[13:48:28] [Server thread/INFO]: [SkyShots] film: siege : acte 1, ancres 0/3, siens 21, vagues 0, bras -
+[13:48:29] [Server thread/INFO]: [SkyShots] film: 1.88 coup de 1.5 sur 20.0, de drake_de_vesh
+[13:48:30] [Render thread/INFO]: [SkyShots] film: moment un mur devant le Titan a 1.9 s, sans lui, ecran aucun, camera null 
+[13:48:30] [Server thread/INFO]: [SkyShots] film: titan : KorvathTitan['Titan de Korvath'/1040, l='ServerLevel[skyshots_plain]', x=-639.98, y=66.00, z=679.43]
+[13:48:31] [Server thread/INFO]: [SkyShots] film: siege : acte 1, ancres 0/3, siens 21, vagues 0, bras -
+[13:48:32] [Server thread/INFO]: [SkyShots] film: mur : il reste 33/45 blocs
+[13:48:33] [Server thread/INFO]: [SkyShots] film: siege : acte 1, ancres 0/3, siens 21, vagues 0, bras -
+[13:48:34] [Server thread/INFO]: [SkyShots] film: 1.88 coup de 0.4 sur 20.0, de titan_de_korvath
+[13:48:35] [Server thread/INFO]: [SkyShots] film: siege : acte 1, ancres 0/3, siens 21, vagues 0, bras -
+[13:48:35] [Server thread/INFO]: [SkyShots] film: mur : il reste 33/45 blocs
+[13:48:37] [Server thread/INFO]: [SkyShots] film: siege : acte 1, ancres 0/3, siens 21, vagues 0, bras -
+[13:48:37] [Server thread/INFO]: [SkyShots] film: 1.88 coup de 2.3 sur 20.0, de titan_de_korvath
+[13:48:38] [Server thread/INFO]: [SkyShots] film: mur : il reste 33/45 blocs
+[13:48:39] [Server thread/INFO]: [SkyShots] film: siege : acte 1, ancres 0/3, siens 21, vagues 0, bras -
+[13:48:40] [Server thread/INFO]: [SkyShots] film: 1.88 coup de 2.0 sur 20.0, de titan_de_korvath
+[13:48:41] [Server thread/INFO]: [SkyShots] film: siege : acte 1, ancres 0/3, siens 25, vagues 4, bras -
+[13:48:41] [Server thread/INFO]: [SkyShots] film: mur : il reste 33/45 blocs
+[13:48:43] [Render thread/INFO]: [SkyShots] film: moment la garde tombee, avant a 1.9 s, sans lui, ecran aucun, camera null 
+[13:48:43] [Server thread/INFO]: [SkyShots] film: 1.88 coup de 0.4 sur 20.0, de titan_de_korvath
+[13:48:44] [Server thread/INFO]: [SkyShots] film: siege : acte 1, ancres 0/3, siens 7, vagues 4, bras -
+[13:48:44] [Render thread/INFO]: [SkyShots] film: moment on la frappe a 1.9 s, sans lui, ecran aucun, camera null 
+[13:48:45] [Server thread/INFO]: [SkyShots] film: siege : acte 1, ancres 0/3, siens 7, vagues 4, bras -
+[13:48:47] [Server thread/INFO]: [SkyShots] film: siege : acte 1, ancres 0/3, siens 7, vagues 4, bras -
+[13:48:48] [Render thread/INFO]: [SkyShots] film: moment elle cede a 1.9 s, sans lui, ecran aucun, camera null 
+[13:48:48] [Render thread/INFO]: [System] [CHAT] Une ancre cède. 1 sur 3.
+[13:48:49] [Server thread/INFO]: [SkyShots] film: siege : acte 1, ancres 1/3, siens 7, vagues 4, bras -
+[13:48:51] [Server thread/INFO]: [SkyShots] film: siege : acte 1, ancres 1/3, siens 7, vagues 4, bras -
+[13:48:53] [Render thread/INFO]: [SkyShots] film: moment le poing, avant a 1.9 s, sans lui, ecran aucun, camera null 
+[13:48:54] [Server thread/INFO]: [SkyShots] film: siege : acte 1, ancres 1/3, siens 7, vagues 0, bras -
+[13:48:55] [Render thread/INFO]: [SkyShots] film: moment le poing a 1.9 s, sans lui, ecran aucun, camera null 
+[13:48:56] [Server thread/INFO]: [SkyShots] film: siege : acte 1, ancres 1/3, siens 7, vagues 0, bras -
+[13:48:56] [Render thread/INFO]: [SkyShots] film: moment le poing a 1.9 s, sans lui, ecran aucun, camera null 
+[13:48:56] [Render thread/INFO]: [SkyShots] film: image en 29380 ms, le poing 1
+[13:48:57] [Render thread/INFO]: Behemoth Moon: creature model khar_zuul_ii read (217 nodes, 216 meshes, 30 clips)
+[13:48:57] [Render thread/INFO]: [SkyShots] film: photo 10 : le poing, pack true, profondeur 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000, ciel 0.00 rage 0.00 oeil 0.00 sorts 1 quads 407, vesh force 1.00 vie 0.74 acte 1 ancres 1 eau 364 lumiere oui
+[13:48:57] [Render thread/INFO]: [SkyShots] film: moment le poing a 2.1 s, sans lui, ecran aucun, camera null 
+[13:48:57] [Render thread/INFO]: [SkyShots] film: moment le poing a 2.1 s, sans lui, ecran aucun, camera null 
+[13:48:58] [Render thread/INFO]: [SkyShots] film: photo 11 : le poing, pack true, profondeur 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000, ciel 0.00 rage 0.00 oeil 0.00 sorts 2 quads 632, vesh force 1.00 vie 0.74 acte 1 ancres 1 eau 375 lumiere oui
+[13:48:58] [Render thread/INFO]: [SkyShots] film: moment le poing a 2.3 s, sans lui, ecran aucun, camera null 
+[13:48:58] [Render thread/INFO]: [SkyShots] film: moment le poing a 2.3 s, sans lui, ecran aucun, camera null 
+[13:48:58] [Server thread/INFO]: [SkyShots] film: siege : acte 1, ancres 1/3, siens 7, vagues 0, bras -
+[13:48:59] [Render thread/INFO]: [SkyShots] film: photo 12 : le poing, pack true, profondeur 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000, ciel 0.00 rage 0.00 oeil 0.00 sorts 1 quads 474, vesh force 1.00 vie 0.74 acte 1 ancres 1 eau 308 lumiere oui
+[13:48:59] [Render thread/INFO]: [SkyShots] film: moment le poing a 2.5 s, sans lui, ecran aucun, camera null 
+[13:49:00] [Server thread/INFO]: [SkyShots] film: siege : acte 1, ancres 1/3, siens 7, vagues 0, bras -
+[13:49:00] [Render thread/INFO]: [SkyShots] film: moment les autres a 2.5 s, sans lui, ecran aucun, camera null 
+[13:49:00] [Render thread/INFO]: [System] [CHAT] Une ancre cède. 2 sur 3.
+[13:49:01] [Server thread/INFO]: [SkyShots] film: siege : acte 1, ancres 2/3, siens 7, vagues 0, bras -
+[13:49:03] [Server thread/INFO]: [SkyShots] film: siege : acte 1, ancres 2/3, siens 7, vagues 0, bras -
+[13:49:03] [Render thread/INFO]: [System] [CHAT] La troisième ancre cède. La lune se défend : quelqu'un descend.
+[13:49:05] [Server thread/INFO]: [SkyShots] film: siege : acte 2, ancres 3/3, siens 7, vagues 0, bras ysmera
+[13:49:06] [Render thread/INFO]: [SkyShots] film: moment avant le bras a 2.5 s, sans lui, ecran aucun, camera null 
+[13:49:07] [Server thread/INFO]: [SkyShots] film: siege : acte 2, ancres 3/3, siens 7, vagues 0, bras ysmera
+[13:49:08] [Render thread/INFO]: [SkyShots] film: moment le bras droit a 2.5 s, sans lui, ecran aucun, camera null 
+[13:49:09] [Server thread/INFO]: [SkyShots] film: siege : acte 2, ancres 3/3, siens 7, vagues 0, bras ysmera
+[13:49:11] [Server thread/INFO]: [SkyShots] film: siege : acte 2, ancres 3/3, siens 7, vagues 0, bras ysmera
+[13:49:13] [Server thread/INFO]: [SkyShots] film: siege : acte 2, ancres 3/3, siens 7, vagues 0, bras ysmera
+[13:49:14] [Render thread/INFO]: [System] [CHAT]  Ysmera  Un fil de plus. Voyons ce que vaut ton sang.
+[13:49:14] [Render thread/INFO]: [System] [CHAT]  Ysmera  Levez-vous. Vous me devez encore une bataille.
+[13:49:15] [Server thread/INFO]: [SkyShots] film: 2.50 coup de 0.1 sur 20.0, de graveur_des_sceaux
+[13:49:15] [Server thread/INFO]: [SkyShots] film: siege : acte 2, ancres 3/3, siens 10, vagues 0, bras ysmera la
+[13:49:15] [Server thread/INFO]: [SkyShots] film: 2.50 coup de 0.1 sur 20.0, de aiguilleur_de_sang
+[13:49:16] [Render thread/INFO]: [SkyShots] film: moment le bras droit a 2.5 s, sans lui, ecran aucun, camera null 
+[13:49:17] [Render thread/INFO]: [SkyShots] film: image en 18564 ms, le bras droit 1
+[13:49:18] [Render thread/INFO]: [SkyShots] film: photo 13 : le bras droit, pack true, profondeur 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000, ciel 0.00 rage 0.00 oeil 0.00 sorts 0 quads 59, vesh force 1.00 vie 0.24 acte 2 ancres 3 eau 347 lumiere oui
+[13:49:18] [Render thread/INFO]: [SkyShots] film: moment le bras droit a 2.7 s, sans lui, ecran aucun, camera null 
+[13:49:18] [Render thread/INFO]: [System] [CHAT]  Ysmera  Graveur, Aiguilleur : à vos places. Je dirige.
+[13:49:18] [Server thread/INFO]: [SkyShots] film: siege : acte 2, ancres 3/3, siens 13, vagues 0, bras ysmera la
+[13:49:19] [Render thread/INFO]: [System] [CHAT]  Ysmera  Ne bouge plus. Je couds.
+[13:49:19] [Render thread/INFO]: [SkyShots] film: moment le bras droit a 2.7 s, sans lui, ecran aucun, camera null 
+[13:49:20] [Render thread/INFO]: [SkyShots] film: photo 14 : le bras droit, pack true, profondeur 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000, ciel 0.00 rage 0.00 oeil 0.00 sorts 0 quads 56, vesh force 1.00 vie 0.24 acte 2 ancres 3 eau 347 lumiere oui
+[13:49:20] [Render thread/INFO]: [SkyShots] film: moment le bras droit a 2.9 s, sans lui, ecran aucun, camera null 
+[13:49:20] [Server thread/INFO]: [SkyShots] film: siege : acte 2, ancres 3/3, siens 13, vagues 0, bras ysmera la
+[13:49:20] [Server thread/INFO]: [SkyShots] film: 2.92 coup de 0.6 sur 20.0, de spectre_infernal
+[13:49:20] [Render thread/INFO]: [SkyShots] film: moment contre lui a 2.9 s, sans lui, ecran aucun, camera null 
+[13:49:21] [Server thread/INFO]: [SkyShots] film: 2.92 coup de 0.6 sur 20.0, de spectre_infernal
+[13:49:21] [Server thread/INFO]: [SkyShots] film: 2.92 coup de 0.6 sur 20.0, de spectre_infernal
+[13:49:21] [Server thread/INFO]: [SkyShots] film: siege : acte 2, ancres 3/3, siens 13, vagues 0, bras ysmera la
+[13:49:22] [Render thread/INFO]: [SkyShots] film: moment contre lui a 2.9 s, sans lui, ecran aucun, camera null 
+[13:49:23] [Render thread/INFO]: [SkyShots] film: photo 15 : contre lui, pack true, profondeur 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000, ciel 0.00 rage 0.00 oeil 0.00 sorts 0 quads 58, vesh force 1.00 vie 0.24 acte 2 ancres 3 eau 347 lumiere oui
+[13:49:23] [Render thread/INFO]: [SkyShots] film: moment contre lui a 3.1 s, sans lui, ecran aucun, camera null 
+[13:49:23] [Render thread/INFO]: [System] [CHAT]  Ysmera  Regarde-le bien, ce soleil. Il est rouge pour toi.
+[13:49:23] [Server thread/INFO]: [SkyShots] film: 3.13 coup de 0.6 sur 20.0, de graveur_des_sceaux
+[13:49:23] [Server thread/INFO]: [SkyShots] film: siege : acte 2, ancres 3/3, siens 13, vagues 0, bras ysmera la
+[13:49:23] [Server thread/INFO]: [SkyShots] film: 3.13 coup de 0.6 sur 20.0, de spectre_infernal
+[13:49:24] [Server thread/INFO]: [SkyShots] film: 3.13 coup de 3.1 sur 20.0, de ysmera
+[13:49:24] [Server thread/INFO]: [SkyShots] film: 3.13 coup de 3.1 sur 20.0, de ysmera
+[13:49:25] [Server thread/INFO]: [SkyShots] film: 3.13 coup de 3.1 sur 20.0, de ysmera
+[13:49:25] [Render thread/INFO]: [SkyShots] film: moment contre lui a 3.1 s, sans lui, ecran aucun, camera null 
+[13:49:25] [Server thread/INFO]: [SkyShots] film: 3.21 coup de 3.1 sur 20.0, de ysmera
+[13:49:26] [Render thread/INFO]: [SkyShots] film: photo 16 : contre lui, pack true, profondeur 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000, ciel 0.00 rage 0.00 oeil 0.00 sorts 0 quads 57, vesh force 1.00 vie 0.24 acte 2 ancres 3 eau 347 lumiere oui
+[13:49:26] [Render thread/INFO]: [SkyShots] film: moment contre lui a 3.3 s, sans lui, ecran aucun, camera null 
+[13:49:26] [Server thread/INFO]: [SkyShots] film: siege : acte 2, ancres 3/3, siens 13, vagues 0, bras ysmera la
+[13:49:26] [Server thread/INFO]: [SkyShots] film: 3.33 coup de 3.1 sur 20.0, de ysmera
+[13:49:26] [Server thread/INFO]: [SkyShots] film: 3.33 coup de 3.1 sur 20.0, de ysmera
+[13:49:27] [Server thread/INFO]: [SkyShots] film: 3.33 coup de 0.6 sur 20.0, de spectre_infernal
+[13:49:27] [Render thread/INFO]: [SkyShots] film: moment il tombe a 3.3 s, sans lui, ecran aucun, camera null 
+[13:49:28] [Render thread/INFO]: [System] [CHAT]  Ysmera  Le fil… s'arrête là.
+[13:49:28] [Server thread/INFO]: [SkyShots] film: siege : acte 3, ancres 3/3, siens 0, vagues 0, bras ysmera la
+[13:49:29] [Render thread/INFO]: [SkyShots] film: moment la lune se brise a 3.3 s, sans lui, ecran aucun, camera null 
+[13:49:30] [Render thread/INFO]: [System] [CHAT]  Ysmera  Il finira… l'ouvrage… sans moi.
+[13:49:32] [Render thread/INFO]: [SkyShots] film: moment la lune se brise a 3.3 s, sans lui, ecran aucun, camera null 
+[13:49:32] [Render thread/INFO]: [SkyShots] film: image en 6186 ms, la lune se brise 1
+[13:49:33] [Render thread/INFO]: [SkyShots] film: photo 17 : la lune se brise, pack true, profondeur 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000, ciel 0.00 rage 0.00 oeil 0.00 sorts 0 quads 73, vesh force 1.00 vie 0.00 acte 3 ancres 3 eau 347 lumiere oui
+[13:49:33] [Render thread/INFO]: [SkyShots] film: moment la lune se brise a 3.5 s, sans lui, ecran aucun, camera null 
+[13:49:35] [Render thread/INFO]: [SkyShots] film: moment la lune se brise a 3.5 s, sans lui, ecran aucun, camera null 
+[13:49:35] [Render thread/INFO]: [SkyShots] film: photo 18 : la lune se brise, pack true, profondeur 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000, ciel 0.00 rage 0.00 oeil 0.00 sorts 1 quads 74, vesh force 1.00 vie 0.00 acte 3 ancres 3 eau 347 lumiere oui
+[13:49:35] [Render thread/INFO]: [SkyShots] film: moment la lune se brise a 3.8 s, sans lui, ecran aucun, camera null 
+[13:49:37] [Render thread/INFO]: [System] [CHAT] Le cœur de la lune est tombé près de toi. Ouvre-le : chacun a sa part.
+[13:49:42] [Render thread/INFO]: [SkyShots] film: moment la lune se brise a 3.8 s, sans lui, ecran aucun, camera null 
+[13:49:42] [Render thread/INFO]: [SkyShots] film: image en 6966 ms, la lune se brise 1
+[13:49:43] [Render thread/INFO]: [SkyShots] film: photo 19 : la lune se brise, pack true, profondeur 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000, ciel 0.00 rage 0.00 oeil 0.00 sorts 0 quads 151, vesh force 1.00 vie 0.00 acte 3 ancres 3 eau 347 lumiere oui
+[13:49:43] [Render thread/INFO]: [SkyShots] film: moment la lune se brise a 4.0 s, sans lui, ecran aucun, camera null 
+[13:49:43] [Render thread/INFO]: [SkyShots] film: moment vers le coeur a 4.0 s, sans lui, ecran aucun, camera null 
+[13:49:45] [Render thread/INFO]: [SkyShots] film: moment le coeur a 4.0 s, sans lui, ecran aucun, camera null 
+[13:49:46] [Render thread/INFO]: [SkyShots] film: moment le coeur a 4.0 s, sans lui, ecran aucun, camera null 
+[13:49:47] [Render thread/INFO]: [SkyShots] film: photo 20 : le coeur, pack true, profondeur 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000, ciel 0.00 rage 0.00 oeil 0.00 sorts 0 quads 153, vesh force 1.00 vie 0.00 acte 3 ancres 3 eau 347 lumiere oui
+[13:49:47] [Render thread/INFO]: [SkyShots] film: moment le coeur a 4.2 s, sans lui, ecran aucun, camera null 
+[13:49:48] [Render thread/INFO]: [SkyShots] film: moment on l'ouvre a 4.2 s, sans lui, ecran aucun, camera null 
+[13:49:48] [Server thread/INFO]: [SkyShots] film: dans le sac : 1 netherite_sword
+[13:49:48] [Server thread/INFO]: [SkyShots] film: dans le sac : 1 bow
+[13:49:48] [Server thread/INFO]: [SkyShots] film: dans le sac : 64 cobblestone
+[13:49:48] [Server thread/INFO]: [SkyShots] film: dans le sac : 1 dirt
+[13:49:48] [Server thread/INFO]: [SkyShots] film: dans le sac : 1 coeur_de_vesh
+[13:49:48] [Server thread/INFO]: [SkyShots] film: dans le sac : 3 braise_de_vesh
+[13:49:48] [Server thread/INFO]: [SkyShots] film: dans le sac : 64 arrow
+[13:49:48] [Server thread/INFO]: [SkyShots] film: dans le sac : 1 netherite_boots
+[13:49:48] [Server thread/INFO]: [SkyShots] film: dans le sac : 1 netherite_leggings
+[13:49:48] [Server thread/INFO]: [SkyShots] film: dans le sac : 1 netherite_chestplate
+[13:49:48] [Server thread/INFO]: [SkyShots] film: dans le sac : 1 netherite_helmet
+[13:49:48] [Render thread/INFO]: [System] [CHAT] Vous l'avez vaincue… pour cette fois. Le jour se lève.
+[13:49:51] [Render thread/INFO]: [SkyShots] film: moment la Main, avant a 4.2 s, sans lui, ecran aucun, camera null 
+[13:49:51] [Server thread/INFO]: [SkyShots] film: cible en -666.1101033374142 730.504169163239, note 0.0
+[13:49:51] [Server thread/INFO]: [SkyShots] film: soldat pose : true en (-667.3101033374143, 64.0, 728.104169163239)
+[13:49:51] [Server thread/INFO]: [SkyShots] film: soldat pose : true en (-664.9101033374143, 64.0, 729.704169163239)
+[13:49:51] [Server thread/INFO]: [SkyShots] film: soldat pose : true en (-667.3101033374143, 64.0, 731.3041691632391)
+[13:49:51] [Server thread/INFO]: [SkyShots] film: soldat pose : true en (-664.9101033374143, 64.0, 732.904169163239)
+[13:49:52] [Render thread/INFO]: [System] [CHAT] La Lune de Vesh s'en va.
+[13:49:52] [Render thread/INFO]: [System] [CHAT] ☀ Un Jour de Gloire se lève sur ceux qui ont brisé la Lune de Vesh !
+[13:49:52] [Render thread/INFO]: [System] [CHAT] SkyTester a atteint l'objectif [Réparé par la Lune]
+[13:49:52] [Render thread/INFO]: [System] [CHAT] ☾ La Lune répare votre armure : +100% de durabilité sur 4 pièce(s).
+[13:49:52] [Render thread/INFO]: [System] [CHAT] ☾ Quelque chose tombe du ciel... droit sur vous.
+[13:49:53] [Render thread/INFO]: [SkyShots] film: moment la Main a 4.2 s, sans lui, ecran aucun, camera null 
+[13:49:54] [Render thread/INFO]: [SkyShots] film: la Main : PASS, regard 2.0 -90.0
+[13:49:54] [Server thread/INFO]: [SkyShots] film: soldats : [legionnaire_de_ligne 70, legionnaire_de_ligne 70, legionnaire_de_ligne 70, legionnaire_de_ligne 70], poings 0, regard 2.0 -90.0
+[13:49:55] [Render thread/INFO]: [System] [CHAT] [Super Kaelun Merchant] SkyTester, on a vu Vesh se briser depuis nos îles. Mon peuple te doit plus qu'une nuit. Viens, j'ai apporté ce que nous avons de meilleur.
+[13:49:55] [Render thread/INFO]: [System] [CHAT] (Parle-lui : il a un cadeau pour toi, et des marchandises venues de la lune.)
+[13:49:55] [Render thread/INFO]: [SkyShots] film: moment la Main a 4.2 s, sans lui, ecran aucun, camera null 
+[13:49:55] [Render thread/INFO]: [SkyShots] film: image en 8422 ms, la Main 1
+[13:49:59] [Render thread/INFO]: [SkyShots] film: photo 21 : la Main, pack true, profondeur 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000, ciel 0.00 rage 0.00 oeil 0.00 sorts 0 quads 150, vesh force 0.74 vie 0.00 acte 0 ancres 0 eau 348 lumiere oui
+[13:49:59] [Render thread/INFO]: [SkyShots] film: moment la Main a 4.4 s, sans lui, ecran aucun, camera null 
+[13:49:59] [Render thread/INFO]: [SkyShots] film: moment la Main a 4.4 s, sans lui, ecran aucun, camera null 
+[13:50:00] [Render thread/INFO]: [SkyShots] film: photo 22 : la Main, pack true, profondeur 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000, ciel 0.00 rage 0.00 oeil 0.00 sorts 0 quads 147, vesh force 0.68 vie 0.00 acte 0 ancres 0 eau 348 lumiere oui
+[13:50:00] [Render thread/INFO]: [SkyShots] film: moment la Main a 4.6 s, sans lui, ecran aucun, camera null 
+[13:50:01] [Server thread/INFO]: [SkyShots] film: soldats : [legionnaire_de_ligne 70, legionnaire_de_ligne 70, legionnaire_de_ligne 70, legionnaire_de_ligne 70], poings 0, regard 21.248898 -67.43543
+[13:50:02] [Render thread/INFO]: [SkyShots] film: moment l'almanach, avant a 4.6 s, sans lui, ecran aucun, camera null 
+[13:50:04] [Render thread/INFO]: [SkyShots] film: moment l'almanach a 4.6 s, sans lui, ecran AlmanacScreen, camera null 
+[13:50:11] [Render thread/INFO]: [SkyShots] film: moment on le ferme a 4.6 s, sans lui, ecran AlmanacScreen, camera null 
+[13:50:11] [Render thread/INFO]: [SkyShots] film: moment fin a 4.6 s, sans lui, ecran aucun, camera null 
+[13:50:11] [Server thread/INFO]: [SkyShots] film: coeurs, avant 20.0
+[13:50:12] [Render thread/INFO]: [SkyShots] film: moment les rangs a 4.6 s, sans lui, ecran aucun, camera null 
+[13:50:12] [Server thread/INFO]: [SkyShots] film: enclume 1 : rang 1, 10 niveaux, 1 braises ; SELENITE rang 1 pour 5 niveaux et 1 braises; ARGENT rang 1 pour 10 niveaux et 1 braises; SANGUINITE rang 1 pour 10 niveaux et 1 braises; HELIORITE rang 1 pour 3 niveaux et 1 braises;
+[13:50:12] [Server thread/INFO]: [SkyShots] film: enclume 2 : rang 2, 20 niveaux, 2 braises ; SELENITE rang 2 pour 10 niveaux et 2 braises; ARGENT rang 2 pour 20 niveaux et 2 braises; SANGUINITE rang 2 pour 20 niveaux et 2 braises; HELIORITE rang 2 pour 5 niveaux et 2 braises;
+[13:50:12] [Server thread/INFO]: [SkyShots] film: enclume 3 : rang 3, 30 niveaux, 3 braises ; SELENITE rang 3 pour 15 niveaux et 3 braises; ARGENT rang 3 pour 30 niveaux et 3 braises; SANGUINITE rang 3 pour 30 niveaux et 3 braises; HELIORITE rang 3 pour 8 niveaux et 3 braises;
+[13:50:12] [Server thread/INFO]: [SkyShots] film: enclume 4 : rang 0, 0 niveaux, 0 braises ; SELENITE rang 0 pour 0 niveaux et 0 braises; ARGENT rang 0 pour 0 niveaux et 0 braises; SANGUINITE rang 0 pour 0 niveaux et 0 braises; HELIORITE rang 0 pour 0 niveaux et 0 braises;
+[13:50:12] [Server thread/INFO]: [SkyShots] film: une epee ordinaire : false
+[13:50:12] [Server thread/INFO]: [SkyShots] film: coup de 100, epee sans rang : 98.400024
+[13:50:12] [Server thread/INFO]: [SkyShots] film: coup de 100, epee de rang III : 133.82397
+[13:50:12] [Server thread/INFO]: [SkyShots] film: coup de 100, tenue sans rang : 98.400024
+[13:50:12] [Server thread/INFO]: [SkyShots] film: coup de 100, tenue de rang III : 80.68799
+[13:50:13] [Render thread/INFO]: [SkyShots] film: moment fin des fins a 4.6 s, sans lui, ecran aucun, camera null 
+[13:50:13] [Server thread/INFO]: [SkyShots] film: coeurs, apres 36.0
+[13:50:14] [Render thread/INFO]: [SkyShots] film: moment voyage a 4.6 s, sans lui, ecran aucun, camera null 
+[13:50:28] [Render thread/INFO]: [SkyShots] film: moment arene a 4.6 s, sans lui, ecran aucun, camera null 
+[13:50:37] [Render thread/INFO]: [SkyShots] film: moment equipement a 4.6 s, khar_zuul.trone_dort 100 %, ecran aucun, camera null 
+[13:50:40] [Render thread/INFO]: [SkyShots] film: moment approche a 4.6 s, khar_zuul.trone_dort 100 %, ecran aucun, camera null 
+[13:50:41] [Render thread/INFO]: [SkyShots] film: moment approche a 4.6 s, khar_zuul.trone_dort 100 %, ecran aucun, camera null 
+[13:50:41] [Render thread/INFO]: [SkyShots] film: image en 41238 ms, approche 1
+[13:50:42] [Render thread/INFO]: [SkyShots] film: photo 23 : approche, pack true, profondeur 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000, ciel 0.00 rage 0.00 oeil 0.00 sorts 0 quads 0, vesh force 0.00 vie 0.00 acte 0 ancres 0 eau 0 lumiere oui
+[13:50:42] [Render thread/INFO]: [SkyShots] film: moment approche a 4.8 s, khar_zuul.trone_dort 100 %, ecran aucun, camera null 
+[13:50:44] [Render thread/INFO]: [SkyShots] film: moment il s'eveille a 4.8 s, khar_zuul.trone_dort 100 %, ecran aucun, camera null 
+[13:50:44] [Server thread/INFO]: [SkyShots] film: 4.79 audience ouvre
+[13:50:47] [Server thread/INFO]: [SkyShots] film: 4.79 parole ouvre
+[13:50:48] [Render thread/INFO]: [SkyShots] film: moment dit ouvre a 4.8 s, khar_zuul.trone_parle 100 %, ecran AudienceEcran, camera null 
+[13:50:53] [Server thread/INFO]: [SkyShots] film: 4.79 reponse silence
+[13:50:53] [Server thread/INFO]: [SkyShots] film: 4.79 parole r_silence
+[13:50:53] [Render thread/INFO]: [SkyShots] film: moment dit r_silence a 4.8 s, khar_zuul.trone_ecoute 100 %, ecran AudienceEcran, camera null 
+[13:50:56] [Server thread/INFO]: [SkyShots] film: 4.79 parole monde_1
+[13:50:56] [Render thread/INFO]: [SkyShots] film: moment dit monde_1 a 4.8 s, khar_zuul.trone_ecoute 100 %, ecran AudienceEcran, camera null 
+[13:51:02] [Server thread/INFO]: [SkyShots] film: 4.79 parole monde_2
+[13:51:02] [Render thread/INFO]: [SkyShots] film: moment dit monde_2 a 4.8 s, khar_zuul.trone_ecoute 100 %, ecran AudienceEcran, camera null 
+[13:51:09] [Server thread/INFO]: [SkyShots] film: 4.79 reponse coeur
+[13:51:09] [Server thread/INFO]: [SkyShots] film: 4.79 parole r_coeur
+[13:51:09] [Render thread/INFO]: [SkyShots] film: moment dit r_coeur a 4.8 s, khar_zuul.trone_parle 100 %, ecran AudienceEcran, camera null 
+[13:51:15] [Server thread/INFO]: [SkyShots] film: 4.79 parole offre_1
+[13:51:15] [Render thread/INFO]: [SkyShots] film: moment dit offre_1 a 4.8 s, khar_zuul.trone_parle 100 %, ecran AudienceEcran, camera null 
+[13:51:20] [Server thread/INFO]: [SkyShots] film: 4.79 parole offre_2
+[13:51:20] [Render thread/INFO]: [SkyShots] film: moment dit offre_2 a 4.8 s, khar_zuul.trone_parle 100 %, ecran AudienceEcran, camera null 
+[13:51:24] [Server thread/INFO]: [SkyShots] film: 4.79 parole menace_1
+[13:51:24] [Render thread/INFO]: [SkyShots] film: moment dit menace_1 a 4.8 s, khar_zuul.trone_ecoute 100 %, ecran AudienceEcran, camera null 
+[13:51:26] [Render thread/INFO]: [SkyShots] film: moment dit menace_1 a 4.8 s, khar_zuul.trone_menace 100 %, ecran AudienceEcran, camera null 
+[13:51:27] [Render thread/INFO]: [SkyShots] film: image en 44999 ms, dit menace_1 1
+[13:51:27] [Render thread/INFO]: [SkyShots] film: photo 24 : dit menace_1, pack true, profondeur 1.000000 0.900000 0.900000 1.000000 1.000000 0.900000 1.000000, ciel 0.72 rage 0.00 oeil 0.00 sorts 0 quads 0, vesh force 0.00 vie 0.00 acte 0 ancres 0 eau 0 lumiere oui
+[13:51:27] [Render thread/INFO]: [SkyShots] film: 120 images (5 s), 0.4 par seconde, moment dit menace_1, ciel 0.72 rage 0.00 oeil 0.00 sorts 0 quads 0, vesh force 0.00 vie 0.00 acte 0 ancres 0 eau 0 lumiere oui
+[13:51:27] [Render thread/INFO]: [SkyShots] film: moment dit menace_1 a 5.0 s, khar_zuul.trone_menace_tient 100 %, ecran AudienceEcran, camera YEUX 
+[13:51:29] [Server thread/INFO]: [SkyShots] film: 5.00 parole menace_2
+[13:51:29] [Render thread/INFO]: [SkyShots] film: moment dit menace_2 a 5.0 s, khar_zuul.trone_menace_tient 100 %, ecran AudienceEcran, camera YEUX 
+[13:51:35] [Server thread/INFO]: [SkyShots] film: 5.00 reponse combat
+[13:51:35] [Server thread/INFO]: [SkyShots] film: 5.00 parole debout
+[13:51:35] [Render thread/INFO]: [SkyShots] film: moment dit debout a 5.0 s, khar_zuul.trone_menace_tient 100 %, ecran AudienceEcran, camera YEUX 
+[13:51:39] [Server thread/INFO]: [SkyShots] film: 5.00 il se leve
+[13:51:39] [Render thread/INFO]: [SkyShots] film: moment il se leve a 5.0 s, khar_zuul.trone_menace_tient 100 %, ecran AudienceEcran, camera YEUX 
+[13:51:41] [Render thread/INFO]: [SkyShots] film: moment il se leve a 5.0 s, khar_zuul.trone_leve 100 %, ecran AudienceEcran, camera YEUX 
+[13:51:41] [Render thread/INFO]: [SkyShots] film: image en 13753 ms, il se leve 1
+[13:51:41] [Render thread/INFO]: Behemoth Moon: creature model khar_zuul read (356 nodes, 354 meshes, 42 clips)
+[13:51:41] [Render thread/INFO]: Behemoth Moon: creature model khar_zuul_trone read (142 nodes, 141 meshes, 1 clips)
+[13:51:43] [Render thread/INFO]: [SkyShots] film: photo 25 : il se leve, pack true, profondeur 0.900000 0.900000 0.900000 1.000000 1.000000 0.900000 1.000000, ciel 1.00 rage 0.00 oeil 0.00 sorts 0 quads 0, vesh force 0.00 vie 0.00 acte 0 ancres 0 eau 0 lumiere oui
+[13:51:43] [Render thread/INFO]: [SkyShots] film: moment il se leve a 5.2 s, khar_zuul.trone_leve 100 %, ecran AudienceEcran, camera ETOILE -4.0 152.3 -12.6
+[13:51:43] [Render thread/INFO]: [SkyShots] film: moment il se leve a 5.2 s, khar_zuul.trone_leve 100 %, ecran AudienceEcran, camera ETOILE -4.0 152.3 -12.6
+[13:51:45] [Render thread/INFO]: [SkyShots] film: photo 26 : il se leve, pack true, profondeur 0.900000 0.900000 0.900000 1.000000 1.000000 0.900000 1.000000, ciel 1.00 rage 0.00 oeil 0.00 sorts 0 quads 0, vesh force 0.00 vie 0.00 acte 0 ancres 0 eau 0 lumiere oui
+[13:51:45] [Render thread/INFO]: [SkyShots] film: moment il se leve a 5.4 s, khar_zuul.trone_leve 100 %, ecran AudienceEcran, camera REVEIL 1.4 156.5 -6.7
+[13:51:48] [Render thread/INFO]: [SkyShots] film: moment il se leve a 5.4 s, khar_zuul.trone_leve 100 %, ecran AudienceEcran, camera REVEIL 1.4 156.5 -6.7
+[13:51:49] [Render thread/INFO]: [SkyShots] film: photo 27 : il se leve, pack true, profondeur 0.900000 0.900000 0.900000 1.000000 1.000000 0.900000 1.000000, ciel 1.00 rage 0.00 oeil 0.00 sorts 0 quads 0, vesh force 0.00 vie 0.00 acte 0 ancres 0 eau 0 lumiere oui
+[13:51:49] [Render thread/INFO]: [SkyShots] film: moment il se leve a 5.6 s, khar_zuul.trone_leve 100 %, ecran AudienceEcran, camera DEBOUT 4.2 151.8 -7.4
+[13:51:52] [Render thread/INFO]: [SkyShots] film: moment il se leve a 5.6 s, khar_zuul.trone_leve 100 %, ecran AudienceEcran, camera DEBOUT 4.2 151.8 -7.4
+[13:51:53] [Render thread/INFO]: [SkyShots] film: photo 28 : il se leve, pack true, profondeur 0.900000 0.900000 0.900000 1.000000 1.000000 0.900000 1.000000, ciel 1.00 rage 0.00 oeil 0.00 sorts 0 quads 0, vesh force 0.00 vie 0.00 acte 0 ancres 0 eau 0 lumiere oui
+[13:51:53] [Render thread/INFO]: [SkyShots] film: moment il se leve a 5.8 s, khar_zuul.trone_leve 100 %, ecran AudienceEcran, camera YEUX 4.1 153.5 -10.6
+[13:51:54] [Server thread/INFO]: [SkyShots] film: 5.83 combat
+[13:51:54] [Server thread/INFO]: [SkyShots] film: 5.83 musique 1
+[13:51:54] [Render thread/INFO]: [SkyShots] film: moment phase 1, a l'arc a 5.8 s, khar_zuul.garde 100 %, ecran AudienceEcran, camera YEUX 4.1 153.5 -10.6
+[13:51:56] [Server thread/INFO]: [SkyShots] film: 5.83 attaque TAILLE
+[13:51:57] [Server thread/INFO]: [SkyShots] film: 5.83 touche TAILLE
+[13:51:57] [Server thread/INFO]: [SkyShots] film: 5.83 coup de 1.0 sur 36.0, de khar_zuul
+[13:51:58] [Server thread/INFO]: [SkyShots] film: 5.83 touche TAILLE
+[13:51:58] [Server thread/INFO]: [SkyShots] film: 5.83 coup de 1.3 sur 36.0, de khar_zuul
+[13:51:59] [Render thread/INFO]: [SkyShots] film: moment phase 1, a l'arc a 5.8 s, khar_zuul.taille_souveraine 100 %, ecran AudienceEcran, camera YEUX 4.1 153.5 -10.6
+[13:51:59] [Render thread/INFO]: Behemoth Moon: creature model khar_zuul_armes read (483 nodes, 482 meshes, 6 clips)
+[13:52:00] [Render thread/INFO]: [SkyShots] film: image en 7247 ms, phase 1, a l'arc 1
+[13:52:01] [Render thread/INFO]: [SkyShots] film: photo 29 : phase 1, a l'arc, pack true, profondeur 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000, ciel 0.70 rage 0.10 oeil 0.00 sorts 0 quads 0, vesh force 0.00 vie 0.00 acte 0 ancres 0 eau 0 lumiere oui
+[13:52:01] [Render thread/INFO]: [SkyShots] film: moment phase 1, a l'arc a 6.0 s, khar_zuul.taille_souveraine 100 %, ecran aucun, camera null 
+[13:52:01] [Server thread/INFO]: [SkyShots] film: 6.04 attaque PARADE
+[13:52:01] [Server thread/INFO]: [SkyShots] film: 6.04 fleche arretee
+[13:52:03] [Server thread/INFO]: [SkyShots] film: 6.04 attaque RUEE
+[13:52:04] [Server thread/INFO]: [SkyShots] film: 6.04 touche RUEE
+[13:52:04] [Server thread/INFO]: [SkyShots] film: 6.04 coup de 0.5 sur 36.0, de khar_zuul
+[13:52:05] [Server thread/INFO]: [SkyShots] film: 6.04 touche RUEE
+[13:52:05] [Server thread/INFO]: [SkyShots] film: 6.04 coup de 0.5 sur 36.0, de khar_zuul
+[13:52:05] [Server thread/INFO]: [SkyShots] film: 6.04 touche RUEE
+[13:52:05] [Server thread/INFO]: [SkyShots] film: 6.04 coup de 0.5 sur 36.0, de khar_zuul
+[13:52:06] [Render thread/INFO]: [SkyShots] film: moment phase 1, a l'arc a 6.0 s, khar_zuul.ruee 100 %, ecran aucun, camera null 
+[13:52:06] [Render thread/INFO]: [SkyShots] film: image en 5022 ms, phase 1, a l'arc 1
+[13:52:06] [Server thread/INFO]: [SkyShots] film: 6.13 touche RUEE
+[13:52:06] [Server thread/INFO]: [SkyShots] film: 6.13 coup de 1.2 sur 36.0, de khar_zuul
+[13:52:07] [Render thread/INFO]: [SkyShots] film: photo 30 : phase 1, a l'arc, pack true, profondeur 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000, ciel 0.70 rage 0.10 oeil 0.00 sorts 1 quads 6, vesh force 0.00 vie 0.00 acte 0 ancres 0 eau 0 lumiere oui
+[13:52:07] [Render thread/INFO]: [SkyShots] film: moment phase 1, a l'arc a 6.3 s, khar_zuul.ruee 100 %, ecran aucun, camera null 
+[13:52:07] [Server thread/INFO]: [SkyShots] film: 6.25 attaque PARADE
+[13:52:07] [Server thread/INFO]: [SkyShots] film: 6.25 fleche arretee
+[13:52:09] [Render thread/WARN]: Unable to play empty soundEvent: behemothmoon:creature.khar_zuul.muet
+[13:52:10] [Server thread/INFO]: [SkyShots] film: 6.25 attaque BOND
+[13:52:12] [Server thread/INFO]: [SkyShots] film: 6.25 attaque TRAITS
+[13:52:14] [Server thread/INFO]: [SkyShots] film: 6.25 touche TRAITS
+[13:52:14] [Server thread/INFO]: [SkyShots] film: 6.25 coup de 0.7 sur 36.0, de khar_zuul
+[13:52:14] [Server thread/INFO]: [SkyShots] film: 6.25 touche TRAITS
+[13:52:14] [Server thread/INFO]: [SkyShots] film: 6.25 touche TRAITS
+[13:52:15] [Render thread/INFO]: [SkyShots] film: moment phase 1, a l'epee a 6.3 s, khar_zuul.trois_traits 100 %, ecran aucun, camera null 
+[13:52:17] [Server thread/INFO]: [SkyShots] film: 6.25 attaque POING
+[13:52:18] [Server thread/INFO]: [SkyShots] film: 6.25 touche POING
+[13:52:18] [Server thread/INFO]: [SkyShots] film: 6.25 coup de 1.3 sur 36.0, de khar_zuul
+[13:52:21] [Server thread/INFO]: [SkyShots] film: 6.25 attaque TAILLE
+[13:52:21] [Server thread/INFO]: [SkyShots] film: 6.25 coup arrete
+[13:52:21] [Server thread/INFO]: [SkyShots] film: 6.25 attaque REPOUSSE
+[13:52:21] [Server thread/INFO]: [SkyShots] film: 6.25 coup arrete
+[13:52:22] [Server thread/INFO]: [SkyShots] film: 6.25 touche REPOUSSE
+[13:52:22] [Server thread/INFO]: [SkyShots] film: 6.25 coup de 0.3 sur 36.0, de khar_zuul
+[13:52:23] [Server thread/INFO]: [SkyShots] film: 6.25 attaque BOULES
+[13:52:23] [Render thread/INFO]: [SkyShots] film: moment abri a 6.3 s, khar_zuul.boules 96 %, ecran aucun, camera null 
+[13:52:24] [Server thread/INFO]: [SkyShots] film: 6.25 touche BOULES
+[13:52:24] [Server thread/INFO]: [SkyShots] film: 6.25 coup de 0.8 sur 36.0, de khar_zuul
+[13:52:24] [Server thread/INFO]: [SkyShots] film: 6.25 abri brise 23
+[13:52:24] [Server thread/INFO]: [SkyShots] film: 6.25 dit cachette
+[13:52:24] [Server thread/INFO]: [SkyShots] film: 6.25 touche BOULES
+[13:52:24] [Server thread/INFO]: [SkyShots] film: 6.25 coup de 0.6 sur 36.0, de khar_zuul
+[13:52:25] [Server thread/INFO]: [SkyShots] film: 6.25 touche BOULES
+[13:52:25] [Server thread/INFO]: [SkyShots] film: 6.25 coup de 0.8 sur 36.0, de khar_zuul
+[13:52:26] [Render thread/INFO]: [SkyShots] film: moment il brise l'abri a 6.3 s, khar_zuul.boules 96 %, ecran aucun, camera null 
+[13:52:27] [Server thread/INFO]: [SkyShots] film: 6.25 attaque TRAITS
+[13:52:28] [Server thread/INFO]: [SkyShots] film: 6.25 touche TRAITS
+[13:52:28] [Server thread/INFO]: [SkyShots] film: 6.25 coup de 0.7 sur 36.0, de khar_zuul
+[13:52:31] [Server thread/INFO]: [SkyShots] film: 6.25 attaque RAFALE
+[13:52:32] [Server thread/INFO]: [SkyShots] film: 6.25 touche RAFALE
+[13:52:32] [Server thread/INFO]: [SkyShots] film: 6.25 coup de 0.4 sur 36.0, de khar_zuul
+[13:52:33] [Render thread/INFO]: [SkyShots] film: moment eveil 1 a 6.3 s, khar_zuul.rafale 96 %, ecran aucun, camera null 
+[13:52:33] [Server thread/INFO]: [SkyShots] film: 6.25 vie 1 phase 2
+[13:52:33] [Server thread/INFO]: [SkyShots] film: 6.25 dit phase_2
+[13:52:33] [Server thread/INFO]: [SkyShots] film: 6.25 scene eveil_1
+[13:52:33] [Server thread/INFO]: [SkyShots] film: 6.25 musique 2
+[13:52:33] [Server thread/INFO]: [SkyShots] film: 6.25 touche RAFALE
+[13:52:33] [Server thread/INFO]: [SkyShots] film: 6.25 coup de 0.5 sur 36.0, de khar_zuul
+[13:52:39] [Server thread/INFO]: [SkyShots] film: 6.25 attaque RELEVE
+[13:52:39] [Render thread/INFO]: [SkyShots] film: moment les morts a 6.3 s, khar_zuul.releve_des_morts 70 %, ecran aucun, camera null 
+[13:52:40] [Server thread/INFO]: [SkyShots] film: 6.25 morts releves 8
+[13:52:42] [Server thread/INFO]: [SkyShots] film: 6.25 attaque ECLAIRS
+[13:52:43] [Server thread/INFO]: [SkyShots] film: 6.25 touche ECLAIRS
+[13:52:43] [Server thread/INFO]: [SkyShots] film: 6.25 coup de 0.7 sur 36.0, de khar_zuul
+[13:52:44] [Server thread/INFO]: [SkyShots] film: 6.25 touche ECLAIRS
+[13:52:44] [Server thread/INFO]: [SkyShots] film: 6.25 coup de 0.5 sur 36.0, de khar_zuul
+[13:52:44] [Server thread/INFO]: [SkyShots] film: 6.25 attaque BOULES
+[13:52:44] [Server thread/INFO]: [SkyShots] film: 6.25 touche ECLAIRS
+[13:52:44] [Server thread/INFO]: [SkyShots] film: 6.25 coup de 0.0 sur 36.0, de khar_zuul
+[13:52:45] [Server thread/INFO]: [SkyShots] film: 6.25 touche ECLAIRS
+[13:52:45] [Server thread/INFO]: [SkyShots] film: 6.25 coup de 0.6 sur 36.0, de khar_zuul
+[13:52:45] [Server thread/INFO]: [SkyShots] film: 6.25 touche BOULES
+[13:52:45] [Server thread/INFO]: [SkyShots] film: 6.25 coup de 0.2 sur 36.0, de khar_zuul
+[13:52:46] [Server thread/INFO]: [SkyShots] film: 6.25 touche BOULES
+[13:52:46] [Server thread/INFO]: [SkyShots] film: 6.25 coup de 0.6 sur 36.0, de khar_zuul
+[13:52:46] [Server thread/INFO]: [SkyShots] film: 6.25 touche BOULES
+[13:52:46] [Server thread/INFO]: [SkyShots] film: 6.25 coup de 0.2 sur 36.0, de khar_zuul
+[13:52:47] [Server thread/INFO]: [SkyShots] film: 6.25 attaque BOULES
+[13:52:48] [Server thread/INFO]: [SkyShots] film: 6.25 touche BOULES
+[13:52:48] [Server thread/INFO]: [SkyShots] film: 6.25 coup de 1.0 sur 36.0, de khar_zuul
+[13:52:48] [Render thread/INFO]: [SkyShots] film: moment les morts a 6.3 s, khar_zuul.boules 70 %, ecran aucun, camera null 
+[13:52:48] [Render thread/INFO]: [SkyShots] film: image en 41426 ms, les morts 1
+[13:52:49] [Render thread/INFO]: [SkyShots] film: photo 31 : les morts, pack true, profondeur 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000, ciel 0.86 rage 0.38 oeil 0.00 sorts 9 quads 449, vesh force 0.00 vie 0.00 acte 0 ancres 0 eau 0 lumiere oui
+[13:52:49] [Render thread/INFO]: [SkyShots] film: moment les morts a 6.5 s, khar_zuul.boules 70 %, ecran aucun, camera null 
+[13:52:49] [Server thread/INFO]: [SkyShots] film: 6.46 touche BOULES
+[13:52:49] [Server thread/INFO]: [SkyShots] film: 6.46 coup de 0.7 sur 36.0, de khar_zuul
+[13:52:49] [Server thread/INFO]: [SkyShots] film: 6.46 touche BOULES
+[13:52:50] [Server thread/INFO]: [SkyShots] film: 6.46 attaque RAFALE
+[13:52:51] [Server thread/INFO]: [SkyShots] film: 6.46 attaque ECLAIRS
+[13:52:51] [Server thread/INFO]: [SkyShots] film: 6.46 attaque PARADE
+[13:52:52] [Server thread/INFO]: [SkyShots] film: 6.46 coup de 0.5 sur 36.0, de legionnaire_de_ligne
+[13:52:53] [Server thread/INFO]: [SkyShots] film: 6.46 attaque TRAITS
+[13:52:54] [Server thread/INFO]: [SkyShots] film: 6.46 scene lien_rompu
+[13:52:54] [Server thread/INFO]: [SkyShots] film: 6.46 coeur ouvert 2 3.6 s
+[13:52:56] [Render thread/INFO]: [SkyShots] film: moment eveil 2 a 6.5 s, khar_zuul.lien_rompu 69 %, ecran aucun, camera null 
+[13:52:58] [Server thread/INFO]: [SkyShots] film: 6.46 vie 1 phase 3
+[13:52:58] [Server thread/INFO]: [SkyShots] film: 6.46 dit phase_3
+[13:52:58] [Server thread/INFO]: [SkyShots] film: 6.46 scene eveil_2
+[13:52:58] [Server thread/INFO]: [SkyShots] film: 6.46 musique 3
+[13:53:04] [Render thread/INFO]: [SkyShots] film: moment les ombres a 6.5 s, khar_zuul.eveil_2 35 %, ecran aucun, camera null 
+[13:53:04] [Server thread/INFO]: [SkyShots] film: 6.46 touche ONDE
+[13:53:04] [Server thread/INFO]: [SkyShots] film: 6.46 coup de 0.6 sur 36.0, de khar_zuul
+[13:53:05] [Server thread/INFO]: [SkyShots] film: 6.46 attaque OMBRES
+[13:53:06] [Server thread/INFO]: [SkyShots] film: 6.46 ombres 2
+[13:53:08] [Server thread/INFO]: [SkyShots] film: 6.46 attaque RAFALE
+[13:53:09] [Server thread/INFO]: [SkyShots] film: 6.46 touche RAFALE
+[13:53:09] [Server thread/INFO]: [SkyShots] film: 6.46 coup de 0.6 sur 36.0, de khar_zuul
+[13:53:09] [Server thread/INFO]: [SkyShots] film: 6.46 touche TRAITS
+[13:53:10] [Server thread/INFO]: [SkyShots] film: 6.46 touche RAFALE
+[13:53:10] [Server thread/INFO]: [SkyShots] film: 6.46 coup de 0.6 sur 36.0, de khar_zuul
+[13:53:10] [Server thread/INFO]: [SkyShots] film: 6.46 touche RAFALE
+[13:53:10] [Server thread/INFO]: [SkyShots] film: 6.46 coup de 0.6 sur 36.0, de khar_zuul
+[13:53:11] [Server thread/INFO]: [SkyShots] film: 6.46 touche RAFALE
+[13:53:11] [Render thread/INFO]: [SkyShots] film: moment les ombres a 6.5 s, khar_zuul.rafale 35 %, ecran aucun, camera null 
+[13:53:12] [Render thread/INFO]: [SkyShots] film: image en 22715 ms, les ombres 1
+[13:53:13] [Server thread/INFO]: [SkyShots] film: 6.63 attaque BOULES
+[13:53:13] [Render thread/INFO]: [SkyShots] film: photo 32 : les ombres, pack true, profondeur 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000, ciel 1.00 rage 0.66 oeil 0.00 sorts 10 quads 229, vesh force 0.00 vie 0.00 acte 0 ancres 0 eau 0 lumiere oui
+[13:53:13] [Render thread/INFO]: [SkyShots] film: moment les ombres a 6.7 s, khar_zuul.garde 35 %, ecran aucun, camera null 
+[13:53:13] [Server thread/INFO]: [SkyShots] film: 6.67 touche BOULES
+[13:53:13] [Server thread/INFO]: [SkyShots] film: 6.67 coup de 1.3 sur 36.0, de khar_zuul
+[13:53:13] [Server thread/INFO]: [SkyShots] film: 6.67 touche BOULES
+[13:53:14] [Server thread/INFO]: [SkyShots] film: 6.67 touche BOULES
+[13:53:14] [Server thread/INFO]: [SkyShots] film: 6.67 coup de 0.7 sur 36.0, de khar_zuul
+[13:53:15] [Server thread/INFO]: [SkyShots] film: 6.67 attaque ECLAIRS
+[13:53:15] [Server thread/INFO]: [SkyShots] film: 6.67 touche OMBRES
+[13:53:15] [Server thread/INFO]: [SkyShots] film: 6.67 coup de 0.5 sur 36.0, de khar_zuul
+[13:53:15] [Server thread/INFO]: [SkyShots] film: 6.67 touche OMBRES
+[13:53:15] [Server thread/INFO]: [SkyShots] film: 6.67 coup de 0.4 sur 35.5, de khar_zuul
+[13:53:16] [Render thread/INFO]: [SkyShots] film: moment la nuit a 6.7 s, khar_zuul.eclairs 35 %, ecran aucun, camera null 
+[13:53:16] [Server thread/INFO]: [SkyShots] film: 6.67 attaque NUIT
+[13:53:16] [Server thread/INFO]: [SkyShots] film: 6.67 ombres vaincues
+[13:53:18] [Server thread/INFO]: [SkyShots] film: 6.67 scene coup_dans_le_noir
+[13:53:19] [Server thread/INFO]: [SkyShots] film: 6.67 touche NUIT
+[13:53:19] [Server thread/INFO]: [SkyShots] film: 6.67 coup de 3.5 sur 36.0, de khar_zuul
+[13:53:19] [Server thread/INFO]: [SkyShots] film: 6.67 nuit reussie
+[13:53:20] [Render thread/INFO]: [SkyShots] film: moment la nuit a 6.7 s, khar_zuul.coup_dans_le_noir 35 %, ecran aucun, camera null 
+[13:53:21] [Render thread/INFO]: [SkyShots] film: image en 7707 ms, la nuit 1
+[13:53:21] [Render thread/INFO]: [SkyShots] film: photo 33 : la nuit, pack true, profondeur 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000, ciel 1.00 rage 0.66 oeil 0.00 sorts 1 quads 32, vesh force 0.00 vie 0.00 acte 0 ancres 0 eau 0 lumiere oui
+[13:53:21] [Render thread/INFO]: [SkyShots] film: moment la nuit a 6.9 s, khar_zuul.coup_dans_le_noir 35 %, ecran aucun, camera null 
+[13:53:21] [Server thread/INFO]: [SkyShots] film: 6.88 attaque ONDE
+[13:53:24] [Render thread/INFO]: [SkyShots] film: moment chute, avant a 6.9 s, khar_zuul.onde_charge 35 %, ecran aucun, camera null 
+[13:53:24] [Server thread/INFO]: [SkyShots] film: 6.88 scene chute
+[13:53:24] [Server thread/INFO]: [SkyShots] film: 6.88 fin de la premiere vie
+[13:53:24] [Server thread/INFO]: [SkyShots] film: 6.88 musique 8
+[13:53:26] [Render thread/INFO]: [SkyShots] film: moment chute a 6.9 s, khar_zuul.chute 0 %, ecran aucun, camera null 
+[13:53:34] [Server thread/INFO]: [SkyShots] film: 6.88 dit frere
+[13:53:34] [Render thread/INFO]: [SkyShots] film: moment chute a 6.9 s, khar_zuul.chute 0 %, ecran aucun, camera null 
+[13:53:34] [Render thread/INFO]: [SkyShots] film: image en 12515 ms, chute 1
+[13:53:35] [Render thread/INFO]: [SkyShots] film: photo 34 : chute, pack true, profondeur 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000, ciel 1.00 rage 0.95 oeil 0.52 sorts 19 quads 538, vesh force 0.00 vie 0.00 acte 0 ancres 0 eau 0 lumiere oui
+[13:53:35] [Render thread/INFO]: [SkyShots] film: moment chute a 7.1 s, khar_zuul.chute 0 %, ecran aucun, camera null 
+[13:53:36] [Server thread/INFO]: [SkyShots] film: 7.08 scene renaissance
+[13:53:36] [Render thread/INFO]: [SkyShots] film: moment renaissance a 7.1 s, khar_zuul.renaissance 0 %, ecran aucun, camera null 
+[13:53:37] [Render thread/INFO]: [SkyShots] film: moment renaissance a 7.1 s, khar_zuul.renaissance 0 %, ecran aucun, camera null 
+[13:53:38] [Render thread/INFO]: Behemoth Moon: creature model khar_zuul_renaissance read (2729 nodes, 2728 meshes, 1 clips)
+[13:53:39] [Render thread/INFO]: [SkyShots] film: photo 35 : renaissance, pack true, profondeur 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000, ciel 1.00 rage 0.95 oeil 0.91 sorts 15 quads 614, vesh force 0.00 vie 0.00 acte 0 ancres 0 eau 0 lumiere oui
+[13:53:39] [Render thread/INFO]: [SkyShots] film: moment renaissance a 7.3 s, khar_zuul.renaissance 0 %, ecran aucun, camera null 
+[13:53:42] [Render thread/INFO]: [SkyShots] film: moment renaissance a 7.3 s, khar_zuul.renaissance 0 %, ecran aucun, camera null 
+[13:53:43] [Render thread/INFO]: [SkyShots] film: image en 4056 ms, renaissance 1
+[13:53:43] [Render thread/INFO]: [SkyShots] film: photo 36 : renaissance, pack true, profondeur 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000, ciel 1.00 rage 0.95 oeil 1.00 sorts 24 quads 376, vesh force 0.00 vie 0.00 acte 0 ancres 0 eau 0 lumiere oui
+[13:53:43] [Render thread/INFO]: [SkyShots] film: moment renaissance a 7.5 s, khar_zuul.renaissance 0 %, ecran aucun, camera null 
+[13:53:43] [Server thread/INFO]: [SkyShots] film: 7.50 scene renaissance_fin
+[13:53:43] [Server thread/INFO]: [SkyShots] film: 7.50 musique 4
+[13:53:45] [Server thread/INFO]: [SkyShots] film: 7.50 dit dieu
+[13:53:47] [Render thread/INFO]: [SkyShots] film: moment renaissance a 7.5 s, khar_zuul.renaissance_fin 98 %, ecran aucun, camera null 
+[13:53:48] [Render thread/INFO]: [SkyShots] film: image en 4164 ms, renaissance 1
+[13:53:48] [Render thread/INFO]: [SkyShots] film: photo 37 : renaissance, pack true, profondeur 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000, ciel 1.00 rage 0.62 oeil 1.00 sorts 0 quads 20, vesh force 0.00 vie 0.00 acte 0 ancres 0 eau 0 lumiere oui
+[13:53:48] [Render thread/INFO]: [SkyShots] film: moment renaissance a 7.7 s, khar_zuul.renaissance_fin 100 %, ecran aucun, camera null 
+[13:53:49] [Server thread/INFO]: [SkyShots] film: 7.71 dit fils
+[13:53:49] [Render thread/INFO]: [SkyShots] film: moment meteorites a 7.7 s, khar_zuul.marche 100 %, ecran aucun, camera null 
+[13:53:49] [Server thread/INFO]: [SkyShots] film: 7.71 attaque METEORITES
+[13:53:51] [Server thread/INFO]: [SkyShots] film: 7.71 touche METEORITES
+[13:53:51] [Server thread/INFO]: [SkyShots] film: 7.71 coup de 1.1 sur 36.0, de khar_zuul
+[13:53:52] [Server thread/INFO]: [SkyShots] film: 7.71 attaque CLAQUE
+[13:53:53] [Render thread/INFO]: [SkyShots] film: moment meteorites a 7.7 s, khar_zuul.claque 100 %, ecran aucun, camera null 
+[13:53:53] [Render thread/INFO]: [SkyShots] film: image en 4892 ms, meteorites 1
+[13:53:54] [Render thread/INFO]: [SkyShots] film: photo 38 : meteorites, pack true, profondeur 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000, ciel 1.00 rage 0.62 oeil 1.00 sorts 25 quads 374, vesh force 0.00 vie 0.00 acte 0 ancres 0 eau 0 lumiere oui
+[13:53:54] [Render thread/INFO]: [SkyShots] film: moment meteorites a 7.9 s, khar_zuul.claque 100 %, ecran aucun, camera null 
+[13:53:54] [Server thread/INFO]: [SkyShots] film: 7.92 touche CLAQUE
+[13:53:54] [Server thread/INFO]: [SkyShots] film: 7.92 coup de 0.7 sur 36.0, de khar_zuul
+[13:53:55] [Server thread/INFO]: [SkyShots] film: 7.92 attaque PIQUE
+[13:53:56] [Render thread/INFO]: [SkyShots] film: moment vol a 7.9 s, khar_zuul.pique 100 %, ecran aucun, camera null 
+[13:53:56] [Server thread/INFO]: [SkyShots] film: 7.92 scene envol
+[13:53:56] [Server thread/INFO]: [SkyShots] film: 7.92 dit vol
+[13:53:56] [Server thread/INFO]: [SkyShots] film: 7.92 il s'envole
+[13:53:58] [Server thread/INFO]: [SkyShots] film: 7.92 petits monstres 4
+[13:53:59] [Server thread/INFO]: [SkyShots] film: 7.92 vol lances
+[13:54:01] [Server thread/INFO]: [SkyShots] film: 7.92 touche ENVOL
+[13:54:01] [Server thread/INFO]: [SkyShots] film: 7.92 coup de 0.9 sur 36.0, de khar_zuul
+[13:54:02] [Server thread/INFO]: [SkyShots] film: 7.92 touche ENVOL
+[13:54:02] [Server thread/INFO]: [SkyShots] film: 7.92 coup de 0.6 sur 36.0, de khar_zuul
+[13:54:04] [Server thread/INFO]: [SkyShots] film: 7.92 touche ENVOL
+[13:54:04] [Server thread/INFO]: [SkyShots] film: 7.92 coup de 0.5 sur 36.0, de khar_zuul
+[13:54:04] [Server thread/INFO]: [SkyShots] film: 7.92 vol pluie
+[13:54:04] [Render thread/INFO]: [SkyShots] film: moment vol a 7.9 s, khar_zuul.vol_leve 100 %, ecran aucun, camera null 
+[13:54:04] [Render thread/INFO]: [SkyShots] film: image en 10260 ms, vol 1
+[13:54:05] [Render thread/INFO]: [SkyShots] film: photo 39 : vol, pack true, profondeur 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000, ciel 1.00 rage 0.62 oeil 1.00 sorts 6 quads 709, vesh force 0.00 vie 0.00 acte 0 ancres 0 eau 0 lumiere oui
+[13:54:05] [Render thread/INFO]: [SkyShots] film: moment vol a 8.1 s, khar_zuul.vol_leve 100 %, ecran aucun, camera null 
+[13:54:06] [Server thread/INFO]: [SkyShots] film: 8.13 coup de 0.2 sur 36.0, de molosse_de_garde_de_korvath
+[13:54:07] [Server thread/INFO]: [SkyShots] film: 8.13 coup de 0.1 sur 36.0, de onFire
+[13:54:07] [Server thread/INFO]: [SkyShots] film: 8.13 vol colonnes
+[13:54:08] [Server thread/INFO]: [SkyShots] film: 8.13 coup de 0.1 sur 36.0, de onFire
+[13:54:09] [Server thread/INFO]: [SkyShots] film: 8.13 touche ENVOL
+[13:54:09] [Server thread/INFO]: [SkyShots] film: 8.13 coup de 0.8 sur 36.0, de khar_zuul
+[13:54:09] [Server thread/INFO]: [SkyShots] film: 8.13 touche ENVOL
+[13:54:09] [Server thread/INFO]: [SkyShots] film: 8.13 coup de 0.8 sur 36.0, de khar_zuul
+[13:54:10] [Server thread/INFO]: [SkyShots] film: 8.13 vol foudre
+[13:54:10] [Server thread/INFO]: [SkyShots] film: 8.13 touche ENVOL
+[13:54:10] [Server thread/INFO]: [SkyShots] film: 8.13 coup de 0.8 sur 36.0, de khar_zuul
+[13:54:10] [Server thread/INFO]: [SkyShots] film: 8.13 touche ENVOL
+[13:54:11] [Server thread/INFO]: [SkyShots] film: 8.13 touche ENVOL
+[13:54:11] [Server thread/INFO]: [SkyShots] film: 8.13 coup de 0.8 sur 36.0, de khar_zuul
+[13:54:12] [Server thread/INFO]: [SkyShots] film: 8.13 touche ENVOL
+[13:54:12] [Server thread/INFO]: [SkyShots] film: 8.13 coup de 0.8 sur 36.0, de khar_zuul
+[13:54:12] [Render thread/INFO]: [SkyShots] film: moment vol a 8.1 s, khar_zuul.vol 100 %, ecran aucun, camera null 
+[13:54:12] [Render thread/INFO]: [SkyShots] film: image en 7085 ms, vol 1
+[13:54:13] [Render thread/INFO]: [SkyShots] film: photo 40 : vol, pack true, profondeur 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000, ciel 1.00 rage 0.62 oeil 1.00 sorts 32 quads 283, vesh force 0.00 vie 0.00 acte 0 ancres 0 eau 0 lumiere oui
+[13:54:13] [Render thread/INFO]: [SkyShots] film: moment vol a 8.3 s, khar_zuul.vol 100 %, ecran aucun, camera null 
