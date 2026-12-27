@@ -1,0 +1,25 @@
+ecran apres 1 ticks : aucun
+ecran apres 60 ticks : aucun
+ecran apres 110 ticks : aucun
+ecran apres 160 ticks : ERREUR dev.behemothmoon.client.AudienceEcran
+menu des Paliers refuse : 1 fois
+== NORMAL NORMAL, vie 1 phase 1 pv 1775/1775 BOULES, attaque 22.0 x 1.465, vie max 1775.0, monde NORMAL, armure 20
+RATE | REPOUSSE | vie 1 phase 1 | NORMAL | 0 coups | brut 0.0 | net 0.0 | recul 3.4 | attaque 22.0 x 1.465 | BOULES:25.7>3.7
+rendu : minecraft:overworld, vie 20.0, epee 1 netherite_sword
+ecran apres 1 ticks : aucun
+ecran apres 60 ticks : aucun
+ecran apres 110 ticks : aucun
+ecran apres 160 ticks : ERREUR dev.behemothmoon.client.AudienceEcran
+menu des Paliers refuse : 1 fois
+== DIFFICILE DIFFICILE, vie 1 phase 1 pv 1775/1775 RAFALE, attaque 22.0 x 1.465, vie max 1775.0, monde NORMAL, armure 20
+ok | REPOUSSE | vie 1 phase 1 | DIFFICILE | 1 coups | brut 19.1 | net 2.4 | recul 8.8 | attaque 22.0 x 1.465 | 19.1>2.4
+rendu : minecraft:overworld, vie 20.0, epee 1 netherite_sword
+ecran apres 1 ticks : aucun
+ecran apres 60 ticks : aucun
+ecran apres 110 ticks : aucun
+ecran apres 160 ticks : ERREUR dev.behemothmoon.client.AudienceEcran
+menu des Paliers refuse : 1 fois
+== CAUCHEMAR CAUCHEMAR, vie 1 phase 1 pv 1750/1750 RAFALE, attaque 22.0 x 1.450, vie max 1750.0, monde NORMAL, armure 20
+ok | REPOUSSE | vie 1 phase 1 | CAUCHEMAR | 1 coups | brut 25.3 | net 3.7 | recul 7.6 | attaque 22.0 x 1.450 | 25.3>3.7
+rendu : minecraft:overworld, vie 20.0, epee 1 netherite_sword
+== FINI
