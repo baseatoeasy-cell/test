@@ -27,6 +27,9 @@ jobs:
         run: |
           chmod +x ./gradlew
           ./gradlew build --no-daemon
+          rm -f build/libs/*-sources.jar build/libs/*-slim.jar
+          pip install -q pyoxipng deflate
+          python3 tools/ci/alleger.py build/libs/*.jar   # same pixels, 10 % less (GitHub refuses a file over 100 MiB)
       - uses: actions/upload-artifact@v4
         continue-on-error: true  # the jar is published on the "builds" branch below either way
         with:
@@ -37,6 +40,7 @@ jobs:
           mkdir -p /tmp/out && cp "behemoth-moon V2"/build/libs/*.jar /tmp/out/
           rm -f /tmp/out/*-sources.jar /tmp/out/*-slim.jar
           cd /tmp/out
+          find . -name "*.jar" -size +99M -exec sh -c 'split -b 60M "$1" "$1.partie-" && rm "$1"' _ {} \;
           git init -q -b builds
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"

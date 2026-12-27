@@ -56,6 +56,8 @@ jobs:
         run: |
           chmod +x ./gradlew
           ./gradlew build --no-daemon -q
+          rm -f build/libs/*-sources.jar build/libs/*-slim.jar
+          pip install -q pyoxipng deflate && python3 tools/ci/alleger.py build/libs/*.jar   # (the very jar that is delivered)
           ls build/libs
       - name: Tools (virtual screen, software OpenGL, launcher)
         run: |

@@ -86,6 +86,8 @@ public final class ModBlocks {
     public static final RegistryObject<Block> STATUE_KHAR_ZUUL = BLOCKS.register("statue_de_khar_zuul", () -> new dev.behemothmoon.block.StatueBlock(BlockBehaviour.Properties.of().mapColor(MapColor.STONE)
             .strength(4.0F, 1200.0F).requiresCorrectToolForDrops().sound(SoundType.DEEPSLATE).noOcclusion().isSuffocating((s, l, p) -> false).isViewBlocking((s, l, p) -> false)
             .pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)));
+    /** Fenwillow in jade, 1 x 1 x 2 (block/FenwillowBlock). */
+    public static final RegistryObject<Block> STATUE_FENWILLOW = BLOCKS.register("statue_de_fenwillow", dev.behemothmoon.block.FenwillowBlock::new);
     @SuppressWarnings("DataFlowIssue")
     public static final RegistryObject<BlockEntityType<dev.behemothmoon.block.VeilleBlock.Entite>> VEILLE = BLOCK_ENTITIES.register("veille",
             () -> BlockEntityType.Builder.of(dev.behemothmoon.block.VeilleBlock.Entite::new, VEILLE_KORVATH.get(), VEILLE_YSMERA.get(), VEILLE_CHEF.get(), VEILLE_THALVEN.get(), VEILLE_KHAR_ZUUL.get()).build(null));

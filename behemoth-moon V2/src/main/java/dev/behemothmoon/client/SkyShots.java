@@ -2478,6 +2478,8 @@ public final class SkyShots {
             lord239(server, x, y, z, clear, part);
         } else if (part.startsWith("q240")) {
             combat240(server, x, y, z, part);
+        } else if (part.startsWith("q242")) {
+            reunion242(server, x, y, z, part);
         } else if (part.startsWith("q241")) {
             colle241(server, x, y, z, part);
         } else if (part.startsWith("q238")) {
@@ -3869,6 +3871,168 @@ public final class SkyShots {
         p.onUpdateAbilities();
         p.setInvulnerable(true);
         p.removeAllEffects();
+    }
+
+    /** v2.40.0: armour of any mod without a cap, the statue Fenwillow, what Khar'Zuul leaves (q242a, b, c; q242: all). */
+    private static void reunion242(MinecraftServer server, int x, int y, int z, String part) {
+        STEPS.add(mc2 -> {
+            mc2.options.hideGui = true;
+            return 2;
+        });
+        if (part.equals("q242") || part.startsWith("q242a")) {
+            say239(server, p -> {
+                p.getInventory().clearContent();
+                dress238(p, "");
+                survive239(p);
+            }, 10);
+            for (int points : new int[]{0, 20, 30, 34, 42, 60, 100}) {
+                // (a suit that is not ours: the game's own iron, that says "points" as any mod's would)
+                say239(server, p -> {
+                    dress238(p, "");
+                    if (points > 0) {
+                        var slots = new net.minecraft.world.entity.EquipmentSlot[]{net.minecraft.world.entity.EquipmentSlot.HEAD, net.minecraft.world.entity.EquipmentSlot.CHEST, net.minecraft.world.entity.EquipmentSlot.LEGS, net.minecraft.world.entity.EquipmentSlot.FEET};
+                        var things = new net.minecraft.world.item.Item[]{net.minecraft.world.item.Items.IRON_HELMET, net.minecraft.world.item.Items.IRON_CHESTPLATE, net.minecraft.world.item.Items.IRON_LEGGINGS, net.minecraft.world.item.Items.IRON_BOOTS};
+                        for (int i = 0; i < 4; i++) {
+                            var s = new net.minecraft.world.item.ItemStack(things[i]);
+                            s.addAttributeModifier(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR, new net.minecraft.world.entity.ai.attributes.AttributeModifier(java.util.UUID.randomUUID(), "essai", points / 4.0, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADDITION), slots[i]);
+                            s.addAttributeModifier(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR_TOUGHNESS, new net.minecraft.world.entity.ai.attributes.AttributeModifier(java.util.UUID.randomUUID(), "essai", 3, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADDITION), slots[i]);
+                            p.setItemSlot(slots[i], s);
+                        }
+                    }
+                }, 14);
+                say239(server, p -> {
+                    var from = foe(server.getLevel(Behemoon.LEVEL), net.minecraft.world.entity.EntityType.HUSK, x + 0.5, y, z + 12, 20, false);
+                    var life = p.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH);
+                    life.setBaseValue(2000);
+                    p.setInvulnerable(false);
+                    StringBuilder b = new StringBuilder(String.format("q242 it says %d: worn %.0f, toughness %.0f, shown %d;", points, p.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR), p.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR_TOUGHNESS), p.getArmorValue()));
+                    for (float hit : new float[]{10, 40, 100, 300}) {
+                        p.setHealth(2000);
+                        p.invulnerableTime = 0;
+                        p.hurt(p.damageSources().mobAttack(from), hit);
+                        b.append(String.format(" %.0f -> %.2f", hit, 2000 - p.getHealth()));
+                    }
+                    p.setInvulnerable(true);
+                    life.setBaseValue(20);
+                    p.setHealth(20);
+                    from.discard();
+                    log(b + " (Apothic " + net.minecraftforge.fml.ModList.get().isLoaded("attributeslib") + ")");
+                }, 2);
+            }
+            say239(server, p -> dress238(p, ""), 4);
+        }
+        if (part.equals("q242") || part.startsWith("q242b")) {
+            var statue = dev.behemothmoon.registry.ModBlocks.STATUE_FENWILLOW.get();
+            STEPS.add(mc2 -> {
+                server.executeBlocking(() -> {
+                    var l = server.getLevel(Behemoon.LEVEL);
+                    var p = server.getPlayerList().getPlayers().get(0);
+                    int i = 0;
+                    for (float yaw : new float[]{0, 90, 180, 270}) { // set down by hand, on each side
+                        BlockPos at = new BlockPos(x - 3 + 2 * i++, y - 1, z + 4);
+                        p.setYRot(yaw);
+                        p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.item.ItemStack(statue));
+                        var r = p.getMainHandItem().useOn(new net.minecraft.world.item.context.UseOnContext(p, net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.phys.BlockHitResult(Vec3.atBottomCenterOf(at.above()), net.minecraft.core.Direction.UP, at, false)));
+                        log("q242 statue " + yaw + ": " + r + " " + l.getBlockState(at.above()) + " / " + l.getBlockState(at.above(2)) + ", left in hand " + p.getMainHandItem().getCount());
+                    }
+                    p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, net.minecraft.world.item.ItemStack.EMPTY);
+                });
+                return 30;
+            });
+            double[][] eyes = {{0.5, 0.3, -0.6, 0.5, 0.9, 4.5}, {-2.5, 0.0, 2.6, -2.5, 0.9, 4.5}, {-1.4, -0.2, 2.9, -2.5, 0.8, 4.5}, {-2.5, 0.2, 3.3, -2.5, 1.55, 4.5}, {3.5, 0.0, 2.6, 3.5, 0.9, 4.5}, {0.5, 1.2, 9.5, 0.5, 0.9, 4.5}, {0.5, 3.0, -9.0, 0.5, 0.9, 4.5}};
+            for (int i = 0; i < eyes.length; i++) {
+                double[] e = eyes[i];
+                final int k = i;
+                STEPS.add(mc2 -> {
+                    server.executeBlocking(() -> look(server, new Vec3(x + e[0], y + e[1], z + e[2]), new Vec3(x + e[3], y + e[4], z + e[5])));
+                    return 16;
+                });
+                STEPS.add(mc2 -> shot(mc2, "scarlet_q242_statue_" + k));
+            }
+            STEPS.add(mc2 -> {
+                server.executeBlocking(() -> {
+                    var l = server.getLevel(Behemoon.LEVEL);
+                    var p = server.getPlayerList().getPlayers().get(0);
+                    var area = new net.minecraft.world.phys.AABB(x - 6, y - 2, z, x + 8, y + 5, z + 9);
+                    java.util.function.Supplier<Integer> fallen = () -> {
+                        var li = l.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, area, q -> q.getItem().is(statue.asItem()));
+                        int n = li.stream().mapToInt(q -> q.getItem().getCount()).sum();
+                        li.forEach(net.minecraft.world.entity.Entity::discard);
+                        return n;
+                    };
+                    var mode = p.gameMode.getGameModeForPlayer();
+                    BlockPos a = new BlockPos(x - 3, y, z + 4), b = a.east(2), c = a.east(4), d = a.east(6);
+                    p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+                    p.gameMode.destroyBlock(a.above());
+                    log("q242 upper half broken in survival: " + l.getBlockState(a).isAir() + l.getBlockState(a.above()).isAir() + ", items " + fallen.get());
+                    p.gameMode.destroyBlock(b);
+                    log("q242 lower half broken in survival: " + l.getBlockState(b).isAir() + l.getBlockState(b.above()).isAir() + ", items " + fallen.get());
+                    p.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
+                    p.gameMode.destroyBlock(c.above());
+                    log("q242 broken in creative: " + l.getBlockState(c).isAir() + l.getBlockState(c.above()).isAir() + ", items " + fallen.get());
+                    p.setGameMode(mode);
+                    l.setBlockAndUpdate(d.below(), net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
+                    log("q242 ground taken away: " + l.getBlockState(d).isAir() + l.getBlockState(d.above()).isAir() + ", items " + fallen.get());
+                    l.setBlockAndUpdate(d.below(), net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
+                    log("q242 recipe: " + server.getRecipeManager().byKey(BehemothMoon.id("val/fenwillow")).map(q -> q.getResultItem(l.registryAccess()).toString()).orElse("none"));
+                });
+                return 4;
+            });
+        }
+        if (part.startsWith("q242d")) { // the throne, his last phase, his departure: what a true player holds at the end (twice)
+            for (int turn = 0; turn < 2; turn++) {
+                final int k = turn;
+                say239(server, p -> {
+                    if (k == 0) {
+                        look(server, new Vec3(x + 0.5, y, z - 1.5), new Vec3(x + 0.5, y + 1, z + 8));
+                        p.getInventory().clearContent();
+                    }
+                    survive239(p);
+                    server.getCommands().performPrefixedCommand(p.createCommandSourceStack().withPermission(4), "behemothmoon kharzuul " + (k == 0 ? "arene" : "trone"));
+                }, 160);
+                say239(server, p -> server.getCommands().performPrefixedCommand(p.createCommandSourceStack().withPermission(4), "behemothmoon kharzuul phase 6"), 160);
+                STEPS.add(mc2 -> shot(mc2, "scarlet_q242_phase6_" + k));
+                say239(server, p -> server.getCommands().performPrefixedCommand(p.createCommandSourceStack().withPermission(4), "behemothmoon kharzuul vaincre"), 500);
+                STEPS.add(mc2 -> shot(mc2, "scarlet_q242_depart_" + k));
+                say239(server, p -> { }, 420);
+                STEPS.add(mc2 -> shot(mc2, "scarlet_q242_parti_" + k));
+                say239(server, p -> log("q242 end of the fight " + (k + 1) + ": in his bag " + p.getInventory().items.stream().filter(s -> !s.isEmpty()).toList() + ", levels " + p.experienceLevel + ", first victory "
+                        + p.getAdvancements().getOrStartProgress(server.getAdvancements().getAdvancement(BehemothMoon.id("kharzuul_first_victory"))).isDone()), 4);
+            }
+        }
+        if (part.equals("q242") || part.startsWith("q242c")) {
+            STEPS.add(mc2 -> {
+                server.executeBlocking(() -> {
+                    var p = server.getPlayerList().getPlayers().get(0);
+                    var w = server.overworld();
+                    for (String t : new String[]{"khar_zuul", "khar_zuul_normal", "khar_zuul_difficile", "khar_zuul_cauchemar"}) {
+                        var count = new java.util.TreeMap<String, Integer>();
+                        for (int i = 0; i < 4000; i++) {
+                            var params = new net.minecraft.world.level.storage.loot.LootParams.Builder(w).withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.ORIGIN, p.position()).create(net.minecraft.world.level.storage.loot.parameters.LootContextParamSets.CHEST);
+                            server.getLootData().getLootTable(BehemothMoon.id("butin/" + t)).getRandomItemsRaw(new net.minecraft.world.level.storage.loot.LootContext.Builder(params).create(null), s -> count.merge(net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(s.getItem()).getPath(), s.getCount(), Integer::sum));
+                        }
+                        log("q242 4000 times " + t + ": " + count);
+                    }
+                    p.getInventory().clearContent();
+                    for (var d : new dev.behemothmoon.kharzuul.Durete[]{dev.behemothmoon.kharzuul.Durete.PREMIERE, dev.behemothmoon.kharzuul.Durete.PREMIERE, dev.behemothmoon.kharzuul.Durete.NORMAL, dev.behemothmoon.kharzuul.Durete.CAUCHEMAR, dev.behemothmoon.kharzuul.Durete.CAUCHEMAR}) {
+                        log("q242 left after " + d + ": " + dev.behemothmoon.kharzuul.Revanche.laisser(w, p, d));
+                    }
+                    log("q242 in his bag: " + p.getInventory().items.stream().filter(s -> !s.isEmpty()).toList());
+                });
+                mc2.options.hideGui = false;
+                return 10;
+            });
+            STEPS.add(mc2 -> shot(mc2, "scarlet_q242_message"));
+            for (String id : new String[]{"khar_zuul_spawn_egg", "khar_zuul_bow", "khar_zuul_meteor"}) {
+                screen235("butin_" + id, mc2 -> {
+                    try {
+                        dev.behemothmoon.compat.BehemoonJei.montrerButin(id);
+                    } catch (Throwable t) {
+                        log("q242 jei: " + t);
+                    }
+                }, 20);
+            }
+        }
     }
 
     /** v2.38.2: the auras hang on the body, and the water no longer comes over them (part q241: the game's own way; q241ef: Epic Fight's battle mode). */

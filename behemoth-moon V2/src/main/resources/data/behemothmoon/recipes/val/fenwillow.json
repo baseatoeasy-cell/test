@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " S ",
+    "SES",
+    " P "
+  ],
+  "key": {
+    "S": {
+      "item": "behemothmoon:polished_selenite"
+    },
+    "E": {
+      "item": "behemothmoon:pollen_jade"
+    },
+    "P": {
+      "item": "behemothmoon:val_socle"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:statue_de_fenwillow",
+    "count": 1
+  }
+}
