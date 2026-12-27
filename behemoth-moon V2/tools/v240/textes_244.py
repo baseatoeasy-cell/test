@@ -67,9 +67,9 @@ NAMES.update({
     _F + "eclat.dur.normal.quoi": ("Le boss, tel que son mod l'a fait.", "The boss, as his mod made him."),
     _F + "eclat.dur.difficile.quoi": ("Il frappe 35 % plus fort et prend 20 % de moins. Butin : une chance sur deux de doubler chaque objet.", "He strikes 35% harder and takes 20% less. Loot: each thing has one chance in two to be doubled."),
     _F + "eclat.dur.cauchemar.quoi": ("Il frappe 80 % plus fort et prend 40 % de moins. Butin doublé.", "He strikes 80% harder and takes 40% less. Loot doubled."),
-    _F + "eclat.dur.normal.xp": ("XP : 1 Ender Dragon", "XP: 1 Ender Dragon"),
-    _F + "eclat.dur.difficile.xp": ("XP : 2,5 Ender Dragons", "XP: 2.5 Ender Dragons"),
-    _F + "eclat.dur.cauchemar.xp": ("XP : 5 Ender Dragons", "XP: 5 Ender Dragons"),
+    _F + "eclat.dur.normal.xp": ("XP : selon la vie du boss", "XP: by the boss's life"),
+    _F + "eclat.dur.difficile.xp": ("XP : le double", "XP: twice as much"),
+    _F + "eclat.dur.cauchemar.xp": ("XP : le quadruple", "XP: four times as much"),
     # advancements
     _A + "greffe.title": ("L'arme d'un autre monde", "A Weapon from Another World"),
     _A + "greffe.description": ("Greffer le pouvoir d'un boss sur une arme", "Graft a boss's power on a weapon"),

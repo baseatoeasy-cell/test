@@ -4146,6 +4146,7 @@ public final class SkyShots {
         var L = Behemoon.LEVEL;
         if (part.startsWith("q247a")) {
             java.util.Map<Integer, String> avant = new java.util.TreeMap<>();
+            CLIPS_SEEN.clear();
             java.util.function.Supplier<java.util.List<dev.behemothmoon.creature.BehemoonCreature>> elles = () -> server.getLevel(L).getEntitiesOfClass(dev.behemothmoon.creature.BehemoonCreature.class,
                     new net.minecraft.world.phys.AABB(x - 60, y - 20, z - 60, x + 60, y + 30, z + 60), c -> c.baseSpecies().id.equals("garde_eclaireuse"));
             java.util.function.Consumer<String> dire = quand -> {
@@ -4236,6 +4237,7 @@ public final class SkyShots {
             say239(server, p -> {
                 dire.accept("long after");
                 avant.forEach((k, v) -> log("q247 last " + k + " " + v));
+                clipsLog("q247 every clip of", "garde_eclaireuse");
                 if (!elles.get().isEmpty()) {
                     Vec3 at = elles.get().get(0).position();
                     look(server, at.add(2.5, 0.6, -2.5), at.add(0, 0.9, 0));
@@ -4400,7 +4402,10 @@ public final class SkyShots {
                             p.getMaxHealth(), p.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED), p.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE))), 2);
                     if (haut) {
                         camera238(net.minecraft.client.CameraType.THIRD_PERSON_BACK);
-                        say239(server, p -> look(server, new Vec3(x + 0.5, y, z + 0.5), new Vec3(x + 0.5, y + 0.6, z + 6)), 30);
+                        say239(server, p -> {
+                            look(server, new Vec3(x + 0.5, y, z + 0.5), new Vec3(x + 0.5, y + 0.2, z + 5));
+                            survive239(p); // (on his feet)
+                        }, 30);
                         STEPS.add(mc2 -> shot(mc2, "scarlet_q247_tenue_" + n));
                         camera238(net.minecraft.client.CameraType.THIRD_PERSON_FRONT);
                         say239(server, p -> { }, 6);

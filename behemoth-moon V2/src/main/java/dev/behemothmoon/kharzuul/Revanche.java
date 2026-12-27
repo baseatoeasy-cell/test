@@ -597,12 +597,8 @@ public final class Revanche extends SavedData {
             return;
         }
         for (ServerPlayer p : l) {
-            DUS.add(new Du(p.getUUID(), 0, 0));
-            DUS.get(DUS.size() - 1).points = switch (c.durete) {
-                case CAUCHEMAR -> 60_000;
-                case DIFFICILE -> 30_000;
-                default -> 12_000;
-            };
+            // (by his life, and never a way to get rich: 1500, 3000 or 6000 points for the Wither)
+            DUS.add(new Du(p.getUUID(), (int) Math.min(30_000, (c.ombre == null ? 100 : c.ombre.getMaxHealth()) * (c.durete == Durete.CAUCHEMAR ? 20 : c.durete == Durete.DIFFICILE ? 10 : 5)), 0));
             titre(p, 8, 70, 20, nom(c.souvenir).withStyle(x -> x.withColor(c.durete.nomEn())), Component.translatable("behemothmoon.fusion.eclat.vaincu").withStyle(x -> x.withColor(c.durete.motEn())));
             dev.behemothmoon.advancement.ModTriggers.award(p, "souvenir");
         }
