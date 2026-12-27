@@ -26,7 +26,7 @@ import java.util.EnumSet;
 import java.util.UUID;
 
 /** v2.41.0 - the soldiers of a round stone: what they do at peace, and how the stone knows them. */
-@Mod.EventBusSubscriber(modid = BehemothMoon.MODID)
+@Mod.EventBusSubscriber(modid = BehemothMoon.MOD_ID)
 public final class Soldats {
 
     private Soldats() {

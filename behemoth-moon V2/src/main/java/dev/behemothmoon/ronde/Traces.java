@@ -32,7 +32,7 @@ import java.util.UUID;
  * blocks and at each turn. Crouching on the ground (or clicking the stone again) ends it: back near the start it is a loop, elsewhere they come and
  * go. Whoever holds a round stone in creative sees the ways and the circles of those around him.
  */
-@Mod.EventBusSubscriber(modid = BehemothMoon.MODID)
+@Mod.EventBusSubscriber(modid = BehemothMoon.MOD_ID)
 public final class Traces {
 
     static final int MAX = 200;
