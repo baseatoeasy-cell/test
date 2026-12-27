@@ -27,20 +27,20 @@
  ],
  "seal_vesh_moon": [
   [
-   "À briser le jour : la Lune de Vesh se lève la nuit suivante. Il ne répond qu'à ceux qui ont vaincu Khar'Zuul.",
+   "À briser le jour : la Lune de Vesh se lève la nuit suivante. Il ne répond qu'aux Héros astraux, ceux qui ont vaincu Khar'Zuul au Cœur Noir.",
    "Cette nuit-là : trois ancres et leurs gardes, les vagues de la Légion, le poing de Khar'Zuul, puis un bras droit. Tout doit être fini avant l'aube. Le détail est dans l'Almanach lunaire."
   ],
   [
-   "Break it by day: the Moon of Vesh rises the next night. It only answers those who have beaten Khar'Zuul.",
+   "Break it by day: the Moon of Vesh rises the next night. It only answers Astral Heroes, those who have beaten Khar'Zuul of the Black Heart.",
    "That night: three anchors and their guards, the waves of the Legion, Khar'Zuul's fist, then a right arm. All of it must be done before dawn. The details are in the Lunar Almanac."
   ]
  ],
  "coeur_de_vesh": [
   [
-   "Dans le cœur tombé de la Lune de Vesh, un par nuit gagnée. Clic droit : un cœur de vie permanent, gardé après la mort, 10 au maximum."
+   "Dans le cœur tombé de la Lune de Vesh, un par nuit gagnée. Clic droit : deux cœurs de vie permanents, gardés après la mort, 10 fois au maximum."
   ],
   [
-   "In the fallen heart of the Moon of Vesh, one for each night won. Right click: a permanent heart, kept after death, 10 at most."
+   "In the fallen heart of the Moon of Vesh, one for each night won. Right click: two permanent hearts, kept after death, 10 times at most."
   ]
  ],
  "braise_de_vesh": [
@@ -56,11 +56,11 @@
  "main_de_vesh": [
   [
    "Dans le cœur tombé de la Lune de Vesh : 4 % de chance la première nuit gagnée, 3 % de plus à chaque nuit sans elle.",
-   "Clic droit : le poing de Khar'Zuul tombe du ciel sur ce que tu vises, jusqu'à 48 blocs. Cinq fois tes dégâts, 160 au minimum. Repos : 45 secondes."
+   "Clic droit : le poing de Khar'Zuul tombe du ciel sur ce que tu vises, jusqu'à 48 blocs. Quinze fois tes dégâts, 480 au minimum. Repos : 45 secondes."
   ],
   [
    "In the fallen heart of the Moon of Vesh: 4% chance the first night won, 3% more for each night without it.",
-   "Right click: Khar'Zuul's fist falls from the sky on what you aim at, up to 48 blocks away. Five times your damage, 160 at least. Rest: 45 seconds."
+   "Right click: Khar'Zuul's fist falls from the sky on what you aim at, up to 48 blocks away. Fifteen times your damage, 480 at least. Rest: 45 seconds."
   ]
  ]
 }

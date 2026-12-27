@@ -3979,6 +3979,27 @@ public final class SkyShots {
                 return 4;
             });
         }
+        if (part.startsWith("q242d")) { // the throne, his last phase, his departure: what a true player holds at the end (twice)
+            for (int turn = 0; turn < 2; turn++) {
+                final int k = turn;
+                say239(server, p -> {
+                    if (k == 0) {
+                        look(server, new Vec3(x + 0.5, y, z - 1.5), new Vec3(x + 0.5, y + 1, z + 8));
+                        p.getInventory().clearContent();
+                    }
+                    survive239(p);
+                    server.getCommands().performPrefixedCommand(p.createCommandSourceStack().withPermission(4), "behemothmoon kharzuul " + (k == 0 ? "arene" : "trone"));
+                }, 160);
+                say239(server, p -> server.getCommands().performPrefixedCommand(p.createCommandSourceStack().withPermission(4), "behemothmoon kharzuul phase 6"), 160);
+                STEPS.add(mc2 -> shot(mc2, "scarlet_q242_phase6_" + k));
+                say239(server, p -> server.getCommands().performPrefixedCommand(p.createCommandSourceStack().withPermission(4), "behemothmoon kharzuul vaincre"), 500);
+                STEPS.add(mc2 -> shot(mc2, "scarlet_q242_depart_" + k));
+                say239(server, p -> { }, 420);
+                STEPS.add(mc2 -> shot(mc2, "scarlet_q242_parti_" + k));
+                say239(server, p -> log("q242 end of the fight " + (k + 1) + ": in his bag " + p.getInventory().items.stream().filter(s -> !s.isEmpty()).toList() + ", levels " + p.experienceLevel + ", first victory "
+                        + p.getAdvancements().getOrStartProgress(server.getAdvancements().getAdvancement(BehemothMoon.id("kharzuul_first_victory"))).isDone()), 4);
+            }
+        }
         if (part.equals("q242") || part.startsWith("q242c")) {
             STEPS.add(mc2 -> {
                 server.executeBlocking(() -> {

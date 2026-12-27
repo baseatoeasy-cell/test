@@ -148,6 +148,7 @@ public final class BehemoonGuides {
     public static void categories(IRecipeCategoryRegistration reg) {
         IGuiHelper gui = reg.getJeiHelpers().getGuiHelper();
         reg.addRecipeCategories(new Category(gui, ANVIL, "enclume", st("enclume_heliorite"), AtelierGuide.W, AtelierGuide.H + 22, false));
+        VeshGuide.categories(reg);
         reg.addRecipeCategories(new Category(gui, PRESS, "presse", st("presse_trempe"), 176, 76, false));
         for (String s : STATIONS) {
             reg.addRecipeCategories(new Category(gui, TYPES.get(s), s, station(s), 160, 62, true));
@@ -162,6 +163,7 @@ public final class BehemoonGuides {
         for (String a : new String[]{"enclume_selenite", "enclume_argent_lunaire", "enclume_sanguinite", "enclume_heliorite"}) {
             reg.addRecipeCatalyst(st(a), ANVIL);
         }
+        VeshGuide.catalysts(reg);
         reg.addRecipeCatalyst(st("presse_trempe"), PRESS);
         for (String s : STATIONS) {
             if (s.equals("feu")) {
@@ -277,8 +279,10 @@ public final class BehemoonGuides {
         ItemStack h4 = Tempering.temper(h, 4);
         anvils.add(anvilGuide(Kind.HELIORITE, 3, h, st("plaque_trempe_4"), h4, pr("trempe", "IV", 50 + 75 + 100 + 150), "heliorite_trempe"));
         anvils.add(anvilGuide(Kind.HELIORITE, 2, heavy, st("lunar_silver_ingot"), fresh, pr("lingot"), "argent_restaurer"));
+        anvils.addAll(VeshGuide.enclumes());
         anvils.removeIf(g -> g.slots().stream().anyMatch(s -> s.stacks().stream().allMatch(ItemStack::isEmpty)));
         reg.addRecipes(ANVIL, anvils);
+        VeshGuide.recipes(reg);
 
         // the press: its four plates
         List<Guide> plates = new ArrayList<>();

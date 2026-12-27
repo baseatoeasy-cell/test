@@ -1,0 +1,34 @@
+{
+  "parent": "behemothmoon:vesh_moon_won",
+  "display": {
+    "icon": {
+      "item": "minecraft:sunflower"
+    },
+    "title": {
+      "translate": "advancements.behemothmoon.jour_de_gloire.title"
+    },
+    "description": {
+      "translate": "advancements.behemothmoon.jour_de_gloire.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "fait": {
+      "trigger": "behemothmoon:event",
+      "conditions": {
+        "event": "jour_de_gloire"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "fait"
+    ]
+  ],
+  "rewards": {
+    "experience": 500
+  }
+}
