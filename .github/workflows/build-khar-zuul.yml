@@ -7,6 +7,10 @@ on:
   push:
     branches: [khar-zuul]
   workflow_dispatch:
+    inputs:
+      travail:
+        description: "essai: the trial on a server alone, nothing published (its report is in the log)"
+        default: ""
 
 env:
   OU: ${{ github.ref_name == 'khar-zuul' && 'builds' || 'essai' }}-khar-zuul
@@ -47,13 +51,18 @@ jobs:
           mkdir -p run
           echo "eula=true" > run/eula.txt
           printf "online-mode=false\nspawn-protection=0\nlevel-type=minecraft\\\\:flat\ndifficulty=hard\nmax-tick-time=-1\n" > run/server.properties
-          timeout 1500 ./gradlew runServer --no-daemon > /tmp/out/serveur.txt 2>&1 || true
+          ulimit -f 1048576   # (1 GiB a file: a server that repeats itself must not fill the disk and take the machine with it)
+          (while sleep 60; do date -u +%T; free -m | sed -n 2p; df -h / | tail -1; tail -n 1 run/kharzuul-essai.txt | cut -c1-200; ls -l run/logs/latest.log; done) & SUIVI=$!
+          timeout -k 30 1500 ./gradlew runServer --no-daemon > /tmp/out/serveur.txt 2>&1 || true
+          kill $SUIVI || true
+          pkill -9 -f fml.loading || true
+          tail -n 25 run/kharzuul-essai.txt | cut -c1-220; tail -n 15 /tmp/out/serveur.txt | cut -c1-300
           cp run/kharzuul-essai.txt /tmp/out/essai.txt || true
           grep -nE "ERROR|Exception|Caused by|at dev.behemothmoon.kharzuul" run/logs/latest.log | head -80 > /tmp/out/erreurs.txt || true
           tail -c 60000 /tmp/out/serveur.txt > /tmp/out/s && mv /tmp/out/s /tmp/out/serveur.txt
           cp /tmp/mods.toml src/main/resources/META-INF/mods.toml
       - name: Publish on "essai-khar-zuul"
-        if: always()
+        if: always() && inputs.travail != 'essai'
         run: |
           mkdir -p /tmp/out && cd /tmp/out
           ls -l *.jar > taille.txt || true
@@ -67,6 +76,7 @@ jobs:
           git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" "$OU"
 
   vues:
+    if: inputs.travail != 'essai'
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
@@ -150,6 +160,7 @@ jobs:
           git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" "${OU}-vues"
 
   banc:
+    if: inputs.travail != 'essai'
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
@@ -229,6 +240,7 @@ jobs:
           git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" "${OU}-banc"
 
   film:
+    if: inputs.travail != 'essai'
     runs-on: ubuntu-24.04
     timeout-minutes: 150
     strategy:
