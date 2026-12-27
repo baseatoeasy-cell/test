@@ -1,0 +1,9 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "behemothmoon:shard_sanguinite",
+   "required": false
+  }
+ ]
+}

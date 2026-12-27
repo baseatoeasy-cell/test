@@ -1,0 +1,21 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "botanypots"
+  }
+ ],
+ "type": "botanypots:soil",
+ "input": {
+  "item": "behemothmoon:selenian_grass"
+ },
+ "display": {
+  "block": "behemothmoon:selenian_grass"
+ },
+ "categories": [
+  "dirt",
+  "grass",
+  "selenien"
+ ],
+ "growthModifier": 1.0
+}

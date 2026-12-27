@@ -2478,6 +2478,8 @@ public final class SkyShots {
             lord239(server, x, y, z, clear, part);
         } else if (part.startsWith("q240")) {
             combat240(server, x, y, z, part);
+        } else if (part.startsWith("q246")) {
+            liens246(server, x, y, z, part);
         } else if (part.startsWith("q245")) {
             soir245(server, x, y, z, part);
         } else if (part.startsWith("q244")) {
@@ -3886,7 +3888,8 @@ public final class SkyShots {
         var ch = new io.netty.channel.embedded.EmbeddedChannel(c);
         ch.attr(net.minecraft.network.Connection.ATTRIBUTE_PROTOCOL).set(net.minecraft.network.ConnectionProtocol.PLAY);
         server.getPlayerList().placeNewPlayer(c, q);
-        q.teleportTo(w, at.x, at.y, at.z, 0, 0);
+        q.setGameMode(net.minecraft.world.level.GameType.CREATIVE); // (allowed through, as a builder is)
+        dev.behemothmoon.world.BifrostTravel.carry(q, w, at, 0, 0);
         q.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
         q.setInvulnerable(true);
         return q;
@@ -4123,6 +4126,223 @@ public final class SkyShots {
                 say239(server, p -> server.getCommands().performPrefixedCommand(p.createCommandSourceStack().withPermission(4), "behemothmoon vesh etat"), 100);
                 STEPS.add(mc2 -> shot(mc2, "scarlet_q245_barre_" + k + "b"));
             }
+        }
+    }
+
+    /** v2.43.0: the links with the other mods, with those mods (q246a what they have read, the pieces, the crops and the bees in sight, the gems found; q246b the pages of JEI). */
+    private static void liens246(MinecraftServer server, int x, int y, int z, String part) {
+        STEPS.add(mc2 -> {
+            mc2.options.hideGui = part.startsWith("q246a");
+            return 2;
+        });
+        final int fy = y - 1;
+        var L = Behemoon.LEVEL;
+        java.util.function.Function<String, net.minecraft.world.item.Item> item = n -> net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation(n));
+        if (part.startsWith("q246a")) {
+            say239(server, p -> {
+                p.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
+                // every recipe written, against every recipe read
+                java.util.Set<String> lues = new java.util.TreeSet<>();
+                int vides = 0;
+                for (var r : server.getRecipeManager().getRecipes()) {
+                    if (r.getId().getNamespace().equals("behemothmoon") && r.getId().getPath().startsWith("liens/")) {
+                        lues.add(r.getId().getPath());
+                        for (var i : r.getIngredients()) {
+                            if (!i.isEmpty() && i.getItems().length == 0 || i.getItems().length > 0 && i.getItems()[0].is(net.minecraft.world.item.Items.BARRIER)) {
+                                log("q246 EMPTY ingredient in " + r.getId());
+                            }
+                        }
+                        if (r.isIncomplete()) {
+                            log("q246 INCOMPLETE " + r.getId());
+                            vides++;
+                        }
+                    }
+                }
+                java.util.Set<String> ecrites = new java.util.TreeSet<>();
+                server.getResourceManager().listResources("recipes/liens", q -> q.getNamespace().equals("behemothmoon") && q.getPath().endsWith(".json")).keySet().forEach(q -> ecrites.add(q.getPath().substring(8, q.getPath().length() - 5)));
+                log("q246 recipes written " + ecrites.size() + ", read " + lues.size() + ", incomplete " + vides);
+                ecrites.stream().filter(q -> !lues.contains(q)).forEach(q -> log("q246 NOT READ " + q));
+                for (String n : new String[]{"lunar_silver_seeds", "lunar_silver_essence", "sanguinite_seeds", "selenite_seeds", "heliorite_seeds", "heliorite_essence", "drake_de_vesh_seeds", "lava_golem_seeds", "valcorne_seeds"}) {
+                    var i = item.apply("mysticalagriculture:" + n);
+                    log("q246 " + n + ": " + new net.minecraft.world.item.ItemStack(i).getHoverName().getString() + (i == net.minecraft.world.item.Items.AIR ? " MISSING" : ""));
+                }
+                int infusion = 0;
+                for (var r : server.getRecipeManager().getRecipes()) {
+                    var id = net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(r.getResultItem(server.registryAccess()).getItem());
+                    if (id != null && id.getNamespace().equals("mysticalagriculture") && id.getPath().matches("(lunar_silver|sanguinite|selenite|heliorite|drake_de_vesh|lava_golem|valcorne)_seeds")) {
+                        log("q246 seed recipe " + r.getId() + " " + net.minecraftforge.registries.ForgeRegistries.RECIPE_TYPES.getKey(r.getType()) + ": " + r.getIngredients().stream().map(i -> i.getItems().length == 0 ? "NOTHING" : i.getItems()[0].toString()).toList());
+                        infusion++;
+                    }
+                }
+                try {
+                    Object l = Class.forName("cy.jdkdigital.productivebees.setup.BeeReloadListener").getField("INSTANCE").get(null);
+                    var m = (java.util.Map<?, ?>) l.getClass().getMethod("getData").invoke(l);
+                    log("q246 bees: " + m.keySet().stream().filter(k -> k.toString().startsWith("behemothmoon")).toList());
+                } catch (Throwable t) {
+                    log("q246 bees " + t);
+                }
+                for (String[] q : new String[][]{{"dev.shadowsoffire.hostilenetworks.data.DataModelRegistry", "models"}, {"dev.shadowsoffire.apotheosis.adventure.socket.gem.GemRegistry", "gems"}}) {
+                    try {
+                        Object l = Class.forName(q[0]).getField("INSTANCE").get(null);
+                        var m = (java.util.Collection<?>) l.getClass().getMethod("getKeys").invoke(l);
+                        log("q246 " + q[1] + ": " + m.stream().filter(k -> k.toString().startsWith("behemothmoon")).toList() + " of " + m.size());
+                    } catch (Throwable t) {
+                        log("q246 " + q[1] + " " + t);
+                    }
+                }
+                for (String g : new String[]{"val", "croissant", "legion", "vesh"}) {
+                    var s = dev.behemothmoon.liens.Liens.gemme(g, "mythic", p.getRandom());
+                    log("q246 gem " + g + ": " + s.getHoverName().getString() + " | " + s.getTooltipLines(p, net.minecraft.world.item.TooltipFlag.NORMAL).stream().map(net.minecraft.network.chat.Component::getString).toList());
+                }
+            }, 10);
+            // a wall of the pieces, a row of ripe plants, four bees
+            java.util.List<net.minecraft.world.item.ItemStack> objets = new java.util.ArrayList<>();
+            say239(server, p -> {
+                var w = server.getLevel(L);
+                w.getEntitiesOfClass(net.minecraft.world.entity.Mob.class, new net.minecraft.world.phys.AABB(p.blockPosition()).inflate(90)).forEach(net.minecraft.world.entity.Entity::discard);
+                for (BlockPos q : BlockPos.betweenClosed(x - 14, fy - 2, z - 6, x + 14, fy + 14, z + 14)) {
+                    w.setBlock(q, q.getY() <= fy ? net.minecraft.world.level.block.Blocks.SMOOTH_STONE.defaultBlockState() : q.getZ() == z + 10 && q.getY() < fy + 9 ? net.minecraft.world.level.block.Blocks.GRAY_CONCRETE.defaultBlockState() : net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2);
+                }
+                dev.behemothmoon.liens.Liens.ITEMS.getEntries().forEach(i -> objets.add(new net.minecraft.world.item.ItemStack(i.get())));
+                String[] noms = {"lunar_silver", "sanguinite", "selenite", "heliorite", "drake_de_vesh", "lava_golem", "valcorne"};
+                for (String n : noms) {
+                    objets.add(new net.minecraft.world.item.ItemStack(item.apply("mysticalagriculture:" + n + "_essence")));
+                    objets.add(new net.minecraft.world.item.ItemStack(item.apply("mysticalagriculture:" + n + "_seeds")));
+                }
+                for (String g : new String[]{"val", "croissant", "legion", "vesh"}) {
+                    objets.add(dev.behemothmoon.liens.Liens.gemme(g, "mythic", p.getRandom()));
+                }
+                for (String b : new String[]{"jade_du_val", "lunar_silver", "sanguinite", "heliorite"}) {
+                    var s = new net.minecraft.world.item.ItemStack(item.apply("productivebees:configurable_honeycomb"));
+                    s.getOrCreateTagElement("EntityTag").putString("type", "behemothmoon:" + b);
+                    objets.add(s);
+                }
+                for (int i = 0; i < objets.size(); i++) {
+                    var f = new net.minecraft.world.entity.decoration.ItemFrame(w, new BlockPos(x + 5 - i % 11, fy + 6 - i / 11, z + 9), net.minecraft.core.Direction.NORTH);
+                    f.setItem(objets.get(i), false);
+                    f.setInvisible(true);
+                    w.addFreshEntity(f);
+                }
+                for (int i = 0; i < noms.length; i++) {
+                    var b = net.minecraftforge.registries.ForgeRegistries.BLOCKS.getValue(new net.minecraft.resources.ResourceLocation("mysticalagriculture", noms[i] + "_crop"));
+                    BlockPos q = new BlockPos(x + 6 - i * 2, fy, z + 5);
+                    w.setBlock(q.below(), i == 3 ? net.minecraftforge.registries.ForgeRegistries.BLOCKS.getValue(BehemothMoon.id("heliorite_block")).defaultBlockState() : net.minecraft.world.level.block.Blocks.DIRT.defaultBlockState(), 2);
+                    w.setBlock(q, net.minecraft.world.level.block.Blocks.FARMLAND.defaultBlockState().setValue(net.minecraft.world.level.block.FarmBlock.MOISTURE, 7), 2);
+                    w.setBlock(q.above(), ((net.minecraft.world.level.block.CropBlock) b).getStateForAge(7), 2);
+                    log("q246 plant " + noms[i] + " gives " + net.minecraft.world.level.block.Block.getDrops(w.getBlockState(q.above()), w, q.above(), null));
+                }
+                String[] bees = {"jade_du_val", "lunar_silver", "sanguinite", "heliorite"};
+                for (int i = 0; i < 4; i++) {
+                    var e = net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getValue(new net.minecraft.resources.ResourceLocation("productivebees", "configurable_bee"));
+                    var t = new net.minecraft.nbt.CompoundTag();
+                    t.putString("id", "productivebees:configurable_bee");
+                    t.putString("type", "behemothmoon:" + bees[i]);
+                    t.putBoolean("NoAI", true);
+                    var m = net.minecraft.world.entity.EntityType.loadEntityRecursive(t, w, u -> u);
+                    if (m != null) {
+                        m.moveTo(x + 5 - i * 3 + 0.5, fy + 1.6, z + 2.5, 215, 0);
+                        w.addFreshEntity(m);
+                        log("q246 bee " + bees[i] + ": " + m.getName().getString());
+                    } else {
+                        log("q246 bee " + bees[i] + " MISSING, " + e);
+                    }
+                }
+                look(server, new Vec3(x + 0.5, y + 1.2, z - 1), new Vec3(x + 0.5, y + 2.4, z + 9));
+            }, 60);
+            STEPS.add(mc2 -> shot(mc2, "scarlet_q246_mur"));
+            say239(server, p -> look(server, new Vec3(x + 0.5, y + 1.2, z + 2.6), new Vec3(x + 0.5, y + 2.8, z + 9)), 20);
+            STEPS.add(mc2 -> shot(mc2, "scarlet_q246_objets"));
+            say239(server, p -> look(server, new Vec3(x + 3.5, y + 0.6, z + 1.8), new Vec3(x + 3.5, y - 0.3, z + 5.5)), 20);
+            STEPS.add(mc2 -> shot(mc2, "scarlet_q246_plants_1"));
+            say239(server, p -> look(server, new Vec3(x - 3.5, y + 0.6, z + 1.8), new Vec3(x - 3.5, y - 0.3, z + 5.5)), 20);
+            STEPS.add(mc2 -> shot(mc2, "scarlet_q246_plants_2"));
+            say239(server, p -> look(server, new Vec3(x + 1.0, y + 0.8, z - 2.2), new Vec3(x + 1.0, y + 0.9, z + 2.5)), 20);
+            STEPS.add(mc2 -> shot(mc2, "scarlet_q246_bees"));
+            say239(server, p -> { // how fast they answer: heliorite on its block, off its block, silver
+                var w = server.getLevel(L);
+                String[] n = {"lunar_silver", "heliorite", "heliorite"};
+                for (int i = 0; i < 3; i++) {
+                    var b = (net.minecraft.world.level.block.CropBlock) net.minecraftforge.registries.ForgeRegistries.BLOCKS.getValue(new net.minecraft.resources.ResourceLocation("mysticalagriculture", n[i] + "_crop"));
+                    BlockPos q = new BlockPos(x + 6 - i * 4, fy + 1, z - 3);
+                    w.setBlock(q.below(2), i == 1 ? net.minecraftforge.registries.ForgeRegistries.BLOCKS.getValue(BehemothMoon.id("heliorite_block")).defaultBlockState() : net.minecraft.world.level.block.Blocks.DIRT.defaultBlockState(), 2);
+                    w.setBlock(q.below(), net.minecraft.world.level.block.Blocks.FARMLAND.defaultBlockState().setValue(net.minecraft.world.level.block.FarmBlock.MOISTURE, 7), 2);
+                    w.setBlock(q.east(), net.minecraft.world.level.block.Blocks.GLOWSTONE.defaultBlockState(), 3);
+                    int ticks = 0, mures = 0;
+                    for (int k = 0; k < 20000; k++) {
+                        if (w.getBlockState(q).getBlock() != b || b.isMaxAge(w.getBlockState(q))) {
+                            mures += w.getBlockState(q).getBlock() == b ? 1 : 0;
+                            w.setBlock(q, b.getStateForAge(0), 2);
+                        }
+                        w.getBlockState(q).randomTick(w, q, w.random);
+                        ticks++;
+                    }
+                    log("q246 " + n[i] + (i == 2 ? " without its block" : "") + ": ripe " + mures + " times in " + ticks + " random ticks");
+                }
+            }, 30);
+            say239(server, p -> { // the gems: what is found, and how often
+                survive239(p);
+                var w = server.getLevel(L);
+                p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.NETHERITE_PICKAXE));
+                java.util.function.Supplier<java.util.Map<String, Integer>> ramasse = () -> {
+                    java.util.Map<String, Integer> m = new java.util.TreeMap<>();
+                    for (var e : w.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(p.blockPosition()).inflate(40))) {
+                        if (e.getItem().hasTag() && e.getItem().getTag().contains("gem")) {
+                            m.merge(e.getItem().getTag().getString("gem") + " " + e.getItem().getTagElement("affix_data").getString("rarity"), 1, Integer::sum);
+                        }
+                        e.discard();
+                    }
+                    return m;
+                };
+                Object[][] q = {{"legionnaire_de_ligne", 400}, {"drake_de_vesh", 100}, {"valcorne", 100}};
+                for (Object[] o : q) {
+                    for (int i = 0; i < (int) o[1]; i++) {
+                        if (net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getValue(BehemothMoon.id((String) o[0])).create(w) instanceof net.minecraft.world.entity.Mob m) {
+                            m.moveTo(x + 0.5, y, z + 1.5, 0, 0);
+                            w.addFreshEntity(m);
+                            m.setTarget(p);
+                            var s = w.damageSources().playerAttack(p);
+                            java.util.List<net.minecraft.world.entity.item.ItemEntity> l = new java.util.ArrayList<>();
+                            net.minecraftforge.common.ForgeHooks.onLivingDrops(m, s, l, 0, true);
+                            l.forEach(w::addFreshEntity);
+                            m.discard();
+                        }
+                    }
+                    log("q246 " + o[1] + " " + o[0] + " beaten: " + ramasse.get());
+                }
+            }, 10);
+            say239(server, p -> server.getCommands().performPrefixedCommand(p.createCommandSourceStack().withPermission(4).withSuppressedOutput(), "fillbiome " + (x - 8) + " " + (y - 8) + " " + (z - 12) + " " + (x + 8) + " " + (y + 8) + " " + (z + 4) + " behemothmoon:selenian_vale"), 20);
+            say239(server, p -> {
+                var w = server.getLevel(L);
+                BlockPos q = new BlockPos(x, y, z - 2);
+                int n = 0;
+                for (int i = 0; i < 1000; i++) {
+                    w.setBlock(q, net.minecraftforge.registries.ForgeRegistries.BLOCKS.getValue(BehemothMoon.id("lunar_silver_ore")).defaultBlockState(), 2);
+                    n += p.gameMode.destroyBlock(q) ? 1 : 0;
+                }
+                java.util.Map<String, Integer> m = new java.util.TreeMap<>();
+                for (var e : w.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(p.blockPosition()).inflate(40))) {
+                    m.merge(e.getItem().hasTag() && e.getItem().getTag().contains("gem") ? e.getItem().getTag().getString("gem") : e.getItem().getItem().toString(), e.getItem().getCount(), Integer::sum);
+                    e.discard();
+                }
+                log("q246 " + n + " ores mined in " + w.getBiome(q).unwrapKey().get().location() + ": " + m);
+            }, 4);
+            return;
+        }
+        // the pages of JEI, as U shows them
+        String[] pages = {"behemothmoon:crushed_raw_lunar_silver", "behemothmoon:dust_sanguinite", "behemothmoon:deep_heliorite_ore", "mysticalagriculture:heliorite_seeds", "mysticalagriculture:valcorne_seeds", "productivebees:stone_nest", "behemothmoon:behemoon_prediction", "behemothmoon:jade_sapling", "@vesh", "=behemothmoon:lunar_silver_ingot", "=behemothmoon:heliorite", "=mysticalagriculture:heliorite_seeds", "=behemothmoon:shard_sanguinite"};
+        for (int i = 0; i < pages.length; i++) {
+            String q = pages[i];
+            final int k = i;
+            STEPS.add(mc2 -> {
+                var s = q.startsWith("@") ? dev.behemothmoon.liens.Liens.gemme(q.substring(1), "epic", net.minecraft.util.RandomSource.create()) : new net.minecraft.world.item.ItemStack(item.apply(q.replace("=", "")));
+                log("q246 page " + q + ": " + (q.startsWith("=") ? dev.behemothmoon.compat.BehemoonJei.showRecipes(s) : dev.behemothmoon.compat.BehemoonJei.showUses(s)) + ", information pages " + dev.behemothmoon.compat.BehemoonJei.infoPages(s));
+                return 30;
+            });
+            STEPS.add(mc2 -> shot(mc2, "scarlet_q246_jei_" + k));
+            STEPS.add(mc2 -> {
+                mc2.setScreen(null);
+                return 6;
+            });
         }
     }
 

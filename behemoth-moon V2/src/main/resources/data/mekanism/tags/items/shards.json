@@ -1,0 +1,13 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "#mekanism:shards/lunar_silver",
+   "required": false
+  },
+  {
+   "id": "#mekanism:shards/sanguinite",
+   "required": false
+  }
+ ]
+}

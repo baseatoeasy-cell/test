@@ -1,0 +1,23 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "mysticalagriculture"
+  }
+ ],
+ "type": "cucumber:shaped_no_mirror",
+ "pattern": [
+  " E ",
+  "EEE",
+  " E "
+ ],
+ "key": {
+  "E": {
+   "item": "mysticalagriculture:valcorne_essence"
+  }
+ },
+ "result": {
+  "item": "behemothmoon:peau_valcorne",
+  "count": 3
+ }
+}

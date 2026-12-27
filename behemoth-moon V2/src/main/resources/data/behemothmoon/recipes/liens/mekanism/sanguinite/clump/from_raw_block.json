@@ -1,0 +1,22 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "mekanism"
+  }
+ ],
+ "type": "mekanism:purifying",
+ "chemicalInput": {
+  "amount": 2,
+  "gas": "mekanism:oxygen"
+ },
+ "itemInput": {
+  "ingredient": {
+   "tag": "forge:storage_blocks/raw_sanguinite"
+  }
+ },
+ "output": {
+  "item": "behemothmoon:clump_sanguinite",
+  "count": 18
+ }
+}

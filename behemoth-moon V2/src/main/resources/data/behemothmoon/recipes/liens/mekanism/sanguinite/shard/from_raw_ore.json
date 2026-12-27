@@ -1,0 +1,23 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "mekanism"
+  }
+ ],
+ "type": "mekanism:injecting",
+ "chemicalInput": {
+  "amount": 1,
+  "gas": "mekanism:hydrogen_chloride"
+ },
+ "itemInput": {
+  "amount": 3,
+  "ingredient": {
+   "tag": "forge:raw_materials/sanguinite"
+  }
+ },
+ "output": {
+  "item": "behemothmoon:shard_sanguinite",
+  "count": 8
+ }
+}

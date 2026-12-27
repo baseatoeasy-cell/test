@@ -1,0 +1,16 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "create"
+  }
+ ],
+ "type": "minecraft:blasting",
+ "category": "misc",
+ "cookingtime": 100,
+ "experience": 0.1,
+ "ingredient": {
+  "item": "behemothmoon:crushed_raw_lunar_silver"
+ },
+ "result": "behemothmoon:lunar_silver_ingot"
+}

@@ -1,0 +1,26 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "productivebees"
+  },
+  {
+   "type": "productivebees:bee_exists",
+   "bee": "behemothmoon:lunar_silver"
+  },
+  {
+   "type": "productivebees:bee_exists",
+   "bee": "behemothmoon:sanguinite"
+  },
+  {
+   "type": "productivebees:bee_exists",
+   "bee": "behemothmoon:heliorite"
+  }
+ ],
+ "type": "productivebees:bee_breeding",
+ "parent1": "behemothmoon:lunar_silver",
+ "parent2": "behemothmoon:sanguinite",
+ "offspring": [
+  "behemothmoon:heliorite"
+ ]
+}

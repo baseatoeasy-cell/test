@@ -1,0 +1,6 @@
+{
+ "parent": "item/generated",
+ "textures": {
+  "layer0": "behemothmoon:item/essence/lava_golem_essence"
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "productivebees"
+  }
+ ],
+ "flowerTag": "behemothmoon:fleurs_du_val",
+ "primaryColor": "#c62f2f",
+ "secondaryColor": "#3a0a10",
+ "particleColor": "#ff8a5c",
+ "size": 0.9,
+ "attributes": {
+  "productivity": 1,
+  "temper": 2,
+  "endurance": 2
+ },
+ "fireproof": true,
+ "breedingItem": "behemothmoon:sanguinite_nugget",
+ "breedingItemCount": 4
+}

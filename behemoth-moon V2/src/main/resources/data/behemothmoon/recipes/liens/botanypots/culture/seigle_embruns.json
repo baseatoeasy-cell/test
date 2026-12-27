@@ -1,0 +1,39 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "botanypots"
+  }
+ ],
+ "type": "botanypots:crop",
+ "seed": {
+  "item": "behemothmoon:graines_seigle_embruns"
+ },
+ "categories": [
+  "dirt",
+  "farmland"
+ ],
+ "growthTicks": 1400,
+ "display": {
+  "type": "botanypots:aging",
+  "block": "behemothmoon:culture_seigle_embruns"
+ },
+ "drops": [
+  {
+   "chance": 1.0,
+   "output": {
+    "item": "behemothmoon:seigle_embruns"
+   },
+   "minRolls": 1,
+   "maxRolls": 2
+  },
+  {
+   "chance": 0.05,
+   "output": {
+    "item": "behemothmoon:graines_seigle_embruns"
+   },
+   "minRolls": 1,
+   "maxRolls": 1
+  }
+ ]
+}

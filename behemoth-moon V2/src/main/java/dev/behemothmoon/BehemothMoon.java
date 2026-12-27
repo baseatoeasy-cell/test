@@ -95,6 +95,7 @@ public final class BehemothMoon {
         dev.behemothmoon.croissant.Escales.register(modBus); // v2.36.0 - its people, their posts and goods
         dev.behemothmoon.val.Meubles.register(modBus); // the elders' furniture, the two trophies
         dev.behemothmoon.aelthir.MiroirAelthir.register(modBus);
+        dev.behemothmoon.liens.Liens.register(modBus); // v2.43.0: the links with the pack's other mods
         ModEntities.ENTITIES.register(modBus);
         ModEnchantments.ENCHANTMENTS.register(modBus);
         ModCreativeTabs.TABS.register(modBus);

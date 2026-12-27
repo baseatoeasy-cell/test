@@ -1,0 +1,22 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "mekanism"
+  }
+ ],
+ "type": "mekanism:injecting",
+ "chemicalInput": {
+  "amount": 1,
+  "gas": "mekanism:antimatter"
+ },
+ "itemInput": {
+  "ingredient": {
+   "tag": "forge:ores/heliorite"
+  }
+ },
+ "output": {
+  "item": "behemothmoon:heliorite",
+  "count": 2
+ }
+}

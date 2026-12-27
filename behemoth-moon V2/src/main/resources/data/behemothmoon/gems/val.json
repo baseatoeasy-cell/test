@@ -1,0 +1,120 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "apotheosis"
+  }
+ ],
+ "weight": 8,
+ "quality": 1.5,
+ "dimensions": [
+  "behemothmoon:behemoon"
+ ],
+ "unique": true,
+ "min_rarity": "rare",
+ "bonuses": [
+  {
+   "type": "apotheosis:attribute",
+   "gem_class": {
+    "key": "chestplate",
+    "types": [
+     "chestplate"
+    ]
+   },
+   "attribute": "attributeslib:healing_received",
+   "operation": "ADDITION",
+   "values": {
+    "rare": 0.1,
+    "epic": 0.15,
+    "mythic": 0.2,
+    "ancient": 0.3
+   }
+  },
+  {
+   "type": "apotheosis:attribute",
+   "gem_class": {
+    "key": "helmet",
+    "types": [
+     "helmet"
+    ]
+   },
+   "attribute": "minecraft:generic.max_health",
+   "operation": "ADDITION",
+   "values": {
+    "rare": 2,
+    "epic": 4,
+    "mythic": 6,
+    "ancient": 10
+   }
+  },
+  {
+   "type": "apotheosis:attribute",
+   "gem_class": {
+    "key": "breaker",
+    "types": [
+     "pickaxe",
+     "shovel"
+    ]
+   },
+   "attribute": "attributeslib:mining_speed",
+   "operation": "MULTIPLY_TOTAL",
+   "values": {
+    "rare": 0.15,
+    "epic": 0.25,
+    "mythic": 0.35,
+    "ancient": 0.5
+   }
+  },
+  {
+   "type": "apotheosis:mob_effect",
+   "gem_class": {
+    "key": "shield",
+    "types": [
+     "shield"
+    ]
+   },
+   "mob_effect": "minecraft:regeneration",
+   "target": "block_self",
+   "values": {
+    "rare": {
+     "duration": 100,
+     "amplifier": 0,
+     "cooldown": 600
+    },
+    "epic": {
+     "duration": 120,
+     "amplifier": 0,
+     "cooldown": 500
+    },
+    "mythic": {
+     "duration": 140,
+     "amplifier": 1,
+     "cooldown": 500
+    },
+    "ancient": {
+     "duration": 160,
+     "amplifier": 1,
+     "cooldown": 400
+    }
+   }
+  },
+  {
+   "type": "apotheosis:attribute",
+   "gem_class": {
+    "key": "light_weapon",
+    "types": [
+     "sword",
+     "trident"
+    ]
+   },
+   "attribute": "attributeslib:life_steal",
+   "operation": "ADDITION",
+   "values": {
+    "rare": 0.04,
+    "epic": 0.06,
+    "mythic": 0.08,
+    "ancient": 0.12
+   }
+  }
+ ]
+}

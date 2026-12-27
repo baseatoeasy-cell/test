@@ -1,0 +1,32 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "create"
+  }
+ ],
+ "type": "create:crushing",
+ "ingredients": [
+  {
+   "item": "behemothmoon:selenite_ore"
+  }
+ ],
+ "processingTime": 350,
+ "results": [
+  {
+   "item": "behemothmoon:selenite_gem"
+  },
+  {
+   "item": "behemothmoon:selenite_gem",
+   "chance": 0.75
+  },
+  {
+   "item": "create:experience_nugget",
+   "chance": 0.75
+  },
+  {
+   "item": "behemothmoon:cobbled_lunar_stone",
+   "chance": 0.125
+  }
+ ]
+}

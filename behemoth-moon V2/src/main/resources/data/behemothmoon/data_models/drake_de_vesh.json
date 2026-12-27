@@ -1,0 +1,33 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "hostilenetworks"
+  }
+ ],
+ "entity": "behemothmoon:drake_de_vesh",
+ "variants": [],
+ "name": "entity.behemothmoon.drake_de_vesh",
+ "name_color": "#E0482C",
+ "gui_scale": 0.35,
+ "gui_x_offset": 0,
+ "gui_y_offset": -0.2,
+ "gui_z_offset": 0,
+ "sim_cost": 3072,
+ "input": {
+  "item": "hostilenetworks:prediction_matrix"
+ },
+ "base_drop": {
+  "item": "behemothmoon:behemoon_prediction"
+ },
+ "trivia": "behemothmoon.trivia.drake_de_vesh",
+ "fabricator_drops": [
+  {
+   "item": "behemothmoon:ecaille_de_vesh",
+   "count": 3
+  },
+  {
+   "item": "behemothmoon:syrkha_membrane"
+  }
+ ]
+}

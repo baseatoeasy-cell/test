@@ -1,0 +1,39 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "botanypots"
+  }
+ ],
+ "type": "botanypots:crop",
+ "seed": {
+  "item": "behemothmoon:graines_orge_ilun"
+ },
+ "categories": [
+  "dirt",
+  "farmland"
+ ],
+ "growthTicks": 1400,
+ "display": {
+  "type": "botanypots:aging",
+  "block": "behemothmoon:orge_ilun_culture"
+ },
+ "drops": [
+  {
+   "chance": 1.0,
+   "output": {
+    "item": "behemothmoon:orge_ilun"
+   },
+   "minRolls": 1,
+   "maxRolls": 2
+  },
+  {
+   "chance": 0.05,
+   "output": {
+    "item": "behemothmoon:graines_orge_ilun"
+   },
+   "minRolls": 1,
+   "maxRolls": 1
+  }
+ ]
+}

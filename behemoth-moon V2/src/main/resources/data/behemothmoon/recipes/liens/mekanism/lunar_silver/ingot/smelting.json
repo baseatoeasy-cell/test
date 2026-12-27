@@ -1,0 +1,16 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "mekanism"
+  }
+ ],
+ "type": "minecraft:smelting",
+ "category": "misc",
+ "cookingtime": 200,
+ "experience": 0.3,
+ "ingredient": {
+  "tag": "forge:dusts/lunar_silver"
+ },
+ "result": "behemothmoon:lunar_silver_ingot"
+}

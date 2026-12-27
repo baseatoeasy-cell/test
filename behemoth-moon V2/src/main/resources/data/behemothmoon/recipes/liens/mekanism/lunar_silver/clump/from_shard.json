@@ -1,0 +1,21 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "mekanism"
+  }
+ ],
+ "type": "mekanism:purifying",
+ "chemicalInput": {
+  "amount": 1,
+  "gas": "mekanism:oxygen"
+ },
+ "itemInput": {
+  "ingredient": {
+   "tag": "mekanism:shards/lunar_silver"
+  }
+ },
+ "output": {
+  "item": "behemothmoon:clump_lunar_silver"
+ }
+}

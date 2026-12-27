@@ -1,0 +1,22 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "mekanism"
+  }
+ ],
+ "type": "mekanism:injecting",
+ "chemicalInput": {
+  "amount": 1,
+  "gas": "mekanism:hydrogen_chloride"
+ },
+ "itemInput": {
+  "ingredient": {
+   "tag": "forge:ores/lunar_silver"
+  }
+ },
+ "output": {
+  "item": "behemothmoon:shard_lunar_silver",
+  "count": 4
+ }
+}

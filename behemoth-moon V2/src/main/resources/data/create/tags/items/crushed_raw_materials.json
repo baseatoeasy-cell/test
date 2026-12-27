@@ -1,0 +1,13 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "behemothmoon:crushed_raw_lunar_silver",
+   "required": false
+  },
+  {
+   "id": "behemothmoon:crushed_raw_sanguinite",
+   "required": false
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "productivebees"
+  },
+  {
+   "type": "productivebees:bee_exists",
+   "bee": "behemothmoon:jade_du_val"
+  }
+ ],
+ "type": "productivebees:bee_spawning",
+ "ingredient": {
+  "item": "productivebees:stone_nest"
+ },
+ "results": [
+  {
+   "bee": "behemothmoon:jade_du_val"
+  }
+ ],
+ "spawn_item": {
+  "item": "behemothmoon:pollen_jade"
+ },
+ "biomes": "#behemothmoon:val"
+}

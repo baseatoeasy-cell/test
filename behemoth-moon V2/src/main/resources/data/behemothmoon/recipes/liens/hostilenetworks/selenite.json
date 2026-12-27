@@ -1,0 +1,31 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "hostilenetworks"
+  }
+ ],
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "behemothmoon:behemoon_prediction"
+  },
+  {
+   "item": "behemothmoon:behemoon_prediction"
+  },
+  {
+   "item": "behemothmoon:behemoon_prediction"
+  },
+  {
+   "item": "behemothmoon:behemoon_prediction"
+  },
+  {
+   "item": "minecraft:amethyst_shard"
+  }
+ ],
+ "result": {
+  "item": "behemothmoon:selenite_gem",
+  "count": 1
+ }
+}

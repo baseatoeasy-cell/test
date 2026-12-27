@@ -1,0 +1,111 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "apotheosis"
+  }
+ ],
+ "weight": 3,
+ "quality": 1.5,
+ "dimensions": [
+  "behemothmoon:behemoon"
+ ],
+ "unique": true,
+ "min_rarity": "epic",
+ "bonuses": [
+  {
+   "type": "apotheosis:attribute",
+   "gem_class": {
+    "key": "heavy_weapon",
+    "types": [
+     "heavy_weapon"
+    ]
+   },
+   "attribute": "attributeslib:fire_damage",
+   "operation": "ADDITION",
+   "values": {
+    "epic": 8,
+    "mythic": 10.5,
+    "ancient": 14
+   }
+  },
+  {
+   "type": "apotheosis:attribute",
+   "gem_class": {
+    "key": "light_weapon",
+    "types": [
+     "sword",
+     "trident"
+    ]
+   },
+   "attribute": "attributeslib:current_hp_damage",
+   "operation": "ADDITION",
+   "values": {
+    "epic": 0.03,
+    "mythic": 0.045,
+    "ancient": 0.07
+   }
+  },
+  {
+   "type": "apotheosis:attribute",
+   "gem_class": {
+    "key": "ranged_weapon",
+    "types": [
+     "bow",
+     "crossbow"
+    ]
+   },
+   "attribute": "attributeslib:crit_chance",
+   "operation": "ADDITION",
+   "values": {
+    "epic": 0.1,
+    "mythic": 0.15,
+    "ancient": 0.22
+   }
+  },
+  {
+   "type": "apotheosis:attribute",
+   "gem_class": {
+    "key": "chestplate",
+    "types": [
+     "chestplate"
+    ]
+   },
+   "attribute": "attributeslib:ghost_health",
+   "operation": "ADDITION",
+   "values": {
+    "epic": 4,
+    "mythic": 6,
+    "ancient": 10
+   }
+  },
+  {
+   "type": "apotheosis:mob_effect",
+   "gem_class": {
+    "key": "boots",
+    "types": [
+     "boots"
+    ]
+   },
+   "mob_effect": "minecraft:fire_resistance",
+   "target": "hurt_self",
+   "values": {
+    "epic": {
+     "duration": 160,
+     "amplifier": 0,
+     "cooldown": 600
+    },
+    "mythic": {
+     "duration": 200,
+     "amplifier": 0,
+     "cooldown": 500
+    },
+    "ancient": {
+     "duration": 300,
+     "amplifier": 0,
+     "cooldown": 400
+    }
+   }
+  }
+ ]
+}

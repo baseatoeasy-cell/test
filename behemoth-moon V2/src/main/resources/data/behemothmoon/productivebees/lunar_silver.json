@@ -1,0 +1,20 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "productivebees"
+  }
+ ],
+ "flowerTag": "behemothmoon:fleurs_du_val",
+ "primaryColor": "#c9c5e6",
+ "secondaryColor": "#5a5580",
+ "particleColor": "#e8e4ff",
+ "size": 0.8,
+ "attributes": {
+  "productivity": 1,
+  "temper": 1,
+  "endurance": 2
+ },
+ "breedingItem": "behemothmoon:lunar_silver_nugget",
+ "breedingItemCount": 4
+}

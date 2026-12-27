@@ -1,0 +1,18 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "mekanism"
+  }
+ ],
+ "type": "mekanism:enriching",
+ "input": {
+  "ingredient": {
+   "tag": "forge:ores/lunar_silver"
+  }
+ },
+ "output": {
+  "item": "behemothmoon:dust_lunar_silver",
+  "count": 2
+ }
+}

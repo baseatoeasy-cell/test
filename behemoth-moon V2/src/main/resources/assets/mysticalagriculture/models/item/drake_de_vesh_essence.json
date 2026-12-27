@@ -1,0 +1,6 @@
+{
+ "parent": "item/generated",
+ "textures": {
+  "layer0": "behemothmoon:item/essence/drake_de_vesh_essence"
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "botanypots"
+  }
+ ],
+ "type": "botanypots:crop",
+ "seed": {
+  "item": "behemothmoon:bouture_prunellier"
+ },
+ "categories": [
+  "dirt",
+  "farmland"
+ ],
+ "growthTicks": 2000,
+ "display": {
+  "type": "botanypots:aging",
+  "block": "behemothmoon:prunellier_du_croissant"
+ },
+ "drops": [
+  {
+   "chance": 1.0,
+   "output": {
+    "item": "behemothmoon:prunelle_du_croissant"
+   },
+   "minRolls": 2,
+   "maxRolls": 3
+  },
+  {
+   "chance": 0.05,
+   "output": {
+    "item": "behemothmoon:bouture_prunellier"
+   },
+   "minRolls": 1,
+   "maxRolls": 1
+  }
+ ]
+}

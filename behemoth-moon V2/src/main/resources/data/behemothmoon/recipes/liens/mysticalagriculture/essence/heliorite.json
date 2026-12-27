@@ -1,0 +1,27 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "mysticalagriculture"
+  },
+  {
+   "type": "forge:mod_loaded",
+   "modid": "mysticalagradditions"
+  }
+ ],
+ "type": "cucumber:shaped_no_mirror",
+ "pattern": [
+  "EEE",
+  "EEE",
+  "EEE"
+ ],
+ "key": {
+  "E": {
+   "item": "mysticalagriculture:heliorite_essence"
+  }
+ },
+ "result": {
+  "item": "behemothmoon:heliorite",
+  "count": 1
+ }
+}

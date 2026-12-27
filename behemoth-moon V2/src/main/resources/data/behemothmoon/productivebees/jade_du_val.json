@@ -1,0 +1,20 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "productivebees"
+  }
+ ],
+ "flowerTag": "behemothmoon:fleurs_du_val",
+ "primaryColor": "#3fbf8f",
+ "secondaryColor": "#1d5c4a",
+ "particleColor": "#8ff0c8",
+ "renderer": "default_foliage",
+ "size": 0.9,
+ "attributes": {
+  "productivity": 1,
+  "temper": 0,
+  "endurance": 1
+ },
+ "breedingItem": "behemothmoon:pollen_jade"
+}

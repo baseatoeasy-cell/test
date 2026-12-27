@@ -1,0 +1,43 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "productivebees"
+  },
+  {
+   "type": "productivebees:bee_exists",
+   "bee": "behemothmoon:lunar_silver"
+  }
+ ],
+ "type": "productivebees:centrifuge",
+ "ingredient": {
+  "type": "forge:nbt",
+  "item": "productivebees:configurable_honeycomb",
+  "nbt": {
+   "EntityTag": {
+    "type": "behemothmoon:lunar_silver"
+   }
+  }
+ },
+ "outputs": [
+  {
+   "item": {
+    "item": "behemothmoon:lunar_silver_nugget"
+   },
+   "min": 1,
+   "max": 3,
+   "chance": 70
+  },
+  {
+   "item": {
+    "tag": "forge:wax"
+   }
+  },
+  {
+   "fluid": {
+    "fluid": "productivebees:honey"
+   },
+   "amount": 50
+  }
+ ]
+}

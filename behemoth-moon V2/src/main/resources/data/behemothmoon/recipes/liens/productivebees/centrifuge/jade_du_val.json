@@ -1,0 +1,51 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "productivebees"
+  },
+  {
+   "type": "productivebees:bee_exists",
+   "bee": "behemothmoon:jade_du_val"
+  }
+ ],
+ "type": "productivebees:centrifuge",
+ "ingredient": {
+  "type": "forge:nbt",
+  "item": "productivebees:configurable_honeycomb",
+  "nbt": {
+   "EntityTag": {
+    "type": "behemothmoon:jade_du_val"
+   }
+  }
+ },
+ "outputs": [
+  {
+   "item": {
+    "item": "behemothmoon:pollen_jade"
+   },
+   "min": 1,
+   "max": 1,
+   "chance": 60
+  },
+  {
+   "item": {
+    "item": "behemothmoon:jade_spike"
+   },
+   "min": 1,
+   "max": 1,
+   "chance": 10
+  },
+  {
+   "item": {
+    "tag": "forge:wax"
+   }
+  },
+  {
+   "fluid": {
+    "fluid": "productivebees:honey"
+   },
+   "amount": 50
+  }
+ ]
+}

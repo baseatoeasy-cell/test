@@ -1,0 +1,18 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "mekanism"
+  }
+ ],
+ "type": "mekanism:enriching",
+ "input": {
+  "ingredient": {
+   "tag": "forge:ores/sanguinite"
+  }
+ },
+ "output": {
+  "item": "behemothmoon:dust_sanguinite",
+  "count": 2
+ }
+}

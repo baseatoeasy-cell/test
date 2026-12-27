@@ -1,0 +1,13 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "#mekanism:dirty_dusts/lunar_silver",
+   "required": false
+  },
+  {
+   "id": "#mekanism:dirty_dusts/sanguinite",
+   "required": false
+  }
+ ]
+}

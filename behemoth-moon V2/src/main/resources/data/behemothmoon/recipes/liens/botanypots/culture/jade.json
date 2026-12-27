@@ -1,0 +1,45 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "botanypots"
+  }
+ ],
+ "type": "botanypots:crop",
+ "seed": {
+  "item": "behemothmoon:jade_sapling"
+ },
+ "categories": [
+  "selenien"
+ ],
+ "growthTicks": 2800,
+ "display": {
+  "block": "behemothmoon:jade_sapling"
+ },
+ "drops": [
+  {
+   "chance": 1.0,
+   "output": {
+    "item": "behemothmoon:jade_log"
+   },
+   "minRolls": 2,
+   "maxRolls": 4
+  },
+  {
+   "chance": 0.1,
+   "output": {
+    "item": "behemothmoon:jade_sapling"
+   },
+   "minRolls": 1,
+   "maxRolls": 1
+  },
+  {
+   "chance": 0.35,
+   "output": {
+    "item": "behemothmoon:jade_leaves"
+   },
+   "minRolls": 1,
+   "maxRolls": 2
+  }
+ ]
+}

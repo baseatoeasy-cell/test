@@ -1,0 +1,13 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "#mekanism:clumps/lunar_silver",
+   "required": false
+  },
+  {
+   "id": "#mekanism:clumps/sanguinite",
+   "required": false
+  }
+ ]
+}

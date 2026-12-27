@@ -91,6 +91,20 @@ public class BehemoonJei implements IModPlugin {
             }
         }
         BehemothMoon.LOGGER.info("[Behemoon] JEI: {} pages of the Vale", pages);
+        // v2.43.0 - the links with the pack's other mods, on what they start from as well as on what they give
+        int liens = 0;
+        for (var g : dev.behemothmoon.liens.Liens.PAGES) {
+            try {
+                java.util.List<ItemStack> on = dev.behemothmoon.liens.Liens.objets(g);
+                if (!on.isEmpty()) {
+                    registration.addIngredientInfo(on, mezz.jei.api.constants.VanillaTypes.ITEM_STACK, Component.translatable("jei.behemothmoon.liens." + g.cle()));
+                    liens++;
+                }
+            } catch (Throwable t) {
+                BehemothMoon.LOGGER.warn("[Behemoon] JEI page of the links {} failed: {}", g.cle(), t.toString());
+            }
+        }
+        BehemothMoon.LOGGER.info("[Behemoon] JEI: {} pages of the links with other mods", liens);
         for (String name : INFO) {
             Item item = ForgeRegistries.ITEMS.getValue(BehemothMoon.id(name));
             if (item == null || item == net.minecraft.world.item.Items.AIR) {

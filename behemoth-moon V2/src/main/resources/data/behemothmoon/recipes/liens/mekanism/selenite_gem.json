@@ -1,0 +1,18 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "mekanism"
+  }
+ ],
+ "type": "mekanism:enriching",
+ "input": {
+  "ingredient": {
+   "tag": "forge:ores/selenite"
+  }
+ },
+ "output": {
+  "item": "behemothmoon:selenite_gem",
+  "count": 2
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "#forge:dusts/lunar_silver",
+   "required": false
+  },
+  {
+   "id": "#forge:dusts/sanguinite",
+   "required": false
+  }
+ ]
+}

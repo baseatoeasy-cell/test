@@ -1,0 +1,22 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "productivebees"
+  }
+ ],
+ "flowerTag": "behemothmoon:fleurs_du_val",
+ "primaryColor": "#f1d488",
+ "secondaryColor": "#8a5a18",
+ "tertiaryColor": "#fffbe4",
+ "particleColor": "#fff2b8",
+ "renderer": "default_crystal",
+ "size": 0.7,
+ "attributes": {
+  "productivity": 0,
+  "temper": 2,
+  "endurance": 3
+ },
+ "breedingItem": "behemothmoon:heliorite",
+ "fireproof": true
+}

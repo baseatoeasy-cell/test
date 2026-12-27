@@ -1,0 +1,6 @@
+{
+ "parent": "item/generated",
+ "textures": {
+  "layer0": "behemothmoon:item/essence/lunar_silver_essence"
+ }
+}

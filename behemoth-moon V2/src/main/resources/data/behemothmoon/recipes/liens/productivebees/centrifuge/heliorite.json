@@ -1,0 +1,43 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "productivebees"
+  },
+  {
+   "type": "productivebees:bee_exists",
+   "bee": "behemothmoon:heliorite"
+  }
+ ],
+ "type": "productivebees:centrifuge",
+ "ingredient": {
+  "type": "forge:nbt",
+  "item": "productivebees:configurable_honeycomb",
+  "nbt": {
+   "EntityTag": {
+    "type": "behemothmoon:heliorite"
+   }
+  }
+ },
+ "outputs": [
+  {
+   "item": {
+    "item": "behemothmoon:heliorite"
+   },
+   "min": 1,
+   "max": 1,
+   "chance": 2
+  },
+  {
+   "item": {
+    "tag": "forge:wax"
+   }
+  },
+  {
+   "fluid": {
+    "fluid": "productivebees:honey"
+   },
+   "amount": 50
+  }
+ ]
+}

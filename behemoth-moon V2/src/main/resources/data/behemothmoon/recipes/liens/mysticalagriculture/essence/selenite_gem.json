@@ -1,0 +1,23 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "mysticalagriculture"
+  }
+ ],
+ "type": "cucumber:shaped_no_mirror",
+ "pattern": [
+  "EEE",
+  "E E",
+  "EEE"
+ ],
+ "key": {
+  "E": {
+   "item": "mysticalagriculture:selenite_essence"
+  }
+ },
+ "result": {
+  "item": "behemothmoon:selenite_gem",
+  "count": 2
+ }
+}

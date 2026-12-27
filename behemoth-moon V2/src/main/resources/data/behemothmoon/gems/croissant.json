@@ -1,0 +1,104 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "apotheosis"
+  }
+ ],
+ "weight": 8,
+ "quality": 1.5,
+ "dimensions": [
+  "behemothmoon:behemoon"
+ ],
+ "unique": true,
+ "min_rarity": "rare",
+ "bonuses": [
+  {
+   "type": "apotheosis:attribute",
+   "gem_class": {
+    "key": "light_weapon",
+    "types": [
+     "sword",
+     "trident"
+    ]
+   },
+   "attribute": "attributeslib:cold_damage",
+   "operation": "ADDITION",
+   "values": {
+    "rare": 4,
+    "epic": 6,
+    "mythic": 8,
+    "ancient": 11
+   }
+  },
+  {
+   "type": "apotheosis:attribute",
+   "gem_class": {
+    "key": "ranged_weapon",
+    "types": [
+     "bow",
+     "crossbow"
+    ]
+   },
+   "attribute": "attributeslib:arrow_velocity",
+   "operation": "MULTIPLY_TOTAL",
+   "values": {
+    "rare": 0.1,
+    "epic": 0.15,
+    "mythic": 0.2,
+    "ancient": 0.3
+   }
+  },
+  {
+   "type": "apotheosis:attribute",
+   "gem_class": {
+    "key": "boots",
+    "types": [
+     "boots"
+    ]
+   },
+   "attribute": "minecraft:generic.movement_speed",
+   "operation": "MULTIPLY_TOTAL",
+   "values": {
+    "rare": 0.06,
+    "epic": 0.09,
+    "mythic": 0.12,
+    "ancient": 0.18
+   }
+  },
+  {
+   "type": "apotheosis:attribute",
+   "gem_class": {
+    "key": "leggings",
+    "types": [
+     "leggings"
+    ]
+   },
+   "attribute": "forge:swim_speed",
+   "operation": "MULTIPLY_TOTAL",
+   "values": {
+    "rare": 0.25,
+    "epic": 0.4,
+    "mythic": 0.55,
+    "ancient": 0.8
+   }
+  },
+  {
+   "type": "apotheosis:attribute",
+   "gem_class": {
+    "key": "helmet",
+    "types": [
+     "helmet"
+    ]
+   },
+   "attribute": "attributeslib:experience_gained",
+   "operation": "ADDITION",
+   "values": {
+    "rare": 0.1,
+    "epic": 0.15,
+    "mythic": 0.2,
+    "ancient": 0.3
+   }
+  }
+ ]
+}

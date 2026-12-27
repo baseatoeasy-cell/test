@@ -1,0 +1,30 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "hostilenetworks"
+  }
+ ],
+ "entity": "behemothmoon:behemoth_stalker",
+ "variants": [],
+ "name": "entity.behemothmoon.behemoth_stalker",
+ "name_color": "#8A5CFF",
+ "gui_scale": 0.8,
+ "gui_x_offset": 0,
+ "gui_y_offset": 0.0,
+ "gui_z_offset": 0,
+ "sim_cost": 1024,
+ "input": {
+  "item": "hostilenetworks:prediction_matrix"
+ },
+ "base_drop": {
+  "item": "behemothmoon:behemoon_prediction"
+ },
+ "trivia": "behemothmoon.trivia.tracker",
+ "fabricator_drops": [
+  {
+   "item": "behemothmoon:behemoth_shard",
+   "count": 2
+  }
+ ]
+}
