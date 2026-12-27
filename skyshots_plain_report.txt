@@ -1,0 +1,31 @@
+land vale: closest at 672, 100, 640, heart at 763, 100, 731 (reach 128)
+land vale at 763, 78, 731, camera at y=86
+land regolith: closest at 0, 100, 0, heart at 0, 100, 0 (reach 192)
+land regolith at 0, 100, 0, camera at y=69
+land wastes: closest at -832, 100, -768, heart at -923, 100, -859 (reach 128)
+land wastes at -923, 102, -859, camera at y=114
+land sea: closest at -896, 100, -672, heart at -1117, 100, -487 (reach 128)
+land sea at -1117, 63, -487, camera at y=69
+shaders in use: false, dome: color
+scarlet site -922 102 -858, cave BlockPos{x=-915, y=17, z=-854}, sea BlockPos{x=-921, y=63, z=-609}
+scarlet plan: 15 steps
+teleported to -921 103 -845 ok=true
+q235 advancements loaded: 198, recipes 523
+q244 before: iron_sword durability 250, attack_damage 5.00, attack_speed -2.40
+shot plain_scarlet_q244_prix_0.png  sky=3.424 ms/frame over 92 frames  fps=7  land=scarlet_wastes  dome=color
+q244 reinforced true, levels left 280, price left 0 air 0 air
+q244 after: iron_sword durability 500, attack_damage 10.00, attack_speed -2.40
+q244 twice: false
+q244 before: heliorite_chestplate durability 1024, armor 28.00, armor_toughness 13.00, knockback_resistance 0.23
+shot plain_scarlet_q244_prix_1.png  sky=1.506 ms/frame over 14 frames  fps=9  land=scarlet_wastes  dome=color
+q244 reinforced true, levels left 10, price left 0 air 0 air
+q244 after: heliorite_chestplate durability 1536, armor 42.00, armor_toughness 19.50, knockback_resistance 0.35
+q244 twice: false
+q244 before: khar_zuul_chestplate durability 1520, armor 37.00, armor_toughness 18.00, knockback_resistance 0.25
+shot plain_scarlet_q244_prix_2.png  sky=1.318 ms/frame over 16 frames  fps=11  land=scarlet_wastes  dome=color
+q244 reinforced true, levels left 10, price left 0 air 0 air
+q244 after: khar_zuul_chestplate durability 2280, armor 55.50, armor_toughness 27.00, knockback_resistance 0.38
+q244 twice: false
+q244 advancement: true
+q235 done
+done
