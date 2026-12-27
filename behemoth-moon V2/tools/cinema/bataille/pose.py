@@ -33,14 +33,14 @@ def main(d,o,only=None):
     try: S=eval(open(fx.W+'ciel.txt').read())
     except Exception: pass
     for p in glob.glob(d+'/s*_*.pkl'):
-        m=pickle.load(open(p,'rb')); n=int(os.path.basename(p)[1]); 
+        m=pickle.load(open(p,'rb')); n=int(os.path.basename(p)[1:3]); 
         for f in m['cam']: M[n,f]=m
     sims={}
     for p in sorted(glob.glob(d+'/s*.exr')):
 
-        n,f=int(os.path.basename(p)[1]),int(os.path.basename(p)[3:7]); q=o+'/s%d_%04d.png'%(n,f)
+        n,f=int(os.path.basename(p)[1:3]),int(os.path.basename(p)[4:8]); q=o+'/s%02d_%04d.png'%(n,f)
         if os.path.exists(q) or (n,f) not in M: continue
-        m=M[n,f]; img,z=read(p); h,w=z.shape; z=cv2.medianBlur(np.where(z>1e4,1e4,z).astype(np.float32),5); m4,fov,v=m['cam'][f]; F=w/2/math.tan(math.radians(fov)/2); cam=dict(M=m4,f=F,cx=w/2,cy=h/2,w=w,h=h,v=v); L=m['lights'][f]; dk=m['dark'][f]
+        m=M[n,f]; img,z=read(p); h,w=z.shape; z=cv2.medianBlur(np.where(z>1e4,1e4,z).astype(np.float32),5); m4,fov,v,tw,dt=m['cam'][f]; F=w/2/math.tan(math.radians(fov)/2); cam=dict(M=m4,f=F,cx=w/2,cy=h/2,w=w,h=h,v=v); L=m['lights'][f]; dk=m['dark'][f]
         # planar depth from the ray length is not needed: Cycles gives the planar one
         sim=sims.setdefault(id(m['sim']),fx.Sim()); sim.A=m['sim']
         def light(X,t):
@@ -49,5 +49,5 @@ def main(d,o,only=None):
                 if E>1: r2=((X-P)**2).sum(-1)+9; c+=np.minimum(E/ (4*math.pi*r2)*.055,6)[:,None]*np.array(col)
             return c
         def fog(X,dd): D=X-m4[:3,3]; D/=np.linalg.norm(D,axis=1,keepdims=True)+1e-6; return sky(D,S)*(.45+.55*dk),1-np.exp(-(np.maximum(dd,0)/S['haze'])**1.5)
-        P=fx.sprites(sim,f/30.,cam,light,fog=fog); PT.draw(img,z,P); cv2.imwrite(q,grade(img,f=f)[...,::-1]); print(n,f,len(P),flush=True)
+        P=fx.sprites(sim,tw,cam,light,shut=dt,fog=fog); PT.draw(img,z,P); cv2.imwrite(q,grade(img,f=f)[...,::-1]); print(n,f,len(P),flush=True)
 if __name__=='__main__': main(*sys.argv[1:3])

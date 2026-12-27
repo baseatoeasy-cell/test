@@ -48,7 +48,9 @@ class Model:
         for i in range(1,n): q[i]*=np.where((q[i]*q[i-1]).sum(-1,keepdims=True)<0,-1,1)
         q/=np.linalg.norm(q,axis=-1,keepdims=True)+1e-9; return d
 def get(name):
-    if name not in Model.cache: Model.cache[name]=Model(name)
+    if name not in Model.cache:
+        Model.cache[name]=Model(name)
+        if name=='dragon_de_jade': import jade; jade.remodel(Model.cache[name])
     return Model.cache[name]
 def tune(m):
     if not m or not m.use_nodes or m.get('ok'): return
