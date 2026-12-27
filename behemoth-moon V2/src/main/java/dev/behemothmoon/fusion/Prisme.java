@@ -69,6 +69,7 @@ public final class Prisme {
             "apotheosis", "eidolon", "relics", "bloodmagic", "botania", "mahoutsukai", "theurgy", "hexerei", "malum", "traveloptics", "ess_requiem", "cataclysm_spellbooks", "wizards_reborn");
     private static final Set<String> MACHINE = Set.of("mekanism", "mekanismtools", "mekanismgenerators", "mekanismadditions", "mekaweapons", "ae2", "ae2wtlib", "expatternprovider", "appflux", "aeinfinitybooster", "powah", "draconicevolution", "refinedstorage",
             "mysticalagriculture", "mysticalagradditions", "hostilenetworks", "productivebees", "industrialforegoing", "botanypots", "pneumaticcraft", "immersive_aircraft", "sophisticatedbackpacks", "renforceur", "ironfurnaces", "ironjetpacks", "xnet", "rftoolsbase");
+    private static final net.minecraft.tags.TagKey<net.minecraft.world.damagesource.DamageType> EST_MAGIE = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.DAMAGE_TYPE, new net.minecraft.resources.ResourceLocation("forge", "is_magic"));
     private static final UUID CLE = UUID.fromString("5d1c4b7e-0c43-4e0b-9d8e-7a1f6f5b2c44");
     private static final Map<UUID, Map<Famille, Integer>> LUS = new HashMap<>();
 
@@ -167,7 +168,7 @@ public final class Prisme {
     }
 
     private static boolean magie(DamageSource s) {
-        return s.is(DamageTypeTags.WITCH_RESISTANT_TO) || s.is(DamageTypes.MAGIC) || s.is(DamageTypes.INDIRECT_MAGIC) || s.is(net.minecraftforge.common.Tags.DamageTypes.IS_MAGIC);
+        return s.is(DamageTypeTags.WITCH_RESISTANT_TO) || s.is(DamageTypes.MAGIC) || s.is(DamageTypes.INDIRECT_MAGIC) || s.is(EST_MAGIE);
     }
 
     private static boolean pret(ServerPlayer p) {
