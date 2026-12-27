@@ -1,0 +1,29 @@
+land vale: closest at 672, 100, 640, heart at 763, 100, 731 (reach 128)
+land vale at 763, 78, 731, camera at y=86
+land regolith: closest at 0, 100, 0, heart at 0, 100, 0 (reach 192)
+land regolith at 0, 100, 0, camera at y=69
+land wastes: closest at -832, 100, -768, heart at -923, 100, -859 (reach 128)
+land wastes at -923, 102, -859, camera at y=114
+land sea: closest at -896, 100, -672, heart at -1117, 100, -487 (reach 128)
+land sea at -1117, 63, -487, camera at y=69
+shaders in use: false, dome: color
+scarlet site -922 102 -858, cave BlockPos{x=-915, y=17, z=-854}, sea BlockPos{x=-921, y=63, z=-609}
+scarlet plan: 6 steps
+teleported to -921 103 -845 ok=true
+q235 advancements loaded: 198, recipes 525
+q246 chaotic_staff by draconicevolution:tools/chaotic_staff_alt: [medium_chaos_frag, chaotic_core, medium_chaos_frag, chaotic_energy_core, awakened_core, awakened_core, large_chaos_frag, chaotic_energy_core, large_chaos_frag, chaotic_energy_core]
+q246 chaotic_pickaxe by draconicevolution:tools/chaotic_pickaxe: [awakened_draconium_ingot, chaotic_core, awakened_draconium_ingot, awakened_draconium_ingot, awakened_draconium_ingot, awakened_draconium_ingot, chaotic_energy_core, awakened_draconium_ingot]
+q246 chaotic_hoe by draconicevolution:tools/chaotic_hoe: [awakened_draconium_ingot, chaotic_core, awakened_draconium_ingot, awakened_draconium_ingot, awakened_draconium_ingot, awakened_draconium_ingot, chaotic_energy_core, awakened_draconium_ingot]
+q246 chaotic_chestpiece by draconicevolution:tools/chaotic_chestpiece: [awakened_draconium_ingot, chaotic_core, awakened_draconium_ingot, awakened_draconium_ingot, awakened_draconium_ingot, awakened_draconium_ingot, chaotic_energy_core, awakened_draconium_ingot]
+q246 dimension_card by aeinfinitybooster:dimension_card: [infinity_card, nether_star, infinity_card, nether_star, ender_eye, nether_star, infinity_card, nether_star, infinity_card]
+q246 chaotic_sword by draconicevolution:tools/chaotic_sword: [awakened_draconium_ingot, chaotic_core, awakened_draconium_ingot, awakened_draconium_ingot, awakened_draconium_ingot, awakened_draconium_ingot, chaotic_energy_core, awakened_draconium_ingot]
+q246 chaotic_bow by draconicevolution:tools/chaotic_bow: [awakened_draconium_ingot, chaotic_core, awakened_draconium_ingot, awakened_draconium_ingot, awakened_draconium_ingot, awakened_draconium_ingot, chaotic_energy_core, awakened_draconium_ingot]
+q246 chaotic_capacitor by draconicevolution:tools/chaotic_capacitor: [awakened_draconium_ingot, chaotic_core, awakened_draconium_ingot, chaotic_energy_core, chaotic_energy_core, awakened_draconium_ingot, chaotic_energy_core, awakened_draconium_ingot]
+q246 chaos_shard by draconicevolution:compress/chaos_shard: [large_chaos_frag, large_chaos_frag, large_chaos_frag, large_chaos_frag, large_chaos_frag, large_chaos_frag, large_chaos_frag, large_chaos_frag, large_chaos_frag]
+q246 chaotic_staff by draconicevolution:tools/chaotic_staff: [medium_chaos_frag, chaotic_pickaxe, medium_chaos_frag, medium_chaos_frag, chaotic_sword, chaotic_shovel, medium_chaos_frag, chaotic_energy_core, medium_chaos_frag, medium_chaos_frag]
+q246 dimension_card by behemothmoon:liens/aeinfinitybooster/dimension_card: [selenite_gem, lunar_silver_ingot, selenite_gem, lunar_silver_ingot, infinity_card, lunar_silver_ingot, selenite_gem, lunar_silver_ingot, selenite_gem]
+q246 chaotic_shovel by draconicevolution:tools/chaotic_shovel: [awakened_draconium_ingot, chaotic_core, awakened_draconium_ingot, awakened_draconium_ingot, awakened_draconium_ingot, awakened_draconium_ingot, chaotic_energy_core, awakened_draconium_ingot]
+q246 chaotic_axe by draconicevolution:tools/chaotic_axe: [awakened_draconium_ingot, chaotic_core, awakened_draconium_ingot, awakened_draconium_ingot, awakened_draconium_ingot, awakened_draconium_ingot, chaotic_energy_core, awakened_draconium_ingot]
+q246 chaos_shard by behemothmoon:liens/draconicevolution/chaos_shard: [awakened_draconium_ingot, heliorite, awakened_draconium_ingot, sanguinite_block, awakened_draconium_ingot, heliorite, awakened_draconium_ingot, sanguinite_block]
+q235 done
+done
