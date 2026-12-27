@@ -1,0 +1,305 @@
+land vale: closest at 672, 100, 640, heart at 763, 100, 731 (reach 128)
+land vale at 763, 78, 731, camera at y=86
+land regolith: closest at 0, 100, 0, heart at 0, 100, 0 (reach 192)
+land regolith at 0, 100, 0, camera at y=69
+land wastes: closest at -832, 100, -768, heart at -923, 100, -859 (reach 128)
+land wastes at -923, 102, -859, camera at y=114
+land sea: closest at -896, 100, -672, heart at -1117, 100, -487 (reach 128)
+land sea at -1117, 63, -487, camera at y=69
+shaders in use: false, dome: color
+kharzuul plan: 455 steps
+teleported to -922 255 -878 ok=true
+teleported to -922 252 -888 ok=true
+boussole: CONSUME {Monde:"behemothmoon:behemoon",Vers:-253437433720581L}
+trone: roi (-922.5, 251.0, -858.5) assis true trone 1 clip khar_zuul.trone_dort, cap Cap[kind=10, to=BlockPos{x=-923, y=251, z=-859}, world=behemothmoon:behemoon]
+shot plain_kz_trone_01_boussole.png  sky=3.909 ms/frame over 269 frames  fps=9  land=scarlet_wastes  dome=color
+teleported to -930 251 -869 ok=true
+shot plain_kz_trone_02_statue.png  sky=2.074 ms/frame over 15 frames  fps=7  land=scarlet_wastes  dome=color
+teleported to -922 251 -866 ok=true
+shot plain_kz_trone_03_il_s_eveille.png  sky=2.380 ms/frame over 22 frames  fps=5  land=scarlet_wastes  dome=color
+shot plain_kz_trone_04_premiers_mots.png  sky=1.692 ms/frame over 29 frames  fps=9  land=scarlet_wastes  dome=color
+trone: ouvre -> 2, ecran AudienceEcran, clip khar_zuul.trone_parle
+trone: r_silence -> 0, ecran AudienceEcran, clip khar_zuul.trone_parle
+shot plain_kz_trone_05_ce_qui_reste.png  sky=1.366 ms/frame over 73 frames  fps=14  land=scarlet_wastes  dome=color
+trone: monde_1 -> 0, ecran AudienceEcran, clip khar_zuul.trone_geste
+shot plain_kz_trone_06_son_frere.png  sky=1.318 ms/frame over 28 frames  fps=9  land=scarlet_wastes  dome=color
+trone: monde_2 -> 1, ecran AudienceEcran, clip khar_zuul.trone_parle
+trone: r_coeur -> 0, ecran AudienceEcran, clip khar_zuul.trone_parle
+trone: offre_1 -> 0, ecran AudienceEcran, clip khar_zuul.trone_parle
+trone: offre_2 -> 0, ecran AudienceEcran, clip khar_zuul.trone_parle
+shot plain_kz_trone_07_menace.png  sky=1.325 ms/frame over 115 frames  fps=11  land=scarlet_wastes  dome=color
+trone: menace_1 -> 0, ecran AudienceEcran, clip khar_zuul.trone_menace_tient
+shot plain_kz_trone_08_dernier_choix.png  sky=1.323 ms/frame over 27 frames  fps=9  land=scarlet_wastes  dome=color
+trone: menace_2 -> 0, ecran AudienceEcran, clip khar_zuul.trone_menace_tient
+trone: debout -> 0, ecran AudienceEcran, clip khar_zuul.trone_menace_tient
+closing a stray screen: dev.behemothmoon.client.AudienceEcran
+trone: khar_zuul.trone_leve a 25 trone 1 en (-922.5, 251.0, -858.5)
+shot plain_kz_trone_11_leve_24.png  sky=1.318 ms/frame over 57 frames  fps=11  land=scarlet_wastes  dome=color
+trone: khar_zuul.trone_leve a 38 trone 1 en (-922.5, 251.0, -858.5)
+shot plain_kz_trone_12_leve_38.png  sky=1.715 ms/frame over 6 frames  fps=9  land=scarlet_wastes  dome=color
+trone: khar_zuul.trone_leve a 47 trone 1 en (-922.5, 251.0, -858.5)
+shot plain_kz_trone_13_leve_43.png  sky=1.356 ms/frame over 4 frames  fps=8  land=scarlet_wastes  dome=color
+trone: khar_zuul.trone_leve a 112 trone 1 en (-922.5001202384155, 251.0, -858.5016440531472)
+shot plain_kz_trone_14_leve_110.png  sky=1.359 ms/frame over 40 frames  fps=14  land=scarlet_wastes  dome=color
+trone: khar_zuul.trone_leve a 170 trone 1 en (-923.0860999822617, 251.0, -860.3223999738693)
+shot plain_kz_trone_15_leve_170.png  sky=1.342 ms/frame over 38 frames  fps=13  land=scarlet_wastes  dome=color
+trone: khar_zuul.trone_leve a 222 trone 1 en (-922.8444879055023, 251.0, -863.5498208999634)
+shot plain_kz_trone_16_leve_222.png  sky=1.278 ms/frame over 33 frames  fps=13  land=scarlet_wastes  dome=color
+trone: khar_zuul.trone_leve a 254 trone 2 en (-922.5507216788828, 251.0, -865.048104763031)
+shot plain_kz_trone_17_leve_254.png  sky=1.317 ms/frame over 21 frames  fps=13  land=scarlet_wastes  dome=color
+trone: khar_zuul.marche a 17 trone 2 en (-924.8857421875, 251.0, -866.8692626953125)
+shot plain_kz_trone_18_leve_268.png  sky=1.377 ms/frame over 14 frames  fps=12  land=scarlet_wastes  dome=color
+trone: khar_zuul.poing_de_faille a 37 trone 0 en (-926.1055399087863, 251.0, -867.8206126801462)
+shot plain_kz_trone_19_leve_300.png  sky=1.409 ms/frame over 30 frames  fps=5  land=scarlet_wastes  dome=color
+teleported to -929 252 -870 ok=true
+shot plain_kz_0_garde_150.png  sky=1.386 ms/frame over 76 frames  fps=6  land=scarlet_wastes  dome=color
+teleported to -929 252 -870 ok=true
+shot plain_kz_0_poing_de_faille_95.png  sky=0.998 ms/frame over 15 frames  fps=6  land=scarlet_wastes  dome=color
+teleported to -929 252 -871 ok=true
+shot plain_kz_0_ruee_80.png  sky=0.970 ms/frame over 12 frames  fps=6  land=scarlet_wastes  dome=color
+teleported to -929 252 -870 ok=true
+shot plain_kz_0_ruee_130.png  sky=0.827 ms/frame over 16 frames  fps=5  land=scarlet_wastes  dome=color
+teleported to -929 252 -870 ok=true
+shot plain_kz_0_rafale_140.png  sky=0.767 ms/frame over 17 frames  fps=6  land=scarlet_wastes  dome=color
+teleported to -928 252 -869 ok=true
+shot plain_kz_0_parade_50.png  sky=0.898 ms/frame over 12 frames  fps=5  land=scarlet_wastes  dome=color
+teleported to -928 252 -869 ok=true
+shot plain_kz_0_repousse_55.png  sky=0.758 ms/frame over 12 frames  fps=5  land=scarlet_wastes  dome=color
+teleported to -929 252 -870 ok=true
+shot plain_kz_0_boules_50.png  sky=0.928 ms/frame over 12 frames  fps=6  land=scarlet_wastes  dome=color
+teleported to -929 252 -871 ok=true
+shot plain_kz_0_eclairs_85.png  sky=0.888 ms/frame over 15 frames  fps=7  land=scarlet_wastes  dome=color
+teleported to -930 252 -873 ok=true
+shot plain_kz_0_bond_60.png  sky=0.944 ms/frame over 14 frames  fps=8  land=scarlet_wastes  dome=color
+teleported to -929 252 -871 ok=true
+shot plain_kz_0_eveil_1_200.png  sky=0.848 ms/frame over 23 frames  fps=7  land=scarlet_wastes  dome=color
+teleported to -930 252 -872 ok=true
+shot plain_kz_0_eveil_1_340.png  sky=0.893 ms/frame over 35 frames  fps=7  land=scarlet_wastes  dome=color
+teleported to -930 252 -874 ok=true
+shot plain_kz_0_eveil_2_430.png  sky=0.874 ms/frame over 47 frames  fps=8  land=scarlet_wastes  dome=color
+teleported to -930 252 -872 ok=true
+shot plain_kz_0_estoc_du_conquerant_95.png  sky=1.003 ms/frame over 17 frames  fps=7  land=scarlet_wastes  dome=color
+teleported to -929 252 -870 ok=true
+shot plain_kz_0_chute_450.png  sky=0.848 ms/frame over 36 frames  fps=6  land=scarlet_wastes  dome=color
+teleported to -931 252 -876 ok=true
+shot plain_kz_0_chute_750.png  sky=0.920 ms/frame over 79 frames  fps=8  land=scarlet_wastes  dome=color
+teleported to -932 252 -877 ok=true
+shot plain_kz_0_chute_980.png  sky=0.865 ms/frame over 107 frames  fps=9  land=scarlet_wastes  dome=color
+teleported to -934 252 -881 ok=true
+shot plain_kz_1_renaissance_150.png  sky=1.028 ms/frame over 15 frames  fps=4  land=scarlet_wastes  dome=color
+teleported to -936 252 -884 ok=true
+shot plain_kz_1_renaissance_320.png  sky=0.780 ms/frame over 35 frames  fps=9  land=scarlet_wastes  dome=color
+teleported to -938 252 -888 ok=true
+shot plain_kz_1_renaissance_500.png  sky=0.854 ms/frame over 50 frames  fps=8  land=scarlet_wastes  dome=color
+teleported to -939 252 -890 ok=true
+shot plain_kz_1_renaissance_640.png  sky=0.821 ms/frame over 62 frames  fps=8  land=scarlet_wastes  dome=color
+teleported to -938 252 -888 ok=true
+shot plain_kz_2_renaissance_fin_160.png  sky=0.818 ms/frame over 21 frames  fps=6  land=scarlet_wastes  dome=color
+teleported to -933 252 -879 ok=true
+shot plain_kz_2_garde_250.png  sky=0.910 ms/frame over 21 frames  fps=5  land=scarlet_wastes  dome=color
+teleported to -943 252 -897 ok=true
+shot plain_kz_2_garde_400.png  sky=0.899 ms/frame over 47 frames  fps=10  land=scarlet_wastes  dome=color
+teleported to -940 252 -892 ok=true
+shot plain_kz_2_eveil_1_290.png  sky=0.880 ms/frame over 37 frames  fps=9  land=scarlet_wastes  dome=color
+teleported to -940 252 -892 ok=true
+shot plain_kz_2_eveil_1_350.png  sky=0.905 ms/frame over 41 frames  fps=9  land=scarlet_wastes  dome=color
+teleported to -940 252 -892 ok=true
+shot plain_kz_2_eveil_2_460.png  sky=0.835 ms/frame over 51 frames  fps=9  land=scarlet_wastes  dome=color
+teleported to -938 252 -888 ok=true
+shot plain_kz_2_vol_100.png  sky=0.927 ms/frame over 17 frames  fps=7  land=scarlet_wastes  dome=color
+teleported to -936 252 -884 ok=true
+shot plain_kz_2_vol_leve_100.png  sky=0.959 ms/frame over 16 frames  fps=6  land=scarlet_wastes  dome=color
+teleported to -935 252 -883 ok=true
+shot plain_kz_2_vol_jette_50.png  sky=0.913 ms/frame over 12 frames  fps=7  land=scarlet_wastes  dome=color
+teleported to -938 252 -888 ok=true
+shot plain_kz_2_vol_balaie_180.png  sky=0.870 ms/frame over 23 frames  fps=7  land=scarlet_wastes  dome=color
+teleported to -935 252 -883 ok=true
+shot plain_kz_2_atterrit_55.png  sky=0.962 ms/frame over 12 frames  fps=7  land=scarlet_wastes  dome=color
+teleported to -933 252 -879 ok=true
+shot plain_kz_2_claque_105.png  sky=0.811 ms/frame over 14 frames  fps=5  land=scarlet_wastes  dome=color
+teleported to -938 252 -888 ok=true
+shot plain_kz_2_lame_340.png  sky=0.956 ms/frame over 35 frames  fps=8  land=scarlet_wastes  dome=color
+teleported to -939 252 -890 ok=true
+shot plain_kz_2_appel_200.png  sky=0.894 ms/frame over 26 frames  fps=8  land=scarlet_wastes  dome=color
+teleported to -940 252 -892 ok=true
+shot plain_kz_2_marteau_90.png  sky=0.840 ms/frame over 18 frames  fps=9  land=scarlet_wastes  dome=color
+teleported to -940 252 -892 ok=true
+shot plain_kz_2_marteau_360.png  sky=0.886 ms/frame over 39 frames  fps=8  land=scarlet_wastes  dome=color
+teleported to -938 252 -888 ok=true
+shot plain_kz_2_marteau_445.png  sky=0.934 ms/frame over 42 frames  fps=7  land=scarlet_wastes  dome=color
+teleported to -934 252 -881 ok=true
+shot plain_kz_2_garde_blesse_150.png  sky=0.973 ms/frame over 16 frames  fps=6  land=scarlet_wastes  dome=color
+teleported to -934 252 -881 ok=true
+shot plain_kz_2_flechit_240.png  sky=0.931 ms/frame over 21 frames  fps=6  land=scarlet_wastes  dome=color
+teleported to -922 251 -876 ok=true
+shot plain_kz_vrai_RUEE_14.png  sky=0.952 ms/frame over 20 frames  fps=6  land=scarlet_wastes  dome=color
+shot plain_kz_vrai_RUEE_18.png  sky=0.896 ms/frame over 8 frames  fps=4  land=scarlet_wastes  dome=color
+shot plain_kz_vrai_RUEE_28.png  sky=0.977 ms/frame over 9 frames  fps=4  land=scarlet_wastes  dome=color
+scene: ciel 0.70 rage 0.10 oeil 0.07 sorts 0 quads 1
+teleported to -922 251 -876 ok=true
+shot plain_kz_vrai_RAFALE_20.png  sky=0.791 ms/frame over 51 frames  fps=19  land=scarlet_wastes  dome=color
+shot plain_kz_vrai_RAFALE_44.png  sky=0.837 ms/frame over 18 frames  fps=15  land=scarlet_wastes  dome=color
+scene: ciel 0.70 rage 0.10 oeil 0.00 sorts 4 quads 43
+teleported to -922 251 -876 ok=true
+shot plain_kz_vrai_BOULES_16.png  sky=0.860 ms/frame over 41 frames  fps=16  land=scarlet_wastes  dome=color
+shot plain_kz_vrai_BOULES_26.png  sky=0.732 ms/frame over 8 frames  fps=15  land=scarlet_wastes  dome=color
+shot plain_kz_vrai_BOULES_36.png  sky=0.946 ms/frame over 8 frames  fps=15  land=scarlet_wastes  dome=color
+scene: ciel 0.70 rage 0.10 oeil 0.00 sorts 3 quads 370
+teleported to -922 251 -874 ok=true
+shot plain_kz_vrai_ECLAIRS_22.png  sky=0.902 ms/frame over 36 frames  fps=6  land=scarlet_wastes  dome=color
+shot plain_kz_vrai_ECLAIRS_34.png  sky=0.849 ms/frame over 8 frames  fps=7  land=scarlet_wastes  dome=color
+scene: ciel 0.86 rage 0.38 oeil 0.00 sorts 22 quads 32
+teleported to -922 251 -876 ok=true
+shot plain_kz_vrai_TRAITS_34.png  sky=0.805 ms/frame over 32 frames  fps=5  land=scarlet_wastes  dome=color
+scene: ciel 0.70 rage 0.10 oeil 0.00 sorts 3 quads 32
+teleported to -922 251 -872 ok=true
+shot plain_kz_vrai_RELEVE_36.png  sky=0.841 ms/frame over 41 frames  fps=6  land=scarlet_wastes  dome=color
+shot plain_kz_vrai_RELEVE_60.png  sky=0.856 ms/frame over 8 frames  fps=5  land=scarlet_wastes  dome=color
+scene: ciel 0.86 rage 0.38 oeil 0.00 sorts 4 quads 515
+teleported to -922 251 -872 ok=true
+shot plain_kz_vrai_OMBRES_34.png  sky=0.938 ms/frame over 22 frames  fps=3  land=scarlet_wastes  dome=color
+shot plain_kz_vrai_OMBRES_60.png  sky=0.804 ms/frame over 8 frames  fps=2  land=scarlet_wastes  dome=color
+scene: ciel 1.00 rage 0.66 oeil 0.00 sorts 12 quads 234
+teleported to -922 251 -870 ok=true
+shot plain_kz_vrai_VEINES_16.png  sky=0.976 ms/frame over 20 frames  fps=4  land=scarlet_wastes  dome=color
+shot plain_kz_vrai_VEINES_30.png  sky=0.816 ms/frame over 8 frames  fps=4  land=scarlet_wastes  dome=color
+scene: ciel 1.00 rage 0.66 oeil 0.00 sorts 2 quads 87
+teleported to -922 251 -872 ok=true
+shot plain_kz_vrai_ONDE_40.png  sky=0.931 ms/frame over 27 frames  fps=5  land=scarlet_wastes  dome=color
+shot plain_kz_vrai_ONDE_74.png  sky=1.073 ms/frame over 12 frames  fps=6  land=scarlet_wastes  dome=color
+scene: ciel 1.00 rage 0.66 oeil 0.00 sorts 2 quads 27
+teleported to -922 251 -880 ok=true
+shot plain_kz_vrai_METEORITES_32.png  sky=0.828 ms/frame over 20 frames  fps=2  land=scarlet_wastes  dome=color
+shot plain_kz_vrai_METEORITES_46.png  sky=0.787 ms/frame over 8 frames  fps=3  land=scarlet_wastes  dome=color
+shot plain_kz_vrai_METEORITES_64.png  sky=0.853 ms/frame over 8 frames  fps=4  land=scarlet_wastes  dome=color
+scene: ciel 1.00 rage 0.62 oeil 1.00 sorts 3 quads 85
+teleported to -922 251 -882 ok=true
+shot plain_kz_vrai_SAUT_22.png  sky=0.840 ms/frame over 20 frames  fps=4  land=scarlet_wastes  dome=color
+shot plain_kz_vrai_SAUT_32.png  sky=0.827 ms/frame over 8 frames  fps=3  land=scarlet_wastes  dome=color
+scene: ciel 1.00 rage 0.62 oeil 1.00 sorts 1 quads 21
+teleported to -922 251 -880 ok=true
+shot plain_kz_vrai_FOUDRE_26.png  sky=0.940 ms/frame over 21 frames  fps=4  land=scarlet_wastes  dome=color
+shot plain_kz_vrai_FOUDRE_36.png  sky=0.891 ms/frame over 8 frames  fps=4  land=scarlet_wastes  dome=color
+shot plain_kz_vrai_FOUDRE_50.png  sky=0.841 ms/frame over 8 frames  fps=4  land=scarlet_wastes  dome=color
+scene: ciel 1.00 rage 0.82 oeil 1.00 sorts 1 quads 27
+teleported to -922 251 -882 ok=true
+shot plain_kz_vrai_PORTAILS_20.png  sky=1.026 ms/frame over 20 frames  fps=3  land=scarlet_wastes  dome=color
+shot plain_kz_vrai_PORTAILS_28.png  sky=0.940 ms/frame over 8 frames  fps=4  land=scarlet_wastes  dome=color
+scene: ciel 1.00 rage 0.82 oeil 1.00 sorts 0 quads 156
+teleported to -922 251 -886 ok=true
+shot plain_kz_vrai_LAME_38.png  sky=0.934 ms/frame over 26 frames  fps=5  land=scarlet_wastes  dome=color
+shot plain_kz_vrai_LAME_64.png  sky=0.849 ms/frame over 11 frames  fps=7  land=scarlet_wastes  dome=color
+scene: ciel 1.00 rage 0.82 oeil 1.00 sorts 0 quads 103
+teleported to -922 251 -884 ok=true
+shot plain_kz_vrai_ENVOL_24.png  sky=0.965 ms/frame over 22 frames  fps=5  land=scarlet_wastes  dome=color
+shot plain_kz_vrai_ENVOL_60.png  sky=0.842 ms/frame over 11 frames  fps=4  land=scarlet_wastes  dome=color
+shot plain_kz_vrai_ENVOL_80.png  sky=0.934 ms/frame over 8 frames  fps=4  land=scarlet_wastes  dome=color
+shot plain_kz_vrai_ENVOL_100.png  sky=1.030 ms/frame over 8 frames  fps=4  land=scarlet_wastes  dome=color
+shot plain_kz_vrai_ENVOL_130.png  sky=0.816 ms/frame over 9 frames  fps=5  land=scarlet_wastes  dome=color
+shot plain_kz_vrai_ENVOL_160.png  sky=0.865 ms/frame over 10 frames  fps=5  land=scarlet_wastes  dome=color
+shot plain_kz_vrai_ENVOL_200.png  sky=0.995 ms/frame over 11 frames  fps=4  land=scarlet_wastes  dome=color
+shot plain_kz_vrai_ENVOL_240.png  sky=0.914 ms/frame over 12 frames  fps=4  land=scarlet_wastes  dome=color
+shot plain_kz_vrai_ENVOL_280.png  sky=0.849 ms/frame over 12 frames  fps=5  land=scarlet_wastes  dome=color
+shot plain_kz_vrai_ENVOL_330.png  sky=0.821 ms/frame over 14 frames  fps=4  land=scarlet_wastes  dome=color
+shot plain_kz_vrai_ENVOL_380.png  sky=0.878 ms/frame over 14 frames  fps=4  land=scarlet_wastes  dome=color
+scene: ciel 1.00 rage 0.82 oeil 1.00 sorts 70 quads 1908
+teleported to -922 251 -884 ok=true
+shot plain_kz_vrai_ENVOL_70.png  sky=0.964 ms/frame over 34 frames  fps=5  land=scarlet_wastes  dome=color
+shot plain_kz_vrai_ENVOL_95.png  sky=0.897 ms/frame over 8 frames  fps=4  land=scarlet_wastes  dome=color
+shot plain_kz_vrai_ENVOL_120.png  sky=0.802 ms/frame over 8 frames  fps=5  land=scarlet_wastes  dome=color
+shot plain_kz_vrai_ENVOL_150.png  sky=0.908 ms/frame over 9 frames  fps=5  land=scarlet_wastes  dome=color
+shot plain_kz_vrai_ENVOL_190.png  sky=0.985 ms/frame over 11 frames  fps=5  land=scarlet_wastes  dome=color
+shot plain_kz_vrai_ENVOL_230.png  sky=0.913 ms/frame over 11 frames  fps=5  land=scarlet_wastes  dome=color
+scene: ciel 1.00 rage 1.00 oeil 1.00 sorts 22 quads 1315
+teleported to -922 251 -888 ok=true
+shot plain_kz_vrai_MARTEAU_14.png  sky=0.878 ms/frame over 20 frames  fps=6  land=scarlet_wastes  dome=color
+shot plain_kz_vrai_MARTEAU_48.png  sky=0.991 ms/frame over 12 frames  fps=6  land=scarlet_wastes  dome=color
+shot plain_kz_vrai_MARTEAU_74.png  sky=0.903 ms/frame over 10 frames  fps=6  land=scarlet_wastes  dome=color
+shot plain_kz_vrai_MARTEAU_88.png  sky=0.890 ms/frame over 8 frames  fps=5  land=scarlet_wastes  dome=color
+shot plain_kz_vrai_MARTEAU_94.png  sky=0.902 ms/frame over 8 frames  fps=6  land=scarlet_wastes  dome=color
+shot plain_kz_vrai_MARTEAU_102.png  sky=0.741 ms/frame over 8 frames  fps=6  land=scarlet_wastes  dome=color
+shot plain_kz_vrai_MARTEAU_120.png  sky=0.935 ms/frame over 8 frames  fps=5  land=scarlet_wastes  dome=color
+scene: ciel 1.00 rage 0.62 oeil 0.98 sorts 0 quads 20
+teleported to -922 251 -894 ok=true
+shot plain_kz_vrai_AILES3_54.png  sky=0.915 ms/frame over 36 frames  fps=7  land=scarlet_wastes  dome=color
+shot plain_kz_vrai_AILES3_80.png  sky=1.026 ms/frame over 10 frames  fps=5  land=scarlet_wastes  dome=color
+shot plain_kz_vrai_AILES3_100.png  sky=1.017 ms/frame over 8 frames  fps=5  land=scarlet_wastes  dome=color
+shot plain_kz_vrai_AILES3_130.png  sky=0.983 ms/frame over 11 frames  fps=6  land=scarlet_wastes  dome=color
+shot plain_kz_vrai_AILES3_170.png  sky=0.923 ms/frame over 13 frames  fps=5  land=scarlet_wastes  dome=color
+shot plain_kz_vrai_AILES3_210.png  sky=0.867 ms/frame over 9 frames  fps=3  land=scarlet_wastes  dome=color
+scene: ciel 1.00 rage 1.00 oeil 1.00 sorts 4 quads 409
+teleported to -922 251 -884 ok=true
+shot plain_kz_vrai_DEDOUBLEMENT_16.png  sky=0.813 ms/frame over 22 frames  fps=1  land=scarlet_wastes  dome=color
+shot plain_kz_vrai_DEDOUBLEMENT_26.png  sky=0.890 ms/frame over 8 frames  fps=5  land=scarlet_wastes  dome=color
+scene: ciel 1.00 rage 1.00 oeil 1.00 sorts 2 quads 188
+teleported to -922 251 -884 ok=true
+shot plain_kz_vrai_RAYON_40.png  sky=0.931 ms/frame over 27 frames  fps=5  land=scarlet_wastes  dome=color
+shot plain_kz_vrai_RAYON_72.png  sky=0.767 ms/frame over 11 frames  fps=5  land=scarlet_wastes  dome=color
+shot plain_kz_vrai_RAYON_100.png  sky=0.897 ms/frame over 9 frames  fps=4  land=scarlet_wastes  dome=color
+scene: ciel 1.00 rage 1.00 oeil 1.00 sorts 0 quads 208
+teleported to -922 251 -882 ok=true
+shot plain_kz_vrai_ANEANTISSEMENT_30.png  sky=0.893 ms/frame over 23 frames  fps=5  land=scarlet_wastes  dome=color
+shot plain_kz_vrai_ANEANTISSEMENT_66.png  sky=0.962 ms/frame over 10 frames  fps=4  land=scarlet_wastes  dome=color
+shot plain_kz_vrai_ANEANTISSEMENT_100.png  sky=0.819 ms/frame over 8 frames  fps=3  land=scarlet_wastes  dome=color
+scene: ciel 1.00 rage 1.00 oeil 1.00 sorts 1 quads 299
+teleported to -922 251 -878 ok=true
+adieu: musique [musique.khar_zuul.adieu joue 1.00] khar_zuul.adieu a 3.65 en (-922.2561202347279, 251.0, -858.7855023741722) porte (-922.5, 251.0, -846.5) cap -180.0
+shot plain_kz_adieu_360.png  sky=0.882 ms/frame over 68 frames  fps=14  land=scarlet_wastes  dome=color
+adieu: musique [musique.khar_zuul.adieu joue 1.00] khar_zuul.adieu a 7.05 en (-921.9489517211914, 251.0, -858.6007228270173) porte (-922.5, 251.0, -846.5) cap -180.0
+shot plain_kz_adieu_700.png  sky=0.937 ms/frame over 55 frames  fps=17  land=scarlet_wastes  dome=color
+adieu: musique [musique.khar_zuul.adieu joue 1.00] khar_zuul.adieu a 8.1 en (-922.5132845304906, 251.0, -858.89484167099) porte (-922.5, 251.0, -846.5) cap -180.0
+shot plain_kz_adieu_805.png  sky=0.994 ms/frame over 17 frames  fps=15  land=scarlet_wastes  dome=color
+adieu: musique [musique.khar_zuul.adieu joue 1.00] khar_zuul.adieu a 9.9 en (-922.5152202388272, 251.0, -858.8843011856079) porte (-922.5, 251.0, -846.5) cap -180.0
+shot plain_kz_adieu_990.png  sky=0.934 ms/frame over 26 frames  fps=15  land=scarlet_wastes  dome=color
+adieu: musique [musique.khar_zuul.adieu joue 1.00] khar_zuul.adieu a 14.6 en (-922.5146428607404, 251.0, -858.8619809448719) porte (-922.5, 251.0, -846.5) cap -180.0
+shot plain_kz_adieu_1460.png  sky=0.918 ms/frame over 70 frames  fps=15  land=scarlet_wastes  dome=color
+adieu: musique [musique.khar_zuul.adieu joue 1.00] khar_zuul.adieu a 17.0 en (-921.244500041008, 251.0, -858.9855999946594) porte (-922.5, 251.0, -846.5) cap -180.0
+shot plain_kz_adieu_1700.png  sky=0.835 ms/frame over 37 frames  fps=16  land=scarlet_wastes  dome=color
+adieu: musique [musique.khar_zuul.adieu joue 1.00] khar_zuul.adieu a 20.05 en (-923.0326014757156, 251.0, -854.0986986160278) porte (-922.5, 251.0, -846.5) cap -180.0
+shot plain_kz_adieu_2000.png  sky=0.912 ms/frame over 50 frames  fps=17  land=scarlet_wastes  dome=color
+adieu: musique [musique.khar_zuul.adieu joue 1.00] khar_zuul.adieu a 22.25 en (-921.1996999979019, 251.0, -852.6842999458313) porte (-922.5, 251.0, -846.5) cap -180.0
+shot plain_kz_adieu_2220.png  sky=0.940 ms/frame over 35 frames  fps=16  land=scarlet_wastes  dome=color
+adieu: musique [musique.khar_zuul.adieu joue 1.00] khar_zuul.adieu a 25.6 en (-922.9172999858856, 251.0, -852.2987794876099) porte (-922.5, 251.0, -846.5) cap -180.0
+shot plain_kz_adieu_2560.png  sky=0.877 ms/frame over 49 frames  fps=15  land=scarlet_wastes  dome=color
+adieu: musique [musique.khar_zuul.adieu joue 1.00] khar_zuul.adieu a 27.7 en (-922.9172999858856, 251.0, -852.2979001998901) porte (-922.5, 251.0, -846.5) cap -180.0
+shot plain_kz_adieu_2760.png  sky=0.964 ms/frame over 31 frames  fps=15  land=scarlet_wastes  dome=color
+adieu: musique [musique.khar_zuul.adieu joue 1.00] khar_zuul.adieu a 28.25 en (-922.9172999858856, 251.0, -852.2978000640869) porte (-922.5, 251.0, -846.5) cap -180.0
+shot plain_kz_adieu_2812.png  sky=0.904 ms/frame over 9 frames  fps=15  land=scarlet_wastes  dome=color
+adieu: musique [musique.khar_zuul.adieu joue 1.00] khar_zuul.adieu a 28.85 en (-922.9172999858856, 251.0, -852.2975997924805) porte (-922.5, 251.0, -846.5) cap -180.0
+shot plain_kz_adieu_2880.png  sky=0.959 ms/frame over 9 frames  fps=16  land=scarlet_wastes  dome=color
+adieu: musique [musique.khar_zuul.adieu joue 1.00] khar_zuul.adieu a 30.2 en (-922.9177385568619, 251.0, -852.298038482666) porte (-922.5, 251.0, -846.5) cap -180.0
+shot plain_kz_adieu_3020.png  sky=0.927 ms/frame over 21 frames  fps=14  land=scarlet_wastes  dome=color
+adieu: musique [musique.khar_zuul.adieu joue 1.00] khar_zuul.adieu a 33.6 en (-923.13719445467, 251.0, -848.7303276062012) porte (-922.5, 251.0, -846.5) cap -180.0
+shot plain_kz_adieu_3360.png  sky=1.088 ms/frame over 47 frames  fps=16  land=scarlet_wastes  dome=color
+adieu: musique [musique.khar_zuul.adieu joue 1.00] khar_zuul.adieu a 34.45 en (-922.1741129755974, 251.0, -846.3510456085205) porte (-922.5, 251.0, -846.5) cap -180.0
+shot plain_kz_adieu_3440.png  sky=0.921 ms/frame over 14 frames  fps=17  land=scarlet_wastes  dome=color
+adieu: musique [musique.khar_zuul.adieu joue 1.00] khar_zuul.adieu a 35.2 en (-922.4648909717798, 251.0, -843.6147413253784) porte (-922.5, 251.0, -846.5) cap -180.0
+shot plain_kz_adieu_3520.png  sky=0.803 ms/frame over 14 frames  fps=17  land=scarlet_wastes  dome=color
+adieu: musique [musique.khar_zuul.adieu joue 1.00] khar_zuul.adieu a 36.25 en (-922.7493000030518, 251.0, -838.1912002563477) porte (-922.5, 251.0, -846.5) cap -180.0
+shot plain_kz_adieu_3620.png  sky=0.966 ms/frame over 21 frames  fps=20  land=scarlet_wastes  dome=color
+adieu: musique [musique.khar_zuul.adieu joue 1.00] khar_zuul.adieu a 36.8 en (-922.5948771238327, 251.0, -837.9384365081787) porte (-922.5, 251.0, -846.5) cap -180.0
+shot plain_kz_adieu_3675.png  sky=0.842 ms/frame over 11 frames  fps=20  land=scarlet_wastes  dome=color
+adieu: apres la porte, plus personne, musique [musique.khar_zuul.adieu joue 0.48]
+statues au sol: 1
+statue posee: CONSUME, 88 blocs
+shot plain_kz_statue_0.png  sky=0.923 ms/frame over 183 frames  fps=32  land=scarlet_wastes  dome=color
+shot plain_kz_statue_1.png  sky=1.261 ms/frame over 70 frames  fps=43  land=scarlet_wastes  dome=color
+shot plain_kz_statue_2.png  sky=1.117 ms/frame over 64 frames  fps=36  land=scarlet_wastes  dome=color
+shot plain_kz_statue_3.png  sky=0.918 ms/frame over 31 frames  fps=20  land=scarlet_wastes  dome=color
+shot plain_kz_statue_4.png  sky=0.855 ms/frame over 50 frames  fps=34  land=scarlet_wastes  dome=color
+shot plain_kz_statue_5.png  sky=0.905 ms/frame over 50 frames  fps=30  land=scarlet_wastes  dome=color
+statue cassee: il reste 0 blocs
+teleported to -677 150 -871 ok=true
+essai arene: vie 1 phase 1 pv 1000/1000 libre clip khar_zuul.trone_dort assis true a 30.0 blocs, musique []
+shot plain_kz_test_arene.png  sky=1.656 ms/frame over 572 frames  fps=17  land=regolith_seas  dome=color
+essai phase 1: vie 1 phase 1 pv 1000/1000 libre clip khar_zuul.rafale assis false a 20.4 blocs, musique [musique.khar_zuul.roi joue 1.00]
+shot plain_kz_test_phase_1.png  sky=1.322 ms/frame over 63 frames  fps=15  land=regolith_seas  dome=color
+essai phase 3: vie 1 phase 1 pv 350/1000 libre clip khar_zuul.garde assis false a 21.4 blocs, musique [musique.khar_zuul.colere joue 1.00]
+shot plain_kz_test_phase_3.png  sky=1.433 ms/frame over 32 frames  fps=6  land=regolith_seas  dome=color
+essai phase 4: vie 1 phase 1 pv 1000/1000 libre clip khar_zuul.saut assis false a 24.8 blocs, musique [musique.khar_zuul.primordial joue 1.00]
+shot plain_kz_test_phase_4.png  sky=1.352 ms/frame over 25 frames  fps=5  land=regolith_seas  dome=color
+essai phase 6: vie 1 phase 1 pv 350/1000 libre clip khar_zuul.appel assis false a 3.8 blocs, musique [musique.khar_zuul.fin_des_mondes joue 1.00]
+shot plain_kz_test_phase_6.png  sky=1.311 ms/frame over 18 frames  fps=3  land=regolith_seas  dome=color
+essai trone: vie 1 phase 1 pv 1000/1000 libre clip khar_zuul.trone_dort assis true a 35.5 blocs, musique []
+shot plain_kz_test_trone.png  sky=1.270 ms/frame over 277 frames  fps=26  land=regolith_seas  dome=color
+done
