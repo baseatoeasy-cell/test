@@ -4041,7 +4041,7 @@ public final class SkyShots {
                 try {
                     var m = dev.behemothmoon.kharzuul.Revanche.class.getDeclaredMethod("repondre", ServerPlayer.class, dev.behemothmoon.kharzuul.Revanche.Choix.class);
                     m.setAccessible(true);
-                    m.invoke(null, deux[0], new dev.behemothmoon.kharzuul.Revanche.Choix(dev.behemothmoon.kharzuul.Revanche.Choix.OUI, statue, 0));
+                    m.invoke(null, deux[0], new dev.behemothmoon.kharzuul.Revanche.Choix(dev.behemothmoon.kharzuul.Revanche.Choix.OUI, statue, (byte) 0));
                 } catch (ReflectiveOperationException e) {
                     log("q245 " + e);
                 }
