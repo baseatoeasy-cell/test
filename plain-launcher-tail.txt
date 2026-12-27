@@ -1,0 +1,200 @@
+[19:12:11] [Render thread] [INFO] Preparing spawn area: 35%
+[19:12:12] [Render thread] [INFO] Preparing spawn area: 39%
+[19:12:12] [Render thread] [INFO] Preparing spawn area: 42%
+[19:12:13] [Render thread] [INFO] Preparing spawn area: 43%
+[19:12:13] [Render thread] [INFO] Preparing spawn area: 47%
+[19:12:14] [Render thread] [INFO] Preparing spawn area: 50%
+[19:12:14] [Render thread] [INFO] Preparing spawn area: 53%
+[19:12:15] [Render thread] [INFO] Preparing spawn area: 55%
+[19:12:15] [Render thread] [INFO] Preparing spawn area: 56%
+[19:12:16] [Render thread] [INFO] Preparing spawn area: 61%
+[19:12:16] [Render thread] [INFO] Preparing spawn area: 65%
+[19:12:17] [Render thread] [INFO] Preparing spawn area: 68%
+[19:12:17] [Render thread] [INFO] Preparing spawn area: 70%
+[19:12:18] [Render thread] [INFO] Preparing spawn area: 73%
+[19:12:18] [Render thread] [INFO] Preparing spawn area: 77%
+[19:12:19] [Render thread] [INFO] Preparing spawn area: 80%
+[19:12:19] [Render thread] [INFO] Preparing spawn area: 83%
+[19:12:20] [Render thread] [INFO] Preparing spawn area: 85%
+[19:12:20] [Render thread] [INFO] Preparing spawn area: 89%
+[19:12:21] [Render thread] [INFO] Preparing spawn area: 92%
+[19:12:21] [Render thread] [INFO] Preparing spawn area: 95%
+[19:12:22] [Server thread] [INFO] Successfully initialized permission handler forge:default_handler
+[19:12:22] [Server thread] [INFO] Behemoth Moon: 4 mob(s) can spawn under the Behemoth Moon: minecraft:phantom, minecraft:blaze, minecraft:drowned, minecraft:guardian
+[19:12:22] [Server thread] [WARN] Behemoth Moon: mob 'mutantmonsters:mutant_zombie' not found (mod not installed or wrong id) - skipped.
+[19:12:22] [Server thread] [WARN] Behemoth Moon: mob 'mutantmonsters:mutant_skeleton' not found (mod not installed or wrong id) - skipped.
+[19:12:22] [Server thread] [WARN] Behemoth Moon: mob 'mutantmonsters:mutant_creeper' not found (mod not installed or wrong id) - skipped.
+[19:12:22] [Server thread] [WARN] Behemoth Moon: mob 'mutantmonsters:mutant_enderman' not found (mod not installed or wrong id) - skipped.
+[19:12:22] [Server thread] [WARN] Behemoth Moon: mob 'born_in_chaos_v1:nightmare_stalker' not found (mod not installed or wrong id) - skipped.
+[19:12:22] [Server thread] [WARN] Behemoth Moon: mob 'born_in_chaos_v1:lifestealer' not found (mod not installed or wrong id) - skipped.
+[19:12:22] [Server thread] [WARN] Behemoth Moon: mob 'born_in_chaos_v1:scarlet_persecutor' not found (mod not installed or wrong id) - skipped.
+[19:12:22] [Server thread] [WARN] Behemoth Moon: mob 'born_in_chaos_v1:skeleton_thrasher' not found (mod not installed or wrong id) - skipped.
+[19:12:22] [Server thread] [WARN] Behemoth Moon: mob 'born_in_chaos_v1:zombie_bruiser' not found (mod not installed or wrong id) - skipped.
+[19:12:22] [Server thread] [WARN] Behemoth Moon: mob 'mowziesmobs:umvuthana_raptor' not found (mod not installed or wrong id) - skipped.
+[19:12:22] [Server thread] [WARN] Behemoth Moon: mob 'mowziesmobs:frostmaw' not found (mod not installed or wrong id) - skipped.
+[19:12:22] [Server thread] [WARN] Behemoth Moon: mob 'iceandfire:stymphalian_bird' not found (mod not installed or wrong id) - skipped.
+[19:12:22] [Server thread] [WARN] Behemoth Moon: mob 'saintsdragons:latcher' not found (mod not installed or wrong id) - skipped.
+[19:12:22] [Server thread] [WARN] Behemoth Moon: mob 'saintsdragons:whettled' not found (mod not installed or wrong id) - skipped.
+[19:12:22] [Server thread] [WARN] Behemoth Moon: mob 'mowziesmobs:naga' not found (mod not installed or wrong id) - skipped.
+[19:12:22] [Server thread] [WARN] Behemoth Moon: mob 'alexscaves:vesper' not found (mod not installed or wrong id) - skipped.
+[19:12:22] [Server thread] [WARN] Behemoth Moon: mob 'aether:zephyr' not found (mod not installed or wrong id) - skipped.
+[19:12:22] [Server thread] [WARN] Behemoth Moon: mob 'twilightforest:wraith' not found (mod not installed or wrong id) - skipped.
+[19:12:22] [Server thread] [WARN] Behemoth Moon: mob 'twilightforest:carminite_ghastguard' not found (mod not installed or wrong id) - skipped.
+[19:12:22] [Server thread] [WARN] Behemoth Moon: mob 'cataclysm:deepling_brute' not found (mod not installed or wrong id) - skipped.
+[19:12:22] [Server thread] [WARN] Behemoth Moon: mob 'cataclysm:deepling_angler' not found (mod not installed or wrong id) - skipped.
+[19:12:22] [Server thread] [WARN] Behemoth Moon: mob 'cataclysm:deepling_warlock' not found (mod not installed or wrong id) - skipped.
+[19:12:22] [Server thread] [WARN] Behemoth Moon: mob 'cataclysm:deepling_priest' not found (mod not installed or wrong id) - skipped.
+[19:12:22] [Server thread] [WARN] Behemoth Moon: mob 'cataclysm:lionfish' not found (mod not installed or wrong id) - skipped.
+[19:12:22] [Server thread] [WARN] Behemoth Moon: mob 'cataclysm:coralssus' not found (mod not installed or wrong id) - skipped.
+[19:12:22] [Server thread] [WARN] Behemoth Moon: mob 'upgrade_aquatic:great_thrasher' not found (mod not installed or wrong id) - skipped.
+[19:12:22] [Server thread] [WARN] Behemoth Moon: mob 'upgrade_aquatic:thrasher' not found (mod not installed or wrong id) - skipped.
+[19:12:22] [Server thread] [WARN] Behemoth Moon: mob 'alexscaves:deep_one_knight' not found (mod not installed or wrong id) - skipped.
+[19:12:22] [Server thread] [WARN] Behemoth Moon: mob 'alexscaves:deep_one_mage' not found (mod not installed or wrong id) - skipped.
+[19:12:22] [Server thread] [WARN] Behemoth Moon: mob 'alexscaves:deep_one' not found (mod not installed or wrong id) - skipped.
+[19:12:22] [Server thread] [WARN] Behemoth Moon: mob 'aquamirae:maw' not found (mod not installed or wrong id) - skipped.
+[19:12:22] [Server thread] [WARN] Behemoth Moon: mob 'aquamirae:anglerfish' not found (mod not installed or wrong id) - skipped.
+[19:12:22] [Server thread] [WARN] Behemoth Moon: mob 'aquamirae:eel' not found (mod not installed or wrong id) - skipped.
+[19:12:22] [Server thread] [WARN] Behemoth Moon: mob 'undergarden:gwib' not found (mod not installed or wrong id) - skipped.
+[19:12:22] [Server thread] [WARN] Behemoth Moon: mob 'deeperdarker:angler_fish' not found (mod not installed or wrong id) - skipped.
+[19:12:22] [Server thread] [WARN] Behemoth Moon: mob 'iceandfire:siren' not found (mod not installed or wrong id) - skipped.
+[19:12:22] [Server thread] [WARN] Behemoth Moon: mob 'iceandfire:sea_serpent' not found (mod not installed or wrong id) - skipped.
+[19:12:22] [Server thread] [WARN] Behemoth Moon: mob 'alexscaves:vallumraptor' not found (mod not installed or wrong id) - skipped.
+[19:12:22] [Server thread] [WARN] Behemoth Moon: mob 'alexscaves:tremorsaurus' not found (mod not installed or wrong id) - skipped.
+[19:12:22] [Server thread] [WARN] Behemoth Moon: mob 'alexscaves:underzealot' not found (mod not installed or wrong id) - skipped.
+[19:12:22] [Server thread] [WARN] Behemoth Moon: mob 'alexscaves:watcher' not found (mod not installed or wrong id) - skipped.
+[19:12:22] [Server thread] [WARN] Behemoth Moon: mob 'alexscaves:corrodent' not found (mod not installed or wrong id) - skipped.
+[19:12:22] [Server thread] [WARN] Behemoth Moon: mob 'alexscaves:magnetron' not found (mod not installed or wrong id) - skipped.
+[19:12:22] [Server thread] [WARN] Behemoth Moon: mob 'alexscaves:teletor' not found (mod not installed or wrong id) - skipped.
+[19:12:22] [Server thread] [WARN] Behemoth Moon: mob 'alexscaves:boundroid' not found (mod not installed or wrong id) - skipped.
+[19:12:22] [Server thread] [WARN] Behemoth Moon: mob 'alexscaves:brainiac' not found (mod not installed or wrong id) - skipped.
+[19:12:22] [Server thread] [WARN] Behemoth Moon: mob 'alexscaves:caniac' not found (mod not installed or wrong id) - skipped.
+[19:12:22] [Server thread] [WARN] Behemoth Moon: mob 'alexscaves:licowitch' not found (mod not installed or wrong id) - skipped.
+[19:12:22] [Server thread] [WARN] Behemoth Moon: mob 'alexscaves:forsaken' not found (mod not installed or wrong id) - skipped.
+[19:12:22] [Server thread] [WARN] Behemoth Moon: mob 'deeperdarker:shattered' not found (mod not installed or wrong id) - skipped.
+[19:12:22] [Server thread] [WARN] Behemoth Moon: mob 'deeperdarker:sculk_centipede' not found (mod not installed or wrong id) - skipped.
+[19:12:22] [Server thread] [WARN] Behemoth Moon: mob 'deeperdarker:sludge' not found (mod not installed or wrong id) - skipped.
+[19:12:22] [Server thread] [WARN] Behemoth Moon: mob 'deeperdarker:stalker' not found (mod not installed or wrong id) - skipped.
+[19:12:22] [Server thread] [WARN] Behemoth Moon: mob 'undergarden:rotling' not found (mod not installed or wrong id) - skipped.
+[19:12:22] [Server thread] [WARN] Behemoth Moon: mob 'undergarden:rotwalker' not found (mod not installed or wrong id) - skipped.
+[19:12:22] [Server thread] [WARN] Behemoth Moon: mob 'undergarden:rotbeast' not found (mod not installed or wrong id) - skipped.
+[19:12:22] [Server thread] [WARN] Behemoth Moon: mob 'undergarden:nargoyle' not found (mod not installed or wrong id) - skipped.
+[19:12:22] [Server thread] [WARN] Behemoth Moon: mob 'undergarden:muncher' not found (mod not installed or wrong id) - skipped.
+[19:12:22] [Server thread] [WARN] Behemoth Moon: mob 'undergarden:sploogie' not found (mod not installed or wrong id) - skipped.
+[19:12:22] [Server thread] [WARN] Behemoth Moon: mob 'undergarden:forgotten' not found (mod not installed or wrong id) - skipped.
+[19:12:22] [Server thread] [WARN] Behemoth Moon: mob 'twilightforest:troll' not found (mod not installed or wrong id) - skipped.
+[19:12:22] [Server thread] [WARN] Behemoth Moon: mob 'twilightforest:minotaur' not found (mod not installed or wrong id) - skipped.
+[19:12:22] [Server thread] [WARN] Behemoth Moon: mob 'twilightforest:king_spider' not found (mod not installed or wrong id) - skipped.
+[19:12:22] [Server thread] [WARN] Behemoth Moon: mob 'twilightforest:fire_beetle' not found (mod not installed or wrong id) - skipped.
+[19:12:22] [Server thread] [WARN] Behemoth Moon: mob 'twilightforest:pinch_beetle' not found (mod not installed or wrong id) - skipped.
+[19:12:22] [Server thread] [WARN] Behemoth Moon: mob 'twilightforest:redcap' not found (mod not installed or wrong id) - skipped.
+[19:12:22] [Server thread] [WARN] Behemoth Moon: mob 'twilightforest:blockchain_goblin' not found (mod not installed or wrong id) - skipped.
+[19:12:22] [Server thread] [WARN] Behemoth Moon: mob 'twilightforest:lower_goblin_knight' not found (mod not installed or wrong id) - skipped.
+[19:12:22] [Server thread] [WARN] Behemoth Moon: mob 'iceandfire:myrmex_soldier' not found (mod not installed or wrong id) - skipped.
+[19:12:22] [Server thread] [WARN] Behemoth Moon: mob 'iceandfire:myrmex_sentinel' not found (mod not installed or wrong id) - skipped.
+[19:12:22] [Server thread] [WARN] Behemoth Moon: mob 'iceandfire:dread_ghoul' not found (mod not installed or wrong id) - skipped.
+[19:12:22] [Server thread] [WARN] Behemoth Moon: mob 'iceandfire:dread_thrall' not found (mod not installed or wrong id) - skipped.
+[19:12:22] [Server thread] [WARN] Behemoth Moon: mob 'iceandfire:dread_knight' not found (mod not installed or wrong id) - skipped.
+[19:12:22] [Server thread] [WARN] Behemoth Moon: mob 'iceandfire:dread_scuttler' not found (mod not installed or wrong id) - skipped.
+[19:12:22] [Server thread] [WARN] Behemoth Moon: mob 'cataclysm:amethyst_crab' not found (mod not installed or wrong id) - skipped.
+[19:12:22] [Server thread] [WARN] Behemoth Moon: mob 'cataclysm:koboleton' not found (mod not installed or wrong id) - skipped.
+[19:12:22] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'aether' (is the mod installed? is its id different?).
+[19:12:22] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'alexscaves' (is the mod installed? is its id different?).
+[19:12:22] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'aquamirae' (is the mod installed? is its id different?).
+[19:12:22] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'born_in_chaos_v1' (is the mod installed? is its id different?).
+[19:12:22] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'cataclysm' (is the mod installed? is its id different?).
+[19:12:22] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'deeperdarker' (is the mod installed? is its id different?).
+[19:12:22] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'iceandfire' (is the mod installed? is its id different?).
+[19:12:22] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'mowziesmobs' (is the mod installed? is its id different?).
+[19:12:22] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'mutantmonsters' (is the mod installed? is its id different?).
+[19:12:22] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'saintsdragons' (is the mod installed? is its id different?).
+[19:12:22] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'twilightforest' (is the mod installed? is its id different?).
+[19:12:22] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'undergarden' (is the mod installed? is its id different?).
+[19:12:22] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'upgrade_aquatic' (is the mod installed? is its id different?).
+[19:12:22] [Server thread] [INFO] Behemoth Moon: namespaces that have mobs: behemothmoon, epicfight, minecraft
+[19:12:22] [Server thread] [INFO] Behemoth Moon: fix the list in config/behemothmoon-common.toml, then restart the world.
+[19:12:22] [Render thread] [INFO] Time elapsed: 22522 ms
+[19:12:22] [Server thread] [INFO] Changing view distance to 8, from 10
+[19:12:22] [Server thread] [INFO] Changing simulation distance to 6, from 0
+[19:12:22] [Render thread] [WARN] Unable to parse the boolean system property 'java.net.preferIPv6Addresses':system - using the default value: false
+[19:12:23] [Netty Local Client IO #0] [INFO] Connected to a modded server.
+[19:12:23] [Server thread] [INFO] SkyTester[local:E:8fa21398] logged in with entity id 187 at (2.5, 111.0, 2.5)
+[19:12:24] [Server thread] [INFO] SkyTester joined the game
+[19:12:24] [ForkJoinPool.commonPool-worker-1] [ERROR] Failed at connecting Epic Fight web server: java.net.ConnectException
+[19:12:24] [Render thread] [INFO] Possible lunar events for dimension "minecraft:overworld" are [enhancedcelestials:blue_moon, enhancedcelestials:harvest_moon, behemothmoon:behemoth_moon, enhancedcelestials:super_blue_moon, enhancedcelestials:blood_moon, enhancedcelestials:super_harvest_moon, enhancedcelestials:super_blood_moon, enhancedcelestials:super_moon].
+[19:12:25] [Render thread] [INFO] Loaded 2 advancements
+[19:12:29] [Server thread] [INFO] [SkyShots] land vale: closest at 672, 100, 640, heart at 763, 100, 731 (reach 128)
+[19:12:30] [Server thread] [INFO] [SkyShots] land vale at 763, 78, 731, camera at y=86
+[19:12:32] [Server thread] [INFO] [SkyShots] land regolith: closest at 0, 100, 0, heart at 0, 100, 0 (reach 192)
+[19:13:03] [Server thread] [INFO] [SkyShots] land regolith at 0, 100, 0, camera at y=69
+[19:13:03] [Server thread] [INFO] [SkyShots] land wastes: closest at -832, 100, -768, heart at -923, 100, -859 (reach 128)
+[19:13:04] [Server thread] [INFO] [SkyShots] land wastes at -923, 102, -859, camera at y=114
+[19:13:04] [Server thread] [INFO] [SkyShots] land sea: closest at -896, 100, -672, heart at -1117, 100, -487 (reach 128)
+[19:13:05] [Server thread] [INFO] [SkyShots] land sea at -1117, 63, -487, camera at y=69
+[19:13:05] [Server thread] [WARN] Can't keep up! Is the server overloaded? Running 35815ms or 716 ticks behind
+[19:13:05] [Render thread] [INFO] [SkyShots] shaders in use: false, dome: color
+[19:13:08] [Server thread] [INFO] [SkyShots] scarlet site -922 102 -858, cave BlockPos{x=-915, y=17, z=-854}, sea BlockPos{x=-921, y=63, z=-609}
+[19:13:08] [Render thread] [INFO] [SkyShots] scarlet plan: 68 steps
+[19:13:10] [Render thread] [INFO] [SkyShots] teleported to -921 103 -845 ok=true
+[19:13:10] [Render thread] [INFO] Loaded 73 advancements
+[19:13:10] [ForkJoinPool.commonPool-worker-1] [ERROR] Failed at connecting Epic Fight web server: java.net.ConnectException
+[19:13:12] [Render thread] [INFO] Loaded 73 advancements
+[19:13:15] [Server thread] [INFO] [SkyShots] q235 advancements loaded: 198, recipes 523
+[19:13:16] [Render thread] [INFO] Behemoth Moon: creature model legionnaire_de_ligne read (43 nodes, 21 meshes, 9 clips)
+[19:13:16] [Render thread] [INFO] Behemoth Moon: creature model briseur_ecarlate read (44 nodes, 21 meshes, 9 clips)
+[19:13:17] [Render thread] [INFO] Behemoth Moon: creature model cavalier_de_bronze read (78 nodes, 27 meshes, 7 clips)
+[19:13:17] [Render thread] [INFO] Behemoth Moon: creature model titan_de_korvath read (206 nodes, 179 meshes, 8 clips)
+[19:13:29] [Server thread] [INFO] [SkyShots] q245 12 s: legionnaire#0(22 0.5 0) legionnaire#1(19 1.0 0) briseur#2(16 3.0 1) briseur#3(12 4.0 2) cavalier#4(9 3.0 2) titan#5(6 2.0 4)
+[19:13:37] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q245_marches_8.png  sky=1.517 ms/frame over 330 frames  fps=17  land=scarlet_wastes  dome=color
+[19:13:41] [Server thread] [INFO] [SkyShots] q245 24 s: legionnaire#0(41 0.0 5) legionnaire#1(39 0.0 3) briseur#2(36 0.0 2) briseur#3(32 0.0 2) cavalier#4(28 1.5 3) titan#5(25 3.0 4)
+[19:13:54] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q245_marches_16.png  sky=0.589 ms/frame over 319 frames  fps=20  land=scarlet_wastes  dome=color
+[19:13:54] [Server thread] [INFO] [SkyShots] q245 36 s: legionnaire#0(28 0.0 15) legionnaire#1(31 0.0 15) briseur#2(35 0.0 15) briseur#3(39 0.0 14) cavalier#4(41 0.0 12) titan#5(40 0.0 10)
+[19:14:06] [Server thread] [INFO] [SkyShots] q245 48 s: legionnaire#0(6 0.0 15) legionnaire#1(9 0.0 15) briseur#2(15 0.0 16) briseur#3(20 0.0 17) cavalier#4(24 0.0 18) titan#5(29 0.0 19)
+[19:14:19] [Server thread] [INFO] [SkyShots] q245 60 s: legionnaire#0(6 1.0 1) legionnaire#1(4 0.0 1) briseur#2(4 0.0 5) briseur#3(4 0.0 8) cavalier#4(5 0.0 11) titan#5(11 0.0 14)
+[19:14:31] [Server thread] [INFO] [SkyShots] q245 72 s: legionnaire#0(24 2.5 0) legionnaire#1(21 0.0 0) briseur#2(18 1.2 1) briseur#3(15 3.0 3) cavalier#4(12 4.0 4) titan#5(11 0.0 7)
+[19:14:43] [Server thread] [INFO] [SkyShots] q245 84 s: legionnaire#0(42 0.0 6) legionnaire#1(40 0.0 4) briseur#2(38 0.0 3) briseur#3(34 0.0 3) cavalier#4(30 0.5 4) titan#5(27 2.5 5)
+[19:14:56] [Server thread] [INFO] [SkyShots] q245 96 s: legionnaire#0(27 0.0 15) legionnaire#1(30 0.0 15) briseur#2(35 0.0 15) briseur#3(39 0.0 15) cavalier#4(41 0.0 13) titan#5(40 0.0 10)
+[19:15:08] [Server thread] [INFO] [SkyShots] q245 108 s: legionnaire#0(5 0.0 15) legionnaire#1(8 0.0 15) briseur#2(12 0.0 16) briseur#3(20 0.0 17) cavalier#4(28 0.0 19) titan#5(32 0.0 21)
+[19:15:20] [Server thread] [INFO] [SkyShots] q245 120 s: legionnaire#0(7 2.0 2) legionnaire#1(4 0.0 1) briseur#2(3 0.0 5) briseur#3(3 0.0 8) cavalier#4(5 0.0 11) titan#5(11 0.0 15)
+[19:15:20] [Server thread] [INFO] [SkyShots] q245 seen by legionnaire_de_ligne: 25 points of 25 [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25]
+[19:15:20] [Server thread] [INFO] [SkyShots] q245 seen by legionnaire_de_ligne: 25 points of 25 [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25]
+[19:15:20] [Server thread] [INFO] [SkyShots] q245 seen by briseur_ecarlate: 25 points of 25 [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25]
+[19:15:20] [Server thread] [INFO] [SkyShots] q245 seen by briseur_ecarlate: 21 points of 25 [1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22]
+[19:15:20] [Server thread] [INFO] [SkyShots] q245 seen by cavalier_de_bronze: 16 points of 25 [1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15, 21, 22]
+[19:15:20] [Server thread] [INFO] [SkyShots] q245 seen by titan_de_korvath: 7 points of 25 [1, 12, 13, 20, 21, 22, 25]
+[19:15:22] [Render thread] [INFO] [SkyShots] q235 done
+[19:15:27] [Render thread] [INFO] [SkyShots] done
+[19:15:27] [Render thread] [INFO] Stopping!
+[19:15:27] [Server thread] [INFO] SkyTester lost connection: Disconnected
+[19:15:27] [Server thread] [INFO] SkyTester left the game
+[19:15:27] [Server thread] [INFO] Stopping singleplayer server as player logged out
+[19:15:27] [Server thread] [INFO] Stopping server
+[19:15:27] [Server thread] [INFO] Saving players
+[19:15:27] [Server thread] [INFO] Saving worlds
+[19:15:29] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:overworld
+[19:15:29] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:the_end
+[19:15:29] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/behemothmoon:memoire
+[19:15:29] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/behemothmoon:behemoon
+[19:15:29] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:the_nether
+[19:15:29] [Server thread] [INFO] ThreadedAnvilChunkStorage (skyshots_plain): All chunks are saved
+[19:15:29] [Server thread] [INFO] ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[19:15:29] [Server thread] [INFO] ThreadedAnvilChunkStorage (memoire): All chunks are saved
+[19:15:29] [Server thread] [INFO] ThreadedAnvilChunkStorage (behemoon): All chunks are saved
+[19:15:29] [Server thread] [INFO] ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[19:15:29] [Server thread] [INFO] ThreadedAnvilChunkStorage: All dimensions are saved
+[19:15:29] [Server thread] [INFO] Data keys [epicfight:combo_counter, epicfight:basic_attack_active] for epicfight:basic_attack
+[19:15:29] [Server thread] [INFO] Data keys [epicfight:penalty_restore_counter, epicfight:penalty] for epicfight:guard
+[19:15:29] [Server thread] [INFO] Data keys [epicfight:penalty_restore_counter, epicfight:last_active, epicfight:penalty, epicfight:parry_motion_counter] for epicfight:parrying
+[19:15:29] [Server thread] [INFO] Data keys [epicfight:penalty_restore_counter, epicfight:penalty] for epicfight:impact_guard
+[19:15:29] [Server thread] [INFO] Data keys [epicfight:stacks, epicfight:tick_record, epicfight:resisting_damage_type] for epicfight:adaptive_skin
+[19:15:29] [Server thread] [INFO] Data keys [epicfight:tick_record] for epicfight:adrenaline_fiend
+[19:15:29] [Server thread] [INFO] Data keys [epicfight:stacks, epicfight:entity_id] for epicfight:bonebreaker
+[19:15:29] [Server thread] [INFO] Data keys [epicfight:tick_record, epicfight:entity_id] for epicfight:vengeance
+[19:15:29] [Server thread] [INFO] Data keys [epicfight:fall_distance, epicfight:slam_protect_next_fall] for epicfight:meteor_slam
+[19:15:29] [Server thread] [INFO] Data keys [epicfight:stacks] for epicfight:revelation
+[19:15:29] [Server thread] [INFO] Data keys [epicfight:slam_protect_next_fall] for epicfight:demolition_leap
+[19:15:29] [Server thread] [INFO] Data keys [epicfight:jump_count, epicfight:slam_protect_next_fall, epicfight:jump_key_pressed_last_tick] for epicfight:phantom_ascent
+[19:15:29] [Server thread] [INFO] Data keys [epicfight:last_hit_count] for epicfight:grasping_spire
+[19:15:29] [Server thread] [INFO] Data keys [epicfight:sheath] for epicfight:battojutsu_passive
+[19:15:29] [Server thread] [INFO] Data keys [epicfight:sheath] for epicfight:battojutsu
+[19:15:29] [Server thread] [INFO] Data keys [epicfight:combo_counter] for epicfight:blade_rush
+[19:15:29] [Server thread] [INFO] Data keys [epicfight:thrown_trident_entity_id] for epicfight:everlasting_allegiance
