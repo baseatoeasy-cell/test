@@ -1,6 +1,6 @@
 name: Khar'Zuul (trial)
 
-# Khar'Zuul lives on the "khar-zuul" branch only. The jar and the report of the automatic trial are published on
+# The full trial of Khar'Zuul and of the Moon of Vesh, started by hand since 2.40.0. The jar and the report are published on
 # "essai-khar-zuul". main, its version and the "builds" branch are not touched.
 on:
   workflow_dispatch:

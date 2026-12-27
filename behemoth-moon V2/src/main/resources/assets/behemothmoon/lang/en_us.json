@@ -3821,6 +3821,8 @@
   "behemothmoon.guide.braises.boss.khar_zuul": "Khar'Zuul",
   "advancements.behemothmoon.jour_de_gloire.title": "The day is theirs",
   "advancements.behemothmoon.jour_de_gloire.description": "See a Day of Glory dawn",
+  "behemothmoon.moon_merchant.landed.gloire": "%s, we saw Vesh break from our islands. My people owe you more than a night. Come, I have brought the best we have.",
+  "behemothmoon.moon_merchant.incoming.gloire": "☾ Something is falling from the sky... straight at you.",
   "jei.behemothmoon.info.selenian_grass_block.2": "Hoe (nothing above): Selenian farmland. Shovel: Selenian path. Bone meal or antler powder: grass and flowers of the Vale around it.",
   "jei.behemothmoon.info.selenian_grass.2": "Bone meal or antler powder: it grows into tall Selenian grass.",
   "jei.behemothmoon.info.selenian_farmland.2": "Wet (darker) with water within 4 blocks or in the rain: crops grow twice as fast. Dry with nothing planted, it turns back to soil; jumping on it tramples it.",

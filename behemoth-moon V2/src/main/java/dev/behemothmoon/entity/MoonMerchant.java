@@ -148,7 +148,7 @@ public class MoonMerchant extends PathfinderMob {
         if (openSky) {
             merchant.noPhysics = true;
             level.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.STAR_LAUNCH.get(), SoundSource.AMBIENT, 1.2F, 0.6F);
-            player.sendSystemMessage(Component.translatable("behemothmoon.moon_merchant.incoming").withStyle(s -> s.withColor(0xD98CFF).withItalic(true)));
+            player.sendSystemMessage(Component.translatable(dev.behemothmoon.world.BehemothSavedData.get(player.server.overworld()).gloire ? "behemothmoon.moon_merchant.incoming.gloire" : "behemothmoon.moon_merchant.incoming").withStyle(s -> s.withColor(0xD98CFF).withItalic(true)));
         } else {
             merchant.land(level);
         }

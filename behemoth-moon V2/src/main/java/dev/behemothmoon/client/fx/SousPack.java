@@ -185,6 +185,40 @@ public final class SousPack {
         RenderSystem.defaultBlendFunc();
     }
 
+    private static Matrix4f avant;
+    private static final Matrix4f VUE = new Matrix4f();
+
+    /**
+     * The way the camera is turned, learnt while the world is drawn: at AFTER_LEVEL, Forge gives its projection in the place of it (what
+     * was drawn with that could only be seen right before the eyes).
+     */
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void regard(RenderLevelStageEvent e) {
+        if (actif && (e.getStage() == RenderLevelStageEvent.Stage.AFTER_SKY || e.getStage() == RenderLevelStageEvent.Stage.AFTER_PARTICLES)) {
+            VUE.set(e.getPoseStack().last().pose());
+        }
+    }
+
+    static Matrix4f vue(RenderLevelStageEvent e) {
+        return new Matrix4f(e.getStage() == RenderLevelStageEvent.Stage.AFTER_LEVEL ? VUE : e.getPoseStack().last().pose());
+    }
+
+    /** The world's own matrices, whatever the pack has left behind: the view goes in with each thing drawn. */
+    static void placer(RenderLevelStageEvent e) {
+        avant = new Matrix4f(RenderSystem.getProjectionMatrix());
+        RenderSystem.setProjectionMatrix(new Matrix4f(e.getProjectionMatrix()), com.mojang.blaze3d.vertex.VertexSorting.DISTANCE_TO_ORIGIN);
+        var s = RenderSystem.getModelViewStack();
+        s.pushPose();
+        s.setIdentity();
+        RenderSystem.applyModelViewMatrix();
+    }
+
+    static void deplacer() {
+        RenderSystem.setProjectionMatrix(avant, com.mojang.blaze3d.vertex.VertexSorting.DISTANCE_TO_ORIGIN);
+        RenderSystem.getModelViewStack().popPose();
+        RenderSystem.applyModelViewMatrix();
+    }
+
     /** For the automatic pictures: what the depth of the finished picture holds, in the middle and at the four quarters. */
     public static String sonde() {
         RenderTarget m = Minecraft.getInstance().getMainRenderTarget();

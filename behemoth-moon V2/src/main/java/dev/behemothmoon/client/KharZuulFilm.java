@@ -148,7 +148,7 @@ public final class KharZuulFilm {
             KharZuulBanc.scenario(mc);
         } else if (Boolean.getBoolean("behemothmoon.skyshots.film.vesh")) {
             VeshFilm.scenario(mc);
-            if (PACK) {
+            if (PACK && !Boolean.getBoolean("behemothmoon.skyshots.film.essai")) {
                 scenarioDuCombat(mc);
                 finDuPack();
             }
@@ -287,7 +287,11 @@ public final class KharZuulFilm {
 
     static {
         photo("elle se leve", 5);
-        photo("elle est la", 1, 6);
+        if (Boolean.getBoolean("behemothmoon.skyshots.film.essai")) {
+            photo("elle est la", 1, 2, 3, 4, 5, 6);
+        } else {
+            photo("elle est la", 1, 6);
+        }
         photo("la terre", 2, 4.5);
         photo("une ancre tombe", 1.3, 2.5, 4);
         photo("sa garde", 4);

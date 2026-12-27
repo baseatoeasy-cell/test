@@ -360,18 +360,23 @@ public final class KharZuulScene {
         if (Minecraft.getInstance().level == null) {
             return;
         }
-        if ((f >= 0.004F || VeshCiel.force() >= 0.004F) && SousPack.ouvrir()) {
-            try {
-                VeshCiel.eclairer(p);
-                VeshCiel.ciel(e);
-                eclairer(f, p);
-                ciel(e);
-            } finally {
-                SousPack.fermer();
+        SousPack.placer(e);
+        try {
+            if ((f >= 0.004F || VeshCiel.force() >= 0.004F) && SousPack.ouvrir()) {
+                try {
+                    VeshCiel.eclairer(p);
+                    VeshCiel.ciel(e);
+                    eclairer(f, p);
+                    ciel(e);
+                } finally {
+                    SousPack.fermer();
+                }
             }
+            VeshCiel.eau(e);
+            feux(e);
+        } finally {
+            SousPack.deplacer();
         }
-        VeshCiel.eau(e);
-        feux(e);
     }
 
     /** What {@link #penombre} does to the plain game, on a picture that has its own suns and shadows. */
@@ -409,7 +414,7 @@ public final class KharZuulScene {
         ciel.safeGetUniform("Foudre").set((float) foudre.x, (float) foudre.y, (float) foudre.z);
         PoseStack s = RenderSystem.getModelViewStack();
         s.pushPose();
-        s.mulPoseMatrix(e.getPoseStack().last().pose());
+        s.mulPoseMatrix(SousPack.vue(e));
         RenderSystem.applyModelViewMatrix();
         BufferBuilder b = Tesselator.getInstance().getBuilder();
         b.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION);
@@ -759,7 +764,7 @@ public final class KharZuulScene {
         float t = ((mc.level.getGameTime() % 4800L) + p) / 20.0F;
         long now = mc.level.getGameTime();
         Vec3 oeil = e.getCamera().getPosition();
-        Matrix4f vue = new Matrix4f(e.getPoseStack().last().pose());
+        Matrix4f vue = SousPack.vue(e);
         // those who burn, and their shapes on this image
         List<KharZuulAura.Feu> l = new ArrayList<>();
         for (KharZuul k : ROIS) {

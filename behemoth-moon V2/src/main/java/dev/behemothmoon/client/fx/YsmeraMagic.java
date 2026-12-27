@@ -308,7 +308,7 @@ public final class YsmeraMagic {
             RenderSystem.disableCull();
             RenderSystem.enableDepthTest();
             RenderSystem.depthMask(false);
-            Matrix4f view = new Matrix4f(RenderSystem.getModelViewMatrix()).mul(e.getPoseStack().last().pose());
+            Matrix4f view = SousPack.actif() ? SousPack.vue(e) : new Matrix4f(RenderSystem.getModelViewMatrix()).mul(e.getPoseStack().last().pose());
             if (shader.MODEL_VIEW_MATRIX != null) {
                 shader.MODEL_VIEW_MATRIX.set(view);
             }
