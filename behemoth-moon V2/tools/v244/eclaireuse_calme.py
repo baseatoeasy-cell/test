@@ -2,8 +2,9 @@
 Two scabbards are added to her three models, and seven clips: at rest, walking and running with her blades in, drawing and putting them
 away, standing or on the move. Everything is placed by hand, wrist and foot first (two-bone limbs), on the skeleton as delivered.
     python3 eclaireuse_calme.py <folder of the original GLBs> [picture]"""
-import json, struct, sys, os
+import io, json, struct, sys, os
 import numpy as np
+from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__)); DST = os.path.join(HERE, '..', '..', 'src', 'main', 'resources', 'assets', 'behemothmoon', 'creatures')
 SRC = sys.argv[1]
 V = lambda *a: np.array(a, float)
@@ -136,7 +137,9 @@ def scabbards(g):
             for x, n, uv in q:
                 y = H[0] + H[1] @ x; P.append(bind[:3, :3] @ y + bind[:3, 3]); N.append(bind[:3, :3] @ H[1] @ n); U.append(uv); J.append([k, 0, 0, 0]); W.append([1, 0, 0, 0])
             I.extend([b, b + 1, b + 2, b, b + 2, b + 3])
-    LEATHER, GOLD, STRAP = 7, 3, 8
+    # (each model has its own palette, sixteen pixels a colour on the first row: the same three are found in each)
+    v = g.j['bufferViews'][g.j['images'][0]['bufferView']]; im = Image.open(io.BytesIO(bytes(g.bin[v.get('byteOffset', 0):v.get('byteOffset', 0) + v['byteLength']]))).convert('RGB')
+    row = [im.getpixel((i * 16 + 8, 8)) for i in range(29)]; LEATHER, GOLD, STRAP = (min(range(29), key=lambda i: sum(abs(x - y) for x, y in zip(row[i], c))) for c in ((0x57, 0x34, 0x26), (0xd6, 0x93, 0x38), (0x99, 0x5b, 0x3a)))
     put(EPEE, box(-.066, .066, .055, .80, -.040, .040, LEATHER) + box(-.078, .078, .045, .105, -.052, .052, GOLD) + box(-.074, .074, .33, .37, -.048, .048, STRAP) + box(-.058, .058, .76, .835, -.046, .046, GOLD))
     put(DAGUE, box(-.056, .056, .055, .48, -.038, .038, LEATHER) + box(-.066, .066, .045, .095, -.048, .048, GOLD) + box(-.050, .050, .455, .51, -.044, .044, GOLD))
     for name, new, ct in (('POSITION', P, 5126), ('NORMAL', N, 5126), ('TEXCOORD_0', U, 5126), ('JOINTS_0', J, 5123), ('WEIGHTS_0', W, 5126)):

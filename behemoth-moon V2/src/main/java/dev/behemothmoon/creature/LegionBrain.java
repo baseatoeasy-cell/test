@@ -551,6 +551,10 @@ public final class LegionBrain {
             }
             double d = m.distanceTo(t);
             boolean sees = m.getSensing().hasLineOfSight(t);
+            if (m.degaine()) { // v2.44.0: the blades come out first, on the way to him
+                move(t, d, sees, now);
+                return;
+            }
             if (dodge(now, t, d)) {
                 return;
             }

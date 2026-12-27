@@ -407,8 +407,8 @@ public final class HeritageAura {
             for (int i = 0; i < 5; i++) {
                 for (int j = 0; j < 9; j++) {
                     double a = turn + (i + j / 10.0) * Math.PI * 2 / 5, b = turn + (i + (j + 1) / 10.0) * Math.PI * 2 / 5, r = 1.52 + 0.06 * Math.sin(now * 0.08 + i);
-                    g.nappe(o.add(Math.cos(a) * r, 0, Math.sin(a) * r), o.add(Math.cos(a) * (r + 0.07), 0, Math.sin(a) * (r + 0.07)), o.add(Math.cos(b) * (r + 0.07), 0, Math.sin(b) * (r + 0.07)), o.add(Math.cos(b) * r, 0, Math.sin(b) * r), ARTS[i], 0.85, ARTS[i], 0.85);
-                    g.nappe(o.add(Math.cos(a) * (r + 0.07), 0, Math.sin(a) * (r + 0.07)), o.add(Math.cos(a) * (r + 0.42), 0, Math.sin(a) * (r + 0.42)), o.add(Math.cos(b) * (r + 0.42), 0, Math.sin(b) * (r + 0.42)), o.add(Math.cos(b) * (r + 0.07), 0, Math.sin(b) * (r + 0.07)), ARTS[i], 0.30, ARTS[i], 0);
+                    ruban(g, o, a, b, r, r + 0.07, ARTS[i], 0.9, 0.9);
+                    ruban(g, o, a, b, r + 0.07, r + 0.42, ARTS[i], 0.35, 0);
                 }
             }
         }
@@ -422,9 +422,19 @@ public final class HeritageAura {
             g.plein = true;
             cristal(g, at, 0.075, 0.20, now * 0.06 + i, ARTS[i], 0xFFFFFF);
             g.plein = false;
-            double b = a + 0.5, d = r * 0.99;
-            g.bande(at, heart.add(Math.cos(b) * d, 0.42 * Math.sin(now * 0.05 + i * 1.257 - 0.5), Math.sin(b) * d), 0.05, 0.004, ARTS[i], 0.8);
+            Vec3 was = at;
+            for (int j = 1; j <= 6; j++) { // (what it leaves behind it)
+                double b = a + j * 0.09, k = 1 - j / 7.0;
+                Vec3 q = heart.add(Math.cos(b) * r, 0.42 * Math.sin(now * 0.05 + i * 1.257 - 0.09 * j), Math.sin(b) * r);
+                g.bande(was, q, 0.045 * (k + 1 / 7.0), 0.045 * k, ARTS[i], 0.75 * k);
+                was = q;
+            }
         }
+    }
+
+    /** A piece of a ring laid on the ground, seen from above. */
+    private static void ruban(Encre g, Vec3 o, double a, double b, double in, double out, int c, double k0, double k1) {
+        g.nappe(o.add(Math.cos(b) * in, 0, Math.sin(b) * in), o.add(Math.cos(a) * in, 0, Math.sin(a) * in), o.add(Math.cos(a) * out, 0, Math.sin(a) * out), o.add(Math.cos(b) * out, 0, Math.sin(b) * out), c, k0, c, k1);
     }
 
     /** Two ribbons behind one who runs. */

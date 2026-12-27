@@ -4446,8 +4446,14 @@ public final class SkyShots {
                     server.getLevel(L).addFreshEntity(m);
                     m.setNoAi(true);
                     for (int i = 0; i < 400 && m.isAlive() && !m.isDeadOrDying(); i++) {
+                        m.setHealth(Math.min(m.getHealth(), 1)); // (some take only so much from one blow)
                         m.invulnerableTime = 0;
                         m.hurt(p.damageSources().playerAttack(p), 2000);
+                    }
+                    if (!m.isDeadOrDying()) {
+                        log("q247 " + nom + " would not fall by blows");
+                        m.setHealth(0);
+                        m.die(p.damageSources().playerAttack(p));
                     }
                     log("q247 " + nom + " fell " + m.isDeadOrDying() + ", life " + m.getHealth() + ": shard " + p.getInventory().getItem(3).getHoverName().getString() + " " + p.getInventory().getItem(3).getTag());
                 }, 60);
@@ -4520,8 +4526,11 @@ public final class SkyShots {
                 for (int k = 0; k < 40; k++) {
                     say239(server, p -> {
                         for (var m : qui.apply(p)) {
-                            m.invulnerableTime = 0;
-                            m.hurt(p.damageSources().playerAttack(p), 2000);
+                            if (m.isAlive()) {
+                                m.setHealth(Math.min(m.getHealth(), 1));
+                                m.invulnerableTime = 0;
+                                m.hurt(p.damageSources().playerAttack(p), 2000);
+                            }
                         }
                     }, 6);
                 }

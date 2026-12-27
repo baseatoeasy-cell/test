@@ -1093,6 +1093,21 @@ public class BehemoonCreature extends PathfinderMob {
     private boolean armes;
     private long guerreJusque;
 
+    /** A foe is there: are the weapons still on their way out of their scabbards? (Begins it if they are not out.) */
+    public boolean degaine() {
+        CreatureSpecies s = species();
+        if (s.peace == null) {
+            return false;
+        }
+        if (!armes) {
+            armes = true;
+            guerreJusque = level().getGameTime() + 80;
+            play(s.peace[moving ? 4 : 3], false);
+            return true;
+        }
+        return (clip().equals(s.peace[3]) || clip().equals(s.peace[4])) && level().getGameTime() - clipStart() < s.duration(clip()) * 20.0F;
+    }
+
     /**
      * No action under way: the standing, walking or running cycle that matches the movement, with some hysteresis
      * (no flicker between standing and walking), or the motion clip a goal imposes.
@@ -1149,7 +1164,7 @@ public class BehemoonCreature extends PathfinderMob {
         } else if (swimmer() && !isInWater()) {
             wanted = s.has("hors-eau") ? "hors-eau" : s.idle;
         } else if (moving && fleeing && s.has(s.run)) {
-            wanted = s.run;
+            wanted = s.peace != null && !armes ? s.peace[2] : s.run;
         } else if (moving) {
             String turn = s.behavior.has("turn_clip") ? s.behavior.get("turn_clip").getAsString() : "";
             if (s.has(turn) && yawRate > 7.0F && getRandom().nextInt(4) == 0) {
