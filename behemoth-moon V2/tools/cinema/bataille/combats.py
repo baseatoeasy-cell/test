@@ -82,15 +82,15 @@ def p11(S):
 def p12(S):
     """The shock. Time holds its breath."""
     tm=.62; S.clock=lambda t:t if t<.55 else .55+(t-.55)*.26 if t<1.85 else .888+((t-1.85)-.37*(1-math.exp(-(t-1.85)*2.))*1.); S.Tw=S.clock(S.T); zone(S,(-14,14,-10,40,0,8),400); f=front(4); fl=lambda y:f; z=L0(S,f,-6); g=S.g
-    S.cam=C([(0,f-1.4,-9.4,z+3.6),(.6,f-1.0,-8.6,z+3.2),(1.8,f-.2,-7.4,z+2.6),(3.6,f+.6,-6.4,z+2.4)]); S.to=C([(0,f,4,z+1.2),(1.6,f+.1,3.4,z+1.1),(3.6,f,3.6,z+1.1)]); S.fov=lambda t:58-5*k01(.4,1.7,t); S.shake=lambda t:.3+1.2*math.exp(-max(0,t-.62)*2.4)*(t>.6); v=4.6
+    S.cam=C([(0,f-2.6,-13.6,z+6.4),(.6,f-2.0,-12.4,z+5.8),(1.8,f-.8,-10.6,z+4.9),(3.6,f+.4,-9.6,z+4.5)]); S.to=C([(0,f,3,z+.8),(1.6,f+.1,1.8,z+.7),(3.6,f,1.8,z+.7)]); S.fov=lambda t:58-5*k01(.4,1.7,t); S.shake=lambda t:.3+1.2*math.exp(-max(0,t-.62)*2.4)*(t>.6); v=4.6
     def b(w):
         K.eye(S,w,.9); gap=v*(tm+1.5)
         for r in range(7):
-            K.rows(w,[['rempart_jade','lancier_jade','rempart_ivoire','gardien_espadon','lancier','rempart'],['lancier_jade','lancier_ivoire','lancier','eclaireuse_jade']][r%2],0,f-gap-.55-r*1.8,-4.2+.7*(r%2),1,38,1,1.55,90,[(-99,'hold'),(-1.75,'charge',v),(1.0,'fight')],seed=r,jit=.14); K.rows(w,['legionnaire_de_ligne']*3+['briseur_ecarlate'],1,f+gap+.55+r*1.8,-4.6+.7*(r%2),1,38,1,1.55,-90,[(-99,'hold'),(-1.75,'charge',v),(1.0,'fight')],seed=r+20,jit=.14)
+            K.rows(w,[['rempart_jade','lancier_jade','rempart_ivoire','gardien_espadon','lancier','rempart'],['lancier_jade','lancier_ivoire','lancier','eclaireuse_jade']][r%2],0,f-gap-.55-r*1.95,-5.2+.8*(r%2),1,35,1,1.7,90,[(-99,'hold'),(-1.75,'charge',v),(1.0,'fight')],seed=r,jit=.14); K.rows(w,['legionnaire_de_ligne']*3+['briseur_ecarlate'],1,f+gap+.55+r*1.95,-5.6+.8*(r%2),1,35,1,1.7,-90,[(-99,'hold'),(-1.75,'charge',v),(1.0,'fight')],seed=r+20,jit=.14)
         for s,n in ((0,'golem_de_selenite'),(1,'titan_de_korvath')): K.rows(w,n,s,f-(1-2*s)*(gap+7.),5.+5*s,1,5,1,12,90-180*s,[(-99,'hold'),(-2.,'charge',3.4),(1.4,'fight')],seed=30+s)
         for i,y in enumerate(np.arange(-3.6,50,1.55)):
-            if i%4==1: w.blast(tm+.05*(i%3),f+.5,y,.95,4.6,4.4,side=0,warn=0,m=3,to=(2.2,0))
-            if i%4==3: w.blast(tm+.05*(i%3),f-.5,y,.95,4.4,4.2,side=1,warn=0,m=3,to=(-2.2,0))
+            if i%4==1: w.blast(tm+.05*(i%3),f+.5,y,1.15,6.2,6.6,side=0,warn=0,m=3,to=(2.2,0))
+            if i%4==3: w.blast(tm+.05*(i%3),f-.5,y,1.1,5.6,6.0,side=1,warn=0,m=3,to=(-2.2,0))
     for i,y in enumerate(np.arange(-3.6,50,1.55)): tt=tm+.03*(i%5); sparks(S,tt,f,y,z+1.4,30,4.6); S.dust(tt,f,y,7,3,1.3,(.24,.19,.15),up=2.2,life=1.3,a=.24)
     K.go(S,b,2.4,flags=4,arrows=False,dusty=1.)
 def p13(S):

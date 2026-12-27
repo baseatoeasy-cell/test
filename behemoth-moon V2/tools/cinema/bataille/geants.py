@@ -116,6 +116,7 @@ def p37(S):
     R.p37(S); S.beings=[b for b in S.beings if b.name!='chef_des_legions']; S.late=[]; S.steps=[]; dist=PT.pchip([(-3,0),(-.7,0.),(-.2,.45),(0.3,1.15),(8,1.15+v*7.7)]); x0=f+12.5; p,P=walker(S,lambda T:dist(T),y0,x0,-.35,S.Tw+1.2,1.42)
     ev=sorted(q[0] for d in 'RL' for q in P[d][1:])
     for t in ev: x=x0-float(dist(np.array([t+.2]))[0,0])-.3; S.dust(t,x,y0,10,3.,1.2,(.17,.12,.10),up=1.2,life=1.,a=.28); sparks(S,t,x,y0,L0(S,x,y0)+.15,8,2.4,(9.,2.6,.4))
+    S.steps=[(t,'R') for t in ev]
     X_=lambda t:x0-float(dist(np.array([t]))[0,0]); S.shake=lambda t:.07+.5*sum(math.exp(-(t-q)*7) for q in ev if t>=q); S.focus=(lambda t:float(np.linalg.norm(np.array([X_(t),y0,p.c0 if hasattr(p,'c0') else 0])[:2]-np.array(S.cam(t))[:2])),1.6)
 def field(S,y0,seed,x=30.):
     f=front(y0)-2; flat(S,f-44,f+24,-18,40); clear(S,f-80,f+4,-40,56); ruin(S,lambda x_,y:x_<f+7 and abs(y-y0)<19 or y<y0+3,seed,.36,14,(8,36,-20,50)); zone(S,(-30,20,-10,34,0,10),560); return f,L0(S,f,y0)
