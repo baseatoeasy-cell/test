@@ -148,7 +148,7 @@ public final class KharZuulFilm {
             KharZuulBanc.scenario(mc);
         } else if (Boolean.getBoolean("behemothmoon.skyshots.film.vesh")) {
             VeshFilm.scenario(mc);
-            if (PACK) {
+            if (PACK && !Boolean.getBoolean("behemothmoon.skyshots.film.essai")) {
                 scenarioDuCombat(mc);
                 finDuPack();
             }
@@ -283,11 +283,16 @@ public final class KharZuulFilm {
     static final boolean PACK = Boolean.getBoolean("behemothmoon.skyshots.film.pack");
     private static final int POSE = 5;
     private static long vuA;
+    private static int essais;
     private static final java.util.Map<String, double[]> PHOTOS = new java.util.HashMap<>();
 
     static {
         photo("elle se leve", 5);
-        photo("elle est la", 1, 6);
+        if (Boolean.getBoolean("behemothmoon.skyshots.film.essai")) {
+            photo("elle est la", 1, 2, 3, 4, 5, 6);
+        } else {
+            photo("elle est la", 1, 6);
+        }
         photo("la terre", 2, 4.5);
         photo("une ancre tombe", 1.3, 2.5, 4);
         photo("sa garde", 4);
@@ -1087,6 +1092,10 @@ public final class KharZuulFilm {
                 return;
             }
             Moment m = MOMENTS.get(moment);
+            if (Boolean.getBoolean("behemothmoon.skyshots.film.essai") && m.filme) {
+                dev.behemothmoon.client.fx.SousPack.essai = m.nom.equals("elle est la") ? essais++ : 1;
+                dev.behemothmoon.client.fx.SousPack.bavard = true;
+            }
             KharZuul k = roi();
             log("moment " + m.nom + " a " + String.format(Locale.ROOT, "%.1f", t) + " s, " + (k == null ? "sans lui" : k.clip() + " " + Math.round(100 * k.getHealth() / k.getMaxHealth()) + " %") + ", ecran " + (mc.screen == null ? "aucun" : mc.screen.getClass().getSimpleName()) + ", camera " + KharZuulCamera.etat());
             sons.println(String.format(Locale.ROOT, "P %.4f %s", t, m.nom));

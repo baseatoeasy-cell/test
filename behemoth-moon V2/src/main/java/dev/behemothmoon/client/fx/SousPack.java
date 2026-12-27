@@ -185,6 +185,40 @@ public final class SousPack {
         RenderSystem.defaultBlendFunc();
     }
 
+    private static Matrix4f avant;
+    /** (trial of the automatic pictures: how the finished picture is painted on) */
+    public static int essai = 1;
+    public static boolean bavard;
+
+    /** The world's own matrices, whatever the pack has left behind: the view goes in with each thing drawn. */
+    static void placer(RenderLevelStageEvent e) {
+        if (bavard) {
+            bavard = false;
+            BehemothMoon.LOGGER.info("[SkyShots] film: matrices, essai {}\nprojection {}\nevenement {}\nvue {}\npose {}\ncadre {} principal {} test {} {} masque {} ciseaux {} borne {} erreur {} {}", essai, RenderSystem.getProjectionMatrix(), e.getProjectionMatrix(), RenderSystem.getModelViewMatrix(),
+                    e.getPoseStack().last().pose(), GL11.glGetInteger(GL30.GL_FRAMEBUFFER_BINDING), Minecraft.getInstance().getMainRenderTarget().frameBufferId, GL11.glIsEnabled(GL11.GL_DEPTH_TEST), GL11.glGetInteger(GL11.GL_DEPTH_FUNC), GL11.glGetInteger(GL11.GL_COLOR_WRITEMASK),
+                    GL11.glIsEnabled(GL11.GL_SCISSOR_TEST), GL11.glGetFloat(GL11.GL_DEPTH_RANGE), GL11.glGetError(), sonde());
+            Minecraft.getInstance().getMainRenderTarget().bindWrite(true);
+        }
+        avant = null;
+        if (essai == 0) {
+            return;
+        }
+        avant = new Matrix4f(RenderSystem.getProjectionMatrix());
+        RenderSystem.setProjectionMatrix(new Matrix4f(e.getProjectionMatrix()), com.mojang.blaze3d.vertex.VertexSorting.DISTANCE_TO_ORIGIN);
+        var s = RenderSystem.getModelViewStack();
+        s.pushPose();
+        s.setIdentity();
+        RenderSystem.applyModelViewMatrix();
+    }
+
+    static void deplacer() {
+        if (avant != null) {
+            RenderSystem.setProjectionMatrix(avant, com.mojang.blaze3d.vertex.VertexSorting.DISTANCE_TO_ORIGIN);
+            RenderSystem.getModelViewStack().popPose();
+            RenderSystem.applyModelViewMatrix();
+        }
+    }
+
     /** For the automatic pictures: what the depth of the finished picture holds, in the middle and at the four quarters. */
     public static String sonde() {
         RenderTarget m = Minecraft.getInstance().getMainRenderTarget();

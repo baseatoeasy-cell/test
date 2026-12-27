@@ -360,18 +360,35 @@ public final class KharZuulScene {
         if (Minecraft.getInstance().level == null) {
             return;
         }
-        if ((f >= 0.004F || VeshCiel.force() >= 0.004F) && SousPack.ouvrir()) {
-            try {
-                VeshCiel.eclairer(p);
-                VeshCiel.ciel(e);
-                eclairer(f, p);
-                ciel(e);
-            } finally {
-                SousPack.fermer();
+        SousPack.placer(e);
+        try {
+            if ((f >= 0.004F || VeshCiel.force() >= 0.004F) && SousPack.ouvrir()) {
+                try {
+                    VeshCiel.eclairer(p);
+                    VeshCiel.ciel(e);
+                    eclairer(f, p);
+                    ciel(e);
+                } finally {
+                    SousPack.fermer();
+                }
             }
+            VeshCiel.eau(e);
+            feux(e);
+            if (KharZuulFilmEssai.OUI) {
+                peindre(e.getCamera(), 1, new Matrix4f(e.getPoseStack().last().pose()), g -> {
+                    for (int i = 0; i < 4; i++) {
+                        double l = 6 << i;
+                        g.panneau(g.oeil.add(g.devant.scale(l)).add(g.droite.scale((i - 1.5) * 0.22 * l)).add(g.haut.scale(0.3 * l)), 0.08 * l, 0.08 * l, 1, 1, 1, 0, 1, LUEUR, 0, 0.9F);
+                    }
+                });
+            }
+        } finally {
+            SousPack.deplacer();
         }
-        VeshCiel.eau(e);
-        feux(e);
+    }
+
+    private static final class KharZuulFilmEssai {
+        static final boolean OUI = Boolean.getBoolean("behemothmoon.skyshots.film.essai");
     }
 
     /** What {@link #penombre} does to the plain game, on a picture that has its own suns and shadows. */
@@ -839,6 +856,9 @@ public final class KharZuulScene {
         RenderSystem.enableBlend();
         RenderSystem.blendFunc(GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA);
         RenderSystem.enableDepthTest();
+        if (KharZuulFilmEssai.OUI) {
+            RenderSystem.depthFunc(SousPack.essai == 2 ? org.lwjgl.opengl.GL11.GL_ALWAYS : org.lwjgl.opengl.GL11.GL_LEQUAL);
+        }
         RenderSystem.disableCull();
         RenderSystem.setShader(() -> feu);
         RenderSystem.setShaderTexture(0, KharZuulAura.bruit());

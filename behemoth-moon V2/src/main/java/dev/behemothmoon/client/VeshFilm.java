@@ -200,6 +200,9 @@ final class VeshFilm {
         moment("elle monte encore, sans film", 12, false, null, null);
         moment("elle est la", 7, true, null, i -> KharZuulFilm.fixer(-90 + 0.10F * (i - 60), i < 100 ? -16 : -4));
         moment("la terre", 6.5, true, null, i -> KharZuulFilm.fixer(-90 + 1.4F * i, -3));
+        if (Boolean.getBoolean("behemothmoon.skyshots.film.essai")) {
+            return;
+        }
         moment("la plaine", 14, false, () -> {
             aller(plaine, -90, -10);
             KharZuulFilm.serveur((p, k) -> {
