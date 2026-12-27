@@ -28,11 +28,11 @@ public final class RenforceurConfig {
         b.pop();
         b.comment("Gear from Behemoth Moon (and any item named after the Behemoth): what it gains, and its own cost.").push("behemoon");
         BEHEMOON_BONUS = b.comment("Percent added to every stat and to the durability (100 = doubled like the others, 0 = refused)").defineInRange("bonusPercent", 50, 0, 100);
-        BEHEMOON_LEVELS = b.defineInRange("levels", 150, 0, 1000);
+        BEHEMOON_LEVELS = b.comment("Experience levels (1.3.1: new names, so that the new price replaces the old one in an existing file)").defineInRange("priceLevels", 300, 0, 10000);
         BEHEMOON_FIRST_ITEM = b.define("firstItem", "behemothmoon:heliorite");
-        BEHEMOON_FIRST_COUNT = b.defineInRange("firstCount", 8, 0, 64);
+        BEHEMOON_FIRST_COUNT = b.defineInRange("priceFirstCount", 32, 0, 64);
         BEHEMOON_SECOND_ITEM = b.define("secondItem", "behemothmoon:syrkha_crystal");
-        BEHEMOON_SECOND_COUNT = b.defineInRange("secondCount", 1, 0, 64);
+        BEHEMOON_SECOND_COUNT = b.defineInRange("priceSecondCount", 4, 0, 64);
         b.pop();
         SPEC = b.build();
     }
