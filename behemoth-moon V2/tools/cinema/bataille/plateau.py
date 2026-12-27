@@ -98,6 +98,7 @@ def build(n,scale,spp,frames):
         if not getattr(b,'keep',False): b.Qw=b.Pw=None
     print('beings',k,'/',len(S.beings),round(time.time()-t,1),flush=True)
     S.crowd.ready(fr,TW,G,SC); S.tick.append(S.crowd.tick)
+    if getattr(S,'troops',None): S.troops.ready(fr,TW,G,SC); S.tick.append(S.troops.tick)
     for f in S.late: f(S)     # fire that needs a mouth: once the bodies are known
     cams_=[S.cam(q*S.T/4) for q in range(5)]
     for t_,x_,y_,z_ in S.hits:
@@ -154,8 +155,8 @@ def debris(S,SC,mat,f0,f1):
         g=np.random.default_rng([3,num])       # the same flight whatever piece of the shot is being rendered
         if t0>T[-1]+.1: # not yet: a still cube
             o=bpy.data.objects.new('m',cube(b,t0)); co.objects.link(o); o.location=(x+.5,y+.5,z+.5); continue
-        c=np.array([x+.5,y+.5,z+.5]); out=np.array([c[0]-cx,c[1]-cy]); out=out/(np.linalg.norm(out)+.3); parts=[(c,1.)] if g.random()<.45 else [(c+np.array(q)*.25,.5) for q in ((-1,-1,1),(1,-1,-1),(-1,1,-1),(1,1,1),(1,-1,1))]
-        if len(parts)>1:
+        c=np.array([x+.5,y+.5,z+.5]); out=np.array([c[0]-cx,c[1]-cy]); out=out/(np.linalg.norm(out)+.3); u_=g.random(); parts=[(c,.8)] if u_<.05 else [(c+np.array(q)*.25,.20+.26*g.random()) for q in ((-1,-1,1),(1,-1,-1),(-1,1,-1),(1,1,1),(1,-1,1))[:int(1+4*g.random())]]
+        if parts[0][1]!=1.:
             o=bpy.data.objects.new('m',cube(b,t0)); co.objects.link(o); o.location=c; key(o,'scale',np.repeat((T<t0).astype(float)[:,None],3,1),True)
         for p,s in parts:
             o=bpy.data.objects.new('m',cube(b,t0)); co.objects.link(o); o.rotation_mode='QUATERNION'; sp=(3+9*g.random())*(1.25-min(1,max(0,near))); v=np.array([out[0]*sp+g.normal()*2,out[1]*sp+g.normal()*2-1,7+9*g.random()])*(1.15 if s<1 else .9); ax=g.normal(size=3); ax/=np.linalg.norm(ax); w=(g.random()*9+3)

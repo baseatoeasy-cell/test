@@ -71,8 +71,8 @@ def host(S,side,y0,y1,d0=0.,seed=0,w=17.,alley=5.,back=True,act=None,burnt=None,
             U['shield']+=unit(S,'legionnaire_de_ligne',1,d0,y,e,ranks[0]+1,1.22,1.45,s,act,**kw); d=d0+(ranks[0]+1)*1.45+.5
             U['spear']+=unit(S,'briseur_ecarlate',1,d,y,e,ranks[1]-1,1.7,1.8,s+1,act,**kw); d+=(ranks[1]-1)*1.8+1.8
             if back:
+                U['mage']+=unit(S,'graveur_des_sceaux',1,d,y+1.5,e,1,3.6,2.,s+3,cast,scale=1.05,**kw); d+=2.7
                 U['needle']+=unit(S,'aiguilleur_de_sang',1,d,y,e,2,1.9,1.8,s+2,shoot,**kw); d+=2*1.8+2.
-                U['mage']+=unit(S,'graveur_des_sceaux',1,d,y+1.5,e,1,3.6,2.,s+3,cast,scale=1.05,**kw)
             if heavy: U['heavy']+=unit(S,'tusker' if k%2==0 else 'molosse_de_garde_de_korvath',1,d0+2.4,e+alley/2-.1,e+alley/2,1,9.,1.,s+5,act,**kw); U['heavy']+=unit(S,'titan_de_korvath',1,d0+10.,e+alley/2-.1,e+alley/2,1,9.,1.,s+6,act,scale=1.25,**kw)
         y=e+alley; k+=1
     return U

@@ -86,5 +86,5 @@ def sprites(sim,t,cam,light,shut=.5/30,fog=None):
     if sm.any() and light is not None: col[sm]=col[sm]*light(X[sm],t)
     if fog is not None:
         fc,fk=fog(X,d); col=np.where(sm[:,None],col*(1-fk[:,None])+fc*fk[:,None],col); P['a']=np.where(sm,P['a'],P['a']*(1-.6*fk))
-    P['r'],P['g'],P['b']=col.T; near=np.clip((d-.6)/1.6,0,1); P['a']*=near
+    P['r'],P['g'],P['b']=col.T; near=np.where((k==0)|(k==3),np.clip((d-1.6)/3.2,0,1),np.clip((d-.6)/1.6,0,1)); P['a']*=near
     ok=(d>.5)&(r<4000)&(P['a']>.004)&(x+P['rx']+P['ry']>0)&(x-P['rx']-P['ry']<cam['w'])&(y+P['rx']+P['ry']>0)&(y-P['rx']-P['ry']<cam['h']); P=P[ok]; return P[np.argsort(-P['d'],kind='stable')]

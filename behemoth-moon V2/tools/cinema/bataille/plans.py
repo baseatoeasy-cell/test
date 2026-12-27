@@ -584,5 +584,8 @@ def p28(S):
     S.lamp(lambda t:np.array([f+7,y0-13,z+4]),lambda t:26000*(1+.12*wob(t,3,5)),(1.,.33,.08),4.); S.lamp(lambda t:np.array([f+8,y0+14,z+4]),lambda t:26000*(1+.12*wob(t,4,5)),(1.,.30,.07),4.); zc=max(L0(S,cx,y0),L0(S,cx+4,y0)); S.dark=lambda t:.8; S.cam=C([(0,cx+1.4,y0-.5,zc+4.3),(3.0,cx+.2,y0-.6,zc+4.5),(7.4,cx-6.5,y0-1.,zc+9.5)]); S.to=C([(0,f,y0+.4,z+2.6),(3.0,f,y0+.4,z+4.6),(7.4,f,y0+.6,z+6.6)]); S.fov=lambda t:52-5*k01(.5,4,t); S.shake=lambda t:.07+.35*k01(3.1,3.5,t)*(1-k01(5.,5.8,t))
 import ouverture as O, tenue as H, ailes as W, bras as R
 PLANS={1:(6.2,p01),2:(3.6,O.p02),3:(3.6,O.p03),4:(3.4,O.p04),5:(3.8,O.p05),6:(2.6,O.p06),7:(3.2,O.p07),8:(3.2,O.p08),9:(3.2,O.p09),10:(2.4,O.p10),11:(2.4,O.p11),12:(3.6,O.p12),13:(4.0,H.p13),14:(3.6,H.p14),15:(4.0,H.p15),16:(3.6,H.p16),17:(5.2,H.p17),18:(3.6,H.p18),19:(4.2,W.p19),20:(3.8,W.p20),21:(3.2,W.p21),22:(3.6,W.p22),23:(4.2,W.p23),24:(3.6,W.p24),25:(5.4,W.p25),26:(3.4,W.p26),27:(2.8,W.p27),28:(2.8,R.p28),29:(3.8,R.p29),30:(4.3,R.p30),31:(3.6,R.p31),32:(4.4,R.p32),33:(4.4,R.p33),34:(3.8,R.p34),35:(3.8,R.p35),36:(3.4,R.p36),37:(4.8,R.p37),38:(6.2,R.p38),39:(4.9,R.p39),40:(2.8,R.p40),41:(4.4,R.p41),42:(3.6,R.p42),43:(3.8,R.p43),44:(3.4,R.p44),45:(7.4,R.p45)}
-import essais as ES
+import essais as ES, combats as K, ciel as KC, geants as KG
+PLANS.update({n:(PLANS[n][0],getattr(KG,"p%02d"%n)) for n in list(PLANS) if hasattr(KG,"p%02d"%n)})
+PLANS.update({n:(PLANS[n][0],getattr(KC,"p%02d"%n)) for n in list(PLANS) if hasattr(KC,"p%02d"%n)})
+PLANS.update({n:(PLANS[n][0],getattr(K,'p%02d'%n)) for n in list(PLANS) if hasattr(K,'p%02d'%n)})
 PLANS.update({91:(8.0,ES.p91),92:(7.0,ES.p92)})

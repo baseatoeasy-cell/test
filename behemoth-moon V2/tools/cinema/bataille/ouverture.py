@@ -12,9 +12,10 @@ def p02(S):
     for i in range(18): n=order[i%14]; stand(S,n,front(-3+i*1.45)-7+g.normal()*.08,-3+i*1.45,90+g.normal()*3,scale=1.06 if 'gardien' in n else 1.)
     a=A.host(S,0,-9,52,8.5,3,13.,3.6,ranks=(1,3),straight=False); A.standards(S,a,0,-9,52,8.5,13.,3.6,0,line=front); A.unit(S,'golem_de_selenite',0,21,-6,50,1,6.5,1.,4,scale=1.35); A.unit(S,'cavalier_jade',0,27,-6,50,1,4.5,1.,5)
     z1=L0(S,f-7,14); S.cam=C([(0,f-3.0,-3.4,z+1.9),(3.6,f-3.2,8.0,z1+2.0)]); S.to=C([(0,f-7.8,2.4,z+1.9),(3.6,f-8.2,14.,z1+2.2)]); S.fov=lambda t:50.; S.shake=lambda t:.07; S.focus=(lambda t:5.6,1.6)
-def p03(S):
+FR=front
+def p03(S,dx=0.):
     """The mages of the Vale open their books; behind them the golems wake."""
-    f=front(6); z=L0(S,f-8,4); zone(S,(-24,6,-10,30,0,10),340); K=['prismiste_jade','prismiste_ivoire','soigneuse','prismiste','prismiste_jade','soigneuse_ivoire','prismiste_ivoire','prismiste','soigneuse_turquoise','prismiste_jade']
+    front=lambda y:FR(y)+dx; f=front(6); z=L0(S,f-8,4); zone(S,(-24+dx,6+dx,-10,30,0,10),340); K=['prismiste_jade','prismiste_ivoire','soigneuse','prismiste','prismiste_jade','soigneuse_ivoire','prismiste_ivoire','prismiste','soigneuse_turquoise','prismiste_jade']
     for i in range(10):
         y=-2.4+i*2.25; x=front(y)-7.4+(.5 if i%2 else 0); n=K[i]; b=stand(S,n,x,y,90,seed=i); t0=.35+.16*i
         if n.startswith('soigneuse'): b.do(t0,'aura',.2,1.05,fade=.35); X.seal(S,(x,y,L0(S,x,y)+.06),1.25,t0+.5,9,col=(.25,1.,.45),strength=3.2,name='soin',spin=.8); S.lamp(lambda t,x=x,y=y:np.array([x+.6,y-.5,z+2.2]),lambda t,t0=t0:26*k01(t0+.4,t0+1.,t),(.35,1.,.55),.5)
@@ -33,9 +34,9 @@ def p04(S):
     b=A.host(S,1,-14,60,11.6,2,14.,4.,straight=False); A.standards(S,b,1,-12,60,8.2,9.,2.,0,line=front,h=6.); A.seals(S,b['mage'],-2,9,1.4); A.unit(S,'titan_de_korvath',1,20,-6,50,1,8.,1.,5,scale=1.45)
     stand(S,'titan_de_korvath',front(3)+15,3,-90,scale=1.4).do(.8,'alerte',0,.8); stand(S,'molosse_de_garde_de_korvath',front(9)+4.6,9.4,-80,scale=1.).do(.5,'alerte',0,1.); lens(S,f+2.5,-3.5,z+3.5,900); fires(S,((front(10)+12,11),(front(-1)+12,-1)),2600,3.)
     S.cam=C([(0,f+1.2,-4.2,z+1.35),(3.4,f+2.4,-1.6,z+1.5)]); S.to=C([(0,f+8.5,5.4,z+2.3),(3.4,f+8.7,6.6,z+2.6)]); S.fov=lambda t:54-5*k01(0,3.4,t); S.shake=lambda t:.08+.22*k01(1.1,1.6,t)*(1-k01(2.4,3.2,t)); S.focus=(lambda t:7.5,1.8)
-def p05(S):
+def p05(S,dx=0.):
     """The engravers of seals and the needlers of blood."""
-    f=front(4); z=L0(S,f+8,3); zone(S,(-2,26,-12,26,0,9),420)
+    front=lambda y:FR(y)+dx; f=front(4); z=L0(S,f+8,3); zone(S,(-2,26,-12,26,0,9),420)
     for i in range(5):
         y=-1.6+i*3.1; x=front(y)+8.; b=stand(S,'graveur_des_sceaux',x,y,-90,scale=1.12,seed=i); t0=.30+.24*i; b.do(t0,'zone',.1,.92,fade=.35); X.seal(S,(x,y,L0(S,x,y)+.06),1.75,t0+.45,9,strength=5.); X.seal(S,(x-1.5,y,z+1.75),.62,t0+.75,9,False,-90,strength=5.,spin=1.6); S.lamp(lambda t,x=x,y=y:np.array([x-1.2,y-.7,z+1.1]),lambda t,t0=t0,i=i:360*k01(t0+.4,t0+1.,t)*(1+.15*wob(t,i,7)),(1.,.16,.07),.6)
         g=S.g; n=70; T=t0+.5+3*g.random(n); an=g.random(n)*6.28; S.sim.add(n,t0=T,life=1.1+.6*g.random(n),x=x+np.cos(an)*1.7,y=y+np.sin(an)*1.7,z=z+.1,vx=-np.sin(an)*.8,vy=np.cos(an)*.8,vz=1.2+.8*g.random(n),drag=.4,rise=.4,s0=.03,s1=.01,a=1.,kind=2,r=9.,g=.9,b=.3)

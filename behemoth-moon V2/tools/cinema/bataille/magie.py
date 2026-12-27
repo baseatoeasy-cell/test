@@ -19,17 +19,17 @@ def along(d):
     """Turns that take +y on the direction d."""
     return M.cont(M.qmin(np.broadcast_to(np.array([0,1.,0]),d.shape),d))
 def arrows(S,L,col=(.25,1.,.72),name='fleche',spark=(.7,4.6,3.)):
-    """L: (t0, from, to, speed, arc). They fly, land, stay."""
+    """L: (t0, from, to, speed, arc). They fly, land, stay; with a sixth word, they are gone when they arrive."""
     g=S.g
-    for t0,a,b,v,arc in L:
+    for t0,a,b,v,arc,*gone in L:
         a,b=np.array(a,float),np.array(b,float); D=np.linalg.norm(b-a)/v; n=9; u=g.random(n); p=a+(b-a)*u[:,None]; p[:,2]+=4*arc*u*(1-u); S.sim.add(n,t0=t0+u*D,life=.25+.25*g.random(n),x=p[:,0],y=p[:,1],z=p[:,2],vx=(b-a)[0]/D*.12,vy=(b-a)[1]/D*.12,vz=0.,drag=1.,rise=-.6,s0=.03,s1=.008,a=.9,kind=2,r=spark[0],g=spark[1],b=spark[2])
     def f(SC,fr,TW):
         m=glow(SC,name,col,4.5,True); first=None
-        for t0,a,b,v,arc in L:
+        for t0,a,b,v,arc,*gone in L:
             a,b=np.array(a,float),np.array(b,float); D=np.linalg.norm(b-a)/v; u=np.clip((TW-t0)/D,0,1); p=a+(b-a)*u[:,None]; p[:,2]+=4*arc*u*(1-u); d=np.repeat((b-a)[None],len(u),0); d[:,2]+=4*arc*(1-2*u)
             if first is None: first=mesh(SC,'fleche',box(-.012,.012,-.42,.30,-.012,.012)+box(-.03,.03,.30,.40,-.03,.03),m); o=first
             else: o=copy(first)
-            keys(o,'location',fr,p); o.rotation_mode='QUATERNION'; keys(o,'rotation_quaternion',fr,along(d)); keys(o,'scale',fr,np.repeat((TW>=t0).astype(float)[:,None],3,1))
+            keys(o,'location',fr,p); o.rotation_mode='QUATERNION'; keys(o,'rotation_quaternion',fr,along(d)); keys(o,'scale',fr,np.repeat(((TW>=t0)&((TW<t0+D+.02) if gone else True)).astype(float)[:,None],3,1))
     S.fx.append(f)
 def chains(S,L,col=(1.,.10,.04),size=.26,strength=5.):
     """L: (points(T)->(n,k,3) of the curve in time, reveal(T) 0..1, alpha(T)). Links of light along a living curve."""
