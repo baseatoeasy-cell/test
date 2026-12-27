@@ -1,0 +1,200 @@
+[23:29:04] [Server thread] [INFO] [SkyShots] q247 korvath blow 1: first -8.0, second -0.0, life +0.0, speed false
+[23:29:05] [Server thread] [INFO] [SkyShots] q235 675 wound: husk -8.0 by player
+[23:29:06] [Server thread] [INFO] [SkyShots] q247 korvath blow 2: first -8.0, second -0.0, life +0.0, speed false
+[23:29:06] [Server thread] [INFO] [SkyShots] q235 704 wound: husk -8.0 by player
+[23:29:07] [Server thread] [INFO] [SkyShots] q247 korvath blow 3: first -8.0, second -0.0, life +0.0, speed false
+[23:29:07] [Server thread] [INFO] [SkyShots] q235 732 wound: husk -8.0 by player
+[23:29:07] [Server thread] [INFO] [SkyShots] q235 733 wound: husk -4.8 by player
+[23:29:07] [Server thread] [INFO] [SkyShots] q235 733 wound: husk -4.8 by player
+[23:29:08] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q247_greffe_korvath_0.png  sky=0.767 ms/frame over 146 frames  fps=15  land=scarlet_wastes  dome=color
+[23:29:08] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q247_greffe_korvath_1.png  sky=0.683 ms/frame over 9 frames  fps=15  land=scarlet_wastes  dome=color
+[23:29:09] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q247_greffe_korvath_2.png  sky=0.834 ms/frame over 9 frames  fps=15  land=scarlet_wastes  dome=color
+[23:29:10] [Server thread] [INFO] [SkyShots] q247 korvath blow 4: first -12.8, second -4.8, life +0.0, speed false
+[23:29:11] [Server thread] [INFO] [SkyShots] q235 794 wound: husk -8.0 by player
+[23:29:12] [Server thread] [INFO] [SkyShots] q247 korvath blow 5: first -8.0, second -0.0, life +0.0, speed false
+[23:29:12] [Server thread] [INFO] [SkyShots] q235 823 wound: husk -8.0 by player
+[23:29:13] [Server thread] [INFO] [SkyShots] q247 korvath blow 6: first -8.0, second -0.0, life +0.0, speed false
+[23:29:13] [Server thread] [INFO] [SkyShots] q235 850 wound: husk -8.0 by player
+[23:29:14] [Server thread] [INFO] [SkyShots] q247 korvath blow 7: first -8.0, second -0.0, life +0.0, speed false
+[23:29:15] [Server thread] [INFO] [SkyShots] q235 878 wound: husk -8.0 by player
+[23:29:15] [Server thread] [INFO] [SkyShots] q235 879 wound: husk -4.8 by player
+[23:29:15] [Server thread] [INFO] [SkyShots] q235 879 wound: husk -4.8 by player
+[23:29:16] [Server thread] [INFO] [SkyShots] q247 korvath blow 8: first -12.8, second -4.8, life +0.0, speed false
+[23:29:16] [Server thread] [INFO] [SkyShots] q247 anvil netherite_sword + greffon_ysmera = netherite_sword {Damage:0,GreffeDeBoss:"ysmera"}, 30 levels
+[23:29:16] [Server thread] [INFO] [SkyShots] q247 [Netherite Sword, Ysmera's graft, 1 blow in 4: lightning at 80%, and a little life, ]
+[23:29:17] [Server thread] [INFO] [SkyShots] q235 930 wound: husk -8.0 by player
+[23:29:18] [Server thread] [INFO] [SkyShots] q247 ysmera blow 1: first -8.0, second -0.0, life +0.0, speed false
+[23:29:19] [Server thread] [INFO] [SkyShots] q235 959 wound: husk -8.0 by player
+[23:29:20] [Server thread] [INFO] [SkyShots] q247 ysmera blow 2: first -8.0, second -0.0, life +0.0, speed false
+[23:29:20] [Server thread] [INFO] [SkyShots] q235 987 wound: husk -8.0 by player
+[23:29:21] [Server thread] [INFO] [SkyShots] q247 ysmera blow 3: first -8.0, second -0.0, life +0.0, speed false
+[23:29:22] [Server thread] [INFO] [SkyShots] q235 1015 wound: husk -8.0 by player
+[23:29:22] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q247_greffe_ysmera_0.png  sky=0.645 ms/frame over 205 frames  fps=16  land=scarlet_wastes  dome=color
+[23:29:22] [Server thread] [INFO] [SkyShots] q235 1027 wound: husk -6.4 by player
+[23:29:22] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q247_greffe_ysmera_1.png  sky=0.612 ms/frame over 10 frames  fps=16  land=scarlet_wastes  dome=color
+[23:29:23] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q247_greffe_ysmera_2.png  sky=0.620 ms/frame over 9 frames  fps=16  land=scarlet_wastes  dome=color
+[23:29:24] [Server thread] [INFO] [SkyShots] q247 ysmera blow 4: first -14.4, second -0.0, life +0.3, speed false
+[23:29:25] [Server thread] [INFO] [SkyShots] q235 1076 wound: husk -8.0 by player
+[23:29:26] [Server thread] [INFO] [SkyShots] q247 ysmera blow 5: first -8.0, second -0.0, life +0.0, speed false
+[23:29:26] [Server thread] [INFO] [SkyShots] q235 1104 wound: husk -8.0 by player
+[23:29:27] [Server thread] [INFO] [SkyShots] q247 ysmera blow 6: first -8.0, second -0.0, life +0.0, speed false
+[23:29:27] [Server thread] [INFO] [SkyShots] q235 1132 wound: husk -8.0 by player
+[23:29:29] [Server thread] [INFO] [SkyShots] q247 ysmera blow 7: first -8.0, second -0.0, life +0.0, speed false
+[23:29:29] [Server thread] [INFO] [SkyShots] q235 1160 wound: husk -8.0 by player
+[23:29:29] [Server thread] [INFO] [SkyShots] q235 1172 wound: husk -6.4 by player
+[23:29:30] [Server thread] [INFO] [SkyShots] q247 ysmera blow 8: first -14.4, second -0.0, life +0.3, speed false
+[23:29:30] [Server thread] [INFO] [SkyShots] q247 anvil netherite_sword + greffon_legion = netherite_sword {Damage:0,GreffeDeBoss:"legion"}, 30 levels
+[23:29:30] [Server thread] [INFO] [SkyShots] q247 [Netherite Sword, Graft of the Lord of the Legions, 1 blow in 3: crescent of fire at 70%, ]
+[23:29:31] [Server thread] [INFO] [SkyShots] q235 1213 wound: husk -8.0 by player
+[23:29:33] [Server thread] [INFO] [SkyShots] q247 legion blow 1: first -8.0, second -0.0, life +0.0, speed false
+[23:29:33] [Server thread] [INFO] [SkyShots] q235 1241 wound: husk -8.0 by player
+[23:29:34] [Server thread] [INFO] [SkyShots] q247 legion blow 2: first -8.0, second -0.0, life +0.0, speed false
+[23:29:34] [Server thread] [INFO] [SkyShots] q235 1269 wound: husk -8.0 by player
+[23:29:34] [Server thread] [INFO] [SkyShots] q235 1271 wound: husk -5.6 by player
+[23:29:35] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q247_greffe_legion_0.png  sky=0.671 ms/frame over 181 frames  fps=16  land=scarlet_wastes  dome=color
+[23:29:35] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q247_greffe_legion_1.png  sky=0.614 ms/frame over 9 frames  fps=14  land=scarlet_wastes  dome=color
+[23:29:35] [Server thread] [INFO] [SkyShots] q235 1292 wound: husk -1.0 by onFire
+[23:29:36] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q247_greffe_legion_2.png  sky=0.810 ms/frame over 9 frames  fps=14  land=scarlet_wastes  dome=color
+[23:29:36] [Server thread] [INFO] [SkyShots] q235 1312 wound: husk -1.0 by onFire
+[23:29:37] [Server thread] [INFO] [SkyShots] q247 legion blow 3: first -15.6, second -0.0, life +0.0, speed false
+[23:29:37] [Server thread] [INFO] [SkyShots] q235 1332 wound: husk -1.0 by onFire
+[23:29:37] [Server thread] [INFO] [SkyShots] q235 1332 wound: husk -7.0 by player
+[23:29:39] [Server thread] [INFO] [SkyShots] q247 legion blow 4: first -8.0, second -0.0, life +0.0, speed false
+[23:29:39] [Server thread] [INFO] [SkyShots] q235 1360 wound: husk -8.0 by player
+[23:29:40] [Server thread] [INFO] [SkyShots] q247 legion blow 5: first -8.0, second -0.0, life +0.0, speed false
+[23:29:40] [Server thread] [INFO] [SkyShots] q235 1387 wound: husk -8.0 by player
+[23:29:40] [Server thread] [INFO] [SkyShots] q235 1389 wound: husk -5.6 by player
+[23:29:41] [Server thread] [INFO] [SkyShots] q235 1410 wound: husk -1.0 by onFire
+[23:29:41] [Server thread] [INFO] [SkyShots] q247 legion blow 6: first -14.6, second -0.0, life +0.0, speed false
+[23:29:42] [Server thread] [INFO] [SkyShots] q247 anvil netherite_sword + greffon_khar_zuul = netherite_sword {Damage:0,GreffeDeBoss:"khar_zuul"}, 30 levels
+[23:29:42] [Server thread] [INFO] [SkyShots] q247 [Netherite Sword, Khar'Zuul's graft, +35% under 35% health; 1 blow in 5: black sun at 100%, ]
+[23:29:43] [Server thread] [INFO] [SkyShots] q235 1440 wound: husk -8.0 by player
+[23:29:44] [Server thread] [INFO] [SkyShots] q247 khar_zuul blow 1: first -8.0, second -0.0, life +0.2, speed false
+[23:29:44] [Server thread] [INFO] [SkyShots] q235 1468 wound: husk -8.0 by player
+[23:29:45] [Server thread] [INFO] [SkyShots] q247 khar_zuul blow 2: first -8.0, second -0.0, life +0.2, speed false
+[23:29:46] [Server thread] [INFO] [SkyShots] q235 1497 wound: husk -8.0 by player
+[23:29:47] [Server thread] [INFO] [SkyShots] q247 khar_zuul blow 3: first -8.0, second -0.0, life +0.2, speed false
+[23:29:47] [Server thread] [INFO] [SkyShots] q235 1524 wound: husk -8.0 by player
+[23:29:48] [Server thread] [INFO] [SkyShots] q247 khar_zuul blow 4: first -8.0, second -0.0, life +0.2, speed false
+[23:29:48] [Server thread] [INFO] [SkyShots] q235 1551 wound: husk -8.0 by player
+[23:29:48] [Server thread] [INFO] [SkyShots] q235 1552 wound: husk -8.0 by player
+[23:29:48] [Server thread] [INFO] [SkyShots] q235 1552 wound: husk -4.8 by player
+[23:29:49] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q247_greffe_khar_zuul_0.png  sky=0.689 ms/frame over 202 frames  fps=16  land=scarlet_wastes  dome=color
+[23:29:49] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q247_greffe_khar_zuul_1.png  sky=0.540 ms/frame over 9 frames  fps=15  land=scarlet_wastes  dome=color
+[23:29:50] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q247_greffe_khar_zuul_2.png  sky=0.601 ms/frame over 9 frames  fps=15  land=scarlet_wastes  dome=color
+[23:29:51] [Server thread] [INFO] [SkyShots] q247 khar_zuul blow 5: first -16.0, second -4.8, life +0.2, speed false
+[23:29:51] [Server thread] [INFO] [SkyShots] q235 1612 wound: husk -8.0 by player
+[23:29:53] [Server thread] [INFO] [SkyShots] q247 khar_zuul blow 6: first -8.0, second -0.0, life +0.2, speed false
+[23:29:53] [Server thread] [INFO] [SkyShots] q235 1640 wound: husk -8.0 by player
+[23:29:54] [Server thread] [INFO] [SkyShots] q247 khar_zuul blow 7: first -8.0, second -0.0, life +0.2, speed false
+[23:29:54] [Server thread] [INFO] [SkyShots] q235 1668 wound: husk -8.0 by player
+[23:29:55] [Server thread] [INFO] [SkyShots] q247 khar_zuul blow 8: first -8.0, second -0.0, life +0.2, speed false
+[23:29:56] [Server thread] [INFO] [SkyShots] q235 1696 wound: husk -8.0 by player
+[23:29:57] [Server thread] [INFO] [SkyShots] q247 khar_zuul blow 9: first -8.0, second -0.0, life +0.2, speed false
+[23:29:57] [Server thread] [INFO] [SkyShots] q235 1725 wound: husk -8.0 by player
+[23:29:57] [Server thread] [INFO] [SkyShots] q235 1726 wound: husk -8.0 by player
+[23:29:57] [Server thread] [INFO] [SkyShots] q235 1726 wound: husk -4.8 by player
+[23:29:58] [Server thread] [INFO] [SkyShots] q247 khar_zuul blow 10: first -16.0, second -4.8, life +0.2, speed false
+[23:29:58] [Server thread] [INFO] [SkyShots] q235 1752 wound: husk -10.8 by player
+[23:29:58] [Server thread] [INFO] [SkyShots] q247 under a third of its life: -10.8
+[23:29:59] [Server thread] [INFO] [SkyShots] q247 anvil bow + greffon_ysmera = bow {Damage:0,GreffeDeBoss:"ysmera"}, 30 levels
+[23:29:59] [Render thread] [INFO] Loaded 74 advancements
+[23:29:59] [Server thread] [INFO] [SkyShots] q235 1770 wound: husk -6.0 by player
+[23:29:59] [Server thread] [INFO] SkyTester has made the advancement [Take Aim]
+[23:29:59] [Render thread] [INFO] [System] [CHAT] SkyTester has made the advancement [Take Aim]
+[23:29:59] [Render thread] [INFO] Loaded 79 advancements
+[23:30:01] [Server thread] [INFO] [SkyShots] q247 arrow 1: -6.0
+[23:30:01] [Server thread] [INFO] [SkyShots] q235 1806 wound: husk -6.0 by player
+[23:30:03] [Server thread] [INFO] [SkyShots] q247 arrow 2: -6.0
+[23:30:03] [Server thread] [INFO] [SkyShots] q235 1842 wound: husk -6.0 by player
+[23:30:03] [Server thread] [INFO] [SkyShots] q235 1854 wound: husk -4.8 by player
+[23:30:04] [Server thread] [INFO] [SkyShots] q247 arrow 3: -10.8
+[23:30:05] [Server thread] [INFO] [SkyShots] q235 1878 wound: husk -6.0 by player
+[23:30:06] [Server thread] [INFO] [SkyShots] q247 arrow 4: -6.0
+[23:30:06] [Server thread] [INFO] [SkyShots] q235 1914 wound: husk -6.0 by player
+[23:30:08] [Server thread] [INFO] [SkyShots] q247 arrow 5: -6.0
+[23:30:08] [Server thread] [INFO] [SkyShots] q247 powers let loose: [2, 2, 3, 2, 2]
+[23:30:08] [Server thread] [INFO] [SkyShots] q247 the prism: CONSUME, worn true
+[23:30:09] [Server thread] [INFO] SkyTester has made the advancement [Suit Up]
+[23:30:09] [Render thread] [INFO] [System] [CHAT] SkyTester has made the advancement [Suit Up]
+[23:30:09] [Render thread] [INFO] Loaded 90 advancements
+[23:30:09] [Render thread] [INFO] Behemoth Moon: Epic Fight glow layer active (CHEST mesh found)
+[23:30:11] [Server thread] [INFO] [SkyShots] q247 facets {MAGIE=[], MACHINE=[], AVENTURE=[behemothmoon]}, attack 6.300000004470348 [AttributeModifier{amount=0.05000000074505806, operation=MULTIPLY_TOTAL, name='Prism of the worlds', id=5d1c4b7e-0c43-4e0b-9d8e-7a1f6f5b2c44}]
+[23:30:11] [Server thread] [INFO] [SkyShots] q247 [Prism of the Worlds, Slot: Charm, One facet for each mod you wear, Armour, hands and trinkets count; three facets for each family at most, □□□ Magic: magic damage +0%, □□□ Machines: damage taken -0%, ■□□ Adventure: attack damage +5%,     Behemoth Moon, All three families: once a minute, a blow is cancelled]
+[23:30:11] [Server thread] [INFO] [SkyShots] q235 2000 wound: player -8.4 by husk
+[23:30:11] [Server thread] [INFO] [SkyShots] q247 blow 1 of 60 taken with the prism: -8.44
+[23:30:11] [Server thread] [INFO] [SkyShots] q235 2000 wound: player -8.4 by husk
+[23:30:11] [Server thread] [INFO] [SkyShots] q247 blow 2 of 60 taken with the prism: -8.44
+[23:30:11] [Server thread] [INFO] [SkyShots] q235 2000 wound: player -8.4 by husk
+[23:30:11] [Server thread] [INFO] [SkyShots] q247 blow 3 of 60 taken with the prism: -8.44
+[23:30:12] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q247_prisme.png  sky=0.675 ms/frame over 352 frames  fps=21  land=scarlet_wastes  dome=color
+[23:30:12] [Server thread] [INFO] SkyTester has reached the goal [Under the Same Crescent]
+[23:30:12] [Render thread] [INFO] [System] [CHAT] SkyTester has reached the goal [Under the Same Crescent]
+[23:30:12] [Render thread] [INFO] Loaded 99 advancements
+[23:30:14] [Server thread] [INFO] [SkyShots] q247 thalven transcended false: armour 62.0, toughness 44.0, life 20.0, speed 0.1250, attack x1.050
+[23:30:15] [Server thread] [INFO] [SkyShots] q247 anvil thalven_helmet + alliage_des_arts = thalven_helmet {Damage:0,Transcende:1b}, 35 levels
+[23:30:15] [Server thread] [INFO] [SkyShots] q247 anvil thalven_chestplate + alliage_des_arts = thalven_chestplate {Damage:0,Transcende:1b}, 35 levels
+[23:30:15] [Server thread] [INFO] [SkyShots] q247 anvil thalven_leggings + alliage_des_arts = thalven_leggings {Damage:0,Transcende:1b}, 35 levels
+[23:30:15] [Server thread] [INFO] [SkyShots] q247 anvil thalven_boots + alliage_des_arts = thalven_boots {Damage:0,Transcende:1b}, 35 levels
+[23:30:17] [Server thread] [INFO] [SkyShots] q247 thalven transcended true: armour 77.5, toughness 55.0, life 20.0, speed 0.1313, attack x1.050
+[23:30:19] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q247_tenue_thalven.png  sky=0.659 ms/frame over 139 frames  fps=19  land=scarlet_wastes  dome=color
+[23:30:20] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q247_tenue_thalven_face.png  sky=0.639 ms/frame over 27 frames  fps=23  land=scarlet_wastes  dome=color
+[23:30:20] [Server thread] [INFO] SkyTester has completed the challenge [King in the King's Place]
+[23:30:20] [Render thread] [INFO] [System] [CHAT] SkyTester has completed the challenge [King in the King's Place]
+[23:30:20] [Render thread] [INFO] Loaded 101 advancements
+[23:30:22] [Server thread] [INFO] [SkyShots] q247 khar_zuul transcended false: armour 107.0, toughness 72.0, life 40.0, speed 0.1000, attack x1.208
+[23:30:22] [Server thread] [INFO] [SkyShots] q247 anvil khar_zuul_helmet + alliage_des_arts = khar_zuul_helmet {Damage:0,Transcende:1b}, 35 levels
+[23:30:22] [Server thread] [INFO] [SkyShots] q247 anvil khar_zuul_chestplate + alliage_des_arts = khar_zuul_chestplate {Damage:0,Transcende:1b}, 35 levels
+[23:30:22] [Server thread] [INFO] [SkyShots] q247 anvil khar_zuul_leggings + alliage_des_arts = khar_zuul_leggings {Damage:0,Transcende:1b}, 35 levels
+[23:30:22] [Server thread] [INFO] [SkyShots] q247 anvil khar_zuul_boots + alliage_des_arts = khar_zuul_boots {Damage:0,Transcende:1b}, 35 levels
+[23:30:24] [Server thread] [INFO] [SkyShots] q247 khar_zuul transcended true: armour 133.8, toughness 90.0, life 45.0, speed 0.1000, attack x1.247
+[23:30:26] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q247_tenue_khar_zuul.png  sky=0.632 ms/frame over 149 frames  fps=21  land=scarlet_wastes  dome=color
+[23:30:27] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q247_tenue_khar_zuul_face.png  sky=0.630 ms/frame over 22 frames  fps=22  land=scarlet_wastes  dome=color
+[23:30:28] [Server thread] [INFO] SkyTester has reached the goal [At the Head of the Legions]
+[23:30:28] [Render thread] [INFO] [System] [CHAT] SkyTester has reached the goal [At the Head of the Legions]
+[23:30:28] [Render thread] [INFO] Loaded 103 advancements
+[23:30:30] [Server thread] [INFO] [SkyShots] q247 legion transcended false: armour 95.0, toughness 64.0, life 20.0, speed 0.1000, attack x1.313
+[23:30:30] [Server thread] [INFO] [SkyShots] q247 anvil legion_helmet + alliage_des_arts = legion_helmet {Damage:0,Transcende:1b}, 35 levels
+[23:30:30] [Server thread] [INFO] [SkyShots] q247 anvil legion_chestplate + alliage_des_arts = legion_chestplate {Damage:0,Transcende:1b}, 35 levels
+[23:30:30] [Server thread] [INFO] [SkyShots] q247 anvil legion_leggings + alliage_des_arts = legion_leggings {Damage:0,Transcende:1b}, 35 levels
+[23:30:30] [Server thread] [INFO] [SkyShots] q247 anvil legion_boots + alliage_des_arts = legion_boots {Damage:0,Transcende:1b}, 35 levels
+[23:30:32] [Server thread] [INFO] [SkyShots] q247 legion transcended true: armour 118.8, toughness 80.0, life 20.0, speed 0.1000, attack x1.378
+[23:30:34] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q247_tenue_legion.png  sky=0.658 ms/frame over 152 frames  fps=21  land=scarlet_wastes  dome=color
+[23:30:35] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q247_tenue_legion_face.png  sky=0.683 ms/frame over 24 frames  fps=24  land=scarlet_wastes  dome=color
+[23:30:36] [Render thread] [INFO] [SkyShots] q235 done
+[23:30:41] [Render thread] [INFO] [SkyShots] done
+[23:30:41] [Render thread] [INFO] Stopping!
+[23:30:41] [Server thread] [INFO] SkyTester lost connection: Disconnected
+[23:30:41] [Server thread] [INFO] SkyTester left the game
+[23:30:41] [Server thread] [INFO] Stopping singleplayer server as player logged out
+[23:30:41] [Server thread] [INFO] Stopping server
+[23:30:41] [Server thread] [INFO] Saving players
+[23:30:41] [Server thread] [INFO] Saving worlds
+[23:30:42] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:overworld
+[23:30:43] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:the_end
+[23:30:43] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:the_nether
+[23:30:43] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/behemothmoon:memoire
+[23:30:43] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/behemothmoon:behemoon
+[23:30:43] [Server thread] [INFO] ThreadedAnvilChunkStorage (skyshots_plain): All chunks are saved
+[23:30:43] [Server thread] [INFO] ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[23:30:43] [Server thread] [INFO] ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[23:30:43] [Server thread] [INFO] ThreadedAnvilChunkStorage (memoire): All chunks are saved
+[23:30:43] [Server thread] [INFO] ThreadedAnvilChunkStorage (behemoon): All chunks are saved
+[23:30:43] [Server thread] [INFO] ThreadedAnvilChunkStorage: All dimensions are saved
+[23:30:43] [Server thread] [INFO] Data keys [epicfight:combo_counter, epicfight:basic_attack_active] for epicfight:basic_attack
+[23:30:43] [Server thread] [INFO] Data keys [epicfight:penalty_restore_counter, epicfight:penalty] for epicfight:guard
+[23:30:43] [Server thread] [INFO] Data keys [epicfight:penalty_restore_counter, epicfight:last_active, epicfight:penalty, epicfight:parry_motion_counter] for epicfight:parrying
+[23:30:43] [Server thread] [INFO] Data keys [epicfight:penalty_restore_counter, epicfight:penalty] for epicfight:impact_guard
+[23:30:43] [Server thread] [INFO] Data keys [epicfight:resisting_damage_type, epicfight:stacks, epicfight:tick_record] for epicfight:adaptive_skin
+[23:30:43] [Server thread] [INFO] Data keys [epicfight:tick_record] for epicfight:adrenaline_fiend
+[23:30:43] [Server thread] [INFO] Data keys [epicfight:entity_id, epicfight:stacks] for epicfight:bonebreaker
+[23:30:43] [Server thread] [INFO] Data keys [epicfight:entity_id, epicfight:tick_record] for epicfight:vengeance
+[23:30:43] [Server thread] [INFO] Data keys [epicfight:slam_protect_next_fall, epicfight:fall_distance] for epicfight:meteor_slam
+[23:30:43] [Server thread] [INFO] Data keys [epicfight:stacks] for epicfight:revelation
+[23:30:43] [Server thread] [INFO] Data keys [epicfight:slam_protect_next_fall] for epicfight:demolition_leap
+[23:30:43] [Server thread] [INFO] Data keys [epicfight:slam_protect_next_fall, epicfight:jump_key_pressed_last_tick, epicfight:jump_count] for epicfight:phantom_ascent
+[23:30:43] [Server thread] [INFO] Data keys [epicfight:last_hit_count] for epicfight:grasping_spire
+[23:30:43] [Server thread] [INFO] Data keys [epicfight:sheath] for epicfight:battojutsu_passive
+[23:30:43] [Server thread] [INFO] Data keys [epicfight:sheath] for epicfight:battojutsu
+[23:30:43] [Server thread] [INFO] Data keys [epicfight:combo_counter] for epicfight:blade_rush
+[23:30:43] [Server thread] [INFO] Data keys [epicfight:thrown_trident_entity_id] for epicfight:everlasting_allegiance
