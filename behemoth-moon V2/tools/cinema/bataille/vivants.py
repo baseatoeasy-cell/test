@@ -28,10 +28,11 @@ def hits(s,clip):
     if k not in s.cyc:
         Q,P=s.world(*s.clips[clip][:2]); i=next((s.idx[n] for n in TIP if n in s.idx),s.roles.get('handR',s.roles.get('chest'))); reach=np.array([0,0,1.]); v0=M.qr(M.qc(s.rq[i]),s.fwd*1.2); tip=P[:,i]+M.qr(Q[:,i],np.broadcast_to(v0,(len(Q),3))); v=np.linalg.norm(np.gradient(tip,axis=0),axis=1)*60; v=M.gauss(v,2); pk=[f for f in range(4,len(v)-4) if v[f]==v[max(0,f-14):f+15].max() and v[f]>.55*v.max()]; s.cyc[k]=[f/60+.03 for f in pk]
     return s.cyc[k]
+COUNT=[0]       # living things without a seed: the same phase in every piece of a shot
 class Being:
     def __init__(s,name,path,face=0.,scale=1.,guard=None,seed=None):
         """path: (x,y), or keys [(t,x,y)], or f(T)->(n,2|3). face: degrees (0 = towards -y for a walker), keys or f(T)."""
-        s.name=name; s.sk=skel(name); s.scale=scale; s.path=path; s.face=face; s.L=[]; s.edits=[]; s.fate=None; s.guard=guard or IDLE.get(name,'repos'); s.free=[]; s.amount=1.; s.phase=float(np.random.default_rng(seed).random()); s.hide=None; s.off=0.; s.lift=None
+        s.name=name; s.sk=skel(name); s.scale=scale; s.path=path; s.face=face; s.L=[]; s.edits=[]; s.fate=None; s.guard=guard or IDLE.get(name,'repos'); s.free=[]; s.amount=1.; COUNT[0]+=1; s.nograine=seed is None; s.phase=float(np.random.default_rng([77,COUNT[0]] if seed is None else seed).random()); s.hide=None; s.off=0.; s.lift=None
     # ---- layers
     def do(s,t,clip,start=0.,speed=1.,length=None,fade=.16,out=.24,upper=False,free=False,loop=False,hold=False,w=1.):
         full=s.sk.length(clip); length=(full-start)/speed if length is None and not loop else (length or 99.); s.L.append((t,clip,start,speed,t+length,fade,out,upper,loop,hold,w)); 
