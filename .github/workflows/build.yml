@@ -25,6 +25,7 @@ jobs:
       - name: Build
         working-directory: "behemoth-moon V2"
         run: |
+          python3 tools/ci/garde_paliers.py   # what is added never stands in the way of the tiers and quests
           chmod +x ./gradlew
           ./gradlew build --no-daemon
           rm -f build/libs/*-sources.jar build/libs/*-slim.jar

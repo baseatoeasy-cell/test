@@ -8,19 +8,19 @@
  "type": "minecraft:crafting_shaped",
  "category": "misc",
  "pattern": [
-  "RNR",
-  "NAN",
-  "RNR"
+  "SLS",
+  "LIL",
+  "SLS"
  ],
  "key": {
-  "R": {
+  "I": {
    "item": "aeinfinitybooster:infinity_card"
   },
-  "N": {
-   "item": "minecraft:nether_star"
+  "S": {
+   "item": "behemothmoon:selenite_gem"
   },
-  "A": {
-   "item": "behemothmoon:selenian_heart"
+  "L": {
+   "item": "behemothmoon:lunar_silver_ingot"
   }
  },
  "result": {

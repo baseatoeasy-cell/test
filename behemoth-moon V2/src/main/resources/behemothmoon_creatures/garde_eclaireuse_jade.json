@@ -157,7 +157,16 @@
           ]
         ]
       }
-    }
+    },
+    "peace": [
+      "repos_calme",
+      "marche_calme",
+      "course_calme",
+      "degaine",
+      "degaine_course",
+      "rengaine",
+      "rengaine_marche"
+    ]
   },
   "sheet": "Garde d'Ilun (ChatGPT V3), v2.35.0: sword and dagger, roll aside when struck, leaping cut",
   "model": "eclaireuse_jade",
@@ -1094,7 +1103,6 @@
       "hurt": "behemothmoon:creature.garde_eclaireuse.hurt",
       "death": "behemothmoon:creature.garde_eclaireuse.death",
       "ambient": "behemothmoon:creature.garde_eclaireuse.ambient",
-      "step": "behemothmoon:creature.garde_eclaireuse.step",
       "tissu": "behemothmoon:creature.garde_eclaireuse.tissu",
       "epee": "behemothmoon:creature.garde_eclaireuse.epee",
       "dague": "behemothmoon:creature.garde_eclaireuse.dague",
@@ -1168,6 +1176,38 @@
           1.46,
           "epee"
         ]
+      ],
+      "degaine": [
+        [
+          0.05,
+          "tissu"
+        ],
+        [
+          0.17,
+          "mouvement"
+        ]
+      ],
+      "degaine_course": [
+        [
+          0.05,
+          "tissu"
+        ],
+        [
+          0.17,
+          "mouvement"
+        ]
+      ],
+      "rengaine": [
+        [
+          0.35,
+          "tissu"
+        ]
+      ],
+      "rengaine_marche": [
+        [
+          0.35,
+          "tissu"
+        ]
       ]
     },
     "interval": 500
@@ -1179,6 +1219,13 @@
     "bond": 1.1,
     "roulade": 1.4,
     "assaut": 1.8,
-    "duo": 2.2
+    "duo": 2.2,
+    "repos_calme": 3.2,
+    "marche_calme": 1.12,
+    "course_calme": 0.6,
+    "degaine": 0.5,
+    "degaine_course": 0.5,
+    "rengaine": 0.8,
+    "rengaine_marche": 0.8
   }
 }

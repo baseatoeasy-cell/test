@@ -7,37 +7,38 @@
  ],
  "type": "draconicevolution:fusion_crafting",
  "catalyst": {
-  "item": "draconicevolution:draconic_sword"
+  "item": "behemothmoon:khar_zuul_meteor"
  },
- "tier": "CHAOTIC",
- "total_energy": 128000000,
+ "tier": "DRACONIC",
+ "total_energy": 64000000,
  "ingredients": [
   {
    "tag": "forge:ingots/draconium_awakened"
   },
   {
-   "item": "draconicevolution:chaotic_core"
+   "item": "behemothmoon:heliorite"
   },
   {
    "tag": "forge:ingots/draconium_awakened"
   },
   {
-   "item": "behemothmoon:khar_zuul_meteor"
+   "item": "behemothmoon:sanguinite_block"
   },
   {
    "tag": "forge:ingots/draconium_awakened"
   },
   {
-   "tag": "forge:ingots/draconium_awakened"
-  },
-  {
-   "item": "draconicevolution:chaotic_energy_core"
+   "item": "behemothmoon:heliorite"
   },
   {
    "tag": "forge:ingots/draconium_awakened"
+  },
+  {
+   "item": "behemothmoon:sanguinite_block"
   }
  ],
  "result": {
-  "item": "draconicevolution:chaotic_sword"
+  "item": "draconicevolution:chaos_shard",
+  "count": 2
  }
 }

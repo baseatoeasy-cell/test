@@ -41,6 +41,8 @@ public final class CreatureSpecies {
     public final int[] xp;
     public final Map<String, Float> clips;
     public final String idle;
+    /** v2.44.0 - at peace, its weapons put away: rest, walk, run, then drawing and putting away, still and on the move (null: always armed). */
+    public final String[] peace;
     public final String walk;
     public final String run;
     /** Ground speed (blocks per second) the walk / run clips were made for, at playback speed 1. */
@@ -144,6 +146,15 @@ public final class CreatureSpecies {
         warps = Collections.unmodifiableMap(wp);
         clips = Collections.unmodifiableMap(c);
         idle = str(o, "idle", "");
+        if (o.has("behavior") && o.getAsJsonObject("behavior").has("peace")) {
+            var q = o.getAsJsonObject("behavior").getAsJsonArray("peace");
+            peace = new String[q.size()];
+            for (int i = 0; i < peace.length; i++) {
+                peace[i] = q.get(i).getAsString();
+            }
+        } else {
+            peace = null;
+        }
         walk = str(o, "walk", "");
         run = str(o, "run", "");
         walkSpeed = (float) dbl(o, "walk_speed", 1.0);

@@ -170,8 +170,8 @@ public final class Liens {
             new Page("abeilles", "productivebees", "pollen_jade jade_bell selenite_rose lunar_silver_block sanguinite_block heliorite productivebees:stone_nest"),
             new Page("modeles", "hostilenetworks", "behemoon_prediction hostilenetworks:blank_data_model"),
             new Page("pots", "botanypots", "graines_orge_ilun graines_seigle_embruns bouture_prunellier jade_sapling selenian_soil selenian_grass"),
-            new Page("reseau", "aeinfinitybooster", "selenian_heart aeinfinitybooster:dimension_card"),
-            new Page("chaos", "draconicevolution", "khar_zuul_meteor draconicevolution:chaotic_sword draconicevolution:chaotic_chestpiece"),
+            new Page("reseau", "aeinfinitybooster", "selenite_gem lunar_silver_ingot aeinfinitybooster:dimension_card"),
+            new Page("chaos", "draconicevolution", "khar_zuul_meteor draconicevolution:chaos_shard"),
             new Page("gemmes", "apotheosis", "ecaille_de_vesh lunar_silver_ore selenite_ore @val @croissant @legion @vesh"));
 
     /** What a page is found on, the things of absent mods left out. */

@@ -969,6 +969,10 @@ public class BehemoonCreature extends PathfinderMob {
 
     /** Khar'Zuul - blocks per second a loop was made for, besides the species' own walk and run (0: it keeps its own pace). */
     public float loopSpeed(String clip) {
+        CreatureSpecies s = species();
+        if (s.peace != null) { // (the walk and the run with the weapons away keep the ground as the others do)
+            return clip.equals(s.peace[1]) ? s.walkSpeed : clip.equals(s.peace[2]) ? s.runSpeed : 0.0F;
+        }
         return 0.0F;
     }
 
@@ -1085,17 +1089,26 @@ public class BehemoonCreature extends PathfinderMob {
         }
     }
 
+    /** v2.44.0 - the weapons are out, and until when they stay so (the scouts of the Vale). */
+    private boolean armes;
+    private long guerreJusque;
+
     /**
      * No action under way: the standing, walking or running cycle that matches the movement, with some hysteresis
      * (no flicker between standing and walking), or the motion clip a goal imposes.
      */
-    protected void updateClip() {
+    protected void updateClip() { // (v2.44.0: and, for those who put their weapons away, only drawn while there is a foe)
         if (entityData.get(CLIP_HELD) || isDeadOrDying()) {
             return;
         }
         CreatureSpecies s = species();
         String current = clip();
+        long maintenant = level().getGameTime();
+        if (s.peace != null && (getTarget() != null && getTarget().isAlive() || hurtTime > 0)) {
+            guerreJusque = maintenant + 80; // (the blades stay out four seconds after the last foe)
+        }
         if (stepEnd != 0 || !steps.isEmpty()) {
+            armes |= s.peace != null && maintenant < guerreJusque; // (struck at once: no time to draw)
             return;
         }
         boolean actionRunning = !clipLoops() && !current.isEmpty()
@@ -1120,6 +1133,12 @@ public class BehemoonCreature extends PathfinderMob {
             moving = false;
         }
         yawRate += (Math.abs(net.minecraft.util.Mth.wrapDegrees(getYRot() - yRotO)) - yawRate) * 0.3F;
+        boolean paix = s.peace != null && !armes;
+        if (s.peace != null && armes != maintenant < guerreJusque && !isInWater()) {
+            armes = !armes;
+            play(s.peace[(armes ? 3 : 5) + (moving ? 1 : 0)], false);
+            return;
+        }
         String wanted;
         String waterMove = s.behavior.has("water_move") ? s.behavior.get("water_move").getAsString() : "";
         if (motion != null && s.has(motion)) {
@@ -1138,11 +1157,11 @@ public class BehemoonCreature extends PathfinderMob {
                 return;
             }
             boolean run = s.has(s.run) && v > (s.walkSpeed + s.runSpeed) * 0.5F * s.speedFactor
-                    && !(current.equals(s.walk) && v < (s.walkSpeed + s.runSpeed) * 0.6F * s.speedFactor);
-            wanted = run ? s.run : s.has(s.walk) ? s.walk : s.idle;
+                    && !(current.equals(paix ? s.peace[1] : s.walk) && v < (s.walkSpeed + s.runSpeed) * 0.6F * s.speedFactor);
+            wanted = paix ? s.peace[run ? 2 : 1] : run ? s.run : s.has(s.walk) ? s.walk : s.idle;
         } else {
             // v2.34.0 - a rest of its own while it fights (the royal guard: sword planted at rest, on guard in a fight)
-            wanted = getTarget() != null && s.behavior.has("combat_idle") ? s.behavior.get("combat_idle").getAsString() : s.idle;
+            wanted = paix ? s.peace[0] : getTarget() != null && s.behavior.has("combat_idle") ? s.behavior.get("combat_idle").getAsString() : s.idle;
         }
         if (!wanted.isEmpty() && (!wanted.equals(current) || !clipLoops())) {
             play(wanted, true);
