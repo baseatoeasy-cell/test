@@ -4255,7 +4255,7 @@ public final class SkyShots {
                     t.putBoolean("NoAI", true);
                     var m = net.minecraft.world.entity.EntityType.loadEntityRecursive(t, w, u -> u);
                     if (m != null) {
-                        m.moveTo(x + 5 - i * 3 + 0.5, fy + 1.6, z + 2.5, 215, 0);
+                        m.moveTo(x - 0.5 - i * 1.6, fy + 1.6, z + 2.5, 215, 0);
                         w.addFreshEntity(m);
                         log("q246 bee " + bees[i] + ": " + m.getName().getString());
                     } else {
@@ -4271,7 +4271,7 @@ public final class SkyShots {
             STEPS.add(mc2 -> shot(mc2, "scarlet_q246_plants_1"));
             say239(server, p -> look(server, new Vec3(x - 3.5, y + 0.6, z + 1.8), new Vec3(x - 3.5, y - 0.3, z + 5.5)), 20);
             STEPS.add(mc2 -> shot(mc2, "scarlet_q246_plants_2"));
-            say239(server, p -> look(server, new Vec3(x + 1.0, y + 0.8, z - 2.2), new Vec3(x + 1.0, y + 0.9, z + 2.5)), 20);
+            say239(server, p -> look(server, new Vec3(x - 2.9, y + 1.1, z - 0.9), new Vec3(x - 2.9, y + 0.9, z + 2.5)), 20);
             STEPS.add(mc2 -> shot(mc2, "scarlet_q246_bees"));
             say239(server, p -> { // how fast they answer: heliorite on its block, off its block, silver
                 var w = server.getLevel(L);
@@ -4344,17 +4344,26 @@ public final class SkyShots {
             return;
         }
         // the pages of JEI, as U shows them
-        String[] pages = {"behemothmoon:crushed_raw_lunar_silver", "behemothmoon:dust_sanguinite", "behemothmoon:deep_heliorite_ore", "mysticalagriculture:heliorite_seeds", "mysticalagriculture:valcorne_seeds", "productivebees:stone_nest", "behemothmoon:behemoon_prediction", "behemothmoon:jade_sapling", "@vesh", "=behemothmoon:lunar_silver_ingot", "=behemothmoon:heliorite", "=mysticalagriculture:heliorite_seeds", "=behemothmoon:shard_sanguinite", "=behemothmoon:plaque_trempe_3"};
+        String[] pages = {"behemothmoon:crushed_raw_lunar_silver", "behemothmoon:dust_sanguinite", "behemothmoon:deep_heliorite_ore", "mysticalagriculture:heliorite_seeds", "mysticalagriculture:valcorne_seeds", "productivebees:stone_nest", "behemothmoon:behemoon_prediction", "behemothmoon:jade_sapling", "@vesh", "=behemothmoon:lunar_silver_ingot", "=behemothmoon:heliorite", "=mysticalagriculture:heliorite_seeds", "=behemothmoon:shard_sanguinite", "=behemothmoon:plaque_trempe_3", "behemothmoon:plaque_inachevee", "#behemothmoon:heliorite", "#productivebees:stone_nest"};
         for (int i = 0; i < pages.length; i++) {
             String q = pages[i];
             final int k = i;
             STEPS.add(mc2 -> {
-                var s = q.startsWith("@") ? dev.behemothmoon.liens.Liens.gemme(q.substring(1), "epic", net.minecraft.util.RandomSource.create()) : new net.minecraft.world.item.ItemStack(item.apply(q.replace("=", "")));
+                keepScreen = true;
+                var s = q.startsWith("@") ? dev.behemothmoon.liens.Liens.gemme(q.substring(1), "epic", net.minecraft.util.RandomSource.create()) : new net.minecraft.world.item.ItemStack(item.apply(q.replace("=", "").replace("#", "")));
                 log("q246 page " + q + ": " + (q.startsWith("=") ? dev.behemothmoon.compat.BehemoonJei.showRecipes(s) : dev.behemothmoon.compat.BehemoonJei.showUses(s)) + ", information pages " + dev.behemothmoon.compat.BehemoonJei.infoPages(s));
+                if (q.startsWith("#")) { // (as far as its words)
+                    String tab = "";
+                    for (int n = 0; n < 40 && !tab.startsWith("Info"); n++) {
+                        tab = dev.behemothmoon.compat.BehemoonJei.montrerBraises(true);
+                    }
+                    log("q246 tab " + tab);
+                }
                 return 30;
             });
             STEPS.add(mc2 -> shot(mc2, "scarlet_q246_jei_" + k));
             STEPS.add(mc2 -> {
+                keepScreen = false;
                 mc2.setScreen(null);
                 return 6;
             });

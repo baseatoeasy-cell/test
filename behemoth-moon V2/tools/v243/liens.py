@@ -154,7 +154,7 @@ BEES = {
     'jade_du_val': dict(primaryColor='#3fbf8f', secondaryColor='#1d5c4a', particleColor='#8ff0c8', renderer='default_foliage', size=0.9, attributes={'productivity': 1, 'temper': 0, 'endurance': 1}, breedingItem=B + 'pollen_jade'),
     'lunar_silver': dict(primaryColor='#c9c5e6', secondaryColor='#5a5580', particleColor='#e8e4ff', size=0.8, attributes={'productivity': 1, 'temper': 1, 'endurance': 2}, breedingItem=B + 'lunar_silver_nugget', breedingItemCount=4),
     'sanguinite': dict(primaryColor='#c62f2f', secondaryColor='#3a0a10', particleColor='#ff8a5c', size=0.9, attributes={'productivity': 1, 'temper': 2, 'endurance': 2}, fireproof=True, breedingItem=B + 'sanguinite_nugget', breedingItemCount=4),
-    'heliorite': dict(primaryColor='#f1d488', secondaryColor='#8a5a18', tertiaryColor='#fffbe4', particleColor='#fff2b8', renderer='default_crystal', size=0.7, attributes={'productivity': 0, 'temper': 2, 'endurance': 3}, breedingItem=B + 'heliorite', fireproof=True),
+    'heliorite': dict(primaryColor='#f1d488', secondaryColor='#8a5a18', tertiaryColor='#d99a2b', particleColor='#fff2b8', renderer='default_crystal', size=0.7, attributes={'productivity': 0, 'temper': 2, 'endurance': 3}, breedingItem=B + 'heliorite', fireproof=True),
 }
 for b, o in BEES.items():
     put(f'data/behemothmoon/productivebees/{b}.json', {'conditions': mod('productivebees'), 'flowerTag': B + 'fleurs_du_val', **o})
