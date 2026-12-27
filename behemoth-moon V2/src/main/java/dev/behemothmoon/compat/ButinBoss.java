@@ -42,11 +42,14 @@ public final class ButinBoss {
     record Ligne(ItemStack quoi, int min, int max, double chance, String note) {
     }
 
-    public record Boss(String id, ItemStack oeuf, ItemStack pierre, List<Ligne> lignes) {
+    /** quand: at which victory, for the one who is not always as hard ("" for the others). */
+    public record Boss(String id, ItemStack oeuf, ItemStack pierre, List<Ligne> lignes, String quand) {
     }
 
     static final RecipeType<Boss> TYPE = RecipeType.create(BehemothMoon.MOD_ID, "butin_boss", Boss.class);
-    private static final String[][] TOUS = {{"thalven", "veille_de_thalven"}, {"korvath", "veille_de_korvath"}, {"ysmera", "veille_d_ysmera"}, {"chef_des_legions", "veille_du_chef"}, {"khar_zuul", ""}};
+    private static final String[][] TOUS = {{"thalven", "veille_de_thalven"}, {"korvath", "veille_de_korvath"}, {"ysmera", "veille_d_ysmera"}, {"chef_des_legions", "veille_du_chef"}};
+    /** Khar'Zuul's tables, as kharzuul/Revanche reads them. */
+    private static final String[][] ROI = {{"khar_zuul", "premiere"}, {"khar_zuul_normal", "normal"}, {"khar_zuul_difficile", "difficile"}, {"khar_zuul_cauchemar", "cauchemar"}};
     private static final int LIGNES = 6, W = 172, H = 28 + LIGNES * 20 + 12;
 
     private ButinBoss() {
@@ -129,8 +132,17 @@ public final class ButinBoss {
             }
             l.sort(java.util.Comparator.<Ligne>comparingDouble(x -> -x.chance));
             if (l.size() > (b[0].equals("thalven") ? 1 : 0)) {
-                out.add(new Boss(b[0], egg, objet(b[1]), l));
+                out.add(new Boss(b[0], egg, objet(b[1]), l, ""));
             }
+        }
+        for (String[] b : ROI) {
+            List<Ligne> l = new ArrayList<>();
+            lire("butin/" + b[0], 1, l);
+            if (b[1].equals("premiere") || b[1].equals("normal")) { // (left where he sat, not in the stone's memory of him)
+                l.add(new Ligne(objet("statue_de_khar_zuul"), 1, 1, 1, "trone"));
+            }
+            l.sort(java.util.Comparator.<Ligne>comparingDouble(x -> -x.chance));
+            out.add(new Boss("khar_zuul", objet("khar_zuul_spawn_egg"), objet("veille_de_khar_zuul"), l, b[1]));
         }
         return out;
     }
@@ -152,7 +164,7 @@ public final class ButinBoss {
         for (Boss b : l) {
             StringBuilder s = new StringBuilder();
             b.lignes.forEach(x -> s.append(ForgeRegistries.ITEMS.getKey(x.quoi.getItem()).getPath()).append(' ').append(x.min).append('-').append(x.max).append(' ').append(pourcent(x.chance)).append("; "));
-            BehemothMoon.LOGGER.info("[Behemoon] JEI spoils of {}: {}", b.id, s);
+            BehemothMoon.LOGGER.info("[Behemoon] JEI spoils of {} {}: {}", b.id, b.quand, s);
         }
     }
 
@@ -209,7 +221,10 @@ public final class ButinBoss {
         @Override
         public void draw(Boss r, IRecipeSlotsView view, GuiGraphics g, double mx, double my) {
             var font = Minecraft.getInstance().font;
-            g.drawString(font, Component.translatable((r.id.equals("khar_zuul") ? "entity.behemothmoon." : "dialogue.behemothmoon.") + r.id + (r.id.equals("khar_zuul") ? "" : ".nom")).withStyle(ChatFormatting.BOLD), 25, 8, 0xFF5A1410, false);
+            g.drawString(font, Component.translatable((r.id.equals("khar_zuul") ? "entity.behemothmoon." : "dialogue.behemothmoon.") + r.id + (r.id.equals("khar_zuul") ? "" : ".nom")).withStyle(ChatFormatting.BOLD), 25, r.quand.isEmpty() ? 8 : 3, 0xFF5A1410, false);
+            if (!r.quand.isEmpty()) {
+                g.drawString(font, Component.translatable("behemothmoon.butin_boss.quand." + r.quand), 25, 13, 0xFF7A4A20, false);
+            }
             g.fill(2, 23, W - 2, 24, 0xFFB08A60);
             for (int i = 0; i < Math.min(r.lignes.size(), LIGNES * 2); i++) {
                 Ligne l = r.lignes.get(i);
@@ -218,7 +233,7 @@ public final class ButinBoss {
                 Component n = l.note.isEmpty() ? Component.literal(l.min == l.max ? "× " + l.min : "× " + l.min + " - " + l.max) : Component.translatable("behemothmoon.butin_boss." + l.note);
                 g.drawString(font, n, x(i) + 21, y(i) + 9, 0xFF606060, false);
             }
-            g.drawString(font, Component.translatable("behemothmoon.butin_boss.joueur"), 3, H - 10, 0xFF808080, false);
+            g.drawString(font, Component.translatable(r.quand.isEmpty() ? "behemothmoon.butin_boss.joueur" : "behemothmoon.butin_boss.chacun"), 3, H - 10, 0xFF808080, false);
         }
     }
 }

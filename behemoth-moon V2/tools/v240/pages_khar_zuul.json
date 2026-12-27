@@ -1,0 +1,66 @@
+{
+ "veille_de_khar_zuul": [
+  [
+   "La pierre qui garde le trône de Khar'Zuul. À encastrer dans le sol, au milieu de son arène (créatif) : il y est assis, tourné vers celui qui l'a posée, dès qu'un joueur est à moins de 48 blocs. Laisse une quarantaine de blocs de sol plat autour.",
+   "Touche-le, ou touche son trône, pour lui parler. Si tout le monde tombe, il y retourne. Vaincu, la pierre s'éteint sept jours ; un bloc de sanguinite brûlé dessus la rallume."
+  ],
+  [
+   "The stone that keeps Khar'Zuul's throne. Set it in the ground, in the middle of his arena (creative): he sits on it, facing whoever set it, as soon as a player is within 48 blocks. Leave about 40 blocks of flat ground around it.",
+   "Touch him or his throne to speak to him. If everyone falls, he goes back to it. Once he is beaten the stone goes out for seven days; a block of sanguinite burnt on it lights it again."
+  ]
+ ],
+ "statue_de_khar_zuul": [
+  [
+   "Laissée par Khar'Zuul quand sa porte rouge se referme derrière lui, une par joueur qui l'a vaincu. Le bloc visé est au milieu de sa face avant ; la statue se dresse derrière, tournée vers toi. Casse n'importe quelle partie à la pioche pour la récupérer entière."
+  ],
+  [
+   "Left by Khar'Zuul when his red door closes behind him, one for each player who beat him. The block you point at is in the middle of its front; the statue stands behind it, turned to you. Mine any part of it with a pickaxe to take it back whole."
+  ]
+ ],
+ "boussole_du_fils": [
+  [
+   "Laissée par le Chef des Légions, une pour chaque joueur qui l'a combattu. Son aiguille se tourne vers le trône de Khar'Zuul, son père. Clic droit : une flèche et la distance au-dessus de tes cœurs ; un autre clic l'éteint."
+  ],
+  [
+   "Dropped by the Lord of the Legions, one for each player who fought him. Its needle turns to the throne of Khar'Zuul, his father. Right-click: an arrow and the distance above your hearts; right-click again to put it out."
+  ]
+ ],
+ "seal_vesh_moon": [
+  [
+   "À briser le jour : la Lune de Vesh se lève la nuit suivante. Il ne répond qu'à ceux qui ont vaincu Khar'Zuul.",
+   "Cette nuit-là : trois ancres et leurs gardes, les vagues de la Légion, le poing de Khar'Zuul, puis un bras droit. Tout doit être fini avant l'aube. Le détail est dans l'Almanach lunaire."
+  ],
+  [
+   "Break it by day: the Moon of Vesh rises the next night. It only answers those who have beaten Khar'Zuul.",
+   "That night: three anchors and their guards, the waves of the Legion, Khar'Zuul's fist, then a right arm. All of it must be done before dawn. The details are in the Lunar Almanac."
+  ]
+ ],
+ "coeur_de_vesh": [
+  [
+   "Dans le cœur tombé de la Lune de Vesh, un par nuit gagnée. Clic droit : un cœur de vie permanent, gardé après la mort, 10 au maximum."
+  ],
+  [
+   "In the fallen heart of the Moon of Vesh, one for each night won. Right click: a permanent heart, kept after death, 10 at most."
+  ]
+ ],
+ "braise_de_vesh": [
+  [
+   "Dans le cœur tombé de la Lune de Vesh, 2 à 4 par nuit gagnée, 2 de plus si le Chef des Légions est descendu.",
+   "À n'importe quelle enclume, avec une arme, une relique ou une pièce d'armure de boss : rang I (1 braise), II (2), III (3). Arme et relique : +12 % de dégâts par rang, pouvoirs compris. Pièce d'armure : -1,5 % de dégâts reçus par rang."
+  ],
+  [
+   "In the fallen heart of the Moon of Vesh, 2 to 4 for each night won, 2 more if the Lord of the Legions came down.",
+   "At any anvil, with a boss's weapon, relic or armour piece: rank I (1 ember), II (2), III (3). Weapon and relic: +12% damage per rank, powers included. Armour piece: -1.5% damage taken per rank."
+  ]
+ ],
+ "main_de_vesh": [
+  [
+   "Dans le cœur tombé de la Lune de Vesh : 4 % de chance la première nuit gagnée, 3 % de plus à chaque nuit sans elle.",
+   "Clic droit : le poing de Khar'Zuul tombe du ciel sur ce que tu vises, jusqu'à 48 blocs. Cinq fois tes dégâts, 160 au minimum. Repos : 45 secondes."
+  ],
+  [
+   "In the fallen heart of the Moon of Vesh: 4% chance the first night won, 3% more for each night without it.",
+   "Right click: Khar'Zuul's fist falls from the sky on what you aim at, up to 48 blocks away. Five times your damage, 160 at least. Rest: 45 seconds."
+  ]
+ ]
+}

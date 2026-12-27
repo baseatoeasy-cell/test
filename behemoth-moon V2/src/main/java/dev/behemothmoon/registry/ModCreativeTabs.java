@@ -69,6 +69,7 @@ public final class ModCreativeTabs {
                     output.accept(v.get());
                 }
                 output.accept(ModItems.STATUE_KHAR_ZUUL.get());
+                output.accept(ModItems.STATUE_FENWILLOW.get());
                 dev.behemothmoon.val.Meubles.objets().forEach(output::accept);
             })
             .build());

@@ -671,6 +671,7 @@ public final class Revanche extends SavedData {
         for (UUID u : qui) {
             if (w.getServer().getPlayerList().getPlayer(u) != null) {
                 DUS.add(new Du(u, d.points, d.niveaux));
+                laisser(w, w.getServer().getPlayerList().getPlayer(u), d);
                 n++;
             }
         }
@@ -680,6 +681,37 @@ public final class Revanche extends SavedData {
             o.setDeltaMovement((w.random.nextDouble() - 0.5) * 0.7, 0.25 + 0.4 * w.random.nextDouble(), (w.random.nextDouble() - 0.5) * 0.7);
             w.addFreshEntity(o);
         }
+    }
+
+    private static final String DEJA = "behemothmoon_khar_zuul_butin";
+
+    /**
+     * v2.40.0 - what he leaves to this one: a table for the first victory, then one for each difficulty (loot_tables/butin/khar_zuul*). Rare,
+     * and less so the harder he fights (Alexandre, 27/12). Given in hand: the place is closed a few seconds later.
+     */
+    public static List<net.minecraft.world.item.ItemStack> laisser(ServerLevel w, ServerPlayer p, Durete d) {
+        net.minecraft.nbt.CompoundTag all = p.getPersistentData(), keep = all.getCompound(Player.PERSISTED_NBT_TAG);
+        boolean first = d == Durete.PREMIERE && !keep.getBoolean(DEJA);
+        if (first) {
+            keep.putBoolean(DEJA, true);
+            all.put(Player.PERSISTED_NBT_TAG, keep);
+        }
+        String table = "butin/khar_zuul" + (first ? "" : "_" + (d == Durete.PREMIERE ? Durete.NORMAL : d).nom);
+        var params = new net.minecraft.world.level.storage.loot.LootParams.Builder(w)
+                .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.ORIGIN, p.position())
+                .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.THIS_ENTITY, p)
+                .create(net.minecraft.world.level.storage.loot.parameters.LootContextParamSets.CHEST);
+        List<net.minecraft.world.item.ItemStack> l = new ArrayList<>();
+        // (raw: what empties the other worlds' chests of Behemoon's things must not touch his)
+        w.getServer().getLootData().getLootTable(BehemothMoon.id(table)).getRandomItemsRaw(new net.minecraft.world.level.storage.loot.LootContext.Builder(params).create(null), l::add);
+        net.minecraft.network.chat.MutableComponent names = Component.empty();
+        for (net.minecraft.world.item.ItemStack i : l) {
+            names.append(names.getSiblings().isEmpty() ? "" : ", ").append(i.getDisplayName());
+            net.minecraftforge.items.ItemHandlerHelper.giveItemToPlayer(p, i.copy());
+        }
+        p.sendSystemMessage((l.isEmpty() ? Component.translatable("behemothmoon.kharzuul.butin.rien") : Component.translatable("behemothmoon.kharzuul.butin", names)).withStyle(x -> x.withColor(l.isEmpty() ? 0x9A8C8C : 0xFF6A5A)));
+        KharZuul.note("butin " + table + " : " + l);
+        return l;
     }
 
     /** Points of experience for one player, over five seconds. */

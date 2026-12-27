@@ -1,10 +1,9 @@
-name: Khar'Zuul (test branch)
+name: Khar'Zuul (trial)
 
 # Khar'Zuul lives on the "khar-zuul" branch only. The jar and the report of the automatic trial are published on
-# "builds-khar-zuul". main, its version and the "builds" branch are not touched.
+# "essai-khar-zuul". main, its version and the "builds" branch are not touched.
 on:
-  push:
-    branches: [khar-zuul]
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -46,19 +45,19 @@ jobs:
           grep -nE "ERROR|Exception|Caused by|at dev.behemothmoon.kharzuul" run/logs/latest.log | head -80 > /tmp/out/erreurs.txt || true
           tail -c 60000 /tmp/out/serveur.txt > /tmp/out/s && mv /tmp/out/s /tmp/out/serveur.txt
           cp /tmp/mods.toml src/main/resources/META-INF/mods.toml
-      - name: Publish on "builds-khar-zuul"
+      - name: Publish on "essai-khar-zuul"
         if: always()
         run: |
           mkdir -p /tmp/out && cd /tmp/out
           ls -l *.jar > taille.txt || true
           # GitHub refuses a file over 100 MiB: the reports must be published all the same
           find . -name "*.jar" -size +99M -exec sh -c 'split -b 60M "$1" "$1.partie-" && rm "$1"' _ {} \;
-          git init -q -b builds-khar-zuul
+          git init -q -b essai-khar-zuul
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
           git add -A
           git commit -q -m "Khar'Zuul test build of ${GITHUB_SHA}"
-          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" builds-khar-zuul
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" essai-khar-zuul
 
   vues:
     runs-on: ubuntu-24.04
@@ -121,7 +120,7 @@ jobs:
           export EXTRA_JVM=-Dbehemothmoon.skyshots.kharzuul=true
           export ALSOFT_DRIVERS=null # (a silent sound card: the sound engine runs for real)
           bash "behemoth-moon V2/tools/ci/run_game.sh" plain 1280x720 25
-      - name: Publish on "builds-khar-zuul-vues"
+      - name: Publish on "essai-khar-zuul-vues"
         if: always()
         run: |
           G="$HOME/game"
@@ -135,13 +134,13 @@ jobs:
           cp "$G"/screenshots/*.txt /tmp/out/ 2>/dev/null || true
           [ -f plain-latest.log ] && grep -E "SkyShots|CHAT|khar_zuul|Sound|ERROR|Exception|Caused|at dev.behemothmoon|WARN.*ehemo|hader" plain-latest.log | head -600 > /tmp/out/journal.txt
           cd /tmp/out
-          git init -q -b builds-khar-zuul-vues
+          git init -q -b essai-khar-zuul-vues
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
           touch LISEZMOI.txt
           git add -A
           git commit -q -m "Khar'Zuul in the game, ${GITHUB_SHA}"
-          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" builds-khar-zuul-vues
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" essai-khar-zuul-vues
 
   banc:
     runs-on: ubuntu-24.04
@@ -206,7 +205,7 @@ jobs:
           export EXTRA_JVM="-Dbehemothmoon.skyshots.film=true -Dbehemothmoon.skyshots.banc=true -Dbehemothmoon.skyshots.banc.seulement=REPOUSSE" # (nothing after "seulement=": everything, forty minutes; do it whenever an attack changes. No comma: the launcher stops on it)
           export ALSOFT_DRIVERS=null # (a silent sound card: the sound engine runs for real)
           bash "behemoth-moon V2/tools/ci/run_game.sh" plain 640x360 60
-      - name: Publish on "builds-khar-zuul-banc"
+      - name: Publish on "essai-khar-zuul-banc"
         if: always()
         run: |
           mkdir -p /tmp/out
@@ -214,13 +213,13 @@ jobs:
           [ -f plain-latest.log ] || tail -30 plain.log
           [ -f plain-latest.log ] && grep -E "SkyShots|CHAT|khar_zuul|Paliers menu|ERROR|Exception|Caused|at dev.behemothmoon|at net.minecraft" plain-latest.log | head -1500 > /tmp/out/journal.txt
           cd /tmp/out
-          git init -q -b builds-khar-zuul-banc
+          git init -q -b essai-khar-zuul-banc
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
           touch LISEZMOI.txt
           git add -A
           git commit -q -m "Khar'Zuul, every attack measured, ${GITHUB_SHA}"
-          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" builds-khar-zuul-banc
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" essai-khar-zuul-banc
 
   film:
     runs-on: ubuntu-24.04
@@ -283,7 +282,7 @@ jobs:
           export EXTRA_JVM="-Dbehemothmoon.skyshots.film=true -Dbehemothmoon.skyshots.film.vesh=true -Dbehemothmoon.skyshots.film.court=true -Dbehemothmoon.skyshots.film.reprise=true" # (vesh: the night of Vesh, court: a few moments only; without them: Khar'Zuul)
           export ALSOFT_DRIVERS=null # (a silent sound card: the sound engine runs for real)
           bash "behemoth-moon V2/tools/ci/run_game.sh" plain 1280x720 75
-      - name: Its sounds, and publish on "builds-khar-zuul-film"
+      - name: Its sounds, and publish on "essai-khar-zuul-film"
         if: always()
         run: |
           D="$HOME/game/screenshots"
@@ -296,10 +295,10 @@ jobs:
           [ -f plain-latest.log ] || tail -30 plain.log
           [ -f plain-latest.log ] && grep -E "SkyShots|CHAT|khar_zuul|Paliers menu|ERROR|Exception|Caused|at dev.behemothmoon|at net.minecraft|WARN.*ehemo|hader" plain-latest.log | head -900 > /tmp/out/journal.txt
           cd /tmp/out
-          git init -q -b builds-khar-zuul-film
+          git init -q -b essai-khar-zuul-film
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
           touch LISEZMOI.txt
           git add -A
           git commit -q -m "Khar'Zuul filmed in the game, ${GITHUB_SHA}"
-          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" builds-khar-zuul-film
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" essai-khar-zuul-film

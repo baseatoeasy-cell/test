@@ -1,0 +1,15 @@
+FENWILLOW // The Meadowlight Wanderer
+Par 6 (@Atahan3D) · https://sketchfab.com/Atahan3D
+https://sketchfab.com/3d-models/fenwillow-the-meadowlight-wanderer-e71b5a8e823547e981a5b035959be275
+
+Licence de la référence et de cette adaptation visuelle
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+
+Adaptation pour Béhémoon réalisée à partir du GLB fourni. La pose et le bâton sont conservés.
+Changements apportés à la version HD
+Mise à l’échelle, matériau minéral turquoise, veinage, conservation de la carte de normales, ajout d’un socle.
+Changements supplémentaires pour le jeu
+Réduction du nombre de triangles, nouveau dépliage UV, transfert des détails et des ombres de contact, découpe en deux volumes et export pour Forge.
+
+Conserver ce crédit en cas de redistribution. Cette adaptation ne suppose aucune approbation de l’auteur d’origine.
