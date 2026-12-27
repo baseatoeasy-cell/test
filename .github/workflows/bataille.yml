@@ -6,6 +6,10 @@ on:
   push:
     branches: [cinematiques]
 
+concurrency:
+  group: ${{ contains(github.event.head_commit.message, '[bataille]') && 'bataille' || github.run_id }}
+  cancel-in-progress: true
+
 permissions:
   contents: write
 

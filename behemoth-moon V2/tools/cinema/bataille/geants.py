@@ -68,7 +68,7 @@ def p33(S):
     S.occ=[]; y0=22.; f=front(y0)+3; z=L0(S,f,y0); zy=C([(-2,z+34),(0,z+22),(1.4,z+12),(2.6,z+HOV+.5),(3.6,z+HOV),(6,z+HOV)]); lane=lambda x,y:abs(x-f+4.2)<2. and y<5
     def b(w):
         K.eye(S,w,1.3); w.boss(lambda t:(f,y0),1,2.4,4,8.,50.,z=lambda t:float(zy(np.array([t]))[0,0])+2.8,veil=3.4); w.unit(VK,0,box(f-15,f+13,6,15,1.8,1.8,lane),180,[(-99,'fight')],way=UP); w.unit(AR,0,box(f-16,f+13,-1.5,5,1.7,1.7,lane),180,[(-99,'hold'),(-1.2,'volley'),(2.4,'shoot')],way=UP); w.unit(MA,0,box(f-14,f+12,-5,-4,2.6,2,lane),180,[(-99,'shoot')],way=UP); w.unit(LK,1,box(f-20,f+22,30,40,1.7,1.8),0,[(-99,'march',.8)],way=DOWN)
-    K.go(S,b,2.,flags=4)
+    K.go(S,b,2.,flags=0)
 def p34(S):
     """Her chains."""
     with K.quiet(S): Q.p21(S)
@@ -77,7 +77,7 @@ def p34(S):
         K.eye(S,w,1.3); w.solid+=[(f+x,y+.3,1.0) for x,y in CA]; hole=lambda x,y:any(math.hypot(x-f-a,y-c)<1.7 for a,c in CA) or abs(x-f+5)<2.2 and y<4
         w.boss(lambda t:(f,y0),1,2.6,5,9.5,50.,z=z+HOV+2.8,veil=3.4); w.unit(VK,0,box(f-15,f+13,4.5,14,1.8,1.8,hole),180,[(-99,'fight')],way=UP); w.unit(AR,0,box(f-15,f+13,-1.5,4,1.7,1.7,hole),180,[(-99,'shoot')],way=UP); w.unit(LK,1,box(f-20,f+22,27,38,1.7,1.8),0,[(-99,'march',.9)],way=DOWN)
         for i,(x,y) in enumerate(CA): w.blast(.62+.10*i+.42+2.32,f+x*.9,y+1.2,.9,2.,2.,side=1,warn=0)
-    K.go(S,b,2.5,flags=4)
+    K.go(S,b,2.5,flags=0)
 def p35(S):
     """Her ray opens the veils and the ranks. They shoot, they run, they come back."""
     with K.quiet(S,stand=True,burn=True): R.p35(S)
@@ -85,7 +85,7 @@ def p35(S):
     def b(w):
         K.eye(S,w,1.3); w.solid.append((dom[0],dom[1],4.2)); w.boss(lambda t:(f+9,y0),1,2.6,0,12.,50.,z=base+10.); w.unit(VK,0,box(f-19,f+9,5.4,20,1.8,1.8,lambda x,y:math.hypot(x-dom[0],y-dom[1])<5.),150,[(-99,'fight')],way=(.4,1.)); w.unit(AR,0,box(f-19,f+8,.4,5,1.7,1.7),160,[(-99,'shoot')],way=UP); w.unit(LK,1,box(f+12,f+20,4,24),-90,[(-99,'charge',2.4),(1.5,'fight')])
         w.fire(lambda t:[(*map(float,B_(np.array([t-.03*q]))[0]),2.1) for q in range(4)] if t0<t<t1+.1 else [],1,.6)
-    K.go(S,b,2.5,flags=4)
+    K.go(S,b,2.5,flags=0)
 def p36(S):
     """The sky burns at her word."""
     rec=[]; old=X.pillar; X.pillar=lambda S,x,y,t,*a,**k:(rec.append((t,x,y)),old(S,x,y,t,*a,**k))[1]
@@ -188,10 +188,13 @@ def p42(S):
 # ---------------------------------------------------------------------------- those who are left
 def p43(S):
     """The horn of the retreat. The bows cover those who run; the Legion is on their heels."""
-    with K.quiet(S): Q.p26(S)
+    old=Q.ruin; f=front(6); Q.ruin=lambda S,keep,*a,**k:old(S,lambda x,y:x<f+19,*a,**k)
+    try:
+        with K.quiet(S): Q.p26(S)
+    finally: Q.ruin=old
     S.occ=[]; S.beings=[b for b in S.beings if b.name!='cavalier_jade']; f=front(6); X0=f-10; z=L0(S,X0-2,0); S.cam=lambda t:np.array([X0-2.*t-2.4+.3*t,-7.0,z+3.3]); S.to=lambda t:np.array([X0-2.*t+3.4+.4*t,5.4,z+1.3])
     def b(w):
-        run=(-1.,0.); w.solid+=[(X0+q,3.4,1.8) for q in(1,4,7,10,13)]; w.unit(VK+['prismiste','soigneuse_ivoire'],0,box(X0-1,X0+13,7.,40,1.9,1.9),-90,[(-99,'flee',2.9)],way=run); w.unit(AR,0,box(X0+13.6,X0+17,6,40,1.7,1.8),90,[(-99,'shoot'),(1.0,'flee',3.2)],way=run); w.unit(VK,0,box(X0+18,X0+21.6,4,42,1.8,1.7),90,[(-99,'fight'),(2.2,'back',1.6)],way=(1.,0)); w.unit('golem_de_selenite',0,[(X0+18,9.),(X0+18,24.),(X0+18,38)],90,[(-99,'fight')],way=(1.,0)); w.unit(LK,1,box(X0+23.4,X0+38,2,44,1.8,1.7),-90,[(-99,'fight')])
+        run=(-1.,0.); [w.boss(lambda t,x=x,y=y:(X0+x-1.95*(t+.7),y+.45),2,1.25,0,3.,.1) for x,y in ((4.6,1.4),(8.4,4.6),(12.,2.2),(6.4,3.0))]; w.unit(VK+['prismiste','soigneuse_ivoire'],0,box(X0-1,X0+13,7.,40,1.9,1.9),-90,[(-99,'flee',2.9)],way=run); w.unit(AR,0,box(X0+13.6,X0+17,6,40,1.7,1.8),90,[(-99,'shoot'),(1.0,'flee',3.2)],way=run); w.unit(VK,0,box(X0+18,X0+21.6,4,42,1.8,1.7),90,[(-99,'fight'),(2.2,'back',1.6)],way=(1.,0)); w.unit('golem_de_selenite',0,[(X0+18,9.),(X0+18,24.),(X0+18,38)],90,[(-99,'fight')],way=(1.,0)); w.unit(LK,1,box(X0+23.4,X0+38,2,44,1.8,1.7),-90,[(-99,'fight')])
     K.go(S,b,2.6,flags=4)
 def p44(S):
     """The last shields."""
