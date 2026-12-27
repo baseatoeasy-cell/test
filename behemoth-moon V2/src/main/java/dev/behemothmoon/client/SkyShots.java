@@ -181,7 +181,7 @@ public final class SkyShots {
             return;
         }
         String name = mc.screen.getClass().getSimpleName();
-        if (name.contains("Loading") || name.contains("Receiving") || name.contains("Progress") || name.contains("Connect")) {
+        if (name.contains("Loading") || name.contains("Receiving") || name.contains("Progress") || name.contains("Connect") || name.equals("RondeEcran")) {
             return;
         }
         log("closing a stray screen: " + mc.screen.getClass().getName());
@@ -4074,6 +4074,7 @@ public final class SkyShots {
                     c.placeInWorld(w, (BlockPos) o[2], (BlockPos) o[2], set, w.random, 2);
                 }
             }, 200);
+            say239(server, p -> look(server, new Vec3(x + 20.5, y + 14, z + 8), new Vec3(x + 34.5, y, z + 34.5)), 300); // (within 64 blocks of the three)
             for (int r = 0; r < 2; r++) {
                 final int k = r;
                 say239(server, p -> {
