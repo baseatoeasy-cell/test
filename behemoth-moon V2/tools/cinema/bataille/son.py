@@ -151,7 +151,7 @@ for t,k,d,p in EV['ev']:
 put('creature.korvath.defi',C[18]+1.5,.6,.1,.9,.35); crowd(C[18]+.2,C[18]+3.6,.14,6)
 t=C[19]; put('creature.golem_de_selenite.step',t+.2,.6,-.4); put('creature.golem_de_selenite.step',t+.7,.7,-.3); put('creature.korvath.remontee',t+.45,.7,.2); put('creature.korvath.seisme',t+1.68,1.3,.1,.85,.35); put('varkhun.quake',t+1.72,.9,0,.8,.3); put('creature.golem_de_selenite.death',t+1.8,1.,-.2,.85,.35); put('creature.garde_prismiste.verre',t+1.78,.8,-.2,.7); F.add(t+1.74,noise(2.,800,60,.7)*np.exp(-np.arange(int(2.*SR))/SR*2.)[:,None],1.,0,.3); [put('creature.chef_des_legions.pierre',t+2.1+g.random()*1.7,.16+.16*g.random(),g.random()*1.6-.8,.7+.4*g.random()) for i in range(16)]
 # Ysmera
-t=C[20]; put('creature.ysmera.souffle',t+.1,.5,0,.8,.6); put('creature.ysmera.ascension',t+.5,.45,0,.8,.5,stop=3.4); [put('creature.garde_archer.tir',t+1.95+.045*i,.35,-.5+.12*i,.9+.2*g.random(),.4) for i in range(9)]; put('creature.ysmera.bouclier',t+2.55,.7,0,1.,.6); [put('creature.ysmera.tintement',t+2.5+.06*i,.3,-.6+.13*i,.9+.4*g.random(),.7) for i in range(9)]
+wind(C[20],C[21]+1.2,.10,240,420,.5); t=C[20]; put('creature.ysmera.souffle',t+.1,.5,0,.8,.6); put('creature.ysmera.ascension',t+.5,.45,0,.8,.5,stop=3.4); [put('creature.garde_archer.tir',t+1.95+.045*i,.35,-.5+.12*i,.9+.2*g.random(),.4) for i in range(9)]; put('creature.ysmera.bouclier',t+2.55,.7,0,1.,.6); [put('creature.ysmera.tintement',t+2.5+.06*i,.3,-.6+.13*i,.9+.4*g.random(),.7) for i in range(9)]
 t=C[21]; put('creature.ysmera.chaines',t+.45,1.1,0,1.,.35); [put('creature.ysmera.tintement',t+1.02+.1*i,.4,-.7+.28*i,.7+.1*i,.4) for i in range(6)]; [put('creature.garde_rempart.battement',t+1.05+.1*i,.4,-.7+.28*i,.8) for i in range(6)]; [put('creature.korvath.chute',t+3.36+.1*i-.05,.6,-.7+.28*i,1.1) for i in range(5)]; put('creature.ysmera.lame',t+2.9,.6,0,.8); fire(t,C[23],.22)
 t=C[22]; put('creature.ysmera.eclipse',t-.3,.7,.2,1.,.4,stop=3.4); put('creature.ysmera.rayon',t+.55,.7,.1,1.,.3); [put('varkhun.burst',t+.70+.135*i,.45+.02*i,g.random()*1.4-.7,.9+.3*g.random(),.25,stop=1.4) for i in range(17)]; [put('syrkha.burst',t+.71+.135*i,.4,g.random()*1.4-.7,1.2,.2,stop=.9) for i in range(17)]; crowd(t,t+3.2,.22,14); fire(t+.8,t+3.5,.6)
 # the Chief
@@ -166,6 +166,9 @@ def env_(p): return np.interp(np.arange(int(END*SR))/SR,[a for a,_ in p],[b for 
 fld=bus(F,1.8,5200,.4); N=int(END*SR)
 S=lambda t,b,a,h=.45:[(t-.12,b),(t-.10,.18),(t-.02,.18),(t,1.4),(t+h,1.2),(t+h+.9,a)]      # a hole just before the blow
 duck=env_([(0,.9),(11.,.9)]+S(17.04,.95,.8)+[(33.8,.74),(35.,.7),(41.2,.7),(41.5,.92),(48.4,.9),(48.6,.7)]+S(C[15]+1.75,.75,.72)+[(C[17],.85)]+S(C[19]+1.74,.85,.8)+[(C[20],1.),(C[21],.9),(C[23]-.1,.9),(C[23]+.1,1.05)]+S(C[24]+2.02,.95,.95)+[(C[26],1.1),(END,1.15)])
-y=mus[:N]*duck*.36+fld[:N]*env_([(0,.9),(11.8,.8),(17,.7),(C[26],.62),(C[28]+2.4,.55),(C[28]+3.,.85),(END,.7)])*.62; pk=np.percentile(np.abs(y),99.93); print('pic',pk); y=np.tanh(y/pk*1.12)*.9; y*=env_([(0,0),(.6,1),(END-2.6,1),(END-.1,0),(END,0)])
+y=mus[:N]*duck*.36+fld[:N]*env_([(0,.9),(11.8,.8),(17,.7),(C[26],.62),(C[28]+2.4,.55),(C[28]+3.,.85),(END,.7)])*.62; 
+def tilt(x):          # less mud, more edge
+    X=np.fft.rfft(x,axis=0); f=np.fft.rfftfreq(len(x),1/SR)+1e-3; g=10**((-4.5/(1+(f/110)**2)+3.2/(1+(2600/f)**2)-1.5*np.exp(-(np.log2(f/280)/.7)**2))/20); return np.fft.irfft(X*g[:,None],len(x),axis=0)
+y=tilt(y); pk=np.percentile(np.abs(y),99.93); print('pic',pk); y=np.tanh(y/pk*1.12)*.9; y*=env_([(0,0),(.6,1),(END-2.6,1),(END-.1,0),(END,0)])
 import wave; w=wave.open(sys.argv[4],'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(y,-1,1)*32767).astype('<i2').tobytes()); w.close(); print('absents',MISS); print('ok',len(y)/SR)
 for i in range(0,int(END),4): q=y[i*SR:(i+4)*SR]; print(i,round(20*np.log10(np.sqrt((q**2).mean())+1e-6),1),end=' | ')
