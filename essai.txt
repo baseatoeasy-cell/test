@@ -1,0 +1,521 @@
+KHAR'ZUUL, essai automatique sur un vrai serveur Minecraft 1.20.1 / Forge
+duree 538 s, meme attaque deux fois de suite : 0, plus longue attente entre deux attaques (scenes comprises) : 57.5 s
+    1  abandon
+    1  adieu, sol derriere lui 15/15
+    2  aile 1 182/182 pv
+    2  aile 2 182/182 pv
+    1  aile 3 182/182 pv
+    1  aile 4 182/182 pv
+   52  aile FLIGHT
+    3  aile FLIGHT (sortie)
+    3  aile HOVER
+   33  aile HOVER + souffle
+    9  aile SWOOP
+    2  ailes abattues, coeur ouvert
+    1  ailes lachees 2
+    1  ailes lachees 4
+    2  attaque AILES
+    1  attaque ANEANTISSEMENT
+    2  attaque BOND
+    8  attaque BOULES
+    4  attaque CLAQUE
+    1  attaque DEDOUBLEMENT
+    6  attaque ECLAIRS
+    1  attaque ESTOC
+    1  attaque FAILLE
+    3  attaque FOUDRE
+    2  attaque LAME
+    3  attaque MARTEAU
+    4  attaque METEORITES
+    1  attaque OMBRES
+    1  attaque ONDE
+    1  attaque PIQUE
+    3  attaque POING
+    8  attaque RAFALE
+    1  attaque RELEVE
+    4  attaque REPOUSSE
+    2  attaque RUEE
+    1  attaque SAUT
+    1  attaque TAILLE
+    5  attaque TRAITS
+    2  attaque VEINES
+    1  audience fer
+    2  audience mort_1
+    2  coeur ouvert 1
+    1  coeur ouvert 2
+    1  coeur ouvert 3
+    2  combat
+    8  coup arrete
+    1  dit ailes
+    1  dit ailes_tombees
+    1  dit aneantissement
+    1  dit brulez
+    1  dit deuil
+    1  dit dieu
+    1  dit fils
+    1  dit frere
+    1  dit fuite
+    1  dit marteau
+    1  dit onde_rompue
+    1  dit phase_2
+    1  dit phase_3
+    1  dit phase_5
+    1  dit phase_6
+    1  dit vol
+    1  dit vol_fini
+    1  experience premiere : 240000 points a 0 joueurs
+    1  fin de la premiere vie
+    1  il est parti
+    3  il s'envole
+    1  il se leve
+    3  il se pose, coeur ouvert
+    3  marteau : EssaiA 20.0 -> 20.0 sur 20.0
+    3  marteau : EssaiB 20.0 -> 20.0 sur 20.0
+    1  mort
+    1  morts releves 8
+    1  musique 0
+    2  musique 1
+    1  musique 2
+    1  musique 3
+    1  musique 4
+    1  musique 5
+    1  musique 6
+    1  musique 7
+    1  musique 8
+    1  ombres 2
+    1  ombres vaincues
+    1  parole debout
+    1  parole fer
+    2  parole fuir
+    1  parole menace_1
+    1  parole menace_2
+    1  parole monde_1
+    1  parole monde_2
+    2  parole mort_1
+    1  parole offre_1
+    1  parole offre_2
+    2  parole ordre
+    1  parole ouvre
+    1  parole r_pourquoi
+    2  parole r_reste
+    1  parole r_tombe
+    1  petits monstres 6
+    1  petits monstres 7
+    1  reponse combat
+    2  reponse fuir
+    1  reponse pourquoi
+    2  reponse reste
+    1  reponse tombe
+    3  scene atterrit
+    1  scene chute
+    3  scene envol
+    2  scene eveil_1
+    2  scene eveil_2
+    2  scene flechit
+    1  scene lien_rompu
+    1  scene onde_interrompue
+    2  scene poing_coince
+    1  scene renaissance
+    1  scene renaissance_fin
+    1  statues laissees : 1
+    2  touche ANEANTISSEMENT
+   21  touche BOULES
+    5  touche CLAQUE
+    2  touche DEDOUBLEMENT
+   22  touche ECLAIRS
+   80  touche ENVOL
+    1  touche ESTOC
+    1  touche FAILLE
+   23  touche FOUDRE
+    3  touche LAME
+    2  touche MARTEAU 66%
+    2  touche MARTEAU 77%
+    2  touche MARTEAU 88%
+   25  touche METEORITES
+    9  touche OMBRES
+    2  touche ONDE
+    2  touche PIQUE
+    1  touche POING
+   46  touche RAFALE
+    3  touche REPOUSSE
+    8  touche RUEE
+    3  touche SAUT
+   13  touche TRAITS
+    2  touche VEINES
+    1  vie 1 phase 2
+    1  vie 1 phase 3
+    1  vie 2 phase 2
+    1  vie 2 phase 3
+    2  vol anneaux
+    2  vol balaie
+    1  vol colonnes
+    2  vol foudre
+    3  vol lances
+    3  vol pluie
+----
+  -5.00  memoire de la pierre : bati 157940 blocs en 1415 ms (77 ticks) ; remis en place 144 blocs en 66 ms ; fermee : oui ; chemin : oui, 5135 cases
+   0.00  apparu : vie 1 phase 1 pv 1000/1000 libre, boite 3.4 x 8.0
+   0.05    trone : DORT   en (0.5 201.0 0.5) clip khar_zuul.trone_dort
+   1.50  assis : true, marches solides : true, dossier : true, regard 0.0
+   1.50  audience fer   [vie 1 phase 1 pv 1000/1000 libre]
+   1.50  frappe assis : vie 1000.0
+   1.55    trone : EVEIL   en (0.5 201.0 0.5) clip khar_zuul.trone_eveil
+   4.90  parole fer   [vie 1 phase 1 pv 1000/1000 libre]
+   4.95    trone : PARLE fer   en (0.5 201.0 0.5) clip khar_zuul.trone_parle
+   7.00  parole ouvre   [vie 1 phase 1 pv 1000/1000 libre]
+   7.05    trone : PARLE ouvre   en (0.5 201.0 0.5) clip khar_zuul.trone_parle
+  10.50  reponse tombe   [vie 1 phase 1 pv 1000/1000 libre]
+  10.50  parole r_tombe   [vie 1 phase 1 pv 1000/1000 libre]
+  10.55    trone : PARLE r_tombe   en (0.5 201.0 0.5) clip khar_zuul.trone_parle
+  14.00  parole monde_1   [vie 1 phase 1 pv 1000/1000 libre]
+  14.05    trone : PARLE monde_1   en (0.5 201.0 0.5) clip khar_zuul.trone_geste
+  17.50  parole monde_2   [vie 1 phase 1 pv 1000/1000 libre]
+  17.55    trone : PARLE monde_2   en (0.5 201.0 0.5) clip khar_zuul.trone_parle
+  21.00  reponse pourquoi   [vie 1 phase 1 pv 1000/1000 libre]
+  21.00  parole r_pourquoi   [vie 1 phase 1 pv 1000/1000 libre]
+  21.05    trone : PARLE r_pourquoi   en (0.5 201.0 0.5) clip khar_zuul.trone_parle
+  24.50  parole offre_1   [vie 1 phase 1 pv 1000/1000 libre]
+  24.55    trone : PARLE offre_1   en (0.5 201.0 0.5) clip khar_zuul.trone_parle
+  28.00  parole offre_2   [vie 1 phase 1 pv 1000/1000 libre]
+  28.05    trone : PARLE offre_2   en (0.5 201.0 0.5) clip khar_zuul.trone_parle
+  31.50  parole menace_1   [vie 1 phase 1 pv 1000/1000 libre]
+  31.55    trone : PARLE menace_1   en (0.5 201.0 0.5) clip khar_zuul.trone_menace
+  35.00  parole menace_2   [vie 1 phase 1 pv 1000/1000 libre]
+  35.05    trone : PARLE menace_2   en (0.5 201.0 0.5) clip khar_zuul.trone_menace_tient
+  38.50  reponse combat   [vie 1 phase 1 pv 1000/1000 libre]
+  38.50  parole debout   [vie 1 phase 1 pv 1000/1000 libre]
+  38.55    trone : PARLE debout   en (0.5 201.0 0.5) clip khar_zuul.trone_menace_tient
+  42.00  il se leve   [vie 1 phase 1 pv 1000/1000 libre]
+  42.05    trone : LEVE   en (0.5 201.0 0.5) clip khar_zuul.trone_leve
+  54.25  le trone tombe, il est debout : vie 1 phase 1 pv 1000/1000 libre en 0.42 201.00 6.85
+  54.90  combat   [vie 1 phase 1 pv 1000/1000 libre]
+  54.90  musique 1   [vie 1 phase 1 pv 1000/1000 libre]
+  57.50  attaque RAFALE   a 11.4 blocs, archer   [vie 1 phase 1 pv 971/1000 RAFALE]
+  60.00            etat vie 1 phase 1 pv 952/1000 RAFALE  en (4.8 201.0 15.6)  clip khar_zuul.rafale  mspt 1.3
+  62.95  attaque BOULES   a 24.1 blocs, archer   [vie 1 phase 1 pv 924/1000 BOULES]
+  66.05  attaque TRAITS   a 24.0 blocs, archer   [vie 1 phase 1 pv 890/1000 TRAITS]
+  69.45  dit fuite   [vie 1 phase 1 pv 862/1000 libre]
+  70.00            etat vie 1 phase 1 pv 857/1000 libre  en (7.9 201.0 21.7)  clip khar_zuul.marche  mspt 0.8
+  70.15  attaque RAFALE   a 24.1 blocs, archer   [vie 1 phase 1 pv 852/1000 RAFALE]
+  75.60  attaque RUEE   a 18.4 blocs, buveur   [vie 1 phase 1 pv 800/1000 RUEE]
+  79.90  attaque TAILLE   a 5.9 blocs, buveur   [vie 1 phase 1 pv 761/1000 TAILLE]
+  80.00  coup arrete   [vie 1 phase 1 pv 761/1000 TAILLE]
+  80.00            etat vie 1 phase 1 pv 761/1000 TAILLE  en (16.7 201.0 39.5)  clip khar_zuul.taille_souveraine  mspt 0.7
+  80.00  attaque REPOUSSE   a 6.5 blocs, buveur   [vie 1 phase 1 pv 761/1000 REPOUSSE]
+  80.50  coup arrete   [vie 1 phase 1 pv 761/1000 REPOUSSE]
+  82.55  attaque BOULES   a 10.2 blocs, buveur   [vie 1 phase 1 pv 742/1000 BOULES]
+  85.60  attaque TRAITS   a 10.0 blocs, buveur   [vie 1 phase 1 pv 714/1000 TRAITS]
+  87.00  vie 1 phase 2   [vie 1 phase 2 pv 700/1000 libre]
+  87.00  dit phase_2   [vie 1 phase 2 pv 700/1000 libre]
+  87.00  scene eveil_1   [vie 1 phase 2 pv 700/1000 eveil_1]
+  87.00  musique 2   [vie 1 phase 2 pv 700/1000 eveil_1]
+  90.00            etat vie 1 phase 2 pv 700/1000 eveil_1  en (13.5 201.0 40.8)  clip khar_zuul.eveil_1  mspt 0.5
+  92.90  attaque RELEVE   a 10.2 blocs, buveur   [vie 1 phase 2 pv 700/1000 RELEVE]
+  94.15  morts releves 8   [vie 1 phase 2 pv 689/1000 RELEVE]
+  96.00  attaque RAFALE   a 10.3 blocs, buveur   [vie 1 phase 2 pv 695/1000 RAFALE]
+ 100.00            etat vie 1 phase 2 pv 700/1000 libre  en (12.8 201.0 41.3)  clip khar_zuul.garde  mspt 1.2
+ 100.60  attaque BOND   a 7.6 blocs, bouclier   [vie 1 phase 2 pv 693/1000 BOND]
+ 102.15  attaque ECLAIRS   a 9.5 blocs, bouclier   [vie 1 phase 2 pv 695/1000 ECLAIRS]
+ 104.50  coup arrete   [vie 1 phase 2 pv 691/1000 libre]
+ 104.50  attaque REPOUSSE   a 5.5 blocs, bouclier   [vie 1 phase 2 pv 691/1000 REPOUSSE]
+ 105.00  coup arrete   [vie 1 phase 2 pv 695/1000 REPOUSSE]
+ 106.35  attaque BOULES   a 5.1 blocs, bouclier   [vie 1 phase 2 pv 691/1000 BOULES]
+ 109.70  attaque BOND   a 5.2 blocs, bouclier   [vie 1 phase 2 pv 673/1000 BOND]
+ 110.00            etat vie 1 phase 2 pv 674/1000 BOND  en (22.2 201.0 44.6)  clip khar_zuul.bond  mspt 1.4
+ 111.15  scene lien_rompu   [vie 1 phase 2 pv 663/1000 lien_rompu]
+ 111.15  coeur ouvert 2 3.6 s   [vie 1 phase 2 pv 663/1000 lien_rompu]
+ 115.50  coup arrete   [vie 1 phase 2 pv 605/1000 libre]
+ 115.50  attaque REPOUSSE   a 5.4 blocs, bouclier   [vie 1 phase 2 pv 605/1000 REPOUSSE]
+ 116.00  coup arrete   [vie 1 phase 2 pv 605/1000 REPOUSSE]
+ 118.10  attaque POING   a 3.6 blocs, bouclier   [vie 1 phase 2 pv 590/1000 POING]
+ 120.00            etat vie 1 phase 2 pv 579/1000 POING  en (11.7 201.0 41.1)  clip khar_zuul.poing_de_faille  mspt 0.6
+ 120.60  attaque ESTOC   a 3.8 blocs, bouclier   [vie 1 phase 2 pv 572/1000 ESTOC]
+ 123.50  coup arrete   [vie 1 phase 2 pv 553/1000 libre]
+ 123.50  attaque REPOUSSE   a 4.0 blocs, bouclier   [vie 1 phase 2 pv 553/1000 REPOUSSE]
+ 124.00  coup arrete   [vie 1 phase 2 pv 553/1000 REPOUSSE]
+ 125.95  attaque RUEE   a 5.8 blocs, fuyard   [vie 1 phase 2 pv 542/1000 RUEE]
+ 129.65  attaque BOULES   a 6.0 blocs, fuyard   [vie 1 phase 2 pv 513/1000 BOULES]
+ 130.00            etat vie 1 phase 2 pv 513/1000 BOULES  en (12.2 201.0 52.9)  clip khar_zuul.boules  mspt 1.1
+ 133.00  attaque RAFALE   a 9.1 blocs, fuyard   [vie 1 phase 2 pv 487/1000 RAFALE]
+ 137.45  attaque ECLAIRS   a 23.6 blocs, fuyard   [vie 1 phase 2 pv 457/1000 ECLAIRS]
+ 140.00            etat vie 1 phase 2 pv 439/1000 libre  en (20.5 201.0 51.1)  clip khar_zuul.marche  mspt 1.2
+ 140.35  attaque BOULES   a 32.6 blocs, fuyard   [vie 1 phase 2 pv 435/1000 BOULES]
+ 142.95  attaque TRAITS   a 44.2 blocs, fuyard   [vie 1 phase 2 pv 417/1000 TRAITS]
+ 146.55  attaque RAFALE   a 46.5 blocs, fuyard   [vie 1 phase 2 pv 387/1000 RAFALE]
+ 150.00            etat vie 1 phase 2 pv 365/1000 RAFALE  en (25.2 201.0 47.1)  clip khar_zuul.rafale  mspt 1.1
+ 151.10  attaque BOULES   a 38.5 blocs, cache   [vie 1 phase 2 pv 354/1000 BOULES]
+ 152.00  vie 1 phase 3   [vie 1 phase 3 pv 350/1000 libre]
+ 152.00  dit phase_3   [vie 1 phase 3 pv 350/1000 libre]
+ 152.00  scene eveil_2   [vie 1 phase 3 pv 350/1000 eveil_2]
+ 152.00  musique 3   [vie 1 phase 3 pv 350/1000 eveil_2]
+ 159.80  attaque OMBRES   a 24.5 blocs, cache   [vie 1 phase 3 pv 347/1000 OMBRES]
+ 160.00            etat vie 1 phase 3 pv 347/1000 OMBRES  en (27.0 201.0 43.1)  clip khar_zuul.ombres  mspt 1.2
+ 160.80  ombres 2   [vie 1 phase 3 pv 342/1000 OMBRES]
+ 163.35  attaque ECLAIRS   a 24.5 blocs, cache   [vie 1 phase 3 pv 329/1000 ECLAIRS]
+ 165.30  attaque VEINES   a 24.5 blocs, cache   [vie 1 phase 3 pv 318/1000 VEINES]
+ 168.40  attaque TRAITS   a 24.5 blocs, cache   [vie 1 phase 3 pv 302/1000 TRAITS]
+ 170.00            etat vie 1 phase 3 pv 294/1000 TRAITS  en (27.0 201.0 43.1)  clip khar_zuul.trois_traits  mspt 1.2
+ 171.35  attaque RAFALE   a 23.9 blocs, cache   [vie 1 phase 3 pv 286/1000 RAFALE]
+ 174.75  attaque ECLAIRS   a 23.4 blocs, cache   [vie 1 phase 3 pv 267/1000 ECLAIRS]
+ 177.00  attaque BOULES   a 23.4 blocs, immobile   [vie 1 phase 3 pv 254/1000 BOULES]
+ 179.60  attaque TRAITS   a 23.4 blocs, immobile   [vie 1 phase 3 pv 241/1000 TRAITS]
+ 180.00            etat vie 1 phase 3 pv 241/1000 TRAITS  en (26.7 201.0 42.1)  clip khar_zuul.trois_traits  mspt 1.1
+ 182.00  ombres vaincues   [vie 1 phase 3 pv 227/1000 TRAITS]
+ 182.50  attaque ONDE   a 20.5 blocs, immobile   [vie 1 phase 3 pv 225/1000 ONDE]
+ 183.50  scene onde_interrompue   [vie 1 phase 3 pv 167/1000 onde_interrompue]
+ 183.50  dit onde_rompue   [vie 1 phase 3 pv 167/1000 onde_interrompue]
+ 183.50  coeur ouvert 3 4.0 s   [vie 1 phase 3 pv 167/1000 onde_interrompue]
+ 188.85  attaque RAFALE   a 19.5 blocs, immobile   [vie 1 phase 3 pv 100/1000 RAFALE]
+ 190.00            etat vie 1 phase 3 pv 94/1000 RAFALE  en (25.1 201.0 38.5)  clip khar_zuul.rafale  mspt 1.1
+ 192.65  attaque ECLAIRS   a 17.4 blocs, immobile   [vie 1 phase 3 pv 78/1000 ECLAIRS]
+ 195.15  attaque VEINES   a 15.3 blocs, immobile   [vie 1 phase 3 pv 65/1000 VEINES]
+ 197.95  attaque BOULES   a 14.9 blocs, immobile   [vie 1 phase 3 pv 52/1000 BOULES]
+ 200.00            etat vie 1 phase 3 pv 41/1000 BOULES  en (23.1 201.0 34.4)  clip khar_zuul.boules  mspt 1.0
+ 201.05  attaque RAFALE   a 7.3 blocs, melee   [vie 1 phase 3 pv 33/1000 RAFALE]
+ 204.45  attaque POING   a 4.6 blocs, melee   [vie 1 phase 3 pv 17/1000 POING]
+ 205.10  scene poing_coince   [vie 1 phase 3 pv 12/1000 poing_coince]
+ 205.10  coeur ouvert 1 2.7 s   [vie 1 phase 3 pv 12/1000 poing_coince]
+ 209.70  scene chute   [vie 1 phase 3 pv 1/1000 chute]
+ 209.70  fin de la premiere vie   [vie 1 phase 3 pv 1/1000 chute]
+ 209.70  musique 8   [vie 1 phase 3 pv 1/1000 chute]
+ 210.00            etat vie 1 phase 3 pv 1/1000 chute  en (23.2 201.0 32.9)  clip khar_zuul.chute  mspt 0.9
+ 219.15  dit frere   [vie 1 phase 3 pv 1/1000 chute]
+ 220.00            etat vie 1 phase 3 pv 1/1000 chute  en (23.2 201.0 32.9)  clip khar_zuul.chute  mspt 0.9
+ 221.00  scene renaissance   [vie 1 phase 3 pv 1/1000 renaissance]
+ 228.15  scene renaissance_fin   [vie 2 phase 1 pv 1/1000 renaissance_fin]
+ 228.15  musique 4   [vie 2 phase 1 pv 1/1000 renaissance_fin]
+ 228.20  un deuxieme joueur entre
+ 230.00            etat vie 2 phase 1 pv 384/1000 renaissance_fin  en (23.2 201.0 32.9)  clip khar_zuul.renaissance_fin  mspt 1.0
+ 230.35  dit dieu   [vie 2 phase 1 pv 469/1000 renaissance_fin]
+ 234.45  dit fils   [vie 2 phase 1 pv 1000/1000 libre]
+ 235.65  attaque CLAQUE   a 6.4 blocs, tourneur   [vie 2 phase 1 pv 986/1000 CLAQUE]
+ 238.80  attaque METEORITES   a 6.8 blocs, tourneur   [vie 2 phase 1 pv 957/1000 METEORITES]
+ 240.00            etat vie 2 phase 1 pv 948/1000 METEORITES  en (23.2 201.0 32.9)  clip khar_zuul.meteorites  mspt 1.0
+ 242.50  attaque PIQUE   a 6.9 blocs, tourneur   [vie 2 phase 1 pv 919/1000 PIQUE]
+ 249.25  attaque MARTEAU   a 7.0 blocs, tourneur   [vie 2 phase 1 pv 845/1000 MARTEAU]
+ 250.00            etat vie 2 phase 1 pv 840/1000 MARTEAU  en (20.4 201.0 33.8)  clip khar_zuul.marteau  mspt 1.0
+ 251.00  dit marteau   [vie 2 phase 1 pv 826/1000 MARTEAU]
+ 253.85  marteau : EssaiA 20.0 -> 20.0 sur 20.0   [vie 2 phase 1 pv 802/1000 MARTEAU]
+ 254.35  marteau : EssaiB 20.0 -> 20.0 sur 20.0   [vie 2 phase 1 pv 794/1000 MARTEAU]
+ 258.65  scene envol   [vie 2 phase 1 pv 739/1000 envol]
+ 258.65  dit vol   [vie 2 phase 1 pv 739/1000 envol]
+ 258.65  il s'envole   [vie 2 phase 1 pv 739/1000 envol]
+ 260.00            etat vie 2 phase 1 pv 739/1000 envol  en (21.0 201.0 38.2)  clip khar_zuul.envol  mspt 1.0
+ 260.70  petits monstres 6   [vie 2 phase 1 pv 739/1000 vol]
+ 261.75  vol lances   [vie 2 phase 1 pv 739/1000 vol]
+ 266.25  vol pluie   [vie 2 phase 1 pv 739/1000 vol]
+ 269.10  vol colonnes   [vie 2 phase 1 pv 739/1000 vol]
+ 270.00            etat vie 2 phase 1 pv 739/1000 vol  en (8.9 215.7 28.8)  clip khar_zuul.vol_leve  mspt 4.4
+ 271.95  vol foudre   [vie 2 phase 1 pv 739/1000 vol]
+ 275.05  scene atterrit   [vie 2 phase 1 pv 739/1000 atterrit]
+ 275.50  il se pose, coeur ouvert 5 s   [vie 2 phase 1 pv 739/1000 atterrit]
+ 277.15  attaque SAUT   a 9.8 blocs, buveur   [vie 2 phase 1 pv 716/1000 SAUT]
+ 279.00  vie 2 phase 2   [vie 2 phase 2 pv 700/1000 libre]
+ 279.00  dit phase_5   [vie 2 phase 2 pv 700/1000 libre]
+ 279.00  scene eveil_1   [vie 2 phase 2 pv 700/1000 eveil_1]
+ 279.00  musique 5   [vie 2 phase 2 pv 700/1000 eveil_1]
+ 280.00            etat vie 2 phase 2 pv 700/1000 eveil_1  en (11.3 201.0 53.4)  clip khar_zuul.eveil_1  mspt 1.0
+ 285.65  attaque AILES   a 9.6 blocs, buveur   [vie 2 phase 2 pv 696/1000 AILES]
+ 285.65  dit ailes   [vie 2 phase 2 pv 696/1000 AILES]
+ 287.75  aile 1 182/182 pv   [vie 2 phase 2 pv 682/1000 AILES]
+ 288.00            aile en (16.1 29.4 50.9) a 29.6 blocs de sa proie, 182/182 pv, FLIGHT (sortie), age 4
+ 288.25  aile 2 182/182 pv   [vie 2 phase 2 pv 678/1000 AILES]
+ 289.70  dit brulez   [vie 2 phase 2 pv 667/1000 AILES]
+ 289.70  ailes lachees 2   [vie 2 phase 2 pv 667/1000 AILES]
+ 290.00            aile en (18.6 20.0 37.9) a 25.0 blocs de sa proie, 182/182 pv, FLIGHT, age 44
+ 290.00            aile en (25.5 25.0 67.8) a 28.1 blocs de sa proie, 182/182 pv, FLIGHT, age 34
+ 290.00            etat vie 2 phase 2 pv 667/1000 AILES  en (14.0 201.0 53.7)  clip khar_zuul.appel  mspt 11.6
+ 292.00            aile en (27.1 11.1 34.9) a 20.1 blocs de sa proie, 182/182 pv, FLIGHT, age 74
+ 292.00            aile en (18.8 11.4 62.5) a 16.9 blocs de sa proie, 182/182 pv, HOVER + souffle, age 84
+ 292.00  attaque LAME   a 9.8 blocs, buveur   [vie 2 phase 2 pv 648/1000 LAME]
+ 294.00            aile en (27.4 11.2 34.8) a 15.2 blocs de sa proie, 182/182 pv, HOVER + souffle, age 114
+ 294.00            aile en (21.4 10.9 61.8) a 19.2 blocs de sa proie, 182/182 pv, FLIGHT, age 124
+ 296.00            aile en (6.3 7.9 46.4) a 18.9 blocs de sa proie, 182/182 pv, FLIGHT, age 154
+ 296.00            aile en (29.9 10.6 60.5) a 18.8 blocs de sa proie, 182/182 pv, HOVER + souffle, age 164
+ 297.45  attaque METEORITES   a 9.5 blocs, buveur   [vie 2 phase 2 pv 599/1000 METEORITES]
+ 298.00            aile en (6.4 8.0 47.1) a 21.8 blocs de sa proie, 182/182 pv, HOVER + souffle, age 194
+ 298.00            aile en (27.9 10.5 59.0) a 18.7 blocs de sa proie, 182/182 pv, FLIGHT, age 204
+ 300.00            aile en (15.1 10.3 35.4) a 18.9 blocs de sa proie, 182/182 pv, FLIGHT, age 234
+ 300.00            aile en (29.0 8.1 60.8) a 18.1 blocs de sa proie, 182/182 pv, HOVER + souffle, age 244
+ 300.00            etat vie 2 phase 2 pv 581/1000 libre  en (21.1 201.0 49.5)  clip khar_zuul.marche  mspt 1.4
+ 300.45  attaque CLAQUE   a 5.5 blocs, bouclier   [vie 2 phase 2 pv 577/1000 CLAQUE]
+ 302.00            aile en (15.4 10.1 35.3) a 20.0 blocs de sa proie, 182/182 pv, HOVER + souffle, age 274
+ 302.00            aile en (28.7 7.7 57.5) a 11.7 blocs de sa proie, 182/182 pv, SWOOP, age 284
+ 303.05  attaque FAILLE   a 5.5 blocs, bouclier   [vie 2 phase 2 pv 555/1000 FAILLE]
+ 304.00            aile en (26.1 14.9 30.7) a 25.9 blocs de sa proie, 182/182 pv, SWOOP, age 324
+ 304.00            aile en (40.1 14.3 39.8) a 23.0 blocs de sa proie, 182/182 pv, FLIGHT, age 314
+ 305.90  attaque FOUDRE   a 4.6 blocs, bouclier   [vie 2 phase 2 pv 537/1000 FOUDRE]
+ 306.00            aile en (17.5 12.4 57.3) a 15.3 blocs de sa proie, 182/182 pv, FLIGHT, age 364
+ 306.00            aile en (40.6 13.8 40.5) a 22.5 blocs de sa proie, 182/182 pv, HOVER + souffle, age 354
+ 308.00            aile en (14.8 8.7 42.3) a 15.3 blocs de sa proie, 182/182 pv, FLIGHT, age 394
+ 309.60  attaque CLAQUE   a 4.8 blocs, bouclier   [vie 2 phase 2 pv 507/1000 CLAQUE]
+ 310.00            etat vie 2 phase 2 pv 507/1000 CLAQUE  en (23.7 201.0 48.7)  clip khar_zuul.claque  mspt 1.1
+ 312.15  attaque MARTEAU   a 5.0 blocs, bouclier   [vie 2 phase 2 pv 489/1000 MARTEAU]
+ 316.85  marteau : EssaiB 20.0 -> 20.0 sur 20.0   [vie 2 phase 2 pv 456/1000 MARTEAU]
+ 316.95  marteau : EssaiA 20.0 -> 20.0 sur 20.0   [vie 2 phase 2 pv 456/1000 MARTEAU]
+ 320.00            etat vie 2 phase 2 pv 413/1000 MARTEAU  en (23.7 201.0 48.7)  clip khar_zuul.marteau  mspt 1.2
+ 321.20  scene envol   [vie 2 phase 2 pv 402/1000 envol]
+ 321.20  il s'envole   [vie 2 phase 2 pv 402/1000 envol]
+ 323.25  petits monstres 7   [vie 2 phase 2 pv 402/1000 vol]
+ 324.30  vol pluie   [vie 2 phase 2 pv 402/1000 vol]
+ 326.95  vol balaie   [vie 2 phase 2 pv 402/1000 vol]
+ 330.00            etat vie 2 phase 2 pv 402/1000 vol  en (10.1 216.4 46.8)  clip khar_zuul.vol  mspt 1.5
+ 330.45  vol anneaux   [vie 2 phase 2 pv 402/1000 vol]
+ 333.05  vol lances   [vie 2 phase 2 pv 402/1000 vol]
+ 338.65  scene atterrit   [vie 2 phase 2 pv 402/1000 atterrit]
+ 339.10  dit vol_fini   [vie 2 phase 2 pv 402/1000 atterrit]
+ 339.10  il se pose, coeur ouvert 5 s   [vie 2 phase 2 pv 402/1000 atterrit]
+ 340.00            etat vie 2 phase 2 pv 394/1000 atterrit  en (53.0 201.0 12.8)  clip khar_zuul.atterrit  mspt 0.9
+ 340.65  scene flechit   [vie 2 phase 2 pv 379/1000 flechit]
+ 340.65  dit ailes_tombees   [vie 2 phase 2 pv 379/1000 flechit]
+ 340.65  ailes abattues, coeur ouvert 4 s   [vie 2 phase 2 pv 379/1000 flechit]
+ 345.45  vie 2 phase 3   [vie 2 phase 3 pv 350/1000 libre]
+ 345.45  dit phase_6   [vie 2 phase 3 pv 350/1000 libre]
+ 345.45  scene eveil_2   [vie 2 phase 3 pv 350/1000 eveil_2]
+ 345.45  musique 6   [vie 2 phase 3 pv 350/1000 eveil_2]
+ 350.00            etat vie 2 phase 3 pv 350/1000 eveil_2  en (53.0 201.0 12.8)  clip khar_zuul.eveil_2  mspt 0.9
+ 353.50  attaque AILES   a 34.0 blocs, cache   [vie 2 phase 3 pv 345/1000 AILES]
+ 355.30  aile 1 182/182 pv   [vie 2 phase 3 pv 337/1000 AILES]
+ 355.75  aile 2 182/182 pv   [vie 2 phase 3 pv 334/1000 AILES]
+ 356.00            aile en (39.8 35.4 12.0) a 39.9 blocs de sa proie, 182/182 pv, FLIGHT (sortie), age 13
+ 356.00            aile en (51.5 29.4 6.9) a 29.4 blocs de sa proie, 182/182 pv, FLIGHT (sortie), age 4
+ 356.15  aile 3 182/182 pv   [vie 2 phase 3 pv 331/1000 AILES]
+ 356.60  aile 4 182/182 pv   [vie 2 phase 3 pv 329/1000 AILES]
+ 357.00  ailes lachees 4   [vie 2 phase 3 pv 326/1000 AILES]
+ 358.00            aile en (30.9 34.5 6.6) a 34.0 blocs de sa proie, 182/182 pv, FLIGHT, age 36
+ 358.00            aile en (36.3 17.2 4.4) a 18.8 blocs de sa proie, 182/182 pv, FLIGHT, age 53
+ 358.00            aile en (60.7 19.7 3.6) a 25.3 blocs de sa proie, 182/182 pv, FLIGHT, age 44
+ 358.00            aile en (60.1 29.5 19.3) a 29.2 blocs de sa proie, 182/182 pv, FLIGHT, age 27
+ 360.00            aile en (21.0 8.7 -4.5) a 18.0 blocs de sa proie, 182/182 pv, FLIGHT, age 93
+ 360.00            aile en (17.7 24.6 -5.4) a 29.4 blocs de sa proie, 182/182 pv, HOVER + souffle, age 76
+ 360.00            aile en (61.3 27.4 22.5) a 28.1 blocs de sa proie, 182/182 pv, HOVER + souffle, age 67
+ 360.00            aile en (64.3 12.2 -0.2) a 19.1 blocs de sa proie, 182/182 pv, FLIGHT, age 84
+ 360.00            etat vie 2 phase 3 pv 313/1000 libre  en (53.0 201.0 12.8)  clip khar_zuul.tourne_g  mspt 1.3
+ 360.50  attaque METEORITES   a 32.5 blocs, cache   [vie 2 phase 3 pv 307/1000 METEORITES]
+ 362.00            aile en (10.9 21.9 -0.5) a 30.4 blocs de sa proie, 182/182 pv, FLIGHT, age 116
+ 362.00            aile en (18.6 8.2 1.4) a 20.8 blocs de sa proie, 182/182 pv, HOVER + souffle, age 133
+ 362.00            aile en (57.8 11.2 -4.1) a 16.3 blocs de sa proie, 182/182 pv, HOVER + souffle, age 124
+ 362.00            aile en (60.9 21.3 -0.1) a 22.6 blocs de sa proie, 182/182 pv, FLIGHT, age 107
+ 363.05  attaque FOUDRE   a 37.4 blocs, cache   [vie 2 phase 3 pv 294/1000 FOUDRE]
+ 364.00            aile en (-0.0 19.2 3.8) a 30.0 blocs de sa proie, 182/182 pv, FLIGHT, age 156
+ 364.00            aile en (20.5 9.3 3.1) a 20.1 blocs de sa proie, 182/182 pv, FLIGHT, age 173
+ 364.00            aile en (49.2 8.6 0.6) a 18.4 blocs de sa proie, 182/182 pv, FLIGHT, age 164
+ 364.00            aile en (77.1 15.2 0.7) a 28.8 blocs de sa proie, 182/182 pv, FLIGHT, age 147
+ 365.60  attaque DEDOUBLEMENT   a 37.4 blocs, cache   [vie 2 phase 3 pv 281/1000 DEDOUBLEMENT]
+ 366.00            aile en (2.5 16.8 2.7) a 27.5 blocs de sa proie, 182/182 pv, HOVER + souffle, age 196
+ 366.00            aile en (24.2 9.1 6.4) a 17.9 blocs de sa proie, 182/182 pv, FLIGHT, age 213
+ 366.00            aile en (79.8 17.8 16.4) a 35.6 blocs de sa proie, 182/182 pv, HOVER + souffle, age 187
+ 366.00            aile en (65.5 12.1 16.9) a 20.4 blocs de sa proie, 182/182 pv, FLIGHT, age 204
+ 368.00            aile en (2.3 16.8 2.8) a 28.0 blocs de sa proie, 182/182 pv, FLIGHT, age 236
+ 368.00            aile en (15.2 8.6 5.0) a 17.8 blocs de sa proie, 182/182 pv, HOVER, age 253
+ 368.00            aile en (63.8 12.0 21.0) a 21.3 blocs de sa proie, 182/182 pv, HOVER + souffle, age 244
+ 368.00            aile en (67.6 18.1 14.4) a 24.4 blocs de sa proie, 182/182 pv, FLIGHT, age 227
+ 369.40  attaque CLAQUE   a 37.4 blocs, cache   [vie 2 phase 3 pv 262/1000 CLAQUE]
+ 370.00            aile en (-5.5 18.7 10.0) a 29.8 blocs de sa proie, 182/182 pv, HOVER + souffle, age 276
+ 370.00            aile en (15.2 8.6 5.0) a 16.9 blocs de sa proie, 182/182 pv, HOVER + souffle, age 293
+ 370.00            aile en (55.9 5.2 2.5) a 10.8 blocs de sa proie, 182/182 pv, FLIGHT, age 284
+ 370.00            aile en (54.3 17.7 -2.8) a 22.7 blocs de sa proie, 182/182 pv, HOVER + souffle, age 267
+ 370.00            etat vie 2 phase 3 pv 259/1000 CLAQUE  en (53.0 201.0 12.8)  clip khar_zuul.claque  mspt 1.0
+ 371.35  attaque LAME   a 37.4 blocs, cache   [vie 2 phase 3 pv 251/1000 LAME]
+ 372.00            aile en (-4.7 18.2 10.4) a 29.3 blocs de sa proie, 182/182 pv, SWOOP, age 316
+ 372.00            aile en (17.3 9.5 4.9) a 18.2 blocs de sa proie, 182/182 pv, FLIGHT, age 333
+ 372.00            aile en (39.1 8.8 3.6) a 14.8 blocs de sa proie, 182/182 pv, FLIGHT, age 324
+ 372.00            aile en (54.1 13.3 1.1) a 14.4 blocs de sa proie, 182/182 pv, SWOOP, age 307
+ 374.00            aile en (25.4 8.3 6.8) a 17.8 blocs de sa proie, 182/182 pv, FLIGHT, age 373
+ 374.00            aile en (27.4 11.6 26.4) a 16.5 blocs de sa proie, 182/182 pv, SWOOP, age 356
+ 374.00            aile en (60.3 11.9 29.1) a 20.1 blocs de sa proie, 182/182 pv, FLIGHT, age 364
+ 374.00            aile en (52.9 15.9 24.2) a 17.3 blocs de sa proie, 182/182 pv, SWOOP, age 347
+ 375.95  attaque MARTEAU   a 34.1 blocs, immobile   [vie 2 phase 3 pv 217/1000 MARTEAU]
+ 376.00            aile en (8.5 15.1 21.3) a 16.3 blocs de sa proie, 182/182 pv, FLIGHT, age 396
+ 376.00            aile en (67.9 20.6 37.7) a 28.7 blocs de sa proie, 182/182 pv, FLIGHT, age 387
+ 380.00            etat vie 2 phase 3 pv 196/1000 MARTEAU  en (49.8 201.0 13.6)  clip khar_zuul.marteau  mspt 1.0
+ 380.65  marteau : EssaiA 20.0 -> 20.0 sur 20.0   [vie 2 phase 3 pv 190/1000 MARTEAU]
+ 380.75  marteau : EssaiB 20.0 -> 20.0 sur 20.0   [vie 2 phase 3 pv 190/1000 MARTEAU]
+ 384.30  scene envol   [vie 2 phase 3 pv 151/1000 envol]
+ 384.30  il s'envole   [vie 2 phase 3 pv 151/1000 envol]
+ 387.40  vol balaie   [vie 2 phase 3 pv 151/1000 vol]
+ 390.00            etat vie 2 phase 3 pv 151/1000 vol  en (42.4 215.3 10.7)  clip khar_zuul.vol_balaie  mspt 0.5
+ 390.30  vol pluie   [vie 2 phase 3 pv 151/1000 vol]
+ 392.45  vol foudre   [vie 2 phase 3 pv 151/1000 vol]
+ 394.55  vol anneaux   [vie 2 phase 3 pv 151/1000 vol]
+ 396.65  vol lances   [vie 2 phase 3 pv 151/1000 vol]
+ 400.00            etat vie 2 phase 3 pv 151/1000 vol  en (34.5 215.4 1.8)  clip khar_zuul.vol_jette  mspt 0.3
+ 402.70  scene atterrit   [vie 2 phase 3 pv 151/1000 atterrit]
+ 403.15  il se pose, coeur ouvert 5 s   [vie 2 phase 3 pv 151/1000 atterrit]
+ 404.70  scene flechit   [vie 2 phase 3 pv 128/1000 flechit]
+ 404.70  ailes abattues, coeur ouvert 4 s   [vie 2 phase 3 pv 128/1000 flechit]
+ 409.50  attaque ANEANTISSEMENT   a 4.3 blocs, melee   [vie 2 phase 3 pv 61/1000 ANEANTISSEMENT]
+ 409.50  dit aneantissement   [vie 2 phase 3 pv 61/1000 ANEANTISSEMENT]
+ 410.00            etat vie 2 phase 3 pv 61/1000 ANEANTISSEMENT  en (24.5 201.0 8.5)  clip khar_zuul.aneantissement  mspt 0.3
+ 415.80  attaque METEORITES   a 3.5 blocs, melee   [vie 2 phase 3 pv 29/1000 METEORITES]
+ 418.35  attaque FOUDRE   a 3.5 blocs, melee   [vie 2 phase 3 pv 15/1000 FOUDRE]
+ 420.00            etat vie 2 phase 3 pv 7/1000 FOUDRE  en (25.3 201.0 10.0)  clip khar_zuul.foudre  mspt 0.3
+ 421.00  mort   [vie 2 phase 3 pv 0/1000 libre]
+ 421.00  il est vaincu en 25.3 201.0 10.0
+ 421.00  adieu, sol derriere lui 15/15   [vie 2 phase 3 pv 0/1000 libre]
+ 421.00  musique 7   [vie 2 phase 3 pv 0/1000 libre]
+ 421.10  adieu 0.1 s : clip khar_zuul.adieu, en (25.4 201.0 10.0), porte (37.3 201.0 11.1), a 12.0 blocs d'elle, tourne vers le joueur a 0 degres
+ 424.10  adieu 3.1 s : clip khar_zuul.adieu, en (25.1 201.0 9.8), porte (37.3 201.0 11.1), a 12.3 blocs d'elle, tourne vers le joueur a 0 degres
+ 427.10  adieu 6.1 s : clip khar_zuul.adieu, en (24.9 201.0 9.8), porte (37.3 201.0 11.1), a 12.5 blocs d'elle, tourne vers le joueur a 0 degres
+ 430.10  adieu 9.1 s : clip khar_zuul.adieu, en (25.0 201.0 10.0), porte (37.3 201.0 11.1), a 12.4 blocs d'elle, tourne vers le joueur a 0 degres
+ 431.00  on le frappe pendant qu'il parle : touche false, vie 0.0 -> 0.0
+ 433.10  adieu 12.1 s : clip khar_zuul.adieu, en (25.0 201.0 10.0), porte (37.3 201.0 11.1), a 12.4 blocs d'elle, tourne vers le joueur a 0 degres
+ 436.10  adieu 15.1 s : clip khar_zuul.adieu, en (24.9 201.0 10.1), porte (37.3 201.0 11.1), a 12.4 blocs d'elle, tourne vers le joueur a 0 degres
+ 439.10  adieu 18.1 s : clip khar_zuul.adieu, en (25.4 201.0 11.0), porte (37.3 201.0 11.1), a 11.9 blocs d'elle, tourne vers le joueur a 0 degres
+ 442.10  adieu 21.1 s : clip khar_zuul.adieu, en (31.4 201.0 10.5), porte (37.3 201.0 11.1), a 5.9 blocs d'elle, tourne vers le joueur a 0 degres
+ 445.10  adieu 24.1 s : clip khar_zuul.adieu, en (31.5 201.0 11.0), porte (37.3 201.0 11.1), a 5.8 blocs d'elle, tourne vers le joueur a 0 degres
+ 448.10  adieu 27.1 s : clip khar_zuul.adieu, en (31.5 201.0 11.0), porte (37.3 201.0 11.1), a 5.8 blocs d'elle, tourne vers le joueur a 0 degres
+ 451.10  adieu 30.1 s : clip khar_zuul.adieu, en (31.5 201.0 11.0), porte (37.3 201.0 11.1), a 5.8 blocs d'elle, tourne vers le joueur a 0 degres
+ 454.10  adieu 33.1 s : clip khar_zuul.adieu, en (34.4 201.0 9.8), porte (37.3 201.0 11.1), a 3.2 blocs d'elle, tourne vers le joueur a 0 degres
+ 457.10  adieu 36.1 s : clip khar_zuul.adieu, en (44.9 201.0 12.3), porte (37.3 201.0 11.1), a 7.7 blocs d'elle, tourne vers le joueur a 0 degres
+ 458.80  il est parti   [vie 2 phase 3 pv 0/1000 libre]
+ 458.80  experience premiere : 240000 points a 0 joueurs   [vie 2 phase 3 pv 0/1000 libre]
+ 458.80  statues laissees : 1   [vie 2 phase 3 pv 0/1000 libre]
+ 458.85  il a franchi sa porte apres 37.85 s, creatures a lui encore la : 0
+ 458.85  statues laissees au sol : 1
+ 464.35  combat   [vie 1 phase 1 pv 1000/1000 libre]
+ 464.35  deuxieme roi, en combat : vie 1 phase 1 pv 1000/1000 libre, trone 0
+ 464.35  musique 1   [vie 1 phase 1 pv 1000/1000 libre]
+ 466.90  attaque ECLAIRS   a 3.5 blocs, archer   [vie 1 phase 1 pv 1000/1000 ECLAIRS]
+ 469.50  attaque POING   a 3.5 blocs, archer   [vie 1 phase 1 pv 1000/1000 POING]
+ 469.85  dit deuil   [vie 1 phase 1 pv 1000/1000 POING]
+ 469.85  le joueur meurt : vie 1 phase 1 pv 1000/1000 POING en 0.2 5.6
+ 470.30  scene poing_coince   [vie 1 phase 1 pv 1000/1000 poing_coince]
+ 470.30  coeur ouvert 1 1.89 s   [vie 1 phase 1 pv 1000/1000 poing_coince]
+ 479.85  abandon   [vie 1 phase 1 pv 1000/1000 libre]
+ 479.85  musique 0   [vie 1 phase 1 pv 1000/1000 libre]
+ 483.85  dix secondes plus tard : assis true, trone 3, vie 1000.0/1000.0 en 0.5 0.5
+ 483.85  sauve et relu : assis true, souvenirs 1
+ 483.85  audience mort_1   [vie 1 phase 1 pv 1000/1000 libre]
+ 483.90    trone : EVEIL   en (0.5 201.0 0.5) clip khar_zuul.trone_eveil
+ 487.25  parole mort_1   [vie 1 phase 1 pv 1000/1000 libre]
+ 487.30    trone : PARLE mort_1   en (0.5 201.0 0.5) clip khar_zuul.trone_parle
+ 487.85  reponse reste   [vie 1 phase 1 pv 1000/1000 libre]
+ 487.85  parole r_reste   [vie 1 phase 1 pv 1000/1000 libre]
+ 487.90    trone : PARLE r_reste   en (0.5 201.0 0.5) clip khar_zuul.trone_parle
+ 490.85  parole ordre   [vie 1 phase 1 pv 1000/1000 libre]
+ 490.90    trone : PARLE ordre   en (0.5 201.0 0.5) clip khar_zuul.trone_menace
+ 493.85  reponse fuir   [vie 1 phase 1 pv 1000/1000 libre]
+ 493.85  parole fuir   [vie 1 phase 1 pv 1000/1000 libre]
+ 493.90    trone : PARLE fuir   en (0.5 201.0 0.5) clip khar_zuul.trone_recule
+ 496.90    trone : RENDORT   en (0.5 201.0 0.5) clip khar_zuul.trone_rendort
+ 501.30    trone : DORT   en (0.5 201.0 0.5) clip khar_zuul.trone_rendort
+ 514.35  le Chef des Legions tombe : vivant false
+ 520.35  boussoles au sol : 1
+ 528.85  audience mort_1   [vie 1 phase 1 pv 1000/1000 libre]
+ 528.90    trone : EVEIL   en (0.5 201.0 0.5) clip khar_zuul.trone_eveil
+ 532.25  parole mort_1   [vie 1 phase 1 pv 1000/1000 libre]
+ 532.30    trone : PARLE mort_1   en (0.5 201.0 0.5) clip khar_zuul.trone_parle
+ 532.85  reponse reste   [vie 1 phase 1 pv 1000/1000 libre]
+ 532.85  parole r_reste   [vie 1 phase 1 pv 1000/1000 libre]
+ 532.90    trone : PARLE r_reste   en (0.5 201.0 0.5) clip khar_zuul.trone_parle
+ 535.85  parole ordre   [vie 1 phase 1 pv 1000/1000 libre]
+ 535.90    trone : PARLE ordre   en (0.5 201.0 0.5) clip khar_zuul.trone_menace
+ 537.85  statue vers south : CONSUME, 88 blocs, reste en main 0, cassee il reste 0
+ 537.85  statue vers west : CONSUME, 88 blocs, reste en main 0, cassee il reste 0
+ 537.85  statue vers north : CONSUME, 88 blocs, reste en main 0, cassee il reste 0
+ 537.85  statue vers east : CONSUME, 88 blocs, reste en main 0, cassee il reste 0
+ 537.85  commande arene : 1
+ 537.85  pierres du trone : 1 a la hauteur 225
+ 538.85  reponse fuir   [vie 1 phase 1 pv 1000/1000 libre]
+ 538.85  parole fuir   [vie 1 phase 1 pv 1000/1000 libre]
