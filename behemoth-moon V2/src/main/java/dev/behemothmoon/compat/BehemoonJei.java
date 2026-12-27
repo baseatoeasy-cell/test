@@ -175,10 +175,16 @@ public class BehemoonJei implements IModPlugin {
         var rt = (mezz.jei.api.runtime.IJeiRuntime) runtime;
         if (enclumes) {
             var f = rt.getJeiHelpers().getFocusFactory().createFocus(mezz.jei.api.recipe.RecipeIngredientRole.INPUT, mezz.jei.api.constants.VanillaTypes.ITEM_STACK, new ItemStack(dev.behemothmoon.vesh.VeshRegistre.BRAISE.get()));
-            rt.getRecipesGui().showRecipes(rt.getRecipeManager().getRecipeCategory(BehemoonGuides.ANVIL), VeshGuide.enclumes(), java.util.List.of(f));
+            rt.getRecipeManager().createRecipeCategoryLookup().limitTypes(java.util.List.of(BehemoonGuides.ANVIL)).get().findFirst()
+                    .ifPresent(c -> page(rt, c, VeshGuide.enclumes(), f));
         } else {
             rt.getRecipesGui().showTypes(java.util.List.of(VeshGuide.TYPE));
         }
+    }
+
+    @SuppressWarnings("unchecked")
+    private static <T> void page(mezz.jei.api.runtime.IJeiRuntime rt, mezz.jei.api.recipe.category.IRecipeCategory<?> c, java.util.List<T> pages, mezz.jei.api.recipe.IFocus<?> f) {
+        rt.getRecipesGui().showRecipes((mezz.jei.api.recipe.category.IRecipeCategory<T>) c, pages, java.util.List.of(f));
     }
 
     /** How many information pages JEI has for an item (its uses, U). */
