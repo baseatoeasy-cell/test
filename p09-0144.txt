@@ -1,0 +1,6 @@
+cabres 31 -4.99 [462, 463, 465, 466, 467, 468, 469, 471]
+beings 0 / 0 0.0
+foule 0 / 0
+soldats 897 proches/moyens/loin [36, 306, 253]
+built 37.0
+9 191 722

@@ -1,0 +1,5 @@
+beings 18 / 18 0.6
+foule 0 / 0
+soldats 676 proches/moyens/loin [7, 346, 126]
+built 20.3
+8 191 271
