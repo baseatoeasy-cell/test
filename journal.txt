@@ -1,0 +1,129 @@
+[17:58:30] [main/WARN]: Error loading class: dev/tr7zw/skinlayers/versionless/render/CustomModelPart (java.lang.ClassNotFoundException: dev.tr7zw.skinlayers.versionless.render.CustomModelPart)
+[17:58:30] [main/WARN]: Error loading class: dev/tr7zw/skinlayers/versionless/render/CustomizableCube (java.lang.ClassNotFoundException: dev.tr7zw.skinlayers.versionless.render.CustomizableCube)
+[17:58:30] [main/WARN]: Error loading class: de/teamlapen/vampirism/client/renderer/entity/layers/VampirePlayerHeadLayer (java.lang.ClassNotFoundException: de.teamlapen.vampirism.client.renderer.entity.layers.VampirePlayerHeadLayer)
+[17:58:30] [main/WARN]: Error loading class: de/teamlapen/werewolves/client/render/layer/HumanWerewolfLayer (java.lang.ClassNotFoundException: de.teamlapen.werewolves.client.render.layer.HumanWerewolfLayer)
+[17:58:36] [Render thread/ERROR]: Failed to verify authentication
+com.mojang.authlib.exceptions.InvalidCredentialsException: Status: 401
+	at com.mojang.authlib.exceptions.MinecraftClientHttpException.toAuthenticationException(MinecraftClientHttpException.java:56) ~[authlib-4.0.43.jar%2399!/:?]
+	at net.minecraft.client.Minecraft.m_193585_(Minecraft.java:649) ~[client-1.20.1-20230612.114412-srg.jar%23162!/:?]
+	at net.minecraft.client.Minecraft.<init>(Minecraft.java:413) ~[client-1.20.1-20230612.114412-srg.jar%23162!/:?]
+	at net.minecraft.client.main.Main.main(Main.java:182) ~[forge-1.20.1-47.4.0.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:111) ~[fmlloader-1.20.1-47.4.0.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:99) ~[fmlloader-1.20.1-47.4.0.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonClientLaunchHandler.lambda$makeService$0(CommonClientLaunchHandler.java:25) ~[fmlloader-1.20.1-47.4.0.jar:?]
+Caused by: com.mojang.authlib.exceptions.MinecraftClientHttpException: Status: 401
+[17:58:41] [Thread-3/INFO]: Epic Fight web server status: Failed at initializing Authentication provider: java.lang.ClassNotFoundException: yesman.epicfight.epicskins.user.AuthenticationHelperImpl
+[17:58:41] [modloading-worker-0/INFO]: Epic Fight web server status: Failed at initializing Authentication provider: java.lang.ClassNotFoundException: yesman.epicfight.epicskins.user.AuthenticationHelperImpl
+[17:58:43] [Render thread/INFO]: [Behemoon] health limit raised to 1000000.0
+[17:58:48] [Render thread/INFO]: [SkyShots] creating the test world
+[17:58:48] [Worker-Main-3/ERROR]: GET request failed. Response Code: 301
+[17:58:48] [Realms Notification Availability checker #1/INFO]: Could not authorize you against Realms server: javax.ws.rs.BadRequestException: Invalid session
+[17:59:27] [Render thread/WARN]: Error loading class: net/fabricmc/fabric/api/blockview/v2/FabricBlockView (java.lang.ClassNotFoundException: net.fabricmc.fabric.api.blockview.v2.FabricBlockView)
+[17:59:27] [Render thread/WARN]: Error loading class: net/fabricmc/fabric/api/rendering/data/v1/RenderAttachedBlockView (java.lang.ClassNotFoundException: net.fabricmc.fabric.api.rendering.data.v1.RenderAttachedBlockView)
+[17:59:34] [Render thread/INFO]: [SkyShots] cinema: looking for the places
+[17:59:35] [Render thread/INFO]: [System] [CHAT] La "Super Lune de Sang" se lève... On peut entendre les bruits lointains des morts-vivants...
+[17:59:38] [ForkJoinPool.commonPool-worker-1/ERROR]: Failed at connecting Epic Fight web server: java.net.ConnectException
+[17:59:54] [Render thread/INFO]: [SkyShots] cinema: places: mer: ..., grotte: ..., ecarlate: ...
+[18:00:07] [Worker-Main-1/INFO]: [Cinema] the sea: score 59.4
+[18:00:07] [Server thread/INFO]: [Cinema] mer found at -80 -532 (way -0.00 -1.00) in 32307 ms
+[18:00:14] [Render thread/INFO]: [SkyShots] cinema: places: mer: ..., grotte: ..., ecarlate: ...
+[18:00:25] [Server thread/INFO]: [Cinema] mer is ready: 2 shots (50824 ms)
+[18:00:34] [Render thread/INFO]: [SkyShots] cinema: places: mer: -72 -520, grotte: ..., ecarlate: ...
+[18:00:54] [Render thread/INFO]: [SkyShots] cinema: places: mer: -72 -520, grotte: ..., ecarlate: ...
+[18:01:01] [Worker-Main-3/INFO]: [Cinema] the scarlet coast: score 31.1
+[18:01:01] [Server thread/INFO]: [Cinema] ecarlate found at -896 -1232 (way 0.00 1.00) in 35380 ms
+[18:01:14] [Render thread/INFO]: [SkyShots] cinema: places: mer: -72 -520, grotte: ..., ecarlate: ...
+[18:01:17] [Server thread/INFO]: [Cinema] ecarlate is ready: 2 shots (51861 ms)
+[18:01:17] [Render thread/INFO]: [SkyShots] cinema: places ready after 102 s: mer: -72 -520, grotte: -, ecarlate: -888 -1192
+[18:01:21] [Server thread/INFO]: [Behemoon] the heart of the Vale: 801, 80, 734 (the Vale reaches 160 blocks around it)
+[18:01:27] [Server thread/INFO]: [Behemoon] the arrival faces yaw 90.0 (the most open view over the Vale)
+[18:01:27] [Server thread/INFO]: [Behemoon] SkyTester rides the light from minecraft:overworld to behemothmoon:behemoon (altar at 801, 79, 734)
+[18:01:27] [Render thread/INFO]: [Behemoon] no shader loader (Iris API) found: the sky is drawn for the plain game
+[18:01:29] [Render thread/INFO]: [SkyShots] cinema: coming down (film stage 1)
+[18:01:29] [Render thread/INFO]: [SkyShots] cinema: image 1, OFF shot 0 (val) at 0.00, cast 0, 5 fps T: inffancy fancy-clouds B: 2
+[18:01:29] [Render thread/INFO]: [SkyShots] cinema: image 1: OFF shot 0 (val) at 0.00, cast 0
+[18:01:30] [Render thread/INFO]: [SkyShots] cinema: image 16, OFF shot 0 (val) at 0.00, cast 0, 10 fps T: inffancy fancy-clouds B: 2
+[18:01:31] [Server thread/INFO]: [Cinema] the cave: score 69.0 at 848, -10, 745 (260 places looked at)
+[18:01:31] [Server thread/INFO]: [Cinema] grotte is ready: 1 shots (3779 ms)
+[18:01:32] [Render thread/INFO]: [SkyShots] cinema: image 32, OFF shot 0 (val) at 0.00, cast 0, 10 fps T: inffancy fancy-clouds B: 2
+[18:01:35] [Render thread/INFO]: [SkyShots] cinema: image 48, OFF shot 0 (val) at 0.00, cast 0, 7 fps T: inffancy fancy-clouds B: 2
+[18:01:37] [Render thread/INFO]: [SkyShots] cinema: image 64, OFF shot 0 (val) at 0.00, cast 0, 8 fps T: inffancy fancy-clouds B: 2
+[18:01:37] [ForkJoinPool.commonPool-worker-2/ERROR]: Failed at connecting Epic Fight web server: java.net.ConnectException
+[18:01:39] [Server thread/INFO]: [Behemoon] SkyTester landed at 801, 80, 734 in behemothmoon:behemoon
+[18:01:39] [Server thread/INFO]: [Cinema] over the Vale: score 0.22
+[18:01:39] [Server thread/INFO]: [Cinema] the herd at 801, 87, 818, the dragon 31.0 blocks behind, 15 degrees up
+[18:01:39] [Server thread/INFO]: [Cinema] SkyTester watches the arrival (5 shots set in 40 ms; ready: [mer, ecarlate, grotte])
+[18:01:39] [Render thread/INFO]: [Cinema] the film begins
+[18:01:39] [Render thread/INFO]: [SkyShots] cinema: image 79: PLAY shot 1 (val) at 0.00, cast 0
+[18:01:39] [Render thread/INFO]: [SkyShots] cinema: image 80, PLAY shot 1 (val) at 0.00, cast 0, 8 fps T: inffancy fancy-clouds B: 2
+[18:01:42] [Render thread/INFO]: [SkyShots] cinema: image 96, PLAY shot 1 (val) at 2.00, cast 0, 5 fps T: inffancy fancy-clouds B: 2
+[18:01:45] [Render thread/INFO]: [SkyShots] cinema: image 112, PLAY shot 1 (val) at 4.00, cast 0, 5 fps T: inffancy fancy-clouds B: 2
+[18:01:46] [ForkJoinPool.commonPool-worker-2/ERROR]: Failed at connecting Epic Fight web server: java.net.ConnectException
+[18:01:46] [Render thread/INFO]: [SkyShots] cinema: image 120: PLAY shot 2 (val) at 5.00, cast 0
+[18:01:47] [Render thread/INFO]: [SkyShots] cinema: image 128, PLAY shot 2 (val) at 6.00, cast 0, 8 fps T: inffancy fancy-clouds B: 2
+[18:01:49] [Render thread/INFO]: [SkyShots] cinema: image 144, PLAY shot 2 (val) at 8.00, cast 0, 8 fps T: inffancy fancy-clouds B: 2
+[18:01:51] [Render thread/INFO]: [SkyShots] cinema: image 160, PLAY shot 2 (val) at 10.00, cast 0, 9 fps T: inffancy fancy-clouds B: 2
+[18:01:53] [Render thread/INFO]: [SkyShots] cinema: image 176, PLAY shot 3 (val) at 12.00, cast 20, 8 fps T: inffancy fancy-clouds B: 2
+[18:01:53] [Render thread/INFO]: [SkyShots] cinema: image 176: PLAY shot 3 (val) at 12.00, cast 20
+[18:01:55] [Render thread/INFO]: [SkyShots] cinema: image 192, PLAY shot 3 (val) at 14.00, cast 20, 7 fps T: inffancy fancy-clouds B: 2
+[18:01:58] [Render thread/INFO]: [SkyShots] cinema: image 208, PLAY shot 3 (val) at 16.00, cast 20, 7 fps T: inffancy fancy-clouds B: 2
+[18:01:59] [Render thread/INFO]: [SkyShots] cinema: image 224, PLAY shot 3 (val) at 18.00, cast 20, 9 fps T: inffancy fancy-clouds B: 2
+[18:02:00] [Render thread/INFO]: [SkyShots] cinema: image 230: WAIT shot 4 (mer) at 18.75, cast 0
+[18:02:03] [ForkJoinPool.commonPool-worker-2/ERROR]: Failed at connecting Epic Fight web server: java.net.ConnectException
+[18:02:58] [Render thread/INFO]: [Cinema] mer on screen after 57.94 s in the black
+[18:02:58] [Render thread/INFO]: [SkyShots] cinema: image 235, PLAY shot 4 (mer) at 19.38, cast 0, 8 fps T: inffancy fancy-clouds B: 2
+[18:02:58] [Render thread/INFO]: [SkyShots] cinema: image 235: PLAY shot 4 (mer) at 19.38, cast 0
+[18:02:59] [Render thread/INFO]: [SkyShots] cinema: image 240, PLAY shot 4 (mer) at 20.00, cast 0, 8 fps T: inffancy fancy-clouds B: 2
+[18:03:01] [Render thread/INFO]: [SkyShots] cinema: image 256, PLAY shot 4 (mer) at 22.00, cast 0, 8 fps T: inffancy fancy-clouds B: 2
+[18:03:03] [Render thread/INFO]: [SkyShots] cinema: image 272, PLAY shot 4 (mer) at 24.00, cast 0, 8 fps T: inffancy fancy-clouds B: 2
+[18:03:05] [Render thread/INFO]: [SkyShots] cinema: image 288, PLAY shot 5 (mer) at 26.00, cast 42, 8 fps T: inffancy fancy-clouds B: 2
+[18:03:05] [Render thread/INFO]: [SkyShots] cinema: image 288: PLAY shot 5 (mer) at 26.00, cast 42
+[18:03:07] [Render thread/INFO]: [SkyShots] cinema: image 304, PLAY shot 5 (mer) at 28.00, cast 42, 8 fps T: inffancy fancy-clouds B: 2
+[18:03:09] [Render thread/INFO]: [SkyShots] cinema: image 320, PLAY shot 5 (mer) at 30.00, cast 42, 8 fps T: inffancy fancy-clouds B: 2
+[18:03:11] [Render thread/INFO]: [SkyShots] cinema: image 336, PLAY shot 5 (mer) at 32.00, cast 42, 6 fps T: inffancy fancy-clouds B: 2
+[18:03:12] [Render thread/INFO]: [SkyShots] cinema: image 342: WAIT shot 6 (grotte) at 32.75, cast 0
+[18:03:22] [Render thread/INFO]: [Cinema] grotte on screen after 10.60 s in the black
+[18:03:22] [Render thread/INFO]: [SkyShots] cinema: image 347: PLAY shot 6 (grotte) at 33.38, cast 7
+[18:03:23] [Render thread/INFO]: [SkyShots] cinema: image 352, PLAY shot 6 (grotte) at 34.00, cast 7, 8 fps T: inffancy fancy-clouds B: 2
+[18:03:25] [Render thread/INFO]: [SkyShots] cinema: image 368, PLAY shot 6 (grotte) at 36.00, cast 7, 8 fps T: inffancy fancy-clouds B: 2
+[18:03:27] [Render thread/INFO]: [SkyShots] cinema: image 384, PLAY shot 6 (grotte) at 38.00, cast 7, 8 fps T: inffancy fancy-clouds B: 2
+[18:03:28] [Render thread/INFO]: [SkyShots] cinema: image 398: WAIT shot 7 (ecarlate) at 39.75, cast 0
+[18:03:29] [Render thread/INFO]: [SkyShots] cinema: image 400, WAIT shot 7 (ecarlate) at 40.00, cast 0, 8 fps T: inffancy fancy-clouds B: 2
+[18:04:10] [Render thread/INFO]: [Cinema] ecarlate on screen after 41.10 s in the black
+[18:04:10] [Render thread/INFO]: [SkyShots] cinema: image 403, PLAY shot 7 (ecarlate) at 40.38, cast 12, 8 fps T: inffancy fancy-clouds B: 2
+[18:04:10] [Render thread/INFO]: [SkyShots] cinema: image 403: PLAY shot 7 (ecarlate) at 40.38, cast 12
+[18:04:11] [Render thread/INFO]: [SkyShots] cinema: image 416, PLAY shot 7 (ecarlate) at 42.00, cast 12, 8 fps T: inffancy fancy-clouds B: 2
+[18:04:13] [Render thread/INFO]: [SkyShots] cinema: image 432, PLAY shot 7 (ecarlate) at 44.00, cast 12, 8 fps T: inffancy fancy-clouds B: 2
+[18:04:15] [Render thread/INFO]: [SkyShots] cinema: image 448, PLAY shot 7 (ecarlate) at 46.00, cast 12, 8 fps T: inffancy fancy-clouds B: 2
+[18:04:16] [Render thread/INFO]: [Cinema] the red moon: day time 5269100, 5 degrees from the middle, 10 up
+[18:04:16] [Render thread/INFO]: [SkyShots] cinema: image 456: PLAY shot 8 (ecarlate) at 47.00, cast 3
+[18:04:17] [Render thread/INFO]: [SkyShots] cinema: image 464, PLAY shot 8 (ecarlate) at 48.00, cast 3, 8 fps T: inffancy fancy-clouds B: 2
+[18:04:19] [Render thread/INFO]: [SkyShots] cinema: image 480, PLAY shot 8 (ecarlate) at 50.00, cast 3, 8 fps T: inffancy fancy-clouds B: 2
+[18:04:21] [Render thread/INFO]: [SkyShots] cinema: image 496, PLAY shot 8 (ecarlate) at 52.00, cast 3, 9 fps T: inffancy fancy-clouds B: 2
+[18:04:22] [Render thread/INFO]: [SkyShots] cinema: image 502: WAIT shot 9 (val) at 52.75, cast 0
+[18:04:23] [Render thread/INFO]: [Cinema] the sky: day time 2872000, yaw -113.390175, pitch -39.038445 (score -2.76)
+[18:05:01] [Server thread/INFO]: [Cinema] SkyTester: the end, after 200 s
+[18:05:01] [Render thread/INFO]: [System] [CHAT] SkyTester a accompli l'exploit légendaire [Porté par la lumière]
+[18:05:01] [Render thread/INFO]: [SkyShots] cinema: image 506: CLOSE shot 9 (val) at 53.38, cast 0
+[18:05:01] [Render thread/INFO]: [SkyShots] cinema: image 507, CLOSE shot 9 (val) at 53.38, cast 0, 8 fps T: inffancy fancy-clouds B: 2
+[18:05:01] [Render thread/INFO]: [SkyShots] cinema: image 512, CLOSE shot 9 (val) at 54.00, cast 0, 7 fps T: inffancy fancy-clouds B: 2
+[18:05:02] [Render thread/INFO]: [Cinema] the film is over
+[18:05:02] [Render thread/INFO]: [SkyShots] cinema: image 514: OFF shot 9 (val) at 54.25, cast 0
+[18:05:03] [Render thread/INFO]: [SkyShots] cinema: image 528, OFF shot 9 (val) at 54.25, cast 0, 8 fps T: inffancy fancy-clouds B: 2
+[18:05:05] [Render thread/INFO]: [SkyShots] cinema: image 544, OFF shot 9 (val) at 54.25, cast 0, 8 fps T: inffancy fancy-clouds B: 2
+[18:05:06] [Render thread/INFO]: [SkyShots] cinema: recorded 550 images
+[18:05:06] [Render thread/INFO]: [SkyShots] cinema: after the film: server at (801.5, 80.0, 734.5), screen at (801.5, 80.0, 734.5), camera is the player true, screen null, interface hidden false, chunks on screen 301, under them Block{behemothmoon:selenian_altar}[awake=true], hour 23977 / 23978, film due false, advancement true, lands visited [selenian_vale], health 20.0, on Behemoon true
+[18:05:13] [Render thread/INFO]: [SkyShots] cinema: before seeing it again: server at (810.5, 80.0, 738.5), screen at (810.5, 80.0, 738.5), camera is the player true, screen null, interface hidden false, chunks on screen 318, under them Block{behemothmoon:selenian_grass_block}, hour 24118 / 24117, film due false, advancement true, lands visited [selenian_vale], health 20.0, on Behemoon true
+[18:05:13] [Server thread/INFO]: [SkyShots] cinema: again: null
+[18:05:16] [Server thread/INFO]: [Cinema] over the Vale: score 0.70
+[18:05:16] [Server thread/INFO]: [Cinema] the herd at 767, 85, 761, the dragon 13.0 blocks behind, 17 degrees up
+[18:05:16] [Server thread/INFO]: [Cinema] SkyTester watches the arrival again (5 shots set in 15 ms; ready: [mer, ecarlate, grotte])
+[18:05:16] [Render thread/INFO]: [Cinema] the film begins (again)
+[18:05:31] [ForkJoinPool.commonPool-worker-3/ERROR]: Failed at connecting Epic Fight web server: java.net.ConnectException
+[18:05:31] [ForkJoinPool.commonPool-worker-4/ERROR]: Failed at connecting Epic Fight web server: java.net.ConnectException
+[18:05:35] [Render thread/INFO]: [SkyShots] cinema: skipping at WAIT shot 4 (mer) at 18.65, cast 0
+[18:05:37] [Server thread/INFO]: [Cinema] SkyTester: the end, after 20 s
+[18:05:37] [Render thread/INFO]: [Cinema] the film is over
+[18:05:37] [Render thread/INFO]: [SkyShots] cinema: skipped after 2158 ms
+[18:05:43] [Render thread/INFO]: [SkyShots] cinema: after skipping: server at (810.5, 80.0, 738.5), screen at (810.5, 80.0, 738.5), camera is the player true, screen null, interface hidden false, chunks on screen 318, under them Block{behemothmoon:selenian_grass_block}, hour 24723 / 24723, film due false, advancement true, lands visited [selenian_vale], health 20.0, on Behemoon true
+[18:05:43] [Render thread/INFO]: [SkyShots] done
