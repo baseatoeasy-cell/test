@@ -288,7 +288,8 @@ public final class Faille extends Entity {
         seuls = la.isEmpty() && etat() >= OUVRE && etat() <= SOUFFLE ? seuls + 1 : 0;
         if (seuls >= 15) {
             for (UUID u : venus) {
-                if (level().getServer().getPlayerList().getPlayer(u) instanceof ServerPlayer p) {
+                ServerPlayer p = level().getServer().getPlayerList().getPlayer(u);
+                if (p != null) {
                     p.displayClientMessage(Component.translatable("behemothmoon.faille.tombee", nom()).withStyle(ChatFormatting.RED), false);
                 }
             }
