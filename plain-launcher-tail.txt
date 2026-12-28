@@ -1,0 +1,200 @@
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.server.MinecraftServer.m_130011_(MinecraftServer.java:661)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.server.MinecraftServer.m_206580_(MinecraftServer.java:251)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+[17:48:02] [Server thread] [INFO] [SkyShots] q248 PASS Create crushing wheels: 8 selenite_ore: gave {cobbled_lunar_stone=1, experience_nugget=6, selenite_gem=13}, between the wheels Block{create:crushing_wheel_controller}[facing=down,valid=true] (117 ticks)
+[17:48:02] [Server thread] [ERROR] java.lang.Exception
+	at TRANSFORMER/mekanism@10.4.16/mekanism.api.recipes.inputs.InputHelper.logMismatchedStackSize(InputHelper.java:180)
+	at TRANSFORMER/mekanism@10.4.16/mekanism.api.recipes.inputs.InputHelper$ChemicalInputHandler.use(InputHelper.java:221)
+	at TRANSFORMER/mekanism@10.4.16/mekanism.api.recipes.inputs.InputHelper$ChemicalInputHandler.use(InputHelper.java:184)
+	at TRANSFORMER/mekanism@10.4.16/mekanism.api.recipes.cache.ItemStackConstantChemicalToItemStackCachedRecipe.useResources(ItemStackConstantChemicalToItemStackCachedRecipe.java:141)
+	at TRANSFORMER/mekanism@10.4.16/mekanism.api.recipes.cache.CachedRecipe.process(CachedRecipe.java:326)
+	at TRANSFORMER/mekanism@10.4.16/mekanism.common.recipe.lookup.monitor.RecipeCacheLookupMonitor.updateAndProcess(RecipeCacheLookupMonitor.java:68)
+	at TRANSFORMER/mekanism@10.4.16/mekanism.common.tile.prefab.TileEntityAdvancedElectricMachine.onUpdateServer(TileEntityAdvancedElectricMachine.java:171)
+	at TRANSFORMER/mekanism@10.4.16/mekanism.common.tile.base.TileEntityMekanism.tickServer(TileEntityMekanism.java:565)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.world.level.chunk.LevelChunk$BoundTickingBlockEntity.m_142224_(LevelChunk.java:689)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.world.level.chunk.LevelChunk$RebindableTickingBlockEntityWrapper.m_142224_(LevelChunk.java:782)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.world.level.Level.m_46463_(Level.java:468)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.server.level.ServerLevel.m_8793_(ServerLevel.java:351)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.server.MinecraftServer.m_5703_(MinecraftServer.java:893)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.server.MinecraftServer.m_5705_(MinecraftServer.java:814)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.server.IntegratedServer.m_5705_(IntegratedServer.java:89)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.server.MinecraftServer.m_130011_(MinecraftServer.java:661)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.server.MinecraftServer.m_206580_(MinecraftServer.java:251)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+[17:48:04] [Server thread] [INFO] [SkyShots] q248 PASS seeds lava_golem, infusion altar: made 1 lava_golem_seeds (586 ticks)
+[17:48:04] [Server thread] [INFO] [SkyShots] q248   the altar holds soulium_seed_base soul_jar imperium_essence soul_jar imperium_essence soul_jar imperium_essence soul_jar imperium_essence
+[17:48:04] [Server thread] [ERROR] java.lang.Exception
+	at TRANSFORMER/mekanism@10.4.16/mekanism.api.recipes.inputs.InputHelper.logMismatchedStackSize(InputHelper.java:180)
+	at TRANSFORMER/mekanism@10.4.16/mekanism.api.recipes.inputs.InputHelper$ChemicalInputHandler.use(InputHelper.java:221)
+	at TRANSFORMER/mekanism@10.4.16/mekanism.api.recipes.inputs.InputHelper$ChemicalInputHandler.use(InputHelper.java:184)
+	at TRANSFORMER/mekanism@10.4.16/mekanism.api.recipes.cache.ItemStackConstantChemicalToItemStackCachedRecipe.useResources(ItemStackConstantChemicalToItemStackCachedRecipe.java:141)
+	at TRANSFORMER/mekanism@10.4.16/mekanism.api.recipes.cache.CachedRecipe.process(CachedRecipe.java:326)
+	at TRANSFORMER/mekanism@10.4.16/mekanism.common.recipe.lookup.monitor.RecipeCacheLookupMonitor.updateAndProcess(RecipeCacheLookupMonitor.java:68)
+	at TRANSFORMER/mekanism@10.4.16/mekanism.common.tile.prefab.TileEntityAdvancedElectricMachine.onUpdateServer(TileEntityAdvancedElectricMachine.java:171)
+	at TRANSFORMER/mekanism@10.4.16/mekanism.common.tile.base.TileEntityMekanism.tickServer(TileEntityMekanism.java:565)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.world.level.chunk.LevelChunk$BoundTickingBlockEntity.m_142224_(LevelChunk.java:689)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.world.level.chunk.LevelChunk$RebindableTickingBlockEntityWrapper.m_142224_(LevelChunk.java:782)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.world.level.Level.m_46463_(Level.java:468)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.server.level.ServerLevel.m_8793_(ServerLevel.java:351)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.server.MinecraftServer.m_5703_(MinecraftServer.java:893)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.server.MinecraftServer.m_5705_(MinecraftServer.java:814)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.server.IntegratedServer.m_5705_(IntegratedServer.java:89)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.server.MinecraftServer.m_130011_(MinecraftServer.java:661)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.server.MinecraftServer.m_206580_(MinecraftServer.java:251)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+[17:48:07] [Server thread] [INFO] [SkyShots] q248 PASS Create fan, washing crushed_raw_lunar_silver: the depot holds 36 lunar_silver_nugget 0 air 0 air (154 ticks)
+[17:48:07] [Server thread] [INFO] [SkyShots] q248 PASS Create fan, washing crushed_raw_sanguinite: the depot holds 36 sanguinite_nugget 3 redstone 0 air (154 ticks)
+[17:48:08] [Server thread] [INFO] [SkyShots] q248 PASS heliorite seeds without the block below do not grow: 600 random ticks, still Block{mysticalagriculture:heliorite_crop}[age=0] (600 ticks)
+[17:48:09] [Server thread] [INFO] [SkyShots] q248 PASS seeds valcorne, infusion altar: made 1 valcorne_seeds (669 ticks)
+[17:48:10] [Server thread] [INFO] [SkyShots] q248 PASS Mekanism antiprotonic_nucleosynthesizer: heliorite to heliorite_chargee: gave 1 heliorite_chargee (7 ticks)
+[17:48:10] [Server thread] [ERROR] java.lang.Exception
+	at TRANSFORMER/mekanism@10.4.16/mekanism.api.recipes.inputs.InputHelper.logMismatchedStackSize(InputHelper.java:180)
+	at TRANSFORMER/mekanism@10.4.16/mekanism.api.recipes.inputs.InputHelper$ChemicalInputHandler.use(InputHelper.java:221)
+	at TRANSFORMER/mekanism@10.4.16/mekanism.api.recipes.inputs.InputHelper$ChemicalInputHandler.use(InputHelper.java:184)
+	at TRANSFORMER/mekanism@10.4.16/mekanism.api.recipes.cache.ItemStackConstantChemicalToItemStackCachedRecipe.useResources(ItemStackConstantChemicalToItemStackCachedRecipe.java:141)
+	at TRANSFORMER/mekanism@10.4.16/mekanism.api.recipes.cache.CachedRecipe.process(CachedRecipe.java:326)
+	at TRANSFORMER/mekanism@10.4.16/mekanism.common.recipe.lookup.monitor.RecipeCacheLookupMonitor.updateAndProcess(RecipeCacheLookupMonitor.java:68)
+	at TRANSFORMER/mekanism@10.4.16/mekanism.common.tile.prefab.TileEntityAdvancedElectricMachine.onUpdateServer(TileEntityAdvancedElectricMachine.java:171)
+	at TRANSFORMER/mekanism@10.4.16/mekanism.common.tile.base.TileEntityMekanism.tickServer(TileEntityMekanism.java:565)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.world.level.chunk.LevelChunk$BoundTickingBlockEntity.m_142224_(LevelChunk.java:689)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.world.level.chunk.LevelChunk$RebindableTickingBlockEntityWrapper.m_142224_(LevelChunk.java:782)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.world.level.Level.m_46463_(Level.java:468)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.server.level.ServerLevel.m_8793_(ServerLevel.java:351)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.server.MinecraftServer.m_5703_(MinecraftServer.java:893)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.server.MinecraftServer.m_5705_(MinecraftServer.java:814)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.server.IntegratedServer.m_5705_(IntegratedServer.java:89)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.server.MinecraftServer.m_130011_(MinecraftServer.java:661)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.server.MinecraftServer.m_206580_(MinecraftServer.java:251)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+[17:48:10] [Server thread] [INFO] [SkyShots] q248 PASS Mekanism enrichment_chamber: raw_lunar_silver to dust_lunar_silver: gave 4 dust_lunar_silver (201 ticks)
+[17:48:12] [Server thread] [INFO] [SkyShots] q248 PASS Mekanism purification_chamber: raw_lunar_silver to clump_lunar_silver: gave 2 clump_lunar_silver (201 ticks)
+[17:48:12] [Server thread] [INFO] [SkyShots] q248 PASS Mekanism chemical_injection_chamber: raw_sanguinite to shard_sanguinite: gave 8 shard_sanguinite (201 ticks)
+[17:48:12] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q248_vue_8.png  sky=1.683 ms/frame over 310 frames  fps=11  land=scarlet_wastes  dome=color
+[17:48:14] [Server thread] [INFO] [SkyShots] q248 PASS Mekanism purification_chamber: shard_sanguinite to clump_sanguinite: gave 1 clump_sanguinite (201 ticks)
+[17:48:14] [Server thread] [INFO] [SkyShots] q248   fusion begins: true, injectors 8
+[17:48:16] [Server thread] [INFO] [SkyShots] q248 PASS AE2 inscriber: printed lunar circuit: gave 1 circuit_lunaire, top 1 MaterialItem[engineering_processor_press] (120 ticks)
+[17:48:16] [Server thread] [INFO] [SkyShots] q248   fusion begins: true, injectors 8
+[17:48:17] [Render thread] [INFO] Behemoth Moon: creature model butin_khar_zuul_meteor read (4 nodes, 1 meshes, 1 clips)
+[17:48:17] [Server thread] [INFO] [SkyShots] q248 PASS Mekanism crusher: clump_sanguinite to dirty_dust_sanguinite: gave 1 dirty_dust_sanguinite (201 ticks)
+[17:48:17] [Server thread] [INFO] [SkyShots] q248 PASS bees: nest 1 in the Vale: cooldown 24000, pollen left 1, born productivebees:digger_bee, with jade pollen behemothmoon:jade_du_val (1 ticks)
+[17:48:17] [Server thread] [INFO] [SkyShots] q248 PASS bees: nest 2 in the Vale: cooldown 24000, pollen left 1, born productivebees:mason_bee, with jade pollen behemothmoon:jade_du_val (1 ticks)
+[17:48:17] [Server thread] [INFO] [SkyShots] q248 PASS bees: nest 3 in the Vale: cooldown 24000, pollen left 1, born productivebees:digger_bee, with jade pollen behemothmoon:jade_du_val (1 ticks)
+[17:48:17] [Server thread] [INFO] [SkyShots] q248 PASS bees: nest 4 in the Vale: cooldown 24000, pollen left 1, born behemothmoon:jade_du_val (1 ticks)
+[17:48:17] [Server thread] [INFO] [SkyShots] q248 PASS bees: nest 5 in the Vale: cooldown 24000, pollen left 1, born productivebees:mason_bee, with jade pollen behemothmoon:jade_du_val (1 ticks)
+[17:48:17] [Server thread] [INFO] [SkyShots] q248 PASS bees: nest 6 in the Vale: cooldown 24000, pollen left 1, born productivebees:mason_bee, with jade pollen behemothmoon:jade_du_val (1 ticks)
+[17:48:17] [Server thread] [INFO] [SkyShots] q248 PASS bees: a jade bee and a block of lunar_silver: [behemothmoon:lunar_silver] (1 ticks)
+[17:48:17] [Server thread] [INFO] [SkyShots] q248 PASS bees: a jade bee and a block of sanguinite: [behemothmoon:sanguinite] (1 ticks)
+[17:48:17] [Server thread] [INFO] [SkyShots] q248 PASS Mekanism enrichment_chamber: dirty_dust_sanguinite to dust_sanguinite: gave 1 dust_sanguinite (201 ticks)
+[17:48:17] [Server thread] [INFO] [SkyShots] q248 FAIL bees: a sanguinite bee forages, comes home and fills her comb: java.lang.IllegalStateException: no getOccupantCount in cy.jdkdigital.productivebees.common.block.entity.AdvancedBeehiveBlockEntity at TRANSFORMER/behemothmoon@2.44.0/dev.behemothmoon.client.Essais.faire(Essais.java:309)
+[17:48:18] [Server thread] [INFO] [SkyShots] q248 PASS Mekanism energized_smelter: dust_sanguinite to sanguinite_ingot: gave 1 sanguinite_ingot (201 ticks)
+[17:48:18] [Server thread] [INFO] [SkyShots] q248 PASS AE2 inscriber: lunar processor: gave 1 processeur_lunaire, top 0 air (120 ticks)
+[17:48:20] [Server thread] [INFO] [SkyShots] q248 PASS Mekanism chemical_injection_chamber: deep_heliorite_ore to heliorite: gave 2 heliorite (201 ticks)
+[17:48:21] [Server thread] [INFO] [SkyShots] q248 PASS Draconic fusion: alliage_des_arts: gave 1 alliage_des_arts, state CRAFTING (144 ticks)
+[17:48:21] [Server thread] [INFO] [SkyShots] q235 1298 wound: lava_golem -965.3 by player
+[17:48:21] [Server thread] [INFO] [trace] golem signalled at -904, 102, -808
+[17:48:22] [Server thread] [INFO] SkyTester has completed the challenge [Lava Golem]
+[17:48:22] [Server thread] [INFO] [SkyShots] q235 1298 wound: lava_golem -965.3 by player
+[17:48:22] [Server thread] [INFO] [trace] golem signalled at -904, 102, -808
+[17:48:22] [Server thread] [INFO] [SkyShots] q235 1298 wound: lava_golem -965.3 by player
+[17:48:22] [Server thread] [INFO] [trace] golem signalled at -904, 102, -808
+[17:48:22] [Server thread] [INFO] [SkyShots] q235 1298 wound: lava_golem -965.3 by player
+[17:48:22] [Server thread] [INFO] [trace] golem signalled at -904, 102, -808
+[17:48:22] [Server thread] [INFO] [SkyShots] q235 1298 wound: lava_golem -965.3 by player
+[17:48:22] [Server thread] [INFO] [trace] golem signalled at -904, 102, -808
+[17:48:22] [Server thread] [INFO] [SkyShots] q235 1298 wound: lava_golem -965.3 by player
+[17:48:22] [Server thread] [INFO] [trace] golem signalled at -904, 102, -808
+[17:48:22] [Server thread] [INFO] [SkyShots] q248 PASS models: behemothmoon:lava_golem taken and taught by hand: 6 kills taught {data_model:{data:6,id:"behemothmoon:lava_golem"}} (1 ticks)
+[17:48:22] [Render thread] [INFO] [System] [CHAT] Successfully constructed a Lava Golem Data Model
+[17:48:22] [Render thread] [INFO] [System] [CHAT] SkyTester has completed the challenge [Lava Golem]
+[17:48:22] [Render thread] [INFO] Loaded 403 advancements
+[17:48:22] [Server thread] [INFO] [SkyShots] q248 PASS models: behemothmoon:lava_golem simulated, its loot fabricated: chamber gave 1 behemoon_prediction and 0 air, fabricator [6 fragment_de_basalte] (17 ticks)
+[17:48:22] [Server thread] [INFO] [SkyShots] q235 1316 wound: legionnaire_de_ligne -984.3 by player
+[17:48:22] [Render thread] [INFO] [System] [CHAT] Successfully constructed a Line Legionnaire Data Model
+[17:48:22] [Server thread] [INFO] [SkyShots] q235 1316 wound: legionnaire_de_ligne -984.3 by player
+[17:48:22] [Server thread] [INFO] [SkyShots] q235 1316 wound: legionnaire_de_ligne -984.3 by player
+[17:48:22] [Server thread] [INFO] [SkyShots] q235 1316 wound: legionnaire_de_ligne -984.3 by player
+[17:48:22] [Server thread] [INFO] [SkyShots] q235 1316 wound: legionnaire_de_ligne -984.3 by player
+[17:48:22] [Server thread] [INFO] [SkyShots] q235 1316 wound: legionnaire_de_ligne -984.3 by player
+[17:48:22] [Server thread] [INFO] [SkyShots] q248 PASS models: behemothmoon:legionnaire taken and taught by hand: 6 kills taught {data_model:{data:6,id:"behemothmoon:legionnaire"}} (1 ticks)
+[17:48:23] [Render thread] [INFO] Behemoth Moon: creature model legionnaire_de_ligne read (43 nodes, 21 meshes, 9 clips)
+[17:48:23] [Render thread] [INFO] Loaded 403 advancements
+[17:48:23] [Server thread] [INFO] [SkyShots] q248 PASS Ars Nouveau apparatus: sanguinite soul: holds 1 ame_de_sanguinite, at work false (212 ticks)
+[17:48:23] [Server thread] [INFO] [SkyShots] q235 1324 wound: drake_de_vesh -972.8 by player
+[17:48:23] [Server thread] [INFO] SkyTester has completed the challenge [The Wind Has Fallen]
+[17:48:23] [Server thread] [INFO] [SkyShots] q235 1324 wound: drake_de_vesh -972.8 by player
+[17:48:23] [Server thread] [INFO] [SkyShots] q235 1324 wound: drake_de_vesh -972.8 by player
+[17:48:23] [Server thread] [INFO] [SkyShots] q235 1324 wound: drake_de_vesh -972.8 by player
+[17:48:23] [Server thread] [INFO] [SkyShots] q235 1324 wound: drake_de_vesh -972.8 by player
+[17:48:23] [Server thread] [INFO] [SkyShots] q235 1324 wound: drake_de_vesh -972.8 by player
+[17:48:23] [Server thread] [INFO] [SkyShots] q248 PASS models: behemothmoon:drake_de_vesh taken and taught by hand: 6 kills taught {data_model:{data:6,id:"behemothmoon:drake_de_vesh"}} (1 ticks)
+[17:48:23] [Render thread] [INFO] [System] [CHAT] Successfully constructed a Drake of Vesh Data Model
+[17:48:23] [Render thread] [INFO] [System] [CHAT] SkyTester has completed the challenge [The Wind Has Fallen]
+[17:48:23] [Render thread] [INFO] Loaded 417 advancements
+[17:48:23] [Server thread] [INFO] [SkyShots] q248 PASS models: behemothmoon:legionnaire simulated, its loot fabricated: chamber gave 1 behemoon_prediction and 0 air, fabricator [8 sanguinite_nugget] (17 ticks)
+[17:48:23] [Server thread] [INFO] [SkyShots] q235 1334 wound: behemoth_stalker -992.1 by player
+[17:48:23] [Server thread] [INFO] SkyTester has made the advancement [Giant Slayer]
+[17:48:23] [Server thread] [INFO] [SkyShots] q235 1334 wound: behemoth_stalker -992.1 by player
+[17:48:23] [Server thread] [INFO] [SkyShots] q235 1334 wound: behemoth_stalker -992.1 by player
+[17:48:23] [Server thread] [INFO] [SkyShots] q235 1334 wound: behemoth_stalker -1492.0 by player
+[17:48:23] [Server thread] [INFO] [SkyShots] q235 1334 wound: behemoth_stalker -992.1 by player
+[17:48:23] [Server thread] [INFO] [SkyShots] q235 1334 wound: behemoth_stalker -992.1 by player
+[17:48:23] [Server thread] [INFO] [SkyShots] q248 PASS models: behemothmoon:tracker taken and taught by hand: 6 kills taught {data_model:{data:6,id:"behemothmoon:tracker"}} (1 ticks)
+[17:48:23] [Render thread] [INFO] [System] [CHAT] Successfully constructed a Behemoth Tracker Data Model
+[17:48:23] [Render thread] [INFO] [System] [CHAT] SkyTester has made the advancement [Giant Slayer]
+[17:48:23] [Render thread] [INFO] Loaded 426 advancements
+[17:48:24] [Server thread] [INFO] [SkyShots] q248 PASS Draconic fusion: chaos_shard: gave 2 chaos_shard, state CRAFTING (144 ticks)
+[17:48:24] [Server thread] [INFO] [SkyShots] q248 PASS models: behemothmoon:drake_de_vesh simulated, its loot fabricated: chamber gave 1 behemoon_prediction and 0 air, fabricator [3 ecaille_de_vesh] (17 ticks)
+[17:48:24] [Server thread] [INFO] [SkyShots] q248 PASS models: predictions crafted, argent_lunaire: 1 raw_lunar_silver (1 ticks)
+[17:48:24] [Server thread] [INFO] [SkyShots] q248 PASS models: predictions crafted, charbon_lunaire: 6 lunar_coal (1 ticks)
+[17:48:24] [Server thread] [INFO] [SkyShots] q248 PASS models: predictions crafted, pierre_lunaire: 32 cobbled_lunar_stone (1 ticks)
+[17:48:24] [Server thread] [INFO] [SkyShots] q248 PASS models: predictions crafted, selenite: 1 selenite_gem (1 ticks)
+[17:48:24] [Render thread] [ERROR] Attempted to open botany pot at invalid position BlockPos{x=-950, y=102, z=-812}.
+[17:48:24] [Render thread] [ERROR] Attempted to open botany pot at invalid position BlockPos{x=-950, y=102, z=-812}.
+[17:48:24] [Render thread] [ERROR] Attempted to open botany pot at invalid position BlockPos{x=-947, y=102, z=-812}.
+[17:48:24] [Render thread] [ERROR] Attempted to open botany pot at invalid position BlockPos{x=-947, y=102, z=-812}.
+[17:48:24] [Server thread] [INFO] [SkyShots] q248 PASS models: behemothmoon:tracker simulated, its loot fabricated: chamber gave 1 behemoon_prediction and 0 air, fabricator [2 behemoth_shard] (17 ticks)
+[17:48:24] [Render thread] [ERROR] Attempted to open botany pot at invalid position BlockPos{x=-944, y=102, z=-812}.
+[17:48:24] [Render thread] [ERROR] Attempted to open botany pot at invalid position BlockPos{x=-944, y=102, z=-812}.
+[17:48:24] [Server thread] [INFO] [SkyShots] q248 PASS Botany Pots: orge_ilun: by hand 0 air 0 air, harvest {behemothmoon:orge_ilun=1}, growth -1 (14 ticks)
+[17:48:24] [Server thread] [INFO] [SkyShots] q248 PASS Botany Pots: seigle_embruns: by hand 0 air 0 air, harvest {behemothmoon:seigle_embruns=1}, growth -1 (14 ticks)
+[17:48:25] [Server thread] [INFO] [SkyShots] q248 PASS Apotheosis gem behemothmoon:croissant set in its gear: diamond_sword [attributeslib:cold_damage 8.0]; diamond_boots [attribute.name.generic.movement_speed 0.11999999731779099]; bow [attributeslib:arrow_velocity 0.20000000298023224, attributeslib:arrow_velocity 0.20000000298023224]; diamond_helmet [attributeslib:experience_gained 0.20000000298023224]; diamond_leggings [forge.swim_speed 0.550000011920929];  (1 ticks)
+[17:48:25] [Server thread] [INFO] [SkyShots] q248 PASS Apotheosis gem behemothmoon:val set in its gear: diamond_sword [attributeslib:life_steal 0.07999999821186066]; diamond_chestplate [attributeslib:healing_received 0.20000000298023224]; diamond_pickaxe [attributeslib:mining_speed 0.3499999940395355]; shield []; diamond_helmet [attribute.name.generic.max_health 6.0];  (1 ticks)
+[17:48:25] [Server thread] [INFO] [SkyShots] q248 PASS Apotheosis gem behemothmoon:vesh set in its gear: diamond_sword [attributeslib:current_hp_damage 0.04500000178813934]; diamond_chestplate [attributeslib:ghost_health 6.0]; diamond_boots []; bow [attributeslib:crit_chance 0.15000000596046448, attributeslib:crit_chance 0.15000000596046448];  (1 ticks)
+[17:48:25] [Render thread] [ERROR] Attempted to open botany pot at invalid position BlockPos{x=-941, y=102, z=-812}.
+[17:48:25] [Render thread] [ERROR] Attempted to open botany pot at invalid position BlockPos{x=-941, y=102, z=-812}.
+[17:48:25] [Server thread] [INFO] [SkyShots] q248 PASS Apotheosis gem behemothmoon:legion set in its gear: diamond_sword [attributeslib:crit_damage 0.30000001192092896]; diamond_chestplate [attribute.name.generic.armor 6.0]; shield [attribute.name.generic.armor_toughness 4.0, attribute.name.generic.armor_toughness 4.0]; diamond_leggings [attribute.name.generic.knockback_resistance 0.20000000298023224];  (1 ticks)
+[17:48:25] [Server thread] [INFO] [SkyShots] q248 PASS dimension card, our recipe: 1 dimension_card (1 ticks)
+[17:48:25] [Server thread] [INFO] [SkyShots] q248 PASS dimension card, its own recipe: 1 dimension_card (1 ticks)
+[17:48:25] [Server thread] [INFO] [SkyShots] q248 PASS Botany Pots: prunellier: by hand 0 air 0 air, harvest {behemothmoon:prunelle_du_croissant=3}, growth -1 (20 ticks)
+[17:48:26] [Server thread] [INFO] [SkyShots] q248 PASS Botany Pots: jade: by hand 0 air 0 air, harvest {behemothmoon:jade_leaves=2, behemothmoon:jade_log=4}, growth -1 (28 ticks)
+[17:48:27] [Server thread] [INFO] [SkyShots] q248 PASS bees: 64 combs of jade_du_val in a centrifuge: 64 combs gave {jade_spike=6, pollen_jade=34, wax=63} (192 ticks)
+[17:48:28] [Server thread] [INFO] [SkyShots] q248 PASS bees: 64 combs of lunar_silver in a centrifuge: 64 combs gave {lunar_silver_nugget=78, wax=63} (192 ticks)
+[17:48:28] [Server thread] [INFO] [SkyShots] q248 PASS bees: 64 combs of sanguinite in a centrifuge: 64 combs gave {sanguinite_nugget=79, wax=63} (192 ticks)
+[17:48:29] [Server thread] [INFO] [SkyShots] q248 PASS bees: 64 combs of heliorite in a centrifuge: 64 combs gave {heliorite=2, wax=63} (192 ticks)
+[17:48:38] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q248_vue_14.png  sky=1.048 ms/frame over 446 frames  fps=10  land=scarlet_wastes  dome=color
+[17:49:04] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q248_vue_20.png  sky=0.924 ms/frame over 532 frames  fps=10  land=scarlet_wastes  dome=color
+[17:49:29] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q248_vue_26.png  sky=0.927 ms/frame over 532 frames  fps=11  land=scarlet_wastes  dome=color
+[17:49:37] [Server thread] [INFO] [SkyShots] q248 FAIL bees: lunar silver and sanguinite have a heliorite child:  after 1601 ticks
+[17:50:03] [Server thread] [INFO] [SkyShots] q248 result: 82 passed, 2 failed, 0 left
+[17:50:03] [Render thread] [INFO] [SkyShots] q235 done
+[17:50:08] [Render thread] [INFO] [SkyShots] done
+[17:50:08] [Render thread] [INFO] Stopping!
+[17:50:08] [Server thread] [INFO] SkyTester lost connection: Disconnected
+[17:50:08] [Server thread] [INFO] SkyTester left the game
+[17:50:08] [Server thread] [INFO] Stopping singleplayer server as player logged out
+[17:50:08] [Server thread] [INFO] Stopping server
+[17:50:08] [Server thread] [INFO] Saving players
+[17:50:08] [Server thread] [INFO] Saving worlds
+[17:50:10] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:overworld
+[17:50:10] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/behemothmoon:behemoon
+[17:50:10] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:the_nether
+[17:50:10] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:the_end
+[17:50:10] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/behemothmoon:memoire
+[17:50:10] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/ae2:spatial_storage
+[17:50:10] [Server thread] [INFO] ThreadedAnvilChunkStorage (skyshots_plain): All chunks are saved
+[17:50:10] [Server thread] [INFO] ThreadedAnvilChunkStorage (behemoon): All chunks are saved
+[17:50:10] [Server thread] [INFO] ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[17:50:10] [Server thread] [INFO] ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[17:50:10] [Server thread] [INFO] ThreadedAnvilChunkStorage (memoire): All chunks are saved
+[17:50:10] [Server thread] [INFO] ThreadedAnvilChunkStorage (spatial_storage): All chunks are saved
+[17:50:10] [Server thread] [INFO] ThreadedAnvilChunkStorage: All dimensions are saved

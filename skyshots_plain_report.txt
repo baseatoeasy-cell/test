@@ -1,0 +1,141 @@
+land vale: closest at 672, 100, 640, heart at 763, 100, 731 (reach 128)
+land vale at 763, 78, 731, camera at y=86
+land regolith: closest at 0, 100, 0, heart at 0, 100, 0 (reach 192)
+land regolith at 0, 100, 0, camera at y=69
+land wastes: closest at -832, 100, -768, heart at -923, 100, -859 (reach 128)
+land wastes at -923, 102, -859, camera at y=114
+land sea: closest at -896, 100, -672, heart at -1117, 100, -487 (reach 128)
+land sea at -1117, 63, -487, camera at y=69
+shaders in use: false, dome: color
+scarlet site -922 102 -858, cave BlockPos{x=-915, y=17, z=-854}, sea BlockPos{x=-921, y=63, z=-609}
+scarlet plan: 98 steps
+teleported to -921 103 -845 ok=true
+q235 advancements loaded: 201, recipes 623
+q248 biome behemothmoon:selenian_vale
+q248   models [behemothmoon:lava_golem, behemothmoon:legionnaire, behemothmoon:drake_de_vesh, behemothmoon:tracker]
+q248 trials: 84
+q248   the altar holds prosperity_seed_base lunar_silver_ingot supremium_essence lunar_silver_ingot supremium_essence lunar_silver_ingot supremium_essence lunar_silver_ingot supremium_essence 
+q248 PASS seeds lunar_silver, planted, grown, harvested: ripe after 41 random ticks (about 2.3 minutes of play), gave {mysticalagriculture:lunar_silver_essence=1, mysticalagriculture:lunar_silver_seeds=1}, Block{minecraft:air} (11 ticks)
+q248 PASS seeds selenite, planted, grown, harvested: ripe after 40 random ticks (about 2.3 minutes of play), gave {mysticalagriculture:selenite_essence=1, mysticalagriculture:selenite_seeds=1}, Block{minecraft:air} (11 ticks)
+q248 PASS seeds sanguinite, planted, grown, harvested: ripe after 57 random ticks (about 3.2 minutes of play), gave {mysticalagriculture:sanguinite_essence=1, mysticalagriculture:sanguinite_seeds=1}, Block{minecraft:air} (15 ticks)
+q248 PASS seeds drake_de_vesh, planted, grown, harvested: ripe after 25 random ticks (about 1.4 minutes of play), gave {mysticalagriculture:drake_de_vesh_essence=1, mysticalagriculture:drake_de_vesh_seeds=1}, Block{minecraft:air} (7 ticks)
+q248 PASS seeds lava_golem, planted, grown, harvested: ripe after 52 random ticks (about 3.0 minutes of play), gave {mysticalagriculture:lava_golem_essence=1, mysticalagriculture:lava_golem_seeds=1}, Block{minecraft:air} (14 ticks)
+q248 PASS seeds heliorite, planted, grown, harvested: ripe after 230 random ticks (about 13.1 minutes of play), gave {mysticalagriculture:heliorite_essence=1, mysticalagriculture:heliorite_seeds=1}, Block{minecraft:air} (58 ticks)
+q248 PASS seeds valcorne, planted, grown, harvested: ripe after 66 random ticks (about 3.8 minutes of play), gave {mysticalagriculture:valcorne_essence=1, mysticalagriculture:valcorne_seeds=1}, Block{minecraft:air} (17 ticks)
+q248 PASS seeds lunar_silver, infusion altar: made 1 lunar_silver_seeds (101 ticks)
+q248   the altar holds prosperity_seed_base sanguinite_ingot supremium_essence sanguinite_ingot supremium_essence sanguinite_ingot supremium_essence sanguinite_ingot supremium_essence 
+q248 PASS essences crafted: lunar_silver_ingot: 8 essences = 2 lunar_silver_ingot (1 ticks)
+q248 PASS essences crafted: criniere_valcorne: 8 essences = 4 criniere_valcorne (1 ticks)
+q248 PASS essences crafted: selenite_gem: 8 essences = 2 selenite_gem (1 ticks)
+q248 PASS essences crafted: sanguinite_ingot: 8 essences = 2 sanguinite_ingot (1 ticks)
+q248 PASS essences crafted: fragment_de_basalte: 8 essences = 4 fragment_de_basalte (1 ticks)
+q248 PASS essences crafted: ecaille_de_vesh: 8 essences = 2 ecaille_de_vesh (1 ticks)
+q248 PASS essences crafted: peau_valcorne: 5 essences = 3 peau_valcorne (1 ticks)
+q248 PASS essences crafted: heliorite: 9 essences = 1 heliorite (1 ticks)
+q248 PASS Create line plaque_trempe_1: step 4 of 4, holds 1 plaque_trempe_1 (76 ticks)
+q248 PASS seeds sanguinite, infusion altar: made 1 sanguinite_seeds (201 ticks)
+q248   the altar holds prosperity_seed_base selenite_gem supremium_essence selenite_gem supremium_essence selenite_gem supremium_essence selenite_gem supremium_essence 
+shot plain_scarlet_q248_vue_2.png  sky=4.421 ms/frame over 230 frames  fps=4  land=scarlet_wastes  dome=color
+q248 PASS seeds selenite, infusion altar: made 1 selenite_seeds (301 ticks)
+q248   the altar holds prosperity_seed_base heliorite_block insanium_essence syrkha_crystal insanium_essence heliorite_block insanium_essence coeur_de_lava_golem insanium_essence 
+q248 PASS Create line plaque_trempe_3: step 6 of 6, holds 1 plaque_trempe_3 (107 ticks)
+q248 PASS Create line plaque_trempe_2: step 8 of 8, holds 1 plaque_trempe_2 (133 ticks)
+q248 PASS seeds heliorite, infusion altar: made 1 heliorite_seeds (401 ticks)
+q248   the altar holds soulium_seed_base soul_jar supremium_essence soul_jar supremium_essence soul_jar supremium_essence soul_jar supremium_essence 
+q248 PASS Create crushing wheels: 8 raw_lunar_silver: gave {crushed_raw_lunar_silver=8, experience_nugget=6}, between the wheels Block{create:crushing_wheel_controller}[facing=down,valid=true] (124 ticks)
+q248 PASS Create crushing wheels: 8 raw_sanguinite: gave {crushed_raw_sanguinite=8, experience_nugget=7}, between the wheels Block{create:crushing_wheel_controller}[facing=down,valid=true] (124 ticks)
+q248 PASS seeds drake_de_vesh, infusion altar: made 1 drake_de_vesh_seeds (490 ticks)
+q248   the altar holds soulium_seed_base soul_jar supremium_essence soul_jar supremium_essence soul_jar supremium_essence soul_jar supremium_essence 
+q248 PASS Create crushing wheels: 8 lunar_silver_ore: gave {crushed_raw_lunar_silver=11, experience_nugget=4}, between the wheels Block{create:crushing_wheel_controller}[facing=down,valid=true] (110 ticks)
+q248 PASS Create line feuille_heliorite: step 12 of 12, holds 1 feuille_heliorite (224 ticks)
+q248 PASS Create crushing wheels: 8 deep_sanguinite_ore: gave {crushed_raw_sanguinite=19, experience_nugget=7}, between the wheels Block{create:crushing_wheel_controller}[facing=down,valid=true] (124 ticks)
+q248 PASS Create crushing wheels: 8 selenite_ore: gave {cobbled_lunar_stone=1, experience_nugget=6, selenite_gem=13}, between the wheels Block{create:crushing_wheel_controller}[facing=down,valid=true] (117 ticks)
+q248 PASS seeds lava_golem, infusion altar: made 1 lava_golem_seeds (586 ticks)
+q248   the altar holds soulium_seed_base soul_jar imperium_essence soul_jar imperium_essence soul_jar imperium_essence soul_jar imperium_essence 
+q248 PASS Create fan, washing crushed_raw_lunar_silver: the depot holds 36 lunar_silver_nugget 0 air 0 air (154 ticks)
+q248 PASS Create fan, washing crushed_raw_sanguinite: the depot holds 36 sanguinite_nugget 3 redstone 0 air (154 ticks)
+q248 PASS heliorite seeds without the block below do not grow: 600 random ticks, still Block{mysticalagriculture:heliorite_crop}[age=0] (600 ticks)
+q248 PASS seeds valcorne, infusion altar: made 1 valcorne_seeds (669 ticks)
+q248 PASS Mekanism antiprotonic_nucleosynthesizer: heliorite to heliorite_chargee: gave 1 heliorite_chargee (7 ticks)
+q248 PASS Mekanism enrichment_chamber: raw_lunar_silver to dust_lunar_silver: gave 4 dust_lunar_silver (201 ticks)
+q248 PASS Mekanism purification_chamber: raw_lunar_silver to clump_lunar_silver: gave 2 clump_lunar_silver (201 ticks)
+q248 PASS Mekanism chemical_injection_chamber: raw_sanguinite to shard_sanguinite: gave 8 shard_sanguinite (201 ticks)
+shot plain_scarlet_q248_vue_8.png  sky=1.683 ms/frame over 310 frames  fps=11  land=scarlet_wastes  dome=color
+q248 PASS Mekanism purification_chamber: shard_sanguinite to clump_sanguinite: gave 1 clump_sanguinite (201 ticks)
+q248   fusion begins: true, injectors 8
+q248 PASS AE2 inscriber: printed lunar circuit: gave 1 circuit_lunaire, top 1 MaterialItem[engineering_processor_press] (120 ticks)
+q248   fusion begins: true, injectors 8
+q248 PASS Mekanism crusher: clump_sanguinite to dirty_dust_sanguinite: gave 1 dirty_dust_sanguinite (201 ticks)
+q248 PASS bees: nest 1 in the Vale: cooldown 24000, pollen left 1, born productivebees:digger_bee, with jade pollen behemothmoon:jade_du_val (1 ticks)
+q248 PASS bees: nest 2 in the Vale: cooldown 24000, pollen left 1, born productivebees:mason_bee, with jade pollen behemothmoon:jade_du_val (1 ticks)
+q248 PASS bees: nest 3 in the Vale: cooldown 24000, pollen left 1, born productivebees:digger_bee, with jade pollen behemothmoon:jade_du_val (1 ticks)
+q248 PASS bees: nest 4 in the Vale: cooldown 24000, pollen left 1, born behemothmoon:jade_du_val (1 ticks)
+q248 PASS bees: nest 5 in the Vale: cooldown 24000, pollen left 1, born productivebees:mason_bee, with jade pollen behemothmoon:jade_du_val (1 ticks)
+q248 PASS bees: nest 6 in the Vale: cooldown 24000, pollen left 1, born productivebees:mason_bee, with jade pollen behemothmoon:jade_du_val (1 ticks)
+q248 PASS bees: a jade bee and a block of lunar_silver: [behemothmoon:lunar_silver] (1 ticks)
+q248 PASS bees: a jade bee and a block of sanguinite: [behemothmoon:sanguinite] (1 ticks)
+q248 PASS Mekanism enrichment_chamber: dirty_dust_sanguinite to dust_sanguinite: gave 1 dust_sanguinite (201 ticks)
+q248 FAIL bees: a sanguinite bee forages, comes home and fills her comb: java.lang.IllegalStateException: no getOccupantCount in cy.jdkdigital.productivebees.common.block.entity.AdvancedBeehiveBlockEntity at TRANSFORMER/behemothmoon@2.44.0/dev.behemothmoon.client.Essais.faire(Essais.java:309)
+q248 PASS Mekanism energized_smelter: dust_sanguinite to sanguinite_ingot: gave 1 sanguinite_ingot (201 ticks)
+q248 PASS AE2 inscriber: lunar processor: gave 1 processeur_lunaire, top 0 air (120 ticks)
+q248 PASS Mekanism chemical_injection_chamber: deep_heliorite_ore to heliorite: gave 2 heliorite (201 ticks)
+q248 PASS Draconic fusion: alliage_des_arts: gave 1 alliage_des_arts, state CRAFTING (144 ticks)
+q235 1298 wound: lava_golem -965.3 by player
+q235 1298 wound: lava_golem -965.3 by player
+q235 1298 wound: lava_golem -965.3 by player
+q235 1298 wound: lava_golem -965.3 by player
+q235 1298 wound: lava_golem -965.3 by player
+q235 1298 wound: lava_golem -965.3 by player
+q248 PASS models: behemothmoon:lava_golem taken and taught by hand: 6 kills taught {data_model:{data:6,id:"behemothmoon:lava_golem"}} (1 ticks)
+q248 PASS models: behemothmoon:lava_golem simulated, its loot fabricated: chamber gave 1 behemoon_prediction and 0 air, fabricator [6 fragment_de_basalte] (17 ticks)
+q235 1316 wound: legionnaire_de_ligne -984.3 by player
+q235 1316 wound: legionnaire_de_ligne -984.3 by player
+q235 1316 wound: legionnaire_de_ligne -984.3 by player
+q235 1316 wound: legionnaire_de_ligne -984.3 by player
+q235 1316 wound: legionnaire_de_ligne -984.3 by player
+q235 1316 wound: legionnaire_de_ligne -984.3 by player
+q248 PASS models: behemothmoon:legionnaire taken and taught by hand: 6 kills taught {data_model:{data:6,id:"behemothmoon:legionnaire"}} (1 ticks)
+q248 PASS Ars Nouveau apparatus: sanguinite soul: holds 1 ame_de_sanguinite, at work false (212 ticks)
+q235 1324 wound: drake_de_vesh -972.8 by player
+q235 1324 wound: drake_de_vesh -972.8 by player
+q235 1324 wound: drake_de_vesh -972.8 by player
+q235 1324 wound: drake_de_vesh -972.8 by player
+q235 1324 wound: drake_de_vesh -972.8 by player
+q235 1324 wound: drake_de_vesh -972.8 by player
+q248 PASS models: behemothmoon:drake_de_vesh taken and taught by hand: 6 kills taught {data_model:{data:6,id:"behemothmoon:drake_de_vesh"}} (1 ticks)
+q248 PASS models: behemothmoon:legionnaire simulated, its loot fabricated: chamber gave 1 behemoon_prediction and 0 air, fabricator [8 sanguinite_nugget] (17 ticks)
+q235 1334 wound: behemoth_stalker -992.1 by player
+q235 1334 wound: behemoth_stalker -992.1 by player
+q235 1334 wound: behemoth_stalker -992.1 by player
+q235 1334 wound: behemoth_stalker -1492.0 by player
+q235 1334 wound: behemoth_stalker -992.1 by player
+q235 1334 wound: behemoth_stalker -992.1 by player
+q248 PASS models: behemothmoon:tracker taken and taught by hand: 6 kills taught {data_model:{data:6,id:"behemothmoon:tracker"}} (1 ticks)
+q248 PASS Draconic fusion: chaos_shard: gave 2 chaos_shard, state CRAFTING (144 ticks)
+q248 PASS models: behemothmoon:drake_de_vesh simulated, its loot fabricated: chamber gave 1 behemoon_prediction and 0 air, fabricator [3 ecaille_de_vesh] (17 ticks)
+q248 PASS models: predictions crafted, argent_lunaire: 1 raw_lunar_silver (1 ticks)
+q248 PASS models: predictions crafted, charbon_lunaire: 6 lunar_coal (1 ticks)
+q248 PASS models: predictions crafted, pierre_lunaire: 32 cobbled_lunar_stone (1 ticks)
+q248 PASS models: predictions crafted, selenite: 1 selenite_gem (1 ticks)
+q248 PASS models: behemothmoon:tracker simulated, its loot fabricated: chamber gave 1 behemoon_prediction and 0 air, fabricator [2 behemoth_shard] (17 ticks)
+q248 PASS Botany Pots: orge_ilun: by hand 0 air 0 air, harvest {behemothmoon:orge_ilun=1}, growth -1 (14 ticks)
+q248 PASS Botany Pots: seigle_embruns: by hand 0 air 0 air, harvest {behemothmoon:seigle_embruns=1}, growth -1 (14 ticks)
+q248 PASS Apotheosis gem behemothmoon:croissant set in its gear: diamond_sword [attributeslib:cold_damage 8.0]; diamond_boots [attribute.name.generic.movement_speed 0.11999999731779099]; bow [attributeslib:arrow_velocity 0.20000000298023224, attributeslib:arrow_velocity 0.20000000298023224]; diamond_helmet [attributeslib:experience_gained 0.20000000298023224]; diamond_leggings [forge.swim_speed 0.550000011920929];  (1 ticks)
+q248 PASS Apotheosis gem behemothmoon:val set in its gear: diamond_sword [attributeslib:life_steal 0.07999999821186066]; diamond_chestplate [attributeslib:healing_received 0.20000000298023224]; diamond_pickaxe [attributeslib:mining_speed 0.3499999940395355]; shield []; diamond_helmet [attribute.name.generic.max_health 6.0];  (1 ticks)
+q248 PASS Apotheosis gem behemothmoon:vesh set in its gear: diamond_sword [attributeslib:current_hp_damage 0.04500000178813934]; diamond_chestplate [attributeslib:ghost_health 6.0]; diamond_boots []; bow [attributeslib:crit_chance 0.15000000596046448, attributeslib:crit_chance 0.15000000596046448];  (1 ticks)
+q248 PASS Apotheosis gem behemothmoon:legion set in its gear: diamond_sword [attributeslib:crit_damage 0.30000001192092896]; diamond_chestplate [attribute.name.generic.armor 6.0]; shield [attribute.name.generic.armor_toughness 4.0, attribute.name.generic.armor_toughness 4.0]; diamond_leggings [attribute.name.generic.knockback_resistance 0.20000000298023224];  (1 ticks)
+q248 PASS dimension card, our recipe: 1 dimension_card (1 ticks)
+q248 PASS dimension card, its own recipe: 1 dimension_card (1 ticks)
+q248 PASS Botany Pots: prunellier: by hand 0 air 0 air, harvest {behemothmoon:prunelle_du_croissant=3}, growth -1 (20 ticks)
+q248 PASS Botany Pots: jade: by hand 0 air 0 air, harvest {behemothmoon:jade_leaves=2, behemothmoon:jade_log=4}, growth -1 (28 ticks)
+q248 PASS bees: 64 combs of jade_du_val in a centrifuge: 64 combs gave {jade_spike=6, pollen_jade=34, wax=63} (192 ticks)
+q248 PASS bees: 64 combs of lunar_silver in a centrifuge: 64 combs gave {lunar_silver_nugget=78, wax=63} (192 ticks)
+q248 PASS bees: 64 combs of sanguinite in a centrifuge: 64 combs gave {sanguinite_nugget=79, wax=63} (192 ticks)
+q248 PASS bees: 64 combs of heliorite in a centrifuge: 64 combs gave {heliorite=2, wax=63} (192 ticks)
+shot plain_scarlet_q248_vue_14.png  sky=1.048 ms/frame over 446 frames  fps=10  land=scarlet_wastes  dome=color
+shot plain_scarlet_q248_vue_20.png  sky=0.924 ms/frame over 532 frames  fps=10  land=scarlet_wastes  dome=color
+shot plain_scarlet_q248_vue_26.png  sky=0.927 ms/frame over 532 frames  fps=11  land=scarlet_wastes  dome=color
+q248 FAIL bees: lunar silver and sanguinite have a heliorite child:  after 1601 ticks
+q248 result: 82 passed, 2 failed, 0 left
+q235 done
+done
