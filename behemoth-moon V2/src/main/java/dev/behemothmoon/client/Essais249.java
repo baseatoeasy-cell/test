@@ -467,7 +467,8 @@ final class Essais249 {
             p.onUpdateAbilities();
         }, 420);
         SkyShots.say239(server, q -> {
-            ok(faille.isRemoved(), "everyone gone, it has collapsed; left behind: " + w.getEntitiesOfClass(Mob.class, new AABB(faille.blockPosition()).inflate(100), m -> m.getTags().contains(Failles.MARQUE)).size());
+            int n = w.getEntitiesOfClass(Mob.class, new AABB(faille.blockPosition()).inflate(100), m -> m.getTags().contains(Failles.MARQUE)).size();
+            ok(faille.isRemoved() && n == 0, "everyone gone, it has collapsed; left behind: " + n);
             SkyShots.look(server, new Vec3(o.getX() + 0.5, o.getY(), o.getZ() - 4), new Vec3(o.getX() + 0.5, o.getY() + 1.8, o.getZ() + 4.5));
         }, 40);
         SkyShots.say239(server, q -> {

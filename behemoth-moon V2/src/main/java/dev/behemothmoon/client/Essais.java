@@ -882,7 +882,7 @@ final class Essais {
         essai("bees: a sanguinite bee forages, comes home and fills her comb", 7000, () -> {
             poser(maison.above(), bloc("productivebees:advanced_oak_beehive", "facing", "south"));
             for (int i = -1; i <= 1; i++) {
-                poser(maison.offset(i, -1, 4), bloc("selenian_grass"));
+                poser(maison.offset(i, -1, 4), bloc("selenian_grass_block"));
                 poser(maison.offset(i, 0, 4), bloc("selenite_rose"));
             }
             ouvriere[0] = abeille("sanguinite", maison.offset(0, 1, 2));

@@ -37,6 +37,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.storage.loot.LootDataType;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.common.Tags;
@@ -74,8 +75,10 @@ public final class Failles {
     private static final Map<String, int[]> TEINTES = Map.of("minecraft:the_nether", new int[]{0xFF6A1E, 0xFFC94A}, "minecraft:the_end", new int[]{0xC47AFF, 0xF2EFA0}, "twilightforest:twilight_forest", new int[]{0x46D08A, 0xC2F59A},
             "aether:the_aether", new int[]{0x86D4FF, 0xFFE9A6}, "undergarden:undergarden", new int[]{0x8FBF3C, 0xD8E27A}, "deeperdarker:otherside", new int[]{0x1FD0C8, 0x0E5F78}, "eternal_starlight:starlight", new int[]{0x6F8CFF, 0xBFE4FF},
             "the_bumblezone:the_bumblezone", new int[]{0xFFB000, 0xFFE57A});
+    private static final java.util.regex.Pattern PAS_UN_COFFRE = java.util.regex.Pattern.compile("boss|trophy|reward|jackpot|bonus|useless|dropper|dispenser|_key|spawner");
     private static List<Monde> mondes;
     private static final Map<UUID, Long> DERNIERE = new HashMap<>();
+    private static final List<Faille> OUVERTES = new ArrayList<>();
 
     private Failles() {
     }
@@ -111,9 +114,13 @@ public final class Failles {
         Map<EntityType<?>, Integer> m = new LinkedHashMap<>();
         int brume = -1, ciel = -1;
         for (Holder<Biome> b : w.getChunkSource().getGenerator().getBiomeSource().possibleBiomes()) {
-            for (var x : b.value().getMobSettings().getMobs(MobCategory.MONSTER).unwrap()) {
-                if (convient(x.type)) {
-                    m.merge(x.type, x.getWeight().asInt(), Math::max);
+            for (MobCategory g : MobCategory.values()) { // (a mod may have its own families of monsters, as the Aether does)
+                if (!g.isFriendly()) {
+                    for (var x : b.value().getMobSettings().getMobs(g).unwrap()) {
+                        if (convient(x.type)) {
+                            m.merge(x.type, x.getWeight().asInt(), Math::max);
+                        }
+                    }
                 }
             }
             if (brume < 0) {
@@ -128,8 +135,9 @@ public final class Failles {
         List<ResourceLocation> c = new ArrayList<>();
         for (ResourceLocation t : s.getLootData().getKeys(LootDataType.TABLE)) {
             String p = t.getPath();
-            if (t.getNamespace().equals(id.getNamespace()) && p.contains("chest") && !p.contains("boss") && !p.contains("trophy") && !p.contains("reward") && (nether || end || !p.contains("treasure"))
-                    && (!nether || p.contains("nether") || p.contains("bastion")) && (!end || p.contains("end_city"))) {
+            // (what a mod itself calls a chest's table, wherever it keeps it: never what a boss guards)
+            if (t.getNamespace().equals(id.getNamespace()) && !PAS_UN_COFFRE.matcher(p).find() && (nether || end || !p.contains("treasure")) && (!nether || p.contains("nether") || p.contains("bastion")) && (!end || p.contains("end_city"))
+                    && s.getLootData().getLootTable(t).getParamSet() == LootContextParamSets.CHEST) {
                 c.add(t);
             }
         }
@@ -140,7 +148,7 @@ public final class Failles {
 
     private static boolean convient(EntityType<?> t) {
         var p = SpawnPlacements.getPlacementType(t);
-        return !t.is(Tags.EntityTypes.BOSSES) && t.getCategory() == MobCategory.MONSTER && t.getWidth() <= 3 && t.getHeight() <= 4.5F && p != SpawnPlacements.Type.IN_WATER && p != SpawnPlacements.Type.IN_LAVA
+        return !t.is(Tags.EntityTypes.BOSSES) && !t.getCategory().isFriendly() && t.getWidth() <= 3 && t.getHeight() <= 4.5F && p != SpawnPlacements.Type.IN_WATER && p != SpawnPlacements.Type.IN_LAVA
                 && t != EntityType.CREEPER;
     }
 
@@ -188,12 +196,16 @@ public final class Failles {
         f.moveTo(at.x, at.y, at.z, 0, 0);
         f.monde(m);
         w.addFreshEntity(f);
+        OUVERTES.add(f);
         w.playSound(null, at.x, at.y, at.z, SoundEvents.END_PORTAL_SPAWN, SoundSource.HOSTILE, 1.6F, 1.5F);
         return f;
     }
 
     @SubscribeEvent
     public static void tick(TickEvent.LevelTickEvent e) {
+        if (e.phase == TickEvent.Phase.END && e.level instanceof ServerLevel w && w.dimension() == Behemoon.LEVEL && w.getGameTime() % 20 == 0) {
+            OUVERTES.removeIf(f -> !f.veiller());
+        }
         if (e.phase != TickEvent.Phase.END || !(e.level instanceof ServerLevel w) || w.dimension() != Behemoon.LEVEL || w.getGameTime() % 200 != 0 || w.getDifficulty() == Difficulty.PEACEFUL) {
             return;
         }
@@ -260,6 +272,7 @@ public final class Failles {
     public static void fin(ServerStoppedEvent e) {
         mondes = null;
         DERNIERE.clear();
+        OUVERTES.clear();
     }
 
     /** The worlds whose rift he has closed. */

@@ -32,6 +32,7 @@ import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.monster.Slime;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -223,8 +224,7 @@ public final class Faille extends Entity {
 
     private void combat(ServerLevel w) {
         List<ServerPlayer> la = la();
-        seuls = la.isEmpty() ? seuls + 1 : 0;
-        if (--temps <= 0 || seuls > 300) {
+        if (--temps <= 0) {
             for (ServerPlayer p : la) {
                 p.displayClientMessage(Component.translatable("behemothmoon.faille.tombee", nom()).withStyle(ChatFormatting.RED), false);
             }
@@ -239,12 +239,12 @@ public final class Faille extends Entity {
             }
         }
         if (t % 5 == 0) { // (before the count: a slime that splits is not beaten)
-            for (var x : w.getEntitiesOfClass(net.minecraft.world.entity.monster.Slime.class, getBoundingBox().inflate(48), x -> x.tickCount < 30 && !x.getTags().contains(Failles.MARQUE) && monde.monstres().containsKey(x.getType()))) {
+            for (var x : w.getEntitiesOfClass(Slime.class, getBoundingBox().inflate(48), x -> x.tickCount < 30 && !x.getTags().contains(Failles.MARQUE) && monde.monstres().containsKey(x.getType()))) {
                 compter(x);
             }
         }
         if (t % 10 == 0) {
-            sortis.removeIf(u -> !(w.getEntity(u) instanceof LivingEntity e) || !e.isAlive());
+            sortis.removeIf(u -> !(w.getEntity(u) instanceof LivingEntity e) || !e.isAlive() && !(e instanceof Slime)); // (a slime is only gone once its pieces are there)
             for (UUID u : sortis) {
                 if (w.getEntity(u) instanceof Mob m) {
                     if (m.distanceToSqr(this) > 44 * 44 || m.getY() < getY() - 24) { // (none gets lost)
@@ -254,11 +254,6 @@ public final class Faille extends Entity {
                         la.stream().filter(p -> !p.getAbilities().invulnerable).min(java.util.Comparator.comparingDouble(m::distanceToSqr)).ifPresent(m::setTarget);
                     }
                 }
-            }
-        }
-        for (ServerPlayer p : new ArrayList<>(barre.getPlayers())) {
-            if (!la.contains(p)) {
-                barre.removePlayer(p);
             }
         }
         la.forEach(p -> {
@@ -279,6 +274,28 @@ public final class Faille extends Entity {
                 playSound(SoundEvents.AMETHYST_BLOCK_RESONATE, 2.0F, 0.7F);
             }
         }
+    }
+
+    /** Each second, from the world itself (far from everyone, a rift no longer lives): who has left sees it no more; and left alone, it falls. */
+    boolean veiller() {
+        List<ServerPlayer> la = la();
+        if (barre != null) {
+            new ArrayList<>(barre.getPlayers()).stream().filter(p -> isRemoved() || !la.contains(p)).forEach(barre::removePlayer);
+        }
+        if (isRemoved()) {
+            return false;
+        }
+        seuls = la.isEmpty() && etat() >= OUVRE && etat() <= SOUFFLE ? seuls + 1 : 0;
+        if (seuls >= 15) {
+            for (UUID u : venus) {
+                if (level().getServer().getPlayerList().getPlayer(u) instanceof ServerPlayer p) {
+                    p.displayClientMessage(Component.translatable("behemothmoon.faille.tombee", nom()).withStyle(ChatFormatting.RED), false);
+                }
+            }
+            discard();
+            return false;
+        }
+        return true;
     }
 
     /** One more of its own: the pieces of a slime, what a piglin becomes. */
@@ -419,7 +436,10 @@ public final class Faille extends Entity {
                 barre.removeAllPlayers();
             }
             for (UUID u : sortis) {
-                if (((ServerLevel) level()).getEntity(u) instanceof Mob m && m.isAlive()) {
+                if (((ServerLevel) level()).getEntity(u) instanceof Mob m) {
+                    if (m instanceof Slime x) { // (dying, it would still split)
+                        x.setSize(1, false);
+                    }
                     ((ServerLevel) level()).sendParticles(ParticleTypes.REVERSE_PORTAL, m.getX(), m.getY(0.5), m.getZ(), 20, 0.3, 0.6, 0.3, 0.05);
                     m.discard();
                 }
