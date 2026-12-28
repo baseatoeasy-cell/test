@@ -1,0 +1,80 @@
+[18:03:33] [Render thread] [INFO] [SkyShots] cinema: image 912, PLAY shot 5 (mer) at 27.92, cast 42, 7 fps T: inffancy fancy-clouds B: 2
+[18:03:40] [Render thread] [INFO] [SkyShots] cinema: image 960, PLAY shot 5 (mer) at 29.92, cast 42, 8 fps T: inffancy fancy-clouds B: 2
+[18:03:46] [Render thread] [INFO] [SkyShots] cinema: image 1008, PLAY shot 5 (mer) at 31.92, cast 42, 9 fps T: inffancy fancy-clouds B: 2
+[18:03:48] [Render thread] [INFO] [SkyShots] cinema: image 1026: WAIT shot 6 (grotte) at 32.67, cast 0
+[18:03:48] [Server thread] [WARN] Can't keep up! Is the server overloaded? Running 31792ms or 635 ticks behind
+[18:03:52] [Render thread] [INFO] [Cinema] grotte on screen after 4.00 s in the black
+[18:03:52] [Render thread] [INFO] [SkyShots] cinema: image 1041: PLAY shot 6 (grotte) at 33.29, cast 7
+[18:03:53] [Render thread] [INFO] [SkyShots] cinema: image 1056, PLAY shot 6 (grotte) at 33.92, cast 7, 11 fps T: inffancy fancy-clouds B: 2
+[18:03:58] [Render thread] [INFO] [SkyShots] cinema: image 1104, PLAY shot 6 (grotte) at 35.92, cast 7, 10 fps T: inffancy fancy-clouds B: 2
+[18:04:03] [Render thread] [INFO] [SkyShots] cinema: image 1152, PLAY shot 6 (grotte) at 37.92, cast 7, 10 fps T: inffancy fancy-clouds B: 2
+[18:04:07] [Render thread] [INFO] [SkyShots] cinema: image 1194: WAIT shot 7 (ecarlate) at 39.67, cast 0
+[18:04:08] [Render thread] [INFO] [SkyShots] cinema: image 1200, WAIT shot 7 (ecarlate) at 39.92, cast 0, 10 fps T: inffancy fancy-clouds B: 2
+[18:04:15] [Server thread] [WARN] Can't keep up! Is the server overloaded? Running 11698ms or 233 ticks behind
+[18:04:20] [Render thread] [INFO] [Cinema] ecarlate on screen after 12.29 s in the black
+[18:04:20] [Render thread] [INFO] Behemoth Moon: creature model fauchecendre read (125 nodes, 93 meshes, 11 clips)
+[18:04:20] [Render thread] [INFO] Behemoth Moon: creature model tusker read (101 nodes, 76 meshes, 10 clips)
+[18:04:20] [Render thread] [INFO] Behemoth Moon: creature model charognard_ecarlate read (256 nodes, 195 meshes, 8 clips)
+[18:04:20] [Render thread] [INFO] [SkyShots] cinema: image 1209: PLAY shot 7 (ecarlate) at 40.29, cast 12
+[18:04:23] [Render thread] [INFO] [SkyShots] cinema: image 1248, PLAY shot 7 (ecarlate) at 41.92, cast 12, 11 fps T: inffancy fancy-clouds B: 2
+[18:04:28] [Render thread] [INFO] [SkyShots] cinema: image 1296, PLAY shot 7 (ecarlate) at 43.92, cast 12, 10 fps T: inffancy fancy-clouds B: 2
+[18:04:32] [Render thread] [INFO] [SkyShots] cinema: image 1344, PLAY shot 7 (ecarlate) at 45.92, cast 12, 12 fps T: inffancy fancy-clouds B: 2
+[18:04:33] [Render thread] [INFO] [Cinema] the red moon: day time 5269100, 5 degrees from the middle, 10 up
+[18:04:33] [Render thread] [INFO] Behemoth Moon: creature model prionosuchus_des_greves read (99 nodes, 75 meshes, 10 clips)
+[18:04:33] [Render thread] [INFO] Behemoth Moon: creature model mosasaure_des_gouffres read (79 nodes, 58 meshes, 9 clips)
+[18:04:33] [Render thread] [INFO] [SkyShots] cinema: image 1370: PLAY shot 8 (ecarlate) at 47.00, cast 3
+[18:04:35] [Render thread] [INFO] [SkyShots] cinema: image 1392, PLAY shot 8 (ecarlate) at 47.92, cast 3, 14 fps T: inffancy fancy-clouds B: 2
+[18:04:38] [Render thread] [INFO] [SkyShots] cinema: image 1440, PLAY shot 8 (ecarlate) at 49.92, cast 3, 15 fps T: inffancy fancy-clouds B: 2
+[18:04:41] [Server thread] [WARN] Can't keep up! Is the server overloaded? Running 10860ms or 217 ticks behind
+[18:04:41] [Render thread] [INFO] [SkyShots] cinema: image 1488, PLAY shot 8 (ecarlate) at 51.92, cast 3, 16 fps T: inffancy fancy-clouds B: 2
+[18:04:42] [Render thread] [INFO] [SkyShots] cinema: image 1506: WAIT shot 9 (val) at 52.67, cast 0
+[18:04:43] [Render thread] [INFO] [Cinema] the sky: day time 2872000, yaw -113.390175, pitch -39.038445 (score -2.76)
+[18:04:53] [Render thread] [INFO] [Cinema] val on screen after 10.32 s in the black
+[18:04:53] [Render thread] [INFO] [SkyShots] cinema: image 1521: PLAY shot 9 (val) at 53.29, cast 0
+[18:04:53] [Render thread] [INFO] [SkyShots] cinema: image 1536, PLAY shot 9 (val) at 53.92, cast 0, 19 fps T: inffancy fancy-clouds B: 2
+[18:04:56] [Render thread] [INFO] [SkyShots] cinema: image 1584, PLAY shot 9 (val) at 55.92, cast 0, 18 fps T: inffancy fancy-clouds B: 2
+[18:04:59] [Render thread] [INFO] [SkyShots] cinema: image 1632, PLAY shot 9 (val) at 57.92, cast 0, 18 fps T: inffancy fancy-clouds B: 2
+[18:05:01] [Render thread] [INFO] [SkyShots] cinema: image 1680, PLAY shot 9 (val) at 59.92, cast 0, 21 fps T: inffancy fancy-clouds B: 2
+[18:05:01] [Render thread] [INFO] [SkyShots] cinema: image 1683: PLAY shot 10 (val) at 60.04, cast 0
+[18:05:04] [Server thread] [WARN] Can't keep up! Is the server overloaded? Running 8091ms or 161 ticks behind
+[18:05:06] [Render thread] [INFO] [SkyShots] cinema: image 1728, PLAY shot 10 (val) at 61.92, cast 0, 10 fps T: inffancy fancy-clouds B: 2
+[18:05:11] [Render thread] [INFO] [SkyShots] cinema: image 1776, PLAY shot 10 (val) at 63.92, cast 0, 10 fps T: inffancy fancy-clouds B: 2
+[18:05:14] [Render thread] [INFO] [Cinema] the film is over
+[18:05:14] [Server thread] [INFO] [Cinema] SkyTester: the end, after 97 s
+[18:05:14] [Server thread] [INFO] SkyTester a accompli l'exploit légendaire [Porté par la lumière]
+[18:05:14] [Render thread] [INFO] [System] [CHAT] SkyTester a accompli l'exploit légendaire [Porté par la lumière]
+[18:05:14] [Render thread] [INFO] [SkyShots] cinema: image 1803: OFF shot 10 (val) at 65.00, cast 0
+[18:05:14] [Render thread] [INFO] Loaded 107 advancements
+[18:05:16] [Render thread] [INFO] [SkyShots] cinema: image 1824, OFF shot 10 (val) at 65.00, cast 0, 9 fps T: inffancy fancy-clouds B: 2
+[18:05:21] [Render thread] [INFO] [SkyShots] cinema: image 1872, OFF shot 10 (val) at 65.00, cast 0, 10 fps T: inffancy fancy-clouds B: 2
+[18:05:25] [Render thread] [INFO] [SkyShots] cinema: recorded 1911 images
+[18:05:25] [Render thread] [INFO] [SkyShots] cinema: after the film: server at (801.5, 80.0, 734.5), screen at (801.5, 80.0, 734.5), camera is the player true, screen null, interface hidden false, chunks on screen 302, under them Block{behemothmoon:selenian_altar}[awake=true], hour 22019 / 22030, film due false, advancement true, lands visited [selenian_vale], health 20.0, on Behemoon true
+[18:05:26] [Server thread] [WARN] Can't keep up! Is the server overloaded? Running 6959ms or 139 ticks behind
+[18:05:32] [Render thread] [INFO] [SkyShots] cinema: before seeing it again: server at (810.5, 80.0, 738.5), screen at (810.5, 80.0, 738.5), camera is the player true, screen null, interface hidden false, chunks on screen 319, under them Block{behemothmoon:selenian_grass_block}, hour 22269 / 22268, film due false, advancement true, lands visited [selenian_vale], health 20.0, on Behemoon true
+[18:05:32] [Server thread] [INFO] [SkyShots] cinema: again: null
+[18:05:35] [Server thread] [INFO] [Cinema] over the Vale: score 0.70
+[18:05:35] [Server thread] [INFO] [Cinema] the herd at 767, 85, 761, the dragon 13.0 blocks behind, 17 degrees up
+[18:05:35] [Server thread] [INFO] [Cinema] SkyTester watches the arrival again (5 shots set in 14 ms; ready: [mer, ecarlate, grotte])
+[18:05:35] [Render thread] [INFO] [Cinema] the film begins (again)
+[18:05:54] [Render thread] [INFO] [SkyShots] cinema: skipping at WAIT shot 4 (mer) at 18.69, cast 0
+[18:05:55] [Server thread] [INFO] [Cinema] SkyTester: the end, after 20 s
+[18:05:56] [Render thread] [INFO] [Cinema] the film is over
+[18:05:56] [Render thread] [INFO] [SkyShots] cinema: skipped after 2137 ms
+[18:06:02] [Render thread] [INFO] [SkyShots] cinema: after skipping: server at (810.5, 80.0, 738.5), screen at (810.5, 80.0, 738.5), camera is the player true, screen null, interface hidden false, chunks on screen 319, under them Block{behemothmoon:selenian_grass_block}, hour 22881 / 22881, film due false, advancement true, lands visited [selenian_vale], health 20.0, on Behemoon true
+[18:06:02] [Render thread] [INFO] [SkyShots] done
+[18:06:03] [Render thread] [INFO] Stopping!
+[18:06:03] [Server thread] [INFO] SkyTester lost connection: Déconnecté(e)
+[18:06:03] [Server thread] [INFO] SkyTester a quitté la partie
+[18:06:03] [Server thread] [INFO] Stopping singleplayer server as player logged out
+[18:06:03] [Server thread] [INFO] Stopping server
+[18:06:03] [Server thread] [INFO] Saving players
+[18:06:03] [Server thread] [INFO] Saving worlds
+[18:06:04] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:overworld
+[18:06:04] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/behemothmoon:behemoon
+[18:06:04] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:the_end
+[18:06:04] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:the_nether
+[18:06:04] [Server thread] [INFO] ThreadedAnvilChunkStorage (skyshots_plain): All chunks are saved
+[18:06:04] [Server thread] [INFO] ThreadedAnvilChunkStorage (behemoon): All chunks are saved
+[18:06:04] [Server thread] [INFO] ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[18:06:04] [Server thread] [INFO] ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[18:06:04] [Server thread] [INFO] ThreadedAnvilChunkStorage: All dimensions are saved
