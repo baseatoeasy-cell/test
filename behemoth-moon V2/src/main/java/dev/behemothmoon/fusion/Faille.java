@@ -310,7 +310,7 @@ public final class Faille extends Entity {
     }
 
     private Mob sortir(ServerLevel w, boolean chef) {
-        for (int essai = 0; essai < 6; essai++) {
+        for (int essai = 0; essai < 10; essai++) {
             EntityType<?> type = chef && essai == 0 ? plusFort(w) : tirer();
             if (type == null || !(type.create(w) instanceof Mob m)) {
                 continue;
@@ -335,6 +335,9 @@ public final class Faille extends Entity {
             if (!w.addFreshEntity(m)) {
                 continue;
             }
+            if (!Failles.touchable(m)) { // (what nothing can beat would hold the rift open for ever)
+                continue;
+            }
             m.setDeltaMovement(Math.cos(a) * 0.35, 0.3, Math.sin(a) * 0.35);
             m.hasImpulse = true;
             w.sendParticles(ParticleTypes.REVERSE_PORTAL, m.getX(), m.getY(0.5), m.getZ(), 24, 0.3, 0.6, 0.3, 0.05);
@@ -352,8 +355,9 @@ public final class Faille extends Entity {
     }
 
     private EntityType<?> tirer() {
-        int n = random.nextInt(monde.monstres().values().stream().mapToInt(x -> Math.max(1, x)).sum());
-        for (var e : monde.monstres().entrySet()) {
+        var l = monde.monstres().entrySet().stream().filter(x -> !Failles.INTOUCHABLES.contains(x.getKey())).toList();
+        int n = random.nextInt(Math.max(1, l.stream().mapToInt(x -> Math.max(1, x.getValue())).sum()));
+        for (var e : l) {
             n -= Math.max(1, e.getValue());
             if (n < 0) {
                 return e.getKey();
@@ -366,7 +370,7 @@ public final class Faille extends Entity {
         EntityType<?> k = null;
         float v = 0;
         for (EntityType<?> t : monde.monstres().keySet()) {
-            if (t == EntityType.ENDERMAN && monde.monstres().size() > 1) { // (he is at home in every world: not this one's herald)
+            if (t == EntityType.ENDERMAN && monde.monstres().size() > 1 || Failles.INTOUCHABLES.contains(t)) { // (he is at home in every world: not this one's herald)
                 continue;
             }
             if (t.create(w) instanceof Mob m && m.getMaxHealth() > v) {

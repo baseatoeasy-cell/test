@@ -78,6 +78,10 @@ public final class Failles {
     private static final java.util.regex.Pattern PAS_UN_COFFRE = java.util.regex.Pattern.compile("boss|trophy|reward|jackpot|bonus|useless|dropper|dispenser|_key|spawner");
     private static List<Monde> mondes;
     private static final Map<UUID, Long> DERNIERE = new HashMap<>();
+    /** Kinds that no blow can hurt, found out when the first of them comes (the Aether's whirlwinds): they stay on their side. */
+    static final java.util.Set<EntityType<?>> INTOUCHABLES = new java.util.HashSet<>();
+    private static final java.util.Set<EntityType<?>> ESSAYES = new java.util.HashSet<>();
+    private static final net.minecraft.tags.TagKey<EntityType<?>> SANS = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ENTITY_TYPE, BehemothMoon.id("sans_faille"));
     private static final List<Faille> OUVERTES = new ArrayList<>();
 
     private Failles() {
@@ -148,8 +152,28 @@ public final class Failles {
 
     private static boolean convient(EntityType<?> t) {
         var p = SpawnPlacements.getPlacementType(t);
-        return !t.is(Tags.EntityTypes.BOSSES) && !t.getCategory().isFriendly() && t.getWidth() <= 3 && t.getHeight() <= 4.5F && p != SpawnPlacements.Type.IN_WATER && p != SpawnPlacements.Type.IN_LAVA
+        return !t.is(Tags.EntityTypes.BOSSES) && !t.is(SANS) && !t.getCategory().isFriendly() && t.getWidth() <= 3 && t.getHeight() <= 4.5F && p != SpawnPlacements.Type.IN_WATER && p != SpawnPlacements.Type.IN_LAVA
                 && t != EntityType.CREEPER;
+    }
+
+    /** The first of each kind takes one light blow as it comes out: if nothing happens, none of its kind will come. */
+    static boolean touchable(net.minecraft.world.entity.Mob m) {
+        if (ESSAYES.add(m.getType())) {
+            float v = m.getHealth();
+            m.hurt(m.damageSources().generic(), 2);
+            if (m.isAlive() && m.getHealth() >= v) {
+                INTOUCHABLES.add(m.getType());
+                BehemothMoon.LOGGER.info("[Behemoon] rifts: {} cannot be hurt, it stays in its world", EntityType.getKey(m.getType()));
+            } else {
+                m.setHealth(m.getMaxHealth());
+                m.invulnerableTime = 0;
+            }
+        }
+        if (INTOUCHABLES.contains(m.getType())) {
+            m.discard();
+            return false;
+        }
+        return true;
     }
 
     private static int vive(int c, float tour) {

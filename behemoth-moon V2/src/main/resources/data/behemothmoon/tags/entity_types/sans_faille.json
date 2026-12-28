@@ -1,0 +1,13 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "aether:whirlwind",
+   "required": false
+  },
+  {
+   "id": "aether:evil_whirlwind",
+   "required": false
+  }
+ ]
+}

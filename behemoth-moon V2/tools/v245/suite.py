@@ -59,4 +59,5 @@ for t in ('mineable/pickaxe', 'needs_iron_tool'):
 rec('foyer_de_vesh', {'type': 'minecraft:crafting_shaped', 'category': 'misc', 'pattern': ['FEF', 'HCH', 'FSF'], 'key': {'F': it('fragment_de_basalte'), 'E': it('braise_de_vesh'), 'H': it('heliorite'), 'C': it('coeur_de_lava_golem'), 'S': it('sanguinite_block')}, 'result': it('foyer_de_vesh')})
 rec('cle_des_mondes', {'type': 'minecraft:crafting_shaped', 'category': 'misc', 'pattern': [' F ', 'FHF', ' F '], 'key': {'F': it('eclat_de_faille'), 'H': it('heliorite')}, 'result': it('cle_des_mondes')})
 for i in ('eclat_de_faille', 'cle_des_mondes'): put(f'assets/behemothmoon/models/item/{i}.json', {'parent': 'item/generated', 'textures': {'layer0': B + 'item/liens/' + i}})
+put('data/behemothmoon/tags/entity_types/sans_faille.json', {'replace': False, 'values': [{'id': i, 'required': False} for i in ('aether:whirlwind', 'aether:evil_whirlwind')]})  # (nothing can beat a whirlwind)
 print('v245: hearth and rifts')
