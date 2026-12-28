@@ -28,7 +28,8 @@ class Model:
         for o in ms: o.select_set(True)
         bpy.context.view_layer.objects.active=ms[0]
         if len(ms)>1: bpy.ops.object.join()
-        s.mesh=ms[0]; 
+        s.mesh=ms[0]
+        if s.mesh.data.shape_keys: s.mesh.shape_key_clear()      # with shape keys the points that we set are ignored: the hounds stayed in a heap at the middle of the land
         if not any(m.type=='ARMATURE' for m in s.mesh.modifiers): s.mesh.modifiers.new('a','ARMATURE').object=s.arm
         for m in s.mesh.data.materials: tune(m)
         s.bones=[b.name for b in s.arm.data.bones]; s.clips={}
