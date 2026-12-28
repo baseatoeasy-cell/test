@@ -193,7 +193,7 @@ public final class PasAPas {
         l.add(new Page("foyer_feux", tous("foyer_de_vesh lunar_coal lunar_coal_block ecaille_de_vesh braise_de_vesh coeur_de_lava_golem"), List.of(), true));
         // the rifts, the key
         page(l, "faille", "", "eclat_de_faille cle_des_mondes", photo("faille"), photo("faille_vague"), photo("faille_butin"));
-        page(l, "cle", "", "eclat_de_faille cle_des_mondes", donne(un(it("eclat_de_faille", 4)), un(it("heliorite")), un(it("cle_des_mondes"))), photo("cle_monde"), photo("cle_sol"));
+        page(l, "cle", "", "eclat_de_faille cle_des_mondes", donne(un(it("eclat_de_faille", 4)), un(it("heliorite")), un(it("cle_des_mondes"))), donne(un(it("cle_des_mondes")), null, tous("minecraft:netherrack minecraft:end_stone twilightforest:twilight_oak_log aether:holystone undergarden:depthrock deeperdarker:sculk_stone the_bumblezone:honeycomb_block")), photo("cle_sol"));
         // the seeds
         page(l, "graines", "mysticalagriculture", "mysticalagriculture:lunar_silver_seeds mysticalagriculture:sanguinite_seeds mysticalagriculture:selenite_seeds mysticalagriculture:lunar_silver_essence mysticalagriculture:sanguinite_essence mysticalagriculture:selenite_essence",
                 donne(un(it("mysticalagriculture:prosperity_seed_base")), List.of(it("lunar_silver_ingot", 4), it("mysticalagriculture:supremium_essence", 4)), un(it("mysticalagriculture:lunar_silver_seeds"))), photo("graines"),

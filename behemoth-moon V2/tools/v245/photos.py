@@ -7,6 +7,7 @@ PHOTOS = {
     'greffe_korvath': ('q247b/plain_scarlet_q247_greffe_korvath_0.jpg', 240, 165, 800), 'greffe_thalven': ('q247b/plain_scarlet_q247_greffe_thalven_0.jpg', 400, 200, 560), 'greffe_ysmera': ('q247b/plain_scarlet_q247_greffe_ysmera_1.jpg', 240, 165, 800),
     'greffe_legion': ('q247b/plain_scarlet_q247_greffe_legion_0.jpg', 280, 130, 760), 'greffe_khar_zuul': ('q247b/plain_scarlet_q247_greffe_khar_zuul_0.jpg', 160, 70, 960),
     'foyer': ('q249a/plain_scarlet_q249_foyer.jpg', 360, 150, 700), 'graines': ('q249jeigraines/plain_scarlet_q249_graines.jpg', 370, 180, 540), 'graine_heliorite': ('q249jeigraines/plain_scarlet_q249_graine_heliorite.jpg', 200, 160, 800),
+    'faille': ('q249a/plain_scarlet_q249_faille_0.jpg', 340, 90, 600), 'faille_vague': ('q249a/plain_scarlet_q249_faille_vague_0_2.jpg', 250, 170, 780), 'faille_butin': ('q249a/plain_scarlet_q249_faille_butin_0.jpg', 340, 250, 600), 'cle_sol': ('q249a/plain_scarlet_q249_faille_1.jpg', 340, 90, 600),
     'souvenir_choix': ('q247c/plain_scarlet_q247_niveaux_1.jpg', 200, 120, 880), 'souvenir_arene': ('q247c/plain_scarlet_q247_attente_1.jpg', 280, 150, 720), 'transcendance': ('q247b/plain_scarlet_q247_tenue_khar_zuul.jpg', 320, 215, 640),
 }
 

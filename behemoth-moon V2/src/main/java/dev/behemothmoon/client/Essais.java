@@ -794,7 +794,7 @@ final class Essais {
             return;
         }
         for (int i = 0; i < 6; i++) { // (several nests: which bee comes out?)
-            BlockPos nid = o.offset(4 + i * 4, 0, 6);
+            BlockPos nid = o.offset(-25 + i * 10, 0, 6);
             String[] ne = {""};
             Bee[] elle = {null};
             essai("bees: nest " + (i + 1) + " in the Vale", 600, () -> {
@@ -886,16 +886,28 @@ final class Essais {
                 poser(maison.offset(i, 0, 4), bloc("selenite_rose"));
             }
             ouvriere[0] = abeille("sanguinite", maison.offset(0, 1, 2));
+            // (she starts from her hive, as one does that was born there or carried there)
+            ((net.minecraft.world.level.block.entity.BeehiveBlockEntity) w.getBlockEntity(maison.above())).addOccupant(ouvriere[0], false);
+            ruche[0] = "in her hive, ";
+            avance(maison.above(), 700);
         }, () -> {
             BlockEntity b = w.getBlockEntity(maison.above());
             int dedans = ((net.minecraft.world.level.block.entity.BeehiveBlockEntity) b).getOccupantCount();
             if (dedans > 0) {
-                if (ruche[0].isEmpty()) {
-                    ruche[0] = "home, ";
+                if (ruche[0].contains("nectar") && !ruche[0].contains("home")) {
+                    ruche[0] += "home, ";
                 }
                 avance(maison.above(), 60); // (what she does inside, sixty times faster)
-            } else if (ouvriere[0] != null && ouvriere[0].hasNectar() && !ruche[0].contains("nectar")) {
-                ruche[0] += "nectar, ";
+            } else {
+                for (Bee x : w.getEntitiesOfClass(Bee.class, new AABB(maison).inflate(22))) {
+                    ouvriere[0] = x;
+                    if (!ruche[0].contains("out")) {
+                        ruche[0] += "out, ";
+                    }
+                    if (x.hasNectar() && !ruche[0].contains("nectar")) {
+                        ruche[0] += "nectar on " + x.getSavedFlowerPos() + ", ";
+                    }
+                }
             }
             ItemStack r = chercher(maison.above(), it("productivebees:configurable_honeycomb").getItem());
             if (!r.isEmpty()) {

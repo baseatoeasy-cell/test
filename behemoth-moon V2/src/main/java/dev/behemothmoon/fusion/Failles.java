@@ -128,7 +128,7 @@ public final class Failles {
         List<ResourceLocation> c = new ArrayList<>();
         for (ResourceLocation t : s.getLootData().getKeys(LootDataType.TABLE)) {
             String p = t.getPath();
-            if (t.getNamespace().equals(id.getNamespace()) && p.contains("chest") && !p.contains("boss") && !p.contains("trophy") && !p.contains("reward") && !p.contains("treasure")
+            if (t.getNamespace().equals(id.getNamespace()) && p.contains("chest") && !p.contains("boss") && !p.contains("trophy") && !p.contains("reward") && (nether || end || !p.contains("treasure"))
                     && (!nether || p.contains("nether") || p.contains("bastion")) && (!end || p.contains("end_city"))) {
                 c.add(t);
             }
@@ -245,6 +245,14 @@ public final class Failles {
     public static void retour(EntityJoinLevelEvent e) {
         if (!e.getLevel().isClientSide && e.loadedFromDisk() && e.getEntity().getTags().contains(MARQUE)) {
             e.setCanceled(true);
+        }
+    }
+
+    /** A piglin that rots here, a creature another mod turns into something else: still of the rift. */
+    @SubscribeEvent
+    public static void change(net.minecraftforge.event.entity.living.LivingConversionEvent.Post e) {
+        if (e.getEntity().getTags().contains(MARQUE) && e.getEntity().level() instanceof ServerLevel w) {
+            w.getEntitiesOfClass(Faille.class, e.getEntity().getBoundingBox().inflate(80)).stream().findFirst().ifPresent(f -> f.compter(e.getOutcome()));
         }
     }
 

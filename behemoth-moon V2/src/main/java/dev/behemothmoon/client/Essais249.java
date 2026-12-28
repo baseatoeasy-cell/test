@@ -426,7 +426,9 @@ final class Essais249 {
                     }
                 }, 10);
                 if (i == 8 || i == 36) {
+                    hud(i == 8);
                     photo("faille_vague_" + k + "_" + (i == 8 ? 1 : 2));
+                    hud(true);
                 }
             }
             SkyShots.say239(server, q -> {
@@ -434,7 +436,8 @@ final class Essais249 {
                 log("came out: " + VUS);
                 log("on the ground: " + w.getEntitiesOfClass(ItemEntity.class, new AABB(o).inflate(40)).stream().map(i -> i.getItem().toString()).toList());
                 ok(w.getEntitiesOfClass(ItemEntity.class, new AABB(o).inflate(40)).stream().anyMatch(i -> i.getItem().is(Essais.it("eclat_de_faille").getItem())), "shards on the ground");
-                ok(sortis().isEmpty(), "no one left behind");
+                var reste = w.getEntitiesOfClass(Mob.class, new AABB(o).inflate(60), Entity::isAlive);
+                ok(reste.isEmpty(), "no one left behind, marked or not: " + reste.stream().map(m -> m.getType().toShortString()).toList());
             }, 4);
             hud(false);
             photo("faille_butin_" + k);

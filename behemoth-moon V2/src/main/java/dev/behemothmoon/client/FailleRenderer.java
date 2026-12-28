@@ -15,7 +15,7 @@ import net.minecraft.world.phys.Vec3;
  */
 public final class FailleRenderer extends EntityRenderer<Faille> {
 
-    private static final int N = 22;
+    private static final int N = 30;
     private static final double HAUT = 3.7;
 
     public FailleRenderer(EntityRendererProvider.Context c) {
@@ -29,6 +29,16 @@ public final class FailleRenderer extends EntityRenderer<Faille> {
 
     private static double bruit(double x) {
         return Math.sin(x * 2.1) * 0.5 + Math.sin(x * 5.3 + 1.7) * 0.3 + Math.sin(x * 11.9 + 0.4) * 0.2;
+    }
+
+    private static double hasard(double x) {
+        double v = Math.sin(x * 127.1 + 11.7) * 43758.5453;
+        return v - Math.floor(v);
+    }
+
+    private static int melange(int c, double k) {
+        k = Mth.clamp(k, 0, 1);
+        return (int) ((c >> 16 & 255) * k + 7 * (1 - k)) << 16 | (int) ((c >> 8 & 255) * k + 4 * (1 - k)) << 8 | (int) ((c & 255) * k + 12 * (1 - k));
     }
 
     @Override
@@ -56,16 +66,18 @@ public final class FailleRenderer extends EntityRenderer<Faille> {
         double graine = f.getId() * 7.31, haut = HAUT * (0.6 + 0.4 * nait);
         Vec3[] gauche = new Vec3[N + 1], droite = new Vec3[N + 1], milieu = new Vec3[N + 1];
         for (int i = 0; i <= N; i++) {
-            double t = (double) i / N, w = large * Math.pow(Math.sin(Math.PI * t), 0.75);
-            double dents = 0.17 * (i % 2 == 0 ? 1 : -1) * Math.sin(Math.PI * t) * Math.min(1, large * 1.6);
-            double axe = 0.30 * bruit(t * 2.4 + graine) + 0.03 * Math.sin(now * 0.09 + t * 6);
+            // (its points are not evenly set, its teeth neither of one size nor always in turn: something torn, not something cut)
+            double t = i == 0 || i == N ? (double) i / N : (i + 0.62 * (hasard(i * 7.7 + graine) - 0.5)) / N, bout = Math.sin(Math.PI * t), w = large * Math.pow(bout, 0.8);
+            double k1 = hasard(i * 3.1 + graine), k2 = hasard(i * 5.3 + graine + 9), fort = 0.10 + 0.24 * Math.min(1, large);
+            double d1 = (k1 > 0.72 ? 1.5 : k1 > 0.4 ? 0.5 : -0.35) * fort * bout, d2 = (k2 > 0.72 ? 1.5 : k2 > 0.4 ? 0.5 : -0.35) * fort * bout;
+            double axe = 0.34 * bruit(t * 2.4 + graine) * (0.4 + 0.6 * bout) + 0.03 * Math.sin(now * 0.09 + t * 6);
             double y = 0.05 + haut * t;
             milieu[i] = s.scale(axe).add(0, y, 0);
-            gauche[i] = milieu[i].add(s.scale(-w - dents + 0.05 * bruit(t * 9 + now * 0.05 + graine)));
-            droite[i] = milieu[i].add(s.scale(w - dents * 0.7 + 0.05 * bruit(t * 8 - now * 0.05 + graine + 3)));
+            gauche[i] = milieu[i].add(s.scale(-Math.max(0.02 * bout, w + d1) + 0.04 * bout * bruit(t * 9 + now * 0.05 + graine)));
+            droite[i] = milieu[i].add(s.scale(Math.max(0.02 * bout, w + d2) + 0.04 * bout * bruit(t * 8 - now * 0.05 + graine + 3)));
         }
         double bat = 0.8 + 0.2 * Math.sin(now * 0.16);
-        Vec3 recul = to.scale(-0.02), avant = to.scale(0.02), devant = to.scale(0.05);
+        Vec3 recul = to.scale(-0.02), devant = to.scale(0.10);
         // the light about it
         for (int i = 0; i < N; i++) {
             for (int c = -1; c <= 1; c += 2) {
@@ -74,17 +86,16 @@ public final class FailleRenderer extends EntityRenderer<Faille> {
                 nappe2(g, a.add(recul), b.add(recul), b.add(o).add(recul), a.add(o).add(recul), c1, 0.42 * bat, c1, 0);
             }
         }
-        // the depth: black, then the other world's sky, then streaks that fall inward
+        // the depth: one sheet, black at its heart, the other world's colour near its lips; a slow swell of light runs through it
         for (int i = 0; i < N; i++) {
-            nappe2(g, gauche[i], droite[i], droite[i + 1], gauche[i + 1], 0x07040C, 0.97, 0x07040C, 0.97);
-            Vec3 ma = milieu[i].add(avant), mb = milieu[i + 1].add(avant);
-            nappe2(g, gauche[i].add(avant), gauche[i + 1].add(avant), mb, ma, c1, 0.62 * bat, c2, 0.03);
-            nappe2(g, droite[i].add(avant), droite[i + 1].add(avant), mb, ma, c1, 0.62 * bat, c2, 0.03);
+            double onde = 0.30 + 0.22 * Math.sin(now * 0.11 - i * 0.28 + graine), onde2 = 0.30 + 0.22 * Math.sin(now * 0.09 + i * 0.24 + graine);
+            nappe2(g, gauche[i], gauche[i + 1], milieu[i + 1], milieu[i], melange(c1, onde), 0.96, 0x07040C, 0.98);
+            nappe2(g, droite[i], droite[i + 1], milieu[i + 1], milieu[i], melange(c1, onde2), 0.96, 0x07040C, 0.98);
         }
-        for (int i = 0; i < 16; i++) {
-            double u = (now * 0.012 + i * 0.137) % 1.0, a = i * 2.399 + now * 0.02, r = large * 0.85 * (1 - u), h = haut * (0.5 + 0.40 * Math.sin(a) * (1 - u));
-            Vec3 q = s.scale(Math.cos(a) * r + 0.30 * bruit(h / haut * 2.4 + graine)).add(0, h, 0).add(devant);
-            double k = Math.sin(Math.PI * u), z = 0.018 + 0.02 * k;
+        for (int i = 0; i < 26; i++) { // (its stars, that fall in)
+            double u = (now * 0.009 + i * 0.137) % 1.0, a = i * 2.399 + now * 0.02, r = large * 0.80 * (1 - u), h = haut * (0.5 + 0.42 * Math.sin(a) * (1 - 0.8 * u));
+            Vec3 q = s.scale(Math.cos(a) * r * Math.sin(Math.PI * h / haut) + 0.34 * bruit(h / haut * 2.4 + graine) * (0.4 + 0.6 * Math.sin(Math.PI * h / haut))).add(0, h, 0).add(devant);
+            double k = Math.sin(Math.PI * u), z = 0.010 + 0.020 * k * hasard(i * 1.9);
             g.nappe(q.add(0, z * 2.2, 0), q.add(s.scale(z)), q.add(0, -z * 2.2, 0), q.add(s.scale(-z)), i % 3 == 0 ? 0xFFFFFF : c2, k, i % 3 == 0 ? 0xFFFFFF : c2, k);
         }
         // its lips
@@ -120,9 +131,12 @@ public final class FailleRenderer extends EntityRenderer<Faille> {
         }
         if (f.etat() == Faille.ATTEND) {
             Vec3 a = new Vec3(0, haut * 0.9, 0), b = new Vec3(0, 60, 0);
-            nappe2(g, a.add(s.scale(-0.5)), a.add(s.scale(0.5)), b.add(s.scale(0.5)), b.add(s.scale(-0.5)), c1, 0.24 * bat * nait, c1, 0);
-            nappe2(g, a.add(s.scale(-0.12)), a.add(s.scale(0.12)), b.add(s.scale(0.12)), b.add(s.scale(-0.12)), 0xFFFFFF, 0.65 * nait, c1, 0);
+            for (int c = -1; c <= 1; c += 2) { // (bright in its middle, nothing at its sides)
+                nappe2(g, a, b, b.add(s.scale(c * 0.9)), a.add(s.scale(c * 0.7)), c1, 0.42 * bat * nait, c1, 0);
+                nappe2(g, a.add(devant), b.add(devant), b.add(s.scale(c * 0.16)).add(devant), a.add(s.scale(c * 0.13)).add(devant), 0xFFFFFF, 0.8 * nait, c1, 0);
+            }
         }
+        g.finir(buffers, ps.last().pose(), Vec3.ZERO, now); // (under a shader pack, its dark is drawn apart)
         ps.popPose();
         super.render(f, yaw, partial, ps, buffers, light);
     }

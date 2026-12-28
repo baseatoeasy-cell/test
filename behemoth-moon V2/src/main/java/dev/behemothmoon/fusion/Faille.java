@@ -238,6 +238,11 @@ public final class Faille extends Entity {
                 sortis.add(m.getUUID());
             }
         }
+        if (t % 5 == 0) { // (before the count: a slime that splits is not beaten)
+            for (var x : w.getEntitiesOfClass(net.minecraft.world.entity.monster.Slime.class, getBoundingBox().inflate(48), x -> x.tickCount < 30 && !x.getTags().contains(Failles.MARQUE) && monde.monstres().containsKey(x.getType()))) {
+                compter(x);
+            }
+        }
         if (t % 10 == 0) {
             sortis.removeIf(u -> !(w.getEntity(u) instanceof LivingEntity e) || !e.isAlive());
             for (UUID u : sortis) {
@@ -276,6 +281,16 @@ public final class Faille extends Entity {
         }
     }
 
+    /** One more of its own: the pieces of a slime, what a piglin becomes. */
+    void compter(LivingEntity e) {
+        if (sortis.add(e.getUUID())) {
+            e.addTag(Failles.MARQUE);
+            if (e instanceof Mob m) {
+                m.setPersistenceRequired();
+            }
+        }
+    }
+
     private Mob sortir(ServerLevel w, boolean chef) {
         for (int essai = 0; essai < 6; essai++) {
             EntityType<?> type = chef && essai == 0 ? plusFort(w) : tirer();
@@ -287,6 +302,11 @@ public final class Faille extends Entity {
             ForgeEventFactory.onFinalizeSpawn(m, w, w.getCurrentDifficultyAt(blockPosition()), MobSpawnType.EVENT, null, null);
             m.setPersistenceRequired();
             m.addTag(Failles.MARQUE);
+            if (m instanceof net.minecraft.world.entity.monster.piglin.AbstractPiglin a2) { // (they are not here for long: they do not rot)
+                a2.setImmuneToZombification(true);
+            } else if (m instanceof net.minecraft.world.entity.monster.hoglin.Hoglin a2) {
+                a2.setImmuneToZombification(true);
+            }
             plus(m, Attributes.MAX_HEALTH, VIES, chef ? 4 : 0.25 + 0.25 * vague());
             plus(m, Attributes.ATTACK_DAMAGE, COUPS, chef ? 0.75 : 0.10 * vague());
             m.setHealth(m.getMaxHealth());
@@ -328,6 +348,9 @@ public final class Faille extends Entity {
         EntityType<?> k = null;
         float v = 0;
         for (EntityType<?> t : monde.monstres().keySet()) {
+            if (t == EntityType.ENDERMAN && monde.monstres().size() > 1) { // (he is at home in every world: not this one's herald)
+                continue;
+            }
             if (t.create(w) instanceof Mob m && m.getMaxHealth() > v) {
                 v = m.getMaxHealth();
                 k = t;
