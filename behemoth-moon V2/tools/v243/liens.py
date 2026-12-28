@@ -163,6 +163,9 @@ def bee(name, o, *b):
     put(f'data/behemothmoon/recipes/liens/productivebees/{name}.json', {'conditions': mod('productivebees') + ex(*b), **o})
 bee('jade_du_val_nid', {'type': PB + 'bee_spawning', 'ingredient': item(PB + 'stone_nest'), 'results': [{'bee': B + 'jade_du_val'}], 'spawn_item': item(B + 'pollen_jade'), 'biomes': '#behemothmoon:val'}, 'jade_du_val')
 conv = lambda src, res, it: {'type': PB + 'bee_conversion', 'source': B + src, 'result': B + res, 'item': it}
+# (v2.45.0: the mason and the digger share the stone nest in every biome: the pollen that woke it turns them too)
+for q in ('mason_bee', 'digger_bee'):
+    bee('jade_du_val_' + q, {**conv('jade_du_val', 'jade_du_val', item(B + 'pollen_jade')), 'source': PB + q}, 'jade_du_val')
 bee('lunar_silver_conversion', conv('jade_du_val', 'lunar_silver', item(B + 'lunar_silver_block')), 'jade_du_val', 'lunar_silver')
 bee('sanguinite_conversion', conv('jade_du_val', 'sanguinite', item(B + 'sanguinite_block')), 'jade_du_val', 'sanguinite')
 bee('heliorite_naissance', {'type': PB + 'bee_breeding', 'parent1': B + 'lunar_silver', 'parent2': B + 'sanguinite', 'offspring': [B + 'heliorite']}, 'lunar_silver', 'sanguinite', 'heliorite')

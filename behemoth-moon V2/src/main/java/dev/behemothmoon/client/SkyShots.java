@@ -56,12 +56,12 @@ public final class SkyShots {
     private static final ResourceKey<Biome>[] LANDS = new ResourceKey[]{Behemoon.SELENIAN_VALE, Behemoon.REGOLITH_SEAS,
             Behemoon.SCARLET_WASTES, Behemoon.SCARLET_SEA};
 
-    private interface Step {
+    interface Step {
         /** Does its work; returns how many ticks to wait afterwards (frames are waited too). */
         int run(Minecraft mc);
     }
 
-    private static final List<Step> STEPS = new ArrayList<>();
+    static final List<Step> STEPS = new ArrayList<>();
     private static int stage;
     private static int index;
     private static int waitTicks;
@@ -174,7 +174,7 @@ public final class SkyShots {
 
     /** A pause menu or a message screen opened by itself (the virtual screen has no focus): close it. */
     /** v2.16.0: a screen opened on purpose by a step (menus to capture): left open. */
-    private static boolean keepScreen;
+    static boolean keepScreen;
 
     private static void closeStrayScreen(Minecraft mc) {
         if (keepScreen || mc.screen == null || mc.level == null) {
@@ -2357,7 +2357,7 @@ public final class SkyShots {
         });
     }
 
-    private static void look(MinecraftServer server, Vec3 feet, Vec3 to) {
+    static void look(MinecraftServer server, Vec3 feet, Vec3 to) {
         ServerPlayer p = sp(server);
         Vec3 d = to.subtract(feet.add(0, 1.62, 0));
         yaw = (float) (Math.atan2(d.z, d.x) * 180 / Math.PI) - 90;
@@ -2394,7 +2394,7 @@ public final class SkyShots {
         return c != null && clip.equals(c.clip()) && c.clipTime() >= t;
     }
 
-    private static net.minecraft.world.entity.LivingEntity foe(ServerLevel moon, net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.Mob> type, double x, double y, double z, double hp, boolean ai) {
+    static net.minecraft.world.entity.LivingEntity foe(ServerLevel moon, net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.Mob> type, double x, double y, double z, double hp, boolean ai) {
         var m = type.create(moon);
         m.moveTo(x, y, z, 180, 0);
         m.setPersistenceRequired();
@@ -2478,6 +2478,8 @@ public final class SkyShots {
             lord239(server, x, y, z, clear, part);
         } else if (part.startsWith("q240")) {
             combat240(server, x, y, z, part);
+        } else if (part.startsWith("q248")) {
+            Essais.lancer(server, x, y, z, part);
         } else if (part.startsWith("q247")) {
             fusions247(server, x, y, z, part);
         } else if (part.startsWith("q246")) {
@@ -3862,7 +3864,7 @@ public final class SkyShots {
 
     // ------------------------------------------------------------------ v2.38.0
 
-    private static void say239(MinecraftServer server, java.util.function.Consumer<ServerPlayer> what, int wait) {
+    static void say239(MinecraftServer server, java.util.function.Consumer<ServerPlayer> what, int wait) {
         STEPS.add(mc2 -> {
             server.executeBlocking(() -> what.accept(sp(server)));
             return wait;
@@ -3874,7 +3876,7 @@ public final class SkyShots {
         return l.isEmpty() ? null : l.get(0);
     }
 
-    private static void survive239(ServerPlayer p) {
+    static void survive239(ServerPlayer p) {
         p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
         p.getAbilities().flying = false;
         p.getAbilities().mayfly = false;
@@ -13962,7 +13964,7 @@ public final class SkyShots {
         }
     }
 
-    private static int shot(Minecraft mc, String name) {
+    static int shot(Minecraft mc, String name) {
         String file = TAG + "_" + name + ".png";
         float ms = BehemoonSky.renderFrames > 0 ? BehemoonSky.renderNanos / 1.0E6F / BehemoonSky.renderFrames : 0.0F;
         Screenshot.grab(mc.gameDirectory, file, mc.getMainRenderTarget(), message -> {
@@ -14033,7 +14035,7 @@ public final class SkyShots {
         }
     }
 
-    private static void log(String line) {
+    static void log(String line) {
         BehemothMoon.LOGGER.info("[SkyShots] {}", line);
         if (report != null) {
             report.println(line);
