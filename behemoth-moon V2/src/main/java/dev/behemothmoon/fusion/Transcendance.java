@@ -76,7 +76,7 @@ public final class Transcendance {
 
     @SubscribeEvent
     public static void prise(AnvilRepairEvent e) {
-        if (e.getRight().is(Fusions.objet("alliage_des_arts")) && e.getEntity() instanceof ServerPlayer p && est(e.getOutput())) {
+        if (e.getRight().is(Fusions.objet("alliage_des_arts")) && e.getEntity() instanceof ServerPlayer p && e.getLeft().getItem() instanceof Piece && !est(e.getLeft())) { // (what went in: a shift-click empties what comes out)
             ModTriggers.award(p, "transcendance");
         }
     }

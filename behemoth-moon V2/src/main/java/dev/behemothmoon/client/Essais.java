@@ -831,7 +831,7 @@ final class Essais {
             }, () -> ne[0]);
         }
         for (String m : new String[]{"lunar_silver", "sanguinite"}) {
-            BlockPos at = o.offset(m.equals("sanguinite") ? 20 : 26, 0, 10);
+            BlockPos at = o.offset(m.equals("sanguinite") ? 20 : 26, 0, 20); // (well away from the nests, whose trials clear the bees around them)
             sur("bees: a jade bee and a block of " + m, () -> {
                 Bee b = abeille("jade_du_val", at);
                 p.setItemInHand(InteractionHand.MAIN_HAND, it(m + "_block"));
@@ -841,7 +841,7 @@ final class Essais {
                 return r;
             }, r -> r.equals("[behemothmoon:" + m + "]"));
         }
-        BlockPos noce = o.offset(14, 0, 10);
+        BlockPos noce = o.offset(10, 0, 22);
         String[] enfant = {""};
         essai("bees: lunar silver and sanguinite have a heliorite child", 1600, () -> {
             for (Direction d : Direction.Plane.HORIZONTAL) {
@@ -877,9 +877,9 @@ final class Essais {
         }, () -> enfant[0]);
         // the hive: she forages by herself, on a flower of the Vale
         String[] ruche = {""};
-        BlockPos maison = o.offset(24, 0, 2);
+        BlockPos maison = o.offset(-20, 0, 34);
         Bee[] ouvriere = {null};
-        essai("bees: a sanguinite bee forages, comes home and fills her comb", 5000, () -> {
+        essai("bees: a sanguinite bee forages, comes home and fills her comb", 7000, () -> {
             poser(maison.above(), bloc("productivebees:advanced_oak_beehive", "facing", "south"));
             for (int i = -1; i <= 1; i++) {
                 poser(maison.offset(i, -1, 4), bloc("selenian_grass"));

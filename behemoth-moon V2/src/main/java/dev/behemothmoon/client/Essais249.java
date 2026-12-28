@@ -135,6 +135,10 @@ final class Essais249 {
                 w.setBlock(at[0].west(2), Essais.bloc("ae2:dense_energy_cell"), 3);
             }
         }, 30);
+        SkyShots.STEPS.add(mc -> {
+            SkyShots.keepScreen = true;
+            return 2;
+        });
         SkyShots.say239(server, q -> {
             log("before: cube " + fe(at[0].east(), Direction.WEST) + ", lit " + w.getBlockState(at[0]).getValue(BlockStateProperties.LIT));
             var r = w.getBlockState(at[0]).use(w, p, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(at[0]), Direction.NORTH, at[0], false));
@@ -158,10 +162,6 @@ final class Essais249 {
             log("shift-click: fuel " + m.getSlot(0).getItem() + ", left in the bag " + p.getInventory().getItem(9));
             avant[0] = fe(at[0].east(), Direction.WEST);
         }, 40);
-        SkyShots.STEPS.add(mc -> {
-            SkyShots.keepScreen = true;
-            return 2;
-        });
         photo("foyer_ecran");
         SkyShots.STEPS.add(mc -> {
             SkyShots.keepScreen = false;
@@ -314,7 +314,8 @@ final class Essais249 {
                 m.getSlot(0).set(Essais.it(i % 2 == 0 ? "minecraft:netherite_axe" : "minecraft:diamond_sword"));
                 m.getSlot(1).set(g);
                 ItemStack r = m.getSlot(2).getItem().copy();
-                m.clicked(2, 0, ClickType.QUICK_MOVE, p);
+                m.clicked(2, 0, i % 2 == 0 ? ClickType.PICKUP : ClickType.QUICK_MOVE, p);
+                m.setCarried(ItemStack.EMPTY);
                 log("weapon " + i + ": " + r + " graft " + Greffes.de(r) + ", levels " + p.experienceLevel + ", still in the anvil " + m.getSlot(1).getItem() + ", tag of the graft used " + g.getTag());
                 m.removed(p);
             }

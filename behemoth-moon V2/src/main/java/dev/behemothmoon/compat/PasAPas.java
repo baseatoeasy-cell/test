@@ -185,11 +185,11 @@ public final class PasAPas {
         }
         page(l, "transcendance", "", pieces, donne(avant, un(it("alliage_des_arts")), apres), rang(Transcendance.avec(it("khar_zuul_helmet")), Transcendance.avec(it("khar_zuul_chestplate")), Transcendance.avec(it("khar_zuul_leggings")), Transcendance.avec(it("khar_zuul_boots"))), photo("transcendance"));
         // the prism
-        page(l, "prisme", "", "prisme_des_mondes", rang(it("prisme_des_mondes")), rang(new ItemStack(Items.NETHERITE_HELMET), new ItemStack(Items.NETHERITE_CHESTPLATE), new ItemStack(Items.NETHERITE_SWORD), new ItemStack(Items.NETHERITE_LEGGINGS), new ItemStack(Items.NETHERITE_BOOTS), new ItemStack(Items.SHIELD)), rang(new ItemStack(Items.ENCHANTED_BOOK), new ItemStack(Items.REDSTONE), new ItemStack(Items.IRON_SWORD)));
-        page(l, "prisme2", "", "prisme_des_mondes", famille(Items.ENCHANTED_BOOK, "ars_nouveau:novice_spell_book irons_spellbooks:gold_spell_book botania:terra_sword mysticalagriculture:supremium_sword"), famille(Items.REDSTONE, "mekanism:mekasuit_bodyarmor create:goggles ae2:wireless_terminal powah:player_transmitter"),
-                famille(Items.IRON_SWORD, "aether:gravitite_sword twilightforest:fiery_sword cataclysm:void_forge thalven_claw"));
+        page(l, "prisme", "", "prisme_des_mondes", rang(it("prisme_des_mondes")), rang(it("heliorite_helmet"), it("thalven_chestplate"), it("legion_sword"), it("sanguinite_leggings"), it("selenite_boots"), new ItemStack(Items.SHIELD)), rang(new ItemStack(Items.ENCHANTED_BOOK), new ItemStack(Items.REDSTONE), new ItemStack(Items.IRON_SWORD)));
+        page(l, "prisme2", "", "prisme_des_mondes", famille(Items.ENCHANTED_BOOK, "ars_nouveau:novice_spell_book irons_spellbooks:gold_spell_book occultism:infused_pickaxe goety:dark_wand botania:terra_sword"), famille(Items.REDSTONE, "mekanism:mekasuit_bodyarmor create:goggles ae2:wireless_terminal powah:player_transmitter"),
+                famille(Items.IRON_SWORD, "twilightforest:fiery_sword cataclysm:void_forge aether:gravitite_sword thalven_claw"));
         // the hearth of Vesh
-        page(l, "foyer", "", "foyer_de_vesh lunar_coal lunar_coal_block ecaille_de_vesh braise_de_vesh coeur_de_lava_golem", rang(it("lunar_coal"), it("ecaille_de_vesh"), it("braise_de_vesh"), it("coeur_de_lava_golem"), it("lunar_coal_block")), photo("foyer"), photo("foyer_lune"));
+        page(l, "foyer", "", "foyer_de_vesh lunar_coal lunar_coal_block ecaille_de_vesh braise_de_vesh coeur_de_lava_golem", rang(it("lunar_coal"), it("ecaille_de_vesh"), it("braise_de_vesh"), it("coeur_de_lava_golem"), it("lunar_coal_block")), photo("foyer"), rang(it("seal_vesh_moon"), it("foyer_de_vesh")));
         l.add(new Page("foyer_feux", tous("foyer_de_vesh lunar_coal lunar_coal_block ecaille_de_vesh braise_de_vesh coeur_de_lava_golem"), List.of(), true));
         // the rifts, the key
         page(l, "faille", "", "eclat_de_faille cle_des_mondes", photo("faille"), photo("faille_vague"), photo("faille_butin"));
@@ -297,8 +297,8 @@ public final class PasAPas {
                     g.blit(BehemothMoon.id("textures/gui/guide/" + l.photo + ".png"), 1, y + 1, PW - 2, PH - 2, 0, 0, 192, 114, 192, 114);
                 }
                 for (Place p : l.places) {
-                    g.fill(p.x - 1, y + p.y - 1, p.x + 17, y + p.y + 17, 0xFF3A2F48);
-                    g.fill(p.x, y + p.y, p.x + 16, y + p.y + 16, 0xFF1A1322);
+                    g.fill(p.x - 1, y + p.y - 1, p.x + 17, y + p.y + 17, 0xFF15101C);
+                    g.fill(p.x, y + p.y, p.x + 16, y + p.y + 16, 0xFF55496A);
                 }
                 if (l.signes.contains("+")) {
                     g.drawString(font, "+", 18, y + 16, 0xFFFFFFFF, false);

@@ -89,9 +89,9 @@ public final class Braises {
 
     @SubscribeEvent
     public static void prise(AnvilRepairEvent e) {
-        if (e.getRight().is(VeshRegistre.BRAISE.get()) && e.getEntity() instanceof ServerPlayer p && rang(e.getOutput()) > 0) {
+        if (e.getRight().is(VeshRegistre.BRAISE.get()) && e.getEntity() instanceof ServerPlayer p && recoit(e.getLeft()) && rang(e.getLeft()) < MAX) { // (what went in: a shift-click empties what comes out)
             ModTriggers.award(p, "vesh_rank");
-            if (rang(e.getOutput()) == MAX) {
+            if (rang(e.getLeft()) + 1 == MAX) {
                 ModTriggers.award(p, "vesh_rank_max");
             }
         }

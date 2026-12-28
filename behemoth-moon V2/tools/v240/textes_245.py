@@ -84,7 +84,7 @@ NAMES.update({
     _P + "transcendance.3": ("Tenue complète : l'aura gagne un anneau et cinq cristaux.", "Full suit: the aura gains a ring and five crystals."),
     _P + "prisme": ("Le prisme des mondes", "The Prism of the Worlds"),
     _P + "prisme.1": ("Clic droit, prisme en main : il va à l'emplacement de charme.", "Right click with it in hand: it goes to your charm slot."),
-    _P + "prisme.2": ("Il compte les mods de ce que tu portes : armure, mains, accessoires.", "It counts the mods of what you wear: armour, hands, trinkets."),
+    _P + "prisme.2": ("Il compte les mods portés : armure, mains, accessoires. Vanilla ne compte pas.", "It counts the mods you wear: armour, hands, trinkets. Vanilla does not count."),
     _P + "prisme.3": ("Magie, machines et aventure ensemble : un coup annulé par minute.", "Magic, machines and adventure together: one hit blocked a minute."),
     _P + "prisme2": ("Quel mod donne quoi", "Which Mod Gives What"),
     _P + "prisme2.1": ("Chaque mod de magie : +5 % de dégâts magiques. Trois mods au plus.", "Each magic mod: +5% magic damage. Three mods at most."),

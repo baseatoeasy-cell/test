@@ -1,19 +1,13 @@
 package dev.behemothmoon.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import dev.behemothmoon.BehemothMoon;
 import dev.behemothmoon.fusion.Faille;
-import dev.behemothmoon.fusion.Fusions;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.EntityRenderersEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 
 /**
  * v2.45.0 - a rift: a jagged tear that always faces the eye, black in its depth, its lips burning with the colours of the world behind; a
@@ -26,14 +20,6 @@ public final class FailleRenderer extends EntityRenderer<Faille> {
 
     public FailleRenderer(EntityRendererProvider.Context c) {
         super(c);
-    }
-
-    @Mod.EventBusSubscriber(modid = BehemothMoon.MOD_ID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD)
-    public static final class Enregistrer {
-        @SubscribeEvent
-        public static void renderers(EntityRenderersEvent.RegisterRenderers e) {
-            e.registerEntityRenderer(Fusions.FAILLE.get(), FailleRenderer::new);
-        }
     }
 
     @Override

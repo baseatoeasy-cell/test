@@ -4241,7 +4241,7 @@
   "behemothmoon.pas.transcendance.3": "Tenue complète : l'aura gagne un anneau et cinq cristaux.",
   "behemothmoon.pas.prisme": "Le prisme des mondes",
   "behemothmoon.pas.prisme.1": "Clic droit, prisme en main : il va à l'emplacement de charme.",
-  "behemothmoon.pas.prisme.2": "Il compte les mods de ce que tu portes : armure, mains, accessoires.",
+  "behemothmoon.pas.prisme.2": "Il compte les mods portés : armure, mains, accessoires. Vanilla ne compte pas.",
   "behemothmoon.pas.prisme.3": "Magie, machines et aventure ensemble : un coup annulé par minute.",
   "behemothmoon.pas.prisme2": "Quel mod donne quoi",
   "behemothmoon.pas.prisme2.1": "Chaque mod de magie : +5 % de dégâts magiques. Trois mods au plus.",

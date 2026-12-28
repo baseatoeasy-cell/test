@@ -29,6 +29,7 @@ public final class ClientSetup {
     public static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
         // The falling star: glowing star + halo. The Meteor Beacon: its violet beam.
         event.registerEntityRenderer(ModEntities.METEOR.get(), FallingStarRenderer::new);
+        event.registerEntityRenderer(dev.behemothmoon.fusion.Fusions.FAILLE.get(), FailleRenderer::new); // v2.45.0 (here: two nested classes of one name and package hide each other from the event bus)
         event.registerEntityRenderer(ModEntities.SIEGE_VAL.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
         event.registerEntityRenderer(dev.behemothmoon.vesh.VeshRegistre.ANCRE.get(), dev.behemothmoon.client.glb.VeshRendus.Ancre::new); // the moon of Vesh
         event.registerEntityRenderer(dev.behemothmoon.vesh.VeshRegistre.POING.get(), dev.behemothmoon.client.glb.VeshRendus.Poing::new);
