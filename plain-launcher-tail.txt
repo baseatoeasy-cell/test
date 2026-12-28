@@ -1,0 +1,200 @@
+[19:40:59] [Render thread] [INFO] Registering categories...
+[19:40:59] [Render thread] [INFO] Registering categories: jei:minecraft took 30.43 milliseconds
+[19:40:59] [Render thread] [INFO] Registering categories: mekanism:jei_plugin took 20.35 milliseconds
+[19:40:59] [Render thread] [INFO] Registering categories: create:jei_plugin took 26.88 milliseconds
+[19:41:00] [Render thread] [INFO] Registering categories took 117.9 milliseconds
+[19:41:00] [Render thread] [INFO] Registering vanilla category extensions...
+[19:41:00] [Render thread] [INFO] Registering vanilla category extensions took 3.905 milliseconds
+[19:41:00] [Render thread] [INFO] Registering recipe catalysts...
+[19:41:00] [Render thread] [INFO] Registering recipe catalysts took 3.254 milliseconds
+[19:41:00] [Render thread] [INFO] Building recipe registry...
+[19:41:00] [Render thread] [INFO] Building recipe registry took 10.52 milliseconds
+[19:41:00] [Render thread] [INFO] Registering advanced plugins...
+[19:41:00] [Render thread] [INFO] Added recipe manager plugin: class appeng.integration.modules.jei.FacadeRegistryPlugin
+[19:41:00] [Render thread] [INFO] Registering advanced plugins took 771.4 microseconds
+[19:41:00] [Render thread] [INFO] Registering recipes...
+[19:41:01] [Render thread] [ERROR] java.lang.IndexOutOfBoundsException: Index 0 out of bounds for length 0
+	at java.base/jdk.internal.util.Preconditions.outOfBounds(Preconditions.java:64)
+	at java.base/jdk.internal.util.Preconditions.outOfBoundsCheckIndex(Preconditions.java:70)
+	at java.base/jdk.internal.util.Preconditions.checkIndex(Preconditions.java:266)
+	at java.base/java.util.Objects.checkIndex(Objects.java:361)
+	at java.base/java.util.ArrayList.set(ArrayList.java:441)
+	at TRANSFORMER/apotheosis@7.4.8/dev.shadowsoffire.apotheosis.adventure.socket.SocketingRecipe.m_5874_(SocketingRecipe.java:63)
+	at TRANSFORMER/jei@15.56.0.205/mezz.jei.library.util.RecipeUtil.assembleResultItem(RecipeUtil.java:28)
+	at TRANSFORMER/jei@15.56.0.205/mezz.jei.library.plugins.vanilla.anvil.SmithingCategoryExtension.setOutput(SmithingCategoryExtension.java:65)
+	at TRANSFORMER/jei@15.56.0.205/mezz.jei.library.plugins.vanilla.anvil.SmithingRecipeCategory.setRecipe(SmithingRecipeCategory.java:59)
+	at TRANSFORMER/jei@15.56.0.205/mezz.jei.library.plugins.vanilla.anvil.SmithingRecipeCategory.setRecipe(SmithingRecipeCategory.java:24)
+	at TRANSFORMER/jei@15.56.0.205/mezz.jei.library.util.IngredientSupplierHelper.getIngredientSupplier(IngredientSupplierHelper.java:23)
+	at TRANSFORMER/jei@15.56.0.205/mezz.jei.library.recipes.RecipeManagerInternal.addRecipe(RecipeManagerInternal.java:150)
+	at TRANSFORMER/jei@15.56.0.205/mezz.jei.library.recipes.RecipeManagerInternal.addRecipes(RecipeManagerInternal.java:123)
+	at TRANSFORMER/jei@15.56.0.205/mezz.jei.library.load.registration.RecipeRegistration.addRecipes(RecipeRegistration.java:52)
+	at TRANSFORMER/jei@15.56.0.205/mezz.jei.library.plugins.vanilla.VanillaPlugin.registerRecipes(VanillaPlugin.java:283)
+	at TRANSFORMER/jei@15.56.0.205/mezz.jei.library.load.PluginLoader.lambda$createRecipeManager$18(PluginLoader.java:230)
+	at TRANSFORMER/jei@15.56.0.205/mezz.jei.library.load.PluginCaller.callOnPlugins(PluginCaller.java:26)
+	at TRANSFORMER/jei@15.56.0.205/mezz.jei.library.load.PluginLoader.createRecipeManager(PluginLoader.java:230)
+	at TRANSFORMER/jei@15.56.0.205/mezz.jei.library.startup.JeiStarter.start(JeiStarter.java:151)
+	at TRANSFORMER/jei@15.56.0.205/mezz.jei.forge.startup.StartEventObserver.transitionState(StartEventObserver.java:201)
+	at TRANSFORMER/jei@15.56.0.205/mezz.jei.forge.startup.StartEventObserver.startIfReady(StartEventObserver.java:115)
+	at TRANSFORMER/jei@15.56.0.205/mezz.jei.forge.startup.StartEventObserver.onRecipesUpdatedEvent(StartEventObserver.java:104)
+	at MC-BOOTSTRAP/net.minecraftforge.eventbus/net.minecraftforge.eventbus.EventBus.doCastFilter(EventBus.java:260)
+	at MC-BOOTSTRAP/net.minecraftforge.eventbus/net.minecraftforge.eventbus.EventBus.lambda$addListener$11(EventBus.java:252)
+	at MC-BOOTSTRAP/net.minecraftforge.eventbus/net.minecraftforge.eventbus.EventBus.post(EventBus.java:315)
+	at MC-BOOTSTRAP/net.minecraftforge.eventbus/net.minecraftforge.eventbus.EventBus.post(EventBus.java:296)
+	at TRANSFORMER/forge@47.4.0/net.minecraftforge.client.ForgeHooksClient.onRecipesUpdated(ForgeHooksClient.java:718)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.multiplayer.ClientPacketListener.m_6327_(ClientPacketListener.java:1354)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.network.protocol.game.ClientboundUpdateRecipesPacket.m_5797_(ClientboundUpdateRecipesPacket.java:32)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.network.protocol.game.ClientboundUpdateRecipesPacket.m_5797_(ClientboundUpdateRecipesPacket.java:14)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.network.protocol.PacketUtils.m_263899_(PacketUtils.java:22)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.util.thread.BlockableEventLoop.m_6367_(BlockableEventLoop.java:156)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.util.thread.ReentrantBlockableEventLoop.m_6367_(ReentrantBlockableEventLoop.java:23)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.util.thread.BlockableEventLoop.m_7245_(BlockableEventLoop.java:130)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.util.thread.BlockableEventLoop.m_18699_(BlockableEventLoop.java:115)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.Minecraft.m_91383_(Minecraft.java:1106)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.Minecraft.m_91374_(Minecraft.java:718)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.main.Main.main(Main.java:218)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at MC-BOOTSTRAP/fmlloader@1.20.1-47.4.0/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:111)
+	at MC-BOOTSTRAP/fmlloader@1.20.1-47.4.0/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:99)
+	at MC-BOOTSTRAP/fmlloader@1.20.1-47.4.0/net.minecraftforge.fml.loading.targets.CommonClientLaunchHandler.lambda$makeService$0(CommonClientLaunchHandler.java:25)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.Launcher.run(Launcher.java:108)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.Launcher.main(Launcher.java:78)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23)
+	at cpw.mods.bootstraplauncher@1.1.2/cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:141)
+[19:41:02] [Render thread] [INFO] Registering recipes: jei:minecraft took 2.375 seconds
+[19:41:02] [Render thread] [INFO] Registering recipes: mekanism:jei_plugin took 41.97 milliseconds
+[19:41:02] [Render thread] [INFO] Registering recipes: create:jei_plugin took 168.2 milliseconds
+[19:41:02] [Render thread] [INFO] Registering recipes: botanypots:jei_support took 17.98 milliseconds
+[19:41:02] [Render thread] [INFO] Registering recipes: apotheosis:adventure_module took 15.97 milliseconds
+[19:41:02] [Render thread] [INFO] Registering recipes: ae2:core took 23.27 milliseconds
+[19:41:02] [Render thread] [INFO] Registering recipes: productivebees:productivebees took 41.38 milliseconds
+[19:41:02] [Render thread] [INFO] Registering recipes: ars_nouveau:main took 15.69 milliseconds
+[19:41:02] [Render thread] [INFO] [Behemoon] JEI: 18 pages step by step
+[19:41:02] [Render thread] [INFO] [Behemoon] JEI spoils of thalven : crescent_crystal 24-32 100%; behemoth_ingot 8-12 100%; lunar_silver_ingot 16-24 100%; selenite_gem 10-16 100%; thalven_geode 1-1 100%; astrolabe_des_routes_perdues 1-1 100%; thalven_geode 1-1 25%; thalven_claw 1-1 25%;
+[19:41:02] [Render thread] [INFO] [Behemoon] JEI spoils of korvath : trophee_korvath 1-1 100%; sanguinite_block 4-6 100%; raw_sanguinite 6-10 100%; lunar_coal 8-14 100%; korvath_ingot 1-1 100%; korvath_ingot 1-1 25%; korvath_hammer 1-1 12.5%; korvath_horn 1-1 12.5%;
+[19:41:02] [Render thread] [INFO] [Behemoon] JEI spoils of ysmera : trophee_ysmera 1-1 100%; sanguinite_block 5-8 100%; lunar_coal 10-16 100%; ysmera_sun 1-1 100%; ysmera_sun 1-1 25%; ysmera_grimoire 1-1 12.5%; ysmera_bracelet 1-1 12.5%;
+[19:41:02] [Render thread] [INFO] [Behemoon] JEI spoils of chef_des_legions : trophee_chef 1-1 100%; sanguinite_block 10-14 100%; heliorite 3-6 100%; raw_sanguinite 16-24 100%; lunar_coal 20-32 100%; legion_scale 1-1 100%; legion_scale 1-1 25%; legion_sword 1-1 12.5%; legion_dragon 1-1 12.5%;
+[19:41:02] [Render thread] [INFO] [Behemoon] JEI spoils of khar_zuul premiere: khar_zuul_meteor 1-1 100%; statue_de_khar_zuul 1-1 100%; khar_zuul_bow 1-1 2.5%; khar_zuul_heart 1-1 2.5%;
+[19:41:02] [Render thread] [INFO] [Behemoon] JEI spoils of khar_zuul normal: statue_de_khar_zuul 1-1 100%; khar_zuul_meteor 1-1 25%; khar_zuul_bow 1-1 1.5%; khar_zuul_heart 1-1 1.5%;
+[19:41:02] [Render thread] [INFO] [Behemoon] JEI spoils of khar_zuul difficile: khar_zuul_meteor 1-1 50%; khar_zuul_bow 1-1 4%; khar_zuul_heart 1-1 4%;
+[19:41:02] [Render thread] [INFO] [Behemoon] JEI spoils of khar_zuul cauchemar: khar_zuul_meteor 1-1 100%; heliorite 4-8 100%; khar_zuul_meteor 1-1 60%; khar_zuul_meteor 1-1 30%; khar_zuul_bow 1-1 10%; khar_zuul_heart 1-1 10%;
+[19:41:02] [Render thread] [INFO] [Behemoon] JEI: the workshops' visual guides
+[19:41:02] [Render thread] [INFO] [Behemoon] JEI: 498 pages of the Vale
+[19:41:02] [Render thread] [INFO] [Behemoon] JEI: 23 pages of the links with other mods
+[19:41:02] [Render thread] [INFO] Registering recipes: behemothmoon:jei took 48.35 milliseconds
+[19:41:02] [Render thread] [INFO] Registering recipes: mysticalagriculture:jei_plugin took 16.37 milliseconds
+[19:41:02] [Render thread] [INFO] Registering recipes: jei:internal took 87.50 milliseconds
+[19:41:02] [Render thread] [INFO] Registering recipes took 2.871 seconds
+[19:41:02] [Render thread] [INFO] Registering recipes transfer handlers...
+[19:41:02] [Render thread] [INFO] Registering recipes transfer handlers took 9.213 milliseconds
+[19:41:02] [Render thread] [INFO] Building runtime...
+[19:41:02] [Render thread] [INFO] Registering gui handlers...
+[19:41:02] [Render thread] [INFO] Registering gui handlers took 9.586 milliseconds
+[19:41:02] [Render thread] [INFO] Registering advanced search...
+[19:41:02] [Render thread] [INFO] Registering advanced search took 209.8 microseconds
+[19:41:02] [Render thread] [INFO] Registering Runtime...
+[19:41:02] [Render thread] [INFO] Starting JEI GUI
+[19:41:02] [Render thread] [INFO] Building ingredient list...
+[19:41:03] [Render thread] [INFO] Building ingredient list took 62.36 milliseconds
+[19:41:03] [Render thread] [INFO] Building ingredient filter...
+[19:41:03] [Render thread] [INFO] Adding 7136 ingredients
+[19:41:03] [Render thread] [INFO] Added 7136 ingredients
+[19:41:03] [Render thread] [INFO] Building ingredient filter took 583.4 milliseconds
+[19:41:03] [Render thread] [INFO] Registering Runtime: jei:forge_gui took 713.1 milliseconds
+[19:41:03] [Render thread] [INFO] Registering Runtime took 713.5 milliseconds
+[19:41:03] [Render thread] [INFO] Building runtime took 728.5 milliseconds
+[19:41:03] [Render thread] [INFO] Sending Runtime...
+[19:41:03] [Render thread] [INFO] Ingredients are being removed at runtime: 9 net.minecraft.world.item.ItemStack
+[19:41:03] [Render thread] [INFO] Sending Runtime took 3.465 milliseconds
+[19:41:03] [Render thread] [INFO] Starting JEI took 4.138 seconds
+[19:41:03] [Render thread] [INFO] Possible lunar events for dimension "minecraft:overworld" are [enhancedcelestials:super_blood_moon, enhancedcelestials:super_harvest_moon, enhancedcelestials:harvest_moon, behemothmoon:behemoth_moon, enhancedcelestials:blue_moon, enhancedcelestials:blood_moon, enhancedcelestials:super_blue_moon, enhancedcelestials:super_moon].
+[19:41:04] [Render thread] [INFO] Loaded 304 advancements
+[19:41:04] [Render thread] [INFO] BookContentResourceListenerLoader: Files found in 193.2 μs
+[19:41:04] [Render thread] [INFO] BookContentResourceListenerLoader: Files found in 128.6 μs
+[19:41:04] [Render thread] [INFO] BookContentResourceListenerLoader: Files found in 96.26 μs
+[19:41:04] [Render thread] [INFO] BookContentResourceListenerLoader: Files found in 963.1 μs
+[19:41:04] [Render thread] [INFO] BookContentResourceListenerLoader: Files found in 1.143 ms
+[19:41:04] [Render thread] [INFO] BookContentResourceListenerLoader: Files found in 3.190 ms
+[19:41:04] [Render thread] [INFO] BookContentResourceListenerLoader: Files found in 287.7 μs
+[19:41:04] [Render thread] [INFO] BookContentResourceListenerLoader: Files found in 297.8 μs
+[19:41:04] [Render thread] [INFO] BookContentResourceListenerLoader: Files found in 337.2 μs
+[19:41:04] [Render thread] [WARN] Recipe productivebees:boxes/expansion_box_oak (of type minecraft:crafting) not found
+[19:41:04] [Render thread] [INFO] BookContentResourceListenerLoader: Files found in 363.2 μs
+[19:41:04] [Render thread] [INFO] BookContentResourceListenerLoader: Files found in 410.4 μs
+[19:41:04] [Render thread] [INFO] BookContentResourceListenerLoader: Files found in 407.0 μs
+[19:41:09] [Server thread] [INFO] [SkyShots] land vale: closest at 672, 100, 640, heart at 763, 100, 731 (reach 128)
+[19:41:10] [Server thread] [INFO] [SkyShots] land vale at 763, 78, 731, camera at y=86
+[19:41:11] [Server thread] [INFO] [SkyShots] land regolith: closest at 0, 100, 0, heart at 0, 100, 0 (reach 192)
+[19:41:40] [Server thread] [INFO] [SkyShots] land regolith at 0, 100, 0, camera at y=69
+[19:41:40] [Server thread] [INFO] [SkyShots] land wastes: closest at -832, 100, -768, heart at -923, 100, -859 (reach 128)
+[19:41:41] [Server thread] [INFO] [SkyShots] land wastes at -923, 102, -859, camera at y=114
+[19:41:41] [Server thread] [INFO] [SkyShots] land sea: closest at -896, 100, -672, heart at -1117, 100, -487 (reach 128)
+[19:41:42] [Server thread] [INFO] [SkyShots] land sea at -1117, 63, -487, camera at y=69
+[19:41:42] [Server thread] [WARN] Can't keep up! Is the server overloaded? Running 33107ms or 662 ticks behind
+[19:41:42] [Render thread] [INFO] [SkyShots] shaders in use: false, dome: color
+[19:41:45] [Server thread] [INFO] [SkyShots] scarlet site -922 102 -858, cave BlockPos{x=-915, y=17, z=-854}, sea BlockPos{x=-921, y=63, z=-609}
+[19:41:45] [Render thread] [INFO] [SkyShots] scarlet plan: 98 steps
+[19:41:47] [Render thread] [INFO] [SkyShots] teleported to -921 103 -845 ok=true
+[19:41:47] [Server thread] [INFO] Saving and pausing game...
+[19:41:48] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:overworld
+[19:41:48] [Render thread] [INFO] Loaded 436 advancements
+[19:41:48] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:the_end
+[19:41:48] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/behemothmoon:behemoon
+[19:41:48] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:the_nether
+[19:41:48] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/behemothmoon:memoire
+[19:41:48] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/ae2:spatial_storage
+[19:41:49] [Render thread] [INFO] Loaded 436 advancements
+[19:41:53] [Server thread] [INFO] [SkyShots] q235 advancements loaded: 289, recipes 629
+[19:41:54] [Server thread] [INFO] [SkyShots] q248 biome behemothmoon:selenian_vale
+[19:41:56] [Server thread] [INFO] [SkyShots] q248 trials: 14
+[19:41:56] [Server thread] [INFO] [SkyShots] q248 PASS bees: nest 1 in the Vale: cooldown 24000, pollen left 1, born productivebees:digger_bee, with jade pollen behemothmoon:jade_du_val (1 ticks)
+[19:41:56] [Server thread] [INFO] [SkyShots] q248 PASS bees: nest 2 in the Vale: cooldown 24000, pollen left 1, born behemothmoon:jade_du_val (1 ticks)
+[19:41:56] [Server thread] [INFO] [SkyShots] q248 PASS bees: nest 3 in the Vale: cooldown 24000, pollen left 1, born productivebees:digger_bee, with jade pollen behemothmoon:jade_du_val (1 ticks)
+[19:41:56] [Server thread] [INFO] [SkyShots] q248 PASS bees: nest 4 in the Vale: cooldown 24000, pollen left 1, born productivebees:digger_bee, with jade pollen behemothmoon:jade_du_val (1 ticks)
+[19:41:56] [Server thread] [INFO] [SkyShots] q248 PASS bees: nest 5 in the Vale: cooldown 24000, pollen left 1, born productivebees:digger_bee, with jade pollen behemothmoon:jade_du_val (1 ticks)
+[19:41:56] [Server thread] [INFO] [SkyShots] q248 PASS bees: nest 6 in the Vale: cooldown 24000, pollen left 1, born behemothmoon:jade_du_val (1 ticks)
+[19:41:56] [Server thread] [INFO] [SkyShots] q248 PASS bees: a jade bee and a block of lunar_silver: [behemothmoon:lunar_silver] (1 ticks)
+[19:41:56] [Server thread] [INFO] [SkyShots] q248 PASS bees: a jade bee and a block of sanguinite: [behemothmoon:sanguinite] (1 ticks)
+[19:41:59] [Server thread] [INFO] SkyTester has made the advancement [The Parrots and the Bats]
+[19:41:59] [Server thread] [INFO] [SkyShots] q248 PASS bees: lunar silver and sanguinite have a heliorite child: lunar_silver loves lunar_silver_nugget; sanguinite loves sanguinite_nugget; child behemothmoon:heliorite (59 ticks)
+[19:41:59] [Render thread] [INFO] [System] [CHAT] SkyTester has made the advancement [The Parrots and the Bats]
+[19:41:59] [Render thread] [INFO] Loaded 439 advancements
+[19:42:06] [Server thread] [INFO] [SkyShots] q248 PASS bees: 64 combs of jade_du_val in a centrifuge: 64 combs gave {jade_spike=7, pollen_jade=41, wax=63} (192 ticks)
+[19:42:06] [Server thread] [INFO] [SkyShots] q248 PASS bees: 64 combs of lunar_silver in a centrifuge: 64 combs gave {lunar_silver_nugget=92, wax=63} (192 ticks)
+[19:42:06] [Server thread] [INFO] [SkyShots] q248 PASS bees: 64 combs of sanguinite in a centrifuge: 64 combs gave {sanguinite_nugget=84, wax=63} (192 ticks)
+[19:42:06] [Server thread] [INFO] [SkyShots] q248 PASS bees: 64 combs of heliorite in a centrifuge: 64 combs gave {heliorite=1, wax=63} (192 ticks)
+[19:42:07] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q248_vue_2.png  sky=2.014 ms/frame over 370 frames  fps=11  land=scarlet_wastes  dome=color
+[19:42:25] [Server thread] [INFO] [SkyShots] q248 PASS bees: a sanguinite bee forages, comes home and fills her comb: in her hive, out, nectar on BlockPos{x=-942, y=102, z=-820}, home, comb 2 configurable_honeycomb {EntityTag:{type:"behemothmoon:sanguinite"}} bee at 0, 0, 2 nectar true (578 ticks)
+[19:42:43] [Server thread] [INFO] [SkyShots] q248 result: 14 passed, 0 failed, 0 left
+[19:42:44] [Render thread] [INFO] [SkyShots] q235 done
+[19:42:49] [Render thread] [INFO] [SkyShots] done
+[19:42:49] [Render thread] [INFO] Stopping JEI
+[19:42:49] [Render thread] [INFO] Sending Runtime Unavailable...
+[19:42:49] [Render thread] [INFO] Stopping JEI GUI
+[19:42:49] [Render thread] [INFO] Sending Runtime Unavailable took 1.519 milliseconds
+[19:42:49] [Render thread] [INFO] Stopping!
+[19:42:49] [Server thread] [INFO] SkyTester lost connection: Disconnected
+[19:42:49] [Server thread] [INFO] SkyTester left the game
+[19:42:49] [Server thread] [INFO] Stopping singleplayer server as player logged out
+[19:42:49] [Server thread] [INFO] Stopping server
+[19:42:49] [Server thread] [INFO] Saving players
+[19:42:49] [Server thread] [INFO] Saving worlds
+[19:42:50] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:overworld
+[19:42:50] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:the_end
+[19:42:50] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/behemothmoon:behemoon
+[19:42:50] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:the_nether
+[19:42:50] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/behemothmoon:memoire
+[19:42:50] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/ae2:spatial_storage
+[19:42:50] [Server thread] [INFO] ThreadedAnvilChunkStorage (skyshots_plain): All chunks are saved
+[19:42:50] [Server thread] [INFO] ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[19:42:50] [Server thread] [INFO] ThreadedAnvilChunkStorage (behemoon): All chunks are saved
+[19:42:50] [Server thread] [INFO] ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[19:42:50] [Server thread] [INFO] ThreadedAnvilChunkStorage (memoire): All chunks are saved
+[19:42:50] [Server thread] [INFO] ThreadedAnvilChunkStorage (spatial_storage): All chunks are saved
+[19:42:50] [Server thread] [INFO] ThreadedAnvilChunkStorage: All dimensions are saved
