@@ -1,0 +1,119 @@
+land vale: closest at 672, 100, 640, heart at 763, 100, 731 (reach 128)
+land vale at 763, 78, 731, camera at y=86
+land regolith: closest at 0, 100, 0, heart at 0, 100, 0 (reach 192)
+land regolith at 0, 100, 0, camera at y=69
+land wastes: closest at -832, 100, -768, heart at -923, 100, -859 (reach 128)
+land wastes at -923, 102, -859, camera at y=114
+land sea: closest at -896, 100, -672, heart at -1117, 100, -487 (reach 128)
+land sea at -1117, 63, -487, camera at y=69
+shaders in use: false, dome: color
+scarlet site -922 102 -858, cave BlockPos{x=-915, y=17, z=-854}, sea BlockPos{x=-921, y=63, z=-609}
+scarlet plan: 108 steps
+teleported to -921 103 -845 ok=true
+q235 advancements loaded: 201, recipes 531
+q247 on the round scout 493: marche_calme v 0.039 foe none
+q247 on the round scout 494: marche_calme v 0.045 foe none
+q247 on the round scout 495: marche_calme v 0.038 foe none
+shot plain_scarlet_q247_ronde_1.png  sky=3.040 ms/frame over 104 frames  fps=5  land=scarlet_wastes  dome=color
+shot plain_scarlet_q247_ronde_3.png  sky=1.128 ms/frame over 12 frames  fps=8  land=scarlet_wastes  dome=color
+shot plain_scarlet_q247_ronde_5.png  sky=1.100 ms/frame over 12 frames  fps=9  land=scarlet_wastes  dome=color
+shot plain_scarlet_q247_ronde_7.png  sky=1.423 ms/frame over 12 frames  fps=8  land=scarlet_wastes  dome=color
+shot plain_scarlet_q247_ronde_9.png  sky=1.004 ms/frame over 12 frames  fps=9  land=scarlet_wastes  dome=color
+shot plain_scarlet_q247_ronde_11.png  sky=1.124 ms/frame over 12 frames  fps=9  land=scarlet_wastes  dome=color
+shot plain_scarlet_q247_ronde_13.png  sky=0.764 ms/frame over 12 frames  fps=12  land=scarlet_wastes  dome=color
+shot plain_scarlet_q247_pres.png  sky=1.042 ms/frame over 8 frames  fps=11  land=scarlet_wastes  dome=color
+shot plain_scarlet_q247_dos.png  sky=1.173 ms/frame over 8 frames  fps=9  land=scarlet_wastes  dome=color
+q247 with a foe scout 494: bond v 0.069 foe legionnaire_de_ligne
+q247 with a foe scout 495: course v 0.127 foe legionnaire_de_ligne
+q247 with a foe scout 493: bond v 0.069 foe legionnaire_de_ligne
+shot plain_scarlet_q247_combat_0.png  sky=0.740 ms/frame over 12 frames  fps=7  land=scarlet_wastes  dome=color
+q247 with a foe scout 493: duo v 0.005 foe legionnaire_de_ligne
+q247 with a foe scout 494: duo v 0.005 foe legionnaire_de_ligne
+q247 with a foe scout 495: bond v 0.000 foe legionnaire_de_ligne
+q235 690 wound: legionnaire_de_ligne -8.9 by garde_eclaireuse
+q247 with a foe scout 495: assaut v 0.000 foe legionnaire_de_ligne
+q235 701 wound: legionnaire_de_ligne -8.9 by garde_eclaireuse
+q235 701 wound: legionnaire_de_ligne -8.9 by garde_eclaireuse
+shot plain_scarlet_q247_combat_2.png  sky=0.958 ms/frame over 12 frames  fps=7  land=scarlet_wastes  dome=color
+q235 703 wound: garde_eclaireuse -11.3 by legionnaire_de_ligne
+q235 703 wound: garde_eclaireuse -11.3 by legionnaire_de_ligne
+q247 with a foe scout 495: roulade v 0.231 foe legionnaire_de_ligne
+shot plain_scarlet_q247_combat_4.png  sky=0.674 ms/frame over 12 frames  fps=12  land=scarlet_wastes  dome=color
+q247 with a foe scout 493: assaut v 0.000 foe legionnaire_de_ligne
+q247 with a foe scout 494: assaut v 0.000 foe legionnaire_de_ligne
+q247 with a foe scout 495: course v 0.090 foe legionnaire_de_ligne
+q235 737 wound: garde_eclaireuse -9.5 by legionnaire_de_ligne
+shot plain_scarlet_q247_combat_6.png  sky=0.803 ms/frame over 12 frames  fps=11  land=scarlet_wastes  dome=color
+q247 with a foe scout 493: roulade v 0.085 foe legionnaire_de_ligne
+q247 with a foe scout 495: duo v 0.013 foe legionnaire_de_ligne
+shot plain_scarlet_q247_combat_8.png  sky=0.713 ms/frame over 12 frames  fps=12  land=scarlet_wastes  dome=color
+q235 766 wound: legionnaire_de_ligne -8.9 by garde_eclaireuse
+q247 with a foe scout 493: duo v 0.035 foe legionnaire_de_ligne
+q247 with a foe scout 494: duo v 0.012 foe legionnaire_de_ligne
+q235 771 wound: legionnaire_de_ligne -8.9 by garde_eclaireuse
+q235 773 wound: garde_eclaireuse -11.3 by legionnaire_de_ligne
+q235 777 wound: legionnaire_de_ligne -8.9 by garde_eclaireuse
+shot plain_scarlet_q247_combat_9.png  sky=0.920 ms/frame over 8 frames  fps=12  land=scarlet_wastes  dome=color
+q235 788 wound: legionnaire_de_ligne -13.8 by garde_eclaireuse
+shot plain_scarlet_q247_combat_10.png  sky=0.736 ms/frame over 8 frames  fps=11  land=scarlet_wastes  dome=color
+q235 793 wound: legionnaire_de_ligne -13.8 by garde_eclaireuse
+q247 with a foe scout 495: marche v 0.000 foe legionnaire_de_ligne
+q247 with a foe scout 494: marche v 0.054 foe legionnaire_de_ligne
+q247 with a foe scout 495: assaut v 0.000 foe legionnaire_de_ligne
+q247 with a foe scout 494: duo v 0.007 foe legionnaire_de_ligne
+q247 with a foe scout 493: assaut v 0.019 foe legionnaire_de_ligne
+q235 823 wound: legionnaire_de_ligne -8.9 by garde_eclaireuse
+q235 824 wound: garde_eclaireuse -11.3 by legionnaire_de_ligne
+q235 834 wound: legionnaire_de_ligne -8.9 by garde_eclaireuse
+q247 with a foe scout 495: bond v 0.009 foe legionnaire_de_ligne
+q235 841 wound: garde_eclaireuse -9.5 by legionnaire_de_ligne
+q235 844 wound: legionnaire_de_ligne -25.3 by garde_eclaireuse
+shot plain_scarlet_q247_combat_18.png  sky=0.752 ms/frame over 37 frames  fps=13  land=scarlet_wastes  dome=color
+q247 with a foe scout 493: marche v 0.074 foe legionnaire_de_ligne
+q247 with a foe scout 494: assaut v 0.000 foe legionnaire_de_ligne
+q247 with a foe scout 495: assaut v 0.000 foe legionnaire_de_ligne
+q235 869 wound: garde_eclaireuse -9.5 by legionnaire_de_ligne
+q247 with a foe scout 493: duo v 0.012 foe legionnaire_de_ligne
+q247 with a foe scout 495: roulade v 0.164 foe legionnaire_de_ligne
+q235 879 wound: legionnaire_de_ligne -8.9 by garde_eclaireuse
+q235 882 wound: legionnaire_de_ligne -15.4 by garde_eclaireuse
+q247 with a foe scout 494: duo v 0.019 foe legionnaire_de_ligne
+q247 with a foe scout 495: course v 0.122 foe legionnaire_de_ligne
+q235 908 wound: legionnaire_de_ligne -8.9 by garde_eclaireuse
+q235 914 wound: garde_eclaireuse -11.3 by legionnaire_de_ligne
+q247 with a foe scout 493: marche v 0.074 foe legionnaire_de_ligne
+q247 with a foe scout 495: marche v 0.074 foe legionnaire_de_ligne
+shot plain_scarlet_q247_combat_27.png  sky=0.733 ms/frame over 48 frames  fps=13  land=scarlet_wastes  dome=color
+q247 with a foe scout 493: duo v 0.002 foe legionnaire_de_ligne
+q247 with a foe scout 495: duo v 0.012 foe legionnaire_de_ligne
+q235 939 wound: legionnaire_de_ligne -8.9 by garde_eclaireuse
+q247 with a foe scout 494: marche v 0.041 foe none
+q247 with a foe scout 493: marche v 0.036 foe none
+q247 with a foe scout 494: repos v 0.000 foe none
+q247 with a foe scout 495: marche v 0.000 foe none
+q247 with a foe scout 495: repos v 0.000 foe none
+shot plain_scarlet_q247_combat_36.png  sky=0.843 ms/frame over 45 frames  fps=10  land=scarlet_wastes  dome=color
+q247 with a foe scout 494: marche v 0.000 foe none
+q247 with a foe scout 494: repos v 0.000 foe none
+q247 with a foe scout 493: rengaine_marche v 0.038 foe none
+q247 with a foe scout 494: rengaine v 0.000 foe none
+q247 with a foe scout 495: rengaine v 0.000 foe none
+q247 with a foe scout 493: marche_calme v 0.039 foe none
+q247 with a foe scout 494: repos_calme v 0.021 foe none
+q247 with a foe scout 495: repos_calme v 0.000 foe none
+q247 with a foe scout 494: marche_calme v 0.045 foe none
+q247 with a foe scout 495: marche_calme v 0.013 foe none
+q247 the foes are gone
+shot plain_scarlet_q247_combat_45.png  sky=0.711 ms/frame over 45 frames  fps=13  land=scarlet_wastes  dome=color
+shot plain_scarlet_q247_combat_54.png  sky=0.712 ms/frame over 47 frames  fps=14  land=scarlet_wastes  dome=color
+q247 last 493 marche_calme
+q247 last 494 marche_calme
+q247 last 495 marche_calme
+q247 every clip of garde_eclaireuse_ivoire#493: [, repos_calme, marche_calme, degaine_course, bond, duo, marche, assaut, roulade, marche, duo, marche, assaut, marche, duo, marche, duo, marche, rengaine_marche, marche_calme]
+q247 every clip of garde_eclaireuse_ivoire#494: [, repos_calme, marche_calme, repos_calme, marche_calme, degaine_course, bond, duo, marche, assaut, duo, marche, duo, marche, assaut, marche, duo, marche, repos, marche, repos, rengaine, repos_calme, marche_calme]
+q247 every clip of garde_eclaireuse_ivoire#495: [, repos_calme, marche_calme, repos_calme, marche_calme, degaine_course, course, bond, assaut, roulade, marche, course, marche, duo, marche, assaut, course, bond, assaut, roulade, marche, course, marche, duo, marche, repos, rengaine, repos_calme, marche_calme]
+q247 every clip of legionnaire_de_ligne#500: [garde, course, blocage, marche, taille, marche, course, blocage, taille, marche, course, impact, course, blocage, riposte, chute]
+q247 every clip of legionnaire_de_ligne#501: [garde, course, blocage, taille, marche, riposte, marche, course, blocage, marche, impact, marche, course, taille, marche, course, blocage, riposte, impact, course, taille, marche, course, chute]
+shot plain_scarlet_q247_apres.png  sky=0.690 ms/frame over 94 frames  fps=18  land=scarlet_wastes  dome=color
+q235 done
+done

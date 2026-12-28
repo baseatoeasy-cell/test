@@ -1,0 +1,200 @@
+[01:41:24] [Server thread] [INFO] [SkyShots] q235 823 wound: legionnaire_de_ligne -8.9 by garde_eclaireuse
+[01:41:24] [Server thread] [INFO] [trace] legionnaire_de_ligne strikes taille with its foe at 1.96 (dy 0.00)
+[01:41:24] [Server thread] [INFO] [trace] legionnaire_de_ligne blow (reach 2.4, arc 100.0, yaw -206, body -206) on garde_eclaireuse: foe true, flat 2.82, dy 0.00, angle 27, clear true
+[01:41:24] [Server thread] [INFO] [trace] legionnaire_de_ligne blow (reach 2.4, arc 100.0, yaw -206, body -206) on garde_eclaireuse: foe true, flat 3.59, dy 0.00, angle 32, clear true
+[01:41:24] [Server thread] [INFO] [trace] legionnaire_de_ligne blow (reach 2.4, arc 100.0, yaw -206, body -206) on garde_eclaireuse: foe true, flat 1.61, dy 0.00, angle 0, clear true
+[01:41:24] [Server thread] [INFO] [trace] legionnaire_de_ligne blow (reach 2.4, arc 100.0, yaw -206, body -206) on legionnaire_de_ligne: foe false, flat 1.88, dy 0.44, angle 16, clear true
+[01:41:24] [Server thread] [INFO] [SkyShots] q235 824 wound: garde_eclaireuse -11.3 by legionnaire_de_ligne
+[01:41:24] [Server thread] [INFO] [trace] garde_eclaireuse strikes assaut with its foe at 0.85 (dy 0.44)
+[01:41:24] [Server thread] [INFO] [trace] garde_eclaireuse blow (reach 2.6, arc 120.0, yaw -140, body -140) on player: foe false, flat 6.86, dy 2.00, angle 46, clear true
+[01:41:24] [Server thread] [INFO] [trace] garde_eclaireuse blow (reach 2.6, arc 120.0, yaw -140, body -140) on legionnaire_de_ligne: foe true, flat 1.51, dy 0.00, angle 114, clear true
+[01:41:24] [Server thread] [INFO] [trace] garde_eclaireuse blow (reach 2.6, arc 120.0, yaw -140, body -140) on garde_eclaireuse: foe false, flat 1.32, dy 0.00, angle 124, clear true
+[01:41:24] [Server thread] [INFO] [trace] garde_eclaireuse blow (reach 2.6, arc 120.0, yaw -140, body -140) on garde_eclaireuse: foe false, flat 2.15, dy 0.00, angle 9, clear true
+[01:41:24] [Server thread] [INFO] [trace] garde_eclaireuse blow (reach 2.6, arc 120.0, yaw -140, body -140) on legionnaire_de_ligne: foe true, flat 0.28, dy 0.44, angle 2, clear true
+[01:41:24] [Server thread] [INFO] [trace] legionnaire_de_ligne begins riposte at 2.26 from garde_eclaireuse
+[01:41:24] [Server thread] [INFO] [trace] garde_eclaireuse strikes duo with its foe at 1.65 (dy 0.00)
+[01:41:24] [Server thread] [INFO] [trace] garde_eclaireuse blow (reach 2.5, arc 110.0, yaw 28, body 28) on player: foe false, flat 3.38, dy 2.00, angle 132, clear true
+[01:41:24] [Server thread] [INFO] [trace] garde_eclaireuse blow (reach 2.5, arc 110.0, yaw 28, body 28) on legionnaire_de_ligne: foe true, flat 3.49, dy 0.00, angle 22, clear true
+[01:41:24] [Server thread] [INFO] [trace] garde_eclaireuse blow (reach 2.5, arc 110.0, yaw 28, body 28) on garde_eclaireuse: foe false, flat 3.02, dy 0.00, angle 11, clear true
+[01:41:24] [Server thread] [INFO] [trace] garde_eclaireuse blow (reach 2.5, arc 110.0, yaw 28, body 28) on garde_eclaireuse: foe false, flat 2.91, dy 0.63, angle 68, clear true
+[01:41:24] [Server thread] [INFO] [trace] garde_eclaireuse blow (reach 2.5, arc 110.0, yaw 28, body 28) on legionnaire_de_ligne: foe true, flat 1.20, dy 0.00, angle 23, clear true
+[01:41:24] [Server thread] [INFO] [SkyShots] q235 834 wound: legionnaire_de_ligne -8.9 by garde_eclaireuse
+[01:41:25] [Server thread] [INFO] [trace] garde_eclaireuse begins bond at 4.60 from legionnaire_de_ligne
+[01:41:25] [Server thread] [INFO] [SkyShots] q247 with a foe scout 495: bond v 0.009 foe legionnaire_de_ligne
+[01:41:25] [Server thread] [INFO] [trace] legionnaire_de_ligne strikes riposte with its foe at 2.67 (dy -0.12)
+[01:41:25] [Server thread] [INFO] [trace] legionnaire_de_ligne blow (reach 2.6, arc 60.0, yaw 84, body 84) on player: foe false, flat 5.90, dy 1.88, angle 87, clear true
+[01:41:25] [Server thread] [INFO] [trace] legionnaire_de_ligne blow (reach 2.6, arc 60.0, yaw 84, body 84) on legionnaire_de_ligne: foe false, flat 0.77, dy -0.12, angle 73, clear true
+[01:41:25] [Server thread] [INFO] [trace] legionnaire_de_ligne blow (reach 2.6, arc 60.0, yaw 84, body 84) on garde_eclaireuse: foe true, flat 0.99, dy -0.12, angle 12, clear true
+[01:41:25] [Server thread] [INFO] [trace] legionnaire_de_ligne blow (reach 2.6, arc 60.0, yaw 84, body 84) on garde_eclaireuse: foe true, flat 2.31, dy -0.12, angle 102, clear true
+[01:41:25] [Server thread] [INFO] [trace] legionnaire_de_ligne blow (reach 2.6, arc 60.0, yaw 84, body 84) on garde_eclaireuse: foe true, flat 4.51, dy -0.12, angle 54, clear true
+[01:41:25] [Server thread] [INFO] [SkyShots] q235 841 wound: garde_eclaireuse -9.5 by legionnaire_de_ligne
+[01:41:25] [Server thread] [INFO] [trace] garde_eclaireuse strikes assaut with its foe at 1.62 (dy -0.71)
+[01:41:25] [Server thread] [INFO] [trace] garde_eclaireuse blow (reach 2.6, arc 120.0, yaw -73, body -73) on player: foe false, flat 6.70, dy 1.29, angle 99, clear true
+[01:41:25] [Server thread] [INFO] [trace] garde_eclaireuse blow (reach 2.6, arc 120.0, yaw -73, body -73) on legionnaire_de_ligne: foe true, flat 1.01, dy -0.71, angle 10, clear true
+[01:41:25] [Server thread] [INFO] [trace] garde_eclaireuse blow (reach 2.6, arc 120.0, yaw -73, body -73) on garde_eclaireuse: foe false, flat 3.75, dy -0.71, angle 74, clear true
+[01:41:25] [Server thread] [INFO] [trace] garde_eclaireuse blow (reach 2.6, arc 120.0, yaw -73, body -73) on garde_eclaireuse: foe false, flat 3.88, dy -0.71, angle 122, clear true
+[01:41:25] [Server thread] [INFO] [trace] garde_eclaireuse blow (reach 2.6, arc 120.0, yaw -73, body -73) on legionnaire_de_ligne: foe true, flat 1.60, dy -0.71, angle 35, clear true
+[01:41:25] [Server thread] [INFO] [SkyShots] q235 844 wound: legionnaire_de_ligne -25.3 by garde_eclaireuse
+[01:41:25] [Server thread] [INFO] [trace] garde_eclaireuse strikes duo with its foe at 3.71 (dy 0.00)
+[01:41:25] [Server thread] [INFO] [trace] garde_eclaireuse blow (reach 2.5, arc 110.0, yaw 28, body 28) on player: foe false, flat 3.38, dy 2.00, angle 132, clear true
+[01:41:25] [Server thread] [INFO] [trace] garde_eclaireuse blow (reach 2.5, arc 110.0, yaw 28, body 28) on legionnaire_de_ligne: foe true, flat 3.26, dy 0.00, angle 14, clear true
+[01:41:25] [Server thread] [INFO] [trace] garde_eclaireuse blow (reach 2.5, arc 110.0, yaw 28, body 28) on garde_eclaireuse: foe false, flat 4.31, dy 1.09, angle 9, clear true
+[01:41:25] [Server thread] [INFO] [trace] garde_eclaireuse blow (reach 2.5, arc 110.0, yaw 28, body 28) on garde_eclaireuse: foe false, flat 2.83, dy 0.00, angle 71, clear true
+[01:41:25] [Server thread] [INFO] [trace] garde_eclaireuse blow (reach 2.5, arc 110.0, yaw 28, body 28) on legionnaire_de_ligne: foe false, flat 2.17, dy 0.40, angle 36, clear true
+[01:41:25] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q247_combat_18.png  sky=0.752 ms/frame over 37 frames  fps=13  land=scarlet_wastes  dome=color
+[01:41:26] [Server thread] [INFO] [trace] garde_eclaireuse begins assaut at 3.73 from legionnaire_de_ligne
+[01:41:26] [Server thread] [INFO] [trace] garde_eclaireuse begins assaut at 2.57 from legionnaire_de_ligne
+[01:41:26] [Server thread] [INFO] [trace] legionnaire_de_ligne begins riposte at 2.57 from garde_eclaireuse
+[01:41:26] [Server thread] [INFO] [SkyShots] q247 with a foe scout 493: marche v 0.074 foe legionnaire_de_ligne
+[01:41:26] [Server thread] [INFO] [SkyShots] q247 with a foe scout 494: assaut v 0.000 foe legionnaire_de_ligne
+[01:41:26] [Server thread] [INFO] [SkyShots] q247 with a foe scout 495: assaut v 0.000 foe legionnaire_de_ligne
+[01:41:26] [Server thread] [INFO] [trace] garde_eclaireuse begins duo at 2.50 from legionnaire_de_ligne
+[01:41:26] [Server thread] [INFO] [trace] legionnaire_de_ligne strikes riposte with its foe at 2.36 (dy 0.00)
+[01:41:26] [Server thread] [INFO] [trace] legionnaire_de_ligne blow (reach 2.6, arc 60.0, yaw -207, body -207) on player: foe false, flat 6.76, dy 2.00, angle 25, clear true
+[01:41:26] [Server thread] [INFO] [trace] legionnaire_de_ligne blow (reach 2.6, arc 60.0, yaw -207, body -207) on garde_eclaireuse: foe true, flat 2.01, dy 0.00, angle 68, clear true
+[01:41:26] [Server thread] [INFO] [trace] legionnaire_de_ligne blow (reach 2.6, arc 60.0, yaw -207, body -207) on garde_eclaireuse: foe true, flat 2.56, dy 0.00, angle 43, clear true
+[01:41:26] [Server thread] [INFO] [trace] legionnaire_de_ligne blow (reach 2.6, arc 60.0, yaw -207, body -207) on garde_eclaireuse: foe true, flat 2.01, dy 0.00, angle 0, clear true
+[01:41:26] [Server thread] [INFO] [trace] legionnaire_de_ligne blow (reach 2.6, arc 60.0, yaw -207, body -207) on legionnaire_de_ligne: foe false, flat 3.94, dy 0.00, angle 91, clear true
+[01:41:26] [Server thread] [INFO] [SkyShots] q235 869 wound: garde_eclaireuse -9.5 by legionnaire_de_ligne
+[01:41:26] [Server thread] [INFO] [SkyShots] q247 with a foe scout 493: duo v 0.012 foe legionnaire_de_ligne
+[01:41:26] [Server thread] [INFO] [trace] garde_eclaireuse begins roulade at 2.36 from legionnaire_de_ligne
+[01:41:26] [Server thread] [INFO] [SkyShots] q247 with a foe scout 495: roulade v 0.164 foe legionnaire_de_ligne
+[01:41:27] [Server thread] [INFO] [trace] garde_eclaireuse strikes duo with its foe at 2.34 (dy 0.00)
+[01:41:27] [Server thread] [INFO] [trace] garde_eclaireuse blow (reach 2.5, arc 110.0, yaw -95, body -95) on legionnaire_de_ligne: foe true, flat 1.89, dy 0.00, angle 0, clear true
+[01:41:27] [Server thread] [INFO] [trace] garde_eclaireuse blow (reach 2.5, arc 110.0, yaw -95, body -95) on garde_eclaireuse: foe false, flat 2.99, dy 0.00, angle 28, clear true
+[01:41:27] [Server thread] [INFO] [trace] garde_eclaireuse blow (reach 2.5, arc 110.0, yaw -95, body -95) on garde_eclaireuse: foe false, flat 4.54, dy 0.63, angle 71, clear true
+[01:41:27] [Server thread] [INFO] [trace] garde_eclaireuse blow (reach 2.5, arc 110.0, yaw -95, body -95) on legionnaire_de_ligne: foe false, flat 6.19, dy 0.00, angle 13, clear true
+[01:41:27] [Server thread] [INFO] [SkyShots] q235 879 wound: legionnaire_de_ligne -8.9 by garde_eclaireuse
+[01:41:27] [Server thread] [INFO] [trace] garde_eclaireuse strikes assaut with its foe at 1.28 (dy 0.53)
+[01:41:27] [Server thread] [INFO] [trace] garde_eclaireuse blow (reach 2.6, arc 120.0, yaw -1, body -1) on player: foe false, flat 5.57, dy 2.00, angle 175, clear true
+[01:41:27] [Server thread] [INFO] [trace] garde_eclaireuse blow (reach 2.6, arc 120.0, yaw -1, body -1) on legionnaire_de_ligne: foe true, flat 0.72, dy 0.53, angle 7, clear true
+[01:41:27] [Server thread] [INFO] [trace] garde_eclaireuse blow (reach 2.6, arc 120.0, yaw -1, body -1) on garde_eclaireuse: foe false, flat 2.75, dy 0.00, angle 63, clear true
+[01:41:27] [Server thread] [INFO] [trace] garde_eclaireuse blow (reach 2.6, arc 120.0, yaw -1, body -1) on garde_eclaireuse: foe false, flat 3.76, dy 0.00, angle 161, clear true
+[01:41:27] [Server thread] [INFO] [trace] garde_eclaireuse blow (reach 2.6, arc 120.0, yaw -1, body -1) on legionnaire_de_ligne: foe false, flat 3.16, dy 0.00, angle 100, clear true
+[01:41:27] [Server thread] [INFO] [SkyShots] q235 882 wound: legionnaire_de_ligne -15.4 by garde_eclaireuse
+[01:41:27] [Server thread] [INFO] [trace] garde_eclaireuse strikes duo with its foe at 4.04 (dy 0.00)
+[01:41:27] [Server thread] [INFO] [trace] garde_eclaireuse blow (reach 2.5, arc 110.0, yaw -95, body -95) on legionnaire_de_ligne: foe true, flat 3.59, dy 0.00, angle 35, clear true
+[01:41:27] [Server thread] [INFO] [trace] garde_eclaireuse blow (reach 2.5, arc 110.0, yaw -95, body -95) on garde_eclaireuse: foe false, flat 2.70, dy 0.00, angle 20, clear true
+[01:41:27] [Server thread] [INFO] [trace] garde_eclaireuse blow (reach 2.5, arc 110.0, yaw -95, body -95) on garde_eclaireuse: foe false, flat 6.33, dy 0.00, angle 68, clear true
+[01:41:27] [Server thread] [INFO] [trace] garde_eclaireuse blow (reach 2.5, arc 110.0, yaw -95, body -95) on legionnaire_de_ligne: foe false, flat 6.19, dy 0.00, angle 13, clear true
+[01:41:28] [Server thread] [INFO] [trace] garde_eclaireuse begins duo at 2.46 from legionnaire_de_ligne
+[01:41:28] [Server thread] [INFO] [SkyShots] q247 with a foe scout 494: duo v 0.019 foe legionnaire_de_ligne
+[01:41:28] [Server thread] [INFO] [trace] garde_eclaireuse strikes duo with its foe at 3.37 (dy 0.00)
+[01:41:28] [Server thread] [INFO] [trace] garde_eclaireuse blow (reach 2.5, arc 110.0, yaw -95, body -95) on garde_eclaireuse: foe false, flat 6.72, dy 0.00, angle 65, clear true
+[01:41:28] [Server thread] [INFO] [trace] garde_eclaireuse blow (reach 2.5, arc 110.0, yaw -95, body -95) on legionnaire_de_ligne: foe true, flat 2.92, dy 0.00, angle 12, clear true
+[01:41:28] [Server thread] [INFO] [trace] garde_eclaireuse blow (reach 2.5, arc 110.0, yaw -95, body -95) on garde_eclaireuse: foe false, flat 2.30, dy 0.00, angle 18, clear true
+[01:41:28] [Server thread] [INFO] [trace] garde_eclaireuse blow (reach 2.5, arc 110.0, yaw -95, body -95) on legionnaire_de_ligne: foe false, flat 6.19, dy 0.00, angle 13, clear true
+[01:41:28] [Server thread] [INFO] [trace] legionnaire_de_ligne begins taille at 1.70 from garde_eclaireuse
+[01:41:28] [Server thread] [INFO] [SkyShots] q247 with a foe scout 495: course v 0.122 foe legionnaire_de_ligne
+[01:41:28] [Server thread] [INFO] [trace] garde_eclaireuse strikes duo with its foe at 1.54 (dy 0.00)
+[01:41:28] [Server thread] [INFO] [trace] garde_eclaireuse blow (reach 2.5, arc 110.0, yaw -36, body -36) on legionnaire_de_ligne: foe true, flat 1.09, dy 0.00, angle 0, clear true
+[01:41:28] [Server thread] [INFO] [trace] garde_eclaireuse blow (reach 2.5, arc 110.0, yaw -36, body -36) on garde_eclaireuse: foe false, flat 2.30, dy 0.00, angle 103, clear true
+[01:41:28] [Server thread] [INFO] [trace] garde_eclaireuse blow (reach 2.5, arc 110.0, yaw -36, body -36) on garde_eclaireuse: foe false, flat 3.76, dy 0.00, angle 147, clear true
+[01:41:28] [Server thread] [INFO] [SkyShots] q235 908 wound: legionnaire_de_ligne -8.9 by garde_eclaireuse
+[01:41:28] [Server thread] [INFO] [trace] legionnaire_de_ligne strikes taille with its foe at 2.49 (dy -0.34)
+[01:41:28] [Server thread] [INFO] [trace] legionnaire_de_ligne blow (reach 2.4, arc 100.0, yaw -216, body -216) on garde_eclaireuse: foe true, flat 3.36, dy -0.34, angle 40, clear true
+[01:41:28] [Server thread] [INFO] [trace] legionnaire_de_ligne blow (reach 2.4, arc 100.0, yaw -216, body -216) on garde_eclaireuse: foe true, flat 2.11, dy -0.34, angle 0, clear true
+[01:41:28] [Server thread] [INFO] [trace] legionnaire_de_ligne blow (reach 2.4, arc 100.0, yaw -216, body -216) on garde_eclaireuse: foe true, flat 4.40, dy -0.34, angle 16, clear true
+[01:41:28] [Server thread] [INFO] [SkyShots] q235 914 wound: garde_eclaireuse -11.3 by legionnaire_de_ligne
+[01:41:29] [Server thread] [INFO] [SkyShots] q247 with a foe scout 493: marche v 0.074 foe legionnaire_de_ligne
+[01:41:29] [Server thread] [INFO] [SkyShots] q247 with a foe scout 495: marche v 0.074 foe legionnaire_de_ligne
+[01:41:29] [Server thread] [INFO] [trace] garde_eclaireuse strikes duo with its foe at 4.13 (dy -1.09)
+[01:41:29] [Server thread] [INFO] [trace] garde_eclaireuse blow (reach 2.5, arc 110.0, yaw -36, body -36) on legionnaire_de_ligne: foe true, flat 3.54, dy -1.09, angle 0, clear true
+[01:41:29] [Server thread] [INFO] [trace] garde_eclaireuse blow (reach 2.5, arc 110.0, yaw -36, body -36) on garde_eclaireuse: foe false, flat 1.90, dy -1.09, angle 57, clear true
+[01:41:29] [Server thread] [INFO] [trace] garde_eclaireuse blow (reach 2.5, arc 110.0, yaw -36, body -36) on garde_eclaireuse: foe false, flat 1.07, dy -1.09, angle 104, clear true
+[01:41:29] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q247_combat_27.png  sky=0.733 ms/frame over 48 frames  fps=13  land=scarlet_wastes  dome=color
+[01:41:29] [Server thread] [INFO] [trace] garde_eclaireuse begins duo at 2.46 from legionnaire_de_ligne
+[01:41:29] [Server thread] [INFO] [trace] garde_eclaireuse strikes duo with its foe at 5.27 (dy 0.00)
+[01:41:29] [Server thread] [INFO] [trace] garde_eclaireuse blow (reach 2.5, arc 110.0, yaw -36, body -36) on legionnaire_de_ligne: foe true, flat 4.82, dy 0.00, angle 0, clear true
+[01:41:29] [Server thread] [INFO] [trace] garde_eclaireuse blow (reach 2.5, arc 110.0, yaw -36, body -36) on garde_eclaireuse: foe false, flat 2.94, dy 0.00, angle 17, clear true
+[01:41:29] [Server thread] [INFO] [trace] garde_eclaireuse blow (reach 2.5, arc 110.0, yaw -36, body -36) on garde_eclaireuse: foe false, flat 2.16, dy 0.00, angle 35, clear true
+[01:41:29] [Server thread] [INFO] [SkyShots] q247 with a foe scout 493: duo v 0.002 foe legionnaire_de_ligne
+[01:41:30] [Server thread] [INFO] [trace] garde_eclaireuse begins duo at 2.24 from legionnaire_de_ligne
+[01:41:30] [Server thread] [INFO] [SkyShots] q247 with a foe scout 495: duo v 0.012 foe legionnaire_de_ligne
+[01:41:30] [Server thread] [INFO] [trace] garde_eclaireuse strikes duo with its foe at 1.62 (dy 0.00)
+[01:41:30] [Server thread] [INFO] [trace] garde_eclaireuse blow (reach 2.5, arc 110.0, yaw -76, body -76) on legionnaire_de_ligne: foe true, flat 1.17, dy 0.00, angle 3, clear true
+[01:41:30] [Server thread] [INFO] [trace] garde_eclaireuse blow (reach 2.5, arc 110.0, yaw -76, body -76) on garde_eclaireuse: foe false, flat 2.95, dy 0.00, angle 123, clear true
+[01:41:30] [Server thread] [INFO] [trace] garde_eclaireuse blow (reach 2.5, arc 110.0, yaw -76, body -76) on garde_eclaireuse: foe false, flat 1.43, dy 0.00, angle 62, clear true
+[01:41:30] [Server thread] [INFO] [SkyShots] q235 939 wound: legionnaire_de_ligne -8.9 by garde_eclaireuse
+[01:41:30] [Server thread] [INFO] [SkyShots] q247 with a foe scout 494: marche v 0.041 foe none
+[01:41:30] [Server thread] [INFO] [trace] garde_eclaireuse blow (reach 2.5, arc 110.0, yaw -16, body -16) on legionnaire_de_ligne: foe false, flat 1.88, dy 0.00, angle 24, clear true
+[01:41:30] [Server thread] [INFO] [trace] garde_eclaireuse blow (reach 2.5, arc 110.0, yaw -16, body -16) on garde_eclaireuse: foe false, flat 1.42, dy 0.00, angle 59, clear true
+[01:41:30] [Server thread] [INFO] [trace] garde_eclaireuse blow (reach 2.5, arc 110.0, yaw -16, body -16) on garde_eclaireuse: foe false, flat 2.12, dy 0.00, angle 146, clear true
+[01:41:30] [Server thread] [INFO] [trace] garde_eclaireuse blow (reach 2.5, arc 110.0, yaw -76, body -76) on garde_eclaireuse: foe false, flat 2.54, dy 0.00, angle 119, clear true
+[01:41:30] [Server thread] [INFO] [trace] garde_eclaireuse blow (reach 2.5, arc 110.0, yaw -76, body -76) on garde_eclaireuse: foe false, flat 1.42, dy 0.00, angle 62, clear true
+[01:41:30] [Server thread] [INFO] [trace] garde_eclaireuse blow (reach 2.5, arc 110.0, yaw -76, body -76) on legionnaire_de_ligne: foe false, flat 2.34, dy 0.00, angle 4, clear true
+[01:41:31] [Server thread] [INFO] [trace] garde_eclaireuse blow (reach 2.5, arc 110.0, yaw -16, body -16) on garde_eclaireuse: foe false, flat 1.42, dy 0.00, angle 59, clear true
+[01:41:31] [Server thread] [INFO] [trace] garde_eclaireuse blow (reach 2.5, arc 110.0, yaw -16, body -16) on garde_eclaireuse: foe false, flat 1.74, dy 0.00, angle 125, clear true
+[01:41:31] [Server thread] [INFO] [trace] garde_eclaireuse blow (reach 2.5, arc 110.0, yaw -16, body -16) on legionnaire_de_ligne: foe false, flat 1.94, dy 0.00, angle 25, clear true
+[01:41:31] [Server thread] [INFO] [trace] garde_eclaireuse blow (reach 2.5, arc 110.0, yaw -76, body -76) on garde_eclaireuse: foe false, flat 1.71, dy 0.00, angle 126, clear true
+[01:41:31] [Server thread] [INFO] [trace] garde_eclaireuse blow (reach 2.5, arc 110.0, yaw -76, body -76) on garde_eclaireuse: foe false, flat 1.42, dy 0.00, angle 62, clear true
+[01:41:31] [Server thread] [INFO] [trace] garde_eclaireuse blow (reach 2.5, arc 110.0, yaw -76, body -76) on player: foe false, flat 5.78, dy 2.00, angle 95, clear true
+[01:41:31] [Server thread] [INFO] [trace] garde_eclaireuse blow (reach 2.5, arc 110.0, yaw -76, body -76) on legionnaire_de_ligne: foe false, flat 2.36, dy 0.00, angle 4, clear true
+[01:41:31] [Server thread] [INFO] [trace] garde_eclaireuse blow (reach 2.5, arc 110.0, yaw -16, body -16) on garde_eclaireuse: foe false, flat 1.42, dy 0.00, angle 59, clear true
+[01:41:31] [Server thread] [INFO] [trace] garde_eclaireuse blow (reach 2.5, arc 110.0, yaw -16, body -16) on garde_eclaireuse: foe false, flat 1.59, dy 0.00, angle 120, clear true
+[01:41:31] [Server thread] [INFO] [trace] garde_eclaireuse blow (reach 2.5, arc 110.0, yaw -16, body -16) on player: foe false, flat 4.39, dy 2.00, angle 166, clear true
+[01:41:31] [Server thread] [INFO] [trace] garde_eclaireuse blow (reach 2.5, arc 110.0, yaw -16, body -16) on legionnaire_de_ligne: foe false, flat 1.94, dy 0.00, angle 25, clear true
+[01:41:32] [Server thread] [INFO] [SkyShots] q247 with a foe scout 493: marche v 0.036 foe none
+[01:41:32] [Server thread] [INFO] [SkyShots] q247 with a foe scout 494: repos v 0.000 foe none
+[01:41:32] [Server thread] [INFO] [SkyShots] q247 with a foe scout 495: marche v 0.000 foe none
+[01:41:32] [Server thread] [INFO] [SkyShots] q247 with a foe scout 495: repos v 0.000 foe none
+[01:41:33] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q247_combat_36.png  sky=0.843 ms/frame over 45 frames  fps=10  land=scarlet_wastes  dome=color
+[01:41:33] [Server thread] [INFO] [SkyShots] q247 with a foe scout 494: marche v 0.000 foe none
+[01:41:33] [Server thread] [INFO] [SkyShots] q247 with a foe scout 494: repos v 0.000 foe none
+[01:41:34] [Server thread] [INFO] [SkyShots] q247 with a foe scout 493: rengaine_marche v 0.038 foe none
+[01:41:34] [Server thread] [INFO] [SkyShots] q247 with a foe scout 494: rengaine v 0.000 foe none
+[01:41:34] [Server thread] [INFO] [SkyShots] q247 with a foe scout 495: rengaine v 0.000 foe none
+[01:41:35] [Server thread] [INFO] [SkyShots] q247 with a foe scout 493: marche_calme v 0.039 foe none
+[01:41:35] [Server thread] [INFO] [SkyShots] q247 with a foe scout 494: repos_calme v 0.021 foe none
+[01:41:35] [Server thread] [INFO] [SkyShots] q247 with a foe scout 495: repos_calme v 0.000 foe none
+[01:41:35] [Server thread] [INFO] [SkyShots] q247 with a foe scout 494: marche_calme v 0.045 foe none
+[01:41:35] [Server thread] [INFO] [SkyShots] q247 with a foe scout 495: marche_calme v 0.013 foe none
+[01:41:36] [Server thread] [INFO] [SkyShots] q247 the foes are gone
+[01:41:36] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q247_combat_45.png  sky=0.711 ms/frame over 45 frames  fps=13  land=scarlet_wastes  dome=color
+[01:41:40] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q247_combat_54.png  sky=0.712 ms/frame over 47 frames  fps=14  land=scarlet_wastes  dome=color
+[01:41:45] [Server thread] [INFO] [SkyShots] q247 last 493 marche_calme
+[01:41:45] [Server thread] [INFO] [SkyShots] q247 last 494 marche_calme
+[01:41:45] [Server thread] [INFO] [SkyShots] q247 last 495 marche_calme
+[01:41:45] [Server thread] [INFO] [SkyShots] q247 every clip of garde_eclaireuse_ivoire#493: [, repos_calme, marche_calme, degaine_course, bond, duo, marche, assaut, roulade, marche, duo, marche, assaut, marche, duo, marche, duo, marche, rengaine_marche, marche_calme]
+[01:41:45] [Server thread] [INFO] [SkyShots] q247 every clip of garde_eclaireuse_ivoire#494: [, repos_calme, marche_calme, repos_calme, marche_calme, degaine_course, bond, duo, marche, assaut, duo, marche, duo, marche, assaut, marche, duo, marche, repos, marche, repos, rengaine, repos_calme, marche_calme]
+[01:41:45] [Server thread] [INFO] [SkyShots] q247 every clip of garde_eclaireuse_ivoire#495: [, repos_calme, marche_calme, repos_calme, marche_calme, degaine_course, course, bond, assaut, roulade, marche, course, marche, duo, marche, assaut, course, bond, assaut, roulade, marche, course, marche, duo, marche, repos, rengaine, repos_calme, marche_calme]
+[01:41:45] [Server thread] [INFO] [SkyShots] q247 every clip of legionnaire_de_ligne#500: [garde, course, blocage, marche, taille, marche, course, blocage, taille, marche, course, impact, course, blocage, riposte, chute]
+[01:41:45] [Server thread] [INFO] [SkyShots] q247 every clip of legionnaire_de_ligne#501: [garde, course, blocage, taille, marche, riposte, marche, course, blocage, marche, impact, marche, course, taille, marche, course, blocage, riposte, impact, course, taille, marche, course, chute]
+[01:41:45] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q247_apres.png  sky=0.690 ms/frame over 94 frames  fps=18  land=scarlet_wastes  dome=color
+[01:41:46] [Render thread] [INFO] [SkyShots] q235 done
+[01:41:51] [Render thread] [INFO] [SkyShots] done
+[01:41:51] [Render thread] [INFO] Stopping!
+[01:41:51] [Server thread] [INFO] SkyTester lost connection: Disconnected
+[01:41:51] [Server thread] [INFO] SkyTester left the game
+[01:41:51] [Server thread] [INFO] Stopping singleplayer server as player logged out
+[01:41:51] [Server thread] [INFO] Stopping server
+[01:41:51] [Server thread] [INFO] Saving players
+[01:41:51] [Server thread] [INFO] Saving worlds
+[01:41:52] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:overworld
+[01:41:52] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:the_nether
+[01:41:52] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/behemothmoon:behemoon
+[01:41:53] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:the_end
+[01:41:53] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/behemothmoon:memoire
+[01:41:53] [Server thread] [INFO] ThreadedAnvilChunkStorage (skyshots_plain): All chunks are saved
+[01:41:53] [Server thread] [INFO] ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[01:41:53] [Server thread] [INFO] ThreadedAnvilChunkStorage (behemoon): All chunks are saved
+[01:41:53] [Server thread] [INFO] ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[01:41:53] [Server thread] [INFO] ThreadedAnvilChunkStorage (memoire): All chunks are saved
+[01:41:53] [Server thread] [INFO] ThreadedAnvilChunkStorage: All dimensions are saved
+[01:41:53] [Server thread] [INFO] Data keys [epicfight:basic_attack_active, epicfight:combo_counter] for epicfight:basic_attack
+[01:41:53] [Server thread] [INFO] Data keys [epicfight:penalty_restore_counter, epicfight:penalty] for epicfight:guard
+[01:41:53] [Server thread] [INFO] Data keys [epicfight:parry_motion_counter, epicfight:penalty_restore_counter, epicfight:penalty, epicfight:last_active] for epicfight:parrying
+[01:41:53] [Server thread] [INFO] Data keys [epicfight:penalty_restore_counter, epicfight:penalty] for epicfight:impact_guard
+[01:41:53] [Server thread] [INFO] Data keys [epicfight:tick_record, epicfight:stacks, epicfight:resisting_damage_type] for epicfight:adaptive_skin
+[01:41:53] [Server thread] [INFO] Data keys [epicfight:tick_record] for epicfight:adrenaline_fiend
+[01:41:53] [Server thread] [INFO] Data keys [epicfight:stacks, epicfight:entity_id] for epicfight:bonebreaker
+[01:41:53] [Server thread] [INFO] Data keys [epicfight:tick_record, epicfight:entity_id] for epicfight:vengeance
+[01:41:53] [Server thread] [INFO] Data keys [epicfight:fall_distance, epicfight:slam_protect_next_fall] for epicfight:meteor_slam
+[01:41:53] [Server thread] [INFO] Data keys [epicfight:stacks] for epicfight:revelation
+[01:41:53] [Server thread] [INFO] Data keys [epicfight:slam_protect_next_fall] for epicfight:demolition_leap
+[01:41:53] [Server thread] [INFO] Data keys [epicfight:jump_count, epicfight:slam_protect_next_fall, epicfight:jump_key_pressed_last_tick] for epicfight:phantom_ascent
+[01:41:53] [Server thread] [INFO] Data keys [epicfight:last_hit_count] for epicfight:grasping_spire
+[01:41:53] [Server thread] [INFO] Data keys [epicfight:sheath] for epicfight:battojutsu_passive
+[01:41:53] [Server thread] [INFO] Data keys [epicfight:sheath] for epicfight:battojutsu
+[01:41:53] [Server thread] [INFO] Data keys [epicfight:combo_counter] for epicfight:blade_rush
+[01:41:53] [Server thread] [INFO] Data keys [epicfight:thrown_trident_entity_id] for epicfight:everlasting_allegiance
