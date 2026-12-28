@@ -1,0 +1,28 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "productivebees"
+  },
+  {
+   "type": "productivebees:bee_exists",
+   "bee": "behemothmoon:sanguinite"
+  }
+ ],
+ "type": "productivebees:advanced_beehive",
+ "ingredient": "behemothmoon:sanguinite",
+ "results": [
+  {
+   "item": {
+    "type": "forge:nbt",
+    "item": "productivebees:configurable_honeycomb",
+    "nbt": {
+     "EntityTag": {
+      "type": "behemothmoon:sanguinite"
+     }
+    }
+   },
+   "chance": 60
+  }
+ ]
+}

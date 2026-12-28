@@ -406,7 +406,7 @@ final class Essais249 {
             }, 30);
             photo("faille_ouvre_" + k);
             int[] vagues = {0}, temps = {0};
-            for (int i = 0; i < 86; i++) {
+            for (int i = 0; i < 135; i++) {
                 final int n = i;
                 SkyShots.say239(server, q -> {
                     for (Mob m : sortis()) {
@@ -418,7 +418,7 @@ final class Essais249 {
                     }
                     temps[0] += 10;
                     // (the first seconds of each wave are left alive for the picture)
-                    if (n % 14 >= 9) {
+                    if (n % 14 >= 9 || n > 42) {
                         for (Mob m : sortis()) {
                             m.invulnerableTime = 0;
                             m.hurt(p.damageSources().playerAttack(p), 5000);

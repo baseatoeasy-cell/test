@@ -169,6 +169,9 @@ for q in ('mason_bee', 'digger_bee'):
 bee('lunar_silver_conversion', conv('jade_du_val', 'lunar_silver', item(B + 'lunar_silver_block')), 'jade_du_val', 'lunar_silver')
 bee('sanguinite_conversion', conv('jade_du_val', 'sanguinite', item(B + 'sanguinite_block')), 'jade_du_val', 'sanguinite')
 bee('heliorite_naissance', {'type': PB + 'bee_breeding', 'parent1': B + 'lunar_silver', 'parent2': B + 'sanguinite', 'offspring': [B + 'heliorite']}, 'lunar_silver', 'sanguinite', 'heliorite')
+# (v2.45.0: what each brings home to an advanced beehive; without it, a bee of ours filled no comb at all)
+for b, k in (('jade_du_val', 90), ('lunar_silver', 70), ('sanguinite', 60), ('heliorite', 50)):
+    bee(f'ruche/{b}', {'type': PB + 'advanced_beehive', 'ingredient': B + b, 'results': [{'item': {'type': 'forge:nbt', 'item': PB + 'configurable_honeycomb', 'nbt': {'EntityTag': {'type': B + b}}}, 'chance': k}]}, b)
 def comb(b, *res):
     bee(f'centrifuge/{b}', {'type': PB + 'centrifuge', 'ingredient': {'type': 'forge:nbt', 'item': PB + 'configurable_honeycomb', 'nbt': {'EntityTag': {'type': B + b}}},
         'outputs': [*res, {'item': {'tag': 'forge:wax'}}, {'fluid': {'fluid': PB + 'honey'}, 'amount': 50}]}, b)
