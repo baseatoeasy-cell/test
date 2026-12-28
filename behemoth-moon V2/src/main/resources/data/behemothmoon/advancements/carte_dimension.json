@@ -1,0 +1,42 @@
+{
+ "__comment": "tools/v245/succes.py",
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "ae2"
+  },
+  {
+   "type": "forge:mod_loaded",
+   "modid": "aeinfinitybooster"
+  }
+ ],
+ "parent": "behemothmoon:circuit_lunaire",
+ "display": {
+  "icon": {
+   "item": "aeinfinitybooster:dimension_card"
+  },
+  "title": {
+   "translate": "advancements.behemothmoon.carte_dimension.title"
+  },
+  "description": {
+   "translate": "advancements.behemothmoon.carte_dimension.description"
+  },
+  "frame": "goal",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "a": {
+   "trigger": "minecraft:recipe_crafted",
+   "conditions": {
+    "recipe_id": "behemothmoon:liens/aeinfinitybooster/dimension_card"
+   }
+  }
+ },
+ "requirements": [
+  [
+   "a"
+  ]
+ ]
+}

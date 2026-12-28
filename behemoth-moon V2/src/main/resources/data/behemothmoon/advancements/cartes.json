@@ -1,0 +1,90 @@
+{
+ "__comment": "tools/v245/succes.py",
+ "parent": "behemothmoon:peuple_du_val",
+ "display": {
+  "icon": {
+   "item": "behemothmoon:carte_cotiere"
+  },
+  "title": {
+   "translate": "advancements.behemothmoon.cartes.title"
+  },
+  "description": {
+   "translate": "advancements.behemothmoon.cartes.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "carte_cotiere": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:carte_cotiere"
+      ]
+     }
+    ]
+   }
+  },
+  "carte_des_courants": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:carte_des_courants"
+      ]
+     }
+    ]
+   }
+  },
+  "carte_des_fonds": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:carte_des_fonds"
+      ]
+     }
+    ]
+   }
+  },
+  "carte_des_ruines": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:carte_des_ruines"
+      ]
+     }
+    ]
+   }
+  },
+  "carte_des_escales": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:carte_des_escales"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "carte_cotiere",
+   "carte_des_courants",
+   "carte_des_fonds",
+   "carte_des_ruines",
+   "carte_des_escales"
+  ]
+ ]
+}

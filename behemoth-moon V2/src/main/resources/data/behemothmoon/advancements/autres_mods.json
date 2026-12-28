@@ -1,0 +1,32 @@
+{
+ "__comment": "tools/v245/succes.py",
+ "display": {
+  "icon": {
+   "item": "behemothmoon:prisme_des_mondes"
+  },
+  "title": {
+   "translate": "advancements.behemothmoon.autres_mods.title"
+  },
+  "description": {
+   "translate": "advancements.behemothmoon.autres_mods.description"
+  },
+  "frame": "task",
+  "show_toast": false,
+  "announce_to_chat": false,
+  "hidden": false,
+  "background": "behemothmoon:textures/block/heliorite_block.png"
+ },
+ "criteria": {
+  "a": {
+   "trigger": "minecraft:changed_dimension",
+   "conditions": {
+    "to": "behemothmoon:behemoon"
+   }
+  }
+ },
+ "requirements": [
+  [
+   "a"
+  ]
+ ]
+}

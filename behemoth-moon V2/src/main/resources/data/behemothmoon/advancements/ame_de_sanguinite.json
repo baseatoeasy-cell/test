@@ -1,0 +1,44 @@
+{
+ "__comment": "tools/v245/succes.py",
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "ars_nouveau"
+  }
+ ],
+ "parent": "behemothmoon:autres_mods",
+ "display": {
+  "icon": {
+   "item": "behemothmoon:ame_de_sanguinite"
+  },
+  "title": {
+   "translate": "advancements.behemothmoon.ame_de_sanguinite.title"
+  },
+  "description": {
+   "translate": "advancements.behemothmoon.ame_de_sanguinite.description"
+  },
+  "frame": "goal",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "ame_de_sanguinite": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:ame_de_sanguinite"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "ame_de_sanguinite"
+  ]
+ ]
+}

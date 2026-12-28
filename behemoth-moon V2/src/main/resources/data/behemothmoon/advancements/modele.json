@@ -1,0 +1,88 @@
+{
+ "__comment": "tools/v245/succes.py",
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "hostilenetworks"
+  }
+ ],
+ "parent": "behemothmoon:autres_mods",
+ "display": {
+  "icon": {
+   "item": "hostilenetworks:data_model",
+   "nbt": "{data_model:{id:\"behemothmoon:tracker\"}}"
+  },
+  "title": {
+   "translate": "advancements.behemothmoon.modele.title"
+  },
+  "description": {
+   "translate": "advancements.behemothmoon.modele.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "tracker": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "hostilenetworks:data_model"
+      ],
+      "nbt": "{data_model:{id:\"behemothmoon:tracker\"}}"
+     }
+    ]
+   }
+  },
+  "legionnaire": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "hostilenetworks:data_model"
+      ],
+      "nbt": "{data_model:{id:\"behemothmoon:legionnaire\"}}"
+     }
+    ]
+   }
+  },
+  "drake_de_vesh": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "hostilenetworks:data_model"
+      ],
+      "nbt": "{data_model:{id:\"behemothmoon:drake_de_vesh\"}}"
+     }
+    ]
+   }
+  },
+  "lava_golem": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "hostilenetworks:data_model"
+      ],
+      "nbt": "{data_model:{id:\"behemothmoon:lava_golem\"}}"
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "tracker",
+   "legionnaire",
+   "drake_de_vesh",
+   "lava_golem"
+  ]
+ ]
+}

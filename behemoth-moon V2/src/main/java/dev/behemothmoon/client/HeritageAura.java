@@ -480,7 +480,7 @@ public final class HeritageAura {
     }
 
     /** Eight faces, a point above and one below. */
-    private static void cristal(Encre g, Vec3 o, double w, double h, double turn, int edge, int light) {
+    static void cristal(Encre g, Vec3 o, double w, double h, double turn, int edge, int light) {
         Vec3 top = o.add(0, h, 0), low = o.add(0, -h, 0);
         for (int i = 0; i < 4; i++) {
             double a = turn + i * Math.PI / 2, b = a + Math.PI / 2;

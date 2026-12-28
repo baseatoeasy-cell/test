@@ -1,0 +1,44 @@
+{
+ "__comment": "tools/v245/succes.py",
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "ae2"
+  }
+ ],
+ "parent": "behemothmoon:circuit_lunaire",
+ "display": {
+  "icon": {
+   "item": "behemothmoon:processeur_lunaire"
+  },
+  "title": {
+   "translate": "advancements.behemothmoon.processeur_lunaire.title"
+  },
+  "description": {
+   "translate": "advancements.behemothmoon.processeur_lunaire.description"
+  },
+  "frame": "goal",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "processeur_lunaire": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:processeur_lunaire"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "processeur_lunaire"
+  ]
+ ]
+}

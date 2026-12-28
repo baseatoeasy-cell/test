@@ -1,0 +1,131 @@
+{
+ "__comment": "tools/v245/succes.py",
+ "parent": "behemothmoon:seal_used",
+ "display": {
+  "icon": {
+   "item": "behemothmoon:seal_blue_moon"
+  },
+  "title": {
+   "translate": "advancements.behemothmoon.tous_sceaux.title"
+  },
+  "description": {
+   "translate": "advancements.behemothmoon.tous_sceaux.description"
+  },
+  "frame": "challenge",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "seal_blue_moon": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:seal_blue_moon"
+      ]
+     }
+    ]
+   }
+  },
+  "seal_harvest_moon": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:seal_harvest_moon"
+      ]
+     }
+    ]
+   }
+  },
+  "seal_super_moon": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:seal_super_moon"
+      ]
+     }
+    ]
+   }
+  },
+  "seal_super_blood_moon": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:seal_super_blood_moon"
+      ]
+     }
+    ]
+   }
+  },
+  "seal_super_blue_moon": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:seal_super_blue_moon"
+      ]
+     }
+    ]
+   }
+  },
+  "seal_super_harvest_moon": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:seal_super_harvest_moon"
+      ]
+     }
+    ]
+   }
+  },
+  "seal_blood_moon": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:seal_blood_moon"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "seal_blue_moon"
+  ],
+  [
+   "seal_harvest_moon"
+  ],
+  [
+   "seal_super_moon"
+  ],
+  [
+   "seal_super_blood_moon"
+  ],
+  [
+   "seal_super_blue_moon"
+  ],
+  [
+   "seal_super_harvest_moon"
+  ],
+  [
+   "seal_blood_moon"
+  ]
+ ],
+ "rewards": {
+  "experience": 300
+ }
+}

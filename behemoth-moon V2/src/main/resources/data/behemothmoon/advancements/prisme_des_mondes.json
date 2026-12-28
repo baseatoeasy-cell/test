@@ -1,0 +1,41 @@
+{
+ "__comment": "tools/v245/succes.py",
+ "parent": "behemothmoon:alliage_des_arts",
+ "display": {
+  "icon": {
+   "item": "behemothmoon:prisme_des_mondes"
+  },
+  "title": {
+   "translate": "advancements.behemothmoon.prisme_des_mondes.title"
+  },
+  "description": {
+   "translate": "advancements.behemothmoon.prisme_des_mondes.description"
+  },
+  "frame": "challenge",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "prisme_des_mondes": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:prisme_des_mondes"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "prisme_des_mondes"
+  ]
+ ],
+ "rewards": {
+  "experience": 300
+ }
+}

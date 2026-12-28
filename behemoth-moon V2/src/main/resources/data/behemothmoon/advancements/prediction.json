@@ -1,0 +1,44 @@
+{
+ "__comment": "tools/v245/succes.py",
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "hostilenetworks"
+  }
+ ],
+ "parent": "behemothmoon:modele",
+ "display": {
+  "icon": {
+   "item": "behemothmoon:behemoon_prediction"
+  },
+  "title": {
+   "translate": "advancements.behemothmoon.prediction.title"
+  },
+  "description": {
+   "translate": "advancements.behemothmoon.prediction.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "behemoon_prediction": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:behemoon_prediction"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "behemoon_prediction"
+  ]
+ ]
+}

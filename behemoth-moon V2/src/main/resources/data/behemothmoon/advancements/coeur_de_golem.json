@@ -1,0 +1,53 @@
+{
+ "__comment": "tools/v245/succes.py",
+ "parent": "behemothmoon:vaincu_lava_golem",
+ "display": {
+  "icon": {
+   "item": "behemothmoon:coeur_de_lava_golem"
+  },
+  "title": {
+   "translate": "advancements.behemothmoon.coeur_de_golem.title"
+  },
+  "description": {
+   "translate": "advancements.behemothmoon.coeur_de_golem.description"
+  },
+  "frame": "goal",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "coeur_de_lava_golem": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:coeur_de_lava_golem"
+      ]
+     }
+    ]
+   }
+  },
+  "fragment_de_basalte": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:fragment_de_basalte"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "coeur_de_lava_golem"
+  ],
+  [
+   "fragment_de_basalte"
+  ]
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "__comment": "tools/v245/succes.py",
+ "parent": "behemothmoon:autres_mods",
+ "display": {
+  "icon": {
+   "item": "behemothmoon:greffon_legion"
+  },
+  "title": {
+   "translate": "advancements.behemothmoon.greffon_legion.title"
+  },
+  "description": {
+   "translate": "advancements.behemothmoon.greffon_legion.description"
+  },
+  "frame": "goal",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "greffon_legion": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:greffon_legion"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "greffon_legion"
+  ]
+ ]
+}

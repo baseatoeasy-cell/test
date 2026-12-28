@@ -1,0 +1,38 @@
+{
+ "__comment": "tools/v245/succes.py",
+ "parent": "behemothmoon:fumoir",
+ "display": {
+  "icon": {
+   "item": "behemothmoon:sel_ecarlate"
+  },
+  "title": {
+   "translate": "advancements.behemothmoon.sel_ecarlate.title"
+  },
+  "description": {
+   "translate": "advancements.behemothmoon.sel_ecarlate.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "sel_ecarlate": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:sel_ecarlate"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "sel_ecarlate"
+  ]
+ ]
+}

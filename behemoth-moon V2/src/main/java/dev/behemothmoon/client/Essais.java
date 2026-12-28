@@ -856,7 +856,9 @@ final class Essais {
                     Item f = ForgeRegistries.ITEMS.getValue(rl(fleur));
                     if (f != null && f != net.minecraft.world.item.Items.AIR && !b.isInLove()) {
                         p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(f, 8));
-                        p.interactOn(b, InteractionHand.MAIN_HAND);
+                        for (int k = 0; k < 4; k++) { // (four nuggets each, one at a time)
+                            p.interactOn(b, InteractionHand.MAIN_HAND);
+                        }
                         if (b.isInLove()) {
                             enfant[0] += m + " loves " + fleur + "; ";
                         }
@@ -886,7 +888,7 @@ final class Essais {
             ouvriere[0] = abeille("sanguinite", maison.offset(0, 1, 2));
         }, () -> {
             BlockEntity b = w.getBlockEntity(maison.above());
-            int dedans = (Integer) faire(b, "getOccupantCount");
+            int dedans = ((net.minecraft.world.level.block.entity.BeehiveBlockEntity) b).getOccupantCount();
             if (dedans > 0) {
                 if (ruche[0].isEmpty()) {
                     ruche[0] = "home, ";

@@ -1,0 +1,38 @@
+{
+ "__comment": "tools/v245/succes.py",
+ "parent": "behemothmoon:fumoir",
+ "display": {
+  "icon": {
+   "item": "behemothmoon:scorie_vitrifiee"
+  },
+  "title": {
+   "translate": "advancements.behemothmoon.scorie.title"
+  },
+  "description": {
+   "translate": "advancements.behemothmoon.scorie.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "scorie_vitrifiee": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:scorie_vitrifiee"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "scorie_vitrifiee"
+  ]
+ ]
+}

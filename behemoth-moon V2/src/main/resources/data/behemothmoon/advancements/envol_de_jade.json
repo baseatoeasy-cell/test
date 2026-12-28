@@ -1,0 +1,38 @@
+{
+ "__comment": "tools/v245/succes.py",
+ "parent": "behemothmoon:vaincu_dragon_de_jade",
+ "display": {
+  "icon": {
+   "item": "behemothmoon:plastron_envol_jade"
+  },
+  "title": {
+   "translate": "advancements.behemothmoon.envol_de_jade.title"
+  },
+  "description": {
+   "translate": "advancements.behemothmoon.envol_de_jade.description"
+  },
+  "frame": "goal",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "plastron_envol_jade": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:plastron_envol_jade"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "plastron_envol_jade"
+  ]
+ ]
+}

@@ -1,0 +1,141 @@
+{
+ "__comment": "tools/v245/succes.py",
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "mysticalagriculture"
+  },
+  {
+   "type": "forge:mod_loaded",
+   "modid": "mysticalagradditions"
+  }
+ ],
+ "parent": "behemothmoon:graine_heliorite",
+ "display": {
+  "icon": {
+   "item": "mysticalagriculture:heliorite_essence"
+  },
+  "title": {
+   "translate": "advancements.behemothmoon.toutes_essences.title"
+  },
+  "description": {
+   "translate": "advancements.behemothmoon.toutes_essences.description"
+  },
+  "frame": "challenge",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "lunar_silver_essence": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "mysticalagriculture:lunar_silver_essence"
+      ]
+     }
+    ]
+   }
+  },
+  "sanguinite_essence": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "mysticalagriculture:sanguinite_essence"
+      ]
+     }
+    ]
+   }
+  },
+  "selenite_essence": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "mysticalagriculture:selenite_essence"
+      ]
+     }
+    ]
+   }
+  },
+  "heliorite_essence": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "mysticalagriculture:heliorite_essence"
+      ]
+     }
+    ]
+   }
+  },
+  "drake_de_vesh_essence": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "mysticalagriculture:drake_de_vesh_essence"
+      ]
+     }
+    ]
+   }
+  },
+  "lava_golem_essence": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "mysticalagriculture:lava_golem_essence"
+      ]
+     }
+    ]
+   }
+  },
+  "valcorne_essence": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "mysticalagriculture:valcorne_essence"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "lunar_silver_essence"
+  ],
+  [
+   "sanguinite_essence"
+  ],
+  [
+   "selenite_essence"
+  ],
+  [
+   "heliorite_essence"
+  ],
+  [
+   "drake_de_vesh_essence"
+  ],
+  [
+   "lava_golem_essence"
+  ],
+  [
+   "valcorne_essence"
+  ]
+ ],
+ "rewards": {
+  "experience": 300
+ }
+}

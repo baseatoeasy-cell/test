@@ -1,0 +1,1970 @@
+[
+{
+"id": "autres_mods",
+"items": []
+},
+{
+"id": "minerai_concasse",
+"items": [
+{
+"item": "behemothmoon:crushed_raw_lunar_silver"
+},
+{
+"item": "behemothmoon:crushed_raw_sanguinite"
+}
+]
+},
+{
+"id": "feuille_heliorite",
+"items": [
+{
+"item": "behemothmoon:feuille_heliorite"
+}
+]
+},
+{
+"id": "poussiere",
+"items": [
+{
+"item": "behemothmoon:dust_lunar_silver"
+},
+{
+"item": "behemothmoon:dust_sanguinite"
+}
+]
+},
+{
+"id": "amas",
+"items": [
+{
+"item": "behemothmoon:clump_lunar_silver"
+},
+{
+"item": "behemothmoon:clump_sanguinite"
+},
+{
+"item": "behemothmoon:dirty_dust_lunar_silver"
+},
+{
+"item": "behemothmoon:dirty_dust_sanguinite"
+}
+]
+},
+{
+"id": "fragment",
+"items": [
+{
+"item": "behemothmoon:shard_lunar_silver"
+},
+{
+"item": "behemothmoon:shard_sanguinite"
+}
+]
+},
+{
+"id": "heliorite_chargee",
+"items": [
+{
+"item": "behemothmoon:heliorite_chargee"
+}
+]
+},
+{
+"id": "circuit_lunaire",
+"items": [
+{
+"item": "behemothmoon:circuit_lunaire"
+}
+]
+},
+{
+"id": "processeur_lunaire",
+"items": [
+{
+"item": "behemothmoon:processeur_lunaire"
+}
+]
+},
+{
+"id": "carte_dimension",
+"items": []
+},
+{
+"id": "ame_de_sanguinite",
+"items": [
+{
+"item": "behemothmoon:ame_de_sanguinite"
+}
+]
+},
+{
+"id": "graine_lunar_silver",
+"items": [
+{
+"item": "mysticalagriculture:lunar_silver_seeds"
+}
+]
+},
+{
+"id": "graine_sanguinite",
+"items": [
+{
+"item": "mysticalagriculture:sanguinite_seeds"
+}
+]
+},
+{
+"id": "graine_selenite",
+"items": [
+{
+"item": "mysticalagriculture:selenite_seeds"
+}
+]
+},
+{
+"id": "graine_drake_de_vesh",
+"items": [
+{
+"item": "mysticalagriculture:drake_de_vesh_seeds"
+}
+]
+},
+{
+"id": "graine_lava_golem",
+"items": [
+{
+"item": "mysticalagriculture:lava_golem_seeds"
+}
+]
+},
+{
+"id": "graine_valcorne",
+"items": [
+{
+"item": "mysticalagriculture:valcorne_seeds"
+}
+]
+},
+{
+"id": "graine_heliorite",
+"items": [
+{
+"item": "mysticalagriculture:heliorite_seeds"
+}
+]
+},
+{
+"id": "toutes_essences",
+"items": [
+{
+"item": "mysticalagriculture:lunar_silver_essence"
+},
+{
+"item": "mysticalagriculture:sanguinite_essence"
+},
+{
+"item": "mysticalagriculture:selenite_essence"
+},
+{
+"item": "mysticalagriculture:heliorite_essence"
+},
+{
+"item": "mysticalagriculture:drake_de_vesh_essence"
+},
+{
+"item": "mysticalagriculture:lava_golem_essence"
+},
+{
+"item": "mysticalagriculture:valcorne_essence"
+}
+]
+},
+{
+"id": "rayon_jade_du_val",
+"items": [
+{
+"item": "productivebees:configurable_honeycomb",
+"nbt": "{EntityTag:{type:\"behemothmoon:jade_du_val\"}}"
+}
+]
+},
+{
+"id": "rayon_lunar_silver",
+"items": [
+{
+"item": "productivebees:configurable_honeycomb",
+"nbt": "{EntityTag:{type:\"behemothmoon:lunar_silver\"}}"
+}
+]
+},
+{
+"id": "rayon_sanguinite",
+"items": [
+{
+"item": "productivebees:configurable_honeycomb",
+"nbt": "{EntityTag:{type:\"behemothmoon:sanguinite\"}}"
+}
+]
+},
+{
+"id": "rayon_heliorite",
+"items": [
+{
+"item": "productivebees:configurable_honeycomb",
+"nbt": "{EntityTag:{type:\"behemothmoon:heliorite\"}}"
+}
+]
+},
+{
+"id": "modele",
+"items": [
+{
+"item": "hostilenetworks:data_model",
+"nbt": "{data_model:{id:\"behemothmoon:tracker\"}}"
+},
+{
+"item": "hostilenetworks:data_model",
+"nbt": "{data_model:{id:\"behemothmoon:legionnaire\"}}"
+},
+{
+"item": "hostilenetworks:data_model",
+"nbt": "{data_model:{id:\"behemothmoon:drake_de_vesh\"}}"
+},
+{
+"item": "hostilenetworks:data_model",
+"nbt": "{data_model:{id:\"behemothmoon:lava_golem\"}}"
+}
+]
+},
+{
+"id": "tous_modeles",
+"items": [
+{
+"item": "hostilenetworks:data_model",
+"nbt": "{data_model:{id:\"behemothmoon:tracker\"}}"
+},
+{
+"item": "hostilenetworks:data_model",
+"nbt": "{data_model:{id:\"behemothmoon:legionnaire\"}}"
+},
+{
+"item": "hostilenetworks:data_model",
+"nbt": "{data_model:{id:\"behemothmoon:drake_de_vesh\"}}"
+},
+{
+"item": "hostilenetworks:data_model",
+"nbt": "{data_model:{id:\"behemothmoon:lava_golem\"}}"
+}
+]
+},
+{
+"id": "prediction",
+"items": [
+{
+"item": "behemothmoon:behemoon_prediction"
+}
+]
+},
+{
+"id": "gemme_val",
+"items": [
+{
+"item": "apotheosis:gem",
+"nbt": "{gem:\"behemothmoon:val\"}"
+}
+]
+},
+{
+"id": "gemme_croissant",
+"items": [
+{
+"item": "apotheosis:gem",
+"nbt": "{gem:\"behemothmoon:croissant\"}"
+}
+]
+},
+{
+"id": "gemme_legion",
+"items": [
+{
+"item": "apotheosis:gem",
+"nbt": "{gem:\"behemothmoon:legion\"}"
+}
+]
+},
+{
+"id": "gemme_vesh",
+"items": [
+{
+"item": "apotheosis:gem",
+"nbt": "{gem:\"behemothmoon:vesh\"}"
+}
+]
+},
+{
+"id": "alliage_des_arts",
+"items": [
+{
+"item": "behemothmoon:alliage_des_arts"
+}
+]
+},
+{
+"id": "prisme_des_mondes",
+"items": [
+{
+"item": "behemothmoon:prisme_des_mondes"
+}
+]
+},
+{
+"id": "greffon_thalven",
+"items": [
+{
+"item": "behemothmoon:greffon_thalven"
+}
+]
+},
+{
+"id": "greffon_korvath",
+"items": [
+{
+"item": "behemothmoon:greffon_korvath"
+}
+]
+},
+{
+"id": "greffon_ysmera",
+"items": [
+{
+"item": "behemothmoon:greffon_ysmera"
+}
+]
+},
+{
+"id": "greffon_legion",
+"items": [
+{
+"item": "behemothmoon:greffon_legion"
+}
+]
+},
+{
+"id": "greffon_khar_zuul",
+"items": [
+{
+"item": "behemothmoon:greffon_khar_zuul"
+}
+]
+},
+{
+"id": "tous_greffons",
+"items": [
+{
+"item": "behemothmoon:greffon_thalven"
+},
+{
+"item": "behemothmoon:greffon_korvath"
+},
+{
+"item": "behemothmoon:greffon_ysmera"
+},
+{
+"item": "behemothmoon:greffon_legion"
+},
+{
+"item": "behemothmoon:greffon_khar_zuul"
+}
+]
+},
+{
+"id": "eclat_de_memoire",
+"items": [
+{
+"item": "behemothmoon:eclat_de_memoire"
+}
+]
+},
+{
+"id": "foyer_de_vesh",
+"items": [
+{
+"item": "behemothmoon:foyer_de_vesh"
+}
+]
+},
+{
+"id": "foyer_allume",
+"items": []
+},
+{
+"id": "faille",
+"items": []
+},
+{
+"id": "eclat_de_faille",
+"items": [
+{
+"item": "behemothmoon:eclat_de_faille"
+}
+]
+},
+{
+"id": "cle_des_mondes",
+"items": [
+{
+"item": "behemothmoon:cle_des_mondes"
+}
+]
+},
+{
+"id": "faille_trois",
+"items": []
+},
+{
+"id": "faille_cinq",
+"items": []
+},
+{
+"id": "butin_korvath",
+"items": [
+{
+"item": "behemothmoon:korvath_ingot"
+}
+]
+},
+{
+"id": "butin_thalven",
+"items": [
+{
+"item": "behemothmoon:thalven_geode"
+}
+]
+},
+{
+"id": "butin_ysmera",
+"items": [
+{
+"item": "behemothmoon:ysmera_sun"
+}
+]
+},
+{
+"id": "butin_legion",
+"items": [
+{
+"item": "behemothmoon:legion_scale"
+}
+]
+},
+{
+"id": "butin_khar_zuul",
+"items": [
+{
+"item": "behemothmoon:khar_zuul_meteor"
+}
+]
+},
+{
+"id": "statue_khar_zuul",
+"items": [
+{
+"item": "behemothmoon:statue_de_khar_zuul"
+}
+]
+},
+{
+"id": "boussole_du_fils",
+"items": [
+{
+"item": "behemothmoon:boussole_du_fils"
+}
+]
+},
+{
+"id": "ecaille_de_vesh",
+"items": [
+{
+"item": "behemothmoon:ecaille_de_vesh"
+}
+]
+},
+{
+"id": "cristal_de_crete",
+"items": [
+{
+"item": "behemothmoon:syrkha_crystal"
+}
+]
+},
+{
+"id": "reliques_varkhun",
+"items": [
+{
+"item": "behemothmoon:varkhun_fang"
+},
+{
+"item": "behemothmoon:varkhun_scale"
+}
+]
+},
+{
+"id": "astre_du_passage",
+"items": [
+{
+"item": "behemothmoon:selenian_heart"
+}
+]
+},
+{
+"id": "tous_sceaux",
+"items": [
+{
+"item": "behemothmoon:seal_blue_moon"
+},
+{
+"item": "behemothmoon:seal_harvest_moon"
+},
+{
+"item": "behemothmoon:seal_super_moon"
+},
+{
+"item": "behemothmoon:seal_super_blood_moon"
+},
+{
+"item": "behemothmoon:seal_super_blue_moon"
+},
+{
+"item": "behemothmoon:seal_super_harvest_moon"
+},
+{
+"item": "behemothmoon:seal_blood_moon"
+}
+]
+},
+{
+"id": "sismographe_portatif",
+"items": [
+{
+"item": "behemothmoon:sismographe_portatif"
+}
+]
+},
+{
+"id": "scorie",
+"items": [
+{
+"item": "behemothmoon:scorie_vitrifiee"
+}
+]
+},
+{
+"id": "sel_ecarlate",
+"items": [
+{
+"item": "behemothmoon:sel_ecarlate"
+}
+]
+},
+{
+"id": "coeur_de_golem",
+"items": [
+{
+"item": "behemothmoon:coeur_de_lava_golem"
+},
+{
+"item": "behemothmoon:fragment_de_basalte"
+}
+]
+},
+{
+"id": "envol_de_jade",
+"items": [
+{
+"item": "behemothmoon:plastron_envol_jade"
+}
+]
+},
+{
+"id": "sifflet_de_rappel",
+"items": [
+{
+"item": "behemothmoon:sifflet_de_rappel"
+}
+]
+},
+{
+"id": "harnais_du_croissant",
+"items": [
+{
+"item": "behemothmoon:harnais_du_croissant"
+}
+]
+},
+{
+"id": "mangeoire_croissant",
+"items": [
+{
+"item": "behemothmoon:mangeoire_croissant"
+}
+]
+},
+{
+"id": "cor_patre",
+"items": [
+{
+"item": "behemothmoon:cor_patre"
+}
+]
+},
+{
+"id": "rien_du_valcorne",
+"items": [
+{
+"item": "behemothmoon:ramure_valcorne"
+},
+{
+"item": "behemothmoon:peau_valcorne"
+},
+{
+"item": "behemothmoon:criniere_valcorne"
+}
+]
+},
+{
+"id": "mue",
+"items": [
+{
+"item": "behemothmoon:eclat_de_mue"
+},
+{
+"item": "behemothmoon:membrane_de_fendecume"
+},
+{
+"item": "behemothmoon:membrane_de_voile"
+},
+{
+"item": "behemothmoon:voile_nacre"
+},
+{
+"item": "behemothmoon:paillette_voute"
+},
+{
+"item": "behemothmoon:plaquette_resonance"
+},
+{
+"item": "behemothmoon:membrane_mue_plieur"
+}
+]
+},
+{
+"id": "toutes_mues",
+"items": [
+{
+"item": "behemothmoon:eclat_de_mue"
+},
+{
+"item": "behemothmoon:membrane_de_fendecume"
+},
+{
+"item": "behemothmoon:membrane_de_voile"
+},
+{
+"item": "behemothmoon:voile_nacre"
+},
+{
+"item": "behemothmoon:paillette_voute"
+},
+{
+"item": "behemothmoon:plaquette_resonance"
+},
+{
+"item": "behemothmoon:membrane_mue_plieur"
+}
+]
+},
+{
+"id": "tendon_abyssal",
+"items": [
+{
+"item": "behemothmoon:tendon_abyssal"
+}
+]
+},
+{
+"id": "miroir_aelthir",
+"items": [
+{
+"item": "behemothmoon:miroir_aelthir"
+}
+]
+},
+{
+"id": "grappin_de_plongee",
+"items": [
+{
+"item": "behemothmoon:grappin_de_plongee"
+}
+]
+},
+{
+"id": "balise_de_plongee",
+"items": [
+{
+"item": "behemothmoon:balise_de_plongee"
+}
+]
+},
+{
+"id": "balise_echo",
+"items": [
+{
+"item": "behemothmoon:balise_echo"
+},
+{
+"item": "behemothmoon:clochette_jade"
+}
+]
+},
+{
+"id": "poudre_ramure",
+"items": [
+{
+"item": "behemothmoon:poudre_ramure"
+}
+]
+},
+{
+"id": "appat_seche",
+"items": [
+{
+"item": "behemothmoon:appat_seche"
+}
+]
+},
+{
+"id": "kit_de_radoub",
+"items": [
+{
+"item": "behemothmoon:kit_de_radoub"
+}
+]
+},
+{
+"id": "lune_en_perles",
+"items": [
+{
+"item": "behemothmoon:moon_pearls"
+},
+{
+"item": "behemothmoon:pollen_jade"
+}
+]
+},
+{
+"id": "cartes",
+"items": [
+{
+"item": "behemothmoon:carte_cotiere"
+},
+{
+"item": "behemothmoon:carte_des_courants"
+},
+{
+"item": "behemothmoon:carte_des_fonds"
+},
+{
+"item": "behemothmoon:carte_des_ruines"
+},
+{
+"item": "behemothmoon:carte_des_escales"
+}
+]
+},
+{
+"id": "toutes_cartes",
+"items": [
+{
+"item": "behemothmoon:carte_cotiere"
+},
+{
+"item": "behemothmoon:carte_des_courants"
+},
+{
+"item": "behemothmoon:carte_des_fonds"
+},
+{
+"item": "behemothmoon:carte_des_ruines"
+},
+{
+"item": "behemothmoon:carte_des_escales"
+}
+]
+},
+{
+"id": "statue_de_fenwillow",
+"items": [
+{
+"item": "behemothmoon:statue_de_fenwillow"
+}
+]
+},
+{
+"id": "batir_val",
+"items": [
+{
+"item": "behemothmoon:val_angle"
+},
+{
+"item": "behemothmoon:val_appareil"
+},
+{
+"item": "behemothmoon:val_appareil_dalle"
+},
+{
+"item": "behemothmoon:val_appareil_escalier"
+},
+{
+"item": "behemothmoon:val_arche"
+},
+{
+"item": "behemothmoon:val_archives"
+},
+{
+"item": "behemothmoon:val_balustre"
+},
+{
+"item": "behemothmoon:val_banc"
+},
+{
+"item": "behemothmoon:val_bassin"
+},
+{
+"item": "behemothmoon:val_borne"
+},
+{
+"item": "behemothmoon:val_brasero"
+},
+{
+"item": "behemothmoon:val_brique"
+},
+{
+"item": "behemothmoon:val_brique_dalle"
+},
+{
+"item": "behemothmoon:val_brique_escalier"
+},
+{
+"item": "behemothmoon:val_buffet"
+},
+{
+"item": "behemothmoon:val_chaise"
+},
+{
+"item": "behemothmoon:val_chapiteau"
+},
+{
+"item": "behemothmoon:val_claveau"
+},
+{
+"item": "behemothmoon:val_corniche"
+},
+{
+"item": "behemothmoon:val_dragon"
+},
+{
+"item": "behemothmoon:val_ecaille"
+},
+{
+"item": "behemothmoon:val_ecaille_dalle"
+},
+{
+"item": "behemothmoon:val_ecaille_escalier"
+},
+{
+"item": "behemothmoon:val_faitage"
+},
+{
+"item": "behemothmoon:val_fleuron"
+},
+{
+"item": "behemothmoon:val_fut"
+},
+{
+"item": "behemothmoon:val_grande_porte"
+},
+{
+"item": "behemothmoon:val_huis"
+},
+{
+"item": "behemothmoon:val_lampe_miel"
+},
+{
+"item": "behemothmoon:val_lampe_miel_haute"
+},
+{
+"item": "behemothmoon:val_lampe_sel"
+},
+{
+"item": "behemothmoon:val_lampe_sel_haute"
+},
+{
+"item": "behemothmoon:val_lisere"
+},
+{
+"item": "behemothmoon:val_liseret_jade"
+},
+{
+"item": "behemothmoon:val_oculus"
+},
+{
+"item": "behemothmoon:val_ogive"
+},
+{
+"item": "behemothmoon:val_passage"
+},
+{
+"item": "behemothmoon:val_pave"
+},
+{
+"item": "behemothmoon:val_pierre"
+},
+{
+"item": "behemothmoon:val_pierre_dalle"
+},
+{
+"item": "behemothmoon:val_pierre_escalier"
+},
+{
+"item": "behemothmoon:val_rive"
+},
+{
+"item": "behemothmoon:val_rosace"
+},
+{
+"item": "behemothmoon:val_service"
+},
+{
+"item": "behemothmoon:val_socle"
+},
+{
+"item": "behemothmoon:val_source"
+},
+{
+"item": "behemothmoon:val_table"
+},
+{
+"item": "behemothmoon:val_tapis_ilun"
+},
+{
+"item": "behemothmoon:val_tapis_jardin"
+},
+{
+"item": "behemothmoon:val_tenture_ilun"
+},
+{
+"item": "behemothmoon:val_tenture_jardin"
+},
+{
+"item": "behemothmoon:val_tuile"
+},
+{
+"item": "behemothmoon:val_tuile_dalle"
+},
+{
+"item": "behemothmoon:val_tuile_escalier"
+},
+{
+"item": "behemothmoon:val_valcorne"
+},
+{
+"item": "behemothmoon:val_vase"
+}
+]
+},
+{
+"id": "batir_tout_val",
+"items": [
+{
+"item": "behemothmoon:val_angle"
+},
+{
+"item": "behemothmoon:val_appareil"
+},
+{
+"item": "behemothmoon:val_appareil_dalle"
+},
+{
+"item": "behemothmoon:val_appareil_escalier"
+},
+{
+"item": "behemothmoon:val_arche"
+},
+{
+"item": "behemothmoon:val_archives"
+},
+{
+"item": "behemothmoon:val_balustre"
+},
+{
+"item": "behemothmoon:val_banc"
+},
+{
+"item": "behemothmoon:val_bassin"
+},
+{
+"item": "behemothmoon:val_borne"
+},
+{
+"item": "behemothmoon:val_brasero"
+},
+{
+"item": "behemothmoon:val_brique"
+},
+{
+"item": "behemothmoon:val_brique_dalle"
+},
+{
+"item": "behemothmoon:val_brique_escalier"
+},
+{
+"item": "behemothmoon:val_buffet"
+},
+{
+"item": "behemothmoon:val_chaise"
+},
+{
+"item": "behemothmoon:val_chapiteau"
+},
+{
+"item": "behemothmoon:val_claveau"
+},
+{
+"item": "behemothmoon:val_corniche"
+},
+{
+"item": "behemothmoon:val_dragon"
+},
+{
+"item": "behemothmoon:val_ecaille"
+},
+{
+"item": "behemothmoon:val_ecaille_dalle"
+},
+{
+"item": "behemothmoon:val_ecaille_escalier"
+},
+{
+"item": "behemothmoon:val_faitage"
+},
+{
+"item": "behemothmoon:val_fleuron"
+},
+{
+"item": "behemothmoon:val_fut"
+},
+{
+"item": "behemothmoon:val_grande_porte"
+},
+{
+"item": "behemothmoon:val_huis"
+},
+{
+"item": "behemothmoon:val_lampe_miel"
+},
+{
+"item": "behemothmoon:val_lampe_miel_haute"
+},
+{
+"item": "behemothmoon:val_lampe_sel"
+},
+{
+"item": "behemothmoon:val_lampe_sel_haute"
+},
+{
+"item": "behemothmoon:val_lisere"
+},
+{
+"item": "behemothmoon:val_liseret_jade"
+},
+{
+"item": "behemothmoon:val_oculus"
+},
+{
+"item": "behemothmoon:val_ogive"
+},
+{
+"item": "behemothmoon:val_passage"
+},
+{
+"item": "behemothmoon:val_pave"
+},
+{
+"item": "behemothmoon:val_pierre"
+},
+{
+"item": "behemothmoon:val_pierre_dalle"
+},
+{
+"item": "behemothmoon:val_pierre_escalier"
+},
+{
+"item": "behemothmoon:val_rive"
+},
+{
+"item": "behemothmoon:val_rosace"
+},
+{
+"item": "behemothmoon:val_service"
+},
+{
+"item": "behemothmoon:val_socle"
+},
+{
+"item": "behemothmoon:val_source"
+},
+{
+"item": "behemothmoon:val_table"
+},
+{
+"item": "behemothmoon:val_tapis_ilun"
+},
+{
+"item": "behemothmoon:val_tapis_jardin"
+},
+{
+"item": "behemothmoon:val_tenture_ilun"
+},
+{
+"item": "behemothmoon:val_tenture_jardin"
+},
+{
+"item": "behemothmoon:val_tuile"
+},
+{
+"item": "behemothmoon:val_tuile_dalle"
+},
+{
+"item": "behemothmoon:val_tuile_escalier"
+},
+{
+"item": "behemothmoon:val_valcorne"
+},
+{
+"item": "behemothmoon:val_vase"
+}
+]
+},
+{
+"id": "batir_croissant",
+"items": [
+{
+"item": "behemothmoon:croissant_amarrage"
+},
+{
+"item": "behemothmoon:croissant_arc"
+},
+{
+"item": "behemothmoon:croissant_astrolabe"
+},
+{
+"item": "behemothmoon:croissant_atlas"
+},
+{
+"item": "behemothmoon:croissant_banc"
+},
+{
+"item": "behemothmoon:croissant_barque"
+},
+{
+"item": "behemothmoon:croissant_base"
+},
+{
+"item": "behemothmoon:croissant_bris"
+},
+{
+"item": "behemothmoon:croissant_brouette"
+},
+{
+"item": "behemothmoon:croissant_carte"
+},
+{
+"item": "behemothmoon:croissant_cle"
+},
+{
+"item": "behemothmoon:croissant_colonne"
+},
+{
+"item": "behemothmoon:croissant_couloir"
+},
+{
+"item": "behemothmoon:croissant_crete"
+},
+{
+"item": "behemothmoon:croissant_crochet"
+},
+{
+"item": "behemothmoon:croissant_duvet"
+},
+{
+"item": "behemothmoon:croissant_etal"
+},
+{
+"item": "behemothmoon:croissant_fardeaux"
+},
+{
+"item": "behemothmoon:croissant_filet"
+},
+{
+"item": "behemothmoon:croissant_fissure"
+},
+{
+"item": "behemothmoon:croissant_frange_marche"
+},
+{
+"item": "behemothmoon:croissant_frange_nuit"
+},
+{
+"item": "behemothmoon:croissant_frise"
+},
+{
+"item": "behemothmoon:croissant_gres"
+},
+{
+"item": "behemothmoon:croissant_gres_dalle"
+},
+{
+"item": "behemothmoon:croissant_gres_escalier"
+},
+{
+"item": "behemothmoon:croissant_guirlande"
+},
+{
+"item": "behemothmoon:croissant_hauban"
+},
+{
+"item": "behemothmoon:croissant_hublot"
+},
+{
+"item": "behemothmoon:croissant_lanterne"
+},
+{
+"item": "behemothmoon:croissant_lanterne_s"
+},
+{
+"item": "behemothmoon:croissant_lunette"
+},
+{
+"item": "behemothmoon:croissant_meduse"
+},
+{
+"item": "behemothmoon:croissant_meduse_s"
+},
+{
+"item": "behemothmoon:croissant_memoire"
+},
+{
+"item": "behemothmoon:croissant_natte"
+},
+{
+"item": "behemothmoon:croissant_pains"
+},
+{
+"item": "behemothmoon:croissant_pente_marche"
+},
+{
+"item": "behemothmoon:croissant_pente_nuit"
+},
+{
+"item": "behemothmoon:croissant_piquet"
+},
+{
+"item": "behemothmoon:croissant_poissons"
+},
+{
+"item": "behemothmoon:croissant_pouf"
+},
+{
+"item": "behemothmoon:croissant_prunelles"
+},
+{
+"item": "behemothmoon:croissant_quai"
+},
+{
+"item": "behemothmoon:croissant_quai_dalle"
+},
+{
+"item": "behemothmoon:croissant_quai_escalier"
+},
+{
+"item": "behemothmoon:croissant_rideau"
+},
+{
+"item": "behemothmoon:croissant_rose_vents"
+},
+{
+"item": "behemothmoon:croissant_ruines"
+},
+{
+"item": "behemothmoon:croissant_ruines_dalle"
+},
+{
+"item": "behemothmoon:croissant_ruines_escalier"
+},
+{
+"item": "behemothmoon:croissant_table"
+},
+{
+"item": "behemothmoon:croissant_tapis"
+},
+{
+"item": "behemothmoon:croissant_tenture_kaelun"
+},
+{
+"item": "behemothmoon:croissant_tenture_route"
+},
+{
+"item": "behemothmoon:croissant_tenture_veille"
+},
+{
+"item": "behemothmoon:croissant_toile_marche"
+},
+{
+"item": "behemothmoon:croissant_toile_nuit"
+},
+{
+"item": "behemothmoon:croissant_traversee"
+},
+{
+"item": "behemothmoon:croissant_tuile"
+},
+{
+"item": "behemothmoon:croissant_tuile_dalle"
+},
+{
+"item": "behemothmoon:croissant_tuile_escalier"
+},
+{
+"item": "behemothmoon:croissant_vergue"
+},
+{
+"item": "behemothmoon:croissant_voiles"
+}
+]
+},
+{
+"id": "batir_tout_croissant",
+"items": [
+{
+"item": "behemothmoon:croissant_amarrage"
+},
+{
+"item": "behemothmoon:croissant_arc"
+},
+{
+"item": "behemothmoon:croissant_astrolabe"
+},
+{
+"item": "behemothmoon:croissant_atlas"
+},
+{
+"item": "behemothmoon:croissant_banc"
+},
+{
+"item": "behemothmoon:croissant_barque"
+},
+{
+"item": "behemothmoon:croissant_base"
+},
+{
+"item": "behemothmoon:croissant_bris"
+},
+{
+"item": "behemothmoon:croissant_brouette"
+},
+{
+"item": "behemothmoon:croissant_carte"
+},
+{
+"item": "behemothmoon:croissant_cle"
+},
+{
+"item": "behemothmoon:croissant_colonne"
+},
+{
+"item": "behemothmoon:croissant_couloir"
+},
+{
+"item": "behemothmoon:croissant_crete"
+},
+{
+"item": "behemothmoon:croissant_crochet"
+},
+{
+"item": "behemothmoon:croissant_duvet"
+},
+{
+"item": "behemothmoon:croissant_etal"
+},
+{
+"item": "behemothmoon:croissant_fardeaux"
+},
+{
+"item": "behemothmoon:croissant_filet"
+},
+{
+"item": "behemothmoon:croissant_fissure"
+},
+{
+"item": "behemothmoon:croissant_frange_marche"
+},
+{
+"item": "behemothmoon:croissant_frange_nuit"
+},
+{
+"item": "behemothmoon:croissant_frise"
+},
+{
+"item": "behemothmoon:croissant_gres"
+},
+{
+"item": "behemothmoon:croissant_gres_dalle"
+},
+{
+"item": "behemothmoon:croissant_gres_escalier"
+},
+{
+"item": "behemothmoon:croissant_guirlande"
+},
+{
+"item": "behemothmoon:croissant_hauban"
+},
+{
+"item": "behemothmoon:croissant_hublot"
+},
+{
+"item": "behemothmoon:croissant_lanterne"
+},
+{
+"item": "behemothmoon:croissant_lanterne_s"
+},
+{
+"item": "behemothmoon:croissant_lunette"
+},
+{
+"item": "behemothmoon:croissant_meduse"
+},
+{
+"item": "behemothmoon:croissant_meduse_s"
+},
+{
+"item": "behemothmoon:croissant_memoire"
+},
+{
+"item": "behemothmoon:croissant_natte"
+},
+{
+"item": "behemothmoon:croissant_pains"
+},
+{
+"item": "behemothmoon:croissant_pente_marche"
+},
+{
+"item": "behemothmoon:croissant_pente_nuit"
+},
+{
+"item": "behemothmoon:croissant_piquet"
+},
+{
+"item": "behemothmoon:croissant_poissons"
+},
+{
+"item": "behemothmoon:croissant_pouf"
+},
+{
+"item": "behemothmoon:croissant_prunelles"
+},
+{
+"item": "behemothmoon:croissant_quai"
+},
+{
+"item": "behemothmoon:croissant_quai_dalle"
+},
+{
+"item": "behemothmoon:croissant_quai_escalier"
+},
+{
+"item": "behemothmoon:croissant_rideau"
+},
+{
+"item": "behemothmoon:croissant_rose_vents"
+},
+{
+"item": "behemothmoon:croissant_ruines"
+},
+{
+"item": "behemothmoon:croissant_ruines_dalle"
+},
+{
+"item": "behemothmoon:croissant_ruines_escalier"
+},
+{
+"item": "behemothmoon:croissant_table"
+},
+{
+"item": "behemothmoon:croissant_tapis"
+},
+{
+"item": "behemothmoon:croissant_tenture_kaelun"
+},
+{
+"item": "behemothmoon:croissant_tenture_route"
+},
+{
+"item": "behemothmoon:croissant_tenture_veille"
+},
+{
+"item": "behemothmoon:croissant_toile_marche"
+},
+{
+"item": "behemothmoon:croissant_toile_nuit"
+},
+{
+"item": "behemothmoon:croissant_traversee"
+},
+{
+"item": "behemothmoon:croissant_tuile"
+},
+{
+"item": "behemothmoon:croissant_tuile_dalle"
+},
+{
+"item": "behemothmoon:croissant_tuile_escalier"
+},
+{
+"item": "behemothmoon:croissant_vergue"
+},
+{
+"item": "behemothmoon:croissant_voiles"
+}
+]
+},
+{
+"id": "batir_legion",
+"items": [
+{
+"item": "behemothmoon:legion_amarre"
+},
+{
+"item": "behemothmoon:legion_anneaux"
+},
+{
+"item": "behemothmoon:legion_archere"
+},
+{
+"item": "behemothmoon:legion_arsenal"
+},
+{
+"item": "behemothmoon:legion_autel"
+},
+{
+"item": "behemothmoon:legion_baliste"
+},
+{
+"item": "behemothmoon:legion_banniere_chef"
+},
+{
+"item": "behemothmoon:legion_banniere_korvath"
+},
+{
+"item": "behemothmoon:legion_banniere_ysmera"
+},
+{
+"item": "behemothmoon:legion_baril"
+},
+{
+"item": "behemothmoon:legion_barreaux"
+},
+{
+"item": "behemothmoon:legion_bassin"
+},
+{
+"item": "behemothmoon:legion_bastingage"
+},
+{
+"item": "behemothmoon:legion_boots"
+},
+{
+"item": "behemothmoon:legion_bordage"
+},
+{
+"item": "behemothmoon:legion_bordage_dalle"
+},
+{
+"item": "behemothmoon:legion_bordage_escalier"
+},
+{
+"item": "behemothmoon:legion_brasero"
+},
+{
+"item": "behemothmoon:legion_cachot"
+},
+{
+"item": "behemothmoon:legion_caisse"
+},
+{
+"item": "behemothmoon:legion_carte"
+},
+{
+"item": "behemothmoon:legion_chaine"
+},
+{
+"item": "behemothmoon:legion_chapiteau"
+},
+{
+"item": "behemothmoon:legion_chestplate"
+},
+{
+"item": "behemothmoon:legion_codex"
+},
+{
+"item": "behemothmoon:legion_conduit"
+},
+{
+"item": "behemothmoon:legion_console"
+},
+{
+"item": "behemothmoon:legion_fanal"
+},
+{
+"item": "behemothmoon:legion_fleche"
+},
+{
+"item": "behemothmoon:legion_frise"
+},
+{
+"item": "behemothmoon:legion_gamelle"
+},
+{
+"item": "behemothmoon:legion_gong"
+},
+{
+"item": "behemothmoon:legion_helmet"
+},
+{
+"item": "behemothmoon:legion_herse"
+},
+{
+"item": "behemothmoon:legion_hublot"
+},
+{
+"item": "behemothmoon:legion_laize"
+},
+{
+"item": "behemothmoon:legion_lanterne"
+},
+{
+"item": "behemothmoon:legion_lanterne_haute"
+},
+{
+"item": "behemothmoon:legion_leggings"
+},
+{
+"item": "behemothmoon:legion_mat"
+},
+{
+"item": "behemothmoon:legion_merlon"
+},
+{
+"item": "behemothmoon:legion_paillasse"
+},
+{
+"item": "behemothmoon:legion_pave"
+},
+{
+"item": "behemothmoon:legion_pave_dalle"
+},
+{
+"item": "behemothmoon:legion_pave_escalier"
+},
+{
+"item": "behemothmoon:legion_pilier"
+},
+{
+"item": "behemothmoon:legion_plaque"
+},
+{
+"item": "behemothmoon:legion_prisme"
+},
+{
+"item": "behemothmoon:legion_proue"
+},
+{
+"item": "behemothmoon:legion_rayonnage"
+},
+{
+"item": "behemothmoon:legion_registre"
+},
+{
+"item": "behemothmoon:legion_rempart"
+},
+{
+"item": "behemothmoon:legion_rempart_dalle"
+},
+{
+"item": "behemothmoon:legion_rempart_escalier"
+},
+{
+"item": "behemothmoon:legion_rosace"
+},
+{
+"item": "behemothmoon:legion_sceau"
+},
+{
+"item": "behemothmoon:legion_sentinelle"
+},
+{
+"item": "behemothmoon:legion_siege"
+},
+{
+"item": "behemothmoon:legion_socle"
+},
+{
+"item": "behemothmoon:legion_tabouret"
+},
+{
+"item": "behemothmoon:legion_tapis"
+},
+{
+"item": "behemothmoon:legion_treuil"
+},
+{
+"item": "behemothmoon:legion_tuile"
+},
+{
+"item": "behemothmoon:legion_tuile_dalle"
+},
+{
+"item": "behemothmoon:legion_tuile_escalier"
+},
+{
+"item": "behemothmoon:legion_tusker"
+},
+{
+"item": "behemothmoon:legion_vergue"
+},
+{
+"item": "behemothmoon:legion_voile"
+}
+]
+},
+{
+"id": "batir_tout_legion",
+"items": [
+{
+"item": "behemothmoon:legion_amarre"
+},
+{
+"item": "behemothmoon:legion_anneaux"
+},
+{
+"item": "behemothmoon:legion_archere"
+},
+{
+"item": "behemothmoon:legion_arsenal"
+},
+{
+"item": "behemothmoon:legion_autel"
+},
+{
+"item": "behemothmoon:legion_baliste"
+},
+{
+"item": "behemothmoon:legion_banniere_chef"
+},
+{
+"item": "behemothmoon:legion_banniere_korvath"
+},
+{
+"item": "behemothmoon:legion_banniere_ysmera"
+},
+{
+"item": "behemothmoon:legion_baril"
+},
+{
+"item": "behemothmoon:legion_barreaux"
+},
+{
+"item": "behemothmoon:legion_bassin"
+},
+{
+"item": "behemothmoon:legion_bastingage"
+},
+{
+"item": "behemothmoon:legion_boots"
+},
+{
+"item": "behemothmoon:legion_bordage"
+},
+{
+"item": "behemothmoon:legion_bordage_dalle"
+},
+{
+"item": "behemothmoon:legion_bordage_escalier"
+},
+{
+"item": "behemothmoon:legion_brasero"
+},
+{
+"item": "behemothmoon:legion_cachot"
+},
+{
+"item": "behemothmoon:legion_caisse"
+},
+{
+"item": "behemothmoon:legion_carte"
+},
+{
+"item": "behemothmoon:legion_chaine"
+},
+{
+"item": "behemothmoon:legion_chapiteau"
+},
+{
+"item": "behemothmoon:legion_chestplate"
+},
+{
+"item": "behemothmoon:legion_codex"
+},
+{
+"item": "behemothmoon:legion_conduit"
+},
+{
+"item": "behemothmoon:legion_console"
+},
+{
+"item": "behemothmoon:legion_fanal"
+},
+{
+"item": "behemothmoon:legion_fleche"
+},
+{
+"item": "behemothmoon:legion_frise"
+},
+{
+"item": "behemothmoon:legion_gamelle"
+},
+{
+"item": "behemothmoon:legion_gong"
+},
+{
+"item": "behemothmoon:legion_helmet"
+},
+{
+"item": "behemothmoon:legion_herse"
+},
+{
+"item": "behemothmoon:legion_hublot"
+},
+{
+"item": "behemothmoon:legion_laize"
+},
+{
+"item": "behemothmoon:legion_lanterne"
+},
+{
+"item": "behemothmoon:legion_lanterne_haute"
+},
+{
+"item": "behemothmoon:legion_leggings"
+},
+{
+"item": "behemothmoon:legion_mat"
+},
+{
+"item": "behemothmoon:legion_merlon"
+},
+{
+"item": "behemothmoon:legion_paillasse"
+},
+{
+"item": "behemothmoon:legion_pave"
+},
+{
+"item": "behemothmoon:legion_pave_dalle"
+},
+{
+"item": "behemothmoon:legion_pave_escalier"
+},
+{
+"item": "behemothmoon:legion_pilier"
+},
+{
+"item": "behemothmoon:legion_plaque"
+},
+{
+"item": "behemothmoon:legion_prisme"
+},
+{
+"item": "behemothmoon:legion_proue"
+},
+{
+"item": "behemothmoon:legion_rayonnage"
+},
+{
+"item": "behemothmoon:legion_registre"
+},
+{
+"item": "behemothmoon:legion_rempart"
+},
+{
+"item": "behemothmoon:legion_rempart_dalle"
+},
+{
+"item": "behemothmoon:legion_rempart_escalier"
+},
+{
+"item": "behemothmoon:legion_rosace"
+},
+{
+"item": "behemothmoon:legion_sceau"
+},
+{
+"item": "behemothmoon:legion_sentinelle"
+},
+{
+"item": "behemothmoon:legion_siege"
+},
+{
+"item": "behemothmoon:legion_socle"
+},
+{
+"item": "behemothmoon:legion_tabouret"
+},
+{
+"item": "behemothmoon:legion_tapis"
+},
+{
+"item": "behemothmoon:legion_treuil"
+},
+{
+"item": "behemothmoon:legion_tuile"
+},
+{
+"item": "behemothmoon:legion_tuile_dalle"
+},
+{
+"item": "behemothmoon:legion_tuile_escalier"
+},
+{
+"item": "behemothmoon:legion_tusker"
+},
+{
+"item": "behemothmoon:legion_vergue"
+},
+{
+"item": "behemothmoon:legion_voile"
+}
+]
+}
+]

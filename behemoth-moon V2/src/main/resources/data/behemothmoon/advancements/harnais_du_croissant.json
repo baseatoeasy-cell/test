@@ -1,0 +1,38 @@
+{
+ "__comment": "tools/v245/succes.py",
+ "parent": "behemothmoon:loup",
+ "display": {
+  "icon": {
+   "item": "behemothmoon:harnais_du_croissant"
+  },
+  "title": {
+   "translate": "advancements.behemothmoon.harnais_du_croissant.title"
+  },
+  "description": {
+   "translate": "advancements.behemothmoon.harnais_du_croissant.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "harnais_du_croissant": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:harnais_du_croissant"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "harnais_du_croissant"
+  ]
+ ]
+}

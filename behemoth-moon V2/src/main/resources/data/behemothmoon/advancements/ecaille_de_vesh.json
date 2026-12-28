@@ -1,0 +1,38 @@
+{
+ "__comment": "tools/v245/succes.py",
+ "parent": "behemothmoon:drake_de_vesh",
+ "display": {
+  "icon": {
+   "item": "behemothmoon:ecaille_de_vesh"
+  },
+  "title": {
+   "translate": "advancements.behemothmoon.ecaille_de_vesh.title"
+  },
+  "description": {
+   "translate": "advancements.behemothmoon.ecaille_de_vesh.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "ecaille_de_vesh": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:ecaille_de_vesh"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "ecaille_de_vesh"
+  ]
+ ]
+}

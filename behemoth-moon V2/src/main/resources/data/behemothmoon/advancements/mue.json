@@ -1,0 +1,116 @@
+{
+ "__comment": "tools/v245/succes.py",
+ "parent": "behemothmoon:faune",
+ "display": {
+  "icon": {
+   "item": "behemothmoon:eclat_de_mue"
+  },
+  "title": {
+   "translate": "advancements.behemothmoon.mue.title"
+  },
+  "description": {
+   "translate": "advancements.behemothmoon.mue.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "eclat_de_mue": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:eclat_de_mue"
+      ]
+     }
+    ]
+   }
+  },
+  "membrane_de_fendecume": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:membrane_de_fendecume"
+      ]
+     }
+    ]
+   }
+  },
+  "membrane_de_voile": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:membrane_de_voile"
+      ]
+     }
+    ]
+   }
+  },
+  "voile_nacre": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:voile_nacre"
+      ]
+     }
+    ]
+   }
+  },
+  "paillette_voute": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:paillette_voute"
+      ]
+     }
+    ]
+   }
+  },
+  "plaquette_resonance": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:plaquette_resonance"
+      ]
+     }
+    ]
+   }
+  },
+  "membrane_mue_plieur": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:membrane_mue_plieur"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "eclat_de_mue",
+   "membrane_de_fendecume",
+   "membrane_de_voile",
+   "voile_nacre",
+   "paillette_voute",
+   "plaquette_resonance",
+   "membrane_mue_plieur"
+  ]
+ ]
+}

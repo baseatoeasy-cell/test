@@ -1,0 +1,101 @@
+{
+ "__comment": "tools/v245/succes.py",
+ "parent": "behemothmoon:greffon_khar_zuul",
+ "display": {
+  "icon": {
+   "item": "behemothmoon:greffon_khar_zuul"
+  },
+  "title": {
+   "translate": "advancements.behemothmoon.tous_greffons.title"
+  },
+  "description": {
+   "translate": "advancements.behemothmoon.tous_greffons.description"
+  },
+  "frame": "challenge",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "greffon_thalven": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:greffon_thalven"
+      ]
+     }
+    ]
+   }
+  },
+  "greffon_korvath": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:greffon_korvath"
+      ]
+     }
+    ]
+   }
+  },
+  "greffon_ysmera": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:greffon_ysmera"
+      ]
+     }
+    ]
+   }
+  },
+  "greffon_legion": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:greffon_legion"
+      ]
+     }
+    ]
+   }
+  },
+  "greffon_khar_zuul": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:greffon_khar_zuul"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "greffon_thalven"
+  ],
+  [
+   "greffon_korvath"
+  ],
+  [
+   "greffon_ysmera"
+  ],
+  [
+   "greffon_legion"
+  ],
+  [
+   "greffon_khar_zuul"
+  ]
+ ],
+ "rewards": {
+  "experience": 500
+ }
+}

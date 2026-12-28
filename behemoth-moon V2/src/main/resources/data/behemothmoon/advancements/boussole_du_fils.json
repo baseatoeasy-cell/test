@@ -1,0 +1,38 @@
+{
+ "__comment": "tools/v245/succes.py",
+ "parent": "behemothmoon:chef_des_legions",
+ "display": {
+  "icon": {
+   "item": "behemothmoon:boussole_du_fils"
+  },
+  "title": {
+   "translate": "advancements.behemothmoon.boussole_du_fils.title"
+  },
+  "description": {
+   "translate": "advancements.behemothmoon.boussole_du_fils.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "boussole_du_fils": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:boussole_du_fils"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "boussole_du_fils"
+  ]
+ ]
+}

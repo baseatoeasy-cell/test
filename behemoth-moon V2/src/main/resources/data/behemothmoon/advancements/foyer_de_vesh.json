@@ -1,0 +1,38 @@
+{
+ "__comment": "tools/v245/succes.py",
+ "parent": "behemothmoon:autres_mods",
+ "display": {
+  "icon": {
+   "item": "behemothmoon:foyer_de_vesh"
+  },
+  "title": {
+   "translate": "advancements.behemothmoon.foyer_de_vesh.title"
+  },
+  "description": {
+   "translate": "advancements.behemothmoon.foyer_de_vesh.description"
+  },
+  "frame": "goal",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "foyer_de_vesh": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:foyer_de_vesh"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "foyer_de_vesh"
+  ]
+ ]
+}

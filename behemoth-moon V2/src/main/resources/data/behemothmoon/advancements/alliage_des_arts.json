@@ -1,0 +1,41 @@
+{
+ "__comment": "tools/v245/succes.py",
+ "parent": "behemothmoon:autres_mods",
+ "display": {
+  "icon": {
+   "item": "behemothmoon:alliage_des_arts"
+  },
+  "title": {
+   "translate": "advancements.behemothmoon.alliage_des_arts.title"
+  },
+  "description": {
+   "translate": "advancements.behemothmoon.alliage_des_arts.description"
+  },
+  "frame": "challenge",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "alliage_des_arts": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:alliage_des_arts"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "alliage_des_arts"
+  ]
+ ],
+ "rewards": {
+  "experience": 300
+ }
+}

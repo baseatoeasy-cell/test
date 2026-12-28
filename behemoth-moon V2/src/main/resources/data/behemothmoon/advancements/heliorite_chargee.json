@@ -1,0 +1,44 @@
+{
+ "__comment": "tools/v245/succes.py",
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "mekanism"
+  }
+ ],
+ "parent": "behemothmoon:poussiere",
+ "display": {
+  "icon": {
+   "item": "behemothmoon:heliorite_chargee"
+  },
+  "title": {
+   "translate": "advancements.behemothmoon.heliorite_chargee.title"
+  },
+  "description": {
+   "translate": "advancements.behemothmoon.heliorite_chargee.description"
+  },
+  "frame": "goal",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "heliorite_chargee": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:heliorite_chargee"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "heliorite_chargee"
+  ]
+ ]
+}

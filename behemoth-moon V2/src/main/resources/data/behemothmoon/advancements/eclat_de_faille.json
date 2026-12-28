@@ -1,0 +1,38 @@
+{
+ "__comment": "tools/v245/succes.py",
+ "parent": "behemothmoon:faille",
+ "display": {
+  "icon": {
+   "item": "behemothmoon:eclat_de_faille"
+  },
+  "title": {
+   "translate": "advancements.behemothmoon.eclat_de_faille.title"
+  },
+  "description": {
+   "translate": "advancements.behemothmoon.eclat_de_faille.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "eclat_de_faille": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:eclat_de_faille"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "eclat_de_faille"
+  ]
+ ]
+}

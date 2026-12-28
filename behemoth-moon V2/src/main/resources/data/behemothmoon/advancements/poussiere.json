@@ -1,0 +1,59 @@
+{
+ "__comment": "tools/v245/succes.py",
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "mekanism"
+  }
+ ],
+ "parent": "behemothmoon:autres_mods",
+ "display": {
+  "icon": {
+   "item": "behemothmoon:dust_lunar_silver"
+  },
+  "title": {
+   "translate": "advancements.behemothmoon.poussiere.title"
+  },
+  "description": {
+   "translate": "advancements.behemothmoon.poussiere.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "dust_lunar_silver": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:dust_lunar_silver"
+      ]
+     }
+    ]
+   }
+  },
+  "dust_sanguinite": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:dust_sanguinite"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "dust_lunar_silver"
+  ],
+  [
+   "dust_sanguinite"
+  ]
+ ]
+}

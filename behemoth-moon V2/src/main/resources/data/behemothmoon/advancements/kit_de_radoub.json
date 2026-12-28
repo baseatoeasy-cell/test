@@ -1,0 +1,38 @@
+{
+ "__comment": "tools/v245/succes.py",
+ "parent": "behemothmoon:bateau_crescent",
+ "display": {
+  "icon": {
+   "item": "behemothmoon:kit_de_radoub"
+  },
+  "title": {
+   "translate": "advancements.behemothmoon.kit_de_radoub.title"
+  },
+  "description": {
+   "translate": "advancements.behemothmoon.kit_de_radoub.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "kit_de_radoub": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:kit_de_radoub"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "kit_de_radoub"
+  ]
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "__comment": "tools/v245/succes.py",
+ "parent": "behemothmoon:sismographe",
+ "display": {
+  "icon": {
+   "item": "behemothmoon:sismographe_portatif"
+  },
+  "title": {
+   "translate": "advancements.behemothmoon.sismographe_portatif.title"
+  },
+  "description": {
+   "translate": "advancements.behemothmoon.sismographe_portatif.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "sismographe_portatif": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:sismographe_portatif"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "sismographe_portatif"
+  ]
+ ]
+}

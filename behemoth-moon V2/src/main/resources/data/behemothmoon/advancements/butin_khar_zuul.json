@@ -1,0 +1,38 @@
+{
+ "__comment": "tools/v245/succes.py",
+ "parent": "behemothmoon:kharzuul_first_victory",
+ "display": {
+  "icon": {
+   "item": "behemothmoon:khar_zuul_meteor"
+  },
+  "title": {
+   "translate": "advancements.behemothmoon.butin_khar_zuul.title"
+  },
+  "description": {
+   "translate": "advancements.behemothmoon.butin_khar_zuul.description"
+  },
+  "frame": "goal",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "khar_zuul_meteor": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:khar_zuul_meteor"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "khar_zuul_meteor"
+  ]
+ ]
+}

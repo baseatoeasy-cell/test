@@ -1,0 +1,38 @@
+{
+ "__comment": "tools/v245/succes.py",
+ "parent": "behemothmoon:naissance_valcorne",
+ "display": {
+  "icon": {
+   "item": "behemothmoon:cor_patre"
+  },
+  "title": {
+   "translate": "advancements.behemothmoon.cor_patre.title"
+  },
+  "description": {
+   "translate": "advancements.behemothmoon.cor_patre.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "cor_patre": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:cor_patre"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "cor_patre"
+  ]
+ ]
+}

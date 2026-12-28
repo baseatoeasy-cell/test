@@ -120,6 +120,10 @@ public final class Greffes {
     @SubscribeEvent
     public static void prise(AnvilRepairEvent e) {
         if (e.getRight().getItem() instanceof Fusions.Greffon && e.getEntity() instanceof ServerPlayer p && de(e.getOutput()) != null) {
+            ItemStack servi = Fusions.Greffon.servi(e.getRight()); // (the anvil keeps the whole of it: what is left comes back)
+            if (!servi.isEmpty()) {
+                p.getInventory().placeItemBackInInventory(servi);
+            }
             ModTriggers.award(p, "greffe");
         }
     }

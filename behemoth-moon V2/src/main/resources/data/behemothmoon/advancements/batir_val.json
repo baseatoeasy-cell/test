@@ -1,0 +1,753 @@
+{
+ "__comment": "tools/v245/succes.py",
+ "parent": "behemothmoon:peuple_du_val",
+ "display": {
+  "icon": {
+   "item": "behemothmoon:val_pierre"
+  },
+  "title": {
+   "translate": "advancements.behemothmoon.batir_val.title"
+  },
+  "description": {
+   "translate": "advancements.behemothmoon.batir_val.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "val_angle": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:val_angle"
+      ]
+     }
+    ]
+   }
+  },
+  "val_appareil": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:val_appareil"
+      ]
+     }
+    ]
+   }
+  },
+  "val_appareil_dalle": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:val_appareil_dalle"
+      ]
+     }
+    ]
+   }
+  },
+  "val_appareil_escalier": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:val_appareil_escalier"
+      ]
+     }
+    ]
+   }
+  },
+  "val_arche": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:val_arche"
+      ]
+     }
+    ]
+   }
+  },
+  "val_archives": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:val_archives"
+      ]
+     }
+    ]
+   }
+  },
+  "val_balustre": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:val_balustre"
+      ]
+     }
+    ]
+   }
+  },
+  "val_banc": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:val_banc"
+      ]
+     }
+    ]
+   }
+  },
+  "val_bassin": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:val_bassin"
+      ]
+     }
+    ]
+   }
+  },
+  "val_borne": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:val_borne"
+      ]
+     }
+    ]
+   }
+  },
+  "val_brasero": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:val_brasero"
+      ]
+     }
+    ]
+   }
+  },
+  "val_brique": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:val_brique"
+      ]
+     }
+    ]
+   }
+  },
+  "val_brique_dalle": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:val_brique_dalle"
+      ]
+     }
+    ]
+   }
+  },
+  "val_brique_escalier": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:val_brique_escalier"
+      ]
+     }
+    ]
+   }
+  },
+  "val_buffet": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:val_buffet"
+      ]
+     }
+    ]
+   }
+  },
+  "val_chaise": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:val_chaise"
+      ]
+     }
+    ]
+   }
+  },
+  "val_chapiteau": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:val_chapiteau"
+      ]
+     }
+    ]
+   }
+  },
+  "val_claveau": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:val_claveau"
+      ]
+     }
+    ]
+   }
+  },
+  "val_corniche": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:val_corniche"
+      ]
+     }
+    ]
+   }
+  },
+  "val_dragon": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:val_dragon"
+      ]
+     }
+    ]
+   }
+  },
+  "val_ecaille": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:val_ecaille"
+      ]
+     }
+    ]
+   }
+  },
+  "val_ecaille_dalle": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:val_ecaille_dalle"
+      ]
+     }
+    ]
+   }
+  },
+  "val_ecaille_escalier": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:val_ecaille_escalier"
+      ]
+     }
+    ]
+   }
+  },
+  "val_faitage": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:val_faitage"
+      ]
+     }
+    ]
+   }
+  },
+  "val_fleuron": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:val_fleuron"
+      ]
+     }
+    ]
+   }
+  },
+  "val_fut": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:val_fut"
+      ]
+     }
+    ]
+   }
+  },
+  "val_grande_porte": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:val_grande_porte"
+      ]
+     }
+    ]
+   }
+  },
+  "val_huis": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:val_huis"
+      ]
+     }
+    ]
+   }
+  },
+  "val_lampe_miel": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:val_lampe_miel"
+      ]
+     }
+    ]
+   }
+  },
+  "val_lampe_miel_haute": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:val_lampe_miel_haute"
+      ]
+     }
+    ]
+   }
+  },
+  "val_lampe_sel": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:val_lampe_sel"
+      ]
+     }
+    ]
+   }
+  },
+  "val_lampe_sel_haute": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:val_lampe_sel_haute"
+      ]
+     }
+    ]
+   }
+  },
+  "val_lisere": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:val_lisere"
+      ]
+     }
+    ]
+   }
+  },
+  "val_liseret_jade": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:val_liseret_jade"
+      ]
+     }
+    ]
+   }
+  },
+  "val_oculus": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:val_oculus"
+      ]
+     }
+    ]
+   }
+  },
+  "val_ogive": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:val_ogive"
+      ]
+     }
+    ]
+   }
+  },
+  "val_passage": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:val_passage"
+      ]
+     }
+    ]
+   }
+  },
+  "val_pave": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:val_pave"
+      ]
+     }
+    ]
+   }
+  },
+  "val_pierre": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:val_pierre"
+      ]
+     }
+    ]
+   }
+  },
+  "val_pierre_dalle": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:val_pierre_dalle"
+      ]
+     }
+    ]
+   }
+  },
+  "val_pierre_escalier": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:val_pierre_escalier"
+      ]
+     }
+    ]
+   }
+  },
+  "val_rive": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:val_rive"
+      ]
+     }
+    ]
+   }
+  },
+  "val_rosace": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:val_rosace"
+      ]
+     }
+    ]
+   }
+  },
+  "val_service": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:val_service"
+      ]
+     }
+    ]
+   }
+  },
+  "val_socle": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:val_socle"
+      ]
+     }
+    ]
+   }
+  },
+  "val_source": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:val_source"
+      ]
+     }
+    ]
+   }
+  },
+  "val_table": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:val_table"
+      ]
+     }
+    ]
+   }
+  },
+  "val_tapis_ilun": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:val_tapis_ilun"
+      ]
+     }
+    ]
+   }
+  },
+  "val_tapis_jardin": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:val_tapis_jardin"
+      ]
+     }
+    ]
+   }
+  },
+  "val_tenture_ilun": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:val_tenture_ilun"
+      ]
+     }
+    ]
+   }
+  },
+  "val_tenture_jardin": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:val_tenture_jardin"
+      ]
+     }
+    ]
+   }
+  },
+  "val_tuile": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:val_tuile"
+      ]
+     }
+    ]
+   }
+  },
+  "val_tuile_dalle": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:val_tuile_dalle"
+      ]
+     }
+    ]
+   }
+  },
+  "val_tuile_escalier": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:val_tuile_escalier"
+      ]
+     }
+    ]
+   }
+  },
+  "val_valcorne": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:val_valcorne"
+      ]
+     }
+    ]
+   }
+  },
+  "val_vase": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:val_vase"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "val_angle",
+   "val_appareil",
+   "val_appareil_dalle",
+   "val_appareil_escalier",
+   "val_arche",
+   "val_archives",
+   "val_balustre",
+   "val_banc",
+   "val_bassin",
+   "val_borne",
+   "val_brasero",
+   "val_brique",
+   "val_brique_dalle",
+   "val_brique_escalier",
+   "val_buffet",
+   "val_chaise",
+   "val_chapiteau",
+   "val_claveau",
+   "val_corniche",
+   "val_dragon",
+   "val_ecaille",
+   "val_ecaille_dalle",
+   "val_ecaille_escalier",
+   "val_faitage",
+   "val_fleuron",
+   "val_fut",
+   "val_grande_porte",
+   "val_huis",
+   "val_lampe_miel",
+   "val_lampe_miel_haute",
+   "val_lampe_sel",
+   "val_lampe_sel_haute",
+   "val_lisere",
+   "val_liseret_jade",
+   "val_oculus",
+   "val_ogive",
+   "val_passage",
+   "val_pave",
+   "val_pierre",
+   "val_pierre_dalle",
+   "val_pierre_escalier",
+   "val_rive",
+   "val_rosace",
+   "val_service",
+   "val_socle",
+   "val_source",
+   "val_table",
+   "val_tapis_ilun",
+   "val_tapis_jardin",
+   "val_tenture_ilun",
+   "val_tenture_jardin",
+   "val_tuile",
+   "val_tuile_dalle",
+   "val_tuile_escalier",
+   "val_valcorne",
+   "val_vase"
+  ]
+ ]
+}

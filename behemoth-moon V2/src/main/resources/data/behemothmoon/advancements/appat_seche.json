@@ -1,0 +1,38 @@
+{
+ "__comment": "tools/v245/succes.py",
+ "parent": "behemothmoon:premiere_prise",
+ "display": {
+  "icon": {
+   "item": "behemothmoon:appat_seche"
+  },
+  "title": {
+   "translate": "advancements.behemothmoon.appat_seche.title"
+  },
+  "description": {
+   "translate": "advancements.behemothmoon.appat_seche.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "appat_seche": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:appat_seche"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "appat_seche"
+  ]
+ ]
+}

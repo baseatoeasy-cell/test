@@ -1,0 +1,29 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "FEF",
+  "HCH",
+  "FSF"
+ ],
+ "key": {
+  "F": {
+   "item": "behemothmoon:fragment_de_basalte"
+  },
+  "E": {
+   "item": "behemothmoon:braise_de_vesh"
+  },
+  "H": {
+   "item": "behemothmoon:heliorite"
+  },
+  "C": {
+   "item": "behemothmoon:coeur_de_lava_golem"
+  },
+  "S": {
+   "item": "behemothmoon:sanguinite_block"
+  }
+ },
+ "result": {
+  "item": "behemothmoon:foyer_de_vesh"
+ }
+}

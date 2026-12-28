@@ -1,0 +1,38 @@
+{
+ "__comment": "tools/v245/succes.py",
+ "parent": "behemothmoon:loup",
+ "display": {
+  "icon": {
+   "item": "behemothmoon:sifflet_de_rappel"
+  },
+  "title": {
+   "translate": "advancements.behemothmoon.sifflet_de_rappel.title"
+  },
+  "description": {
+   "translate": "advancements.behemothmoon.sifflet_de_rappel.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "sifflet_de_rappel": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:sifflet_de_rappel"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "sifflet_de_rappel"
+  ]
+ ]
+}

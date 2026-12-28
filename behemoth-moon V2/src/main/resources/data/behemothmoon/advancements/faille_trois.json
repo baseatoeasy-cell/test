@@ -1,0 +1,35 @@
+{
+ "__comment": "tools/v245/succes.py",
+ "parent": "behemothmoon:faille",
+ "display": {
+  "icon": {
+   "item": "behemothmoon:cle_des_mondes"
+  },
+  "title": {
+   "translate": "advancements.behemothmoon.faille_trois.title"
+  },
+  "description": {
+   "translate": "advancements.behemothmoon.faille_trois.description"
+  },
+  "frame": "goal",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "a": {
+   "trigger": "behemothmoon:event",
+   "conditions": {
+    "event": "faille_trois"
+   }
+  }
+ },
+ "requirements": [
+  [
+   "a"
+  ]
+ ],
+ "rewards": {
+  "experience": 400
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "__comment": "tools/v245/succes.py",
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "mekanism"
+  }
+ ],
+ "parent": "behemothmoon:amas",
+ "display": {
+  "icon": {
+   "item": "behemothmoon:shard_lunar_silver"
+  },
+  "title": {
+   "translate": "advancements.behemothmoon.fragment.title"
+  },
+  "description": {
+   "translate": "advancements.behemothmoon.fragment.description"
+  },
+  "frame": "goal",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "shard_lunar_silver": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:shard_lunar_silver"
+      ]
+     }
+    ]
+   }
+  },
+  "shard_sanguinite": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:shard_sanguinite"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "shard_lunar_silver"
+  ],
+  [
+   "shard_sanguinite"
+  ]
+ ]
+}

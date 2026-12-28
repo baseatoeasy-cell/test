@@ -1,0 +1,38 @@
+{
+ "__comment": "tools/v245/succes.py",
+ "parent": "behemothmoon:vaincu_kraken_des_profondeurs",
+ "display": {
+  "icon": {
+   "item": "behemothmoon:tendon_abyssal"
+  },
+  "title": {
+   "translate": "advancements.behemothmoon.tendon_abyssal.title"
+  },
+  "description": {
+   "translate": "advancements.behemothmoon.tendon_abyssal.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "tendon_abyssal": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:tendon_abyssal"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "tendon_abyssal"
+  ]
+ ]
+}

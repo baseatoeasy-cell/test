@@ -1,0 +1,68 @@
+{
+ "__comment": "tools/v245/succes.py",
+ "parent": "behemothmoon:naissance_valcorne",
+ "display": {
+  "icon": {
+   "item": "behemothmoon:ramure_valcorne"
+  },
+  "title": {
+   "translate": "advancements.behemothmoon.rien_du_valcorne.title"
+  },
+  "description": {
+   "translate": "advancements.behemothmoon.rien_du_valcorne.description"
+  },
+  "frame": "goal",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "ramure_valcorne": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:ramure_valcorne"
+      ]
+     }
+    ]
+   }
+  },
+  "peau_valcorne": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:peau_valcorne"
+      ]
+     }
+    ]
+   }
+  },
+  "criniere_valcorne": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:criniere_valcorne"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "ramure_valcorne"
+  ],
+  [
+   "peau_valcorne"
+  ],
+  [
+   "criniere_valcorne"
+  ]
+ ]
+}

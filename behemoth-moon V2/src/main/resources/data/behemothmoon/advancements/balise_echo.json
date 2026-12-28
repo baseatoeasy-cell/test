@@ -1,0 +1,53 @@
+{
+ "__comment": "tools/v245/succes.py",
+ "parent": "behemothmoon:terre_du_val",
+ "display": {
+  "icon": {
+   "item": "behemothmoon:balise_echo"
+  },
+  "title": {
+   "translate": "advancements.behemothmoon.balise_echo.title"
+  },
+  "description": {
+   "translate": "advancements.behemothmoon.balise_echo.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "balise_echo": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:balise_echo"
+      ]
+     }
+    ]
+   }
+  },
+  "clochette_jade": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:clochette_jade"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "balise_echo"
+  ],
+  [
+   "clochette_jade"
+  ]
+ ]
+}

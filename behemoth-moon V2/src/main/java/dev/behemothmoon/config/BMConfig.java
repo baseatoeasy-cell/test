@@ -38,6 +38,8 @@ public final class BMConfig {
     public static final ForgeConfigSpec.BooleanValue VESH_ENABLED, VESH_SIEGE, VESH_LONGUE, GLOIRE_ENABLED;
     public static final ForgeConfigSpec.DoubleValue VESH_CHANCE, GLOIRE_XP, GLOIRE_CROPS;
     public static final ForgeConfigSpec.IntValue GLOIRE_FORTUNE;
+    /** v2.45.0 - the rifts of the worlds. */
+    public static final ForgeConfigSpec.IntValue RIFT_MINUTES;
     public static final ForgeConfigSpec.ConfigValue<List<? extends String>> GLOIRE_EFFECTS;
     public static final ForgeConfigSpec.ConfigValue<List<? extends String>> CYCLE_WEIGHTS;
 
@@ -442,6 +444,10 @@ public final class BMConfig {
                         "enhancedcelestials:harvest_moon, 40",
                         "behemothmoon:ordinary_night, 99"
                 ), o -> o instanceof String s && WEIGHT_ENTRY.matcher(s).matches());
+        b.pop();
+
+        b.comment(" Rifts of the worlds: on Behemoon, outside the Vale, another dimension of the pack may tear the sky near a player.").push("rifts");
+        RIFT_MINUTES = b.comment("About how many minutes a player waits between two rifts (0: none open by themselves; the key of worlds still works).").defineInRange("minutes_between_rifts", 20, 0, 1440);
         b.pop();
 
         b.comment(

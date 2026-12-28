@@ -13,6 +13,7 @@ import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.ModList;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
 
 import java.util.List;
 
@@ -26,6 +27,21 @@ import java.util.List;
 public final class Fusions {
 
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, BehemothMoon.MOD_ID);
+    private static final DeferredRegister<net.minecraft.world.level.block.Block> BLOCS = DeferredRegister.create(ForgeRegistries.BLOCKS, BehemothMoon.MOD_ID);
+    private static final DeferredRegister<net.minecraft.world.level.block.entity.BlockEntityType<?>> AMES = DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, BehemothMoon.MOD_ID);
+    private static final DeferredRegister<net.minecraft.world.inventory.MenuType<?>> MENUS = DeferredRegister.create(ForgeRegistries.MENU_TYPES, BehemothMoon.MOD_ID);
+    private static final DeferredRegister<net.minecraft.world.entity.EntityType<?>> ENTITES = DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, BehemothMoon.MOD_ID);
+
+    // v2.45.0 - the hearth of Vesh, the rifts of the worlds
+    public static final RegistryObject<Foyer.Bloc> FOYER = BLOCS.register("foyer_de_vesh", () -> new Foyer.Bloc(net.minecraft.world.level.block.state.BlockBehaviour.Properties.of()
+            .mapColor(net.minecraft.world.level.material.MapColor.COLOR_BLACK).strength(5, 1200).requiresCorrectToolForDrops().sound(net.minecraft.world.level.block.SoundType.NETHERITE_BLOCK).noOcclusion()
+            .lightLevel(s -> s.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT) ? 15 : 0)));
+    public static final RegistryObject<net.minecraft.world.level.block.entity.BlockEntityType<Foyer.Ame>> FOYER_BE = AMES.register("foyer_de_vesh",
+            () -> net.minecraft.world.level.block.entity.BlockEntityType.Builder.of(Foyer.Ame::new, FOYER.get()).build(null));
+    public static final RegistryObject<net.minecraft.world.inventory.MenuType<Foyer.Menu>> FOYER_MENU = MENUS.register("foyer_de_vesh",
+            () -> new net.minecraft.world.inventory.MenuType<>(Foyer.Menu::new, net.minecraft.world.flag.FeatureFlags.VANILLA_SET));
+    public static final RegistryObject<net.minecraft.world.entity.EntityType<Faille>> FAILLE = ENTITES.register("faille",
+            () -> net.minecraft.world.entity.EntityType.Builder.<Faille>of(Faille::new, net.minecraft.world.entity.MobCategory.MISC).sized(1.8F, 3.6F).clientTrackingRange(10).updateInterval(10).fireImmune().noSave().build("faille"));
 
     private Fusions() {
     }
@@ -57,10 +73,50 @@ public final class Fusions {
             tenue = t;
         }
 
+        /** v2.45.0 (Alexandre, 28/12): one graft serves five weapons. */
+        public static final int FOIS = 5;
+
+        public static int reste(ItemStack s) {
+            return s.hasTag() && s.getTag().contains("Reste") ? net.minecraft.util.Mth.clamp(s.getTag().getInt("Reste"), 1, FOIS) : FOIS;
+        }
+
+        /** The same graft once it has served, or nothing after the fifth weapon. */
+        static ItemStack servi(ItemStack s) {
+            int n = reste(s) - 1;
+            if (n <= 0) {
+                return ItemStack.EMPTY;
+            }
+            ItemStack o = s.copyWithCount(1);
+            o.getOrCreateTag().putInt("Reste", n);
+            return o;
+        }
+
+        @Override
+        public int getMaxStackSize(ItemStack s) {
+            return 1;
+        }
+
+        @Override
+        public boolean isBarVisible(ItemStack s) {
+            return reste(s) < FOIS;
+        }
+
+        @Override
+        public int getBarWidth(ItemStack s) {
+            return Math.round(13F * reste(s) / FOIS);
+        }
+
+        @Override
+        public int getBarColor(ItemStack s) {
+            Integer c = Greffes.couleur(tenue).getColor();
+            return c == null ? 0xFFFFFF : c;
+        }
+
         @Override
         public void appendHoverText(ItemStack s, Level l, List<Component> t, TooltipFlag f) {
             super.appendHoverText(s, l, t, f);
             t.add(Component.translatable("behemothmoon.fusion.greffon.pose").withStyle(ChatFormatting.DARK_GRAY));
+            t.add(Component.translatable("behemothmoon.fusion.greffon.reste", reste(s), FOIS).withStyle(ChatFormatting.WHITE));
         }
     }
 
@@ -86,6 +142,13 @@ public final class Fusions {
         }
         ITEMS.register("prisme_des_mondes", Prisme.Objet::new);
         ITEMS.register("eclat_de_memoire", Souvenirs.Eclat::new);
+        ITEMS.register("foyer_de_vesh", () -> new Foyer.Piece(FOYER.get()));
+        ITEMS.register("eclat_de_faille", () -> new Chose("eclat_de_faille", Rarity.RARE, ChatFormatting.LIGHT_PURPLE));
+        ITEMS.register("cle_des_mondes", Failles.Cle::new);
+        BLOCS.register(bus);
+        AMES.register(bus);
+        MENUS.register(bus);
+        ENTITES.register(bus);
         ITEMS.register(bus);
     }
 

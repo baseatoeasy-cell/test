@@ -221,6 +221,7 @@ public final class ClientSetup {
         event.enqueueWork(() -> net.minecraft.client.gui.screens.MenuScreens.register(dev.behemothmoon.registry.ScarletFarm.FUMOIR_MENU.get(), FumoirScreen::new));
         event.enqueueWork(() -> net.minecraft.client.gui.screens.MenuScreens.register(dev.behemothmoon.registry.CampFarm.ENCLUME_MENU.get(), AtelierScreen::new)); // v2.30.0
         event.enqueueWork(() -> net.minecraft.client.gui.screens.MenuScreens.register(dev.behemothmoon.registry.CampFarm.PRESSE_MENU.get(), CampRenderers.PressScreen::new));
+        event.enqueueWork(() -> net.minecraft.client.gui.screens.MenuScreens.register(dev.behemothmoon.fusion.Fusions.FOYER_MENU.get(), FoyerEcran::new)); // v2.45.0
         event.enqueueWork(() -> {
             // v2.12.0: the signs of the three woods (textures/entity/signs/<wood>.png and signs/hanging/<wood>.png)
             for (net.minecraft.world.level.block.state.properties.WoodType wood : dev.behemothmoon.registry.MoonSets.WOOD_TYPES) {

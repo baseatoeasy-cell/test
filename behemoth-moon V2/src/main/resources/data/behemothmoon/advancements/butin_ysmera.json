@@ -1,0 +1,38 @@
+{
+ "__comment": "tools/v245/succes.py",
+ "parent": "behemothmoon:ysmera",
+ "display": {
+  "icon": {
+   "item": "behemothmoon:ysmera_sun"
+  },
+  "title": {
+   "translate": "advancements.behemothmoon.butin_ysmera.title"
+  },
+  "description": {
+   "translate": "advancements.behemothmoon.butin_ysmera.description"
+  },
+  "frame": "goal",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "ysmera_sun": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:ysmera_sun"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "ysmera_sun"
+  ]
+ ]
+}

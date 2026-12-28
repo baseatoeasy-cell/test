@@ -1,0 +1,44 @@
+{
+ "__comment": "tools/v245/succes.py",
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "mysticalagriculture"
+  }
+ ],
+ "parent": "behemothmoon:autres_mods",
+ "display": {
+  "icon": {
+   "item": "mysticalagriculture:lunar_silver_seeds"
+  },
+  "title": {
+   "translate": "advancements.behemothmoon.graine_lunar_silver.title"
+  },
+  "description": {
+   "translate": "advancements.behemothmoon.graine_lunar_silver.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "lunar_silver_seeds": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "mysticalagriculture:lunar_silver_seeds"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "lunar_silver_seeds"
+  ]
+ ]
+}

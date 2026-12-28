@@ -212,6 +212,33 @@ public class BehemoonJei implements IModPlugin {
         return "?";
     }
 
+    /** (For the tests: the tab "Step by step", from its first page, then one page further each time.) */
+    public static String montrerPas(boolean suivante) {
+        var rt = (mezz.jei.api.runtime.IJeiRuntime) runtime;
+        if (!suivante) {
+            rt.getRecipesGui().showTypes(java.util.List.of(PasAPas.TYPE));
+            return "";
+        }
+        try {
+            Object gui = rt.getRecipesGui();
+            var f = gui.getClass().getDeclaredField("logic");
+            f.setAccessible(true);
+            Object l = f.get(gui);
+            for (Class<?> c = l.getClass(); c != null; c = c.getSuperclass()) {
+                for (var m : c.getDeclaredMethods()) {
+                    if (m.getName().equals("nextPage") && m.getParameterCount() == 0) {
+                        m.setAccessible(true);
+                        m.invoke(l);
+                        return "next";
+                    }
+                }
+            }
+            return "no nextPage in " + l.getClass();
+        } catch (ReflectiveOperationException e) {
+            return e.toString();
+        }
+    }
+
     /** How many information pages JEI has for an item (its uses, U). */
     public static int infoPages(ItemStack stack) {
         try {

@@ -149,6 +149,7 @@ public final class BehemoonGuides {
         IGuiHelper gui = reg.getJeiHelpers().getGuiHelper();
         reg.addRecipeCategories(new Category(gui, ANVIL, "enclume", st("enclume_heliorite"), AtelierGuide.W, AtelierGuide.H + 22, false));
         VeshGuide.categories(reg);
+        PasAPas.categories(reg); // v2.45.0
         reg.addRecipeCategories(new Category(gui, PRESS, "presse", st("presse_trempe"), 176, 76, false));
         for (String s : STATIONS) {
             reg.addRecipeCategories(new Category(gui, TYPES.get(s), s, station(s), 160, 62, true));
@@ -283,6 +284,7 @@ public final class BehemoonGuides {
         anvils.removeIf(g -> g.slots().stream().anyMatch(s -> s.stacks().stream().allMatch(ItemStack::isEmpty)));
         reg.addRecipes(ANVIL, anvils);
         VeshGuide.recipes(reg);
+        PasAPas.recipes(reg);
 
         // the press: its four plates
         List<Guide> plates = new ArrayList<>();

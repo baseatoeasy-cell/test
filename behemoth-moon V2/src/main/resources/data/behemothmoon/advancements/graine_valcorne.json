@@ -1,0 +1,44 @@
+{
+ "__comment": "tools/v245/succes.py",
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "mysticalagriculture"
+  }
+ ],
+ "parent": "behemothmoon:graine_drake_de_vesh",
+ "display": {
+  "icon": {
+   "item": "mysticalagriculture:valcorne_seeds"
+  },
+  "title": {
+   "translate": "advancements.behemothmoon.graine_valcorne.title"
+  },
+  "description": {
+   "translate": "advancements.behemothmoon.graine_valcorne.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "valcorne_seeds": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "mysticalagriculture:valcorne_seeds"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "valcorne_seeds"
+  ]
+ ]
+}

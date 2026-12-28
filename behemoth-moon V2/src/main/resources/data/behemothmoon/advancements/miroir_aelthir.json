@@ -1,0 +1,38 @@
+{
+ "__comment": "tools/v245/succes.py",
+ "parent": "behemothmoon:voyage",
+ "display": {
+  "icon": {
+   "item": "behemothmoon:miroir_aelthir"
+  },
+  "title": {
+   "translate": "advancements.behemothmoon.miroir_aelthir.title"
+  },
+  "description": {
+   "translate": "advancements.behemothmoon.miroir_aelthir.description"
+  },
+  "frame": "goal",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "miroir_aelthir": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:miroir_aelthir"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "miroir_aelthir"
+  ]
+ ]
+}

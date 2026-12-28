@@ -6,7 +6,6 @@ import dev.behemothmoon.heritage.Pouvoirs;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -29,7 +28,6 @@ import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.registries.ForgeRegistries;
 import org.joml.Vector3f;
@@ -207,26 +205,31 @@ public final class Prisme {
         LUS.remove(e.getEntity().getUUID());
     }
 
-    /** What it would show him now: three little squares for each family, and the mods' own names. */
+    /** v2.45.0 (Alexandre, 28/12: "clearer") - what is active on him now, one plain line for each bonus; how it works is drawn in JEI. */
     @SubscribeEvent
     public static void infobulle(ItemTooltipEvent e) {
         if (!(e.getItemStack().getItem() instanceof Objet) || e.getEntity() == null) {
             return;
         }
-        for (var x : facettes(e.getEntity()).entrySet()) {
+        var f = facettes(e.getEntity());
+        java.util.List<Component> l = new java.util.ArrayList<>();
+        boolean trois = true;
+        for (var x : f.entrySet()) {
             int n = Math.min(MAX, x.getValue().size());
-            float k = switch (x.getKey()) {
-                case MAGIE -> SORT;
-                case MACHINE -> GARDE;
-                case AVENTURE -> FORCE;
-            };
-            MutableComponent c = Component.literal("■".repeat(n)).withStyle(x.getKey().couleur).append(Component.literal("□".repeat(MAX - n) + " ").withStyle(ChatFormatting.DARK_GRAY))
-                    .append(Component.translatable(x.getKey().cle(), Math.round(100 * k * n)).withStyle(n > 0 ? x.getKey().couleur : ChatFormatting.DARK_GRAY));
-            e.getToolTip().add(c);
+            trois &= n > 0;
             if (n > 0) {
-                e.getToolTip().add(Component.literal("    " + String.join(", ", x.getValue().stream().map(m -> ModList.get().getModContainerById(m).map(y -> y.getModInfo().getDisplayName()).orElse(m)).toList())).withStyle(ChatFormatting.DARK_GRAY));
+                float k = switch (x.getKey()) {
+                    case MAGIE -> SORT;
+                    case MACHINE -> GARDE;
+                    case AVENTURE -> FORCE;
+                };
+                l.add(Component.literal(" ").append(Component.translatable(x.getKey().cle(), Math.round(100 * k * n))).withStyle(x.getKey().couleur));
             }
         }
-        e.getToolTip().add(Component.translatable("behemothmoon.fusion.prisme.spectre").withStyle(facettes(e.getEntity()).values().stream().allMatch(s -> !s.isEmpty()) ? ChatFormatting.WHITE : ChatFormatting.DARK_GRAY));
+        if (trois) {
+            l.add(Component.literal(" ").append(Component.translatable("behemothmoon.fusion.prisme.spectre")).withStyle(ChatFormatting.WHITE));
+        }
+        e.getToolTip().add(Component.translatable(l.isEmpty() ? "behemothmoon.fusion.prisme.rien" : "behemothmoon.fusion.prisme.actif").withStyle(ChatFormatting.GRAY));
+        e.getToolTip().addAll(l);
     }
 }

@@ -1,0 +1,46 @@
+{
+ "__comment": "tools/v245/succes.py",
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "productivebees"
+  }
+ ],
+ "parent": "behemothmoon:autres_mods",
+ "display": {
+  "icon": {
+   "item": "productivebees:configurable_honeycomb",
+   "nbt": "{EntityTag:{type:\"behemothmoon:jade_du_val\"}}"
+  },
+  "title": {
+   "translate": "advancements.behemothmoon.rayon_jade_du_val.title"
+  },
+  "description": {
+   "translate": "advancements.behemothmoon.rayon_jade_du_val.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "a": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "productivebees:configurable_honeycomb"
+      ],
+      "nbt": "{EntityTag:{type:\"behemothmoon:jade_du_val\"}}"
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "a"
+  ]
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "__comment": "tools/v245/succes.py",
+ "parent": "behemothmoon:terre_du_val",
+ "display": {
+  "icon": {
+   "item": "behemothmoon:moon_pearls"
+  },
+  "title": {
+   "translate": "advancements.behemothmoon.lune_en_perles.title"
+  },
+  "description": {
+   "translate": "advancements.behemothmoon.lune_en_perles.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "moon_pearls": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:moon_pearls"
+      ]
+     }
+    ]
+   }
+  },
+  "pollen_jade": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:pollen_jade"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "moon_pearls"
+  ],
+  [
+   "pollen_jade"
+  ]
+ ]
+}

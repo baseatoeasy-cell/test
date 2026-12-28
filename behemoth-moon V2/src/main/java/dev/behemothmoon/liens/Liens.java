@@ -178,6 +178,7 @@ public final class Liens {
             new Page("transcendance", "", "alliage_des_arts thalven_chestplate korvath_chestplate ysmera_chestplate legion_chestplate khar_zuul_chestplate"),
             new Page("greffes", "", GREFFONS), new Page("greffes2", "", GREFFONS),
             new Page("prisme", "", "prisme_des_mondes"),
+            new Page("foyer", "", "foyer_de_vesh"), new Page("failles", "", "eclat_de_faille cle_des_mondes"), // v2.45.0
             new Page("souvenirs", "", "eclat_de_memoire statue_de_khar_zuul"), new Page("souvenirs2", "", "eclat_de_memoire statue_de_khar_zuul"),
             new Page("gemmes", "apotheosis", "ecaille_de_vesh lunar_silver_ore selenite_ore @val @croissant @legion @vesh"));
 

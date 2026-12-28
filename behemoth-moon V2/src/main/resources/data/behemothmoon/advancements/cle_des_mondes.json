@@ -1,0 +1,38 @@
+{
+ "__comment": "tools/v245/succes.py",
+ "parent": "behemothmoon:eclat_de_faille",
+ "display": {
+  "icon": {
+   "item": "behemothmoon:cle_des_mondes"
+  },
+  "title": {
+   "translate": "advancements.behemothmoon.cle_des_mondes.title"
+  },
+  "description": {
+   "translate": "advancements.behemothmoon.cle_des_mondes.description"
+  },
+  "frame": "goal",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "cle_des_mondes": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:cle_des_mondes"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "cle_des_mondes"
+  ]
+ ]
+}

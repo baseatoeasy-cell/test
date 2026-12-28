@@ -1,0 +1,38 @@
+{
+ "__comment": "tools/v245/succes.py",
+ "parent": "behemothmoon:chef_des_legions",
+ "display": {
+  "icon": {
+   "item": "behemothmoon:legion_scale"
+  },
+  "title": {
+   "translate": "advancements.behemothmoon.butin_legion.title"
+  },
+  "description": {
+   "translate": "advancements.behemothmoon.butin_legion.description"
+  },
+  "frame": "goal",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "legion_scale": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:legion_scale"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "legion_scale"
+  ]
+ ]
+}
