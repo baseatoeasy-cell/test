@@ -1,0 +1,200 @@
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.Minecraft.m_91374_(Minecraft.java:718)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.main.Main.main(Main.java:218)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at MC-BOOTSTRAP/fmlloader@1.20.1-47.4.0/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:111)
+	at MC-BOOTSTRAP/fmlloader@1.20.1-47.4.0/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:99)
+	at MC-BOOTSTRAP/fmlloader@1.20.1-47.4.0/net.minecraftforge.fml.loading.targets.CommonClientLaunchHandler.lambda$makeService$0(CommonClientLaunchHandler.java:25)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.Launcher.run(Launcher.java:108)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.Launcher.main(Launcher.java:78)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23)
+	at cpw.mods.bootstraplauncher@1.1.2/cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:141)
+[18:14:36] [Render thread] [WARN] java.io.FileNotFoundException: behemothmoon:textures/gui/guide/cle_monde.png
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.server.packs.resources.ResourceProvider.m_215590_(ResourceProvider.java:21)
+	at java.base/java.util.Optional.orElseThrow(Optional.java:403)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.server.packs.resources.ResourceProvider.m_215593_(ResourceProvider.java:21)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.renderer.texture.SimpleTexture$TextureImage.m_118155_(SimpleTexture.java:83)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.renderer.texture.SimpleTexture.m_6335_(SimpleTexture.java:58)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.renderer.texture.SimpleTexture.m_6704_(SimpleTexture.java:29)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.renderer.texture.TextureManager.m_118515_(TextureManager.java:96)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.renderer.texture.TextureManager.m_118495_(TextureManager.java:66)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.renderer.texture.TextureManager.m_118506_(TextureManager.java:119)
+	at TRANSFORMER/minecraft@1.20.1/com.mojang.blaze3d.systems.RenderSystem._setShaderTexture(RenderSystem.java:1232)
+	at TRANSFORMER/minecraft@1.20.1/com.mojang.blaze3d.systems.RenderSystem.setShaderTexture(RenderSystem.java:1225)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.gui.GuiGraphics.m_280444_(GuiGraphics.java:354)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.gui.GuiGraphics.m_280312_(GuiGraphics.java:350)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.gui.GuiGraphics.m_280411_(GuiGraphics.java:342)
+	at TRANSFORMER/behemothmoon@2.45.0/dev.behemothmoon.compat.PasAPas$Onglet.draw(PasAPas.java:297)
+	at TRANSFORMER/behemothmoon@2.45.0/dev.behemothmoon.compat.PasAPas$Onglet.draw(PasAPas.java:236)
+	at TRANSFORMER/jei@15.56.0.205/mezz.jei.library.gui.recipes.RecipeLayout.drawRecipe(RecipeLayout.java:212)
+	at TRANSFORMER/jei@15.56.0.205/mezz.jei.gui.recipes.RecipeLayoutWithButtons.draw(RecipeLayoutWithButtons.java:61)
+	at TRANSFORMER/jei@15.56.0.205/mezz.jei.gui.recipes.RecipeGuiLayouts.lambda$draw$3(RecipeGuiLayouts.java:154)
+	at TRANSFORMER/jei@15.56.0.205/mezz.jei.gui.recipes.RecipeGuiLayouts.safeCallOnRecipeLayouts(RecipeGuiLayouts.java:176)
+	at TRANSFORMER/jei@15.56.0.205/mezz.jei.gui.recipes.RecipeGuiLayouts.draw(RecipeGuiLayouts.java:154)
+	at TRANSFORMER/jei@15.56.0.205/mezz.jei.gui.recipes.RecipesGui.m_88315_(RecipesGui.java:293)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.gui.screens.Screen.m_280264_(Screen.java:109)
+	at TRANSFORMER/forge@47.4.0/net.minecraftforge.client.ForgeHooksClient.drawScreenInternal(ForgeHooksClient.java:428)
+	at TRANSFORMER/forge@47.4.0/net.minecraftforge.client.ForgeHooksClient.drawScreen(ForgeHooksClient.java:421)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.renderer.GameRenderer.m_109093_(GameRenderer.java:965)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.Minecraft.m_91383_(Minecraft.java:1146)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.Minecraft.m_91374_(Minecraft.java:718)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.main.Main.main(Main.java:218)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at MC-BOOTSTRAP/fmlloader@1.20.1-47.4.0/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:111)
+	at MC-BOOTSTRAP/fmlloader@1.20.1-47.4.0/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:99)
+	at MC-BOOTSTRAP/fmlloader@1.20.1-47.4.0/net.minecraftforge.fml.loading.targets.CommonClientLaunchHandler.lambda$makeService$0(CommonClientLaunchHandler.java:25)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.Launcher.run(Launcher.java:108)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.Launcher.main(Launcher.java:78)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23)
+	at cpw.mods.bootstraplauncher@1.1.2/cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:141)
+[18:14:36] [Render thread] [WARN] java.io.FileNotFoundException: behemothmoon:textures/gui/guide/cle_sol.png
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.server.packs.resources.ResourceProvider.m_215590_(ResourceProvider.java:21)
+	at java.base/java.util.Optional.orElseThrow(Optional.java:403)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.server.packs.resources.ResourceProvider.m_215593_(ResourceProvider.java:21)
+	at TRANSFORMER/geckolib@4.8.4/software.bernie.geckolib.cache.texture.AnimatableTexture.m_6704_(AnimatableTexture.java:40)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.renderer.texture.TextureManager.m_118515_(TextureManager.java:96)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.renderer.texture.TextureManager.m_118495_(TextureManager.java:66)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.renderer.texture.TextureManager.handler$zzc000$wrapAnimatableTexture(TextureManager.java:529)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.renderer.texture.TextureManager.m_118506_(TextureManager.java)
+	at TRANSFORMER/minecraft@1.20.1/com.mojang.blaze3d.systems.RenderSystem._setShaderTexture(RenderSystem.java:1232)
+	at TRANSFORMER/minecraft@1.20.1/com.mojang.blaze3d.systems.RenderSystem.setShaderTexture(RenderSystem.java:1225)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.gui.GuiGraphics.m_280444_(GuiGraphics.java:354)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.gui.GuiGraphics.m_280312_(GuiGraphics.java:350)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.gui.GuiGraphics.m_280411_(GuiGraphics.java:342)
+	at TRANSFORMER/behemothmoon@2.45.0/dev.behemothmoon.compat.PasAPas$Onglet.draw(PasAPas.java:297)
+	at TRANSFORMER/behemothmoon@2.45.0/dev.behemothmoon.compat.PasAPas$Onglet.draw(PasAPas.java:236)
+	at TRANSFORMER/jei@15.56.0.205/mezz.jei.library.gui.recipes.RecipeLayout.drawRecipe(RecipeLayout.java:212)
+	at TRANSFORMER/jei@15.56.0.205/mezz.jei.gui.recipes.RecipeLayoutWithButtons.draw(RecipeLayoutWithButtons.java:61)
+	at TRANSFORMER/jei@15.56.0.205/mezz.jei.gui.recipes.RecipeGuiLayouts.lambda$draw$3(RecipeGuiLayouts.java:154)
+	at TRANSFORMER/jei@15.56.0.205/mezz.jei.gui.recipes.RecipeGuiLayouts.safeCallOnRecipeLayouts(RecipeGuiLayouts.java:176)
+	at TRANSFORMER/jei@15.56.0.205/mezz.jei.gui.recipes.RecipeGuiLayouts.draw(RecipeGuiLayouts.java:154)
+	at TRANSFORMER/jei@15.56.0.205/mezz.jei.gui.recipes.RecipesGui.m_88315_(RecipesGui.java:293)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.gui.screens.Screen.m_280264_(Screen.java:109)
+	at TRANSFORMER/forge@47.4.0/net.minecraftforge.client.ForgeHooksClient.drawScreenInternal(ForgeHooksClient.java:428)
+	at TRANSFORMER/forge@47.4.0/net.minecraftforge.client.ForgeHooksClient.drawScreen(ForgeHooksClient.java:421)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.renderer.GameRenderer.m_109093_(GameRenderer.java:965)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.Minecraft.m_91383_(Minecraft.java:1146)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.Minecraft.m_91374_(Minecraft.java:718)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.main.Main.main(Main.java:218)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at MC-BOOTSTRAP/fmlloader@1.20.1-47.4.0/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:111)
+	at MC-BOOTSTRAP/fmlloader@1.20.1-47.4.0/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:99)
+	at MC-BOOTSTRAP/fmlloader@1.20.1-47.4.0/net.minecraftforge.fml.loading.targets.CommonClientLaunchHandler.lambda$makeService$0(CommonClientLaunchHandler.java:25)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.Launcher.run(Launcher.java:108)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.Launcher.main(Launcher.java:78)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23)
+	at cpw.mods.bootstraplauncher@1.1.2/cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:141)
+[18:14:36] [Render thread] [WARN] java.io.FileNotFoundException: behemothmoon:textures/gui/guide/cle_sol.png
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.server.packs.resources.ResourceProvider.m_215590_(ResourceProvider.java:21)
+	at java.base/java.util.Optional.orElseThrow(Optional.java:403)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.server.packs.resources.ResourceProvider.m_215593_(ResourceProvider.java:21)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.renderer.texture.SimpleTexture$TextureImage.m_118155_(SimpleTexture.java:83)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.renderer.texture.SimpleTexture.m_6335_(SimpleTexture.java:58)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.renderer.texture.SimpleTexture.m_6704_(SimpleTexture.java:29)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.renderer.texture.TextureManager.m_118515_(TextureManager.java:96)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.renderer.texture.TextureManager.m_118495_(TextureManager.java:66)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.renderer.texture.TextureManager.m_118506_(TextureManager.java:119)
+	at TRANSFORMER/minecraft@1.20.1/com.mojang.blaze3d.systems.RenderSystem._setShaderTexture(RenderSystem.java:1232)
+	at TRANSFORMER/minecraft@1.20.1/com.mojang.blaze3d.systems.RenderSystem.setShaderTexture(RenderSystem.java:1225)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.gui.GuiGraphics.m_280444_(GuiGraphics.java:354)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.gui.GuiGraphics.m_280312_(GuiGraphics.java:350)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.gui.GuiGraphics.m_280411_(GuiGraphics.java:342)
+	at TRANSFORMER/behemothmoon@2.45.0/dev.behemothmoon.compat.PasAPas$Onglet.draw(PasAPas.java:297)
+	at TRANSFORMER/behemothmoon@2.45.0/dev.behemothmoon.compat.PasAPas$Onglet.draw(PasAPas.java:236)
+	at TRANSFORMER/jei@15.56.0.205/mezz.jei.library.gui.recipes.RecipeLayout.drawRecipe(RecipeLayout.java:212)
+	at TRANSFORMER/jei@15.56.0.205/mezz.jei.gui.recipes.RecipeLayoutWithButtons.draw(RecipeLayoutWithButtons.java:61)
+	at TRANSFORMER/jei@15.56.0.205/mezz.jei.gui.recipes.RecipeGuiLayouts.lambda$draw$3(RecipeGuiLayouts.java:154)
+	at TRANSFORMER/jei@15.56.0.205/mezz.jei.gui.recipes.RecipeGuiLayouts.safeCallOnRecipeLayouts(RecipeGuiLayouts.java:176)
+	at TRANSFORMER/jei@15.56.0.205/mezz.jei.gui.recipes.RecipeGuiLayouts.draw(RecipeGuiLayouts.java:154)
+	at TRANSFORMER/jei@15.56.0.205/mezz.jei.gui.recipes.RecipesGui.m_88315_(RecipesGui.java:293)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.gui.screens.Screen.m_280264_(Screen.java:109)
+	at TRANSFORMER/forge@47.4.0/net.minecraftforge.client.ForgeHooksClient.drawScreenInternal(ForgeHooksClient.java:428)
+	at TRANSFORMER/forge@47.4.0/net.minecraftforge.client.ForgeHooksClient.drawScreen(ForgeHooksClient.java:421)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.renderer.GameRenderer.m_109093_(GameRenderer.java:965)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.Minecraft.m_91383_(Minecraft.java:1146)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.Minecraft.m_91374_(Minecraft.java:718)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.main.Main.main(Main.java:218)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at MC-BOOTSTRAP/fmlloader@1.20.1-47.4.0/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:111)
+	at MC-BOOTSTRAP/fmlloader@1.20.1-47.4.0/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:99)
+	at MC-BOOTSTRAP/fmlloader@1.20.1-47.4.0/net.minecraftforge.fml.loading.targets.CommonClientLaunchHandler.lambda$makeService$0(CommonClientLaunchHandler.java:25)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.Launcher.run(Launcher.java:108)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.Launcher.main(Launcher.java:78)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23)
+	at cpw.mods.bootstraplauncher@1.1.2/cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:141)
+[18:14:37] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q249_jei_r_foyer_de_vesh.png  sky=0.636 ms/frame over 34 frames  fps=12  land=scarlet_wastes  dome=color
+[18:14:38] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q249_jei_u_foyer_de_vesh.png  sky=0.526 ms/frame over 30 frames  fps=14  land=scarlet_wastes  dome=color
+[18:14:39] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q249_jei_r_cle_des_mondes.png  sky=0.529 ms/frame over 34 frames  fps=17  land=scarlet_wastes  dome=color
+[18:14:40] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q249_jei_u_cle_des_mondes.png  sky=0.473 ms/frame over 42 frames  fps=21  land=scarlet_wastes  dome=color
+[18:14:42] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q249_graines.png  sky=0.462 ms/frame over 86 frames  fps=23  land=scarlet_wastes  dome=color
+[18:14:43] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q249_graine_heliorite.png  sky=0.613 ms/frame over 50 frames  fps=23  land=scarlet_wastes  dome=color
+[18:14:44] [Render thread] [INFO] [SkyShots] q235 done
+[18:14:49] [Render thread] [INFO] [SkyShots] done
+[18:14:49] [Render thread] [INFO] Stopping JEI
+[18:14:49] [Render thread] [INFO] Sending Runtime Unavailable...
+[18:14:49] [Render thread] [INFO] Stopping JEI GUI
+[18:14:49] [Render thread] [INFO] Sending Runtime Unavailable took 1.278 milliseconds
+[18:14:49] [Render thread] [INFO] Stopping!
+[18:14:49] [Server thread] [INFO] SkyTester lost connection: Disconnected
+[18:14:49] [Server thread] [INFO] SkyTester left the game
+[18:14:49] [Server thread] [INFO] Stopping singleplayer server as player logged out
+[18:14:49] [Server thread] [INFO] Stopping server
+[18:14:49] [Server thread] [INFO] Saving players
+[18:14:49] [Server thread] [INFO] Saving worlds
+[18:14:50] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:overworld
+[18:14:50] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:the_end
+[18:14:50] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:the_nether
+[18:14:50] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/behemothmoon:behemoon
+[18:14:50] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/behemothmoon:memoire
+[18:14:50] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/ae2:spatial_storage
+[18:14:50] [Server thread] [INFO] ThreadedAnvilChunkStorage (skyshots_plain): All chunks are saved
+[18:14:50] [Server thread] [INFO] ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[18:14:50] [Server thread] [INFO] ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[18:14:50] [Server thread] [INFO] ThreadedAnvilChunkStorage (behemoon): All chunks are saved
+[18:14:50] [Server thread] [INFO] ThreadedAnvilChunkStorage (memoire): All chunks are saved
+[18:14:50] [Server thread] [INFO] ThreadedAnvilChunkStorage (spatial_storage): All chunks are saved
+[18:14:50] [Server thread] [INFO] ThreadedAnvilChunkStorage: All dimensions are saved
+[18:14:51] [Server thread] [INFO] Data keys [epicfight:combo_counter, epicfight:basic_attack_active] for epicfight:basic_attack
+[18:14:51] [Server thread] [INFO] Data keys [epicfight:penalty, epicfight:penalty_restore_counter] for epicfight:guard
+[18:14:51] [Server thread] [INFO] Data keys [epicfight:last_active, epicfight:penalty, epicfight:parry_motion_counter, epicfight:penalty_restore_counter] for epicfight:parrying
+[18:14:51] [Server thread] [INFO] Data keys [epicfight:penalty, epicfight:penalty_restore_counter] for epicfight:impact_guard
+[18:14:51] [Server thread] [INFO] Data keys [epicfight:tick_record, epicfight:stacks, epicfight:resisting_damage_type] for epicfight:adaptive_skin
+[18:14:51] [Server thread] [INFO] Data keys [epicfight:tick_record] for epicfight:adrenaline_fiend
+[18:14:51] [Server thread] [INFO] Data keys [epicfight:entity_id, epicfight:stacks] for epicfight:bonebreaker
+[18:14:51] [Server thread] [INFO] Data keys [epicfight:tick_record, epicfight:entity_id] for epicfight:vengeance
+[18:14:51] [Server thread] [INFO] Data keys [epicfight:fall_distance, epicfight:slam_protect_next_fall] for epicfight:meteor_slam
+[18:14:51] [Server thread] [INFO] Data keys [epicfight:stacks] for epicfight:revelation
+[18:14:51] [Server thread] [INFO] Data keys [epicfight:slam_protect_next_fall] for epicfight:demolition_leap
+[18:14:51] [Server thread] [INFO] Data keys [epicfight:jump_key_pressed_last_tick, epicfight:jump_count, epicfight:slam_protect_next_fall] for epicfight:phantom_ascent
+[18:14:51] [Server thread] [INFO] Data keys [epicfight:last_hit_count] for epicfight:grasping_spire
+[18:14:51] [Server thread] [INFO] Data keys [epicfight:sheath] for epicfight:battojutsu_passive
+[18:14:51] [Server thread] [INFO] Data keys [epicfight:sheath] for epicfight:battojutsu
+[18:14:51] [Server thread] [INFO] Data keys [epicfight:combo_counter] for epicfight:blade_rush
+[18:14:51] [Server thread] [INFO] Data keys [epicfight:thrown_trident_entity_id] for epicfight:everlasting_allegiance
