@@ -122,6 +122,7 @@ final class Essais250 {
     }
 
     static void lancer(MinecraftServer server, int x, int y, int z, String part) {
+        o = new BlockPos(x, y, z);
         SkyShots.say239(server, q -> {
             p = q;
             w = q.serverLevel();
@@ -526,7 +527,7 @@ final class Essais250 {
                 List<String> l = m.monstres().keySet().stream().map(t -> ForgeRegistries.ENTITY_TYPES.getKey(t).toString()).toList();
                 String ns = m.id().getNamespace();
                 boolean bon = l.stream().allMatch(s -> ns.equals("minecraft") ? s.startsWith("minecraft:") : s.startsWith(ns + ":") || !s.startsWith("minecraft:"));
-                ok(bon && !l.isEmpty() && l.stream().noneMatch(s -> s.startsWith("born_in_chaos")), "world " + m.id() + " \"" + Failles.nom(m.id()).getString() + "\": " + l + " ; chests " + m.coffres().size());
+                ok(bon && !l.isEmpty() && l.stream().noneMatch(s -> s.startsWith("born_in_chaos") || ns.equals("minecraft") && !s.startsWith("minecraft:")), "world " + m.id() + " \"" + Failles.nom(m.id()).getString() + "\": " + l + " ; chests " + m.coffres().size());
             }
         }, 4);
     }
