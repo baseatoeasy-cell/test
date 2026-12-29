@@ -1,0 +1,24 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "irons_spellbooks"
+  }
+ ],
+ "type": "behemothmoon:parchemin",
+ "boss": "ysmera",
+ "ingredients": [
+  {
+   "item": "behemothmoon:ysmera_sun"
+  },
+  {
+   "item": "behemothmoon:heliorite"
+  },
+  {
+   "item": "irons_spellbooks:legendary_ink"
+  },
+  {
+   "item": "minecraft:paper"
+  }
+ ]
+}

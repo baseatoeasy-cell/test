@@ -78,6 +78,13 @@ public final class AnvilWork {
 
     // ---------------------------------------------------------------- the reckoning
 
+    /** v2.46.0 - the Heliorite anvil is reckoning now, at its forge: only there do the alloy and the grafts take (they ask it). */
+    private static final ThreadLocal<Boolean> HELIORITE = ThreadLocal.withInitial(() -> false);
+
+    public static boolean heliorite() {
+        return HELIORITE.get();
+    }
+
     /** The vanilla anvil's result for these two items and this name, with no numeric cap: (result, raw cost, units). */
     private static Result vanilla(Player p, ItemStack left, ItemStack right, String name) {
         boolean creative = p.getAbilities().instabuild;
@@ -129,7 +136,7 @@ public final class AnvilWork {
             }
             case TEMPER -> {
                 if (!(right.getItem() instanceof Tempering.Plate plate)) {
-                    return Result.fail("plaque");
+                    return Result.fail(dev.behemothmoon.fusion.Fusions.aLaForge(right) ? kind == RegionAnvil.Kind.HELIORITE ? "forge" : "heliorite" : "plaque");
                 }
                 if (plate.rank > kind.temperMax) {
                     return Result.fail("max");
@@ -161,13 +168,23 @@ public final class AnvilWork {
                 if (mode == Mode.REPAIR && !(left.isDamaged() && left.getItem().isValidRepairItem(left, right))) {
                     return Result.fail(left.isDamaged() ? "materiau" : "intacte");
                 }
-                Result v = vanilla(p, left, right, current);
+                boolean fixe = dev.behemothmoon.fusion.Fusions.aLaForge(right); // v2.46.0 (Alexandre, 29/12: "obligatoirement" there, at their full price)
+                if (fixe && kind != RegionAnvil.Kind.HELIORITE) {
+                    return Result.fail("heliorite");
+                }
+                Result v;
+                HELIORITE.set(mode == Mode.FORGE && kind == RegionAnvil.Kind.HELIORITE);
+                try {
+                    v = vanilla(p, left, right, current);
+                } finally {
+                    HELIORITE.set(false);
+                }
                 if (v.out.isEmpty() || v.raw <= 0) {
                     return Result.fail("incompatible");
                 }
                 ItemStack out = v.out;
                 int raw = v.raw + keep(left, right, out, mode == Mode.FORGE && kind == RegionAnvil.Kind.HELIORITE);
-                int cost = switch (kind) {
+                int cost = fixe ? raw : switch (kind) {
                     case SELENITE -> (raw + 1) / 2;
                     case HELIORITE -> (raw + 3) / 4;
                     default -> raw;

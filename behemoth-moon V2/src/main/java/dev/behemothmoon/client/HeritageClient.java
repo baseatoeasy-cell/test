@@ -128,7 +128,7 @@ public final class HeritageClient {
                     ECLATS.add(new Eclat(k, m.who(), m.since(), null, 0));
                 }
                 for (Vec3 v : m.at()) {
-                    ECLATS.add(new Eclat(k, m.who(), m.since(), v, (k == Pouvoirs.CHOC || k == Pouvoirs.ECLIPSE) && !m.ids().isEmpty() ? m.ids().get(0) / 10.0F : 0));
+                    ECLATS.add(new Eclat(k, m.who(), m.since(), v, (k == Pouvoirs.CHOC || k == Pouvoirs.ECLIPSE || k == Pouvoirs.LUNE) && !m.ids().isEmpty() ? m.ids().get(0) / 10.0F : 0));
                 }
             }
         }
@@ -814,6 +814,26 @@ public final class HeritageClient {
                     for (int i = 0; i < 26; i++) {
                         double a = i * 2.4 + t * 0.2, d = 0.35 + 0.05 * i;
                         g.langue(x.at.add(Math.cos(a) * d, 0.1 * (i % 5), Math.sin(a) * d), Y, 0.9, (3.4 - 0.08 * i) * k, Flammes.NOIR, i * 1.3, k);
+                    }
+                }
+            }
+            case Pouvoirs.LUNE -> { // v2.46.0: Thalven's moon rises over a place, hangs there, and comes down on it
+                double monte = doux(0, 9, t), tombe = doux(11, 16, t), k = monte * (1 - doux(15, 18, t)), r = Math.max(1.4, x.size * 0.55);
+                Vec3 f = who == null ? X : x.at.subtract(who.getPosition(partial));
+                f = new Vec3(f.x, 0, f.z);
+                f = f.lengthSqr() < 1.0E-3 ? X : f.normalize();
+                Vec3 s = new Vec3(-f.z, 0, f.x);
+                croissantDeLune(g, x.at.add(0, r + 0.4 + 3.2 * monte * (1 - tombe), 0), s, Y, r * (0.6 + 0.4 * monte), k, x.since + t);
+                double cercle = doux(0, 6, t) * (1 - doux(16, 20, t));
+                g.anneau(x.at.add(0, 0.06, 0), X, Z, x.size, 0.07, LILAS, 0.8 * cercle);
+                g.anneau(x.at.add(0, 0.05, 0), X, Z, x.size * 0.82, 0.5, VIOLET, 0.25 * cercle);
+                if (t > 15) {
+                    double u = 1 - doux(17, 28, t);
+                    g.anneau(x.at.add(0, 0.08, 0), X, Z, x.size * 1.15 * doux(15, 22, t), 0.45 * u, VIOLET, 0.9 * u);
+                    for (int i = 0; i < 16; i++) {
+                        double a = i * Math.PI / 8;
+                        Vec3 d = new Vec3(Math.cos(a), 0, Math.sin(a));
+                        g.bande(x.at.add(d.scale(x.size * 0.25)).add(0, 0.1, 0), x.at.add(d.scale(x.size * doux(15, 21, t))).add(0, 0.1 + 1.6 * u * (i % 3) / 3.0, 0), 0.10 * u, 0.01, i % 3 == 0 ? OR : LILAS, 0.95 * u);
                     }
                 }
             }

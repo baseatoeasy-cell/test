@@ -4,7 +4,6 @@ import dev.behemothmoon.BehemothMoon;
 import dev.behemothmoon.fusion.Faille;
 import dev.behemothmoon.fusion.Failles;
 import dev.behemothmoon.fusion.Foyer;
-import dev.behemothmoon.fusion.Greffes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -16,9 +15,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.inventory.AnvilMenu;
 import net.minecraft.world.inventory.ClickType;
-import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.block.Blocks;
@@ -284,7 +281,7 @@ final class Essais249 {
 
     // ------------------------------------------------------------------ the grafts, the prism's words
 
-    private static void souris(net.minecraft.client.Minecraft mc, double gx, double gy) {
+    static void souris(net.minecraft.client.Minecraft mc, double gx, double gy) {
         double k = mc.getWindow().getGuiScale();
         double sx = gx * k * mc.getWindow().getScreenWidth() / mc.getWindow().getWidth(), sy = gy * k * mc.getWindow().getScreenHeight() / mc.getWindow().getHeight();
         ObfuscationReflectionHelper.setPrivateValue(net.minecraft.client.MouseHandler.class, mc.mouseHandler, sx, "f_91507_");
@@ -293,32 +290,6 @@ final class Essais249 {
 
     private static void greffons(MinecraftServer server) {
         SkyShots.say239(server, q -> {
-            p.getInventory().clearContent();
-            p.getInventory().setItem(20, Essais.it("greffon_korvath"));
-            p.setExperienceLevels(300);
-            for (int i = 1; i <= 6; i++) {
-                ItemStack g = ItemStack.EMPTY;
-                int ou = -1;
-                for (int k = 0; k < p.getInventory().getContainerSize(); k++) {
-                    if (p.getInventory().getItem(k).is(Essais.it("greffon_korvath").getItem())) {
-                        g = p.getInventory().getItem(k);
-                        ou = k;
-                    }
-                }
-                if (g.isEmpty()) {
-                    ok(i == 6, "no graft left for weapon " + i);
-                    break;
-                }
-                p.getInventory().setItem(ou, ItemStack.EMPTY);
-                AnvilMenu m = new AnvilMenu(1, p.getInventory(), ContainerLevelAccess.create(w, p.blockPosition()));
-                m.getSlot(0).set(Essais.it(i % 2 == 0 ? "minecraft:netherite_axe" : "minecraft:diamond_sword"));
-                m.getSlot(1).set(g);
-                ItemStack r = m.getSlot(2).getItem().copy();
-                m.clicked(2, 0, i % 2 == 0 ? ClickType.PICKUP : ClickType.QUICK_MOVE, p);
-                m.setCarried(ItemStack.EMPTY);
-                log("weapon " + i + ": " + r + " graft " + Greffes.de(r) + ", levels " + p.experienceLevel + ", still in the anvil " + m.getSlot(1).getItem() + ", tag of the graft used " + g.getTag());
-                m.removed(p);
-            }
             ItemStack use = Essais.it("greffon_ysmera");
             use.getOrCreateTag().putInt("Reste", 2);
             p.getInventory().clearContent();
@@ -561,7 +532,7 @@ final class Essais249 {
             dev.behemothmoon.compat.BehemoonJei.montrerPas(false);
             return 14;
         });
-        for (int i = 0; i < 12; i++) {
+        for (int i = 0; i < 15; i++) {
             photo("jei_" + i);
             SkyShots.STEPS.add(mc -> {
                 String s = dev.behemothmoon.compat.BehemoonJei.montrerPas(true);
@@ -571,7 +542,7 @@ final class Essais249 {
                 return 8;
             });
         }
-        for (String n : new String[]{"foyer_de_vesh", "cle_des_mondes"}) {
+        for (String n : new String[]{"foyer_de_vesh", "cle_des_mondes", "blason_des_cinq"}) {
             SkyShots.STEPS.add(mc -> {
                 dev.behemothmoon.compat.BehemoonJei.showRecipes(Essais.it(n));
                 return 12;

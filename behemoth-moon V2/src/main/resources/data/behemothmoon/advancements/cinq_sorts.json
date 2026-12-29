@@ -1,0 +1,41 @@
+{
+ "__comment": "tools/v245/succes.py",
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "irons_spellbooks"
+  }
+ ],
+ "parent": "behemothmoon:sort_de_boss",
+ "display": {
+  "icon": {
+   "item": "irons_spellbooks:legendary_ink"
+  },
+  "title": {
+   "translate": "advancements.behemothmoon.cinq_sorts.title"
+  },
+  "description": {
+   "translate": "advancements.behemothmoon.cinq_sorts.description"
+  },
+  "frame": "challenge",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "a": {
+   "trigger": "behemothmoon:event",
+   "conditions": {
+    "event": "cinq_sorts"
+   }
+  }
+ },
+ "requirements": [
+  [
+   "a"
+  ]
+ ],
+ "rewards": {
+  "experience": 500
+ }
+}

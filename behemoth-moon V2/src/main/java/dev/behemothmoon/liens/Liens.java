@@ -175,9 +175,10 @@ public final class Liens {
             new Page("reseau", "aeinfinitybooster", "selenite_gem lunar_silver_ingot aeinfinitybooster:dimension_card"),
             new Page("chaos", "draconicevolution", "khar_zuul_meteor draconicevolution:chaos_shard"),
             new Page("alliage", "create mekanism ae2 ars_nouveau mysticalagradditions draconicevolution", ARTS), new Page("alliage2", "create mekanism ae2 ars_nouveau mysticalagradditions draconicevolution", ARTS),
-            new Page("transcendance", "", "alliage_des_arts thalven_chestplate korvath_chestplate ysmera_chestplate legion_chestplate khar_zuul_chestplate"),
+            new Page("transcendance", "", "enclume_heliorite alliage_des_arts thalven_chestplate korvath_chestplate ysmera_chestplate legion_chestplate khar_zuul_chestplate"),
             new Page("greffes", "", GREFFONS), new Page("greffes2", "", GREFFONS),
-            new Page("prisme", "", "prisme_des_mondes"),
+            new Page("prisme", "", "prisme_des_mondes"), new Page("blason", "", "blason_des_cinq"), // v2.46.0
+            new Page("sorts", "irons_spellbooks", "thalven_geode korvath_ingot ysmera_sun legion_scale khar_zuul_meteor"),
             new Page("foyer", "", "foyer_de_vesh"), new Page("failles", "", "eclat_de_faille cle_des_mondes"), // v2.45.0
             new Page("souvenirs", "", "eclat_de_memoire statue_de_khar_zuul"), new Page("souvenirs2", "", "eclat_de_memoire statue_de_khar_zuul"),
             new Page("gemmes", "apotheosis", "ecaille_de_vesh lunar_silver_ore selenite_ore @val @croissant @legion @vesh"));

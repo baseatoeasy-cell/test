@@ -1,0 +1,41 @@
+{
+ "__comment": "tools/v245/succes.py",
+ "parent": "behemothmoon:alliage_des_arts",
+ "display": {
+  "icon": {
+   "item": "behemothmoon:blason_des_cinq"
+  },
+  "title": {
+   "translate": "advancements.behemothmoon.blason_des_cinq.title"
+  },
+  "description": {
+   "translate": "advancements.behemothmoon.blason_des_cinq.description"
+  },
+  "frame": "challenge",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "blason_des_cinq": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:blason_des_cinq"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "blason_des_cinq"
+  ]
+ ],
+ "rewards": {
+  "experience": 500
+ }
+}

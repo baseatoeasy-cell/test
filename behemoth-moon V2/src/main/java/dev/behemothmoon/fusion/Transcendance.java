@@ -22,7 +22,7 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
 /**
- * v2.44.0 - the alloy of the five arts, at an anvil, on a piece of a boss's suit: a quarter more armour and toughness; its temper, its
+ * v2.44.0 - the alloy of the five arts, at the Heliorite anvil, on a piece of a boss's suit: a quarter more armour and toughness; its temper, its
  * enchantments and its embers stay. The four pieces of one suit, all transcended: what the suit gives and what its powers do are worth
  * a quarter more, they come back sooner, and the five arts turn about their wearer.
  */
@@ -31,6 +31,8 @@ public final class Transcendance {
 
     private static final String CLE = "Transcende";
     public static final double PLUS = 1.25;
+    /** v2.46.0 (Alexandre, 29/12): a hundred and fifty levels a piece, at the Heliorite anvil and nowhere else. */
+    public static final int PRIX = 150;
 
     private Transcendance() {
     }
@@ -67,10 +69,10 @@ public final class Transcendance {
 
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void enclume(AnvilUpdateEvent e) {
-        if (e.getRight().is(Fusions.objet("alliage_des_arts")) && e.getLeft().getItem() instanceof Piece && !est(e.getLeft())) {
+        if (dev.behemothmoon.camp.AnvilWork.heliorite() && e.getRight().is(Fusions.objet("alliage_des_arts")) && e.getLeft().getItem() instanceof Piece && !est(e.getLeft())) {
             e.setOutput(avec(e.getLeft()));
             e.setMaterialCost(1);
-            e.setCost(35);
+            e.setCost(PRIX);
         }
     }
 

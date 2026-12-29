@@ -65,6 +65,9 @@ public final class Greffes {
     /** Powers let loose, by boss (the tests read it). */
     public static final int[] PARTIS = new int[Tenue.values().length];
 
+    /** v2.46.0 (Alexandre, 29/12: "un peu plus chers"): the Heliorite anvil only, sixty levels a weapon. */
+    public static final int PRIX = 60;
+
     private Greffes() {
     }
 
@@ -110,10 +113,10 @@ public final class Greffes {
 
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void enclume(AnvilUpdateEvent e) {
-        if (e.getRight().getItem() instanceof Fusions.Greffon g && recoit(e.getLeft()) && de(e.getLeft()) != g.tenue) {
+        if (dev.behemothmoon.camp.AnvilWork.heliorite() && e.getRight().getItem() instanceof Fusions.Greffon g && recoit(e.getLeft()) && de(e.getLeft()) != g.tenue) {
             e.setOutput(avec(e.getLeft(), g.tenue));
             e.setMaterialCost(1);
-            e.setCost(30);
+            e.setCost(PRIX);
         }
     }
 
@@ -172,6 +175,11 @@ public final class Greffes {
             SUITES.add(new Suite(now + 12, p, () -> Pouvoirs.foudre(p, v, k)));
         }
         PARTIS[t.ordinal()]++;
+    }
+
+    /** Something of his that comes a little later, if he is still there. */
+    public static void plusTard(ServerPlayer p, int ticks, Runnable quoi) {
+        SUITES.add(new Suite(p.level().getGameTime() + ticks, p, quoi));
     }
 
     @SubscribeEvent

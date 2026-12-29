@@ -1,0 +1,38 @@
+{
+ "__comment": "tools/v245/succes.py",
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "irons_spellbooks"
+  }
+ ],
+ "parent": "behemothmoon:sort_de_boss",
+ "display": {
+  "icon": {
+   "item": "behemothmoon:legion_scale"
+  },
+  "title": {
+   "translate": "advancements.behemothmoon.sort_legion.title"
+  },
+  "description": {
+   "translate": "advancements.behemothmoon.sort_legion.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "a": {
+   "trigger": "minecraft:recipe_crafted",
+   "conditions": {
+    "recipe_id": "behemothmoon:sorts/legion_crescents"
+   }
+  }
+ },
+ "requirements": [
+  [
+   "a"
+  ]
+ ]
+}

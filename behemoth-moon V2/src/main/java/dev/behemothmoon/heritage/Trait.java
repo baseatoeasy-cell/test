@@ -42,6 +42,8 @@ public final class Trait extends Projectile {
 
     private final Set<Integer> touches = new HashSet<>();
     private float coup;
+    /** v2.46.0 - thrown by a spell: the spell does the harm itself. */
+    java.util.function.Consumer<LivingEntity> parSort;
     private boolean feu;
     private Vec3 depart = Vec3.ZERO;
     private Entity proie;
@@ -70,11 +72,12 @@ public final class Trait extends Projectile {
         return t;
     }
 
-    static void croissant(ServerPlayer p, Set<Integer> already, float damage) {
+    static Trait croissant(ServerPlayer p, Set<Integer> already, float damage) {
         Trait t = neuf(p, CROISSANT, p.getEyePosition().add(p.getLookAngle().scale(1.0)), p.getLookAngle(), 1.0);
         t.touches.addAll(already);
         t.coup = damage;
         p.level().addFreshEntity(t);
+        return t;
     }
 
     /** v2.38.0 - the bow's great arrow: the three are in it. */
@@ -223,6 +226,10 @@ public final class Trait extends Projectile {
         boolean hit = false;
         for (LivingEntity x : level().getEntitiesOfClass(LivingEntity.class, new AABB(a, wall.getType() == HitResult.Type.MISS ? b : wall.getLocation()).inflate(0.8, 1.5, 0.8), x -> !touches.contains(x.getId()) && Pouvoirs.victime(p, x))) {
             touches.add(x.getId());
+            if (parSort != null) {
+                parSort.accept(x);
+                continue;
+            }
             if (Pouvoirs.frapper(p, x, damageSources().thrown(this, p), coup, 0.35)) {
                 hit = true;
                 Pouvoirs.bruler(x, 4);

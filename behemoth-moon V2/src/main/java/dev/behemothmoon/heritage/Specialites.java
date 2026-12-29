@@ -88,6 +88,8 @@ public final class Specialites {
             return;
         }
         Tenue now = tenue(p), was = PORTEE.get(p.getUUID());
+        float avant = p.getMaxHealth(), vie = p.getHealth();
+        boolean neuve = false;
         boolean haut = now != null && dev.behemothmoon.fusion.Transcendance.complete(p);
         if (now != was || haut != HAUTE.contains(p.getUUID())) {
             if (haut) {
@@ -105,6 +107,7 @@ public final class Specialites {
                 RAGE.remove(p.getUUID());
             }
             PORTEE.put(p.getUUID(), now);
+            neuve = now != null;
         }
         if (now != null) {
             for (Don d : dons(now)) { // (again after a death: the body is a new one)
@@ -114,8 +117,16 @@ public final class Specialites {
                 }
             }
         }
+        // v2.46.0 (Alexandre, 29/12: "+10 hearts, and I do not see them"): one is hurt as much with it as without it, in proportion. Before,
+        // the hearts it gives came empty - again at each return to the world - and had to be healed one by one.
+        if (p.getMaxHealth() != avant && avant > 0 && p.isAlive()) {
+            p.setHealth(Math.min(p.getMaxHealth(), vie * p.getMaxHealth() / avant));
+        }
         if (p.getHealth() > p.getMaxHealth()) {
             p.setHealth(p.getMaxHealth());
+        }
+        if (neuve) {
+            p.displayClientMessage(net.minecraft.network.chat.Component.translatable("behemothmoon.heritage.tenue.mise", net.minecraft.network.chat.Component.translatable("behemothmoon.heritage.tenue." + now.id + (haut ? ".haut" : ".a"))).withStyle(now.couleur), true);
         }
     }
 

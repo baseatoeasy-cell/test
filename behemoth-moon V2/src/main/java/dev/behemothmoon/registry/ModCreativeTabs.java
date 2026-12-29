@@ -46,8 +46,6 @@ public final class ModCreativeTabs {
                 output.accept(dev.behemothmoon.thalven.Astrolabe.OBJET.get());
                 output.accept(dev.behemothmoon.boussole.Boussole.OBJET.get());
                 dev.behemothmoon.vesh.VeshRegistre.OBJETS.getEntries().forEach(item -> output.accept(item.get())); // the moon of Vesh
-                dev.behemothmoon.fusion.Fusions.ITEMS.getEntries().forEach(item -> output.accept(item.get())); // v2.44.0
-                dev.behemothmoon.liens.Liens.ITEMS.getEntries().forEach(item -> output.accept(item.get())); // v2.43.0: what the other mods' machines need
                 MoonSets.TAB.forEach(item -> output.accept(item.get())); // v2.12.0: stones, ores, woods, tools, armours
                 for (RegistryObject<Enchantment> enchantment : ModEnchantments.all()) {
                     for (int level = 1; level <= enchantment.get().getMaxLevel(); level++) {
@@ -76,6 +74,14 @@ public final class ModCreativeTabs {
                 output.accept(ModItems.STATUE_FENWILLOW.get());
                 dev.behemothmoon.val.Meubles.objets().forEach(output::accept);
             })
+            .build());
+
+    /** v2.46.0 - what links Behemoon to the other mods, apart (Alexandre, 29/12). */
+    public static final RegistryObject<CreativeModeTab> LIENS = TABS.register("autres_mods", () -> CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup.behemothmoon.autres_mods"))
+            .icon(() -> new ItemStack(dev.behemothmoon.fusion.Fusions.objet("alliage_des_arts")))
+            .withTabsBefore(MAIN.getKey(), ARCHITECTURE.getKey())
+            .displayItems((parameters, output) -> dev.behemothmoon.liens.Vitrine.objets().forEach(output::accept))
             .build());
 
     private ModCreativeTabs() {

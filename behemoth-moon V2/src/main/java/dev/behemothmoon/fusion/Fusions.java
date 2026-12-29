@@ -140,6 +140,7 @@ public final class Fusions {
         for (Tenue t : Tenue.values()) {
             ITEMS.register("greffon_" + t.id, () -> new Greffon(t));
         }
+        ITEMS.register("blason_des_cinq", Blason.Objet::new); // v2.46.0
         ITEMS.register("prisme_des_mondes", Prisme.Objet::new);
         ITEMS.register("eclat_de_memoire", Souvenirs.Eclat::new);
         ITEMS.register("foyer_de_vesh", () -> new Foyer.Piece(FOYER.get()));
@@ -154,6 +155,11 @@ public final class Fusions {
 
     private static void simple(String id) {
         ITEMS.register(id, () -> new Item(new Item.Properties().fireResistant().rarity(Rarity.UNCOMMON)));
+    }
+
+    /** What only the forge of the Heliorite anvil can set, at a price that nothing lowers. */
+    public static boolean aLaForge(ItemStack s) {
+        return s.getItem() instanceof Greffon || s.is(objet("alliage_des_arts"));
     }
 
     public static Item objet(String id) {

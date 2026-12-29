@@ -96,6 +96,9 @@ public final class BehemothMoon {
         dev.behemothmoon.val.Meubles.register(modBus); // the elders' furniture, the two trophies
         dev.behemothmoon.aelthir.MiroirAelthir.register(modBus);
         dev.behemothmoon.fusion.Fusions.register(modBus); // v2.44.0: what melts the pack's mods together
+        if (net.minecraftforge.fml.ModList.get().isLoaded("irons_spellbooks")) {
+            dev.behemothmoon.sorts.Parchemins.register(modBus); // v2.46.0: the bosses' spells
+        }
         dev.behemothmoon.liens.Liens.register(modBus); // v2.43.0: the links with the pack's other mods
         ModEntities.ENTITIES.register(modBus);
         ModEnchantments.ENCHANTMENTS.register(modBus);

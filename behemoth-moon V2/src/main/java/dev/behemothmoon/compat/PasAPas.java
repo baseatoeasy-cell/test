@@ -98,6 +98,11 @@ public final class PasAPas {
         return b == null ? new Ligne(null, List.of(new Place(8, 12, a, false), new Place(42, 12, c, true)), " >") : new Ligne(null, List.of(new Place(2, 12, a, false), new Place(23, 12, b, false), new Place(48, 12, c, true)), "+>");
     }
 
+    /** v2.46.0 - the same at the Heliorite anvil, that stands under it. */
+    private static Ligne enclume(List<ItemStack> a, List<ItemStack> b, List<ItemStack> c) {
+        return new Ligne(null, List.of(new Place(2, 3, a, false), new Place(23, 3, b, false), new Place(48, 3, c, true), new Place(23, 21, un(it("enclume_heliorite")), false)), "e+>");
+    }
+
     /** Things in rows of three. */
     private static Ligne rang(List<List<ItemStack>> l) {
         List<Place> p = new ArrayList<>();
@@ -165,7 +170,7 @@ public final class PasAPas {
         // the shard of memory
         page(l, "souvenir", "", "eclat_de_memoire statue_de_khar_zuul", donne(un(it("eclat_de_memoire")), un(new ItemStack(Items.WITHER_SPAWN_EGG)), un(pleine)), photo("souvenir_choix"), photo("souvenir_arene"));
         // the grafts
-        page(l, "greffe", "", greffons, donne(List.of(epee), tousGreffons, greffees), rang(new ItemStack(Items.NETHERITE_SWORD), new ItemStack(Items.NETHERITE_AXE), new ItemStack(Items.BOW), new ItemStack(Items.CROSSBOW), new ItemStack(Items.TRIDENT)), photo("greffe_korvath"));
+        page(l, "greffe", "", greffons + " enclume_heliorite", enclume(List.of(epee), tousGreffons, greffees), rang(new ItemStack(Items.NETHERITE_SWORD), new ItemStack(Items.NETHERITE_AXE), new ItemStack(Items.BOW), new ItemStack(Items.CROSSBOW), new ItemStack(Items.TRIDENT)), photo("greffe_korvath"));
         page(l, "greffe_pouvoirs", "", greffons, photo("greffe_thalven"), photo("greffe_korvath"), photo("greffe_ysmera"));
         page(l, "greffe_pouvoirs2", "", greffons, photo("greffe_legion"), photo("greffe_khar_zuul"), rang(it("thalven_claw"), it("korvath_hammer"), it("legion_sword")));
         // the alloy of the five arts
@@ -183,11 +188,27 @@ public final class PasAPas {
                 pieces += " " + t.id + "_" + p;
             }
         }
-        page(l, "transcendance", "", pieces, donne(avant, un(it("alliage_des_arts")), apres), rang(Transcendance.avec(it("khar_zuul_helmet")), Transcendance.avec(it("khar_zuul_chestplate")), Transcendance.avec(it("khar_zuul_leggings")), Transcendance.avec(it("khar_zuul_boots"))), photo("transcendance"));
+        page(l, "transcendance", "", pieces + " enclume_heliorite", enclume(avant, un(it("alliage_des_arts")), apres), rang(Transcendance.avec(it("khar_zuul_helmet")), Transcendance.avec(it("khar_zuul_chestplate")), Transcendance.avec(it("khar_zuul_leggings")), Transcendance.avec(it("khar_zuul_boots"))), photo("transcendance"));
         // the prism
-        page(l, "prisme", "", "prisme_des_mondes", rang(it("prisme_des_mondes")), rang(it("heliorite_helmet"), it("thalven_chestplate"), it("legion_sword"), it("sanguinite_leggings"), it("selenite_boots"), new ItemStack(Items.SHIELD)), rang(new ItemStack(Items.ENCHANTED_BOOK), new ItemStack(Items.REDSTONE), new ItemStack(Items.IRON_SWORD)));
-        page(l, "prisme2", "", "prisme_des_mondes", famille(Items.ENCHANTED_BOOK, "ars_nouveau:novice_spell_book irons_spellbooks:gold_spell_book occultism:infused_pickaxe goety:dark_wand botania:terra_sword"), famille(Items.REDSTONE, "mekanism:mekasuit_bodyarmor create:goggles ae2:wireless_terminal powah:player_transmitter"),
-                famille(Items.IRON_SWORD, "twilightforest:fiery_sword cataclysm:void_forge aether:gravitite_sword thalven_claw"));
+        page(l, "prisme", "", "prisme_des_mondes", rang(it("prisme_des_mondes")), rang(it("heliorite_helmet"), it("thalven_chestplate"), it("legion_sword"), it("sanguinite_leggings"), it("selenite_boots"), it("ysmera_bracelet")),
+                famille(Items.IRON_SWORD, "irons_spellbooks:gold_spell_book mekanism:mekasuit_helmet twilightforest:fiery_sword create:brass_hand"));
+        page(l, "prisme2", "", "prisme_des_mondes", rang(new ItemStack(Items.SHIELD)), rang(new ItemStack(Items.TOTEM_OF_UNDYING)), rang(new ItemStack(Items.NETHERITE_SWORD)));
+        // the crest of the five
+        List<ItemStack> plastrons = new ArrayList<>(apres);
+        page(l, "blason", "", "blason_des_cinq", donne(plastrons, List.of(it("khar_zuul_meteor"), it("heliorite_block", 3)), un(it("blason_des_cinq"))), photo("blason_roue"), photo("blason_change"));
+        // the bosses' spells
+        if (ModList.get().isLoaded("irons_spellbooks")) {
+            List<ItemStack> un = new ArrayList<>(), deux = new ArrayList<>();
+            for (Tenue t : Tenue.values()) {
+                un.add(dev.behemothmoon.sorts.Parchemins.de(t, 1));
+                deux.add(dev.behemothmoon.sorts.Parchemins.de(t, 2));
+            }
+            String m = "thalven_geode korvath_ingot ysmera_sun legion_scale khar_zuul_meteor";
+            page(l, "sorts", "irons_spellbooks", m, donne(tous(m), List.of(it("irons_spellbooks:legendary_ink"), it("heliorite"), new ItemStack(Items.PAPER)), un), rang(it("irons_spellbooks:gold_spell_book")),
+                    donne(un, un(it("irons_spellbooks:legendary_ink")), deux));
+            page(l, "sorts2", "irons_spellbooks", m, photo("sort_thalven"), photo("sort_korvath"), photo("sort_ysmera"));
+            page(l, "sorts3", "irons_spellbooks", m, photo("sort_legion"), photo("sort_khar_zuul"), rang(un.toArray(new ItemStack[0])));
+        }
         // the hearth of Vesh
         page(l, "foyer", "", "foyer_de_vesh lunar_coal lunar_coal_block ecaille_de_vesh braise_de_vesh coeur_de_lava_golem", rang(it("lunar_coal"), it("ecaille_de_vesh"), it("braise_de_vesh"), it("coeur_de_lava_golem"), it("lunar_coal_block")), photo("foyer"), rang(it("seal_vesh_moon"), it("foyer_de_vesh")));
         l.add(new Page("foyer_feux", tous("foyer_de_vesh lunar_coal lunar_coal_block ecaille_de_vesh braise_de_vesh coeur_de_lava_golem"), List.of(), true));
@@ -300,13 +321,14 @@ public final class PasAPas {
                     g.fill(p.x - 1, y + p.y - 1, p.x + 17, y + p.y + 17, 0xFF15101C);
                     g.fill(p.x, y + p.y, p.x + 16, y + p.y + 16, 0xFF55496A);
                 }
+                int dy = l.signes.startsWith("e") ? -9 : 0;
                 if (l.signes.contains("+")) {
-                    g.drawString(font, "+", 18, y + 16, 0xFFFFFFFF, false);
+                    g.drawString(font, "+", 18, y + dy + 16, 0xFFFFFFFF, false);
                 }
                 if (l.signes.contains(">")) {
                     int x = l.places.size() > 2 ? 41 : 28;
                     for (int k = 0; k < 4; k++) { // (a little arrow)
-                        g.fill(x + k, y + 16 + k, x + k + 1, y + 24 - k, 0xFFFFFFFF);
+                        g.fill(x + k, y + dy + 16 + k, x + k + 1, y + dy + 24 - k, 0xFFFFFFFF);
                     }
                 }
                 List<net.minecraft.util.FormattedCharSequence> s = font.split(texte(r.cle, i + 1), W - PW - 5);

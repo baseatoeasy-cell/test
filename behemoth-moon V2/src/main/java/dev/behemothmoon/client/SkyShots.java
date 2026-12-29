@@ -1634,7 +1634,7 @@ public final class SkyShots {
 
     /** v2.28.0 - the Drake's looks: asleep from above, in the air with its shadow; the fumoir closed and open. */
     // ---------------------------------------------------------------- v2.29.0: the regional fires, anvils and the press
-    private static net.minecraft.world.InteractionResult useOn(ServerPlayer p, BlockPos pos, net.minecraft.world.item.ItemStack held) {
+    static net.minecraft.world.InteractionResult useOn(ServerPlayer p, BlockPos pos, net.minecraft.world.item.ItemStack held) {
         p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, held);
         var hit = new net.minecraft.world.phys.BlockHitResult(Vec3.atCenterOf(pos), net.minecraft.core.Direction.UP, pos, false);
         return p.level().getBlockState(pos).use(p.level(), p, net.minecraft.world.InteractionHand.MAIN_HAND, hit);
@@ -2478,6 +2478,8 @@ public final class SkyShots {
             lord239(server, x, y, z, clear, part);
         } else if (part.startsWith("q240")) {
             combat240(server, x, y, z, part);
+        } else if (part.startsWith("q250")) {
+            Essais250.lancer(server, x, y, z, part);
         } else if (part.startsWith("q249")) {
             Essais249.lancer(server, x, y, z, part);
         } else if (part.startsWith("q248")) {
@@ -4357,8 +4359,7 @@ public final class SkyShots {
                     c.discard();
                 }
                 p.getInventory().clearContent();
-                p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, st.apply("prisme_des_mondes"));
-                log("q247 the prism: " + p.getMainHandItem().use(p.level(), p, net.minecraft.world.InteractionHand.MAIN_HAND).getResult() + ", worn " + dev.behemothmoon.fusion.Prisme.porte(p));
+                p.getInventory().setItem(9, st.apply("prisme_des_mondes"));
                 String[][] tenue = {{"HEAD", "ars_nouveau:arcanist_hood", "minecraft:iron_helmet"}, {"CHEST", "cataclysm:ignitium_chestplate", "sanguinite_chestplate"}, {"LEGS", "mekanism:hazmat_pants", "minecraft:iron_leggings"}, {"FEET", "thalven_boots", "thalven_boots"}, {"OFFHAND", "ae2:wireless_terminal", "minecraft:shield"}, {"MAINHAND", "cataclysm:the_incinerator", "minecraft:iron_sword"}};
                 for (String[] q : tenue) {
                     var i = st.apply(q[1]);
@@ -4366,7 +4367,7 @@ public final class SkyShots {
                 }
             }, 45);
             say239(server, p -> {
-                var m = dev.behemothmoon.fusion.Prisme.facettes(p);
+                var m = dev.behemothmoon.fusion.Prisme.mods(p);
                 log("q247 facets " + m + ", attack " + p.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE) + " " + p.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE).getModifiers(net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.MULTIPLY_TOTAL));
                 log("q247 " + st.apply("prisme_des_mondes").getTooltipLines(p, net.minecraft.world.item.TooltipFlag.NORMAL).stream().map(net.minecraft.network.chat.Component::getString).toList());
                 var h = foe(server.getLevel(L), net.minecraft.world.entity.EntityType.HUSK, x + 0.5, y, z + 6, 400, false);

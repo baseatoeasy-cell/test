@@ -1,0 +1,70 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "TKO",
+  "HMH",
+  "YHL"
+ ],
+ "key": {
+  "T": {
+   "type": "forge:partial_nbt",
+   "items": [
+    "behemothmoon:thalven_helmet",
+    "behemothmoon:thalven_chestplate",
+    "behemothmoon:thalven_leggings",
+    "behemothmoon:thalven_boots"
+   ],
+   "nbt": "{Transcende:1b}"
+  },
+  "K": {
+   "type": "forge:partial_nbt",
+   "items": [
+    "behemothmoon:khar_zuul_helmet",
+    "behemothmoon:khar_zuul_chestplate",
+    "behemothmoon:khar_zuul_leggings",
+    "behemothmoon:khar_zuul_boots"
+   ],
+   "nbt": "{Transcende:1b}"
+  },
+  "O": {
+   "type": "forge:partial_nbt",
+   "items": [
+    "behemothmoon:korvath_helmet",
+    "behemothmoon:korvath_chestplate",
+    "behemothmoon:korvath_leggings",
+    "behemothmoon:korvath_boots"
+   ],
+   "nbt": "{Transcende:1b}"
+  },
+  "Y": {
+   "type": "forge:partial_nbt",
+   "items": [
+    "behemothmoon:ysmera_helmet",
+    "behemothmoon:ysmera_chestplate",
+    "behemothmoon:ysmera_leggings",
+    "behemothmoon:ysmera_boots"
+   ],
+   "nbt": "{Transcende:1b}"
+  },
+  "L": {
+   "type": "forge:partial_nbt",
+   "items": [
+    "behemothmoon:legion_helmet",
+    "behemothmoon:legion_chestplate",
+    "behemothmoon:legion_leggings",
+    "behemothmoon:legion_boots"
+   ],
+   "nbt": "{Transcende:1b}"
+  },
+  "M": {
+   "item": "behemothmoon:khar_zuul_meteor"
+  },
+  "H": {
+   "item": "behemothmoon:heliorite_block"
+  }
+ },
+ "result": {
+  "item": "behemothmoon:blason_des_cinq"
+ }
+}

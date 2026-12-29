@@ -26,6 +26,8 @@ public final class StarOfPassageRecipe {
 
     public static final RegistryObject<RecipeSerializer<ShapedRecipe>> SERIALIZER = SERIALIZERS.register("shaped_alternatives", Serializer::new);
     /** v2.20.0: grafts that keep the grafted item's tag (Plastron d'Envol de jade). */
+    /** v2.46.0 - the bosses' scrolls (the class behind it is only opened by its recipes, that ask for Iron's Spells). */
+    public static final RegistryObject<RecipeSerializer<net.minecraft.world.item.crafting.ShapelessRecipe>> PARCHEMIN = SERIALIZERS.register("parchemin", dev.behemothmoon.sorts.RecetteDeParchemin::new);
     public static final RegistryObject<RecipeSerializer<GraftRecipe>> GRAFT = SERIALIZERS.register("graft", () -> GraftRecipe.SERIALIZER);
 
     private StarOfPassageRecipe() {

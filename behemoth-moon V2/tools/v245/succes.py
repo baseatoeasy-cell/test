@@ -66,6 +66,17 @@ GR = (('thalven', 'La griffe rend deux fois', 'de Thalven', "The Claw Strikes Tw
       ('legion', "L'ordre passe par le fer", 'du Chef des Légions', 'The Order Runs through the Iron', 'the graft of the Lord of the Legions'), ('khar_zuul', 'Une part de nuit', 'de Khar\'Zuul', 'A Share of Night', "Khar'Zuul's graft"))
 for k, frt, frd, ent, end in GR: add('greffon_' + k, P, 'greffon_' + k, 'goal', les('greffon_' + k), True, frt, f'Fabriquer le greffon {frd}.', ent, f'Craft {end}.')
 add('tous_greffons', 'greffon_khar_zuul', 'greffon_khar_zuul', 'challenge', les(*('greffon_' + g[0] for g in GR)), True, 'Cinq pouvoirs en réserve', 'Fabriquer les cinq greffons.', 'Five Powers in Store', 'Craft all five grafts.', xp=500)
+# v2.46.0: the crest of the five, the bosses' spells
+add('blason_des_cinq', 'alliage_des_arts', 'blason_des_cinq', 'challenge', les('blason_des_cinq'), True, 'Cinq ennemis, un blason', 'Fabriquer le blason des cinq.', 'Five Enemies, One Crest', 'Craft the crest of the five.', xp=500)
+add('blason_change', 'blason_des_cinq', 'thalven_chestplate', 'goal', {'a': fait('blason_change')}, True, "Changer de peau", "Changer ta tenue de boss avec le blason des cinq.", 'A Change of Skin', 'Change your boss suit with the crest of the five.')
+add('cinq_tenues', 'blason_change', 'khar_zuul_chestplate', 'challenge', {'a': fait('cinq_tenues')}, True, 'Tour à tour', 'Porter les cinq tenues grâce au blason.', 'Each in Turn', 'Wear all five suits by means of the crest.', xp=500)
+SORTS = (('thalven', 'thalven_geode', 'La lune répond', 'la Lune de Thalven', 'The Moon Answers', "Thalven's Moon"), ('korvath', 'korvath_ingot', 'Sentence écrite', 'le Verdict de Korvath', 'A Written Sentence', "Korvath's Verdict"),
+         ('ysmera', 'ysmera_sun', 'Dans son grimoire', "le Rayon d'Ysmera", 'From Her Grimoire', "Ysmera's Ray"), ('legion', 'legion_scale', 'Trois ordres', 'les Croissants du Commandant', 'Three Orders', "Commander's Crescents"),
+         ('khar_zuul', 'khar_zuul_meteor', 'Midi noir', 'le Soleil noir', 'Black Noon', 'Black Sun'))
+SID = {'thalven': 'thalven_moon', 'korvath': 'korvath_verdict', 'ysmera': 'ysmera_ray', 'legion': 'legion_crescents', 'khar_zuul': 'khar_zuul_black_sun'}
+add('sort_de_boss', P, 'irons_spellbooks:scroll', 'goal', {'a': fait('sort_de_boss')}, True, 'Mot pour mot', "Lancer le sort d'un boss avec Iron's Spells.", 'Word for Word', "Cast a boss's spell with Iron's Spells.", 'irons_spellbooks')
+for k, ic, frt, frd, ent, end in SORTS: add('sort_' + k, 'sort_de_boss', ic, 'task', {'a': {'trigger': 'minecraft:recipe_crafted', 'conditions': {'recipe_id': 'behemothmoon:sorts/' + SID[k]}}}, True, frt, f'Écrire {frd} sur un parchemin.', ent, f'Write {end} on a scroll.', 'irons_spellbooks')
+add('cinq_sorts', 'sort_de_boss', 'irons_spellbooks:legendary_ink', 'challenge', {'a': fait('cinq_sorts')}, True, 'La voix des cinq', 'Lancer le sort de chacun des cinq boss.', 'The Voice of the Five', 'Cast the spell of each of the five bosses.', 'irons_spellbooks', xp=500)
 # the shard of memory
 add('eclat_de_memoire', P, 'eclat_de_memoire', 'task', les('eclat_de_memoire'), True, 'De quoi se souvenir', 'Fabriquer un éclat de mémoire.', 'Something to Remember With', 'Craft a shard of memory.')
 # the hearth of Vesh

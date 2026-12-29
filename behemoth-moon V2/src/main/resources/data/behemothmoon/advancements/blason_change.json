@@ -1,0 +1,32 @@
+{
+ "__comment": "tools/v245/succes.py",
+ "parent": "behemothmoon:blason_des_cinq",
+ "display": {
+  "icon": {
+   "item": "behemothmoon:thalven_chestplate"
+  },
+  "title": {
+   "translate": "advancements.behemothmoon.blason_change.title"
+  },
+  "description": {
+   "translate": "advancements.behemothmoon.blason_change.description"
+  },
+  "frame": "goal",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "a": {
+   "trigger": "behemothmoon:event",
+   "conditions": {
+    "event": "blason_change"
+   }
+  }
+ },
+ "requirements": [
+  [
+   "a"
+  ]
+ ]
+}

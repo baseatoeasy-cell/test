@@ -77,6 +77,7 @@ public final class Failles {
             "the_bumblezone:the_bumblezone", new int[]{0xFFB000, 0xFFE57A});
     private static final java.util.regex.Pattern PAS_UN_COFFRE = java.util.regex.Pattern.compile("boss|trophy|reward|jackpot|bonus|useless|dropper|dispenser|_key|spawner");
     private static List<Monde> mondes;
+    private static final Map<ResourceLocation, Map<EntityType<?>, Integer>> HABITANTS = new HashMap<>();
     private static final Map<UUID, Long> DERNIERE = new HashMap<>();
     /** Kinds that no blow can hurt, found out when the first of them comes (the Aether's whirlwinds): they stay on their side. */
     static final java.util.Set<EntityType<?>> INTOUCHABLES = new java.util.HashSet<>();
@@ -104,6 +105,7 @@ public final class Failles {
             }
             l.sort(java.util.Comparator.comparing(m -> m.id.toString()));
             mondes = l;
+            HABITANTS.clear();
             BehemothMoon.LOGGER.info("[Behemoon] rifts: {}", l.stream().map(m -> m.id + " (" + m.monstres.size() + " monsters, " + m.coffres.size() + " chests)").toList());
         }
         return mondes;
@@ -115,25 +117,37 @@ public final class Failles {
         if (w.dimension() == Level.OVERWORLD || id.getNamespace().equals(BehemothMoon.MOD_ID) || w.dimension() == Revanche.MONDE) {
             return null;
         }
-        Map<EntityType<?>, Integer> m = new LinkedHashMap<>();
-        int brume = -1, ciel = -1;
-        for (Holder<Biome> b : w.getChunkSource().getGenerator().getBiomeSource().possibleBiomes()) {
-            for (MobCategory g : MobCategory.values()) { // (a mod may have its own families of monsters, as the Aether does)
-                if (!g.isFriendly()) {
-                    for (var x : b.value().getMobSettings().getMobs(g).unwrap()) {
-                        if (convient(x.type)) {
-                            m.merge(x.type, x.getWeight().asInt(), Math::max);
-                        }
-                    }
-                }
+        // v2.46.0 (Alexandre, 29/12: "for the End, only creatures of the End, the Nether the same"): mods that add their monsters to every biome
+        // of every dimension put them here too. Only those of this world are kept: made by its own mod, or met nowhere else.
+        Map<EntityType<?>, Integer> tous = habitants(s, w), m = new LinkedHashMap<>();
+        java.util.Set<EntityType<?>> ailleurs = new java.util.HashSet<>();
+        for (ServerLevel o : s.getAllLevels()) {
+            if (o != w && !o.dimension().location().getNamespace().equals(BehemothMoon.MOD_ID)) {
+                ailleurs.addAll(habitants(s, o).keySet());
             }
-            if (brume < 0) {
-                brume = b.value().getSpecialEffects().getFogColor();
-                ciel = b.value().getSpecialEffects().getSkyColor();
+        }
+        tous.forEach((t, poids) -> {
+            String mod = EntityType.getKey(t).getNamespace();
+            if (!mod.equals("minecraft") && (mod.equals(id.getNamespace()) || !ailleurs.contains(t))) {
+                m.put(t, poids);
+            }
+        });
+        // (and those a tag names: the vanilla ones, whom no name tells apart, and those that only live in the structures of a mod)
+        int moyen = Math.max(1, (int) m.values().stream().mapToInt(x -> x).average().orElse(10));
+        for (var h : net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getTagOrEmpty(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ENTITY_TYPE, BehemothMoon.id("faille/" + id.getNamespace() + "/" + id.getPath())))) {
+            if (convient(h.value())) {
+                m.putIfAbsent(h.value(), Math.min(moyen, tous.getOrDefault(h.value(), moyen)));
             }
         }
         if (m.isEmpty()) {
+            BehemothMoon.LOGGER.info("[Behemoon] no rift for {}: it has no monster of its own ({} from elsewhere)", id, tous.size());
             return null;
+        }
+        int brume = -1, ciel = -1;
+        for (Holder<Biome> b : w.getChunkSource().getGenerator().getBiomeSource().possibleBiomes()) {
+            brume = b.value().getSpecialEffects().getFogColor();
+            ciel = b.value().getSpecialEffects().getSkyColor();
+            break;
         }
         boolean nether = w.dimension() == Level.NETHER, end = w.dimension() == Level.END;
         List<ResourceLocation> c = new ArrayList<>();
@@ -148,6 +162,40 @@ public final class Failles {
         c.sort(java.util.Comparator.comparing(ResourceLocation::toString));
         int[] k = TEINTES.get(id.toString());
         return new Monde(id, m, c, k != null ? k[0] : vive(brume, 0), k != null ? k[1] : vive(ciel, 0.09F));
+    }
+
+    /** All the monsters its biomes and the structures built there may bring, whoever added them. */
+    private static Map<EntityType<?>, Integer> habitants(MinecraftServer s, ServerLevel w) {
+        return HABITANTS.computeIfAbsent(w.dimension().location(), k -> relever(s, w));
+    }
+
+    private static Map<EntityType<?>, Integer> relever(MinecraftServer s, ServerLevel w) {
+        Map<EntityType<?>, Integer> m = new LinkedHashMap<>();
+        var biomes = w.getChunkSource().getGenerator().getBiomeSource().possibleBiomes();
+        for (Holder<Biome> b : biomes) {
+            for (MobCategory g : MobCategory.values()) { // (a mod may have its own families of monsters, as the Aether does)
+                if (!g.isFriendly()) {
+                    b.value().getMobSettings().getMobs(g).unwrap().forEach(x -> compter(m, x.type, x.getWeight().asInt()));
+                }
+            }
+        }
+        for (var st : s.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.STRUCTURE)) {
+            if (st.spawnOverrides().isEmpty() || st.biomes().stream().noneMatch(biomes::contains)) {
+                continue;
+            }
+            st.spawnOverrides().forEach((g, o) -> {
+                if (!g.isFriendly()) {
+                    o.spawns().unwrap().forEach(x -> compter(m, x.type, x.getWeight().asInt()));
+                }
+            });
+        }
+        return m;
+    }
+
+    private static void compter(Map<EntityType<?>, Integer> m, EntityType<?> t, int poids) {
+        if (convient(t)) {
+            m.merge(t, Math.max(1, poids), Math::max);
+        }
     }
 
     private static boolean convient(EntityType<?> t) {

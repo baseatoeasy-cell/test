@@ -224,7 +224,8 @@ public final class Heritages {
         public void appendHoverText(ItemStack s, Level l, List<Component> t, TooltipFlag f) {
             t.add(Component.translatable("behemothmoon.heritage.tenue." + tenue.id).withStyle(tenue.couleur));
             for (String k : new String[]{".a", ".b", ".c"}) {
-                t.add(Component.translatable("behemothmoon.heritage.tenue." + tenue.id + k).withStyle(ChatFormatting.GRAY));
+                boolean haut = k.equals(".a") && dev.behemothmoon.fusion.Transcendance.est(s); // v2.46.0: with its quarter more
+                t.add(Component.translatable("behemothmoon.heritage.tenue." + tenue.id + (haut ? ".haut" : k)).withStyle(ChatFormatting.GRAY));
             }
         }
     }

@@ -103,7 +103,7 @@ public final class Pouvoirs {
     }
 
     /** Messages after the gestures' own numbers: it stops; a chain holds (who, for how long) or breaks; a shock on the ground; marks and strikes of light; the shield's answer; the parry. */
-    public static final int FIN = 20, LIEN = 21, RUPTURE = 22, CHOC = 23, MARQUE = 24, FOUDRE = 25, RENVOI = 26, PARE = 27, RATTRAPE = 28, TOUCHE = 29, SERRER = 30, VIE = 31, OUVRE = 32, ECLIPSE = 33;
+    public static final int FIN = 20, LIEN = 21, RUPTURE = 22, CHOC = 23, MARQUE = 24, FOUDRE = 25, RENVOI = 26, PARE = 27, RATTRAPE = 28, TOUCHE = 29, SERRER = 30, VIE = 31, OUVRE = 32, ECLIPSE = 33, LUNE = 34;
 
     /** Held this long before the hammer flies, the bow is full; the breath's longest time. */
     public static final int ARMER = 10, TENDRE = 20, SOUFFLER = 100;
@@ -673,6 +673,122 @@ public final class Pouvoirs {
         p.level().playSound(null, at.x, at.y, at.z, or("creature.ysmera.chute", SoundEvents.LIGHTNING_BOLT_IMPACT), SoundSource.PLAYERS, 0.8F, 1.35F);
     }
 
+    /** v2.46.0 - the prism at its eighth world: what a blow does to its prey, it does in part to those about it. */
+    public static void eclater(ServerPlayer p, LivingEntity v, float k) {
+        for (LivingEntity e : autour(p, v.position(), 3.5, x -> x != v && passant(p, x))) {
+            frapper(p, e, p.damageSources().indirectMagic(p, p), k, 0);
+            p.serverLevel().sendParticles(ParticleTypes.END_ROD, e.getX(), e.getY(0.6), e.getZ(), 6, 0.2, 0.3, 0.2, 0.05);
+        }
+    }
+
+    // ------------------------------------------------------------------ v2.46.0: the bosses' spells (Iron's Spells): how they look, whom they touch
+
+    /** One touch of a spell: whom, and what part of its strength (the spell itself does the harm, by its own school). */
+    public interface Touche {
+        boolean frapper(LivingEntity e, float part);
+    }
+
+    /** Whom, or where, he aims at. */
+    public static LivingEntity viseePar(ServerPlayer p, double loin) {
+        LivingEntity v = visee(p, loin, 16, x -> victime(p, x) && voit(p, x));
+        return v;
+    }
+
+    /** The boss's own power, thrown as a spell; r is how wide it is. False: no one to throw it at. */
+    public static boolean sort(ServerPlayer p, Tenue t, double r, Touche c) {
+        ServerLevel w = p.serverLevel();
+        LivingEntity v = viseePar(p, 28);
+        Vec3 eye = p.getEyePosition(), to = eye.add(p.getLookAngle().scale(20));
+        var mur = w.clip(new ClipContext(eye, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, p));
+        Vec3 sol = v != null ? v.position() : mur.getLocation();
+        if (v == null) { // (down to the ground)
+            var bas = w.clip(new ClipContext(sol.add(0, 0.2, 0), sol.add(0, -16, 0), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, p));
+            sol = bas.getLocation();
+        }
+        final Vec3 at = sol;
+        int large = (int) Math.round(r * 10);
+        switch (t) {
+            case THALVEN -> { // his moon rises over them, and falls
+                montrer(p, LUNE, InteractionHand.MAIN_HAND, List.of(large), List.of(at));
+                son(p, "creature.thalven.griffe", 0.8F);
+                dev.behemothmoon.fusion.Greffes.plusTard(p, 16, () -> {
+                    w.playSound(null, at.x, at.y, at.z, or("creature.thalven.griffe", SoundEvents.TRIDENT_THUNDER), SoundSource.PLAYERS, 1.2F, 0.6F);
+                    for (LivingEntity e : autour(p, at, r, x -> x == v ? victime(p, x) : passant(p, x))) {
+                        if (c.frapper(e, 1)) {
+                            e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 2), p);
+                            e.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 80, 0), p);
+                        }
+                    }
+                    BMNetwork.shake(w, at, 12, 0.6F, 8);
+                });
+            }
+            case KORVATH -> { // the Verdict comes down where he looks, and everything leaves the ground
+                montrer(p, CHOC, InteractionHand.MAIN_HAND, List.of(large), List.of(at.add(0, 0.05, 0)));
+                w.playSound(null, at.x, at.y, at.z, or("creature.korvath.fracas", SoundEvents.ANVIL_LAND), SoundSource.PLAYERS, 1.2F, 0.95F);
+                BMNetwork.shake(w, at, 16, 1.0F, 12);
+                dev.behemothmoon.fusion.Greffes.plusTard(p, 3, () -> {
+                    for (LivingEntity e : autour(p, at, r, x -> x == v ? victime(p, x) : passant(p, x))) {
+                        if (c.frapper(e, 1)) {
+                            pousser(e, e.position().subtract(at), lourd(e) ? 0.1 : 0.35, lourd(e) ? 0.12 : 0.75);
+                        }
+                    }
+                });
+            }
+            case YSMERA -> { // her ray, that does not let go
+                if (v == null) {
+                    return false;
+                }
+                montrer(p, Geste.RAYON.ordinal(), InteractionHand.MAIN_HAND, List.of(v.getId()), List.of());
+                for (int i = 0; i < 6; i++) {
+                    final boolean un = i == 0;
+                    dev.behemothmoon.fusion.Greffes.plusTard(p, 10 + 4 * i, () -> {
+                        if (un) {
+                            son(p, "creature.ysmera.rayon", 1.25F);
+                        }
+                        if (v.isAlive() && v.level() == p.level() && v.distanceTo(p) < 36 && voit(p, v)) {
+                            c.frapper(v, 1 / 6F);
+                        }
+                    });
+                }
+            }
+            case LEGION -> { // three crescents of fire, one after the other
+                for (int i = 0; i < 3; i++) {
+                    dev.behemothmoon.fusion.Greffes.plusTard(p, 1 + 5 * i, () -> {
+                        son(p, "creature.chef_des_legions.salve", 1.15F);
+                        Trait.croissant(p, new HashSet<>(), 1).parSort = e -> {
+                            if (c.frapper(e, 1 / 3F)) {
+                                bruler(e, 4);
+                            }
+                        };
+                    });
+                }
+            }
+            case KHAR_ZUUL -> { // the black sun opens and pulls; then his fist closes on it
+                montrer(p, ECLIPSE, InteractionHand.MAIN_HAND, List.of(large), List.of(at));
+                w.playSound(null, at.x, at.y, at.z, SoundEvents.WARDEN_SONIC_CHARGE, SoundSource.PLAYERS, 1.2F, 0.8F);
+                for (int i = 0; i < 5; i++) {
+                    dev.behemothmoon.fusion.Greffes.plusTard(p, 2 + 3 * i, () -> {
+                        for (LivingEntity e : autour(p, at, r * 1.4, x -> x == v ? victime(p, x) : passant(p, x))) {
+                            if (!lourd(e) && e.position().distanceTo(at) > 1) {
+                                pousser(e, at.subtract(e.position()), 0.5, 0.08);
+                            }
+                        }
+                    });
+                }
+                dev.behemothmoon.fusion.Greffes.plusTard(p, 18, () -> {
+                    montrer(p, ECLIPSE, InteractionHand.MAIN_HAND, List.of(Math.round(large * 0.8F)), List.of(at));
+                    montrer(p, CHOC, InteractionHand.MAIN_HAND, List.of(large), List.of(at.add(0, 0.05, 0)));
+                    w.playSound(null, at.x, at.y, at.z, SoundEvents.WARDEN_SONIC_BOOM, SoundSource.PLAYERS, 1.4F, 0.7F);
+                    BMNetwork.shake(w, at, 18, 1.4F, 14);
+                    for (LivingEntity e : autour(p, at, r, x -> x == v ? victime(p, x) : passant(p, x))) {
+                        c.frapper(e, 1);
+                    }
+                });
+            }
+        }
+        return true;
+    }
+
     // ------------------------------------------------------------------ who may be struck
 
     /** v2.38.0 - someone a power may strike: anyone, but his own beasts, his mount, his team, and those nothing can hurt. */
@@ -939,6 +1055,15 @@ public final class Pouvoirs {
             t.put("bm_heritages", new CompoundTag());
         }
         return t.getCompound("bm_heritages");
+    }
+
+    /** v2.46.0 - what he has already done once, one bit each; the whole mask, this one in it. */
+    public static int cocher(ServerPlayer p, String k, int bit) {
+        CompoundTag garde = p.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG); // (death does not wipe it)
+        int m = garde.getInt("bm_" + k) | 1 << bit;
+        garde.putInt("bm_" + k, m);
+        p.getPersistentData().put(Player.PERSISTED_NBT_TAG, garde);
+        return m;
     }
 
     static void noter(ServerPlayer p, String k, int ticks) {

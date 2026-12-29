@@ -370,7 +370,7 @@ public final class Faille extends Entity {
         EntityType<?> k = null;
         float v = 0;
         for (EntityType<?> t : monde.monstres().keySet()) {
-            if (t == EntityType.ENDERMAN && monde.monstres().size() > 1 || Failles.INTOUCHABLES.contains(t)) { // (he is at home in every world: not this one's herald)
+            if (Failles.INTOUCHABLES.contains(t)) {
                 continue;
             }
             if (t.create(w) instanceof Mob m && m.getMaxHealth() > v) {
