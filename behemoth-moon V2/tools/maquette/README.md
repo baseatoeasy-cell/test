@@ -31,7 +31,7 @@ Il donne : `TITRE, SOUS, FICHE` (HTML), `METIER` (ou `None`), `BAT` (le plan ter
 
 Habitant ou bête dans la maquette : état `pnj:<nom du glb>[geste=repos,t=0,yaw=0]`. Il ne fait pas partie de la construction.
 
-Une rivière : `SITES` avec `lit` (voir `val/passeur.py`). Exemples : 21 bâtiments dans `val/` (très grand : `val/temple.py`).
+Une rivière : `SITES` avec `lit` (voir `val/passeur.py`). Exemples : 34 pièces dans `val/` (très grand : `val/temple.py`).
 
 ## Ce que ça ne vérifie pas
 
@@ -41,3 +41,13 @@ Montrés par une simple boîte (le nom le dit) : panneaux, lichen, statues en `.
 ## Refusé par le robot depuis le 29/12, 18h40
 
 Un passage où il faut sauter, un linteau trop bas au-dessus d'une marche, un tapis contre une porte de deux blocs (l'habitant se cogne d'un seizième), une étagère à hauteur de tête dans le passage, une porte encombrée, une clôture qui ne ferme pas, un coffre sans butin, un nénuphar enfoncé dans l'eau.
+
+## Assembler un village (`village.py`)
+
+`python3 village.py -c` contrôle les six villages d'exemple, `python3 village.py -o page.html` en fait une maquette.
+
+- `village(genre, forme, graine, relief, riviere)` : genre `arrivee`, `bourg`, `village`, `hameau` ; forme `croisee`, `rue`, `etoile`, `ronde`, `coteau`, `rive`.
+- Le hasard passe par `Alea`, copie de `java.util.Random` : le portage Java devra redonner le même village pour la même graine.
+- Ordre : place (et Temple), rues, maisons de l'eau, grands bâtiments, métiers, maisons dans les trous, champs, étals, chemins de porte, lampadaires, relief.
+- Les rues sont réglées en demi-blocs : jamais plus d'un demi-bloc entre deux cases, donc on ne saute pas. Un village incomplet ou trop raide est retiré au sort (huit essais au plus).
+- Un autre peuple peut reprendre la classe avec son catalogue (`METIERS`, `MAISONS`, `LOIN`, `TYPES`).

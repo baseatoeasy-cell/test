@@ -255,7 +255,7 @@ class Village:
         for q in s.pieces:
             b = q['boite']
             if q['y'] is None:
-                x, z = q['porte']; h = sorted(s.H(a, c) for a in range(b[0], b[2]+1, 2) for c in range(b[1], b[3]+1, 2)); m = h[len(h)//2]; h0, i = devant(q); q['y'] = int(math.floor(max(h0-min(2,i*.45), min(h0+min(2,i*.45), m))+.5)) if q['n'] != s.place else int(math.floor(m+.5))
+                x, z = q['porte']; h = sorted(s.H(a, c) for a in range(b[0], b[2]+1, 2) for c in range(b[1], b[3]+1, 2)); m = h[len(h)//2]; h0, i = devant(q); q['y'] = int(math.floor(max(h0-min(1.2,i*.22), min(h0+min(1.2,i*.22), m))+.5)) if q['n'] != s.place else int(math.floor(m+.5))
         T = next(q for q in s.pieces if q['n'] == s.place)['y']
         for q in s.pieces:
             if q['n'] == 'temple' or 'etal' in q: q['y'] = T
