@@ -1,5 +1,13 @@
 {
  "noms": {
+  "legion_cible": [
+   "Cible d’entraînement",
+   "Training Target"
+  ],
+  "legion_mannequin": [
+   "Mannequin d’entraînement",
+   "Training Dummy"
+  ],
   "legion_longue_vue": [
    "Longue-vue de guet",
    "Watch Spyglass"
@@ -10,6 +18,22 @@
   ]
  },
  "jei": {
+  "legion_cible": [
+   [
+    "La cible des recrues de la Légion. Une flèche qui la touche donne un signal de redstone, plus fort au centre, comme le bloc cible du jeu."
+   ],
+   [
+    "The Legion recruits' target. An arrow that hits it gives a redstone signal, stronger at the centre, like the game's target block."
+   ]
+  ],
+  "legion_mannequin": [
+   [
+    "Un mannequin de paille, haut de deux blocs. Clic droit : l’habiller en soldat du Val, ou lui retirer sa tenue."
+   ],
+   [
+    "A straw dummy, two blocks tall. Right-click to dress it as a Val soldier, or to undress it."
+   ]
+  ],
   "legion_longue_vue": [
    [
     "La grande longue-vue des Vigies, haute de deux blocs. Clic droit : regarder dedans.",
