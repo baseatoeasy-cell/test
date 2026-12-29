@@ -3,7 +3,7 @@ Un bâtiment (module) donne : BAT, PARCELLE, DEPART, BUTS {nom: case}, PIECES {n
 OUVERT [volumes] parties ouvertes au vent (on n'y cherche que les trous du toit), BAIES [cases] ouvertures voulues, METIER (ou None),
 PAR_DEHORS {nom: case} facultatif : à atteindre sans passer par la maison (un escalier extérieur, par exemple)."""
 import sys, collections, functools
-import blocs, maquette
+import blocs, maquette, plan
 from blocs import lire
 from plan import DV, CCW, OPP
 DEBUG = '-v' in sys.argv
@@ -20,7 +20,7 @@ def controle(monde, dim, o, m):
     porte, buts = m.DEPART, {**m.PIECES, **m.BUTS}
     W, H, L = dim; E = lambda q: monde.get(q, (None,0))[0]; ko = []
     loc = lambda q: (q[0]-o[0], q[1]-o[1], q[2]-o[2]); dit = lambda t, q: ko.append(f'{t} en {loc(q)} : {E(q)}')
-    bat = [q for q, v in monde.items() if v[1] and not v[0].startswith('pnj:')]; pnj = [q for q, v in monde.items() if v[0].startswith('pnj:')]
+    S = getattr(m, 'SOLS', plan.VAL); bat = [q for q, v in monde.items() if v[1] and not v[0].startswith('pnj:')]; pnj = [q for q, v in monde.items() if v[0].startswith('pnj:')]
     # 1. rien ne flotte : tout tient au sol par des faces, arêtes de toit comprises
     vus = set(q for q, v in monde.items() if not v[1] and v[0] != 'eau'); F = collections.deque(vus)
     bs = set(bat)
@@ -39,7 +39,7 @@ def controle(monde, dim, o, m):
     haut = lambda e: bool(e) and (masque(e) >> 1 & 1 or any(b[4] >= 15 for b in coll(e)))
     for q in bat:
         x,y,z = q; e = E(q); n, p = lire(e); b, h = E((x,y-1,z)), E((x,y+1,z)); vois = lambda d: E((x+DV[d][0],y,z+DV[d][2]))
-        if n in FLEURS and lire(b or '')[0] not in SOLS: dit('fleur sans terre', q)
+        if n in FLEURS and lire(b or '')[0] not in SOLS | {S['herbe'], S['terre']}: dit('fleur sans terre', q)
         if n in SOUS and not (h and (masque(h) & 1 or lire(h)[0] == n or lire(h)[0] == 'jade_fence')): dit('suspension sans attache', q)
         if n in SUR and not b: dit('posé dans le vide', q)
         if n == 'firefly_jar' and not (h if p['hanging'] == 'true' else b): dit('bocal sans appui', q)
@@ -143,7 +143,7 @@ def controle(monde, dim, o, m):
     for (x,y,z), (e, g) in monde.items():
         if g and not e.startswith(('pnj:','jade_vines','violet_vines')): couv[x,z] = max(couv[x,z], y)
     cols = {(x,z) for a,_,c,A,_,C in tout for x in range(a+o[0], A+o[0]+1) for z in range(c+o[2], C+o[2]+1)}
-    air = {(q[0], -(-q[1]//16), q[2]) for q in vu if dans((q[0], -(-q[1]//16), q[2]), tout)}; F = collections.deque(air); troues = {}
+    air = {(q[0], -(-q[1]//16), q[2]) for q in vu if dans((q[0], -(-q[1]//16), q[2]), tout) and not bouche((q[0], -(-q[1]//16), q[2]))}; F = collections.deque(air); troues = {}
     while F:
         q = F.popleft(); a = E(q)
         for d, v in enumerate(V6):
