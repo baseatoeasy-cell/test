@@ -1,0 +1,200 @@
+[17:22:57] [Server thread] [WARN] Behemoth Moon: mob 'undergarden:forgotten' not found (mod not installed or wrong id) - skipped.
+[17:22:57] [Server thread] [WARN] Behemoth Moon: mob 'twilightforest:troll' not found (mod not installed or wrong id) - skipped.
+[17:22:57] [Server thread] [WARN] Behemoth Moon: mob 'twilightforest:minotaur' not found (mod not installed or wrong id) - skipped.
+[17:22:57] [Server thread] [WARN] Behemoth Moon: mob 'twilightforest:king_spider' not found (mod not installed or wrong id) - skipped.
+[17:22:57] [Server thread] [WARN] Behemoth Moon: mob 'twilightforest:fire_beetle' not found (mod not installed or wrong id) - skipped.
+[17:22:57] [Server thread] [WARN] Behemoth Moon: mob 'twilightforest:pinch_beetle' not found (mod not installed or wrong id) - skipped.
+[17:22:57] [Server thread] [WARN] Behemoth Moon: mob 'twilightforest:redcap' not found (mod not installed or wrong id) - skipped.
+[17:22:57] [Server thread] [WARN] Behemoth Moon: mob 'twilightforest:blockchain_goblin' not found (mod not installed or wrong id) - skipped.
+[17:22:57] [Server thread] [WARN] Behemoth Moon: mob 'twilightforest:lower_goblin_knight' not found (mod not installed or wrong id) - skipped.
+[17:22:57] [Server thread] [WARN] Behemoth Moon: mob 'iceandfire:myrmex_soldier' not found (mod not installed or wrong id) - skipped.
+[17:22:57] [Server thread] [WARN] Behemoth Moon: mob 'iceandfire:myrmex_sentinel' not found (mod not installed or wrong id) - skipped.
+[17:22:57] [Server thread] [WARN] Behemoth Moon: mob 'iceandfire:dread_ghoul' not found (mod not installed or wrong id) - skipped.
+[17:22:57] [Server thread] [WARN] Behemoth Moon: mob 'iceandfire:dread_thrall' not found (mod not installed or wrong id) - skipped.
+[17:22:57] [Server thread] [WARN] Behemoth Moon: mob 'iceandfire:dread_knight' not found (mod not installed or wrong id) - skipped.
+[17:22:57] [Server thread] [WARN] Behemoth Moon: mob 'iceandfire:dread_scuttler' not found (mod not installed or wrong id) - skipped.
+[17:22:57] [Server thread] [WARN] Behemoth Moon: mob 'cataclysm:amethyst_crab' not found (mod not installed or wrong id) - skipped.
+[17:22:57] [Server thread] [WARN] Behemoth Moon: mob 'cataclysm:koboleton' not found (mod not installed or wrong id) - skipped.
+[17:22:57] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'aether' (is the mod installed? is its id different?).
+[17:22:57] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'alexscaves' (is the mod installed? is its id different?).
+[17:22:57] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'aquamirae' (is the mod installed? is its id different?).
+[17:22:57] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'born_in_chaos_v1' (is the mod installed? is its id different?).
+[17:22:57] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'cataclysm' (is the mod installed? is its id different?).
+[17:22:57] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'deeperdarker' (is the mod installed? is its id different?).
+[17:22:57] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'iceandfire' (is the mod installed? is its id different?).
+[17:22:57] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'mowziesmobs' (is the mod installed? is its id different?).
+[17:22:57] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'mutantmonsters' (is the mod installed? is its id different?).
+[17:22:57] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'saintsdragons' (is the mod installed? is its id different?).
+[17:22:57] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'twilightforest' (is the mod installed? is its id different?).
+[17:22:57] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'undergarden' (is the mod installed? is its id different?).
+[17:22:57] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'upgrade_aquatic' (is the mod installed? is its id different?).
+[17:22:57] [Server thread] [INFO] Behemoth Moon: namespaces that have mobs: behemothmoon, epicfight, irons_spellbooks, minecraft
+[17:22:57] [Server thread] [INFO] Behemoth Moon: fix the list in config/behemothmoon-common.toml, then restart the world.
+[17:22:57] [Render thread] [INFO] Time elapsed: 19860 ms
+[17:22:57] [Server thread] [INFO] Changing view distance to 8, from 10
+[17:22:57] [Server thread] [INFO] Changing simulation distance to 6, from 0
+[17:22:57] [Render thread] [WARN] Unable to parse the boolean system property 'java.net.preferIPv6Addresses':system - using the default value: false
+[17:22:59] [Netty Local Client IO #0] [INFO] Connected to a modded server.
+[17:22:59] [Server thread] [INFO] SkyTester[local:E:8615df1d] logged in with entity id 192 at (8.5, 103.0, 3.5)
+[17:22:59] [Server thread] [INFO] SkyTester joined the game
+[17:22:59] [Render thread] [INFO] Handling spell config sync 0 files
+[17:22:59] [Server thread] [WARN] Can't keep up! Is the server overloaded? Running 2004ms or 40 ticks behind
+[17:23:00] [Render thread] [INFO] Possible lunar events for dimension "minecraft:overworld" are [enhancedcelestials:blue_moon, enhancedcelestials:super_moon, enhancedcelestials:blood_moon, enhancedcelestials:super_blood_moon, behemothmoon:behemoth_moon, enhancedcelestials:super_blue_moon, enhancedcelestials:harvest_moon, enhancedcelestials:super_harvest_moon].
+[17:23:00] [Render thread] [INFO] Loaded 2 advancements
+[17:23:05] [Server thread] [INFO] [SkyShots] land vale: closest at 672, 100, 640, heart at 763, 100, 731 (reach 128)
+[17:23:06] [Server thread] [INFO] [SkyShots] land vale at 763, 78, 731, camera at y=86
+[17:23:07] [Server thread] [INFO] [SkyShots] land regolith: closest at 0, 100, 0, heart at 0, 100, 0 (reach 192)
+[17:23:09] [ForkJoinPool.commonPool-worker-1] [ERROR] Failed at connecting Epic Fight web server: java.net.ConnectException
+[17:23:22] [ForkJoinPool.commonPool-worker-1] [ERROR] Failed to handle Data response: java.net.http.HttpConnectTimeoutException: HTTP connect timed out
+[17:23:35] [Server thread] [INFO] [SkyShots] land regolith at 0, 100, 0, camera at y=69
+[17:23:35] [Server thread] [INFO] [SkyShots] land wastes: closest at -832, 100, -768, heart at -923, 100, -859 (reach 128)
+[17:23:36] [Server thread] [INFO] [SkyShots] land wastes at -923, 102, -859, camera at y=114
+[17:23:36] [Server thread] [INFO] [SkyShots] land sea: closest at -896, 100, -672, heart at -1117, 100, -487 (reach 128)
+[17:23:36] [Server thread] [INFO] [SkyShots] land sea at -1117, 63, -487, camera at y=69
+[17:23:36] [Render thread] [INFO] [SkyShots] shaders in use: false, dome: color
+[17:23:39] [Server thread] [INFO] [SkyShots] scarlet site -922 102 -858, cave BlockPos{x=-915, y=17, z=-854}, sea BlockPos{x=-921, y=63, z=-609}
+[17:23:39] [Render thread] [INFO] [SkyShots] scarlet plan: 131 steps
+[17:23:42] [Render thread] [INFO] [SkyShots] teleported to -921 103 -845 ok=true
+[17:23:42] [Render thread] [INFO] Loaded 116 advancements
+[17:23:47] [Server thread] [INFO] [SkyShots] q235 advancements loaded: 270, recipes 539
+[17:23:47] [Render thread] [INFO] Loaded 116 advancements
+[17:23:50] [Server thread] [INFO] [SkyShots] q250 PASS THALVEN: crafted Thalven's Moon Scroll {"irons_spellbooks:spell_container":{data:[{id:"behemothmoon:thalven_moon",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}}
+[17:23:50] [Server thread] [INFO] [SkyShots] q250 behemothmoon:thalven_moon: rarity LEGENDARY, mana 150, rest 20 s, cast 20, on true, loot false, forge false, school irons_spellbooks:ender, max 3, icon behemothmoon:textures/gui/spell_icons/thalven_moon.png
+[17:23:50] [Server thread] [INFO] [SkyShots] q250 PASS arcane anvil, with legendary ink: level 2
+[17:23:50] [Server thread] [INFO] [SkyShots] q250 PASS KORVATH: crafted Korvath's Verdict Scroll {"irons_spellbooks:spell_container":{data:[{id:"behemothmoon:korvath_verdict",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}}
+[17:23:50] [Server thread] [INFO] [SkyShots] q250 behemothmoon:korvath_verdict: rarity LEGENDARY, mana 180, rest 25 s, cast 20, on true, loot false, forge false, school irons_spellbooks:evocation, max 3, icon behemothmoon:textures/gui/spell_icons/korvath_verdict.png
+[17:23:50] [Server thread] [INFO] [SkyShots] q250 PASS arcane anvil, with legendary ink: level 2
+[17:23:50] [Server thread] [INFO] [SkyShots] q250 PASS YSMERA: crafted Ysmera's Ray Scroll {"irons_spellbooks:spell_container":{data:[{id:"behemothmoon:ysmera_ray",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}}
+[17:23:50] [Server thread] [INFO] [SkyShots] q250 behemothmoon:ysmera_ray: rarity LEGENDARY, mana 150, rest 20 s, cast 20, on true, loot false, forge false, school irons_spellbooks:blood, max 3, icon behemothmoon:textures/gui/spell_icons/ysmera_ray.png
+[17:23:50] [Server thread] [INFO] [SkyShots] q250 PASS arcane anvil, with legendary ink: level 2
+[17:23:50] [Server thread] [INFO] [SkyShots] q250 PASS LEGION: crafted Commander's Crescents Scroll {"irons_spellbooks:spell_container":{data:[{id:"behemothmoon:legion_crescents",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}}
+[17:23:50] [Server thread] [INFO] [SkyShots] q250 behemothmoon:legion_crescents: rarity LEGENDARY, mana 200, rest 25 s, cast 0, on true, loot false, forge false, school irons_spellbooks:fire, max 3, icon behemothmoon:textures/gui/spell_icons/legion_crescents.png
+[17:23:50] [Server thread] [INFO] [SkyShots] q250 PASS arcane anvil, with legendary ink: level 2
+[17:23:50] [Server thread] [INFO] [SkyShots] q250 PASS KHAR_ZUUL: crafted Black Sun Scroll {"irons_spellbooks:spell_container":{data:[{id:"behemothmoon:khar_zuul_black_sun",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}}
+[17:23:50] [Server thread] [INFO] [SkyShots] q250 behemothmoon:khar_zuul_black_sun: rarity LEGENDARY, mana 300, rest 40 s, cast 30, on true, loot false, forge false, school irons_spellbooks:eldritch, max 3, icon behemothmoon:textures/gui/spell_icons/khar_zuul_black_sun.png
+[17:23:50] [Server thread] [INFO] [SkyShots] q250 PASS arcane anvil, with legendary ink: level 2
+[17:23:50] [Server thread] [INFO] [SkyShots] q250 a scroll says: [Black Sun Scroll, Behemoth Moon,  Level 3 (Legendary),  Pulls in, then bursts,  360 Damage,  7 Block Radius,  1.5s Cast Time, , When in Spell Book:,  450 Mana Cost,  40s Cooldown, Eldritch]
+[17:23:50] [Server thread] [WARN] Can't keep up! Is the server overloaded? Running 35906ms or 718 ticks behind
+[17:23:51] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q250_sort_bulle.png  sky=2.337 ms/frame over 143 frames  fps=12  land=scarlet_wastes  dome=color
+[17:23:52] [ForkJoinPool.commonPool-worker-1] [ERROR] Failed at connecting Epic Fight web server: java.net.ConnectException
+[17:23:53] [Server thread] [INFO] [SkyShots] q250 THALVEN cast from the scroll: CONSUME, casting true
+[17:23:54] [Render thread] [INFO] Loaded 116 advancements
+[17:23:55] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q250_sort_thalven_0.png  sky=1.153 ms/frame over 22 frames  fps=7  land=scarlet_wastes  dome=color
+[17:23:55] [Server thread] [INFO] [SkyShots] q235 389 wound: husk -196.8 by player
+[17:23:55] [Server thread] [INFO] [SkyShots] q235 389 wound: husk -196.8 by player
+[17:23:55] [Server thread] [INFO] [SkyShots] q235 389 wound: husk -196.8 by player
+[17:23:56] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q250_sort_thalven_1.png  sky=0.649 ms/frame over 8 frames  fps=7  land=scarlet_wastes  dome=color
+[17:23:57] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q250_sort_thalven_2.png  sky=0.803 ms/frame over 8 frames  fps=7  land=scarlet_wastes  dome=color
+[17:23:58] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q250_sort_thalven_3.png  sky=1.222 ms/frame over 8 frames  fps=7  land=scarlet_wastes  dome=color
+[17:23:59] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q250_sort_thalven_4.png  sky=0.819 ms/frame over 8 frames  fps=8  land=scarlet_wastes  dome=color
+[17:24:00] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q250_sort_thalven_5.png  sky=0.661 ms/frame over 8 frames  fps=8  land=scarlet_wastes  dome=color
+[17:24:01] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q250_sort_thalven_6.png  sky=0.945 ms/frame over 8 frames  fps=9  land=scarlet_wastes  dome=color
+[17:24:02] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q250_sort_thalven_7.png  sky=0.719 ms/frame over 8 frames  fps=7  land=scarlet_wastes  dome=color
+[17:24:02] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q250_sort_thalven_8.png  sky=0.907 ms/frame over 9 frames  fps=13  land=scarlet_wastes  dome=color
+[17:24:05] [Server thread] [INFO] [SkyShots] q250 PASS THALVEN: lost [197, 197, 197, 0] (in front, beside, beside, far), scroll left 0 air, rest false
+[17:24:07] [Server thread] [INFO] [SkyShots] q250 KORVATH cast from the scroll: CONSUME, casting true
+[17:24:08] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q250_sort_korvath_0.png  sky=0.685 ms/frame over 85 frames  fps=15  land=scarlet_wastes  dome=color
+[17:24:08] [Server thread] [INFO] [SkyShots] q235 647 wound: husk -196.8 by player
+[17:24:08] [Server thread] [INFO] [SkyShots] q235 647 wound: husk -196.8 by player
+[17:24:08] [Server thread] [INFO] [SkyShots] q235 647 wound: husk -196.8 by player
+[17:24:08] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q250_sort_korvath_1.png  sky=0.637 ms/frame over 9 frames  fps=16  land=scarlet_wastes  dome=color
+[17:24:09] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q250_sort_korvath_2.png  sky=0.586 ms/frame over 9 frames  fps=16  land=scarlet_wastes  dome=color
+[17:24:09] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q250_sort_korvath_3.png  sky=0.646 ms/frame over 9 frames  fps=16  land=scarlet_wastes  dome=color
+[17:24:10] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q250_sort_korvath_4.png  sky=0.620 ms/frame over 9 frames  fps=16  land=scarlet_wastes  dome=color
+[17:24:11] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q250_sort_korvath_5.png  sky=0.722 ms/frame over 10 frames  fps=15  land=scarlet_wastes  dome=color
+[17:24:11] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q250_sort_korvath_6.png  sky=0.639 ms/frame over 10 frames  fps=16  land=scarlet_wastes  dome=color
+[17:24:12] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q250_sort_korvath_7.png  sky=0.627 ms/frame over 9 frames  fps=16  land=scarlet_wastes  dome=color
+[17:24:12] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q250_sort_korvath_8.png  sky=0.676 ms/frame over 10 frames  fps=18  land=scarlet_wastes  dome=color
+[17:24:15] [Server thread] [INFO] [SkyShots] q250 PASS KORVATH: lost [197, 197, 197, 0] (in front, beside, beside, far), scroll left 0 air, rest false
+[17:24:17] [Server thread] [INFO] [SkyShots] q250 YSMERA cast from the scroll: CONSUME, casting true
+[17:24:18] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q250_sort_ysmera_0.png  sky=0.614 ms/frame over 91 frames  fps=16  land=scarlet_wastes  dome=color
+[17:24:18] [Server thread] [INFO] [SkyShots] q235 850 wound: husk -32.8 by player
+[17:24:18] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q250_sort_ysmera_1.png  sky=0.617 ms/frame over 8 frames  fps=16  land=scarlet_wastes  dome=color
+[17:24:18] [Server thread] [INFO] [SkyShots] q235 854 wound: husk -32.8 by player
+[17:24:18] [Server thread] [INFO] [SkyShots] q235 858 wound: husk -32.8 by player
+[17:24:19] [Server thread] [INFO] [SkyShots] q235 862 wound: husk -32.8 by player
+[17:24:19] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q250_sort_ysmera_2.png  sky=0.641 ms/frame over 10 frames  fps=16  land=scarlet_wastes  dome=color
+[17:24:19] [Server thread] [INFO] [SkyShots] q235 866 wound: husk -32.8 by player
+[17:24:19] [Server thread] [INFO] [SkyShots] q235 870 wound: husk -32.8 by player
+[17:24:19] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q250_sort_ysmera_3.png  sky=0.619 ms/frame over 10 frames  fps=16  land=scarlet_wastes  dome=color
+[17:24:20] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q250_sort_ysmera_4.png  sky=0.626 ms/frame over 10 frames  fps=16  land=scarlet_wastes  dome=color
+[17:24:21] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q250_sort_ysmera_5.png  sky=0.629 ms/frame over 10 frames  fps=18  land=scarlet_wastes  dome=color
+[17:24:21] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q250_sort_ysmera_6.png  sky=0.538 ms/frame over 9 frames  fps=18  land=scarlet_wastes  dome=color
+[17:24:22] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q250_sort_ysmera_7.png  sky=0.609 ms/frame over 10 frames  fps=16  land=scarlet_wastes  dome=color
+[17:24:22] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q250_sort_ysmera_8.png  sky=0.708 ms/frame over 10 frames  fps=16  land=scarlet_wastes  dome=color
+[17:24:25] [Server thread] [INFO] [SkyShots] q250 PASS YSMERA: lost [197, 0, 0, 0] (in front, beside, beside, far), scroll left 0 air, rest false
+[17:24:27] [Server thread] [INFO] [SkyShots] q250 LEGION cast from the scroll: CONSUME, casting true
+[17:24:27] [Server thread] [INFO] [SkyShots] q235 1029 wound: husk -65.6 by player
+[17:24:27] [Server thread] [INFO] [SkyShots] q235 1030 wound: husk -1.0 by onFire
+[17:24:27] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q250_sort_legion_0.png  sky=0.638 ms/frame over 79 frames  fps=16  land=scarlet_wastes  dome=color
+[17:24:27] [Server thread] [INFO] [SkyShots] q235 1034 wound: husk -64.6 by player
+[17:24:27] [Server thread] [INFO] [SkyShots] q235 1035 wound: husk -1.0 by onFire
+[17:24:27] [Server thread] [INFO] [SkyShots] q235 1039 wound: husk -64.6 by player
+[17:24:28] [Server thread] [INFO] [SkyShots] q235 1040 wound: husk -1.0 by onFire
+[17:24:28] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q250_sort_legion_1.png  sky=0.626 ms/frame over 9 frames  fps=16  land=scarlet_wastes  dome=color
+[17:24:28] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q250_sort_legion_2.png  sky=0.572 ms/frame over 10 frames  fps=16  land=scarlet_wastes  dome=color
+[17:24:29] [Server thread] [INFO] [SkyShots] q235 1060 wound: husk -1.0 by onFire
+[17:24:29] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q250_sort_legion_3.png  sky=0.652 ms/frame over 10 frames  fps=16  land=scarlet_wastes  dome=color
+[17:24:30] [Server thread] [INFO] [SkyShots] q235 1080 wound: husk -1.0 by onFire
+[17:24:30] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q250_sort_legion_4.png  sky=0.738 ms/frame over 10 frames  fps=17  land=scarlet_wastes  dome=color
+[17:24:30] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q250_sort_legion_5.png  sky=0.593 ms/frame over 10 frames  fps=17  land=scarlet_wastes  dome=color
+[17:24:31] [Server thread] [INFO] [SkyShots] q235 1100 wound: husk -1.0 by onFire
+[17:24:31] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q250_sort_legion_6.png  sky=0.580 ms/frame over 10 frames  fps=17  land=scarlet_wastes  dome=color
+[17:24:31] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q250_sort_legion_7.png  sky=0.617 ms/frame over 11 frames  fps=17  land=scarlet_wastes  dome=color
+[17:24:32] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q250_sort_legion_8.png  sky=0.690 ms/frame over 10 frames  fps=17  land=scarlet_wastes  dome=color
+[17:24:35] [Server thread] [INFO] [SkyShots] q250 PASS LEGION: lost [201, 0, 0, 0] (in front, beside, beside, far), scroll left 0 air, rest false
+[17:24:36] [Server thread] [INFO] [SkyShots] q250 KHAR_ZUUL cast from the scroll: CONSUME, casting true
+[17:24:38] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q250_sort_khar_zuul_0.png  sky=0.626 ms/frame over 98 frames  fps=16  land=scarlet_wastes  dome=color
+[17:24:38] [Render thread] [INFO] Loaded 116 advancements
+[17:24:38] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q250_sort_khar_zuul_1.png  sky=0.569 ms/frame over 9 frames  fps=17  land=scarlet_wastes  dome=color
+[17:24:39] [Server thread] [INFO] [SkyShots] q235 1262 wound: husk -196.8 by player
+[17:24:39] [Server thread] [INFO] [SkyShots] q235 1262 wound: husk -196.8 by player
+[17:24:39] [Server thread] [INFO] [SkyShots] q235 1262 wound: husk -196.8 by player
+[17:24:39] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q250_sort_khar_zuul_2.png  sky=0.571 ms/frame over 10 frames  fps=17  land=scarlet_wastes  dome=color
+[17:24:39] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q250_sort_khar_zuul_3.png  sky=0.511 ms/frame over 9 frames  fps=17  land=scarlet_wastes  dome=color
+[17:24:40] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q250_sort_khar_zuul_4.png  sky=0.623 ms/frame over 10 frames  fps=17  land=scarlet_wastes  dome=color
+[17:24:41] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q250_sort_khar_zuul_5.png  sky=0.626 ms/frame over 10 frames  fps=18  land=scarlet_wastes  dome=color
+[17:24:41] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q250_sort_khar_zuul_6.png  sky=0.575 ms/frame over 9 frames  fps=18  land=scarlet_wastes  dome=color
+[17:24:42] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q250_sort_khar_zuul_7.png  sky=0.661 ms/frame over 10 frames  fps=17  land=scarlet_wastes  dome=color
+[17:24:42] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q250_sort_khar_zuul_8.png  sky=0.562 ms/frame over 11 frames  fps=18  land=scarlet_wastes  dome=color
+[17:24:45] [Server thread] [INFO] [SkyShots] q250 PASS KHAR_ZUUL: lost [197, 197, 197, 0] (in front, beside, beside, far), scroll left 0 air, rest false
+[17:24:45] [Server thread] [INFO] [SkyShots] q250 PASS advancements true true
+[17:24:46] [Render thread] [INFO] [SkyShots] q235 done
+[17:24:51] [Render thread] [INFO] [SkyShots] done
+[17:24:51] [Render thread] [INFO] Stopping!
+[17:24:51] [Server thread] [INFO] SkyTester lost connection: Disconnected
+[17:24:51] [Server thread] [INFO] SkyTester left the game
+[17:24:51] [Server thread] [INFO] Stopping singleplayer server as player logged out
+[17:24:51] [Server thread] [INFO] Stopping server
+[17:24:51] [Server thread] [INFO] Saving players
+[17:24:51] [Server thread] [INFO] Saving worlds
+[17:24:52] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:overworld
+[17:24:52] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/irons_spellbooks:pocket_dimension
+[17:24:52] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/behemothmoon:memoire
+[17:24:52] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:the_end
+[17:24:52] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/behemothmoon:behemoon
+[17:24:52] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:the_nether
+[17:24:52] [Server thread] [INFO] ThreadedAnvilChunkStorage (skyshots_plain): All chunks are saved
+[17:24:52] [Server thread] [INFO] ThreadedAnvilChunkStorage (pocket_dimension): All chunks are saved
+[17:24:52] [Server thread] [INFO] ThreadedAnvilChunkStorage (memoire): All chunks are saved
+[17:24:52] [Server thread] [INFO] ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[17:24:52] [Server thread] [INFO] ThreadedAnvilChunkStorage (behemoon): All chunks are saved
+[17:24:52] [Server thread] [INFO] ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[17:24:52] [Server thread] [INFO] ThreadedAnvilChunkStorage: All dimensions are saved
+[17:24:53] [Server thread] [INFO] Data keys [epicfight:basic_attack_active, epicfight:combo_counter] for epicfight:basic_attack
+[17:24:53] [Server thread] [INFO] Data keys [epicfight:penalty_restore_counter, epicfight:penalty] for epicfight:guard
+[17:24:53] [Server thread] [INFO] Data keys [epicfight:parry_motion_counter, epicfight:penalty_restore_counter, epicfight:penalty, epicfight:last_active] for epicfight:parrying
+[17:24:53] [Server thread] [INFO] Data keys [epicfight:penalty_restore_counter, epicfight:penalty] for epicfight:impact_guard
+[17:24:53] [Server thread] [INFO] Data keys [epicfight:stacks, epicfight:resisting_damage_type, epicfight:tick_record] for epicfight:adaptive_skin
+[17:24:53] [Server thread] [INFO] Data keys [epicfight:tick_record] for epicfight:adrenaline_fiend
+[17:24:53] [Server thread] [INFO] Data keys [epicfight:stacks, epicfight:entity_id] for epicfight:bonebreaker
+[17:24:53] [Server thread] [INFO] Data keys [epicfight:entity_id, epicfight:tick_record] for epicfight:vengeance
+[17:24:53] [Server thread] [INFO] Data keys [epicfight:slam_protect_next_fall, epicfight:fall_distance] for epicfight:meteor_slam
+[17:24:53] [Server thread] [INFO] Data keys [epicfight:stacks] for epicfight:revelation
+[17:24:53] [Server thread] [INFO] Data keys [epicfight:slam_protect_next_fall] for epicfight:demolition_leap
+[17:24:53] [Server thread] [INFO] Data keys [epicfight:slam_protect_next_fall, epicfight:jump_count, epicfight:jump_key_pressed_last_tick] for epicfight:phantom_ascent
+[17:24:53] [Server thread] [INFO] Data keys [epicfight:last_hit_count] for epicfight:grasping_spire
+[17:24:53] [Server thread] [INFO] Data keys [epicfight:sheath] for epicfight:battojutsu_passive
+[17:24:53] [Server thread] [INFO] Data keys [epicfight:sheath] for epicfight:battojutsu
+[17:24:53] [Server thread] [INFO] Data keys [epicfight:combo_counter] for epicfight:blade_rush
+[17:24:53] [Server thread] [INFO] Data keys [epicfight:thrown_trident_entity_id] for epicfight:everlasting_allegiance
