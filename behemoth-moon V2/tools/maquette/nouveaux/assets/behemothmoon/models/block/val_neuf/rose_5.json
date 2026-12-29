@@ -1,0 +1,1 @@
+{"parent":"minecraft:block/block","render_type":"minecraft:cutout","textures":{"particle":"behemothmoon:block/val/rose","v":"behemothmoon:block/val/rose"},"elements":[{"from":[0,0,7],"to":[16,16,9],"faces":{"south":{"texture":"#v","uv":[10.0,14.0,12.0,16.0]},"north":{"texture":"#v","uv":[12.0,14.0,10.0,16.0]}}}]}

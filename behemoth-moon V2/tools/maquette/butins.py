@@ -35,15 +35,17 @@ if __name__ == '__main__':
     for n, L in T.items(): table(n, (2,4,L), (1,3,REPAS), (0,2,SOU))
     table('mine', (3,5,[('lunar_coal',9,2,7),('raw_lunar_silver',8,1,5),('selenite_gem',8,1,4),('lunar_silver_nugget',7,2,8),('lanterne_ronde',5,1,2),('jade_planks',6,2,8),('minecraft:rail',4,2,6)]), (1,2,REPAS))
     table('magie', (3,5,[('selenite_gem',8,1,4),('pollen_jade',7,1,4),('lumen_crystal',4,1,2),('glass_jar',6,1,2),('minecraft:paper',7,1,5),('minecraft:book',5,1,2),('moonbloom',6,1,3),('paillette_voute',5,1,3),('blank_lunar_seal',1,1,1)]), (1,2,REPAS))
+    table('temple', (3,5,[('selenite_gem',8,1,4),('paillette_voute',6,1,3),('etoffe_de_jade',6,1,3),('lunar_silver_ingot',5,1,3),('clochette_jade',6,1,2),('minecraft:book',5,1,2),('minecraft:paper',6,1,4),('lanterne_ronde',5,1,1),('jade_blossom_leaves',4,1,4)]), (1,3,REPAS))
+    table('offrandes', (4,6,[('pain_ilun',8,1,4),('orge_ilun',7,2,6),('feve_treille',7,2,6),('tranche_melon_lanterne',6,2,5),('jade_bell',6,1,3),('dawn_tulip',6,1,3),('lunar_silver_nugget',7,2,8),('etoffe_vert_mousse',5,1,3),('selenite_gem',4,1,2)]), (0,1,SOU))
     # recettes, en attente du Java
     R = f'{N}/recipes'; os.makedirs(R, exist_ok=True); K = {'P':'jade_planks','B':'val_boiserie','L':'lunar_silver_nugget','E':'etoffe_de_jade','V':'etoffe_vert_mousse','S':'minecraft:stick','G':'glass_jar','C':'minecraft:string','D':'val_boiserie_dalle','J':'jade_bell','F':'jade_leaves','A':'minecraft:brown_dye','K':'jade_chest'}
     ident = lambda i: i if ':' in i else 'behemothmoon:'+i
     def craft(nom, *m, n=1): json.dump({'type':'minecraft:crafting_shaped','category':'building','pattern':list(m),'key':{c:{'item':ident(K[c])} for c in sorted(set(''.join(m))-{' '})},'result':{'item':'behemothmoon:'+nom,'count':n}}, open(f'{R}/{nom}.json','w'), indent=1)
     craft('val_boiserie','PPP','PAP','PPP',n=8); craft('val_boiserie_dalle','BBB',n=6); craft('val_boiserie_escalier','B  ','BB ','BBB',n=4)
     craft('val_lit','EVE','BBB'); craft('val_tonneau','BDB','L L','BDB'); craft('val_caisse','SBS','BKB','SBS'); craft('val_etagere','BBB','GLG','BBB',n=2)
-    craft('val_auvent','VEV','S S',n=2); craft('val_etoffe','S','E','E',n=2); craft('val_nenuphar',' J ','FFF')
+    craft('val_auvent','VEV','S S',n=2); craft('val_etoffe','S','E','E',n=2); K.update(I='lunar_silver_ingot',O='minecraft:gold_ingot',J_='jade_log'); K['T'] = 'jade_log'; craft('val_cloche',' T ','III','OIO'); craft('val_nenuphar',' J ','FFF')
     # nénuphar du Val : rivières et mer du Val, par petites nappes
     W = f'{N}/worldgen'; os.makedirs(f'{W}/configured_feature/behemoon', exist_ok=True); os.makedirs(f'{W}/placed_feature/behemoon', exist_ok=True)
     json.dump({'type':'minecraft:random_patch','config':{'tries':14,'xz_spread':6,'y_spread':1,'feature':{'feature':{'type':'minecraft:simple_block','config':{'to_place':{'type':'minecraft:simple_state_provider','state':{'Name':'behemothmoon:val_nenuphar'}}}},'placement':[{'type':'minecraft:block_predicate_filter','predicate':{'type':'minecraft:all_of','predicates':[{'type':'minecraft:matching_blocks','blocks':'minecraft:air'},{'type':'minecraft:matching_fluids','offset':[0,-1,0],'fluids':'minecraft:water'}]}}]}}}, open(f'{W}/configured_feature/behemoon/val_nenuphar.json','w'), indent=1)
     json.dump({'feature':'behemothmoon:behemoon/val_nenuphar','placement':[{'type':'minecraft:rarity_filter','chance':3},{'type':'minecraft:in_square'},{'type':'minecraft:heightmap','heightmap':'WORLD_SURFACE_WG'},{'type':'minecraft:biome'}]}, open(f'{W}/placed_feature/behemoon/val_nenuphar.json','w'), indent=1)
-    print(len(T)+2, 'butins,', len(os.listdir(R)), 'recettes en attente')
+    print(len(T)+4, 'butins,', len(os.listdir(R)), 'recettes en attente')

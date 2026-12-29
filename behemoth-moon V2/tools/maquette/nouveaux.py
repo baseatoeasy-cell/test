@@ -77,3 +77,87 @@ TEINTE = [(38,104,88),(58,142,112),(92,184,142),(196,172,104),(232,212,160),(246
 im = src.copy(); im.putdata([(*TEINTE[min(len(TEINTE)-1, L.index(p)*len(TEINTE)//len(L))],255) if p[3] else (0,0,0,0) for p in src.get_flattened_data()]); im.save(f'{O}/textures/block/val/nenuphar.png')
 json.dump({'parent':'minecraft:block/lily_pad','render_type':'minecraft:cutout','textures':{k:'behemothmoon:block/val/nenuphar' for k in ('texture','particle')}}, open(f'{O}/models/block/val_neuf/nenuphar.json','w'))
 etats('val_nenuphar', {'':ref('nenuphar')})
+
+# ---- église : vitraux (2 de large, 5 de haut, trois sujets), grande rose 8 x 8, cloche. Lignes de plomb calculées sur les frontières des couleurs.
+import math
+from PIL import ImageDraw
+TV = RACINES[0]+'/behemothmoon/textures/block/val/'; PIERRE = Image.open(TV+'pierre.png').convert('RGBA')
+PLOMB = (34,38,48,255); VERRES = dict(nuit=(28,58,120), ciel=(52,118,176), lagon=(48,176,176), jade=(64,170,120), sapin=(28,104,84), or_=(236,184,72), miel=(222,134,52), ivoire=(244,234,206), rose=(196,104,150), prune=(104,64,146), lune=(214,232,240), rouge=(176,62,64))
+def verre(w, h, sujet, S=6):
+    """sujet(x, y) → (nom de verre, morceau) en pixels, ou None pour la pierre ; un trait de plomb à chaque changement de morceau"""
+    im = Image.new('RGBA', (w,h)); px = im.load(); P = PIERRE.load(); L = {(x,y): sujet(x+.5, y+.5) for x in range(-1,w+1) for y in range(-1,h+1)}
+    for x in range(w):
+        for y in range(h):
+            v = L[x,y]
+            if v is None: px[x,y] = P[x%PIERRE.width, y%PIERRE.height]; continue
+            if L[x+1,y] != v and (L[x+1,y] is None or x < w-1) or L[x,y+1] != v and (L[x,y+1] is None or y < h-1) or L[x-1,y] is None or L[x,y-1] is None: px[x,y] = PLOMB; continue
+            c = VERRES[v[0]]; k = 1+.13*math.sin(x*.9+hash(v[1])%7)*math.cos(y*.7+hash(v[1])%5)+((hash(str(v))%9)-4)*.022; px[x,y] = tuple(min(255,max(0,int(q*k))) for q in c)+(255,)
+    return im
+os.environ.setdefault('PYTHONHASHSEED','0')
+def h_(s): return sum(ord(c)*(i*7+3) for i,c in enumerate(str(s)))
+hash = h_                                                              # toujours les mêmes nuances d'une fois à l'autre
+def lancette(dessin):
+    def f(x,y):
+        d = abs(x-16); r = 26; haut = 25-math.sqrt(max(0, r*r-(d+r-15)**2)) if d < 15 else 99                  # tête en ogive
+        if d > 14.6 or y > 78.5 or y < haut: return None
+        if d > 12 or y > 75.5 or y < haut+3: return ('sapin' if int(y//6)%2 else 'or_', f'b{int(y//6)}{x>16}{d>12}')
+        return dessin(x-16,y)
+    return f
+def fond(x,y,c=('nuit','ciel')): i,j = int((x+y*.55+60)//7), int((y-x*.45+60)//9); return (c[(i+j)%2], f'{i},{j}')
+def s_arbre(x,y):
+    if y > 66: return ('sapin' if int((x+30)//6)%2 else 'jade', f's{int((x+30)//6)}')
+    if abs(x) < 1.8+max(0,y-52)*.18 and y > 34: return ('miel', f't{int(y//8)}')
+    for i,(a,b,r) in enumerate(((0,22,7),(-6,30,5.5),(6,30,5.5),(-5,40,4.6),(5,40,4.6),(0,34,5))):
+        if math.hypot(x-a,y-b) < r: return (('jade','lagon','jade','sapin','jade','lagon')[i], f'f{i}{x>a}')
+    return fond(x,y,('ciel','lagon'))
+def s_lune(x,y):
+    r = math.hypot(x,y-27)
+    if r < 8.5: return ('lune' if math.hypot(x+3.4,y-25) > 6.6 else 'ivoire', f'l{math.hypot(x+3.4,y-25) > 6.6}')
+    if r < 11.2: return ('or_', f'o{int((math.atan2(y-27,x)+math.pi)/math.pi*5)}')
+    for i,(b,q) in enumerate(((46,4.6),(57,3.7),(66.5,2.9))):
+        if math.hypot(x,y-b) < q: return ('lune' if (x < (i-1)*2.4) else 'prune', f'p{i}{x < (i-1)*2.4}')
+    return fond(x,y,('nuit','prune'))
+def s_lanterne(x,y):
+    if abs(x) < 6-abs(y-26)*.1 and 20 < y < 38:
+        return ('ivoire','fl') if abs(x) < 2.4 and 24 < y < 35 else ('or_', f'v{x>0}{y>29}')
+    if abs(x) < 7.5 and (17.5 < y <= 20 or 38 <= y < 41): return ('sapin', f'c{y>30}')
+    if math.hypot(x,y-15.5) < 2.6: return ('miel','an')
+    if y > 44 and abs(x-3.5*math.sin(y*.16)) < 3.4: return ('lagon' if int(y//7)%2 else 'ciel', f'r{int(y//7)}')
+    a = int((math.atan2(y-29,x)+math.pi)/math.pi*7); return (('miel','rouge') if y < 44 else ('jade','sapin'))[a%2], f'ra{a}{math.hypot(x,y-29) > 17}'
+SUJETS = {'arbre': s_arbre, 'lune': s_lune, 'lanterne': s_lanterne}
+V_ = Image.new('RGBA', (96,96), PLOMB)
+for i,n in enumerate(SUJETS): V_.paste(verre(32,80,lancette(SUJETS[n])), (i*32,0))
+V_.save(f'{O}/textures/block/val/vitraux.png')
+def rose(x,y):
+    x -= 64; y -= 64; r = math.hypot(x,y); a = (math.atan2(y,x)/math.tau+1+1/48)%1; s = lambda n,d=0: int((a*n+d)%n); ang = lambda n,d=0: ((a*n+d)%1-.5)
+    if r > 62.5: return None
+    if r > 57: return ('or_' if s(48)%2 else 'sapin', f'z{s(48)}')
+    if r < 9: return ('lune' if math.hypot(x+3.5,y-2.5) > 6.4 else 'ivoire', f'c{math.hypot(x+3.5,y-2.5) > 6.4}')
+    if r < 12.5: return ('or_', f'd{s(12)}')
+    if r < 32:                                                         # lotus de jade, douze pétales
+        k = ang(12); l = .5*math.sin(math.pi*min(1,(r-12.5)/19.5))**.75
+        return ('jade' if s(12)%2 else 'lagon', f'e{s(12)}{k>0}') if abs(k) < l else ('nuit', f'f{s(12,.5)}')
+    if r < 35: return ('or_', f'g{s(24)}')
+    if r < 57:                                                         # douze médaillons : la lune qui croît et décroît
+        q = s(12); t = (q+.5)/12*math.tau-math.tau/48; mx,my = 46*math.cos(t), 46*math.sin(t); e = math.hypot(x-mx,y-my)
+        if e < 7.4: p = (q-6)/6*7.4*1.9; return ('lune' if math.hypot(x-mx-p,y-my) > 7.4 else 'prune', f'h{q}{math.hypot(x-mx-p,y-my) > 7.4}')
+        if e < 9.6: return ('miel', f'i{q}{x>mx}')
+        return ('ciel' if r > 46 else 'nuit', f'j{s(12,.5)}{r>46}')
+R_ = verre(128,128,rose); R_.save(f'{O}/textures/block/val/rose.png')
+def panneau(n, tex, u, v, T):
+    """une case de verre de 2 pixels d'épaisseur ; u, v : la case dans l'image, T : côté de l'image en cases"""
+    k = 16/T; g = lambda a: [round(q,4) for q in a]; F_ = {'south': {'texture':'#v','uv':g([u*k,v*k,(u+1)*k,(v+1)*k])}, 'north': {'texture':'#v','uv':g([(u+1)*k,v*k,u*k,(v+1)*k])}}
+    json.dump({'parent':'minecraft:block/block','render_type':'minecraft:cutout','textures':{'particle':f'behemothmoon:block/val/{tex}','v':f'behemothmoon:block/val/{tex}'},'elements':[{'from':[0,0,7],'to':[16,16,9],'faces':F_}]}, open(f'{O}/models/block/val_neuf/{n}.json','w'), separators=(',',':'))
+E_ = {}
+for i,n in enumerate(SUJETS):
+    for p in range(10): panneau(f'vitrail_{n}_{p}','vitraux',i*2+p%2,4-p//2,6)
+    for f,r in R.items():
+        for p in range(10): E_[f'facing={f},part={p},sujet={n}'] = ref(f'vitrail_{n}_{p}',r)
+etats('val_vitrail', E_)
+for p in range(64): panneau(f'rose_{p}','rose',p%8,7-p//8,8)
+etats('val_rose', {f'facing={f},part={p}': ref(f'rose_{p}',r) for f,r in R.items() for p in range(64)})
+# cloche : pend sous une poutre, déborde de son bloc (3 de large)
+def rond(y,Y,r,t): return [b(8-r,y,8-r*.5,8+r,Y,8+r*.5,t), b(8-r*.5,y,8-r,8+r*.5,Y,8+r,t), b(8-r*.82,y,8-r*.82,8+r*.82,Y,8+r*.82,t)]
+modele('cloche', rond(-16,-12.5,16,'or')+rond(-12.5,-8,14.4,'bronze')+rond(-8,0,12.6,'bronze')+rond(0,1.6,13,'or')+rond(1.6,7,11.4,'bronze')+rond(7,10,8.6,'bronze')+rond(10,11.6,6,'or')+[b(6.5,11.6,6.5,9.5,16,9.5,'brun'), b(7,-19 if 0 else -16,7,9,-6,9,'ecorce')])
+etats('val_cloche', {'':ref('cloche')})
+'''un cierge de sélénite sert déjà : val_lampe_sel_haute'''

@@ -1,0 +1,1 @@
+{"parent":"minecraft:block/block","render_type":"minecraft:cutout","textures":{"particle":"behemothmoon:block/val/vitraux","v":"behemothmoon:block/val/vitraux"},"elements":[{"from":[0,0,7],"to":[16,16,9],"faces":{"south":{"texture":"#v","uv":[5.3333,0.0,8.0,2.6667]},"north":{"texture":"#v","uv":[8.0,0.0,5.3333,2.6667]}}}]}

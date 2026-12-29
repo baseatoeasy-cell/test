@@ -4,7 +4,7 @@ import blocs
 LANG = json.load(open(blocs.ASSETS + '/behemothmoon/lang/fr_fr.json'))
 from formes import LUM, COLL, ORIENTE, POSTES
 COLL.update(val_lit=[(0,0,0,16,9,16)], val_tonneau=[(1,0,1,15,16,15)], val_etagere=[(0,1,0,16,14,7)], val_auvent=[(0,9,0,16,14,16)], val_etoffe=[]); ORIENTE.update(val_etagere=True, val_auvent=True)
-NOUVEAUX = dict(val_lit='Lit du Val', val_tonneau='Tonneau du Val', val_caisse='Caisse du Val', val_etagere='Étagère du Val', val_auvent='Auvent de toile', val_etoffe='Étoffe à sécher', val_nenuphar='Nénuphar du Val', val_boiserie='Boiserie du Val', val_boiserie_dalle='Dalle de boiserie', val_boiserie_escalier='Escalier de boiserie')
+NOUVEAUX = dict(val_lit='Lit du Val', val_tonneau='Tonneau du Val', val_caisse='Caisse du Val', val_etagere='Étagère du Val', val_auvent='Auvent de toile', val_etoffe='Étoffe à sécher', val_nenuphar='Nénuphar du Val', val_vitrail='Vitrail du Val', val_rose='Grande rose du Val', val_cloche='Cloche du Val', val_boiserie='Boiserie du Val', val_boiserie_dalle='Dalle de boiserie', val_boiserie_escalier='Escalier de boiserie')
 GROUPES = ['Terrain', 'Toit', 'Étage', 'Bas', 'Jardin']
 def nom(e):
     n = blocs.lire(e)[0]; 
@@ -13,6 +13,7 @@ def nom(e):
     return 'Eau' if n == 'eau' else NOUVEAUX[n]+' (bloc nouveau)' if n in NOUVEAUX else LANG.get('block.behemothmoon.' + n, n)
 def lumiere(e):
     n, p = blocs.lire(e)
+    if n in ('val_vitrail','val_rose'): return 9
     if n.endswith('_vines') and p.get('tip') == 'true': return 12
     if n.startswith('feu_') and p.get('lit') == 'true': return 15
     if n == 'foyer_de_vesh': return 15 if p.get('lit') == 'true' else 0
@@ -32,6 +33,9 @@ def collision(e):
     if n.startswith('pnj:'): return []
     if n in COLL: return tourne(p.get('facing'), COLL[n]) if ORIENTE.get(n) else COLL[n]
     if SANS.search(n) and n != 'selenian_grass_block': return []
+    if n in ('val_vitrail','val_rose'): return tourne(p['facing'], [(0,0,7,16,16,9)])
+    if n == 'val_cloche': return [(0,0,0,16,16,16)]
+    if n == 'val_grande_porte': return [] if p.get('open') == 'true' else tourne(p['facing'], [(0,0,6,16,16,10)])
     if n == 'val_huis': return [] if p.get('open') == 'true' else tourne(p['facing'], [(0,0,6,16,16,10)])
     if n.endswith('_fence_gate'): return [] if p.get('open') == 'true' else [(0,0,6,16,24,10) if p['facing'] in ('north','south') else (6,0,0,10,24,16)]
     if n.endswith('_fence'):

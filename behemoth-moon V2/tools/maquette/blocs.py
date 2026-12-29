@@ -166,6 +166,7 @@ def etat(s):
     try: return etat_json(n, p, s)
     except KeyError as x:
         if 'aucune géométrie' not in str(x) and 'OBJ' not in str(x) and 'vanilla' not in str(x): raise
+        if p.get('open') == 'true' and 'aucune' in str(x) or n == 'val_grande_porte' and p.get('open') == 'true': return (dict(v=[((8,8,8),0,0)]*4, t='behemothmoon:block/crescent_planks', d='up', plat=False, n=(0,1,0), cull=None, lum=0, ombre=True, rt='cutout'),)      # le vide au milieu d'une grande porte ouverte
         BOITE.add(n); from formes import COLL; b = (COLL.get(n) or [(0,0,0,16,16,16)])[0]; T = json.load(open(chemin(f'behemothmoon/models/block/{n}.json'))).get('textures', {}) if os.path.exists(f'{ASSETS}/behemothmoon/models/block/{n}.json') else {}
         t = next((v for v in T.values() if ':block/' in v and os.path.exists(f"{ASSETS}/behemothmoon/textures/{v.split(':')[1]}.png")), 'behemothmoon:block/jade_planks')
         return tuple(dict(v=[(((b[0] if c[0]=='W' else b[3]), (b[1] if c[1]=='D' else b[4]), (b[2] if c[2]=='N' else b[5])), 0 if i < 2 else 16, 0 if i in (0,3) else 16) for i, c in enumerate(FACE[d].split())], t=t, d=d, plat=True, n=VEC[d], cull=None, lum=0, ombre=True, rt='cutout') for d in DIRS)

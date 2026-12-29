@@ -148,7 +148,7 @@ def controle(monde, dim, o, m):
             for i in range(9):
                 c = E((a[0]+d[0]*(i%3), a[1]+i//3, a[2]+d[2]*(i%3)))
                 if not c or not c.startswith('val_oculus') or f'part={i}' not in c: dit('verrière incomplète', q); break
-        if n == 'val_huis' or n == 'val_grande_porte': dit("porte que les habitants n'ouvrent pas", q)
+        if n in ('val_huis','val_grande_porte') and p.get('open') != 'true': dit("porte que les habitants n'ouvrent pas", q)
         if n in POSTES and POSTES[n] != m.METIER: dit("poste d'un autre métier", q)
         if n == 'val_lit':
             d = DV[p['facing']]; k = 1 if p['part'] == 'foot' else -1; a = E((x+k*d[0], y, z+k*d[2]))
@@ -239,10 +239,10 @@ def controle(monde, dim, o, m):
             if not any(q in ici for q in la(c)): ko.append(f'chemin du dehors coupé : {n} {c}')
     # 5. trous : l'air des pièces ne doit pas atteindre le dehors, ni passer par le toit
     ferme = {(a+o[0],b+o[1],c+o[2]) for a,b,c in getattr(m, 'BAIES', ())}
-    bouche = lambda q: q in ferme or bool(E(q)) and ('_door[' in E(q) or lire(E(q))[0] in ('val_ogive','val_oculus','croissant_hublot','croissant_traversee','legion_rosace'))
+    bouche = lambda q: q in ferme or bool(E(q)) and ('_door[' in E(q) or lire(E(q))[0] in ('val_ogive','val_oculus','val_vitrail','val_rose','val_grande_porte','croissant_hublot','croissant_traversee','legion_rosace'))
     couv = collections.defaultdict(int)
     for (x,y,z), (e, g) in monde.items():
-        if g and not e.startswith(('pnj:','jade_vines','violet_vines')): couv[x,z] = max(couv[x,z], y)
+        if g and 'leaves' not in e and not e.startswith(('pnj:','jade_vines','violet_vines')): couv[x,z] = max(couv[x,z], y)
     cols = {(x,z) for a,_,c,A,_,C in tout for x in range(a+o[0], A+o[0]+1) for z in range(c+o[2], C+o[2]+1)}
     dedans = {(a+o[0], c+o[2]) for a,b,c in [*m.PIECES.values(), *m.BUTS.values()]}; air = {(q[0], -(-q[1]//16), q[2]) for q in vu if (q[0],q[2]) in dedans and dans((q[0], -(-q[1]//16), q[2]), tout) and not bouche((q[0], -(-q[1]//16), q[2])) and couv[q[0],q[2]] > -(-q[1]//16)}; F = collections.deque(air); troues = {}; de = {}
     while F:
@@ -254,6 +254,7 @@ def controle(monde, dim, o, m):
             if (r[0],r[2]) not in cols:
                 if dans(q, m.DEDANS): troues.setdefault('mur percé', []).append(q)
                 continue
+            if couv[r[0],r[2]] < r[1] and dans(r, getattr(m, 'TERRASSES', ())): continue
             if couv[r[0],r[2]] < r[1]: de.setdefault(r, q); troues.setdefault('trou dans le toit', []).append(r); continue
             air.add(r); de[r] = q; F.append(r)
     if DEBUG:
