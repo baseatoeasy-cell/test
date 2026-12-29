@@ -118,17 +118,18 @@ public final class Failles {
             return null;
         }
         // v2.46.0 (Alexandre, 29/12: "for the End, only creatures of the End, the Nether the same"): mods that add their monsters to every biome
-        // of every dimension put them here too. Only those of this world are kept: made by its own mod, or met nowhere else.
+        // of every dimension put them here too. Only those of this world are kept: made by its own mod, or by a mod that peoples no other world
+        // (the End's own mods, those that add to the Aether; not Born in Chaos, that keeps two of its monsters for the Nether alone).
         Map<EntityType<?>, Integer> tous = habitants(s, w), m = new LinkedHashMap<>();
-        java.util.Set<EntityType<?>> ailleurs = new java.util.HashSet<>();
+        java.util.Set<String> ailleurs = new java.util.HashSet<>();
         for (ServerLevel o : s.getAllLevels()) {
             if (o != w && !o.dimension().location().getNamespace().equals(BehemothMoon.MOD_ID)) {
-                ailleurs.addAll(habitants(s, o).keySet());
+                habitants(s, o).keySet().forEach(t -> ailleurs.add(EntityType.getKey(t).getNamespace()));
             }
         }
         tous.forEach((t, poids) -> {
             String mod = EntityType.getKey(t).getNamespace();
-            if (!mod.equals("minecraft") && (mod.equals(id.getNamespace()) || !ailleurs.contains(t))) {
+            if (!mod.equals("minecraft") && (mod.equals(id.getNamespace()) || !ailleurs.contains(mod))) {
                 m.put(t, poids);
             }
         });
