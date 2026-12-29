@@ -22,4 +22,4 @@ COLL['tabouret_val'] = [(2.5,0,2.5,13.5,9,13.5)]
 for i, b in re.findall(r'new Desk\([^"]*"(\w+)".*?new Box\(([^)]*)\)', open(JAVA+'val/ValStations.java').read()): COLL.setdefault(i, [tuple(num(b))])
 POSTES = {i: j.lower() for j, i in re.findall(r'Job\.(\w+), "(\w+)"', open(JAVA+'val/ValStations.java').read())}
 LUM.update(jade_blossom_leaves=10, jade_door=5, jade_trapdoor=4, firefly_jar=14, jade_moss=3, crescent_moss=3, lumen_crystal=12, jade_vines=3, violet_vines=3, moonbloom=6, starpetal=3, starlace=2, selenite_rose=7, moon_lantern=11,
-           crescent_door=5, crescent_trapdoor=4, charred_door=5, charred_trapdoor=4, enclume_selenite=0)
+           crescent_door=5, crescent_trapdoor=4, charred_door=5, charred_trapdoor=4, enclume_selenite=0, fumoir_de_campagne=13, lumen_frond=9, melon_lanterne=4)

@@ -1,6 +1,6 @@
 """python3 robot.py val/tisserand […] [-v] : contrôle chaque bâtiment sur chaque terrain. Une ligne par bâtiment, le détail seulement s'il y a un défaut.
 Un bâtiment (module) donne : BAT, PARCELLE, DEPART, BUTS {nom: case}, PIECES {nom: case} (toutes reliées SANS SORTIR), DEDANS [(x0,y0,z0,x1,y1,z1)] volumes intérieurs murs compris,
-OUVERT [volumes] parties ouvertes au vent (on n'y cherche que les trous du toit), BAIES [cases] ouvertures voulues, METIER (ou None),
+OUVERT [volumes] parties ouvertes au vent (on n'y cherche que les trous du toit), TERRASSES [volumes] à ciel ouvert où l'on circule, BAIES [cases] ouvertures voulues, METIER (ou None),
 PAR_DEHORS {nom: case} facultatif : à atteindre sans passer par la maison (un escalier extérieur, par exemple)."""
 import sys, collections, functools
 import blocs, maquette, plan
@@ -18,6 +18,7 @@ V6 = [(0,-1,0),(0,1,0),(0,0,-1),(0,0,1),(-1,0,0),(1,0,0)]; OP = [1,0,3,2,5,4]
 
 def controle(monde, dim, o, m):
     porte, buts = m.DEPART, {**m.PIECES, **m.BUTS}
+    monde = {q: (('eau', 0) if v[0].startswith(('lumen_frond','selenian_seagrass')) else v) for q, v in monde.items()}
     W, H, L = dim; E = lambda q: monde.get(q, (None,0))[0]; ko = []
     loc = lambda q: (q[0]-o[0], q[1]-o[1], q[2]-o[2]); dit = lambda t, q: ko.append(f'{t} en {loc(q)} : {E(q)}')
     S = getattr(m, 'SOLS', plan.VAL); bat = [q for q, v in monde.items() if v[1] and not v[0].startswith('pnj:')]; pnj = [q for q, v in monde.items() if v[0].startswith('pnj:')]
@@ -30,18 +31,23 @@ def controle(monde, dim, o, m):
             for dy in (-1,0,1):
                 for dz in (-1,0,1):
                     n = abs(dx)+abs(dy)+abs(dz)
-                    if n == 1 or n == 2 and dy and (E((x,y,z)) or '').endswith('_escalier'):
+                    if n == 1 or n == 2 and dy and any(w in (E((x,y,z)) or '') for w in ('_escalier','_stairs')):
                         q = (x+dx,y+dy,z+dz)
                         if q in bs and q not in vus: vus.add(q); F.append(q)
     for q in bat:
-        if q not in vus: dit('flotte', q)
+        if q not in vus and not (E(q) == 'moon_lily' and E((q[0],q[1]-1,q[2])) == 'eau'): dit('flotte', q)
+    # rien ne doit crever le toit, sauf la cheminée et ce qui est voulu
+    pl = getattr(m, 's', None)
+    for q in bat if hasattr(pl, 'surface') else ():
+        l = loc(q)
+        if monde[q][1] != 1 and (l[0],l[2]) in pl.surface and l[1] >= pl.surface[l[0],l[2]] and l not in pl.perce and not E(q).startswith('val_fleuron'): dit('dépasse du toit', q)
     # 2. chaque pièce a son appui
     haut = lambda e: bool(e) and (masque(e) >> 1 & 1 or any(b[4] >= 15 for b in coll(e)))
     for q in bat:
         x,y,z = q; e = E(q); n, p = lire(e); b, h = E((x,y-1,z)), E((x,y+1,z)); vois = lambda d: E((x+DV[d][0],y,z+DV[d][2]))
         if n in FLEURS and lire(b or '')[0] not in SOLS | {S['herbe'], S['terre']}: dit('fleur sans terre', q)
         if n in SOUS and not (h and (masque(h) & 1 or lire(h)[0] == n or lire(h)[0] == 'jade_fence')): dit('suspension sans attache', q)
-        if n in SUR and not b: dit('posé dans le vide', q)
+        if n in SUR and not b and lire(h or '')[0] != 'jade_fence': dit('posé dans le vide', q)
         if n == 'firefly_jar' and not (h if p['hanging'] == 'true' else b): dit('bocal sans appui', q)
         if n in ('val_arche','val_ogive') and n == 'val_arche' and not vois(CCW[OPP[p['facing']]] if False else {'south':'west','west':'north','north':'east','east':'south'}[p['facing']]): dit('console sans mur', q)
         if n.startswith('val_tenture'):
@@ -83,9 +89,10 @@ def controle(monde, dim, o, m):
         if not (0 <= x < W and 0 <= z < L): return r
         for j in range(H):
             e = E((x,j,z))
+            if e == 'eau' and E((x,j+1,z)) != 'eau' and libre(x, j*16+8, z): r.append(j*16+8)       # on nage
             if not e or e == 'eau' or '_door[' in e or e.startswith('feu_'): continue
             for t in {round(c[4]) for c in coll(e) if c[0] < 12.8 and c[3] > 3.2 and c[2] < 12.8 and c[5] > 3.2}:
-                if libre(x, j*16+t, z): r.append(j*16+t)
+                if libre(x, j*16+t, z) and E((x,(j*16+t)//16,z)) != 'eau': r.append(j*16+t)
         return sorted(set(r))
     # une marche d'escalier offre aussi son demi-niveau
     def voisins(x, y, z):
@@ -94,8 +101,8 @@ def controle(monde, dim, o, m):
                 k = t-y
                 if k > 20: continue                      # une chute, elle, n'a pas de limite : c'est ainsi qu'on trouve les fosses
                 e = E((x+dx, (t-1)//16, z+dz)); saut = k > 10 and not (e and (e.endswith(']') and 'escalier' in e and lire(e)[1].get('facing') == d or 'stairs' in e))
-                if saut and not libre(x, y+20, z, 1.8): continue
-                if k < 0 and not libre(x+dx, t, z+dz, 1.95-k/16): continue      # on ne tombe pas à travers un plancher
+                if saut and not libre(x, y+16, z, 1.8): continue
+                if k < -10 and not libre(x+dx, t, z+dz, 1.95-k/16): continue      # on ne tombe pas à travers un plancher
                 yield (x+dx, t, z+dz), k
     dep = (porte[0]+o[0], None, porte[2]+o[2]); dy = [t for t in appuis(dep[0], dep[2]) if t <= (porte[1]+o[1])*16+16]
     if not dy: return [f'départ impossible en {porte}'], {}
@@ -117,14 +124,14 @@ def controle(monde, dim, o, m):
         if not any(a == x+o[0] and c == z+o[2] and abs(t/16-(y+o[1])) < (4 if 'hors' in nom else .6) for a,t,c in vu): ko.append(f'inaccessible : {nom} {(x,y,z)}')
     # 4. circulation intérieure : de la première pièce à toutes les autres sans mettre un pied dehors
     dans = lambda q, V: any(a <= q[0]-o[0] <= A and b <= q[1]-o[1] <= B and c <= q[2]-o[2] <= C for a,b,c,A,B,C in V)
-    tout = list(m.DEDANS)+list(getattr(m, 'OUVERT', ())); la = lambda c: [q for q in vu if q[0] == c[0]+o[0] and q[2] == c[2]+o[2] and abs(q[1]/16-(c[1]+o[1])) < .6]
+    tout = list(m.DEDANS)+list(getattr(m, 'OUVERT', ())); circule = tout+list(getattr(m, 'TERRASSES', ())); la = lambda c: [q for q in vu if q[0] == c[0]+o[0] and q[2] == c[2]+o[2] and abs(q[1]/16-(c[1]+o[1])) < .6]
     P = list(m.PIECES.items()); d0 = la(P[0][1]) if P else []
     if d0:
         ici = set(d0); F = collections.deque(d0)
         while F:
             q = F.popleft()
             for r, k in voisins(*q):
-                if r not in ici and k > -20 and dans((r[0], -(-r[1]//16), r[2]), tout): ici.add(r); F.append(r)
+                if r not in ici and k > -20 and dans((r[0], -(-r[1]//16), r[2]), circule): ici.add(r); F.append(r)
         for n, c in P[1:]:
             if not any(q in ici for q in la(c)): ko.append(f"il faut sortir pour aller à : {n} {c}")
     # chemins du dehors : ces buts doivent s'atteindre sans traverser la maison (sinon un escalier extérieur bouché passe inaperçu)
@@ -143,17 +150,23 @@ def controle(monde, dim, o, m):
     for (x,y,z), (e, g) in monde.items():
         if g and not e.startswith(('pnj:','jade_vines','violet_vines')): couv[x,z] = max(couv[x,z], y)
     cols = {(x,z) for a,_,c,A,_,C in tout for x in range(a+o[0], A+o[0]+1) for z in range(c+o[2], C+o[2]+1)}
-    air = {(q[0], -(-q[1]//16), q[2]) for q in vu if dans((q[0], -(-q[1]//16), q[2]), tout) and not bouche((q[0], -(-q[1]//16), q[2]))}; F = collections.deque(air); troues = {}
+    dedans = {(a+o[0], c+o[2]) for a,b,c in [*m.PIECES.values(), *m.BUTS.values()]}; air = {(q[0], -(-q[1]//16), q[2]) for q in vu if (q[0],q[2]) in dedans and dans((q[0], -(-q[1]//16), q[2]), tout) and not bouche((q[0], -(-q[1]//16), q[2])) and couv[q[0],q[2]] > -(-q[1]//16)}; F = collections.deque(air); troues = {}; de = {}
     while F:
         q = F.popleft(); a = E(q)
         for d, v in enumerate(V6):
             r = (q[0]+v[0], q[1]+v[1], q[2]+v[2]); b = E(r)
             if r in air or a and masque(a) >> d & 1 or b and masque(b) >> OP[d] & 1 or bouche(r): continue
+            if d > 1 and not dans(r, tout) and not dans(q, m.DEDANS): continue                  # sorti par le côté d'une partie ouverte
             if (r[0],r[2]) not in cols:
                 if dans(q, m.DEDANS): troues.setdefault('mur percé', []).append(q)
                 continue
-            if couv[r[0],r[2]] < r[1]: troues.setdefault('trou dans le toit', []).append(r); continue
-            air.add(r); F.append(r)
+            if couv[r[0],r[2]] < r[1]: de.setdefault(r, q); troues.setdefault('trou dans le toit', []).append(r); continue
+            air.add(r); de[r] = q; F.append(r)
+    if DEBUG:
+        for n, l in troues.items():
+            q = l[0]; c = [q]
+            while q in de and len(c) < 14: q = de[q]; c.append(q)
+            print('  ', n, [(loc(q), E(q)) for q in c])
     for n, l in troues.items():
         for q in sorted(set(l))[:4]: ko.append(f'{n} en {loc(q)}')
     # 6. ce qu'il faut pour vivre là : un lit, le poste, tous deux atteignables
@@ -187,7 +200,7 @@ def controle(monde, dim, o, m):
     toits = {}
     for (x,y,z), (e, g) in monde.items():
         if g in (1,2): toits[x,z] = max(toits.get((x,z), 0), y)
-    sombre = [q for q in vu if (q[0],q[2]) in toits and toits[q[0],q[2]] > q[1]//16 and lum.get((q[0], -(-q[1]//16), q[2]), 0) == 0]
+    sombre = [q for q in vu if dans((q[0], -(-q[1]//16), q[2]), tout) and toits.get((q[0],q[2]), -9) > q[1]//16 and lum.get((q[0], -(-q[1]//16), q[2]), 0) == 0]
     for q in sombre[:6]: ko.append(f'coin sombre couvert : {loc((q[0], q[1]//16, q[2]))}')
     # 8. sol : pas de vide sous la parcelle
     for q in bat:

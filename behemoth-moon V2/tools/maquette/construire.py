@@ -9,7 +9,7 @@ def scenes(m, sites=None):
     c = [org[0]+(x0+x1)/2, org[1]+6, org[2]+(z0+z1)/2]; t = max(x1-x0, z1-z0, max(k[1] for k in m.BAT))
     vues = getattr(m, 'VUES', None) or [('Rue',.5,.35,1.75),('Façade',0,.15,1.6),('Est',1.45,.3,1.65),('Jardin',2.7,.45,1.75),('Ouest',-1.4,.3,1.65),('Dessus',0,1.5,2.2)]
     for q in sites or SITES(m):
-        q = dict(q); q['naturel'] = q['naturel'](m.PARCELLE); q['arbres'] = q.get('arbres', lambda p: ())(m.PARCELLE)
+        q = dict(q); q['naturel'] = q['naturel'](m.PARCELLE); q['arbres'] = q.get('arbres', lambda p: ())(m.PARCELLE) if getattr(m, 'SOLS', plan.VAL) is plan.VAL else ()          # arbres de jade : le Val seulement
         w, tops = plan.terrain(m.BAT, parcelle=m.PARCELLE, rue=getattr(m, 'rue', None), dim=dim, o=org, sols=getattr(m, 'SOLS', plan.VAL), **q)
         d = m.DEPART; o.append(dict(nom=q['nom'], monde=w, tops=tops, dim=dim, o=org, centre=c, entree=[d[0]+org[0], tops.get((d[0],d[2]),0)+1+org[1], d[2]+org[2], 3.0], vues=[dict(n=n, v=[a, b, k*t+4]) for n,a,b,k in vues]))
     return o

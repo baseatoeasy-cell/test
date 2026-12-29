@@ -60,13 +60,16 @@ VAL = dict(herbe='selenian_grass_block', terre='selenian_soil', roche='lunar_sto
 LEGION = dict(herbe='scarlet_ash', terre='scorched_rock', roche='scorched_rock', brin='ember_shrub', plantes=['ember_bloom'])
 CROISSANT = dict(herbe='regolith', terre='regolith', roche='lunar_stone', brin='violet_tuft', plantes=['moon_violet','night_orchid'])
 def lisse(t): t = max(0, min(1, t)); return t*t*(3-2*t)
-def terrain(bat, nom, naturel, parcelle, marge=7, eau=None, dim=(48, 42, 46), o=(12, 13, 18), graine=4, arbres=(), rue=None, sols=VAL):
+def terrain(bat, nom, naturel, parcelle, marge=7, eau=None, dim=(48, 42, 46), o=(12, 13, 18), graine=4, arbres=(), rue=None, sols=VAL, lit=None):
+    """lit(x, z) : hauteur imposée du fond (rivière), ou None"""
     """Pose le bâtiment dans un relief : le sol rejoint la parcelle en pente douce, comme l'adaptation de terrain des villages."""
     R = random.Random(graine); W, H, L = dim; m = {}; (x0,z0,x1,z1) = parcelle; tops = {}
     for X in range(W):
         for Z in range(L):
             x, z = X-o[0], Z-o[2]; d = math.hypot(max(x0-x, 0, x-x1), max(z0-z, 0, z-z1))
-            t = round(naturel(x, z)*lisse(d/marge)); tops[x,z] = t
+            t = max(4-o[1], round(naturel(x, z)*lisse(d/marge)))
+            if lit and lit(x, z) is not None: t = lit(x, z)
+            tops[x,z] = t
             for y in range(-o[1], t+1): m[X,y+o[1],Z] = (sols['roche'] if y < t-3 else sols['terre'] if y < t or (eau is not None and t < eau) else sols['herbe'], 0)
             if eau is not None:
                 for y in range(t+1, eau+1): m[X,y+o[1],Z] = ('eau', 0)

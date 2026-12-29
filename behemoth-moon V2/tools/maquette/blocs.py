@@ -170,6 +170,7 @@ def etat(s):
             return all(p.get(k, 'false') in str(v).lower().split('|') for k, v in w.items())
         for q in B['multipart']:
             if 'when' not in q or vrai(q['when']): met(q['apply'])
+    if not out: raise KeyError(f'état sans aucune pièce : {s} (propriétés possibles dans {n}.json)')
     return tuple(out)
 def cube_eau():
     v = []
