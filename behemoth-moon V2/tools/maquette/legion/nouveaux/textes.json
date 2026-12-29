@@ -1,0 +1,32 @@
+{
+ "noms": {
+  "legion_longue_vue": [
+   "Longue-vue de guet",
+   "Watch Spyglass"
+  ],
+  "legion_pente": [
+   "Pan de tente de campagne",
+   "Campaign Tent Canvas"
+  ]
+ },
+ "jei": {
+  "legion_longue_vue": [
+   [
+    "La grande longue-vue des Vigies, haute de deux blocs. Clic droit : regarder dedans.",
+    "Une Vigie postée à 3 blocs ou moins voit à 40 blocs au lieu de 18."
+   ],
+   [
+    "The Vigies' great spyglass, two blocks tall. Right-click to look through it.",
+    "A Vigie posted within 3 blocks of it sees 40 blocks away instead of 18."
+   ]
+  ],
+  "legion_pente": [
+   [
+    "La toile rayée des tentes de la Légion : le haut au dos, la pente devant."
+   ],
+   [
+    "The striped canvas of the Legion's tents: high at the back, sloping to the front."
+   ]
+  ]
+ }
+}
