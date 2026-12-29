@@ -1,0 +1,200 @@
+[17:23:04] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q249_faille_vague_0_1.png  sky=1.257 ms/frame over 50 frames  fps=4  land=scarlet_wastes  dome=color
+[17:23:05] [Server thread] [INFO] [SkyShots] q235 570 wound: piglin -5000.0 by player
+[17:23:05] [Server thread] [INFO] SkyTester has made the advancement [Monster Hunter]
+[17:23:05] [Server thread] [INFO] [SkyShots] q235 570 wound: wither_skeleton -5000.0 by player
+[17:23:05] [Server thread] [INFO] [SkyShots] q235 570 wound: magma_cube -4760.0 by player
+[17:23:05] [Server thread] [INFO] [SkyShots] q235 570 wound: blaze -5000.0 by player
+[17:23:05] [Server thread] [INFO] [SkyShots] q235 570 wound: magma_cube -4880.0 by player
+[17:23:05] [Render thread] [INFO] [System] [CHAT] SkyTester has made the advancement [Monster Hunter]
+[17:23:05] [Render thread] [INFO] Loaded 183 advancements
+[17:23:06] [Server thread] [INFO] [SkyShots] q235 598 wound: magma_cube -4880.0 by player
+[17:23:06] [Server thread] [INFO] [SkyShots] q235 598 wound: magma_cube -4880.0 by player
+[17:23:06] [Server thread] [INFO] [SkyShots] q235 598 wound: magma_cube -4880.0 by player
+[17:23:06] [Server thread] [INFO] [SkyShots] q235 598 wound: magma_cube -4880.0 by player
+[17:23:13] [Server thread] [INFO] [SkyShots] q235 729 wound: piglin -5000.0 by player
+[17:23:13] [Server thread] [INFO] [SkyShots] q235 739 wound: magma_cube -4520.0 by player
+[17:23:14] [Server thread] [INFO] [SkyShots] q235 750 wound: piglin -5000.0 by player
+[17:23:14] [Server thread] [INFO] [SkyShots] q235 762 wound: piglin -5000.0 by player
+[17:23:14] [Server thread] [INFO] [SkyShots] q235 762 wound: magma_cube -4760.0 by player
+[17:23:14] [Server thread] [INFO] [SkyShots] q235 762 wound: magma_cube -4760.0 by player
+[17:23:14] [Server thread] [INFO] [SkyShots] q235 762 wound: magma_cube -4760.0 by player
+[17:23:15] [Server thread] [INFO] [SkyShots] q235 773 wound: piglin -4920.0 by player
+[17:23:16] [Server thread] [INFO] [SkyShots] q235 790 wound: hoglin -2.0 by generic
+[17:23:21] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q249_faille_vague_0_2.png  sky=0.865 ms/frame over 212 frames  fps=11  land=scarlet_wastes  dome=color
+[17:23:21] [Server thread] [INFO] [SkyShots] q235 903 wound: magma_cube -4520.0 by player
+[17:23:21] [Server thread] [INFO] [SkyShots] q235 903 wound: magma_cube -4880.0 by player
+[17:23:21] [Server thread] [INFO] [SkyShots] q235 903 wound: magma_cube -4880.0 by player
+[17:23:21] [Server thread] [INFO] [SkyShots] q235 903 wound: magma_cube -4880.0 by player
+[17:23:21] [Server thread] [INFO] [SkyShots] q235 903 wound: magma_cube -4880.0 by player
+[17:23:21] [Server thread] [INFO] [SkyShots] q235 903 wound: magma_cube -4880.0 by player
+[17:23:21] [Server thread] [INFO] [SkyShots] q235 903 wound: magma_cube -4880.0 by player
+[17:23:21] [Server thread] [INFO] [SkyShots] q235 903 wound: magma_cube -4880.0 by player
+[17:23:21] [Server thread] [INFO] [SkyShots] q235 903 wound: magma_cube -4880.0 by player
+[17:23:21] [Server thread] [INFO] [SkyShots] q235 903 wound: magma_cube -4880.0 by player
+[17:23:21] [Server thread] [INFO] [SkyShots] q235 903 wound: hoglin -5000.0 by player
+[17:23:21] [Server thread] [INFO] [SkyShots] q235 903 wound: magma_cube -4880.0 by player
+[17:23:21] [Server thread] [INFO] [SkyShots] q235 903 wound: magma_cube -4880.0 by player
+[17:23:22] [Render thread] [INFO] Loaded 183 advancements
+[17:23:23] [Server thread] [INFO] [SkyShots] q235 935 wound: magma_cube -4760.0 by player
+[17:23:23] [Server thread] [INFO] [SkyShots] q235 935 wound: magma_cube -4760.0 by player
+[17:23:25] [Server thread] [INFO] [SkyShots] q235 968 wound: magma_cube -4880.0 by player
+[17:23:25] [Server thread] [INFO] [SkyShots] q235 968 wound: magma_cube -4880.0 by player
+[17:23:25] [Server thread] [INFO] [SkyShots] q235 968 wound: magma_cube -4880.0 by player
+[17:23:25] [Server thread] [INFO] [SkyShots] q235 968 wound: magma_cube -4880.0 by player
+[17:23:25] [Server thread] [INFO] [SkyShots] q235 968 wound: magma_cube -4880.0 by player
+[17:23:25] [Server thread] [INFO] [SkyShots] q235 968 wound: magma_cube -4880.0 by player
+[17:23:25] [Server thread] [INFO] [SkyShots] q235 968 wound: magma_cube -4880.0 by player
+[17:23:31] [Server thread] [INFO] [SkyShots] q235 1089 wound: blaze -5000.0 by player
+[17:23:31] [Server thread] [INFO] [SkyShots] q235 1101 wound: blaze -5000.0 by player
+[17:23:32] [Server thread] [INFO] [SkyShots] q235 1123 wound: wither_skeleton -5000.0 by player
+[17:23:33] [Server thread] [INFO] [SkyShots] q235 1134 wound: blaze -5000.0 by player
+[17:23:34] [Server thread] [INFO] [SkyShots] q235 1145 wound: hoglin -5000.0 by player
+[17:23:34] [Server thread] [INFO] [SkyShots] q235 1155 wound: hoglin -5000.0 by player
+[17:23:35] [Server thread] [INFO] [SkyShots] q235 1166 wound: blaze -5000.0 by player
+[17:23:35] [Server thread] [INFO] [SkyShots] q235 1178 wound: hoglin -5000.0 by player
+[17:23:36] [Server thread] [INFO] [SkyShots] q235 1189 wound: hoglin -5000.0 by player
+[17:23:36] [Server thread] [INFO] Named entity Hoglin['Herald (The Nether)'/799, l='ServerLevel[skyshots_plain]', x=-920.11, y=102.97, z=-855.88] died: Herald (The Nether) was slain by SkyTester
+[17:23:38] [Render thread] [INFO] Loaded 184 advancements
+[17:24:15] [Server thread] [INFO] [SkyShots] q249 PASS closed after 3 waves (about 710 ticks), state 4
+[17:24:15] [Server thread] [INFO] [SkyShots] q249 came out: {minecraft:blaze life 30=7, minecraft:blaze life 40=4, minecraft:hoglin HERALD Herald (The Nether) life 200 foe SkyTester=1, minecraft:hoglin life 70=9, minecraft:hoglin life 80=3, minecraft:magma_cube life 1=117, minecraft:magma_cube life 2=4, minecraft:magma_cube life 28=11, minecraft:magma_cube life 4=5, minecraft:magma_cube life 6=9, minecraft:piglin life 24=8, minecraft:piglin life 28=5, minecraft:wither_skeleton life 30=5, minecraft:wither_skeleton life 40=1}
+[17:24:15] [Server thread] [INFO] [SkyShots] q249 on the ground: [2 bone, 1 stone_sword, 1 magma_cream, 1 magma_cream, 2 porkchop, 1 leather, 1 blaze_rod, 1 blaze_rod, 1 coal, 1 bone, 3 porkchop, 2 porkchop, 3 porkchop, 1 leather, 2 porkchop, 1 leather, 1 diamond_shovel, 6 gold_nugget, 1 crying_obsidian, 5 string, 14 arrow, 1 lodestone, 1 golden_leggings, 8 gold_ingot, 4 iron_nugget, 3 leather, 4 gold_nugget, 3 gold_nugget, 2 gold_ingot, 6 nether_wart, 3 gold_ingot, 4 eclat_de_faille]
+[17:24:15] [Server thread] [INFO] [SkyShots] q249 PASS shards on the ground
+[17:24:15] [Server thread] [INFO] [SkyShots] q249 PASS no one left behind, marked or not: []
+[17:24:16] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q249_faille_butin_0.png  sky=0.762 ms/frame over 949 frames  fps=19  land=scarlet_wastes  dome=color
+[17:24:16] [Server thread] [INFO] [SkyShots] q249 PASS the key opens a rift of minecraft:the_end: CONSUME, keys left 1
+[17:24:16] [Server thread] [INFO] [SkyShots] q249 PASS a second one beside it is refused: FAIL
+[17:24:18] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q249_faille_1.png  sky=0.744 ms/frame over 45 frames  fps=17  land=scarlet_wastes  dome=color
+[17:24:19] [Server thread] [INFO] [SkyShots] q249 PASS untouched for 50 ticks, nothing comes out
+[17:24:19] [Server thread] [INFO] [SkyShots] q249 touched: CONSUME
+[17:24:20] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q249_faille_ouvre_1.png  sky=0.743 ms/frame over 40 frames  fps=19  land=scarlet_wastes  dome=color
+[17:24:21] [Server thread] [INFO] [SkyShots] q235 2102 wound: shulker -2.0 by generic
+[17:24:22] [Server thread] [INFO] [SkyShots] q235 2114 wound: endermite -2.0 by generic
+[17:24:23] [Server thread] [INFO] [SkyShots] q235 2138 wound: enderman -2.0 by generic
+[17:24:26] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q249_faille_vague_1_1.png  sky=0.762 ms/frame over 98 frames  fps=18  land=scarlet_wastes  dome=color
+[17:24:27] [Server thread] [INFO] [SkyShots] q235 2204 wound: shulker -5000.0 by player
+[17:24:27] [Server thread] [INFO] [SkyShots] q235 2204 wound: endermite -5000.0 by player
+[17:24:27] [Server thread] [INFO] [SkyShots] q235 2204 wound: endermite -5000.0 by player
+[17:24:27] [Server thread] [INFO] [SkyShots] q235 2204 wound: endermite -5000.0 by player
+[17:24:27] [Server thread] [INFO] [SkyShots] q235 2204 wound: enderman -5000.0 by player
+[17:24:27] [Render thread] [INFO] Loaded 184 advancements
+[17:24:34] [Server thread] [INFO] [SkyShots] q235 2344 wound: shulker -4.0 by shulker
+[17:24:34] [Server thread] [INFO] [SkyShots] q235 2358 wound: shulker -5000.0 by player
+[17:24:34] [Server thread] [INFO] [SkyShots] q235 2358 wound: shulker -5000.0 by player
+[17:24:34] [Server thread] [INFO] [SkyShots] q235 2358 wound: shulker -5000.0 by player
+[17:24:34] [Server thread] [INFO] [SkyShots] q235 2358 wound: shulker -5000.0 by player
+[17:24:34] [Server thread] [INFO] [SkyShots] q235 2358 wound: enderman -5000.0 by player
+[17:24:35] [Server thread] [INFO] [SkyShots] q235 2369 wound: endermite -5000.0 by player
+[17:24:35] [Server thread] [INFO] [SkyShots] q235 2380 wound: shulker -5000.0 by player
+[17:24:42] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q249_faille_vague_1_2.png  sky=0.736 ms/frame over 284 frames  fps=16  land=scarlet_wastes  dome=color
+[17:24:43] [Server thread] [INFO] [SkyShots] q235 2532 wound: shulker -5000.0 by player
+[17:24:43] [Server thread] [INFO] [SkyShots] q235 2532 wound: shulker -5000.0 by player
+[17:24:43] [Server thread] [INFO] [SkyShots] q235 2532 wound: endermite -5000.0 by player
+[17:24:43] [Server thread] [INFO] [SkyShots] q235 2532 wound: endermite -5000.0 by player
+[17:24:43] [Server thread] [INFO] [SkyShots] q235 2543 wound: enderman -5000.0 by player
+[17:24:43] [Server thread] [INFO] [SkyShots] q235 2543 wound: endermite -5000.0 by player
+[17:24:45] [Server thread] [INFO] [SkyShots] q235 2575 wound: endermite -5000.0 by player
+[17:24:46] [Server thread] [INFO] [SkyShots] q235 2597 wound: enderman -5000.0 by player
+[17:24:47] [Server thread] [INFO] [SkyShots] q235 2620 wound: enderman -5000.0 by player
+[17:24:47] [Server thread] [INFO] Named entity EnderMan['Herald (The End)'/1006, l='ServerLevel[skyshots_plain]', x=-911.83, y=102.00, z=-876.35] died: Herald (The End) was slain by SkyTester
+[17:25:37] [Server thread] [INFO] [SkyShots] q249 PASS closed after 3 waves (about 530 ticks), state 4
+[17:25:37] [Server thread] [INFO] [SkyShots] q249 came out: {minecraft:enderman HERALD Herald (The End) life 200 foe SkyTester=4, minecraft:enderman life 60=5, minecraft:enderman life 70=1, minecraft:enderman life 80=6, minecraft:endermite life 12=17, minecraft:endermite life 14=1, minecraft:endermite life 16=4, minecraft:shulker life 45=8, minecraft:shulker life 53=18, minecraft:shulker life 60=5}
+[17:25:37] [Server thread] [INFO] [SkyShots] q249 on the ground: [1 shulker_shell, 1 shulker_shell, 1 shulker_shell, 2 shulker_shell, 1 diamond_chestplate, 1 saddle, 1 iron_leggings, 1 saddle, 1 iron_pickaxe, 6 gold_ingot, 6 beetroot_seeds, 1 iron_pickaxe, 7 gold_ingot, 2 eclat_de_faille]
+[17:25:37] [Server thread] [INFO] [SkyShots] q249 PASS shards on the ground
+[17:25:37] [Server thread] [INFO] [SkyShots] q249 PASS no one left behind, marked or not: []
+[17:25:37] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q249_faille_butin_1.png  sky=0.754 ms/frame over 986 frames  fps=19  land=scarlet_wastes  dome=color
+[17:25:38] [Server thread] [INFO] [SkyShots] q249 PASS the key opens a rift of aether:the_aether: CONSUME, keys left 0
+[17:25:38] [Server thread] [INFO] [SkyShots] q249 PASS a second one beside it is refused: PASS
+[17:25:40] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q249_faille_2.png  sky=0.709 ms/frame over 45 frames  fps=17  land=scarlet_wastes  dome=color
+[17:25:40] [Server thread] [INFO] [SkyShots] q249 PASS untouched for 50 ticks, nothing comes out
+[17:25:40] [Server thread] [INFO] [SkyShots] q249 touched: CONSUME
+[17:25:42] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q249_faille_ouvre_2.png  sky=0.673 ms/frame over 37 frames  fps=18  land=scarlet_wastes  dome=color
+[17:25:43] [Server thread] [INFO] [SkyShots] q235 3731 wound: cockatrice -2.0 by generic
+[17:25:45] [Server thread] [INFO] [SkyShots] q235 3779 wound: blue_swet -2.0 by generic
+[17:25:47] [Server thread] [INFO] [SkyShots] q235 3813 wound: cockatrice -1.0 by cockatrice
+[17:25:47] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q249_faille_vague_2_1.png  sky=0.736 ms/frame over 78 frames  fps=13  land=scarlet_wastes  dome=color
+[17:25:48] [Server thread] [INFO] [SkyShots] q235 3824 wound: cockatrice -1.0 by cockatrice
+[17:25:48] [Server thread] [INFO] [SkyShots] q235 3835 wound: cockatrice -1.0 by cockatrice
+[17:25:48] [Server thread] [INFO] [SkyShots] q235 3835 wound: cockatrice -5000.0 by player
+[17:25:48] [Server thread] [INFO] [SkyShots] q235 3835 wound: cockatrice -5000.0 by player
+[17:25:48] [Server thread] [INFO] [SkyShots] q235 3835 wound: cockatrice -5000.0 by player
+[17:25:48] [Server thread] [INFO] [SkyShots] q235 3835 wound: cockatrice -5000.0 by player
+[17:25:48] [Server thread] [INFO] [SkyShots] q235 3835 wound: blue_swet -5000.0 by player
+[17:25:54] [Server thread] [INFO] [SkyShots] q235 3951 wound: aechor_plant -2.0 by generic
+[17:25:54] [Server thread] [INFO] [SkyShots] q235 3952 wound: aechor_plant -340282346638528860000000000000000000000.0 by genericKill
+[17:25:54] [Server thread] [INFO] [SkyShots] q235 3963 wound: golden_swet -2.0 by generic
+[17:25:56] [Server thread] [INFO] [SkyShots] q235 3988 wound: golden_swet -5000.0 by player
+[17:25:56] [Server thread] [INFO] [SkyShots] q235 3988 wound: blue_swet -5000.0 by player
+[17:25:56] [Server thread] [INFO] [SkyShots] q235 3988 wound: cockatrice -5000.0 by player
+[17:25:56] [Server thread] [INFO] [SkyShots] q235 3999 wound: golden_swet -5000.0 by player
+[17:25:57] [Server thread] [INFO] [SkyShots] q235 4022 wound: blue_swet -5000.0 by player
+[17:25:57] [Server thread] [INFO] [SkyShots] q235 4024 wound: aechor_plant -340282346638528860000000000000000000000.0 by genericKill
+[17:26:04] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q249_faille_vague_2_2.png  sky=0.719 ms/frame over 273 frames  fps=18  land=scarlet_wastes  dome=color
+[17:26:04] [Server thread] [INFO] [SkyShots] q235 4160 wound: blue_swet -5000.0 by player
+[17:26:04] [Server thread] [INFO] [SkyShots] q235 4160 wound: blue_swet -5000.0 by player
+[17:26:05] [Server thread] [INFO] [SkyShots] q235 4166 wound: aechor_plant -340282346638528860000000000000000000000.0 by genericKill
+[17:26:05] [Server thread] [INFO] [SkyShots] q235 4181 wound: cockatrice -5000.0 by player
+[17:26:06] [Server thread] [INFO] [SkyShots] q235 4192 wound: cockatrice -5000.0 by player
+[17:26:07] [Server thread] [INFO] [SkyShots] q235 4204 wound: cockatrice -5000.0 by player
+[17:26:08] [Server thread] [INFO] [SkyShots] q235 4225 wound: blue_swet -5000.0 by player
+[17:26:08] [Server thread] [INFO] [SkyShots] q235 4225 wound: cockatrice -5000.0 by player
+[17:26:08] [Server thread] [INFO] [SkyShots] q235 4237 wound: cockatrice -5000.0 by player
+[17:26:08] [Server thread] [INFO] Named entity Cockatrice['Herald (The Aether)'/1256, l='ServerLevel[skyshots_plain]', x=-921.06, y=102.30, z=-852.83] died: Herald (The Aether) was slain by SkyTester
+[17:26:11] [Render thread] [INFO] Loaded 184 advancements
+[17:26:58] [Server thread] [INFO] [SkyShots] q249 PASS closed after 3 waves (about 520 ticks), state 4
+[17:26:58] [Server thread] [INFO] [SkyShots] q249 came out: {aether:blue_swet life 18=4, aether:blue_swet life 21=3, aether:blue_swet life 24=4, aether:cockatrice HERALD Herald (The Aether) life 100 foe none=1, aether:cockatrice life 30=26, aether:cockatrice life 35=1, aether:cockatrice life 40=4, aether:golden_swet life 21=4}
+[17:26:58] [Server thread] [INFO] [SkyShots] q249 on the ground: [3 feather, 2 feather, 2 feather, 2 feather, 1 swet_ball, 1 blue_aercloud, 1 aechor_petal, 1 glowstone, 1 swet_ball, 1 blue_aercloud, 1 glowstone, 1 swet_ball, 1 blue_aercloud, 1 aechor_petal, 1 swet_ball, 1 blue_aercloud, 1 swet_ball, 1 blue_aercloud, 1 aechor_petal, 2 feather, 2 feather, 1 swet_ball, 1 blue_aercloud, 2 feather, 8 feather, 1 zanite_axe, 5 icestone, 2 enchanted_dart, 4 enchanted_dart, 4 enchanted_dart, 3 enchanted_dart, 1 holystone_pickaxe, 3 skyroot_planks, 1 golden_ring, 3 skyroot_planks, 1 string, 1 valkyrie_cape, 1 valkyrie_chestplate, 3 eclat_de_faille]
+[17:26:58] [Server thread] [INFO] [SkyShots] q249 PASS shards on the ground
+[17:26:58] [Server thread] [INFO] [SkyShots] q249 PASS no one left behind, marked or not: []
+[17:26:59] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q249_faille_butin_2.png  sky=0.723 ms/frame over 983 frames  fps=18  land=scarlet_wastes  dome=color
+[17:26:59] [Server thread] [INFO] [SkyShots] q249 advancement faille true
+[17:26:59] [Server thread] [INFO] [SkyShots] q249 advancement faille_trois true
+[17:26:59] [Server thread] [INFO] [SkyShots] q249 advancement eclat_de_faille false
+[17:26:59] [Server thread] [INFO] [SkyShots] q249 advancement cle_des_mondes true
+[17:26:59] [Server thread] [INFO] [SkyShots] q249 a natural one: 26, 0, 13
+[17:26:59] [Render thread] [INFO] [System] [CHAT] A rift has opened 29 blocks away: The Nether
+[17:27:01] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q249_faille_naturelle.png  sky=0.857 ms/frame over 48 frames  fps=19  land=scarlet_wastes  dome=color
+[17:27:06] [Server thread] [INFO] [SkyShots] q235 5390 wound: zombified_piglin -2.0 by generic
+[17:27:07] [Server thread] [INFO] [SkyShots] q249 natural, begun: state 2, out 5
+[17:27:07] [Render thread] [INFO] Loaded 184 advancements
+[17:27:21] [Render thread] [INFO] [System] [CHAT] The rift has collapsed: The Nether
+[17:27:28] [Server thread] [INFO] [SkyShots] q249 PASS everyone gone, it has collapsed; left behind: 0
+[17:27:30] [Server thread] [INFO] [SkyShots] q249 PASS refused in the Vale: FAIL
+[17:27:30] [Render thread] [INFO] [SkyShots] q235 done
+[17:27:35] [Render thread] [INFO] [SkyShots] done
+[17:27:35] [Render thread] [INFO] Stopping!
+[17:27:35] [Server thread] [INFO] SkyTester lost connection: Disconnected
+[17:27:35] [Server thread] [INFO] SkyTester left the game
+[17:27:35] [Server thread] [INFO] Stopping singleplayer server as player logged out
+[17:27:36] [Server thread] [INFO] Stopping server
+[17:27:36] [Server thread] [INFO] Saving players
+[17:27:36] [Server thread] [INFO] Saving worlds
+[17:27:37] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:overworld
+[17:27:37] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/behemothmoon:memoire
+[17:27:37] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/aether:the_aether
+[17:27:37] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/behemothmoon:behemoon
+[17:27:37] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:the_end
+[17:27:37] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:the_nether
+[17:27:37] [Server thread] [INFO] ThreadedAnvilChunkStorage (skyshots_plain): All chunks are saved
+[17:27:37] [Server thread] [INFO] ThreadedAnvilChunkStorage (memoire): All chunks are saved
+[17:27:37] [Server thread] [INFO] ThreadedAnvilChunkStorage (the_aether): All chunks are saved
+[17:27:37] [Server thread] [INFO] ThreadedAnvilChunkStorage (behemoon): All chunks are saved
+[17:27:37] [Server thread] [INFO] ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[17:27:37] [Server thread] [INFO] ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[17:27:37] [Server thread] [INFO] ThreadedAnvilChunkStorage: All dimensions are saved
+[17:27:38] [Server thread] [INFO] Data keys [epicfight:basic_attack_active, epicfight:combo_counter] for epicfight:basic_attack
+[17:27:38] [Server thread] [INFO] Data keys [epicfight:penalty, epicfight:penalty_restore_counter] for epicfight:guard
+[17:27:38] [Server thread] [INFO] Data keys [epicfight:penalty, epicfight:last_active, epicfight:penalty_restore_counter, epicfight:parry_motion_counter] for epicfight:parrying
+[17:27:38] [Server thread] [INFO] Data keys [epicfight:penalty, epicfight:penalty_restore_counter] for epicfight:impact_guard
+[17:27:38] [Server thread] [INFO] Data keys [epicfight:stacks, epicfight:tick_record, epicfight:resisting_damage_type] for epicfight:adaptive_skin
+[17:27:38] [Server thread] [INFO] Data keys [epicfight:tick_record] for epicfight:adrenaline_fiend
+[17:27:38] [Server thread] [INFO] Data keys [epicfight:entity_id, epicfight:stacks] for epicfight:bonebreaker
+[17:27:38] [Server thread] [INFO] Data keys [epicfight:entity_id, epicfight:tick_record] for epicfight:vengeance
+[17:27:38] [Server thread] [INFO] Data keys [epicfight:fall_distance, epicfight:slam_protect_next_fall] for epicfight:meteor_slam
+[17:27:38] [Server thread] [INFO] Data keys [epicfight:stacks] for epicfight:revelation
+[17:27:38] [Server thread] [INFO] Data keys [epicfight:slam_protect_next_fall] for epicfight:demolition_leap
+[17:27:38] [Server thread] [INFO] Data keys [epicfight:jump_count, epicfight:slam_protect_next_fall, epicfight:jump_key_pressed_last_tick] for epicfight:phantom_ascent
+[17:27:38] [Server thread] [INFO] Data keys [epicfight:last_hit_count] for epicfight:grasping_spire
+[17:27:38] [Server thread] [INFO] Data keys [epicfight:sheath] for epicfight:battojutsu_passive
+[17:27:38] [Server thread] [INFO] Data keys [epicfight:sheath] for epicfight:battojutsu
+[17:27:38] [Server thread] [INFO] Data keys [epicfight:combo_counter] for epicfight:blade_rush
+[17:27:38] [Server thread] [INFO] Data keys [epicfight:thrown_trident_entity_id] for epicfight:everlasting_allegiance

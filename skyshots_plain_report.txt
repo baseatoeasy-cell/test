@@ -1,0 +1,179 @@
+land vale: closest at 672, 100, 640, heart at 763, 100, 731 (reach 128)
+land vale at 763, 78, 731, camera at y=86
+land regolith: closest at 0, 100, 0, heart at 0, 100, 0 (reach 192)
+land regolith at 0, 100, 0, camera at y=69
+land wastes: closest at -832, 100, -768, heart at -923, 100, -859 (reach 128)
+land wastes at -923, 102, -859, camera at y=114
+land sea: closest at -896, 100, -672, heart at -1117, 100, -487 (reach 128)
+land sea at -1117, 63, -487, camera at y=69
+shaders in use: false, dome: color
+scarlet site -922 102 -858, cave BlockPos{x=-915, y=17, z=-854}, sea BlockPos{x=-921, y=63, z=-609}
+scarlet plan: 469 steps
+teleported to -921 103 -845 ok=true
+q235 advancements loaded: 263, recipes 534
+q249 world aether:the_aether "The Aether" colours 86d4ff ffe9a6: [aether:aechor_plant, aether:blue_swet, aether:golden_swet, aether:cockatrice] ; chests [aether:chests/dungeon/bronze/bronze_dungeon, aether:chests/dungeon/bronze/bronze_dungeon_disc, aether:chests/dungeon/bronze/bronze_dungeon_gummies, aether:chests/dungeon/bronze/bronze_dungeon_loot, aether:chests/dungeon/bronze/bronze_dungeon_neptune, aether:chests/dungeon/bronze/bronze_dungeon_trash, aether:chests/dungeon/silver/silver_dungeon, aether:chests/dungeon/silver/silver_dungeon_cape_config, aether:chests/dungeon/silver/silver_dungeon_disc, aether:chests/dungeon/silver/silver_dungeon_gravitite, aether:chests/dungeon/silver/silver_dungeon_gummies, aether:chests/dungeon/silver/silver_dungeon_loot, aether:chests/dungeon/silver/silver_dungeon_trash, aether:chests/dungeon/silver/silver_dungeon_valkyrie, aether:chests/ruined_portal]
+q249 world minecraft:the_end "The End" colours c47aff f2efa0: [minecraft:enderman, minecraft:endermite, minecraft:shulker] ; chests [minecraft:chests/end_city_treasure]
+q249 world minecraft:the_nether "The Nether" colours ff6a1e ffc94a: [minecraft:piglin, minecraft:zombified_piglin, minecraft:hoglin, minecraft:magma_cube, minecraft:blaze, minecraft:wither_skeleton] ; chests [minecraft:chests/bastion_bridge, minecraft:chests/bastion_hoglin_stable, minecraft:chests/bastion_other, minecraft:chests/bastion_treasure, minecraft:chests/nether_bridge]
+q249 key, in the air: CONSUME {Monde:"aether:the_aether"} [Key of Worlds, World: The Aether, Right click in the air: change the world, Right click the ground, on Behemoon: open its rift]
+shot plain_scarlet_q249_cle_monde.png  sky=3.340 ms/frame over 99 frames  fps=13  land=scarlet_wastes  dome=color
+q249 PASS the key opens a rift of minecraft:the_nether: CONSUME, keys left 2
+q249 PASS a second one beside it is refused: FAIL
+shot plain_scarlet_q249_faille_0.png  sky=1.941 ms/frame over 24 frames  fps=11  land=scarlet_wastes  dome=color
+q249 PASS untouched for 60 ticks, nothing comes out
+q249 touched: CONSUME
+shot plain_scarlet_q249_faille_ouvre_0.png  sky=1.180 ms/frame over 26 frames  fps=11  land=scarlet_wastes  dome=color
+q235 438 wound: magma_cube -2.0 by generic
+q235 450 wound: piglin -2.0 by generic
+q235 462 wound: blaze -2.0 by generic
+q235 474 wound: wither_skeleton -2.0 by generic
+q235 542 wound: wither_skeleton -4.0 by piglin
+shot plain_scarlet_q249_faille_vague_0_1.png  sky=1.257 ms/frame over 50 frames  fps=4  land=scarlet_wastes  dome=color
+q235 570 wound: piglin -5000.0 by player
+q235 570 wound: wither_skeleton -5000.0 by player
+q235 570 wound: magma_cube -4760.0 by player
+q235 570 wound: blaze -5000.0 by player
+q235 570 wound: magma_cube -4880.0 by player
+q235 598 wound: magma_cube -4880.0 by player
+q235 598 wound: magma_cube -4880.0 by player
+q235 598 wound: magma_cube -4880.0 by player
+q235 598 wound: magma_cube -4880.0 by player
+q235 729 wound: piglin -5000.0 by player
+q235 739 wound: magma_cube -4520.0 by player
+q235 750 wound: piglin -5000.0 by player
+q235 762 wound: piglin -5000.0 by player
+q235 762 wound: magma_cube -4760.0 by player
+q235 762 wound: magma_cube -4760.0 by player
+q235 762 wound: magma_cube -4760.0 by player
+q235 773 wound: piglin -4920.0 by player
+q235 790 wound: hoglin -2.0 by generic
+shot plain_scarlet_q249_faille_vague_0_2.png  sky=0.865 ms/frame over 212 frames  fps=11  land=scarlet_wastes  dome=color
+q235 903 wound: magma_cube -4520.0 by player
+q235 903 wound: magma_cube -4880.0 by player
+q235 903 wound: magma_cube -4880.0 by player
+q235 903 wound: magma_cube -4880.0 by player
+q235 903 wound: magma_cube -4880.0 by player
+q235 903 wound: magma_cube -4880.0 by player
+q235 903 wound: magma_cube -4880.0 by player
+q235 903 wound: magma_cube -4880.0 by player
+q235 903 wound: magma_cube -4880.0 by player
+q235 903 wound: magma_cube -4880.0 by player
+q235 903 wound: hoglin -5000.0 by player
+q235 903 wound: magma_cube -4880.0 by player
+q235 903 wound: magma_cube -4880.0 by player
+q235 935 wound: magma_cube -4760.0 by player
+q235 935 wound: magma_cube -4760.0 by player
+q235 968 wound: magma_cube -4880.0 by player
+q235 968 wound: magma_cube -4880.0 by player
+q235 968 wound: magma_cube -4880.0 by player
+q235 968 wound: magma_cube -4880.0 by player
+q235 968 wound: magma_cube -4880.0 by player
+q235 968 wound: magma_cube -4880.0 by player
+q235 968 wound: magma_cube -4880.0 by player
+q235 1089 wound: blaze -5000.0 by player
+q235 1101 wound: blaze -5000.0 by player
+q235 1123 wound: wither_skeleton -5000.0 by player
+q235 1134 wound: blaze -5000.0 by player
+q235 1145 wound: hoglin -5000.0 by player
+q235 1155 wound: hoglin -5000.0 by player
+q235 1166 wound: blaze -5000.0 by player
+q235 1178 wound: hoglin -5000.0 by player
+q235 1189 wound: hoglin -5000.0 by player
+q249 PASS closed after 3 waves (about 710 ticks), state 4
+q249 came out: {minecraft:blaze life 30=7, minecraft:blaze life 40=4, minecraft:hoglin HERALD Herald (The Nether) life 200 foe SkyTester=1, minecraft:hoglin life 70=9, minecraft:hoglin life 80=3, minecraft:magma_cube life 1=117, minecraft:magma_cube life 2=4, minecraft:magma_cube life 28=11, minecraft:magma_cube life 4=5, minecraft:magma_cube life 6=9, minecraft:piglin life 24=8, minecraft:piglin life 28=5, minecraft:wither_skeleton life 30=5, minecraft:wither_skeleton life 40=1}
+q249 on the ground: [2 bone, 1 stone_sword, 1 magma_cream, 1 magma_cream, 2 porkchop, 1 leather, 1 blaze_rod, 1 blaze_rod, 1 coal, 1 bone, 3 porkchop, 2 porkchop, 3 porkchop, 1 leather, 2 porkchop, 1 leather, 1 diamond_shovel, 6 gold_nugget, 1 crying_obsidian, 5 string, 14 arrow, 1 lodestone, 1 golden_leggings, 8 gold_ingot, 4 iron_nugget, 3 leather, 4 gold_nugget, 3 gold_nugget, 2 gold_ingot, 6 nether_wart, 3 gold_ingot, 4 eclat_de_faille]
+q249 PASS shards on the ground
+q249 PASS no one left behind, marked or not: []
+shot plain_scarlet_q249_faille_butin_0.png  sky=0.762 ms/frame over 949 frames  fps=19  land=scarlet_wastes  dome=color
+q249 PASS the key opens a rift of minecraft:the_end: CONSUME, keys left 1
+q249 PASS a second one beside it is refused: FAIL
+shot plain_scarlet_q249_faille_1.png  sky=0.744 ms/frame over 45 frames  fps=17  land=scarlet_wastes  dome=color
+q249 PASS untouched for 50 ticks, nothing comes out
+q249 touched: CONSUME
+shot plain_scarlet_q249_faille_ouvre_1.png  sky=0.743 ms/frame over 40 frames  fps=19  land=scarlet_wastes  dome=color
+q235 2102 wound: shulker -2.0 by generic
+q235 2114 wound: endermite -2.0 by generic
+q235 2138 wound: enderman -2.0 by generic
+shot plain_scarlet_q249_faille_vague_1_1.png  sky=0.762 ms/frame over 98 frames  fps=18  land=scarlet_wastes  dome=color
+q235 2204 wound: shulker -5000.0 by player
+q235 2204 wound: endermite -5000.0 by player
+q235 2204 wound: endermite -5000.0 by player
+q235 2204 wound: endermite -5000.0 by player
+q235 2204 wound: enderman -5000.0 by player
+q235 2344 wound: shulker -4.0 by shulker
+q235 2358 wound: shulker -5000.0 by player
+q235 2358 wound: shulker -5000.0 by player
+q235 2358 wound: shulker -5000.0 by player
+q235 2358 wound: shulker -5000.0 by player
+q235 2358 wound: enderman -5000.0 by player
+q235 2369 wound: endermite -5000.0 by player
+q235 2380 wound: shulker -5000.0 by player
+shot plain_scarlet_q249_faille_vague_1_2.png  sky=0.736 ms/frame over 284 frames  fps=16  land=scarlet_wastes  dome=color
+q235 2532 wound: shulker -5000.0 by player
+q235 2532 wound: shulker -5000.0 by player
+q235 2532 wound: endermite -5000.0 by player
+q235 2532 wound: endermite -5000.0 by player
+q235 2543 wound: enderman -5000.0 by player
+q235 2543 wound: endermite -5000.0 by player
+q235 2575 wound: endermite -5000.0 by player
+q235 2597 wound: enderman -5000.0 by player
+q235 2620 wound: enderman -5000.0 by player
+q249 PASS closed after 3 waves (about 530 ticks), state 4
+q249 came out: {minecraft:enderman HERALD Herald (The End) life 200 foe SkyTester=4, minecraft:enderman life 60=5, minecraft:enderman life 70=1, minecraft:enderman life 80=6, minecraft:endermite life 12=17, minecraft:endermite life 14=1, minecraft:endermite life 16=4, minecraft:shulker life 45=8, minecraft:shulker life 53=18, minecraft:shulker life 60=5}
+q249 on the ground: [1 shulker_shell, 1 shulker_shell, 1 shulker_shell, 2 shulker_shell, 1 diamond_chestplate, 1 saddle, 1 iron_leggings, 1 saddle, 1 iron_pickaxe, 6 gold_ingot, 6 beetroot_seeds, 1 iron_pickaxe, 7 gold_ingot, 2 eclat_de_faille]
+q249 PASS shards on the ground
+q249 PASS no one left behind, marked or not: []
+shot plain_scarlet_q249_faille_butin_1.png  sky=0.754 ms/frame over 986 frames  fps=19  land=scarlet_wastes  dome=color
+q249 PASS the key opens a rift of aether:the_aether: CONSUME, keys left 0
+q249 PASS a second one beside it is refused: PASS
+shot plain_scarlet_q249_faille_2.png  sky=0.709 ms/frame over 45 frames  fps=17  land=scarlet_wastes  dome=color
+q249 PASS untouched for 50 ticks, nothing comes out
+q249 touched: CONSUME
+shot plain_scarlet_q249_faille_ouvre_2.png  sky=0.673 ms/frame over 37 frames  fps=18  land=scarlet_wastes  dome=color
+q235 3731 wound: cockatrice -2.0 by generic
+q235 3779 wound: blue_swet -2.0 by generic
+q235 3813 wound: cockatrice -1.0 by cockatrice
+shot plain_scarlet_q249_faille_vague_2_1.png  sky=0.736 ms/frame over 78 frames  fps=13  land=scarlet_wastes  dome=color
+q235 3824 wound: cockatrice -1.0 by cockatrice
+q235 3835 wound: cockatrice -1.0 by cockatrice
+q235 3835 wound: cockatrice -5000.0 by player
+q235 3835 wound: cockatrice -5000.0 by player
+q235 3835 wound: cockatrice -5000.0 by player
+q235 3835 wound: cockatrice -5000.0 by player
+q235 3835 wound: blue_swet -5000.0 by player
+q235 3951 wound: aechor_plant -2.0 by generic
+q235 3952 wound: aechor_plant -340282346638528860000000000000000000000.0 by genericKill
+q235 3963 wound: golden_swet -2.0 by generic
+q235 3988 wound: golden_swet -5000.0 by player
+q235 3988 wound: blue_swet -5000.0 by player
+q235 3988 wound: cockatrice -5000.0 by player
+q235 3999 wound: golden_swet -5000.0 by player
+q235 4022 wound: blue_swet -5000.0 by player
+q235 4024 wound: aechor_plant -340282346638528860000000000000000000000.0 by genericKill
+shot plain_scarlet_q249_faille_vague_2_2.png  sky=0.719 ms/frame over 273 frames  fps=18  land=scarlet_wastes  dome=color
+q235 4160 wound: blue_swet -5000.0 by player
+q235 4160 wound: blue_swet -5000.0 by player
+q235 4166 wound: aechor_plant -340282346638528860000000000000000000000.0 by genericKill
+q235 4181 wound: cockatrice -5000.0 by player
+q235 4192 wound: cockatrice -5000.0 by player
+q235 4204 wound: cockatrice -5000.0 by player
+q235 4225 wound: blue_swet -5000.0 by player
+q235 4225 wound: cockatrice -5000.0 by player
+q235 4237 wound: cockatrice -5000.0 by player
+q249 PASS closed after 3 waves (about 520 ticks), state 4
+q249 came out: {aether:blue_swet life 18=4, aether:blue_swet life 21=3, aether:blue_swet life 24=4, aether:cockatrice HERALD Herald (The Aether) life 100 foe none=1, aether:cockatrice life 30=26, aether:cockatrice life 35=1, aether:cockatrice life 40=4, aether:golden_swet life 21=4}
+q249 on the ground: [3 feather, 2 feather, 2 feather, 2 feather, 1 swet_ball, 1 blue_aercloud, 1 aechor_petal, 1 glowstone, 1 swet_ball, 1 blue_aercloud, 1 glowstone, 1 swet_ball, 1 blue_aercloud, 1 aechor_petal, 1 swet_ball, 1 blue_aercloud, 1 swet_ball, 1 blue_aercloud, 1 aechor_petal, 2 feather, 2 feather, 1 swet_ball, 1 blue_aercloud, 2 feather, 8 feather, 1 zanite_axe, 5 icestone, 2 enchanted_dart, 4 enchanted_dart, 4 enchanted_dart, 3 enchanted_dart, 1 holystone_pickaxe, 3 skyroot_planks, 1 golden_ring, 3 skyroot_planks, 1 string, 1 valkyrie_cape, 1 valkyrie_chestplate, 3 eclat_de_faille]
+q249 PASS shards on the ground
+q249 PASS no one left behind, marked or not: []
+shot plain_scarlet_q249_faille_butin_2.png  sky=0.723 ms/frame over 983 frames  fps=18  land=scarlet_wastes  dome=color
+q249 advancement faille true
+q249 advancement faille_trois true
+q249 advancement eclat_de_faille false
+q249 advancement cle_des_mondes true
+q249 a natural one: 26, 0, 13
+shot plain_scarlet_q249_faille_naturelle.png  sky=0.857 ms/frame over 48 frames  fps=19  land=scarlet_wastes  dome=color
+q235 5390 wound: zombified_piglin -2.0 by generic
+q249 natural, begun: state 2, out 5
+q249 PASS everyone gone, it has collapsed; left behind: 0
+q249 PASS refused in the Vale: FAIL
+q235 done
+done
