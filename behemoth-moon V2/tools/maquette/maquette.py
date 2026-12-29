@@ -5,7 +5,7 @@ LANG = json.load(open(blocs.ASSETS + '/behemothmoon/lang/fr_fr.json'))
 from formes import LUM, COLL, ORIENTE, POSTES
 COLL.update(val_lit=[(0,0,0,16,9,16)], val_tonneau=[(1,0,1,15,16,15)], val_etagere=[(0,1,0,16,14,7)], val_auvent=[(0,9,0,16,14,16)], val_etoffe=[]); ORIENTE.update(val_etagere=True, val_auvent=True)
 NOUVEAUX = dict(val_lit='Lit du Val', val_tonneau='Tonneau du Val', val_caisse='Caisse du Val', val_etagere='Étagère du Val', val_auvent='Auvent de toile', val_etoffe='Étoffe à sécher', val_nenuphar='Nénuphar du Val', val_boiserie='Boiserie du Val', val_boiserie_dalle='Dalle de boiserie', val_boiserie_escalier='Escalier de boiserie')
-GROUPES = [None, 'Toit', 'Étage', 'Bas', 'Jardin']
+GROUPES = ['Terrain', 'Toit', 'Étage', 'Bas', 'Jardin']
 def nom(e):
     n = blocs.lire(e)[0]; 
     if n.startswith('pnj:'): return LANG.get('entity.minecraft.villager.behemothmoon.'+'_'.join(n[4:].split('_')[:2])) or n[4:].replace('_', ' ').capitalize()

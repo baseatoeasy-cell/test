@@ -1,6 +1,6 @@
 """python3 robot.py val/tisserand […] [-v] : contrôle chaque bâtiment sur chaque terrain. Une ligne par bâtiment, le détail seulement s'il y a un défaut.
 Un bâtiment (module) donne : BAT, PARCELLE, DEPART, BUTS {nom: case}, PIECES {nom: case} (toutes reliées SANS SORTIR), DEDANS [(x0,y0,z0,x1,y1,z1)] volumes intérieurs murs compris,
-OUVERT [volumes] parties ouvertes au vent (on n'y cherche que les trous du toit), ENCLOS {nom: case} qui doit rester fermé, EN_SAUTANT (noms) où un habitant n'a pas à aller,
+OUVERT [volumes] parties ouvertes au vent (on n'y cherche que les trous du toit), LIMITES (x0,z0,x1,z1) si l'on marche plus loin que la parcelle (galeries), ENCLOS {nom: case} qui doit rester fermé, EN_SAUTANT (noms) où un habitant n'a pas à aller,
 TERRASSES [volumes] à ciel ouvert où l'on circule, BAIES [cases] ouvertures voulues, METIER (ou None),
 PAR_DEHORS {nom: case} facultatif : à atteindre sans passer par la maison (un escalier extérieur, par exemple)."""
 import sys, os, collections, functools
@@ -68,7 +68,7 @@ class Marcheur:
         return vu, ret
 def habitant(monde, o, m, ko):
     """tout ce qu'un habitant doit pouvoir faire sans sauter, et ce que les clôtures doivent tenir fermé"""
-    x0,z0,x1,z1 = m.PARCELLE; L = (x0+o[0]-1, z0+o[2]-1, x1+o[0]+1, z1+o[2]+1); E = lambda q: monde.get(q, (None,))[0]
+    x0,z0,x1,z1 = getattr(m, 'LIMITES', m.PARCELLE); L = (x0+o[0]-1, z0+o[2]-1, x1+o[0]+1, z1+o[2]+1); E = lambda q: monde.get(q, (None,))[0]
     pos = lambda c: (c[0]+o[0], c[2]+o[2], (c[1]+o[1])*16)
     def au_sol(M, c):
         x, z, y = pos(c); y += 9
