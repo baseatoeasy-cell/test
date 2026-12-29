@@ -1,0 +1,200 @@
+[16:39:48] [Server thread] [INFO] ThreadedAnvilChunkStorage (pocket_dimension): All chunks are saved
+[16:39:48] [Server thread] [INFO] ThreadedAnvilChunkStorage (spatial_storage): All chunks are saved
+[16:39:48] [Server thread] [INFO] ThreadedAnvilChunkStorage: All dimensions are saved
+[16:39:50] [Render thread] [FATAL] Preparing crash report with UUID 7911b7e9-67f9-4e10-9115-c43bc184f6c6
+[16:39:50] [_stdout_] [INFO] ---- Minecraft Crash Report ----
+[16:39:50] [_stdout_] [INFO] // My bad.
+[16:39:50] [_stdout_] [INFO] Time: 2026-12-29 16:39:50
+[16:39:50] [_stdout_] [INFO] Description: Unexpected error
+[16:39:50] [_stdout_] [INFO] java.lang.NullPointerException: Cannot invoke "net.minecraft.core.BlockPos.m_7918_(int, int, int)" because "dev.behemothmoon.client.Essais250.o" is null
+[16:39:50] [_stdout_] [INFO] at dev.behemothmoon.client.Essais250.enclume(Essais250.java:220) ~[behemothmoon-2.46.0.jar%23182!/:2.46.0] {re:classloading}
+[16:39:50] [_stdout_] [INFO] at dev.behemothmoon.client.Essais250.lancer(Essais250.java:141) ~[behemothmoon-2.46.0.jar%23182!/:2.46.0] {re:classloading}
+[16:39:50] [_stdout_] [INFO] at dev.behemothmoon.client.SkyShots.scarlet235(SkyShots.java:2482) ~[behemothmoon-2.46.0.jar%23182!/:2.46.0] {re:classloading}
+[16:39:50] [_stdout_] [INFO] at dev.behemothmoon.client.SkyShots.scarlet(SkyShots.java:9545) ~[behemothmoon-2.46.0.jar%23182!/:2.46.0] {re:classloading}
+[16:39:50] [_stdout_] [INFO] at dev.behemothmoon.client.SkyShots.plan(SkyShots.java:278) ~[behemothmoon-2.46.0.jar%23182!/:2.46.0] {re:classloading}
+[16:39:50] [_stdout_] [INFO] at dev.behemothmoon.client.SkyShots.onClientTick(SkyShots.java:136) ~[behemothmoon-2.46.0.jar%23182!/:2.46.0] {re:classloading}
+[16:39:50] [_stdout_] [INFO] at dev.behemothmoon.client.__SkyShots_onClientTick_ClientTickEvent.invoke(.dynamic) ~[behemothmoon-2.46.0.jar%23182!/:2.46.0] {re:classloading,pl:eventbus:B}
+[16:39:50] [_stdout_] [INFO] at net.minecraftforge.eventbus.ASMEventHandler.invoke(ASMEventHandler.java:73) ~[eventbus-6.0.5.jar%2375!/:?] {}
+[16:39:50] [_stdout_] [INFO] at net.minecraftforge.eventbus.EventBus.post(EventBus.java:315) ~[eventbus-6.0.5.jar%2375!/:?] {}
+[16:39:50] [_stdout_] [INFO] at net.minecraftforge.eventbus.EventBus.post(EventBus.java:296) ~[eventbus-6.0.5.jar%2375!/:?] {}
+[16:39:50] [_stdout_] [INFO] at net.minecraftforge.event.ForgeEventFactory.onPostClientTick(ForgeEventFactory.java:965) ~[forge-1.20.1-47.4.0-universal.jar%23213!/:?] {re:classloading}
+[16:39:50] [_stdout_] [INFO] at net.minecraft.client.Minecraft.m_91398_(Minecraft.java:1875) ~[client-1.20.1-20230612.114412-srg.jar%23208!/:?] {re:mixin,pl:accesstransformer:B,pl:runtimedistcleaner:A,re:classloading,pl:accesstransformer:B,pl:mixin:APP:flywheel.impl.mixins.json:MinecraftMixin,pl:mixin:APP:ponder-common.mixins.json:client.WindowResizeMixin,pl:mixin:APP:mixins.irons_spellbooks.json:MinecraftMixin,pl:mixin:APP:bookshelf.common.mixins.json:accessors.client.AccessorMinecraft,pl:mixin:APP:ae2.mixins.json:PickColorMixin,pl:mixin:APP:ars_nouveau.mixins.json:light.ClientMixin,pl:mixin:APP:mixins.codechickenlib.json:MinecraftMixin,pl:mixin:APP:ars_nouveau.mixins.json:camera.MinecraftMixin,pl:mixin:A,pl:runtimedistcleaner:A}
+[16:39:50] [_stdout_] [INFO] at net.minecraft.client.Minecraft.m_91383_(Minecraft.java:1112) ~[client-1.20.1-20230612.114412-srg.jar%23208!/:?] {re:mixin,pl:accesstransformer:B,pl:runtimedistcleaner:A,re:classloading,pl:accesstransformer:B,pl:mixin:APP:flywheel.impl.mixins.json:MinecraftMixin,pl:mixin:APP:ponder-common.mixins.json:client.WindowResizeMixin,pl:mixin:APP:mixins.irons_spellbooks.json:MinecraftMixin,pl:mixin:APP:bookshelf.common.mixins.json:accessors.client.AccessorMinecraft,pl:mixin:APP:ae2.mixins.json:PickColorMixin,pl:mixin:APP:ars_nouveau.mixins.json:light.ClientMixin,pl:mixin:APP:mixins.codechickenlib.json:MinecraftMixin,pl:mixin:APP:ars_nouveau.mixins.json:camera.MinecraftMixin,pl:mixin:A,pl:runtimedistcleaner:A}
+[16:39:50] [_stdout_] [INFO] at net.minecraft.client.Minecraft.m_91374_(Minecraft.java:718) ~[client-1.20.1-20230612.114412-srg.jar%23208!/:?] {re:mixin,pl:accesstransformer:B,pl:runtimedistcleaner:A,re:classloading,pl:accesstransformer:B,pl:mixin:APP:flywheel.impl.mixins.json:MinecraftMixin,pl:mixin:APP:ponder-common.mixins.json:client.WindowResizeMixin,pl:mixin:APP:mixins.irons_spellbooks.json:MinecraftMixin,pl:mixin:APP:bookshelf.common.mixins.json:accessors.client.AccessorMinecraft,pl:mixin:APP:ae2.mixins.json:PickColorMixin,pl:mixin:APP:ars_nouveau.mixins.json:light.ClientMixin,pl:mixin:APP:mixins.codechickenlib.json:MinecraftMixin,pl:mixin:APP:ars_nouveau.mixins.json:camera.MinecraftMixin,pl:mixin:A,pl:runtimedistcleaner:A}
+[16:39:50] [_stdout_] [INFO] at net.minecraft.client.main.Main.main(Main.java:218) ~[forge-1.20.1-47.4.0.jar:?] {re:classloading,pl:runtimedistcleaner:A}
+[16:39:50] [_stdout_] [INFO] at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[?:?] {}
+[16:39:50] [_stdout_] [INFO] at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77) ~[?:?] {}
+[16:39:50] [_stdout_] [INFO] at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[?:?] {}
+[16:39:50] [_stdout_] [INFO] at java.lang.reflect.Method.invoke(Method.java:569) ~[?:?] {}
+[16:39:50] [_stdout_] [INFO] at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:111) ~[fmlloader-1.20.1-47.4.0.jar:?] {}
+[16:39:50] [_stdout_] [INFO] at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:99) ~[fmlloader-1.20.1-47.4.0.jar:?] {}
+[16:39:50] [_stdout_] [INFO] at net.minecraftforge.fml.loading.targets.CommonClientLaunchHandler.lambda$makeService$0(CommonClientLaunchHandler.java:25) ~[fmlloader-1.20.1-47.4.0.jar:?] {}
+[16:39:50] [_stdout_] [INFO] at cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30) ~[modlauncher-10.0.9.jar:?] {}
+[16:39:50] [_stdout_] [INFO] at cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53) ~[modlauncher-10.0.9.jar:?] {}
+[16:39:50] [_stdout_] [INFO] at cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71) ~[modlauncher-10.0.9.jar:?] {}
+[16:39:50] [_stdout_] [INFO] at cpw.mods.modlauncher.Launcher.run(Launcher.java:108) ~[modlauncher-10.0.9.jar:?] {}
+[16:39:50] [_stdout_] [INFO] at cpw.mods.modlauncher.Launcher.main(Launcher.java:78) ~[modlauncher-10.0.9.jar:?] {}
+[16:39:50] [_stdout_] [INFO] at cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26) ~[modlauncher-10.0.9.jar:?] {}
+[16:39:50] [_stdout_] [INFO] at cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23) ~[modlauncher-10.0.9.jar:?] {}
+[16:39:50] [_stdout_] [INFO] at cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:141) ~[bootstraplauncher-1.1.2.jar:?] {}
+[16:39:50] [_stdout_] [INFO] A detailed walkthrough of the error, its code path and all known details is as follows:
+[16:39:50] [_stdout_] [INFO] ---------------------------------------------------------------------------------------
+[16:39:50] [_stdout_] [INFO] -- Head --
+[16:39:50] [_stdout_] [INFO] Thread: Render thread
+[16:39:50] [_stdout_] [INFO] Suspected Mod:
+[16:39:50] [_stdout_] [INFO] Behemoth Moon (behemothmoon), Version: 2.46.0
+[16:39:50] [_stdout_] [INFO] at TRANSFORMER/behemothmoon@2.46.0/dev.behemothmoon.client.Essais250.enclume(Essais250.java:220)
+[16:39:50] [_stdout_] [INFO] Stacktrace:
+[16:39:50] [_stdout_] [INFO] at dev.behemothmoon.client.Essais250.enclume(Essais250.java:220) ~[behemothmoon-2.46.0.jar%23182!/:2.46.0] {re:classloading}
+[16:39:50] [_stdout_] [INFO] at dev.behemothmoon.client.Essais250.lancer(Essais250.java:141) ~[behemothmoon-2.46.0.jar%23182!/:2.46.0] {re:classloading}
+[16:39:50] [_stdout_] [INFO] at dev.behemothmoon.client.SkyShots.scarlet235(SkyShots.java:2482) ~[behemothmoon-2.46.0.jar%23182!/:2.46.0] {re:classloading}
+[16:39:50] [_stdout_] [INFO] at dev.behemothmoon.client.SkyShots.scarlet(SkyShots.java:9545) ~[behemothmoon-2.46.0.jar%23182!/:2.46.0] {re:classloading}
+[16:39:50] [_stdout_] [INFO] at dev.behemothmoon.client.SkyShots.plan(SkyShots.java:278) ~[behemothmoon-2.46.0.jar%23182!/:2.46.0] {re:classloading}
+[16:39:50] [_stdout_] [INFO] at dev.behemothmoon.client.SkyShots.onClientTick(SkyShots.java:136) ~[behemothmoon-2.46.0.jar%23182!/:2.46.0] {re:classloading}
+[16:39:50] [_stdout_] [INFO] at dev.behemothmoon.client.__SkyShots_onClientTick_ClientTickEvent.invoke(.dynamic) ~[behemothmoon-2.46.0.jar%23182!/:2.46.0] {re:classloading,pl:eventbus:B}
+[16:39:50] [_stdout_] [INFO] at net.minecraftforge.eventbus.ASMEventHandler.invoke(ASMEventHandler.java:73) ~[eventbus-6.0.5.jar%2375!/:?] {}
+[16:39:50] [_stdout_] [INFO] at net.minecraftforge.eventbus.EventBus.post(EventBus.java:315) ~[eventbus-6.0.5.jar%2375!/:?] {}
+[16:39:50] [_stdout_] [INFO] at net.minecraftforge.eventbus.EventBus.post(EventBus.java:296) ~[eventbus-6.0.5.jar%2375!/:?] {}
+[16:39:50] [_stdout_] [INFO] at net.minecraftforge.event.ForgeEventFactory.onPostClientTick(ForgeEventFactory.java:965) ~[forge-1.20.1-47.4.0-universal.jar%23213!/:?] {re:classloading}
+[16:39:50] [_stdout_] [INFO] -- Affected level --
+[16:39:50] [_stdout_] [INFO] Details:
+[16:39:50] [_stdout_] [INFO] All players: 1 total; [LocalPlayer['SkyTester'/224, l='ClientLevel', x=9.50, y=101.00, z=-5.50]]
+[16:39:50] [_stdout_] [INFO] Chunk stats: 529, 313
+[16:39:50] [_stdout_] [INFO] Level dimension: minecraft:overworld
+[16:39:50] [_stdout_] [INFO] Level spawn location: World: (0,112,0), Section: (at 0,0,0 in 0,7,0; chunk contains blocks 0,-64,0 to 15,319,15), Region: (0,0; contains chunks 0,0 to 31,31, blocks 0,-64,0 to 511,319,511)
+[16:39:50] [_stdout_] [INFO] Level time: 189 game time, 189 day time
+[16:39:50] [_stdout_] [INFO] Server brand: forge
+[16:39:50] [_stdout_] [INFO] Server type: Integrated singleplayer server
+[16:39:50] [_stdout_] [INFO] Stacktrace:
+[16:39:50] [_stdout_] [INFO] at net.minecraft.client.multiplayer.ClientLevel.m_6026_(ClientLevel.java:455) ~[client-1.20.1-20230612.114412-srg.jar%23208!/:?] {re:mixin,pl:runtimedistcleaner:A,re:classloading,pl:mixin:APP:enhancedcelestials.mixins.json:client.MixinClientWorld,pl:mixin:A,pl:runtimedistcleaner:A}
+[16:39:50] [_stdout_] [INFO] at net.minecraft.client.Minecraft.m_91354_(Minecraft.java:2319) ~[client-1.20.1-20230612.114412-srg.jar%23208!/:?] {re:mixin,pl:accesstransformer:B,pl:runtimedistcleaner:A,re:classloading,pl:accesstransformer:B,pl:mixin:APP:flywheel.impl.mixins.json:MinecraftMixin,pl:mixin:APP:ponder-common.mixins.json:client.WindowResizeMixin,pl:mixin:APP:mixins.irons_spellbooks.json:MinecraftMixin,pl:mixin:APP:bookshelf.common.mixins.json:accessors.client.AccessorMinecraft,pl:mixin:APP:ae2.mixins.json:PickColorMixin,pl:mixin:APP:ars_nouveau.mixins.json:light.ClientMixin,pl:mixin:APP:mixins.codechickenlib.json:MinecraftMixin,pl:mixin:APP:ars_nouveau.mixins.json:camera.MinecraftMixin,pl:mixin:A,pl:runtimedistcleaner:A}
+[16:39:50] [_stdout_] [INFO] at net.minecraft.client.Minecraft.m_91374_(Minecraft.java:740) ~[client-1.20.1-20230612.114412-srg.jar%23208!/:?] {re:mixin,pl:accesstransformer:B,pl:runtimedistcleaner:A,re:classloading,pl:accesstransformer:B,pl:mixin:APP:flywheel.impl.mixins.json:MinecraftMixin,pl:mixin:APP:ponder-common.mixins.json:client.WindowResizeMixin,pl:mixin:APP:mixins.irons_spellbooks.json:MinecraftMixin,pl:mixin:APP:bookshelf.common.mixins.json:accessors.client.AccessorMinecraft,pl:mixin:APP:ae2.mixins.json:PickColorMixin,pl:mixin:APP:ars_nouveau.mixins.json:light.ClientMixin,pl:mixin:APP:mixins.codechickenlib.json:MinecraftMixin,pl:mixin:APP:ars_nouveau.mixins.json:camera.MinecraftMixin,pl:mixin:A,pl:runtimedistcleaner:A}
+[16:39:50] [_stdout_] [INFO] at net.minecraft.client.main.Main.main(Main.java:218) ~[forge-1.20.1-47.4.0.jar:?] {re:classloading,pl:runtimedistcleaner:A}
+[16:39:50] [_stdout_] [INFO] at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[?:?] {}
+[16:39:50] [_stdout_] [INFO] at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77) ~[?:?] {}
+[16:39:50] [_stdout_] [INFO] at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[?:?] {}
+[16:39:50] [_stdout_] [INFO] at java.lang.reflect.Method.invoke(Method.java:569) ~[?:?] {}
+[16:39:50] [_stdout_] [INFO] at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:111) ~[fmlloader-1.20.1-47.4.0.jar:?] {}
+[16:39:50] [_stdout_] [INFO] at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:99) ~[fmlloader-1.20.1-47.4.0.jar:?] {}
+[16:39:50] [_stdout_] [INFO] at net.minecraftforge.fml.loading.targets.CommonClientLaunchHandler.lambda$makeService$0(CommonClientLaunchHandler.java:25) ~[fmlloader-1.20.1-47.4.0.jar:?] {}
+[16:39:50] [_stdout_] [INFO] at cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30) ~[modlauncher-10.0.9.jar:?] {}
+[16:39:50] [_stdout_] [INFO] at cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53) ~[modlauncher-10.0.9.jar:?] {}
+[16:39:50] [_stdout_] [INFO] at cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71) ~[modlauncher-10.0.9.jar:?] {}
+[16:39:50] [_stdout_] [INFO] at cpw.mods.modlauncher.Launcher.run(Launcher.java:108) ~[modlauncher-10.0.9.jar:?] {}
+[16:39:50] [_stdout_] [INFO] at cpw.mods.modlauncher.Launcher.main(Launcher.java:78) ~[modlauncher-10.0.9.jar:?] {}
+[16:39:50] [_stdout_] [INFO] at cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26) ~[modlauncher-10.0.9.jar:?] {}
+[16:39:50] [_stdout_] [INFO] at cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23) ~[modlauncher-10.0.9.jar:?] {}
+[16:39:50] [_stdout_] [INFO] at cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:141) ~[bootstraplauncher-1.1.2.jar:?] {}
+[16:39:50] [_stdout_] [INFO] -- Last reload --
+[16:39:50] [_stdout_] [INFO] Details:
+[16:39:50] [_stdout_] [INFO] Reload number: 1
+[16:39:50] [_stdout_] [INFO] Reload reason: initial
+[16:39:50] [_stdout_] [INFO] Finished: Yes
+[16:39:50] [_stdout_] [INFO] Packs: vanilla, mod_resources
+[16:39:50] [_stdout_] [INFO] -- System Details --
+[16:39:50] [_stdout_] [INFO] Details:
+[16:39:50] [_stdout_] [INFO] Minecraft Version: 1.20.1
+[16:39:50] [_stdout_] [INFO] Minecraft Version ID: 1.20.1
+[16:39:50] [_stdout_] [INFO] Operating System: Linux (amd64) version 7.0.0-1020-azure
+[16:39:50] [_stdout_] [INFO] Java Version: 17.0.21.1, Eclipse Adoptium
+[16:39:50] [_stdout_] [INFO] Java VM Version: OpenJDK 64-Bit Server VM (mixed mode, sharing), Eclipse Adoptium
+[16:39:50] [_stdout_] [INFO] Memory: 1224963536 bytes (1168 MiB) / 3221225472 bytes (3072 MiB) up to 3221225472 bytes (3072 MiB)
+[16:39:50] [_stdout_] [INFO] CPUs: 4
+[16:39:50] [_stdout_] [INFO] Processor Vendor: AuthenticAMD
+[16:39:50] [_stdout_] [INFO] Processor Name: AMD EPYC 9V45 96-Core Processor
+[16:39:50] [_stdout_] [INFO] Identifier: AuthenticAMD Family 26 Model 2 Stepping 1
+[16:39:50] [_stdout_] [INFO] Microarchitecture: unknown
+[16:39:50] [_stdout_] [INFO] Frequency (GHz): -0.00
+[16:39:50] [_stdout_] [INFO] Number of physical packages: 1
+[16:39:50] [_stdout_] [INFO] Number of physical CPUs: 2
+[16:39:50] [_stdout_] [INFO] Number of logical CPUs: 4
+[16:39:50] [_stdout_] [INFO] Graphics card #0 name: hyperv_drmdrmfb
+[16:39:50] [_stdout_] [INFO] Graphics card #0 vendor: unknown
+[16:39:50] [_stdout_] [INFO] Graphics card #0 VRAM (MB): 0.00
+[16:39:50] [_stdout_] [INFO] Graphics card #0 deviceId: unknown
+[16:39:50] [_stdout_] [INFO] Graphics card #0 versionInfo: unknown
+[16:39:50] [_stdout_] [INFO] Virtual memory max (MB): 11063.94
+[16:39:50] [_stdout_] [INFO] Virtual memory used (MB): 5648.53
+[16:39:50] [_stdout_] [INFO] Swap memory total (MB): 3072.00
+[16:39:50] [_stdout_] [INFO] Swap memory used (MB): 0.00
+[16:39:50] [_stdout_] [INFO] JVM Flags: 1 total; -Xmx3G
+[16:39:50] [_stdout_] [INFO] Launched Version: forge-1.20.1-47.4.0
+[16:39:50] [_stdout_] [INFO] Backend library: LWJGL version 3.3.1 build 7
+[16:39:50] [_stdout_] [INFO] Backend API: llvmpipe (LLVM 20.1.2, 256 bits) GL version 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5, Mesa
+[16:39:50] [_stdout_] [INFO] Window size: 1280x720
+[16:39:50] [_stdout_] [INFO] GL Caps: Using framebuffer using OpenGL 3.2
+[16:39:50] [_stdout_] [INFO] GL debug messages: id=1, source=SHADER COMPILER, type=ERROR, severity=HIGH, message='0:1(10): error: GLSL 4.60 is not supported. Supported versions are: 1.10, 1.20, 1.30, 1.40, 1.50, 3.30, 4.00, 4.10, 4.20, 4.30, 4.40, 4.50, 1.00 ES, 3.00 ES, 3.10 ES, and 3.20 ES' x 1
+[16:39:50] [_stdout_] [INFO] Using VBOs: Yes
+[16:39:50] [_stdout_] [INFO] Is Modded: Definitely; Client brand changed to 'forge'; Server brand changed to 'forge'
+[16:39:50] [_stdout_] [INFO] Type: Integrated Server (map_client.txt)
+[16:39:50] [_stdout_] [INFO] Graphics mode: fancy
+[16:39:50] [_stdout_] [INFO] Resource Packs:
+[16:39:50] [_stdout_] [INFO] Current Language: en_us
+[16:39:50] [_stdout_] [INFO] CPU: 4x AMD EPYC 9V45 96-Core Processor
+[16:39:50] [_stdout_] [INFO] Server Running: true
+[16:39:50] [_stdout_] [INFO] Player Count: 1 / 8; [ServerPlayer['SkyTester'/224, l='ServerLevel[skyshots_plain]', x=9.50, y=101.00, z=-5.50]]
+[16:39:50] [_stdout_] [INFO] Data Packs: vanilla, mod:hostilenetworks (incompatible), mod:cucumber, mod:geckolib, mod:playeranimator (incompatible), mod:productivelib, mod:irons_lib, mod:curios (incompatible), mod:mekanism, mod:flywheel, mod:ponder (incompatible), mod:patchouli (incompatible), mod:create, mod:placebo (incompatible), mod:irons_spellbooks (incompatible), mod:attributeslib (incompatible), mod:botanypots (incompatible), mod:bookshelf, mod:apotheosis (incompatible), mod:guideme (incompatible), mod:ae2 (incompatible), mod:productivebees, mod:puzzleslib, mod:enhancedcelestials, mod:corgilib, mod:ars_nouveau (incompatible), mod:behemothmoon, mod:puzzlesaccessapi, mod:forge, mod:codechickenlib (incompatible), mod:dataanchor, mod:brandonscore (incompatible), mod:draconicevolution, mod:overflowingbars, mod:mysticalagriculture, mod:mysticalagradditions, mod:aeinfinitybooster, behemothmoon_generated, create:dynamic_data
+[16:39:50] [_stdout_] [INFO] Enabled Feature Flags: minecraft:vanilla
+[16:39:50] [_stdout_] [INFO] World Generation: Experimental
+[16:39:50] [_stdout_] [INFO] ModLauncher: 10.0.9+10.0.9+main.dcd20f30
+[16:39:50] [_stdout_] [INFO] ModLauncher launch target: forgeclient
+[16:39:50] [_stdout_] [INFO] ModLauncher naming: srg
+[16:39:50] [_stdout_] [INFO] ModLauncher services:
+[16:39:50] [_stdout_] [INFO] mixin-0.8.5.jar mixin PLUGINSERVICE
+[16:39:50] [_stdout_] [INFO] eventbus-6.0.5.jar eventbus PLUGINSERVICE
+[16:39:50] [_stdout_] [INFO] fmlloader-1.20.1-47.4.0.jar slf4jfixer PLUGINSERVICE
+[16:39:50] [_stdout_] [INFO] fmlloader-1.20.1-47.4.0.jar object_holder_definalize PLUGINSERVICE
+[16:39:50] [_stdout_] [INFO] fmlloader-1.20.1-47.4.0.jar runtime_enum_extender PLUGINSERVICE
+[16:39:50] [_stdout_] [INFO] fmlloader-1.20.1-47.4.0.jar capability_token_subclass PLUGINSERVICE
+[16:39:50] [_stdout_] [INFO] accesstransformers-8.0.4.jar accesstransformer PLUGINSERVICE
+[16:39:50] [_stdout_] [INFO] fmlloader-1.20.1-47.4.0.jar runtimedistcleaner PLUGINSERVICE
+[16:39:50] [_stdout_] [INFO] modlauncher-10.0.9.jar mixin TRANSFORMATIONSERVICE
+[16:39:50] [_stdout_] [INFO] modlauncher-10.0.9.jar fml TRANSFORMATIONSERVICE
+[16:39:50] [_stdout_] [INFO] FML Language Providers:
+[16:39:50] [_stdout_] [INFO] minecraft@1.0
+[16:39:50] [_stdout_] [INFO] lowcodefml@null
+[16:39:50] [_stdout_] [INFO] javafml@null
+[16:39:50] [_stdout_] [INFO] Mod List:
+[16:39:50] [_stdout_] [INFO] client-1.20.1-20230612.114412-srg.jar             |Minecraft                     |minecraft                     |1.20.1              |DONE      |Manifest: a1:d4:5e:04:4f:d3:d6:e0:7b:37:97:cf:77:b0:de:ad:4a:47:ce:8c:96:49:5f:0a:cf:8c:ae:b2:6d:4b:8a:3f
+[16:39:50] [_stdout_] [INFO] HostileNeuralNetworks-1.20.1-5.3.3.jar            |Hostile Neural Networks       |hostilenetworks               |5.3.3               |DONE      |Manifest: NOSIGNATURE
+[16:39:50] [_stdout_] [INFO] Cucumber-1.20.1-7.0.16.jar                        |Cucumber Library              |cucumber                      |7.0.16              |DONE      |Manifest: NOSIGNATURE
+[16:39:50] [_stdout_] [INFO] geckolib-forge-1.20.1-4.8.4.jar                   |GeckoLib 4                    |geckolib                      |4.8.4               |DONE      |Manifest: NOSIGNATURE
+[16:39:50] [_stdout_] [INFO] player-animation-lib-forge-1.0.2-rc1+1.20.jar     |Player Animator               |playeranimator                |1.0.2-rc1+1.20      |DONE      |Manifest: NOSIGNATURE
+[16:39:50] [_stdout_] [INFO] productivelib-1.20.1-0.0.4.jar                    |Productive Lib                |productivelib                 |1.20.1-0.0.4        |DONE      |Manifest: NOSIGNATURE
+[16:39:50] [_stdout_] [INFO] irons_lib-1.20.1-2.3.0.jar                        |Iron's Lib                    |irons_lib                     |1.20.1-2.3.0        |DONE      |Manifest: NOSIGNATURE
+[16:39:50] [_stdout_] [INFO] curios-forge-5.14.1+1.20.1.jar                    |Curios API                    |curios                        |5.14.1+1.20.1       |DONE      |Manifest: NOSIGNATURE
+[16:39:50] [_stdout_] [INFO] Mekanism-1.20.1-10.4.16.80.jar                    |Mekanism                      |mekanism                      |10.4.16             |DONE      |Manifest: NOSIGNATURE
+[16:39:50] [_stdout_] [INFO] flywheel-forge-1.20.1-1.0.5.jar                   |Flywheel                      |flywheel                      |1.0.5               |DONE      |Manifest: NOSIGNATURE
+[16:39:50] [_stdout_] [INFO] Ponder-Forge-1.20.1-1.0.91.jar                    |Ponder                        |ponder                        |1.0.91              |DONE      |Manifest: NOSIGNATURE
+[16:39:50] [_stdout_] [INFO] Patchouli-1.20.1-85-FORGE.jar                     |Patchouli                     |patchouli                     |1.20.1-85-FORGE     |DONE      |Manifest: NOSIGNATURE
+[16:39:50] [_stdout_] [INFO] create-1.20.1-6.0.8.jar                           |Create                        |create                        |6.0.8               |DONE      |Manifest: NOSIGNATURE
+[16:39:50] [_stdout_] [INFO] Placebo-1.20.1-8.6.3.jar                          |Placebo                       |placebo                       |8.6.3               |DONE      |Manifest: NOSIGNATURE
+[16:39:50] [_stdout_] [INFO] irons_spellbooks-1.20.1-3.16.3.jar                |Iron's Spells 'n Spellbooks   |irons_spellbooks              |1.20.1-3.16.3       |DONE      |Manifest: NOSIGNATURE
+[16:39:50] [_stdout_] [INFO] ApothicAttributes-1.20.1-1.3.7.jar                |Apothic Attributes            |attributeslib                 |1.3.7               |DONE      |Manifest: NOSIGNATURE
+[16:39:50] [_stdout_] [INFO] BotanyPots-Forge-1.20.1-13.0.43.jar               |BotanyPots                    |botanypots                    |13.0.43             |DONE      |Manifest: NOSIGNATURE
+[16:39:50] [_stdout_] [INFO] Bookshelf-Forge-1.20.1-20.2.15.jar                |Bookshelf                     |bookshelf                     |20.2.15             |DONE      |Manifest: eb:c4:b1:67:8b:f9:0c:db:dc:4f:01:b1:8e:61:64:39:4c:10:85:0b:a6:c4:c7:48:f0:fa:95:f2:cb:08:3a:e5
+[16:39:50] [_stdout_] [INFO] Apotheosis-1.20.1-7.4.8.jar                       |Apotheosis                    |apotheosis                    |7.4.8               |DONE      |Manifest: NOSIGNATURE
+[16:39:50] [_stdout_] [INFO] guideme-20.1.15.jar                               |GuideME                       |guideme                       |20.1.15             |DONE      |Manifest: NOSIGNATURE
+[16:39:50] [_stdout_] [INFO] appliedenergistics2-forge-15.4.12.jar             |Applied Energistics 2         |ae2                           |15.4.12             |DONE      |Manifest: NOSIGNATURE
+[16:39:50] [_stdout_] [INFO] productivebees-1.20.1-12.6.0.jar                  |Productive Bees               |productivebees                |1.20.1-12.6.0       |DONE      |Manifest: NOSIGNATURE
+[16:39:50] [_stdout_] [INFO] PuzzlesLib-v8.1.36-1.20.1-Forge.jar               |Puzzles Lib                   |puzzleslib                    |8.1.36              |DONE      |Manifest: 9a:09:85:98:65:c4:8c:11:c5:49:f6:d6:33:23:39:df:8d:b4:ff:92:84:b8:bd:a5:83:9f:ac:7f:2a:d1:4b:6a
+[16:39:50] [_stdout_] [INFO] Enhanced-Celestials-forge-1.20.1-5.0.3.3.jar      |Enhanced Celestials           |enhancedcelestials            |1.20.1-5.0.3.3      |DONE      |Manifest: NOSIGNATURE
+[16:39:50] [_stdout_] [INFO] Corgilib-Forge-1.20.1-4.0.3.6.jar                 |CorgiLib                      |corgilib                      |4.0.3.6             |DONE      |Manifest: NOSIGNATURE
+[16:39:50] [_stdout_] [INFO] ars_nouveau-1.20.1-4.12.7-all.jar                 |Ars Nouveau                   |ars_nouveau                   |4.12.7              |DONE      |Manifest: NOSIGNATURE
+[16:39:50] [_stdout_] [INFO] behemothmoon-2.46.0.jar                           |Behemoth Moon                 |behemothmoon                  |2.46.0              |DONE      |Manifest: NOSIGNATURE
+[16:39:50] [_stdout_] [INFO] puzzlesaccessapi-forge-20.1.1.jar                 |Puzzles Access Api            |puzzlesaccessapi              |20.1.1              |DONE      |Manifest: NOSIGNATURE
+[16:39:50] [_stdout_] [INFO] forge-1.20.1-47.4.0-universal.jar                 |Forge                         |forge                         |47.4.0              |DONE      |Manifest: 84:ce:76:e8:45:35:e4:0e:63:86:df:47:59:80:0f:67:6c:c1:5f:6e:5f:4d:b3:54:47:1a:9f:7f:ed:5e:f2:90
+[16:39:50] [_stdout_] [INFO] CodeChickenLib-1.20.1-4.4.0.528-universal.jar     |CodeChicken Lib               |codechickenlib                |4.4.0.528           |DONE      |Manifest: 31:e6:db:63:47:4a:6e:e0:0a:2c:11:d1:76:db:4e:82:ff:56:2d:29:93:d2:e5:02:bd:d3:bd:9d:27:47:a5:71
+[16:39:50] [_stdout_] [INFO] Data_Anchor-forge-1.20.1-1.0.0.24.jar             |Data Anchor                   |dataanchor                    |1.0.0.24            |DONE      |Manifest: NOSIGNATURE
+[16:39:50] [_stdout_] [INFO] BrandonsCore-1.20.1-3.2.1.302-universal.jar       |Brandon's Core                |brandonscore                  |3.2.1.302           |DONE      |Manifest: 53:bb:a0:11:bd:61:e2:1a:e2:cb:fd:f8:4f:e4:cd:a5:cc:12:f4:43:f0:78:68:3b:e1:62:c6:78:3b:27:ff:fe
+[16:39:50] [_stdout_] [INFO] Draconic-Evolution-1.20.1-3.1.2.621-universal.jar |Draconic Evolution            |draconicevolution             |3.1.2.621           |DONE      |Manifest: 53:bb:a0:11:bd:61:e2:1a:e2:cb:fd:f8:4f:e4:cd:a5:cc:12:f4:43:f0:78:68:3b:e1:62:c6:78:3b:27:ff:fe
+[16:39:50] [_stdout_] [INFO] OverflowingBars-v8.0.1-1.20.1-Forge.jar           |Overflowing Bars              |overflowingbars               |8.0.1               |DONE      |Manifest: 9a:09:85:98:65:c4:8c:11:c5:49:f6:d6:33:23:39:df:8d:b4:ff:92:84:b8:bd:a5:83:9f:ac:7f:2a:d1:4b:6a
+[16:39:50] [_stdout_] [INFO] MysticalAgriculture-1.20.1-7.0.24.jar             |Mystical Agriculture          |mysticalagriculture           |7.0.24              |DONE      |Manifest: NOSIGNATURE
+[16:39:50] [_stdout_] [INFO] MysticalAgradditions-1.20.1-7.0.12.jar            |Mystical Agradditions         |mysticalagradditions          |7.0.12              |DONE      |Manifest: NOSIGNATURE
+[16:39:50] [_stdout_] [INFO] aeinfinitybooster-forge-2.1.0+mc1.20.1.jar        |AEInfinityBooster             |aeinfinitybooster             |2.1.0               |DONE      |Manifest: NOSIGNATURE
+[16:39:50] [_stdout_] [INFO] Flywheel Backend: flywheel:indirect
+[16:39:50] [_stdout_] [INFO] Crash Report UUID: 7911b7e9-67f9-4e10-9115-c43bc184f6c6
+[16:39:50] [_stdout_] [INFO] FML: 47.4
+[16:39:50] [_stdout_] [INFO] Forge: net.minecraftforge:47.4.0
+[16:39:50] [Render thread] [FATAL] Preparing crash report with UUID ca6038b9-8115-45cf-a0a5-1272946d7cba
+[16:39:50] [_stdout_] [INFO] #@!@# Game crashed! Crash report saved to: #@!@# /home/runner/game/crash-reports/crash-2026-12-29_16.39.50-client.txt
