@@ -21,5 +21,8 @@ for i, h in re.findall(r'[A-Z]+\("(\w+)", (\d+), [\d.]+\)', open(JAVA+'val/ValIn
 COLL['tabouret_val'] = [(2.5,0,2.5,13.5,9,13.5)]
 for i, b in re.findall(r'new Desk\([^"]*"(\w+)".*?new Box\(([^)]*)\)', open(JAVA+'val/ValStations.java').read()): COLL.setdefault(i, [tuple(num(b))])
 POSTES = {i: j.lower() for j, i in re.findall(r'Job\.(\w+), "(\w+)"', open(JAVA+'val/ValStations.java').read())}
+for i, l, h, a, b in re.findall(r'poste\(new Fiche\("(\w+)", (\d), ([\d.]+), (\d+), (\d+)', open(JAVA+'croissant/EscalePostes.java').read()): COLL[i] = [(0 if l == '2' else 1, 0, int(a), 16 if l == '2' else 15, float(h), int(b))]; ORIENTE[i] = True
+POSTES.update({i: j.lower() for j, i in re.findall(r'([A-Z]+)\("(\w+)"\)[,;]', open(JAVA+'croissant/Escales.java').read())}); LUM['marmite_des_escales'] = 7
+for i in ('jade', 'crescent', 'charred'): COLL[i+'_chest'] = [(1,0,1,15,14,15)]
 LUM.update(jade_blossom_leaves=10, jade_door=5, jade_trapdoor=4, firefly_jar=14, jade_moss=3, crescent_moss=3, lumen_crystal=12, jade_vines=3, violet_vines=3, moonbloom=6, starpetal=3, starlace=2, selenite_rose=7, moon_lantern=11,
            crescent_door=5, crescent_trapdoor=4, charred_door=5, charred_trapdoor=4, enclume_selenite=0, fumoir_de_campagne=13, lumen_frond=9, melon_lanterne=4)

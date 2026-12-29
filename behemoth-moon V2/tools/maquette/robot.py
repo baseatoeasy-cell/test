@@ -173,10 +173,10 @@ def controle(monde, dim, o, m):
     pres = lambda q: any((q[0]+dx, t, q[2]+dz) in vu for dx in (-1,0,1) for dz in (-1,0,1) for t in range(q[1]*16-8, q[1]*16+9))
     noms = collections.defaultdict(list)
     for q in bat: noms[lire(E(q))[0]].append(q)
-    if m.METIER:
-        lits = [q for q in noms['val_lit'] if 'part=head' in E(q)]
+    if m.METIER:                                                    # LITS : les blocs qui servent de lit chez ce peuple
+        LITS = getattr(m, 'LITS', ('val_lit','croissant_matelas','croissant_duvet','legion_paillasse')); tous = [q for n in LITS for q in noms[n]]; lits = [q for q in tous if 'part=foot' not in E(q)]
         if not lits: ko.append('pas de lit')
-        if not any(pres(q) for q in noms['val_lit']): ko.append('lit inaccessible') if lits else None
+        if not any(pres(q) for q in tous): ko.append('lit inaccessible') if lits else None
         ps = [q for n in POSTES if POSTES[n] == m.METIER for q in noms[n]]
         if len(ps) < 1: ko.append('pas de poste de travail')
         for q in ps:

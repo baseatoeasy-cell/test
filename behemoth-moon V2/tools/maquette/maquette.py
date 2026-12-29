@@ -9,6 +9,7 @@ GROUPES = [None, 'Toit', 'Étage', 'Bas', 'Jardin']
 def nom(e):
     n = blocs.lire(e)[0]; 
     if n.startswith('pnj:'): return LANG.get('entity.minecraft.villager.behemothmoon.'+'_'.join(n[4:].split('_')[:2])) or n[4:].replace('_', ' ').capitalize()
+    if n in blocs.BOITE: return LANG.get('block.behemothmoon.'+n, n)+' (montré par une boîte)'
     return 'Eau' if n == 'eau' else NOUVEAUX[n]+' (bloc nouveau)' if n in NOUVEAUX else LANG.get('block.behemothmoon.' + n, n)
 def lumiere(e):
     n, p = blocs.lire(e)

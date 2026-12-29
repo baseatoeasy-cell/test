@@ -33,4 +33,4 @@ Une rivière : `SITES` avec `lit` (voir `val/passeur.py`). Exemples : 13 maisons
 ## Ce que ça ne vérifie pas
 
 La beauté, le vrai jeu, les terrains réels, Complementary, et le chemin réel des villageois (le robot simule un corps de 0,6 × 1,95 qui monte un bloc).
-Pas affichés : coffres et panneaux, statues en `.obj`, étendoir et treuil du Croissant et les autres meubles des escales.
+Montrés par une simple boîte (le nom le dit) : panneaux, lichen, statues en `.obj`. `LITS = ('…',)` dans le module : les blocs qui servent de lit chez son peuple.

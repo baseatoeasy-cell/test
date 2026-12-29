@@ -13,6 +13,8 @@ def nouveau(n): return not os.path.exists(f'{ASSETS}/behemothmoon/blockstates/{n
 # meubles dessinés depuis un .glb par le mod : (geste au repos, tour en plus)
 GLB = {'fauteuil_des_memoires': (None,0), 'pupitre_des_memoires': ('lire',0,0), 'banc_du_temple': (None,0), 'table_du_val': ('projection',0), 'jardiniere_de_jade': ('floraison',0), 'lanterne_de_releve': ('rallumer',0),
        'billot_auberge': ('repos',180), 'fourneau_auberge': ('repos',180), 'tireuse_auberge': ('repos',180), 'table_auberge': ('dresse',180), 'comptoir_auberge': ('repos',180), 'tabouret_val': ('repos',180), 'phonographe_ilun': ('repos',180)}
+ESCALES = {'table_des_cartes': 2, 'marmite_des_escales': 1, 'table_du_voilier': 2, 'etendoir_du_croissant': 2, 'treuil_du_croissant': 1, 'table_des_ballots': 2}      # largeur
+BOITE = set()                                                  # blocs montrés par une simple boîte, faute de modèle lisible
 TOUR = {'south': 0, 'west': -90, 'north': -180, 'east': -270}
 DIRS = ['down', 'up', 'north', 'south', 'west', 'east']
 VEC = {'down': (0,-1,0), 'up': (0,1,0), 'north': (0,0,-1), 'south': (0,0,1), 'west': (-1,0,0), 'east': (1,0,0)}
@@ -156,6 +158,30 @@ def etat(s):
     if n == 'eau': return tuple([dict(f, t='#couleur/23A79BB8', rt='translucent', ombre=False) for f in cube_eau()])
     if n.startswith('pnj:'): return depuis_glb(n[4:], p.get('geste','repos'), float(p.get('t',0)), -float(p.get('yaw',0)), float(p.get('taille',1)), float(p.get('dx',0)), float(p.get('dy',0)), float(p.get('dz',0)))
     if n in GLB: g = GLB[n]; return depuis_glb(n, g[0], g[2] if len(g) > 2 else None, TOUR[p.get('facing','south')]+g[1])
+    if n in ESCALES:
+        f = p.get('facing','south'); c = {'north': (-1,0), 'west': (0,1), 'south': (1,0), 'east': (0,-1)}[f]
+        if p.get('part','0') != '0': return (dict(v=[((8,8,8),0,0)]*4, t='behemothmoon:block/crescent_planks', d='up', plat=False, n=(0,1,0), cull=None, lum=0, ombre=True, rt='cutout'),)
+        k = .5 if ESCALES[n] == 2 else 0; return depuis_glb('etendoir_'+p.get('poissons','2') if n.startswith('etendoir') else n, None, 0, TOUR[f]-180, dx=c[0]*k, dz=c[1]*k)
+    if n.endswith('_chest'): return coffre(n[:-6], p.get('facing','south'))
+    try: return etat_json(n, p, s)
+    except KeyError as x:
+        if 'aucune géométrie' not in str(x) and 'OBJ' not in str(x) and 'vanilla' not in str(x): raise
+        BOITE.add(n); from formes import COLL; b = (COLL.get(n) or [(0,0,0,16,16,16)])[0]; T = json.load(open(chemin(f'behemothmoon/models/block/{n}.json'))).get('textures', {}) if os.path.exists(f'{ASSETS}/behemothmoon/models/block/{n}.json') else {}
+        t = next((v for v in T.values() if ':block/' in v and os.path.exists(f"{ASSETS}/behemothmoon/textures/{v.split(':')[1]}.png")), 'behemothmoon:block/jade_planks')
+        return tuple(dict(v=[(((b[0] if c[0]=='W' else b[3]), (b[1] if c[1]=='D' else b[4]), (b[2] if c[2]=='N' else b[5])), 0 if i < 2 else 16, 0 if i in (0,3) else 16) for i, c in enumerate(FACE[d].split())], t=t, d=d, plat=True, n=VEC[d], cull=None, lum=0, ombre=True, rt='cutout') for d in DIRS)
+def coffre(bois, f):
+    """le coffre du mod, comme son renderer : une cuve, un couvercle, une serrure"""
+    o = []; t = f'behemothmoon:entity/chest/{bois}'
+    for (x,y,z,w,h,d), (U,V) in (((1,0,1,14,10,14),(0,19)), ((1,9,1,14,5,14),(0,0)), ((7,8,15,2,4,1),(0,0))):
+        R = {'west': (U,V+d,d,h), 'south': (U+d,V+d,w,h), 'east': (U+d+w,V+d,d,h), 'north': (U+2*d+w,V+d,w,h), 'down': (U+d,V,w,d), 'up': (U+d+w,V,w,d)}
+        for q, (a,b,l,k) in R.items():
+            v = []
+            for i, c in enumerate(FACE[q].split()):
+                p = (x if c[0]=='W' else x+w, y if c[1]=='D' else y+h, z if c[2]=='N' else z+d); u = a if i < 2 else a+l; r = b+k if i in (0,3) else b
+                v.append((autour(p, (8,8,8), 'y', TOUR[f]), u/4, r/4))
+            n = rot(VEC[q], 'y', TOUR[f]); o.append(dict(v=v, t=t, d=dir_de(n), plat=True, n=n, cull=None, lum=0, ombre=True, rt='cutout'))
+    return tuple(o)
+def etat_json(n, p, s):
     B = json.load(open(chemin(f'behemothmoon/blockstates/{n}.json'))); out = []
     def met(a):
         a = a[0] if isinstance(a, list) else a
