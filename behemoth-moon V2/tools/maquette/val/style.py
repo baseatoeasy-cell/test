@@ -99,6 +99,17 @@ class Maison(Plan):
     def coffre(s, x,y,z,f,table):
         """coffre de jade ; f : le côté d'où on l'ouvre ; table : loot_tables/chests/val/<table>.json"""
         s.p(x,y,z,'jade_chest',facing=f); s.butin[x,y,z] = f'behemothmoon:chests/val/{table}'
+    def vis(s, cx,cz,y,n, mat='val_boiserie', noyau='jade_log', depart=0):
+        """escalier en vis dans une tour de 3 x 3 (centre cx,cz) : n marches, un palier plat à chaque angle ; pieds au départ à y. Rend le niveau d'arrivée."""
+        T = [(-1,1),(-1,-1),(1,-1),(1,1)]; F = ('north','east','south','west'); s.log(cx,y,cz,cx,y+n-1,cz,bois=noyau)
+        a,b = T[depart%4]; s.interdit.add((cx+a,y,cz+b)); trou = set()
+        for k in range(n):
+            q = (k+depart)%4; f = F[q]; (a,b),(c,d) = T[q],T[(q+1)%4]; s.marche(cx+(a+c)//2,y+k,cz+(b+d)//2,mat,f); s.p(cx+c,y+k,cz+d,mat)
+        return y+n
+    def lancette(s, x,y,z,f,sujet):
+        """vitrail de 2 x 5 ; (x,y,z) : le coin bas, à gauche vu du dehors"""
+        d = DV[CCW[f]]
+        for p in range(10): s.p(x+d[0]*(p%2), y+p//2, z+d[2]*(p%2), 'val_vitrail', facing=f, part=p, sujet=sujet)
     # ---- meubles et vie
     def lampe(s, x,y,z, sel=False): s.p(x,y,z,'val_lampe_sel_haute' if sel else 'val_lampe_miel_haute')
     def meuble(s, x,y,z,n,f='south',**k): s.p(x,y,z,n,facing=f,**k)

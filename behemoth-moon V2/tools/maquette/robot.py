@@ -1,7 +1,7 @@
 """python3 robot.py val/tisserand […] [-v] : contrôle chaque bâtiment sur chaque terrain. Une ligne par bâtiment, le détail seulement s'il y a un défaut.
 Un bâtiment (module) donne : BAT, PARCELLE, DEPART, BUTS {nom: case}, PIECES {nom: case} (toutes reliées SANS SORTIR), DEDANS [(x0,y0,z0,x1,y1,z1)] volumes intérieurs murs compris,
 OUVERT [volumes] parties ouvertes au vent (on n'y cherche que les trous du toit), LIMITES (x0,z0,x1,z1) si l'on marche plus loin que la parcelle (galeries), ENCLOS {nom: case} qui doit rester fermé, EN_SAUTANT (noms) où un habitant n'a pas à aller,
-TERRASSES [volumes] à ciel ouvert où l'on circule, BAIES [cases] ouvertures voulues, METIER (ou None),
+TERRASSES [volumes] à ciel ouvert où l'on circule, BAIES [cases] ouvertures voulues, METIER (ou None), AUSSI (autres métiers accueillis),
 PAR_DEHORS {nom: case} facultatif : à atteindre sans passer par la maison (un escalier extérieur, par exemple)."""
 import sys, os, collections, functools
 import blocs, maquette, plan
@@ -149,7 +149,7 @@ def controle(monde, dim, o, m):
                 c = E((a[0]+d[0]*(i%3), a[1]+i//3, a[2]+d[2]*(i%3)))
                 if not c or not c.startswith('val_oculus') or f'part={i}' not in c: dit('verrière incomplète', q); break
         if n in ('val_huis','val_grande_porte') and p.get('open') != 'true': dit("porte que les habitants n'ouvrent pas", q)
-        if n in POSTES and POSTES[n] != m.METIER: dit("poste d'un autre métier", q)
+        if n in POSTES and POSTES[n] != m.METIER and POSTES[n] not in getattr(m, 'AUSSI', ()): dit("poste d'un autre métier", q)
         if n == 'val_lit':
             d = DV[p['facing']]; k = 1 if p['part'] == 'foot' else -1; a = E((x+k*d[0], y, z+k*d[2]))
             if not a or lire(a)[0] != n or lire(a)[1]['part'] == p['part'] or lire(a)[1]['facing'] != p['facing']: dit('lit en deux', q)
