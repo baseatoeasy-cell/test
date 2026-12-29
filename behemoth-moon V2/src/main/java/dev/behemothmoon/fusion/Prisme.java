@@ -117,7 +117,7 @@ public final class Prisme {
             int n = lue(a);
             e.setAmount(e.getAmount() * (1 + FORCE * n));
             if (n >= SPECTRE && !Pouvoirs.enGeste() && e.getAmount() > 0) {
-                Pouvoirs.eclater(a, e.getEntity(), e.getAmount() * ECLATS);
+                Pouvoirs.eclater(a, e.getEntity(), e.getAmount() * ECLATS / (1 + FORCE * n)); // (what bursts is itself a blow of his, made stronger in its turn)
             }
         }
         if (!(e.getEntity() instanceof ServerPlayer p) || e.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {

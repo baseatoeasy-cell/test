@@ -872,8 +872,8 @@ public final class HeritageClient {
                 double mx = 1.15 * q, my = 1.25 * q;
                 g.nappe(o.add(s.scale(-mx)), o.add(s.scale(-mx)).add(0, my, 0), o.add(s.scale(mx)).add(0, my, 0), o.add(s.scale(mx)), LAITON, 0.95 * k, FEU, 0.95 * k); // (its head)
                 g.nappe(o.add(s.scale(-mx * 0.78)).add(0, my * 0.2, 0), o.add(s.scale(-mx * 0.78)).add(0, my * 0.8, 0), o.add(s.scale(mx * 0.78)).add(0, my * 0.8, 0), o.add(s.scale(mx * 0.78)).add(0, my * 0.2, 0), BRAISE, k, OR, k);
-                g.bande(o.add(s.scale(-mx * 1.12)).add(0, my * 0.5, 0), o.add(s.scale(-mx * 0.9)).add(0, my * 0.5, 0), my * 1.15, my * 1.15, OR, k);
-                g.bande(o.add(s.scale(mx * 0.9)).add(0, my * 0.5, 0), o.add(s.scale(mx * 1.12)).add(0, my * 0.5, 0), my * 1.15, my * 1.15, OR, k);
+                g.bande(o.add(s.scale(-mx * 1.12)).add(0, my * 0.5, 0), o.add(s.scale(-mx * 0.9)).add(0, my * 0.5, 0), my * 0.6, my * 0.6, OR, k);
+                g.bande(o.add(s.scale(mx * 0.9)).add(0, my * 0.5, 0), o.add(s.scale(mx * 1.12)).add(0, my * 0.5, 0), my * 0.6, my * 0.6, OR, k);
                 g.bande(o.add(0, my, 0), o.add(0, my + 3.0 * q, 0), 0.26 * q, 0.20 * q, LAITON, k);
                 g.bande(o.add(0, my, 0), o.add(0, my + 3.0 * q, 0), 0.09 * q, 0.07 * q, 0xFFF3D0, k);
                 for (int i = -2; i <= 2 && t < 8; i++) { // (its wake)

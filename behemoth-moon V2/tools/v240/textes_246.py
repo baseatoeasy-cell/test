@@ -6,6 +6,7 @@ NAMES.update({
     "itemGroup.behemothmoon.autres_mods": ("Béhémoon et les autres mods", "Behemoon and the Other Mods"),
     # the anvil
     "behemothmoon.atelier.err.heliorite": ("Seule l'enclume en héliorite le permet", "Only the Heliorite Anvil can do this"),
+    "behemothmoon.atelier.forge.fixe": ("Prix fixe", "Fixed Price"),
     "behemothmoon.atelier.err.forge": ("Cela se pose dans l'onglet Forge", "Set this in the Forge tab"),
     _F + "alliage.b": ("Enclume en héliorite, onglet Forge, sur une pièce d'armure de boss : elle devient transcendée (150 niveaux)", "Heliorite Anvil, Forge tab, on a piece of a boss's suit: it becomes transcended (150 levels)"),
     _F + "greffon.pose": ("Enclume en héliorite, onglet Forge, sur n'importe quelle arme de n'importe quel mod (60 niveaux)", "Heliorite Anvil, Forge tab, on any weapon of any mod (60 levels)"),

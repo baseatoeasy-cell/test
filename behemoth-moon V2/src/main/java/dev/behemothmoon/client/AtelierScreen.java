@@ -286,7 +286,7 @@ public class AtelierScreen extends AbstractContainerScreen<AtelierMenu> {
             return Component.translatable(confirm ? "behemothmoon.atelier.spec.confirmer" : "behemothmoon.atelier.spec.annonce",
                     Component.translatable("behemothmoon.trempe.spec." + cat, Math.round(specShare(cat) * 100)));
         }
-        if (mode() == Mode.REPAIR || mode() == Mode.FUSION && menu.kind.thrift || mode() == Mode.FORGE) {
+        if (mode() == Mode.REPAIR || mode() == Mode.FUSION && menu.kind.thrift || mode() == Mode.FORGE && !dev.behemothmoon.fusion.Fusions.aLaForge(menu.getSlot(1).getItem())) {
             return Component.translatable("behemothmoon.atelier.matiere.rabais");
         }
         return null;
@@ -470,7 +470,7 @@ public class AtelierScreen extends AbstractContainerScreen<AtelierMenu> {
             };
             case "detail" -> switch (m) {
                 case RESTORE -> ok ? tr("penalite_change", r.penalty()) : tr("penalite");
-                case FORGE -> tr("forge." + (right.isEmpty() ? "vide" : AnvilWork.secondKind(left, right).equals("reparation") ? "reparation" : "fusion"));
+                case FORGE -> tr("forge." + (right.isEmpty() ? "vide" : dev.behemothmoon.fusion.Fusions.aLaForge(right) ? "fixe" : AnvilWork.secondKind(left, right).equals("reparation") ? "reparation" : "fusion"));
                 default -> tr("second." + AnvilWork.secondKind(left, right));
             };
             case "info" -> m == Mode.RENAME ? (ok ? (r.cost() == 0 ? tr("gratuit") : levels(r.cost())) : menu.kind.thrift ? tr("gratuit") : Component.literal("—"))
