@@ -1,0 +1,209 @@
+"""python3 robot.py val/tisserand […] [-v] : contrôle chaque bâtiment sur chaque terrain. Une ligne par bâtiment, le détail seulement s'il y a un défaut.
+Un bâtiment (module) donne : BAT, PARCELLE, DEPART, BUTS {nom: case}, PIECES {nom: case} (toutes reliées SANS SORTIR), DEDANS [(x0,y0,z0,x1,y1,z1)] volumes intérieurs murs compris,
+OUVERT [volumes] parties ouvertes au vent (on n'y cherche que les trous du toit), BAIES [cases] ouvertures voulues, METIER (ou None),
+PAR_DEHORS {nom: case} facultatif : à atteindre sans passer par la maison (un escalier extérieur, par exemple)."""
+import sys, collections, functools
+import blocs, maquette
+from blocs import lire
+from plan import DV, CCW, OPP
+DEBUG = '-v' in sys.argv
+POSTES = maquette.POSTES
+FLEURS = {'moonbloom','starpetal','lunar_lily','jade_bell','dawn_tulip','selenite_rose','starlace','night_orchid','jade_fern','selenian_grass'}
+SOLS = {'selenian_grass_block','selenian_soil','jade_moss','selenian_farmland','crescent_moss','bloc_mousse_douce'}
+SOUS = {'val_lampe_miel_haute','val_lampe_sel_haute','jade_vines','violet_vines'}
+SUR = {'val_lampe_miel','val_lampe_sel','val_passage','val_tapis_ilun','val_tapis_jardin','tapis_mousse_douce','val_vase','val_fleuron','val_faitage','val_banc','val_bassin','val_rive','val_angle','val_tonneau','val_caisse','val_lit','val_chaise','val_table','val_buffet','val_archives','val_service','table_du_val','table_auberge','tabouret_val'}
+masque = functools.lru_cache(None)(lambda e: blocs.masque(blocs.etat(e)))
+coll = functools.lru_cache(None)(lambda e: tuple(maquette.collision(e)))
+V6 = [(0,-1,0),(0,1,0),(0,0,-1),(0,0,1),(-1,0,0),(1,0,0)]; OP = [1,0,3,2,5,4]
+
+def controle(monde, dim, o, m):
+    porte, buts = m.DEPART, {**m.PIECES, **m.BUTS}
+    W, H, L = dim; E = lambda q: monde.get(q, (None,0))[0]; ko = []
+    loc = lambda q: (q[0]-o[0], q[1]-o[1], q[2]-o[2]); dit = lambda t, q: ko.append(f'{t} en {loc(q)} : {E(q)}')
+    bat = [q for q, v in monde.items() if v[1] and not v[0].startswith('pnj:')]; pnj = [q for q, v in monde.items() if v[0].startswith('pnj:')]
+    # 1. rien ne flotte : tout tient au sol par des faces, arêtes de toit comprises
+    vus = set(q for q, v in monde.items() if not v[1] and v[0] != 'eau'); F = collections.deque(vus)
+    bs = set(bat)
+    while F:
+        x,y,z = F.popleft()
+        for dx in (-1,0,1):
+            for dy in (-1,0,1):
+                for dz in (-1,0,1):
+                    n = abs(dx)+abs(dy)+abs(dz)
+                    if n == 1 or n == 2 and dy and (E((x,y,z)) or '').endswith('_escalier'):
+                        q = (x+dx,y+dy,z+dz)
+                        if q in bs and q not in vus: vus.add(q); F.append(q)
+    for q in bat:
+        if q not in vus: dit('flotte', q)
+    # 2. chaque pièce a son appui
+    haut = lambda e: bool(e) and (masque(e) >> 1 & 1 or any(b[4] >= 15 for b in coll(e)))
+    for q in bat:
+        x,y,z = q; e = E(q); n, p = lire(e); b, h = E((x,y-1,z)), E((x,y+1,z)); vois = lambda d: E((x+DV[d][0],y,z+DV[d][2]))
+        if n in FLEURS and lire(b or '')[0] not in SOLS: dit('fleur sans terre', q)
+        if n in SOUS and not (h and (masque(h) & 1 or lire(h)[0] == n or lire(h)[0] == 'jade_fence')): dit('suspension sans attache', q)
+        if n in SUR and not b: dit('posé dans le vide', q)
+        if n == 'firefly_jar' and not (h if p['hanging'] == 'true' else b): dit('bocal sans appui', q)
+        if n in ('val_arche','val_ogive') and n == 'val_arche' and not vois(CCW[OPP[p['facing']]] if False else {'south':'west','west':'north','north':'east','east':'south'}[p['facing']]): dit('console sans mur', q)
+        if n.startswith('val_tenture'):
+            t = q if p['part'] == '1' else (x,y+1,z)
+            r = (t[0]+DV[OPP[p['facing']]][0], t[1], t[2]+DV[OPP[p['facing']]][2])
+            if p['part'] == '1' and not (E((x,y+1,z)) or E(r)): dit('étoffe accrochée à rien', q)
+            a = E((x, y+(1 if p['part']=='0' else -1), z))
+            if not a or lire(a)[0] != n or lire(a)[1]['part'] == p['part']: dit('étoffe incomplète', q)
+        if n == 'jade_door':
+            a = E((x, y+(1 if p['half']=='lower' else -1), z))
+            if not a or lire(a)[0] != n: dit('porte incomplète', q)
+            if p['half'] == 'lower' and not haut(b): dit('porte sans seuil', q)
+        if n == 'val_oculus':
+            d = DV[CCW[p['facing']]]; k = int(p['part']); a = (x-d[0]*(k%3), y-k//3, z-d[2]*(k%3))
+            for i in range(9):
+                c = E((a[0]+d[0]*(i%3), a[1]+i//3, a[2]+d[2]*(i%3)))
+                if not c or not c.startswith('val_oculus') or f'part={i}' not in c: dit('verrière incomplète', q); break
+        if n == 'val_huis' or n == 'val_grande_porte': dit("porte que les habitants n'ouvrent pas", q)
+        if n in POSTES and POSTES[n] != m.METIER: dit("poste d'un autre métier", q)
+        if n == 'val_lit':
+            d = DV[p['facing']]; k = 1 if p['part'] == 'foot' else -1; a = E((x+k*d[0], y, z+k*d[2]))
+            if not a or lire(a)[0] != n or lire(a)[1]['part'] == p['part'] or lire(a)[1]['facing'] != p['facing']: dit('lit en deux', q)
+        if n == 'val_etoffe' and p['partie'] == 'haut' and not h: dit('étoffe accrochée à rien', q)
+        if n == 'val_etoffe' and p['partie'] != 'haut' and lire(h or '')[0] != n: dit('étoffe coupée', q)
+        if n in ('val_etagere','val_auvent') and not vois(OPP[p['facing']]): dit('meuble mural sans mur', q)
+        if n.endswith('escalier') and (E((x,y+1,z)) or '').split('[')[0] in ('val_passage','val_tapis_ilun','val_tapis_jardin','tapis_mousse_douce'): dit('tapis sur une marche', q)
+    # 3. marche : habitants de 1,95 bloc, portes ouvrables, pas de 0,6, saut d'un bloc
+    def libre(x, y, z, h=1.95):
+        """un corps de 0,6 de large au centre de la case, les pieds à y (en seizièmes)"""
+        for j in range(y//16-1, (y+int(h*16))//16+1):
+            e = E((x,j,z))
+            if not e or '_door[' in e or '_fence_gate[' in e: continue
+            for c in coll(e):
+                if c[0] < 12.8 and c[3] > 3.2 and c[2] < 12.8 and c[5] > 3.2 and c[1]+16*j < y+h*16-.01 and c[4]+16*j > y+.01: return False
+        return True
+    @functools.lru_cache(None)
+    def appuis(x, z):
+        r = []
+        if not (0 <= x < W and 0 <= z < L): return r
+        for j in range(H):
+            e = E((x,j,z))
+            if not e or e == 'eau' or '_door[' in e or e.startswith('feu_'): continue
+            for t in {round(c[4]) for c in coll(e) if c[0] < 12.8 and c[3] > 3.2 and c[2] < 12.8 and c[5] > 3.2}:
+                if libre(x, j*16+t, z): r.append(j*16+t)
+        return sorted(set(r))
+    # une marche d'escalier offre aussi son demi-niveau
+    def voisins(x, y, z):
+        for d, (dx,_,dz) in DV.items():
+            for t in appuis(x+dx, z+dz):
+                k = t-y
+                if k > 20: continue                      # une chute, elle, n'a pas de limite : c'est ainsi qu'on trouve les fosses
+                e = E((x+dx, (t-1)//16, z+dz)); saut = k > 10 and not (e and (e.endswith(']') and 'escalier' in e and lire(e)[1].get('facing') == d or 'stairs' in e))
+                if saut and not libre(x, y+20, z, 1.8): continue
+                if k < 0 and not libre(x+dx, t, z+dz, 1.95-k/16): continue      # on ne tombe pas à travers un plancher
+                yield (x+dx, t, z+dz), k
+    dep = (porte[0]+o[0], None, porte[2]+o[2]); dy = [t for t in appuis(dep[0], dep[2]) if t <= (porte[1]+o[1])*16+16]
+    if not dy: return [f'départ impossible en {porte}'], {}
+    dep = (dep[0], dy[-1], dep[2]); vu = {dep}; F = collections.deque([dep]); arr = collections.defaultdict(list)
+    while F:
+        q = F.popleft()
+        for r, k in voisins(*q):
+            arr[r].append(q)
+            if r not in vu: vu.add(r); F.append(r)
+    revient = {dep}; F = collections.deque([dep])
+    while F:
+        for r in arr[F.popleft()]:
+            if r not in revient: revient.add(r); F.append(r)
+    pieges = [q for q in vu if q not in revient]
+    if DEBUG:
+        for q in pieges: print('   piège', loc((q[0],q[1]/16,q[2])), 'depuis', [loc((a[0],a[1]/16,a[2])) for a in arr[q]])
+    for q in pieges[:6]: ko.append(f'piège : on y entre sans pouvoir ressortir, {loc((q[0], q[1]//16, q[2]))}')
+    for nom, (x,y,z) in buts.items():
+        if not any(a == x+o[0] and c == z+o[2] and abs(t/16-(y+o[1])) < (4 if 'hors' in nom else .6) for a,t,c in vu): ko.append(f'inaccessible : {nom} {(x,y,z)}')
+    # 4. circulation intérieure : de la première pièce à toutes les autres sans mettre un pied dehors
+    dans = lambda q, V: any(a <= q[0]-o[0] <= A and b <= q[1]-o[1] <= B and c <= q[2]-o[2] <= C for a,b,c,A,B,C in V)
+    tout = list(m.DEDANS)+list(getattr(m, 'OUVERT', ())); la = lambda c: [q for q in vu if q[0] == c[0]+o[0] and q[2] == c[2]+o[2] and abs(q[1]/16-(c[1]+o[1])) < .6]
+    P = list(m.PIECES.items()); d0 = la(P[0][1]) if P else []
+    if d0:
+        ici = set(d0); F = collections.deque(d0)
+        while F:
+            q = F.popleft()
+            for r, k in voisins(*q):
+                if r not in ici and k > -20 and dans((r[0], -(-r[1]//16), r[2]), tout): ici.add(r); F.append(r)
+        for n, c in P[1:]:
+            if not any(q in ici for q in la(c)): ko.append(f"il faut sortir pour aller à : {n} {c}")
+    # chemins du dehors : ces buts doivent s'atteindre sans traverser la maison (sinon un escalier extérieur bouché passe inaperçu)
+    if getattr(m, 'PAR_DEHORS', None):
+        ici = {dep}; F = collections.deque([dep])
+        while F:
+            q = F.popleft()
+            for r, k in voisins(*q):
+                if r not in ici and not dans((r[0], -(-r[1]//16), r[2]), tout): ici.add(r); F.append(r)
+        for n, c in m.PAR_DEHORS.items():
+            if not any(q in ici for q in la(c)): ko.append(f'chemin du dehors coupé : {n} {c}')
+    # 5. trous : l'air des pièces ne doit pas atteindre le dehors, ni passer par le toit
+    ferme = {(a+o[0],b+o[1],c+o[2]) for a,b,c in getattr(m, 'BAIES', ())}
+    bouche = lambda q: q in ferme or bool(E(q)) and ('_door[' in E(q) or lire(E(q))[0] in ('val_ogive','val_oculus','croissant_hublot','croissant_traversee','legion_rosace'))
+    couv = collections.defaultdict(int)
+    for (x,y,z), (e, g) in monde.items():
+        if g and not e.startswith(('pnj:','jade_vines','violet_vines')): couv[x,z] = max(couv[x,z], y)
+    cols = {(x,z) for a,_,c,A,_,C in tout for x in range(a+o[0], A+o[0]+1) for z in range(c+o[2], C+o[2]+1)}
+    air = {(q[0], -(-q[1]//16), q[2]) for q in vu if dans((q[0], -(-q[1]//16), q[2]), tout)}; F = collections.deque(air); troues = {}
+    while F:
+        q = F.popleft(); a = E(q)
+        for d, v in enumerate(V6):
+            r = (q[0]+v[0], q[1]+v[1], q[2]+v[2]); b = E(r)
+            if r in air or a and masque(a) >> d & 1 or b and masque(b) >> OP[d] & 1 or bouche(r): continue
+            if (r[0],r[2]) not in cols:
+                if dans(q, m.DEDANS): troues.setdefault('mur percé', []).append(q)
+                continue
+            if couv[r[0],r[2]] < r[1]: troues.setdefault('trou dans le toit', []).append(r); continue
+            air.add(r); F.append(r)
+    for n, l in troues.items():
+        for q in sorted(set(l))[:4]: ko.append(f'{n} en {loc(q)}')
+    # 6. ce qu'il faut pour vivre là : un lit, le poste, tous deux atteignables
+    pres = lambda q: any((q[0]+dx, t, q[2]+dz) in vu for dx in (-1,0,1) for dz in (-1,0,1) for t in range(q[1]*16-8, q[1]*16+9))
+    noms = collections.defaultdict(list)
+    for q in bat: noms[lire(E(q))[0]].append(q)
+    if m.METIER:
+        lits = [q for q in noms['val_lit'] if 'part=head' in E(q)]
+        if not lits: ko.append('pas de lit')
+        if not any(pres(q) for q in noms['val_lit']): ko.append('lit inaccessible') if lits else None
+        ps = [q for n in POSTES if POSTES[n] == m.METIER for q in noms[n]]
+        if len(ps) < 1: ko.append('pas de poste de travail')
+        for q in ps:
+            if not pres(q): dit('poste inaccessible', q)
+    for q in pnj:
+        if E((q[0],q[1]+1,q[2])) and coll(E((q[0],q[1]+1,q[2]))) or not E((q[0],q[1]-1,q[2])): dit('habitant mal placé', q)
+    # 7. nuit : aucun sol couvert à lumière 0 (seuil d'apparition des monstres dans la dimension)
+    lum = {}; F = collections.deque()
+    for q, (e, _) in monde.items():
+        l = maquette.lumiere(e)
+        if l: lum[q] = l; F.append(q)
+    while F:
+        q = F.popleft(); l = lum[q]; a = E(q)
+        if l < 2: continue
+        for d, v in enumerate(V6):
+            r = (q[0]+v[0], q[1]+v[1], q[2]+v[2])
+            if not (0 <= r[0] < W and 0 <= r[1] < H and 0 <= r[2] < L): continue
+            b = E(r)
+            if a and masque(a) >> d & 1 and not maquette.lumiere(a) or b and masque(b) >> OP[d] & 1 or lum.get(r, 0) >= l-1: continue
+            lum[r] = l-1; F.append(r)
+    toits = {}
+    for (x,y,z), (e, g) in monde.items():
+        if g in (1,2): toits[x,z] = max(toits.get((x,z), 0), y)
+    sombre = [q for q in vu if (q[0],q[2]) in toits and toits[q[0],q[2]] > q[1]//16 and lum.get((q[0], -(-q[1]//16), q[2]), 0) == 0]
+    for q in sombre[:6]: ko.append(f'coin sombre couvert : {loc((q[0], q[1]//16, q[2]))}')
+    # 8. sol : pas de vide sous la parcelle
+    for q in bat:
+        if loc(q)[1] == 0 and masque(E(q)) and not E((q[0],q[1]-1,q[2])): dit('vide sous le sol', q)
+    return ko, dict(cases=len(vu), blocs=len(bat))
+
+def lancer(m, sites=None):
+    import construire; r = []; vus = set(); i = {}
+    for s in construire.scenes(m, sites):
+        ko, i = controle(s['monde'], s['dim'], s['o'], m)
+        for k in ko:
+            if k not in vus: vus.add(k); r.append(f"[{s['nom']}] {k}")
+    return r, i
+if __name__ == '__main__':
+    import construire; total = 0
+    for n in [a for a in sys.argv[1:] if not a.startswith('-')]:
+        m = construire.module(n); r, i = lancer(m); total += len(r); print(f"{n:20} {len(r)} défaut(s) · {i.get('blocs')} blocs")
+        for k in r[:30]: print('   -', k)
+    sys.exit(total > 0)

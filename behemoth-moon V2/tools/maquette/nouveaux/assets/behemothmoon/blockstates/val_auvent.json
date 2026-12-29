@@ -1,0 +1,64 @@
+{
+ "variants": {
+  "couleur=ilun,facing=south": {
+   "model": "behemothmoon:block/val_neuf/auvent_ilun"
+  },
+  "couleur=miel,facing=south": {
+   "model": "behemothmoon:block/val_neuf/auvent_miel"
+  },
+  "couleur=jade,facing=south": {
+   "model": "behemothmoon:block/val_neuf/auvent_jade"
+  },
+  "couleur=violet,facing=south": {
+   "model": "behemothmoon:block/val_neuf/auvent_violet"
+  },
+  "couleur=ilun,facing=west": {
+   "model": "behemothmoon:block/val_neuf/auvent_ilun",
+   "y": 90
+  },
+  "couleur=miel,facing=west": {
+   "model": "behemothmoon:block/val_neuf/auvent_miel",
+   "y": 90
+  },
+  "couleur=jade,facing=west": {
+   "model": "behemothmoon:block/val_neuf/auvent_jade",
+   "y": 90
+  },
+  "couleur=violet,facing=west": {
+   "model": "behemothmoon:block/val_neuf/auvent_violet",
+   "y": 90
+  },
+  "couleur=ilun,facing=north": {
+   "model": "behemothmoon:block/val_neuf/auvent_ilun",
+   "y": 180
+  },
+  "couleur=miel,facing=north": {
+   "model": "behemothmoon:block/val_neuf/auvent_miel",
+   "y": 180
+  },
+  "couleur=jade,facing=north": {
+   "model": "behemothmoon:block/val_neuf/auvent_jade",
+   "y": 180
+  },
+  "couleur=violet,facing=north": {
+   "model": "behemothmoon:block/val_neuf/auvent_violet",
+   "y": 180
+  },
+  "couleur=ilun,facing=east": {
+   "model": "behemothmoon:block/val_neuf/auvent_ilun",
+   "y": 270
+  },
+  "couleur=miel,facing=east": {
+   "model": "behemothmoon:block/val_neuf/auvent_miel",
+   "y": 270
+  },
+  "couleur=jade,facing=east": {
+   "model": "behemothmoon:block/val_neuf/auvent_jade",
+   "y": 270
+  },
+  "couleur=violet,facing=east": {
+   "model": "behemothmoon:block/val_neuf/auvent_violet",
+   "y": 270
+  }
+ }
+}

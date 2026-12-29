@@ -1,0 +1,34 @@
+{
+ "variants": {
+  "facing=south,part=head": {
+   "model": "behemothmoon:block/val_neuf/lit_tete"
+  },
+  "facing=south,part=foot": {
+   "model": "behemothmoon:block/val_neuf/lit_pied"
+  },
+  "facing=west,part=head": {
+   "model": "behemothmoon:block/val_neuf/lit_tete",
+   "y": 90
+  },
+  "facing=west,part=foot": {
+   "model": "behemothmoon:block/val_neuf/lit_pied",
+   "y": 90
+  },
+  "facing=north,part=head": {
+   "model": "behemothmoon:block/val_neuf/lit_tete",
+   "y": 180
+  },
+  "facing=north,part=foot": {
+   "model": "behemothmoon:block/val_neuf/lit_pied",
+   "y": 180
+  },
+  "facing=east,part=head": {
+   "model": "behemothmoon:block/val_neuf/lit_tete",
+   "y": 270
+  },
+  "facing=east,part=foot": {
+   "model": "behemothmoon:block/val_neuf/lit_pied",
+   "y": 270
+  }
+ }
+}
