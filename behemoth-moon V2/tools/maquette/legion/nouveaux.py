@@ -84,21 +84,32 @@ from PIL import Image
 import math, random
 TX = O+'/textures/block/legion_neuf'; os.makedirs(TX, exist_ok=True)
 def paroi():
-    n = 24; im = Image.new('RGB',(16,16*n)); r = random.Random(8); base = [[r.randint(-3,3) for _ in range(16)] for _ in range(16)]
-    V = {}                                                       # veines continues d'un bloc à l'autre
-    for x in range(16):
-        y = 7.5+2.6*math.sin(x/16*2*math.pi); V[x,int(y)%16] = 1
-        y = 3+1.7*math.sin(x/16*2*math.pi+2); V[int(y)%16,x] = 1
-        if 4 < x < 12: V[x,int(12+math.sin(x))%16] = .6
-    for k in range(n):
-        p = k/n; coup = math.exp(-((p-.12)/.05)**2)+.7*math.exp(-((p-.32)/.06)**2)      # deux coups, puis un long silence
-        for (x,y) in [(x,y) for x in range(16) for y in range(16)]:
-            d = base[y][x]; c = [20+d,14+d,26+d]; pres = max([V.get(((x+a)%16,(y+b)%16),0)*(1 if (a,b) == (0,0) else .32) for a in (-1,0,1) for b in (-1,0,1)])
-            f = pres*(.16+.84*coup); c = [min(255,int(c[0]+f*215)),min(255,int(c[1]+f*70)),min(255,int(c[2]+f*60))]; im.putpixel((x,y+16*k),tuple(c))
-    im.save(TX+'/paroi.png'); json.dump({'animation':{'frametime':3,'interpolate':True}}, open(TX+'/paroi.png.mcmeta','w'))
-paroi()
-P0 = 'behemothmoon:block/legion_neuf/paroi'
-ecrit(O+'/models/block/legion_neuf/paroi.json', {'parent':'minecraft:block/cube_all','textures':{'all':P0}}); ecrit(O+'/blockstates/legion_paroi.json', {'variants':{'':ref('paroi')}})
+    """trois faces : lisse, veine qui descend, nœud ; la même pierre dessous, pour que rien ne se voie entre deux blocs"""
+    n = 24; r = random.Random(8); base = [[r.randint(-2,2)+round(2*math.sin((x+2*y)/16*2*math.pi)) for x in range(16)] for y in range(16)]
+    def veines(sorte):
+        V = {}
+        if sorte in ('veine','noeud'):
+            for y in range(16): V[int(7.5+2.2*math.sin(y/16*2*math.pi))%16,y] = 1
+        if sorte == 'noeud':
+            for x in range(16): V[x,int(7.5+1.6*math.sin(x/16*2*math.pi+math.pi))%16] = 1
+        return V
+    for sorte in ('lisse','veine','noeud'):
+        V = veines(sorte); im = Image.new('RGB',(16,16*(n if V else 1)))
+        for k in range(n if V else 1):
+            p = k/n; coup = max(math.exp(-((p-.10)/.05)**2),.7*math.exp(-((p-.30)/.06)**2))                 # deux coups, puis un long silence
+            for y in range(16):
+                for x in range(16):
+                    d = base[y][x]; c = [19+d,14+d,25+d]; pres = max([V.get(((x+a)%16,(y+b)%16),0)*(1 if (a,b) == (0,0) else .3) for a in (-1,0,1) for b in (-1,0,1)]) if V else 0
+                    f = pres*(.36+.64*coup); im.putpixel((x,y+16*k),(min(255,int(c[0]+f*220)),min(255,int(c[1]+f*78)),min(255,int(c[2]+f*62))))
+        im.save(f'{TX}/paroi_{sorte}.png')
+        if V: json.dump({'animation':{'frametime':3,'interpolate':True}}, open(f'{TX}/paroi_{sorte}.png.mcmeta','w'))
+paroi(); P0 = 'behemothmoon:block/legion_neuf/paroi_'
+for old in ('paroi.png','paroi.png.mcmeta'):
+    if os.path.exists(TX+'/'+old): os.remove(TX+'/'+old)
+ecrit(O+'/models/block/legion_neuf/paroi_lisse.json', {'parent':'minecraft:block/cube_all','textures':{'all':P0+'lisse'}})
+ecrit(O+'/models/block/legion_neuf/paroi_veine.json', {'parent':'minecraft:block/cube_column','textures':{'side':P0+'veine','end':P0+'noeud'}})
+ecrit(O+'/models/block/legion_neuf/paroi_noeud.json', {'parent':'minecraft:block/cube_all','textures':{'all':P0+'noeud'}})
+ecrit(O+'/blockstates/legion_paroi.json', {'variants':{f'veine={v}':ref('paroi_'+v) for v in ('lisse','veine','noeud')}})
 # ---------------------------------------------------------------- recettes
 def recette(n, motif, cle, nb=1): ecrit(f'{N}/data/behemothmoon/recipes/legion/{n}.json', {'type':'minecraft:crafting_shaped','category':'building','pattern':motif,'key':{k:{'item':v} for k,v in cle.items()},'result':{'item':'behemothmoon:legion_'+n,'count':nb}})
 # lentille en cristal écarlate dans une longue-vue, tube de fer, pieds en bois calciné

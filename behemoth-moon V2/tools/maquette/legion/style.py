@@ -10,7 +10,7 @@ from toits import prisme
 R4, PV, BO, TU = 'legion_rempart', 'legion_pave', 'legion_bordage', 'legion_tuile'
 SOLS = LEGION
 class Fort(Plan):
-    def __init__(s, graine=1): super().__init__(); s.R = random.Random(graine); s.BAIES = []; s.butin = {}
+    def __init__(s, graine=1): super().__init__(); s.R = random.Random(graine); s.BAIES = []; s.butin = {}; s.perce = set()
     def pierre(s, x=0, y=9, z=0): return s.R.choices([R4, PV], [9, 1.3 if y < 3 else .5])[0]
     def log(s, x,y,z,X,Y,Z, a='y'): s.boite(x,y,z,X,Y,Z, 'charred_log', axis=a)
     def o(s, x,y,z,n,f='south',**k): s.p(x,y,z,'legion_'+n,facing=f,**k)

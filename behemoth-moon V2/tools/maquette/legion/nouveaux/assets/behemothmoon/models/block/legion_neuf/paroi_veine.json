@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/cube_column",
+ "textures": {
+  "side": "behemothmoon:block/legion_neuf/paroi_veine",
+  "end": "behemothmoon:block/legion_neuf/paroi_noeud"
+ }
+}

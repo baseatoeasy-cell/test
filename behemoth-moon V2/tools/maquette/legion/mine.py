@@ -70,7 +70,7 @@ for y in range(F,-9):
 s.p(0,F+1,-36,'charred_planks'); s.p(0,F+2,-36,BO+'_dalle',type='bottom'); s.marche(-1,F+1,-36,BO,'east'); s.marche(1,F+1,-36,BO,'west'); s.marche(0,F,-36,BO,'north',True); s.p(-1,F,-36,'charred_planks'); s.p(1,F,-36,BO+'_dalle',type='bottom')
 s.log(-2,F,-36,-2,F+3,-36); s.log(2,F,-36,2,F+3,-36); s.log(-2,F+3,-36,2,F+3,-36,'x')
 for x in (-1,0,1):
-    for y in range(F,-9): s.p(x,y,-44,'legion_paroi')
+    for y in range(F,-9): s.p(x,y,-44,'legion_paroi',veine='lisse' if x else 'veine')
 s.p(0,F,-41,'legion_tabouret',facing='south')
 s.o(-3,F,-35,'lanterne'); s.o(3,F,-35,'lanterne')
 # coursive et bureau du contremaître
