@@ -14,6 +14,6 @@ for x,z in ((2,1),(-2,-2),(-1,2)): s.p(x,1,z,'val_nenuphar') if s.b[x,0,z][0] ==
 s.g = JARDIN
 for sx in (-1,1):
     for sz in (-1,1): lampadaire(s, sx*6, sz*6); s.meuble(sx*6,1,sz*4,'val_banc','west' if sx > 0 else 'east') ; massif(s, *(sorted((sx*7,sx*8))[0], sorted((sz*6,sz*7))[0], sorted((sx*7,sx*8))[1], sorted((sz*6,sz*7))[1]))
-etal(s, 0+5,-8,'south',('val_tuile','val_pierre'),['melon_lanterne','val_vase','bloc_mousse_douce']); etal(s, -5,-8,'south',('val_boiserie','val_brique'),['bloc_frondes_sechees','val_vase','melon_lanterne'])
-s.pnj(5,1,-9,'val_habitant_jade_echarpe',0); s.pnj(3,1,6,'val_habitant_turquoise',160); s.pnj(-5,1,1,'val_enfant_turquoise',90)
-globals().update(module_place(s, 10, 'Place à la fontaine', "On y remplit sa cruche, on y attend quelqu’un, on y vend ce qui reste de la récolte.", "le dragon de jade tourné vers le sud, poli par les mains.", "un enfant a fait le tour du bassin sans tomber.", {'place': (0,1,7), 'étal': (5,1,-6)}))
+
+s.pnj(3,1,6,'val_habitant_turquoise',160); s.pnj(-5,1,1,'val_enfant_turquoise',90)
+globals().update(module_place(s, 10, 'Place à la fontaine', "On y remplit sa cruche, on y attend quelqu’un, on y vend ce qui reste de la récolte.", "le dragon de jade tourné vers le sud, poli par les mains.", "un enfant a fait le tour du bassin sans tomber.", {'place': (0,1,7)}))
