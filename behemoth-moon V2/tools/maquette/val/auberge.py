@@ -66,7 +66,7 @@ s.p(17,1,12,'val_tonneau'); s.p(17,1,13,'val_tonneau'); s.p(17,2,13,'val_caisse'
 s.pnj(14,1,12,'val_habitant_turquoise_echarpe',200)
 s.eau(12,-3,14,-3); s.pnj(16,1,-3,'valcorne_femelle',90); s.meuble(10,1,-1,'val_banc','north') if 0 else s.p(10,1,-1,'val_caisse'); s.p(9,1,-1,'bloc_frondes_sechees'); s.p(8,1,-1,'bloc_frondes_sechees'); s.p(9,2,-1,'bloc_frondes_sechees')
 s.fleurs([(-1,14,'jade_fern'),(-1,10,'starpetal'),(-1,4,'dawn_tulip'),(-1,2,'jade_fern'),(2,-1,'jade_fern'),(4,-1,'starpetal'),(19,3,'jade_fern'),(19,8,'dawn_tulip'),(19,12,'jade_fern')])
-s.interdit |= {(16,1,4),(16,1,5),(16,1,6)}; s.garnir(1,1,16,9,1,coffre='auberge'); s.garnir(1,6,5,9,5,coffre='auberge')
+s.interdit |= {(16,1,4),(16,1,5),(16,1,6),(3,5,15),(5,5,15),(6,5,12),(4,5,7),(3,5,2),(11,5,7),(15,5,7)}; s.garnir(1,1,16,9,1,coffre='auberge'); s.garnir(1,6,5,9,5,coffre='auberge')
 s.garnir(1,1,16,9,1,'cuisine',.6); s.garnir(1,11,7,17,1,'salle',.5)
 for a in ((1,1,4,4),(1,6,5,9),(10,6,12,9),(14,6,16,9),(1,14,3,17),(5,14,7,17),(1,11,7,12)): s.garnir(*a,5,'chambre',.7)
 BAT = s.fini(); PARCELLE = (-3,-6,21,22); DEPART = (4,1,24); CENTRE = (8,8); RECUL = 45

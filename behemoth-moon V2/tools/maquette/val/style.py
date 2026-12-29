@@ -1,5 +1,5 @@
 """Boîte à outils des maisons du Val : murs, planchers, escaliers intérieurs, fenêtres, meubles. x : est, z : sud (la rue), y=0 : le sol."""
-import random
+import random, os
 from plan import *
 import toits, blocs
 from toits import prisme
