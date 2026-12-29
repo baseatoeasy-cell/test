@@ -154,6 +154,26 @@ final class Essais250 {
         if ((tout || part.contains("sorts")) && ModList.get().isLoaded("irons_spellbooks")) {
             Essais250Sorts.sorts(server);
         }
+        if (part.contains("effets")) { // (the spells' looks, from a little further)
+            for (Tenue t : Tenue.values()) {
+                for (int d : new int[]{3, 6, 9, 13, 17, 21}) {
+                    SkyShots.say239(server, q -> {
+                        if (d == 3) {
+                            sol(24);
+                            for (int j = -1; j <= 1; j++) {
+                                cible(j * 2.4, 13 + Math.abs(j), 4000);
+                            }
+                            SkyShots.look(server, Vec3.atBottomCenterOf(o), Vec3.atBottomCenterOf(o).add(0, 2.6, 13));
+                        }
+                    }, d == 3 ? 20 : 4);
+                    hud(false);
+                    SkyShots.say239(server, q -> dev.behemothmoon.heritage.Pouvoirs.sort(p, t, t == Tenue.KHAR_ZUUL ? 7 : t == Tenue.KORVATH ? 6 : t == Tenue.THALVEN ? 5 : 0, (e, k) -> true), d);
+                    photo("effet_" + t.id + "_" + d);
+                    SkyShots.STEPS.add(mc -> 40);
+                }
+            }
+            hud(true);
+        }
         if (tout || part.contains("mondes")) {
             mondes(server);
         }

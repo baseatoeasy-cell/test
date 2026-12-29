@@ -853,7 +853,7 @@ public final class HeritageClient {
                     }
                     g.anneau(o, s, u, r * 0.92, 0.30 * r, SANG, 0.8 * k);
                     g.anneau(o, s, u, r * 0.94, 0.14 * r, OR, k);
-                    g.anneau(o.subtract(f.scale(0.03)), s, u, 0.01, r * 0.95, NOIR, k);
+                    g.anneau(o.subtract(f.scale(0.03)), s, u, r * 0.49, r * 0.98, NOIR, k);
                     for (int i = 0; i < 20; i++) { // (what it drinks, from the ground up to it)
                         double a = i * 0.94 + t * 0.10, q = Mth.frac(t * 0.09 + i * 0.37), d = x.size * 1.3 * (1 - q);
                         Vec3 b = x.at.add(Math.cos(a) * d, 0.1, Math.sin(a) * d).lerp(o, q * q), c = x.at.add(Math.cos(a - 0.12) * (d + 0.9), 0.1, Math.sin(a - 0.12) * (d + 0.9)).lerp(o, q * q * 0.8);

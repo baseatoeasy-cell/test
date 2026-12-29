@@ -195,22 +195,31 @@ public final class BlasonEcran extends Screen {
         int i = vise >= 0 ? vise : porte == null ? 0 : porte.ordinal();
         Tenue t = Tenue.values()[i];
         String nom = Component.translatable("behemothmoon.fusion.blason." + t.id).getString();
-        int y = (int) cy - 34, larg = 88;
-        g.drawString(font, nom, (int) cx - font.width(nom) / 2, y, 0xFF000000 | teinte(t), true);
-        y += 13;
-        for (String k : new String[]{".haut", ".b"}) {
-            for (FormattedCharSequence l : petit(Component.translatable("behemothmoon.heritage.tenue." + t.id + k), larg)) {
-                g.pose().pushPose();
-                g.pose().translate(cx, y, 0);
-                g.pose().scale(0.75F, 0.75F, 1);
-                g.drawString(font, l, -font.width(l) / 2, 0, 0xFF000000 | (k.equals(".haut") ? CLAIR : SOMBRE), false);
-                g.pose().popPose();
-                y += 8;
-            }
-            y += 3;
+        var haut = petit(Component.translatable("behemothmoon.heritage.tenue." + t.id + ".haut"), 88);
+        var bas = petit(Component.translatable("behemothmoon.heritage.tenue." + t.id + ".b"), 88);
+        int y = (int) cy - (12 + 8 * haut.size() + 3 + 8 * bas.size()) / 2;
+        float taille = Math.min(1, 92F / font.width(nom));
+        ligne(g, cx, y, taille, () -> g.drawString(font, nom, -font.width(nom) / 2, 0, 0xFF000000 | teinte(t), true));
+        y += 12;
+        for (FormattedCharSequence l : haut) {
+            ligne(g, cx, y, 0.75F, () -> g.drawString(font, l, -font.width(l) / 2, 0, 0xFF000000 | CLAIR, false));
+            y += 8;
         }
-        String bas = Component.translatable("behemothmoon.fusion.blason.aide").getString();
-        g.drawString(font, bas, (int) cx - font.width(bas) / 2, (int) Math.min(height - 12, cy + CHOISI + 12), 0xFF000000 | SOMBRE, true);
+        y += 3;
+        for (FormattedCharSequence l : bas) {
+            ligne(g, cx, y, 0.75F, () -> g.drawString(font, l, -font.width(l) / 2, 0, 0xFF000000 | SOMBRE, false));
+            y += 8;
+        }
+        String aide = Component.translatable("behemothmoon.fusion.blason.aide").getString();
+        g.drawString(font, aide, (int) cx - font.width(aide) / 2, (int) Math.max(4, cy - CHOISI - 18), 0xFF000000 | CLAIR, true);
+    }
+
+    private static void ligne(GuiGraphics g, double cx, int y, float taille, Runnable quoi) {
+        g.pose().pushPose();
+        g.pose().translate(cx, y, 0);
+        g.pose().scale(taille, taille, 1);
+        quoi.run();
+        g.pose().popPose();
     }
 
     private java.util.List<FormattedCharSequence> petit(Component c, int large) {
