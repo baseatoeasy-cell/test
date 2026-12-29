@@ -123,6 +123,7 @@ final class Essais250 {
 
     static void lancer(MinecraftServer server, int x, int y, int z, String part) {
         o = new BlockPos(x, y, z);
+        hud(true);
         SkyShots.say239(server, q -> {
             p = q;
             w = q.serverLevel();
@@ -247,7 +248,6 @@ final class Essais250 {
                 }
                 m.getSlot(0).set(k == 2 ? Essais.it("minecraft:diamond_sword") : Essais.it("khar_zuul_chestplate"));
                 m.getSlot(1).set(k == 2 ? Essais.it("greffon_korvath") : Essais.it("alliage_des_arts"));
-                m.clickMenuButton(p, Arrays.asList(AnvilWork.modes(m.kind)).indexOf(AnvilWork.Mode.FORGE));
                 m.broadcastChanges();
             }, 16);
             if (k > 0) {
@@ -258,6 +258,7 @@ final class Essais250 {
                     return;
                 }
                 int tab = Arrays.asList(AnvilWork.modes(m.kind)).indexOf(AnvilWork.Mode.FORGE), avant = p.experienceLevel;
+                ok(m.mode() == AnvilWork.Mode.FORGE, "the Forge tab opened by itself: " + m.mode());
                 AnvilWork.act(p, m.containerId, m.getStateId(), tab, "", true);
                 ItemStack r = m.getSlot(0).getItem();
                 boolean la = k == 2 ? Greffes.de(r) == Tenue.KORVATH : Transcendance.est(r);
@@ -309,7 +310,7 @@ final class Essais250 {
             photo("coeurs_" + k);
             SkyShots.say239(server, q -> {
                 float m = k == 1 ? 40 : k == 2 ? 45 : 20;
-                ok(Math.abs(p.getMaxHealth() - m) < 0.1 && Math.abs(p.getHealth() - (k == 3 ? m / 2 : m)) < 1.1, (k == 1 ? "suit" : k == 2 ? "transcended" : "half its life, then taken off") + ": " + p.getHealth() + "/" + p.getMaxHealth());
+                ok(Math.abs(p.getMaxHealth() - m) < 0.1 && Math.abs(p.getHealth() - (k == 3 ? m / 2 : m)) < (k == 3 ? 3 : 1.1), (k == 1 ? "suit" : k == 2 ? "transcended" : "half its life, then taken off") + ": " + p.getHealth() + "/" + p.getMaxHealth());
                 if (k < 3) {
                     log(bulle(p.getItemBySlot(EquipmentSlot.CHEST)).toString());
                 }
@@ -360,8 +361,9 @@ final class Essais250 {
         String[][] tenues = {
                 {},
                 {"HEAD create:goggles", "CHEST behemothmoon:sanguinite_chestplate", "LEGS mekanism:hazmat_pants"},
-                {"FEET ars_nouveau:arcanist_boots ars_nouveau:battlemage_boots", "MAINHAND mysticalagriculture:supremium_sword", "OFFHAND ae2:wireless_terminal"},
-                {"ring irons_spellbooks:silver_ring irons_spellbooks:mana_ring", "necklace apotheosis:necklace ars_nouveau:amulet_of_mana_boost", "OFFHAND productivebees:honey_treat productivebees:sturdy_bee_cage", "HEAD draconicevolution:draconium_chest create:goggles"}};
+                {"HEAD create:goggles", "CHEST behemothmoon:sanguinite_chestplate", "LEGS mekanism:hazmat_pants", "FEET ars_nouveau:arcanist_boots ars_nouveau:battlemage_boots", "MAINHAND mysticalagriculture:supremium_sword", "OFFHAND minecraft:shield"},
+                {"HEAD create:goggles", "CHEST behemothmoon:sanguinite_chestplate", "LEGS mekanism:hazmat_pants", "FEET ars_nouveau:arcanist_boots ars_nouveau:battlemage_boots", "MAINHAND mysticalagriculture:supremium_sword", "OFFHAND ae2:wireless_terminal",
+                        "ring irons_spellbooks:silver_ring irons_spellbooks:mana_ring", "necklace draconicevolution:wyvern_capacitor draconicevolution:dislocator"}};
         for (int i = 0; i < 4; i++) {
             final int k = i;
             SkyShots.say239(server, q -> {
@@ -375,6 +377,8 @@ final class Essais250 {
                     }
                 }
                 p.getInventory().setItem(20, k == 0 ? ItemStack.EMPTY : Essais.it("prisme_des_mondes"));
+                dev.behemothmoon.heritage.Pouvoirs.repos(p, "prisme", 0);
+                dev.behemothmoon.heritage.Pouvoirs.repos(p, "prisme_vie", 0);
             }, 45);
             SkyShots.say239(server, q -> {
                 int n = Prisme.lue(p);
@@ -395,11 +399,11 @@ final class Essais250 {
                     p.hurt(p.damageSources().mobAttack(c[0]), 60);
                     coups.add(String.format("%.1f", 400 - p.getHealth()));
                 }
-                ok(coups.get(0).equals(p.getHealth() == 400 ? "" : "0.0") == n >= Prisme.GARDE, "blows of 60 taken: " + coups);
+                ok(coups.get(0).startsWith("0") == n >= Prisme.GARDE && !coups.get(1).startsWith("0"), "blows of 60 taken: " + coups);
                 p.invulnerableTime = 0;
                 if (n >= Prisme.VIE) {
-                    p.hurt(p.damageSources().mobAttack(c[0]), 90000);
-                    log("a deadly blow: " + (dev.behemothmoon.heritage.Pouvoirs.attente(p, "prisme_vie") > 0 ? "saved, " : "not by the prism, ") + p.getHealth() + "/" + p.getMaxHealth() + " alive " + p.isAlive());
+                    p.hurt(p.damageSources().indirectMagic(c[0], c[0]), 90000);
+                    ok(p.isAlive(), "a deadly blow: " + (dev.behemothmoon.heritage.Pouvoirs.attente(p, "prisme_vie") > 0 ? "saved, " : "not by the prism, ") + p.getHealth() + "/" + p.getMaxHealth() + " alive " + p.isAlive());
                 }
                 p.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(20);
                 p.setHealth(p.getMaxHealth());

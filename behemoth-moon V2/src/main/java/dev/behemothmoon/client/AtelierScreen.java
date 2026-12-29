@@ -103,6 +103,8 @@ public class AtelierScreen extends AbstractContainerScreen<AtelierMenu> {
         name.setValue(v);
     }
 
+    private boolean aForger;
+
     @Override
     protected void containerTick() {
         super.containerTick();
@@ -116,6 +118,13 @@ public class AtelierScreen extends AbstractContainerScreen<AtelierMenu> {
             name.setEditable(!left.isEmpty());
             lastLeft = left.copy();
         }
+        // v2.46.0: the alloy or a graft just set down opens the Forge tab by itself, the only one that takes them
+        ItemStack right = menu.getSlot(1).getItem();
+        boolean forge = dev.behemothmoon.fusion.Fusions.aLaForge(right);
+        if (forge && !aForger && mode() != Mode.FORGE) {
+            select(java.util.Arrays.asList(layout.modes()).indexOf(Mode.FORGE));
+        }
+        aForger = forge;
         refresh(false);
     }
 

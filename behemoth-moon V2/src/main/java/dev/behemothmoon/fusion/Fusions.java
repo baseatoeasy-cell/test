@@ -81,7 +81,7 @@ public final class Fusions {
         }
 
         /** The same graft once it has served, or nothing after the fifth weapon. */
-        static ItemStack servi(ItemStack s) {
+        public static ItemStack servi(ItemStack s) {
             int n = reste(s) - 1;
             if (n <= 0) {
                 return ItemStack.EMPTY;

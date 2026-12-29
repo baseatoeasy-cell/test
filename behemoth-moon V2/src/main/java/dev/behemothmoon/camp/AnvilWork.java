@@ -300,7 +300,9 @@ public final class AnvilWork {
         float breakChance = ForgeHooks.onAnvilRepair(p, r.out, left.copy(), right.copy());
         m.input.setItem(0, r.out.copy());
         if (mode != Mode.RENAME) {
-            if (r.material > 0 && right.getCount() > r.material) {
+            if (right.getItem() instanceof dev.behemothmoon.fusion.Fusions.Greffon) { // (it serves five weapons, and stays on the anvil till then)
+                m.input.setItem(1, dev.behemothmoon.fusion.Fusions.Greffon.servi(right));
+            } else if (r.material > 0 && right.getCount() > r.material) {
                 right.shrink(r.material);
                 m.input.setItem(1, right);
             } else {

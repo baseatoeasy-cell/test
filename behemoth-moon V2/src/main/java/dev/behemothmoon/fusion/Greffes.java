@@ -122,12 +122,8 @@ public final class Greffes {
 
     @SubscribeEvent
     public static void prise(AnvilRepairEvent e) {
-        // (by what went in: with a shift-click, what comes out is already in the bag and the event shows nothing)
+        // (what is left of the graft stays on the Heliorite anvil: AnvilWork)
         if (e.getRight().getItem() instanceof Fusions.Greffon g && e.getEntity() instanceof ServerPlayer p && recoit(e.getLeft()) && de(e.getLeft()) != g.tenue) {
-            ItemStack servi = Fusions.Greffon.servi(e.getRight()); // (the anvil keeps the whole of it: what is left comes back)
-            if (!servi.isEmpty()) {
-                p.getInventory().placeItemBackInInventory(servi);
-            }
             ModTriggers.award(p, "greffe");
         }
     }
