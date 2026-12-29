@@ -128,7 +128,7 @@ public final class HeritageClient {
                     ECLATS.add(new Eclat(k, m.who(), m.since(), null, 0));
                 }
                 for (Vec3 v : m.at()) {
-                    ECLATS.add(new Eclat(k, m.who(), m.since(), v, (k == Pouvoirs.CHOC || k == Pouvoirs.ECLIPSE || k == Pouvoirs.LUNE) && !m.ids().isEmpty() ? m.ids().get(0) / 10.0F : 0));
+                    ECLATS.add(new Eclat(k, m.who(), m.since(), v, (k == Pouvoirs.CHOC || k == Pouvoirs.ECLIPSE || k == Pouvoirs.LUNE || k == Pouvoirs.SOLEIL || k == Pouvoirs.VERDICT) && !m.ids().isEmpty() ? m.ids().get(0) / 10.0F : 0));
                 }
             }
         }
@@ -836,6 +836,50 @@ public final class HeritageClient {
                         g.bande(x.at.add(d.scale(x.size * 0.25)).add(0, 0.1, 0), x.at.add(d.scale(x.size * doux(15, 21, t))).add(0, 0.1 + 1.6 * u * (i % 3) / 3.0, 0), 0.10 * u, 0.01, i % 3 == 0 ? OR : LILAS, 0.95 * u);
                     }
                 }
+            }
+            case Pouvoirs.SOLEIL -> { // v2.46.0: a black sun stands over a place and drinks all that is about it, then closes
+                double k = doux(0, 4, t) * (1 - doux(17, 19, t)), r = Math.max(1.1, x.size * 0.24) * (0.3 + 0.7 * doux(0, 6, t)) * (1 - 0.75 * doux(14, 18, t));
+                if (k > 0.01) {
+                    Vec3 o = x.at.add(0, 1.6 + x.size * 0.24, 0), f = who == null ? X : o.subtract(who.getEyePosition(partial));
+                    f = f.lengthSqr() < 1.0E-3 ? X : f.normalize();
+                    Vec3 s = new Vec3(-f.z, 0, f.x);
+                    s = s.lengthSqr() < 1.0E-4 ? X : s.normalize();
+                    Vec3 u = s.cross(f).normalize();
+                    for (int i = 0; i < 14; i++) { // (rays that breathe)
+                        double a = i * Math.PI / 7 + t * 0.03, l = r * (1.45 + 0.35 * Math.sin(i * 2.1 + t * 0.5));
+                        Vec3 d = s.scale(Math.cos(a)).add(u.scale(Math.sin(a)));
+                        g.bande(o.add(d.scale(r * 0.95)), o.add(d.scale(l)), 0.16 * r, 0.01, i % 2 == 0 ? FEU : SANG, 0.9 * k);
+                        g.langue(o.add(d.scale(r * 0.9)), d, 0.5 * r, 0.9 * r * k, Flammes.NOIR, i * 1.9, k);
+                    }
+                    g.anneau(o, s, u, r * 0.92, 0.30 * r, SANG, 0.8 * k);
+                    g.anneau(o, s, u, r * 0.94, 0.14 * r, OR, k);
+                    g.anneau(o.subtract(f.scale(0.03)), s, u, 0.01, r * 0.95, NOIR, k);
+                    for (int i = 0; i < 20; i++) { // (what it drinks, from the ground up to it)
+                        double a = i * 0.94 + t * 0.10, q = Mth.frac(t * 0.09 + i * 0.37), d = x.size * 1.3 * (1 - q);
+                        Vec3 b = x.at.add(Math.cos(a) * d, 0.1, Math.sin(a) * d).lerp(o, q * q), c = x.at.add(Math.cos(a - 0.12) * (d + 0.9), 0.1, Math.sin(a - 0.12) * (d + 0.9)).lerp(o, q * q * 0.8);
+                        g.bande(c, b, 0.01, 0.09, i % 3 == 0 ? OR : RUBIS, 0.85 * k * Math.sin(Math.PI * q));
+                    }
+                    g.anneau(x.at.add(0, 0.06, 0), X, Z, x.size, 0.08, RUBIS, 0.8 * k);
+                    g.anneau(x.at.add(0, 0.05, 0), X, Z, x.size * (1 - Mth.frac(t * 0.12)), 0.25, SANG, 0.45 * k);
+                }
+            }
+            case Pouvoirs.VERDICT -> { // v2.46.0: Korvath's hammer, of fire, comes down from above
+                double h = 9 * (1 - Math.pow(Mth.clamp((t - 1) / 6, 0, 1), 2)), k = doux(0, 2, t) * (1 - doux(9, 14, t)), q = 0.9 + 0.08 * x.size;
+                Vec3 f = who == null ? X : x.at.subtract(who.getPosition(partial));
+                f = new Vec3(f.x, 0, f.z);
+                f = f.lengthSqr() < 1.0E-3 ? X : f.normalize();
+                Vec3 s = new Vec3(-f.z, 0, f.x), o = x.at.add(0, h, 0);
+                double mx = 1.15 * q, my = 1.25 * q;
+                g.nappe(o.add(s.scale(-mx)), o.add(s.scale(-mx)).add(0, my, 0), o.add(s.scale(mx)).add(0, my, 0), o.add(s.scale(mx)), LAITON, 0.95 * k, FEU, 0.95 * k); // (its head)
+                g.nappe(o.add(s.scale(-mx * 0.78)).add(0, my * 0.2, 0), o.add(s.scale(-mx * 0.78)).add(0, my * 0.8, 0), o.add(s.scale(mx * 0.78)).add(0, my * 0.8, 0), o.add(s.scale(mx * 0.78)).add(0, my * 0.2, 0), BRAISE, k, OR, k);
+                g.bande(o.add(s.scale(-mx * 1.12)).add(0, my * 0.5, 0), o.add(s.scale(-mx * 0.9)).add(0, my * 0.5, 0), my * 1.15, my * 1.15, OR, k);
+                g.bande(o.add(s.scale(mx * 0.9)).add(0, my * 0.5, 0), o.add(s.scale(mx * 1.12)).add(0, my * 0.5, 0), my * 1.15, my * 1.15, OR, k);
+                g.bande(o.add(0, my, 0), o.add(0, my + 3.0 * q, 0), 0.26 * q, 0.20 * q, LAITON, k);
+                g.bande(o.add(0, my, 0), o.add(0, my + 3.0 * q, 0), 0.09 * q, 0.07 * q, 0xFFF3D0, k);
+                for (int i = -2; i <= 2 && t < 8; i++) { // (its wake)
+                    g.bande(o.add(s.scale(i * 0.45 * q)).add(0, my, 0), o.add(s.scale(i * 0.45 * q)).add(0, my + 3.5 + Math.abs(i), 0), 0.22, 0.01, i % 2 == 0 ? FEU : SANG, 0.6 * k);
+                }
+                g.anneau(x.at.add(0, 0.06, 0), X, Z, x.size, 0.08, OR, 0.8 * doux(0, 3, t) * (1 - doux(8, 12, t)));
             }
             case Pouvoirs.OUVRE -> { // the great arrow opens
                 double k = 1 - doux(1, 8, t);

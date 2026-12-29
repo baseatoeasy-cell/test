@@ -103,7 +103,7 @@ public final class Pouvoirs {
     }
 
     /** Messages after the gestures' own numbers: it stops; a chain holds (who, for how long) or breaks; a shock on the ground; marks and strikes of light; the shield's answer; the parry. */
-    public static final int FIN = 20, LIEN = 21, RUPTURE = 22, CHOC = 23, MARQUE = 24, FOUDRE = 25, RENVOI = 26, PARE = 27, RATTRAPE = 28, TOUCHE = 29, SERRER = 30, VIE = 31, OUVRE = 32, ECLIPSE = 33, LUNE = 34;
+    public static final int FIN = 20, LIEN = 21, RUPTURE = 22, CHOC = 23, MARQUE = 24, FOUDRE = 25, RENVOI = 26, PARE = 27, RATTRAPE = 28, TOUCHE = 29, SERRER = 30, VIE = 31, OUVRE = 32, ECLIPSE = 33, LUNE = 34, SOLEIL = 35, VERDICT = 36;
 
     /** Held this long before the hammer flies, the bow is full; the breath's longest time. */
     public static final int ARMER = 10, TENDRE = 20, SOUFFLER = 100;
@@ -690,7 +690,13 @@ public final class Pouvoirs {
 
     /** Whom, or where, he aims at. */
     public static LivingEntity viseePar(ServerPlayer p, double loin) {
-        LivingEntity v = visee(p, loin, 16, x -> victime(p, x) && voit(p, x));
+        List<LivingEntity> l = devant(p, loin, 16, x -> victime(p, x));
+        LivingEntity v = l.isEmpty() ? null : l.get(0);
+        for (LivingEntity e : l) { // (of all those the look goes through, the nearest: not the one behind it)
+            if (angle(p, e) <= 2.5 && e.distanceToSqr(p) < v.distanceToSqr(p)) {
+                v = e;
+            }
+        }
         return v;
     }
 
@@ -723,10 +729,11 @@ public final class Pouvoirs {
                 });
             }
             case KORVATH -> { // the Verdict comes down where he looks, and everything leaves the ground
-                montrer(p, CHOC, InteractionHand.MAIN_HAND, List.of(large), List.of(at.add(0, 0.05, 0)));
-                w.playSound(null, at.x, at.y, at.z, or("creature.korvath.fracas", SoundEvents.ANVIL_LAND), SoundSource.PLAYERS, 1.2F, 0.95F);
-                BMNetwork.shake(w, at, 16, 1.0F, 12);
-                dev.behemothmoon.fusion.Greffes.plusTard(p, 3, () -> {
+                montrer(p, VERDICT, InteractionHand.MAIN_HAND, List.of(large), List.of(at));
+                dev.behemothmoon.fusion.Greffes.plusTard(p, 7, () -> {
+                    montrer(p, CHOC, InteractionHand.MAIN_HAND, List.of(large), List.of(at.add(0, 0.05, 0)));
+                    w.playSound(null, at.x, at.y, at.z, or("creature.korvath.fracas", SoundEvents.ANVIL_LAND), SoundSource.PLAYERS, 1.2F, 0.95F);
+                    BMNetwork.shake(w, at, 16, 1.0F, 12);
                     for (LivingEntity e : autour(p, at, r, x -> x == v ? victime(p, x) : passant(p, x))) {
                         if (c.frapper(e, 1)) {
                             pousser(e, e.position().subtract(at), lourd(e) ? 0.1 : 0.35, lourd(e) ? 0.12 : 0.75);
@@ -764,7 +771,7 @@ public final class Pouvoirs {
                 }
             }
             case KHAR_ZUUL -> { // the black sun opens and pulls; then his fist closes on it
-                montrer(p, ECLIPSE, InteractionHand.MAIN_HAND, List.of(large), List.of(at));
+                montrer(p, SOLEIL, InteractionHand.MAIN_HAND, List.of(large), List.of(at));
                 w.playSound(null, at.x, at.y, at.z, SoundEvents.WARDEN_SONIC_CHARGE, SoundSource.PLAYERS, 1.2F, 0.8F);
                 for (int i = 0; i < 5; i++) {
                     dev.behemothmoon.fusion.Greffes.plusTard(p, 2 + 3 * i, () -> {

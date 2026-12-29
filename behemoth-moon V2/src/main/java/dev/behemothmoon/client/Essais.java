@@ -355,6 +355,7 @@ final class Essais {
 
     /** What a crafting grid gives. */
     static ItemStack craft(ItemStack... s) {
+        w = w == null ? Essais250.w : w;
         var c = new TransientCraftingContainer(new AbstractContainerMenu(null, -1) {
             @Override
             public ItemStack quickMoveStack(Player q, int i) {

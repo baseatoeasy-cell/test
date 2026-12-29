@@ -61,22 +61,22 @@ final class Essais250Sorts {
                 Essais250.sol(16);
                 Essais250.nu();
                 l.clear();
-                l.add(Essais250.cible(0, 9, 4000));
-                l.add(Essais250.cible(2.2, 10, 4000));
-                l.add(Essais250.cible(-2.2, 10.5, 4000));
+                l.add(Essais250.cible(0, 7, 4000));
+                l.add(Essais250.cible(2.2, 8, 4000));
+                l.add(Essais250.cible(-2.2, 8.5, 4000));
                 l.add(Essais250.cible(0, 22, 4000));
-                SkyShots.look(server, Vec3.atBottomCenterOf(Essais250.o), Vec3.atBottomCenterOf(Essais250.o).add(0, 1.0, 9));
+                SkyShots.look(server, Vec3.atBottomCenterOf(Essais250.o), Vec3.atBottomCenterOf(Essais250.o).add(0, 1.3, 7));
                 p.setItemInHand(InteractionHand.MAIN_HAND, Parchemins.de(t, 1));
             }, 20);
             SkyShots.say239(server, q -> {
                 var p = Essais250.p;
                 var r = p.gameMode.useItem(p, Essais250.w, p.getMainHandItem(), InteractionHand.MAIN_HAND);
                 Essais250.log(t + " cast from the scroll: " + r + ", casting " + MagicData.getPlayerMagicData(p).isCasting());
-            }, t == Tenue.LEGION ? 4 : Parchemins.sort(t).getCastTime(1) + 3);
+            }, t == Tenue.LEGION ? 1 : Parchemins.sort(t).getCastTime(1) - 4);
             Essais250.hud(false);
-            for (int i = 0; i < 4; i++) {
+            for (int i = 0; i < 9; i++) {
                 Essais250.photo("sort_" + t.id + "_" + i);
-                SkyShots.STEPS.add(mc -> 3);
+                SkyShots.STEPS.add(mc -> 1);
             }
             Essais250.hud(true);
             SkyShots.say239(server, q -> {
