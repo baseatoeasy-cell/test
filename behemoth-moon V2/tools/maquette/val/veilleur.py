@@ -24,13 +24,13 @@ s.g = BAS; s.entree(3,1,T,'south'); s.p(1,2,T,'val_ogive',facing='south'); s.vid
 s.g = ETAGE
 for y in (6,10): s.fenetre(3,y,T,'south',volets=y==6,bac='dawn_tulip' if y == 6 else None); s.fenetre(T,y,3,'east',volets=False); s.fenetre(0,y,3,'west',volets=False); s.fenetre(3,y,0,'north',volets=False)
 # escaliers en quinconce
-s.g = BAS; s.escalier(1,1,1,'east'); s.g = ETAGE; s.escalier(5,5,5,'west'); s.escalier(1,9,1,'east')
+s.g = BAS; s.escalier_L(1,1,'north','east',1); s.g = ETAGE; s.escalier_L(5,5,'south','west',5); s.escalier_L(1,1,'north','east',9)
 # bas : corps de garde
-s.g = BAS; s.p(5,1,5,'val_tonneau'); s.p(5,1,4,'val_caisse'); s.p(5,2,5,'val_lampe_miel'); s.p(4,1,1,'val_caisse') if 0 else None; s.p(1,1,5,'val_tonneau'); s.lampe(3,3,4); s.meuble(3,1,4,'val_tapis_jardin','south'); s.p(5,1,2,'lunar_silver_block'); s.p(5,2,2,'val_vase')
+s.g = BAS; s.p(5,1,5,'val_tonneau'); s.p(5,1,4,'val_caisse'); s.p(5,2,5,'val_lampe_miel'); s.p(4,1,1,'val_caisse') if 0 else None; s.p(1,1,5,'val_tonneau'); s.lampe(3,3,4); s.meuble(3,1,4,'val_tapis_jardin','south'); s.p(5,1,2,'lunar_silver_block')
 # logis : chambre et cuisine
 s.lit(-6,1,3,'north') if 0 else s.lit(-6,1,2,'west') if 0 else s.lit(-6,1,3,'north'); s.meuble(-6,1,5,'val_buffet','east'); s.p(-6,2,5,'val_lampe_miel'); s.meuble(-2,1,2,'fourneau_auberge','south'); s.meuble(-3,1,2,'billot_auberge','south'); s.tablee(-3,1,5,'south',('west',)) ; s.meuble(-5,1,3,'val_tapis_ilun','south'); s.meuble(-5,1,4,'val_tapis_ilun','south'); s.lampe(-4,3,4) if 0 else None; s.log(-4,4,2,-4,4,5,'z'); s.lampe(-4,3,4); s.p(-5,1,2,'val_tonneau')
 # 1er : salle des relevés ; 2e : réserve de guet ; sommet : le feu
-s.g = ETAGE; s.p(1,5,3,'table_du_val',facing='east') if 0 else s.tablee(3,5,3,'south',('east',)); s.meuble(5,5,2,'val_archives','west'); s.meuble(5,5,1,'air') if 0 else None; s.meuble(1,5,4,'val_archives','east') if 0 else None; s.meuble(1,5,3,'val_buffet','east'); s.p(1,6,3,'val_vase') if 0 else None; s.lampe(3,7,2) if 0 else s.lampe(4,7,3)
+s.g = ETAGE; s.p(1,5,3,'table_du_val',facing='east') if 0 else s.tablee(3,5,3,'south',('east',)); s.meuble(1,5,4,'val_archives','east'); s.meuble(1,5,3,'val_buffet','east'); s.p(1,6,3,'val_vase') if 0 else None; s.lampe(3,7,2) if 0 else s.lampe(4,7,3)
 s.pose((5,9,3,'val_tonneau'),(5,9,2,'val_caisse'),(5,10,2,'val_caisse')); s.meuble(5,9,4,'val_banc','west') if 0 else None; s.etagere(1,11,4,'east','bocaux') if 0 else None; s.lampe(3,11,3); s.meuble(3,9,3,'val_tapis_ilun','south')
 s.p(3,13,3,'val_brasero'); s.meuble(3,13,5,'val_banc','north'); s.pose((0,13,0,'val_tonneau'),(6,13,0,'val_caisse'),(6,14,0,'val_lampe_miel'),(6,13,6,'val_caisse'),(0,13,6,'val_tonneau')); s.lampe(5,16,3) if 0 else None
 # cour
@@ -41,6 +41,7 @@ for z,h in ((0,3),(1,2),(2,3),(3,2)): s.log(13,1,z,13,h,z)
 s.boite(11,1,1,11,2,1,'jade_fence'); s.p(11,3,1,'bloc_frondes_sechees'); s.p(10,2,1,'jade_fence'); s.p(12,2,1,'jade_fence')          # mannequin d'entraînement
 s.pose((9,1,1,'bloc_frondes_sechees'),(8,1,1,'val_caisse')); s.potence(8,11,'west'); s.meuble(5,1,8,'val_banc','south'); s.p(3,1,7,'val_passage',facing='south')
 s.fleurs([(1,7,'jade_fern'),(5,7,'dawn_tulip'),(7,5,'jade_fern'),(7,1,'jade_bell'),(-8,5,'jade_fern'),(-8,3,'starpetal'),(-6,8,'dawn_tulip'),(-2,8,'lunar_lily')])
+s.garnir(1,1,5,5,9,coffre='veilleur')
 # les murs encore nus
 s.garnir(1,1,5,5,1,'reserve'); s.garnir(-6,2,-2,5,1,'cuisine'); s.garnir(1,1,5,5,5,'salle'); s.garnir(1,1,5,5,9,'reserve')
 BAT = s.fini(); PARCELLE = (-10,-4,15,11); DEPART = (3,1,12); CENTRE = (1,3); RECUL = 48

@@ -68,3 +68,12 @@ for c,(p,s) in {'ilun':('ocean','champagne'),'miel':('ambre','livre'),'jade':('m
         if part == 'bas': e += [b(x,.9,z,min(x+2.7,15.4),2.5,z+.75,s) for x,z in pli]
         modele(f'etoffe_{c}_{part}', e)
 etats('val_etoffe', {f'couleur={c},facing={f},partie={q}':ref(f'etoffe_{c}_{q}',r) for f,r in R.items() for c in ('ilun','miel','jade','violet','ecru') for q in ('haut','milieu','bas')})
+
+# ---- nénuphar du Val : feuille de jade, fleur d'ivoire au coeur d'or (celui du Croissant est violet)
+from PIL import Image
+os.makedirs(f'{O}/textures/block/val', exist_ok=True)
+src = Image.open(RACINES[0]+'/behemothmoon/textures/block/moon_lily.png').convert('RGBA'); L = sorted({p for p in src.get_flattened_data() if p[3]}, key=sum)
+TEINTE = [(38,104,88),(58,142,112),(92,184,142),(196,172,104),(232,212,160),(246,236,208),(255,250,235)]
+im = src.copy(); im.putdata([(*TEINTE[min(len(TEINTE)-1, L.index(p)*len(TEINTE)//len(L))],255) if p[3] else (0,0,0,0) for p in src.get_flattened_data()]); im.save(f'{O}/textures/block/val/nenuphar.png')
+json.dump({'parent':'minecraft:block/lily_pad','render_type':'minecraft:cutout','textures':{k:'behemothmoon:block/val/nenuphar' for k in ('texture','particle')}}, open(f'{O}/models/block/val_neuf/nenuphar.json','w'))
+etats('val_nenuphar', {'':ref('nenuphar')})

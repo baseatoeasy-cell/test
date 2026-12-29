@@ -70,10 +70,11 @@ for z in range(0,3): s.p(23,0,z+2,'selenian_path')
 for x in range(18,24): s.p(x,0,3,'selenian_path')
 for q in ((8,-1),(9,-1),(9,-2)): s.p(q[0],0,q[1],'selenian_path')
 s.p(17,1,3,'jade_door') if 0 else None
+s.garnir(12,-1,16,9,1,coffre='cultivateur')
 # les murs encore nus
 s.garnir(1,1,9,7,1,'cuisine'); s.garnir(1,1,9,7,5,'chambre',.6,haut=2)
 BAT = s.fini(); PARCELLE = (-15,-8,27,13); DEPART = (3,1,14)
 rue = rue([(3,9),(14,11)], PARCELLE)
-DEDANS = [(0,0,0,10,14,8),(21,3,-6,25,10,-2)]; OUVERT = [(11,0,-2,17,14,10)]; BAIES = []
+DEDANS = [(0,0,0,10,14,8),(21,3,-6,25,10,-2)]; OUVERT = [(11,0,-2,17,14,10)]; BAIES = []; ENCLOS = {'champ': (-5,1,3)}
 PIECES = {'salle': (3,1,7), 'cuisine': (8,1,6), 'chambre': (3,5,4), 'grange': (14,1,5), 'fenil': (14,5,1)}
 BUTS = {'porte': (3,1,8), 'porte de derrière': (9,1,0), 'champ': (-5,1,3), 'grenier': (23,4,-3)}

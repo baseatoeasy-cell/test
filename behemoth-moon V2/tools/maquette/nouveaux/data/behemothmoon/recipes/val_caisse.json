@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "SBS",
+  "BKB",
+  "SBS"
+ ],
+ "key": {
+  "B": {
+   "item": "behemothmoon:val_boiserie"
+  },
+  "K": {
+   "item": "behemothmoon:jade_chest"
+  },
+  "S": {
+   "item": "minecraft:stick"
+  }
+ },
+ "result": {
+  "item": "behemothmoon:val_caisse",
+  "count": 1
+ }
+}

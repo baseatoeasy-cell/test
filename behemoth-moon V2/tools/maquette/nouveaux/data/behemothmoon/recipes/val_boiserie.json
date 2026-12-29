@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "PPP",
+  "PAP",
+  "PPP"
+ ],
+ "key": {
+  "A": {
+   "item": "minecraft:brown_dye"
+  },
+  "P": {
+   "item": "behemothmoon:jade_planks"
+  }
+ },
+ "result": {
+  "item": "behemothmoon:val_boiserie",
+  "count": 8
+ }
+}

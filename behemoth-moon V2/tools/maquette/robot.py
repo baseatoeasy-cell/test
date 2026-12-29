@@ -1,8 +1,9 @@
 """python3 robot.py val/tisserand […] [-v] : contrôle chaque bâtiment sur chaque terrain. Une ligne par bâtiment, le détail seulement s'il y a un défaut.
 Un bâtiment (module) donne : BAT, PARCELLE, DEPART, BUTS {nom: case}, PIECES {nom: case} (toutes reliées SANS SORTIR), DEDANS [(x0,y0,z0,x1,y1,z1)] volumes intérieurs murs compris,
-OUVERT [volumes] parties ouvertes au vent (on n'y cherche que les trous du toit), TERRASSES [volumes] à ciel ouvert où l'on circule, BAIES [cases] ouvertures voulues, METIER (ou None),
+OUVERT [volumes] parties ouvertes au vent (on n'y cherche que les trous du toit), ENCLOS {nom: case} qui doit rester fermé, EN_SAUTANT (noms) où un habitant n'a pas à aller,
+TERRASSES [volumes] à ciel ouvert où l'on circule, BAIES [cases] ouvertures voulues, METIER (ou None),
 PAR_DEHORS {nom: case} facultatif : à atteindre sans passer par la maison (un escalier extérieur, par exemple)."""
-import sys, collections, functools
+import sys, os, collections, functools
 import blocs, maquette, plan
 from blocs import lire
 from plan import DV, CCW, OPP
@@ -15,6 +16,87 @@ SUR = {'val_lampe_miel','val_lampe_sel','val_passage','val_tapis_ilun','val_tapi
 masque = functools.lru_cache(None)(lambda e: blocs.masque(blocs.etat(e)))
 coll = functools.lru_cache(None)(lambda e: tuple(maquette.collision(e)))
 V6 = [(0,-1,0),(0,1,0),(0,0,-1),(0,0,1),(-1,0,0),(1,0,0)]; OP = [1,0,3,2,5,4]
+
+NENUPHARS = ('moon_lily', 'val_nenuphar')
+class Marcheur:
+    """Un vrai corps qui avance, pas une case : 0,6 de large, 1,95 de haut, comme un habitant. Il monte 0,6 sans sauter (une marche prise de face).
+    Portes et portillons ouverts, sauf ferme=True. saut : hauteur qu'il franchit, en seizièmes."""
+    def __init__(s, monde, limites, ferme=False, saut=9.6):
+        s.m, s.l, s.saut, s.cache = monde, limites, saut, {}; s.ferme = ferme
+    def boites(s, c):
+        if c in s.cache: return s.cache[c]
+        e = s.m.get(c, (None,))[0]; r = ()
+        if e and e != 'eau' and not e.startswith('pnj:'):
+            if ('_door[' in e or '_fence_gate[' in e) and ('open=true' in e) == s.ferme: e = maquette.bascule(e)
+            r = tuple((b[0]+16*c[0], b[1]+16*c[1], b[2]+16*c[2], b[3]+16*c[0], b[4]+16*c[1], b[5]+16*c[2]) for b in coll(e))
+        s.cache[c] = r; return r
+    def touche(s, x, y, z):
+        a, b, c, d = x-4.79, x+4.79, z-4.79, z+4.79; h = y+31.2
+        for i in range(int(a//16), int(b//16)+1):
+            for k in range(int(c//16), int(d//16)+1):
+                for j in range(int(y//16)-1, int(h//16)+1):
+                    for q in s.boites((i,j,k)):
+                        if q[0] < b and q[3] > a and q[2] < d and q[5] > c and q[1] < h and q[4] > y+.01: return True
+        return False
+    def glisse(s, n, d):
+        x, z, y = n; px, pz = x*16+8, z*16+8; dx, dz = DV[d][0], DV[d][2]; chute = 0
+        if not (s.l[0] <= x+dx <= s.l[2] and s.l[1] <= z+dz <= s.l[3]): return None
+        for _ in range(8):
+            qx, qz = px+2*dx, pz+2*dz
+            if s.touche(qx, y, qz):
+                for r in (1,2,4,8,8.25,s.saut):
+                    if r <= s.saut and not s.touche(px, y+r, pz) and not s.touche(qx, y+r, qz): y += r; break
+                else: return None
+            px, pz = qx, qz
+            for q in (4,1,.25):
+                while chute < 50 and not s.touche(px, y-q, pz): y -= q; chute += q
+        return None if chute >= 50 else (x+dx, z+dz, round(y*4)/4)
+    def tout(s, dep):
+        """cases atteintes, et cases d'où l'on revient"""
+        vu = {dep}; F = collections.deque([dep]); arr = collections.defaultdict(list)
+        while F:
+            n = F.popleft()
+            for d in DV:
+                r = s.glisse(n, d)
+                if r is None: continue
+                arr[r].append(n)
+                if r not in vu: vu.add(r); F.append(r)
+        ret = {dep}; F = collections.deque([dep])
+        while F:
+            for r in arr[F.popleft()]:
+                if r not in ret: ret.add(r); F.append(r)
+        return vu, ret
+def habitant(monde, o, m, ko):
+    """tout ce qu'un habitant doit pouvoir faire sans sauter, et ce que les clôtures doivent tenir fermé"""
+    x0,z0,x1,z1 = m.PARCELLE; L = (x0+o[0]-1, z0+o[2]-1, x1+o[0]+1, z1+o[2]+1); E = lambda q: monde.get(q, (None,))[0]
+    pos = lambda c: (c[0]+o[0], c[2]+o[2], (c[1]+o[1])*16)
+    def au_sol(M, c):
+        x, z, y = pos(c); y += 9
+        while not M.touche(x*16+8, y-.25, z*16+8) and y > 0: y -= .25
+        return (x, z, y)
+    M = Marcheur(monde, L); P = {**m.PIECES, **m.BUTS}; saute = getattr(m, 'EN_SAUTANT', ())
+    if P:
+        dep = au_sol(M, next(iter(P.values()))); vu, ret = M.tout(dep); ok = vu & ret; prox = collections.defaultdict(list)
+        for x, z, y in ok: prox[x,z].append(y)
+        va = lambda c, t=9.7: any(abs(y-(c[1]+o[1])*16) <= t for y in prox.get((c[0]+o[0], c[2]+o[2]), ()))
+        for n, c in P.items():
+            if n not in saute and not va(c): ko.append(f'un habitant ne peut pas aller à : {n} {c} (sans sauter)')
+        d = m.DEPART; r = (min(max(d[0],x0),x1)+o[0], min(max(d[2],z0),z1)+o[2])
+        if r not in prox: ko.append(f'un habitant ne peut pas sortir jusqu\'à la rue {(d[0], d[2])}')
+        for q, v in monde.items():
+            n = lire(v[0])[0]
+            if v[1] and (n in POSTES or n == 'val_lit' or n.endswith('_chest')):
+                l = (q[0]-o[0], q[1]-o[1], q[2]-o[2])
+                if not any(va((l[0]+a, l[1]+h, l[2]+c)) for a in (-1,0,1) for c in (-1,0,1) for h in (0,-1)): ko.append(f'un habitant ne peut pas atteindre : {n} {l}')
+        # une étagère à hauteur de tête ne doit pas pendre au-dessus d'une case où l'on marche
+        for q, v in monde.items():
+            if v[0].startswith(('val_etagere','val_corniche')) and not (E((q[0],q[1]-1,q[2])) and coll(E((q[0],q[1]-1,q[2])))) and coll(E((q[0],q[1]-2,q[2])) or 'eau') and not lire(E((q[0],q[1]-2,q[2])))[0].endswith(('_caisse','_tonneau','_buffet','_archives','_lit','_chest','_vase','_douce','_sechees')):
+                y = (q[1]-1)*16
+                if any(abs(h-y) < 2 for d in DV.values() for h in prox.get((q[0]+d[0], q[2]+d[2]), ())): ko.append(f'étagère à hauteur de tête, dans le passage : {(q[0]-o[0], q[1]-o[1], q[2]-o[2])}')
+    if getattr(m, 'ENCLOS', None):
+        C = Marcheur(monde, L, ferme=True, saut=20); vu, _ = C.tout(au_sol(C, (m.DEPART[0], 1, min(m.DEPART[2], z1))))
+        for n, c in m.ENCLOS.items():
+            if any(x == c[0]+o[0] and z == c[2]+o[2] for x, z, y in vu): ko.append(f'clôture ouverte : {n}, on entre et on sort portillons fermés')
 
 def controle(monde, dim, o, m):
     porte, buts = m.DEPART, {**m.PIECES, **m.BUTS}
@@ -35,7 +117,7 @@ def controle(monde, dim, o, m):
                         q = (x+dx,y+dy,z+dz)
                         if q in bs and q not in vus: vus.add(q); F.append(q)
     for q in bat:
-        if q not in vus and not (E(q) == 'moon_lily' and E((q[0],q[1]-1,q[2])) == 'eau'): dit('flotte', q)
+        if q not in vus and not (E(q) in NENUPHARS and E((q[0],q[1]-1,q[2])) == 'eau'): dit('flotte', q)
     # rien ne doit crever le toit, sauf la cheminée et ce qui est voulu
     pl = getattr(m, 's', None)
     for q in bat if hasattr(pl, 'surface') else ():
@@ -47,6 +129,7 @@ def controle(monde, dim, o, m):
         x,y,z = q; e = E(q); n, p = lire(e); b, h = E((x,y-1,z)), E((x,y+1,z)); vois = lambda d: E((x+DV[d][0],y,z+DV[d][2]))
         if n in FLEURS and lire(b or '')[0] not in SOLS | {S['herbe'], S['terre']}: dit('fleur sans terre', q)
         if n in SOUS and not (h and (masque(h) & 1 or lire(h)[0] == n or lire(h)[0] == 'jade_fence')): dit('suspension sans attache', q)
+        if n in NENUPHARS and not (b == 'eau' and not any(E((x+a,y,z+c)) == 'eau' for a,c in ((1,0),(-1,0),(0,1),(0,-1)))): dit('nénuphar enfoncé dans l\'eau, il doit flotter dessus', q)
         if n in SUR and not b and lire(h or '')[0] != 'jade_fence': dit('posé dans le vide', q)
         if n == 'firefly_jar' and not (h if p['hanging'] == 'true' else b): dit('bocal sans appui', q)
         if n in ('val_arche','val_ogive') and n == 'val_arche' and not vois(CCW[OPP[p['facing']]] if False else {'south':'west','west':'north','north':'east','east':'south'}[p['facing']]): dit('console sans mur', q)
@@ -72,6 +155,17 @@ def controle(monde, dim, o, m):
             if not a or lire(a)[0] != n or lire(a)[1]['part'] == p['part'] or lire(a)[1]['facing'] != p['facing']: dit('lit en deux', q)
         if n == 'val_etoffe' and p['partie'] == 'haut' and not h: dit('étoffe accrochée à rien', q)
         if n == 'val_etoffe' and p['partie'] != 'haut' and lire(h or '')[0] != n: dit('étoffe coupée', q)
+        if n.endswith('_fence') and monde[q][1] == 4 and loc(q)[1] == 1 and e.count('true') < 2 and b and masque(b) >> 1 & 1 and not h: dit('barrière qui ne se raccorde à rien', q)
+        if n.endswith('_door') and p['half'] == 'lower':
+            for d in (p['facing'], OPP[p['facing']]):
+                for k in (0,1):
+                    c = E((x+DV[d][0], y+k, z+DV[d][2]))
+                    if c and coll(c) and 'escalier' not in c and '_stairs' not in c and max(b_[4]-b_[1] for b_ in coll(c)) > 2: dit(f'porte encombrée par {lire(c)[0]}', q)
+        if n.endswith('_chest'):
+            if h and masque(h) & 1: dit('coffre qui ne s\'ouvre pas', q)
+            bt = getattr(getattr(m, 's', None), 'butin', {}).get(loc(q))
+            if not bt: dit('coffre sans table de butin', q)
+            elif not os.path.exists(f"{blocs.ASSETS}/../data/behemothmoon/loot_tables/{bt.split(':')[1]}.json"): dit(f'table de butin absente {bt}', q)
         if n in ('val_etagere','val_auvent') and not vois(OPP[p['facing']]): dit('meuble mural sans mur', q)
         if n.endswith('escalier') and (E((x,y+1,z)) or '').split('[')[0] in ('val_passage','val_tapis_ilun','val_tapis_jardin','tapis_mousse_douce'): dit('tapis sur une marche', q)
     # 3. marche : habitants de 1,95 bloc, portes ouvrables, pas de 0,6, saut d'un bloc
@@ -208,9 +302,10 @@ def controle(monde, dim, o, m):
     return ko, dict(cases=len(vu), blocs=len(bat))
 
 def lancer(m, sites=None):
-    import construire; r = []; vus = set(); i = {}
+    import construire; i_fait = False; r = []; vus = set(); i = {}
     for s in construire.scenes(m, sites):
         ko, i = controle(s['monde'], s['dim'], s['o'], m)
+        if not i_fait: i_fait = True; habitant(s['monde'], s['o'], m, ko)          # une fois, sur le premier terrain : la parcelle y est la même partout
         for k in ko:
             if k not in vus: vus.add(k); r.append(f"[{s['nom']}] {k}")
     return r, i

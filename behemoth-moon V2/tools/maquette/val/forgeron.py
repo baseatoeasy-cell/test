@@ -59,12 +59,13 @@ s.g = JARDIN; s.bassin(3,-6,7,-4); s.pose((1,1,-2,'lunar_coal_block'),(0,1,-2,'l
 for x in range(2,17): s.p(x,0,-2 if x < 11 else -5,'val_pave' if x%4 else 'cobbled_lunar_stone')
 for z in (-3,-4): s.p(9,0,z,'val_pave'); s.p(10,0,z,'val_pave'); s.p(2,0,z,'val_pave')
 s.p(16,0,-4,'val_pave'); s.p(2,0,-1,'val_pave')
-s.cloture(-2,-8,20,-1,sauf=[(20,-5)]+[(x,-1) for x in range(0,19)]); s.portillon(20,-5,'east')
+s.p(-1,1,0,'jade_fence'); s.cloture(-2,-8,20,-1,sauf=[(20,-5)]+[(x,-1) for x in range(0,19)]); s.portillon(20,-5,'east')
 s.meuble(-1,1,6,'val_banc','west'); s.potence(12,8,'west'); s.p(14,1,6,'val_passage',facing='south'); s.fleurs([(16,6,'jade_fern'),(12,6,'dawn_tulip'),(17,6,'selenite_rose'),(19,2,'jade_fern'),(19,3,'dawn_tulip'),(-1,2,'jade_fern'),(11,6,'jade_fern')]); s.p(5,1,10,'val_tonneau'); s.p(0,1,10,'lunar_coal_block')
+s.garnir(12,-2,17,4,5,coffre='forgeron')
 # les murs encore nus
 s.garnir(12,-2,17,4,1,'cuisine'); s.garnir(12,-2,17,4,5,'chambre'); s.garnir(1,1,9,8,1,'reserve',.5)
 BAT = s.fini(); PARCELLE = (-3,-9,21,10); DEPART = (14,1,11); CENTRE = (9,2); RECUL = 38
 rue = rue([(14,7),(3,10),(7,10)], PARCELLE)
-DEDANS = [(11,0,-3,18,14,5)]; OUVERT = [(0,0,0,10,6,9)]; BAIES = []
+DEDANS = [(11,0,-3,18,14,5)]; OUVERT = [(0,0,0,10,6,9)]; BAIES = []; ENCLOS = {'cour': (5,1,-2)}
 PIECES = {'salle': (14,1,0), 'chambre': (14,5,3), 'halle': (5,1,7)}
 BUTS = {'porte': (14,1,5), 'cour': (5,1,-2), 'bassin': (2,1,-4)}

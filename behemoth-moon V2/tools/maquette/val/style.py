@@ -6,7 +6,7 @@ from toits import prisme
 D4 = ('north','south','west','east')
 class Maison(Plan):
     def __init__(s, graine=1):
-        super().__init__(); s.R = random.Random(graine); s.colonnes = {}; s.BAIES = []; s.perce = set()
+        super().__init__(); s.R = random.Random(graine); s.colonnes = {}; s.BAIES = []; s.perce = set(); s.butin = {}; s.interdit = set()
     # ---- matières
     def melange(s, noms, poids): return lambda *a: s.R.choices(noms, poids)[0]
     def pierre(s, *a): return s.R.choices(['lunar_stone_bricks','cobbled_lunar_stone','cracked_lunar_stone_bricks'], [6, 2.5 if a and a[1] < 2 else .8, 1.2])[0]
@@ -76,11 +76,29 @@ class Maison(Plan):
                 if dessous and k >= 1: s.marche(X,y+k-1,Z,mat,OPP[f],True)
                 if k < n-1: trou.add((X,Z))
         sortie = {(x+d[0]*n+w[0]*l, z+d[2]*n+w[2]*l) for l in range(larg)}; bouts = {(x+d[0]*(n-1)+w[0]*l, z+d[2]*(n-1)+w[2]*l) for l in range(larg)}
+        s.interdit |= {(x-d[0]+w[0]*l,y,z-d[2]+w[2]*l) for l in range(larg)} | {(q[0],F+1,q[1]) for q in sortie}
         if garde:
             for X,Z in trou:
                 for e in DV.values():
                     q = (X+e[0], Z+e[2])
                     if q not in trou | bouts | sortie and (q[0],F,q[1]) in s.b and (q[0],F+1,q[1]) not in s.b: s.p(q[0],F+1,q[1],garde)
+    def escalier_L(s, cx,cz,f1,f2,y, mat='val_boiserie', garde='jade_fence'):
+        """escalier tournant pour les petites pièces : une marche vers f1, un palier dans l'angle (cx,cz), trois marches vers f2.
+        Il faut libres : l'angle moins deux pas vers f1 (le départ) et l'angle plus quatre pas vers f2 (l'arrivée)."""
+        a, b = DV[f1], DV[f2]; F = y+3; pt = lambda d,k: (cx+d[0]*k, cz+d[2]*k); trou = {(cx,cz), pt(b,1), pt(b,2)}
+        for X,Z in trou: s.vide(X,y,Z,X,F+2,Z)
+        X,Z = pt(a,-1); s.vide(X,y,Z,X,y+2,Z); s.marche(X,y,Z,mat,f1); s.p(cx,y,cz,'val_boiserie')
+        for k in (1,2,3):
+            X,Z = pt(b,k); s.vide(X,y+k,Z,X,max(F,y+k)+2,Z); s.marche(X,y+k,Z,mat,f2); s.marche(X,y+k-1,Z,mat,OPP[f2],True)
+        s.vide(*(pt(a,-2)[0],y,pt(a,-2)[1])); libre = {pt(b,3), pt(b,4)}
+        for X,Z in trou:
+            for e in DV.values():
+                q = (X+e[0], Z+e[2])
+                if q not in trou | libre and (q[0],F,q[1]) in s.b and (q[0],F+1,q[1]) not in s.b: s.p(q[0],F+1,q[1],garde)
+        s.interdit |= {(pt(a,-2)[0],y,pt(a,-2)[1]), (pt(b,4)[0],F+1,pt(b,4)[1])}
+    def coffre(s, x,y,z,f,table):
+        """coffre de jade ; f : le côté d'où on l'ouvre ; table : loot_tables/chests/val/<table>.json"""
+        s.p(x,y,z,'jade_chest',facing=f); s.butin[x,y,z] = f'behemothmoon:chests/val/{table}'
     # ---- meubles et vie
     def lampe(s, x,y,z, sel=False): s.p(x,y,z,'val_lampe_sel_haute' if sel else 'val_lampe_miel_haute')
     def meuble(s, x,y,z,n,f='south',**k): s.p(x,y,z,n,facing=f,**k)
@@ -142,21 +160,42 @@ class Maison(Plan):
         s.boite(x,1,z,x,h,z,'jade_fence'); d = DV[f]; s.p(x+d[0],h,z+d[2],'jade_fence'); s.lampe(x+d[0],h-1,z+d[2])
     GARNI = {'salle': (['val_buffet','val_vase','val_archives','val_caisse'],['vaisselle','bocaux']), 'cuisine': (['val_tonneau','val_buffet','val_caisse','val_tonneau'],['vaisselle','bocaux','vaisselle']),
              'chambre': (['val_archives','val_buffet','val_vase','val_caisse'],['bocaux','etoffes']), 'atelier': (['val_tonneau','val_caisse','val_buffet'],['pots','bocaux','etoffes']), 'reserve': (['val_tonneau','val_caisse','bloc_frondes_sechees','val_caisse'],['pots','bocaux'])}
-    def garnir(s, x0,z0,x1,z1,y,theme='salle',plein=.75,haut=3):
+    def coupe(s, c, x0,z0,x1,z1,y):
+        """poser quelque chose en c=(x,z) couperait-il la pièce en deux ? (portes, passages et pieds d'escalier compris)"""
+        est = lambda q: s.b.get(q, ('',))[0]; mou = lambda e: not e or 'tapis' in e or 'pnj:' in e or '_door' in e or e == 'air'
+        L = {(x,z) for x in range(x0-1,x1+2) for z in range(z0-1,z1+2) if mou(est((x,y,z))) and mou(est((x,y+1,z))) and est((x,y-1,z))}
+        def morceaux(L):
+            L = set(L); n = 0
+            while L:
+                n += 1; F = [L.pop()]
+                while F:
+                    a,b = F.pop()
+                    for d in D4:
+                        q = (a+DV[d][0], b+DV[d][2])
+                        if q in L: L.remove(q); F.append(q)
+            return n
+        return c in L and morceaux(L-{c}) > morceaux(L)
+    def garnir(s, x0,z0,x1,z1,y,theme='salle',plein=.75,haut=3,coffre=None):
         """remplit les murs nus d'une pièce (intérieur x0..x1, z0..z1, pieds à y) : meuble bas, étagère au-dessus ou tenture ; ne touche ni aux portes, ni aux marches, ni aux abords des lits et des postes"""
         import maquette
         g = s.g; s.g = BAS if y < 4 else ETAGE; sol, mur = s.GARNI[theme]; est = lambda q: s.b.get(q, ('',))[0]
         plein_ = lambda e: bool(e) and not e.startswith('pnj:') and blocs.masque(blocs.etat(e)) == 63
-        for x in range(x0,x1+1):
-            for z in range(z0,z1+1):
-                if est((x,y,z)) or not est((x,y-1,z)) or 'escalier' in est((x,y-1,z)): continue
+        cases = [(x,z) for x in range(x0,x1+1) for z in range(z0,z1+1)]
+        if coffre: s.R.shuffle(cases)
+        for x,z in cases:
+            if True:
+                if (x,y,z) in s.interdit or est((x,y,z)) or not est((x,y-1,z)) or 'escalier' in est((x,y-1,z)): continue
                 v = [(d,(x+DV[d][0],z+DV[d][2])) for d in D4]
                 voisins = [est((a,b,c)) for _,(a,c) in v for b in (y,y+1)]+[est((a,y-1,c)) for _,(a,c) in v]
+                if any(e.startswith('jade_door') for a,c in ((x+2*DV[d][0],z+2*DV[d][2]) for d in D4) for e in [est((a,y,c))] if e and not est(((x+a)//2,y,(z+c)//2))) and s.R.random() < .7: continue
                 if any(w in e for e in voisins for w in ('_door','escalier','_stairs','val_lit','pnj:','jade_fence','feu_','trapdoor')): continue
                 if any(e.split('[')[0] in maquette.POSTES for e in voisins) or any(est((a,y,c)) == '' and not (x0 <= a <= x1 and z0 <= c <= z1) for _,(a,c) in v): continue
                 murs = [d for d,(a,c) in v if not (x0 <= a <= x1 and z0 <= c <= z1) and est((a,y,c))]
-                if not murs or s.R.random() > plein: continue
+                if not murs or not coffre and s.R.random() > plein: continue
                 d = s.R.choice(murs); f = OPP[d]; a,c = x+DV[d][0], z+DV[d][2]; nu = [plein_(est((a,y+k,c))) and not est((x,y+k,z)) for k in range(haut)]+[False]*(3-haut); r = s.R.random()
+                if coffre:
+                    if est((x,y+1,z)) or est((x+DV[f][0],y,z+DV[f][2])) or s.coupe((x,z),x0,z0,x1,z1,y): continue
+                    s.coffre(x,y,z,f,coffre); s.interdit.add((x+DV[f][0],y,z+DV[f][2])); s.g = g; return
                 if nu[0] and nu[1] and nu[2] and r < .3 and theme != 'reserve' : s.tenture(x,y+1,z,s.R.choice(['ilun','jardin']),f); continue
                 if r > .78:
                     if nu[2] and not est((x,y+1,z)): s.etagere(x,y+2,z,f,s.R.choice(mur))
@@ -167,13 +206,21 @@ class Maison(Plan):
                 tour = [(-1,-1),(0,-1),(1,-1),(1,0),(1,1),(0,1),(-1,1),(-1,0)]
                 passe = lambda a,c: ('escalier' in est((a,y,c)) or 'escalier' in est((a,y-1,c)) or '_door' in est((a,y,c)) or not est((a,y,c)) or 'tapis' in est((a,y,c)) or 'pnj:' in est((a,y,c))) and bool(est((a,y-1,c)))
                 L = [passe(x+i,z+k) for i,k in tour]
-                if sum(L[i] and not L[(i+1)%8] for i in range(8)) > 1: continue
+                if sum(L[i] and not L[(i+1)%8] for i in range(8)) > 1 or s.coupe((x,z),x0,z0,x1,z1,y): continue
                 s.p(x,y,z,m,**({'facing':f} if m in ('val_buffet','val_archives') else {}))
                 if m in ('val_caisse','val_tonneau') and s.R.random() < .3 and nu[1]: s.p(x,y+1,z,s.R.choice(['val_vase','val_caisse','bloc_mousse_douce']))
                 elif m == 'val_buffet' and s.R.random() < .4: s.p(x,y+1,z,'val_vase')
                 if nu[2] and s.R.random() < .6 and not est((x,y+2,z)): s.etagere(x,y+2,z,f,s.R.choice(mur))
         s.g = g
+        assert not coffre, 'pas de place pour le coffre'
     def fini(s):
+        # un tapis contre une porte de deux blocs relève l'habitant d'un seizième : sa tête touche le linteau
+        est = lambda q: s.b.get(q, ('',))[0]
+        for (x,y,z),v in list(s.b.items()):
+            if '_door[' in v[0] and 'half=lower' in v[0]:
+                for d in D4:
+                    q = (x+DV[d][0],y,z+DV[d][2])
+                    if est(q).startswith(('val_tapis','val_passage')): del s.b[q]
         s.relier(lambda e: not e.startswith('pnj:') and blocs.masque(blocs.etat(e)) == 63 and 'leaves' not in e); return s.b
 def rue(acces, parcelle, graine=7, largeur=5):
     """chemin de la rue (au sud de la parcelle) et accès aux portes ; acces : [(x, z)]"""

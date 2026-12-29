@@ -40,8 +40,8 @@ for x in (9,12):
 s.p(10,8,4,'jade_leaves'); s.p(11,8,5,'jade_blossom_leaves'); s.lampe(9,7,4) if 0 else None
 s.tablee(11,5,5,'east',('north','west'),plat=True); s.p(12,7,4,'jade_vines',tip=True); s.p(9,7,5,'jade_vines',tip=True)
 # rez : la boutique
-s.g = BAS; s.escalier(5,1,1,'west',n=4); s.p(1,1,3,'val_tonneau'); s.p(1,1,4,'val_vase'); s.meuble(1,1,5,'val_buffet','east'); s.p(1,2,5,'val_vase'); s.etagere(5,2,7,'west','pots'); s.p(5,1,7,'val_caisse'); s.etagere(1,2,6,'east','bocaux'); s.lampe(3,3,5); s.meuble(3,1,6,'val_tapis_jardin','south'); s.meuble(3,1,5,'val_tapis_jardin','south')
-s.p(4,1,1,'air'); s.vide(4,1,1); s.p(3,1,1,'val_caisse'); s.p(2,1,1,'val_tonneau')
+s.g = BAS; s.escalier_L(5,1,'north','west',1); s.p(1,1,3,'val_tonneau'); s.p(1,1,4,'val_vase'); s.meuble(1,1,5,'val_buffet','east'); s.p(1,2,5,'val_vase'); s.etagere(5,2,7,'west','pots'); s.p(5,1,7,'val_caisse'); s.lampe(3,3,5); s.meuble(3,1,6,'val_tapis_jardin','south'); s.meuble(3,1,5,'val_tapis_jardin','south')
+s.p(3,1,1,'val_caisse'); s.p(2,1,1,'val_tonneau')
 # serre
 s.p(10,1,4,'jardiniere_cimes',facing='south'); s.pnj(10,1,5,'val_fleuriste_jade',180,'travail',.6)
 for i,x in enumerate((8,9,11,12,13)): s.p(x,0,2,'selenian_grass_block'); s.p(x,1,2,fl[i%6])
@@ -60,13 +60,14 @@ for i,z in enumerate((-3,-5,-7)):
         if x not in (6,7): s.p(x,0,z,'selenian_grass_block'); s.p(x,1,z,fl[(i*2+x//4)%6])
     for x in range(0,14): s.p(x,0,z+1,'selenian_path')
 for z in range(-8,0): s.p(6,0,z,'selenian_path'); s.p(7,0,z,'selenian_path')
-s.bassin(14,-7,16,-5); s.cloture(-2,-9,18,0,sauf=[(18,-2)]+[(x,0) for x in range(0,16)]); s.portillon(18,-2,'east'); s.pnj(6,1,-4,'val_enfant_ivoire',30)
+s.bassin(14,-7,16,-5); s.cloture(-2,-9,18,0,sauf=[(18,-2)]+[(x,0) for x in range(0,15)]); s.p(15,1,1,'jade_fence'); s.portillon(18,-2,'east'); s.pnj(6,1,-4,'val_enfant_ivoire',30)
 for x in range(14,20): s.p(x,0,-2,'selenian_path')
 s.entree(5,1,0,'north',haut=False) if 0 else None
+s.garnir(1,1,5,7,9,coffre='fleuriste')
 # les murs encore nus
 s.garnir(1,1,5,7,1,'atelier'); s.garnir(1,1,5,7,5,'cuisine'); s.garnir(1,1,5,7,9,'chambre')
 BAT = s.fini(); PARCELLE = (-3,-10,19,12); DEPART = (1,1,13); CENTRE = (7,3); RECUL = 40
 rue = rue([(1,9),(4,10),(12,9)], PARCELLE)
-DEDANS = [(0,0,0,6,18,8),(7,0,1,14,4,8)]; OUVERT = []; TERRASSES = [(7,4,1,14,8,8)]; BAIES = s.BAIES
+DEDANS = [(0,0,0,6,18,8),(7,0,1,14,4,8)]; OUVERT = []; TERRASSES = [(7,4,1,14,8,8)]; BAIES = s.BAIES; ENCLOS = {'jardin': (3,1,-2)}
 PIECES = {'boutique': (3,1,4), 'serre': (10,1,6), 'cuisine': (3,5,4), 'jardin suspendu': (9,5,4), 'chambre': (3,9,5)}
 BUTS = {'porte': (1,1,8), 'rangs de fleurs': (6,1,-6), 'devant le comptoir': (3,1,10)}

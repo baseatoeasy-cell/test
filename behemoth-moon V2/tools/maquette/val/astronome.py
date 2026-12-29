@@ -25,7 +25,7 @@ for x in (3,5): s.console(x,3,9,'north')
 s.g = ETAGE; s.fenetre(4,6,8,'south',h=1,bac='lunar_lily'); s.fenetre(4,6,0,'north'); s.fenetre(0,6,2,'west'); s.fenetre(0,6,6,'west'); s.p(0,10,4,'val_ogive',facing='west'); s.vide(8,5,4,9,6,4); s.porte(8,5,4,'west'); s.verriere(11,9,7,'south')
 s.fenetre(12,6,7,'south',volets=False); s.fenetre(15,6,4,'east',volets=False); s.fenetre(15,10,4,'east',volets=False); s.fenetre(12,10,1,'north',volets=False)
 # escaliers de la tour : 1 → 5 → 9 → 13
-s.g = BAS; s.escalier(10,1,2,'east'); s.g = ETAGE; s.escalier(14,5,6,'west'); s.escalier(10,9,2,'east')
+s.g = BAS; s.escalier_L(10,2,'north','east',1); s.g = ETAGE; s.escalier_L(14,6,'south','west',5); s.escalier_L(10,2,'north','east',9)
 # édicule qui couvre l'arrivée de l'escalier sur la terrasse
 s.g = ETAGE
 for x in range(9,15):
@@ -45,22 +45,23 @@ s.p(14,1,6,'val_caisse'); s.p(13,1,6,'val_caisse'); s.p(14,2,6,'val_vase'); s.la
 # chambre et cuisine à l'étage
 s.g = ETAGE; s.lit(1,5,4,'west'); s.meuble(1,5,3,'val_buffet','east'); s.p(1,6,3,'val_lampe_miel'); s.meuble(1,5,5,'val_archives','east'); s.meuble(3,5,4,'val_tapis_ilun','east'); s.meuble(6,5,1,'fourneau_auberge','south'); s.meuble(7,5,1,'billot_auberge','south'); s.meuble(5,5,1,'val_buffet','south'); s.etagere(6,7,1,'south','vaisselle') if 0 else s.etagere(7,7,1,'south','vaisselle'); s.tablee(6,5,6,'south',('north','west')); s.log(1,8,4,7,8,4,'x'); s.lampe(5,7,4); s.lampe(2,7,4)
 # cabinet des cartes, puis salle des étoiles
-s.meuble(10,5,3,'val_archives','east') if 0 else s.meuble(14,5,3,'val_archives','west'); s.meuble(14,5,2,'val_archives','west'); s.meuble(12,5,3,'val_table','south'); s.p(12,6,3,'val_service',facing='south'); s.lampe(12,7,4); s.p(10,5,3,'val_caisse')
+s.meuble(10,5,3,'val_archives','east') if 0 else s.meuble(12,5,5,'val_table','south'); s.p(12,6,5,'val_service',facing='south'); s.lampe(12,7,4)
 s.p(14,9,4,'val_tonneau'); s.meuble(12,9,5,'val_banc','south'); s.lampe(12,11,4,sel=True); s.meuble(12,9,4,'val_tapis_ilun','south'); s.meuble(11,9,4,'val_tapis_ilun','south'); s.meuble(13,9,4,'val_tapis_ilun','south')
 # terrasse
-s.p(12,13,5,'cadran_ilun',facing='south'); s.pnj(12,13,6,'val_astronome_ivoire',180,'travail',.4); s.p(10,13,6,'val_caisse'); s.p(10,14,6,'val_lampe_sel'); s.meuble(15,13,6,'val_banc','west'); s.p(9,13,7,'val_vase')
+s.p(12,13,6,'cadran_ilun',facing='north'); s.pnj(12,13,5,'val_astronome_ivoire',0,'travail',.4); s.p(10,13,6,'val_caisse'); s.p(10,14,6,'val_lampe_sel'); s.meuble(15,13,6,'val_banc','west'); s.p(9,13,7,'val_vase')
 # jardin de lune
-s.g = JARDIN; s.eau(2,-6,6,-4); s.p(4,0,-5,'moon_lily'); s.p(3,0,-4,'moon_lily')
+s.g = JARDIN; s.eau(2,-6,6,-4); s.p(4,1,-5,'val_nenuphar'); s.p(3,1,-4,'val_nenuphar'); s.p(6,1,-6,'val_nenuphar')
 for x in range(3,10): s.p(x,0,-2,'val_pave')
 for z in (-1,): s.p(3,0,z,'val_pave')
 s.meuble(8,1,-5,'val_banc','west'); s.p(-1,1,-4,'val_dragon',facing='south',part=0); s.p(-1,2,-4,'val_dragon',facing='south',part=1); s.potence(1,11,'east'); s.p(4,1,9,'val_passage',facing='south')
 s.fleurs([(1,-8,'moonbloom'),(3,-8,'selenite_rose'),(5,-8,'moonbloom'),(7,-8,'selenite_rose'),(0,-5,'starpetal'),(2,9,'moonbloom'),(6,9,'selenite_rose'),(7,9,'jade_fern'),(1,9,'jade_fern'),(10,8,'moonbloom'),(12,8,'selenite_rose'),(14,8,'moonbloom'),(16,3,'jade_fern'),(16,5,'moonbloom'),(-1,6,'jade_fern'),(-1,2,'starpetal')])
-s.cloture(-3,-9,17,-1,sauf=[(17,-2)]+[(x,-1) for x in range(0,16)]); s.portillon(17,-2,'east')
+s.p(-1,1,0,'jade_fence'); s.p(16,1,0,'jade_fence'); s.p(16,1,1,'jade_fence'); s.cloture(-3,-9,17,-1,sauf=[(17,-2)]+[(x,-1) for x in range(0,16)]); s.portillon(17,-2,'east')
 for x in range(10,20): s.p(x,0,-2,'selenian_path')
+s.garnir(10,2,14,6,9,coffre='astronome')
 # les murs encore nus
 s.garnir(1,1,7,7,1,'salle'); s.garnir(10,2,14,6,1,'reserve'); s.garnir(1,1,7,7,5,'chambre'); s.garnir(10,2,14,6,5,'salle'); s.garnir(10,2,14,6,9,'chambre')
 BAT = s.fini(); PARCELLE = (-4,-10,18,12); DEPART = (4,1,13); CENTRE = (8,3); RECUL = 44
 rue = rue([(4,9)], PARCELLE)
-DEDANS = [(0,0,0,8,16,8),(9,0,1,15,12,7)]; OUVERT = []; BAIES = []
+DEDANS = [(0,0,0,8,16,8),(9,0,1,15,12,7)]; OUVERT = []; BAIES = []; ENCLOS = {'jardin': (0,1,-2)}
 PIECES = {'bibliothèque': (4,1,6), 'pied de la tour': (12,1,5), 'chambre': (3,5,5), 'cabinet des cartes': (12,5,4), 'salle des étoiles': (11,9,5), }
 BUTS = {'terrasse': (10,13,5), 'porte': (4,1,8), 'mare': (4,1,-2)}

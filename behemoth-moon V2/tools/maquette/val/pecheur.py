@@ -46,7 +46,8 @@ s.boite(-1,3,-4,1,3,-4,'jade_fence')
 for x,c in ((-1,'ecru'),(0,'ilun'),(1,'ecru')): s.etoffe(x,2,-4,c,'south',2)
 s.pose((-1,1,2,'val_tonneau'),(-1,1,3,'val_tonneau'),(-1,2,2,'val_caisse'),(-1,1,6,'jade_log[axis=x]'),(-1,1,7,'jade_log[axis=x]'),(-1,2,7,'jade_log[axis=x]')); s.potence(4,11,'west'); s.meuble(4,1,9,'val_banc','south'); s.p(2,1,9,'val_passage',facing='south')
 s.fleurs([(0,9,'jade_fern'),(5,9,'dawn_tulip'),(-1,8,'lunar_lily'),(3,-1,'jade_fern'),(4,-1,'starpetal'),(1,-1,'jade_bell')])
-for x,z in ((15,-3),(12,11),(17,6),(9,-4),(16,3)): s.p(x,0,z,'moon_lily')
+for x,z in ((15,-3),(12,11),(17,6),(9,-4),(16,3)): s.p(x,0,z,'val_nenuphar')
+s.garnir(1,1,9,7,5,coffre='pecheur')
 # les murs encore nus
 s.garnir(1,1,5,7,1,'reserve'); s.garnir(1,1,9,7,5,'cuisine')
 BAT = s.fini(); PARCELLE = (-4,-6,18,12); DEPART = (2,1,14); CENTRE = (6,3); RECUL = 36

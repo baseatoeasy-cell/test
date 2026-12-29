@@ -1,0 +1,1 @@
+{"parent": "minecraft:block/lily_pad", "render_type": "minecraft:cutout", "textures": {"texture": "behemothmoon:block/val/nenuphar", "particle": "behemothmoon:block/val/nenuphar"}}

@@ -55,13 +55,14 @@ for i,x0 in enumerate((0,3,10,13)):
         for z in range(-6,-2): s.p(x,0,z,'selenian_grass_block'); s.p(x,1,z,fl[i])
 for x in range(-1,17): s.p(x,0,-1,'selenian_path') if 4 < x < 12 else None
 for z in range(-7,0): s.p(7,0,z,'selenian_path'); s.p(8,0,z,'selenian_path')
-s.meuble(6,1,-4,'val_banc','east'); s.cloture(-2,-8,18,-1,sauf=[(18,-2),(8,-1)]+[(x,-1) for x in range(0,17)]); s.portillon(18,-2,'east'); s.potence(5,15,'east') if 0 else s.potence(11,15,'west')
+s.meuble(6,1,-4,'val_banc','east'); s.p(-1,1,0,'jade_fence'); s.p(17,1,0,'jade_fence'); s.cloture(-2,-8,18,-1,sauf=[(18,-2),(8,-1)]+[(x,-1) for x in range(0,17)]); s.portillon(18,-2,'east'); s.potence(5,15,'east') if 0 else s.potence(11,15,'west')
 s.fleurs([(1,14,'jade_fern'),(4,14,'starpetal'),(12,14,'jade_fern'),(15,14,'dawn_tulip'),(-1,8,'jade_fern'),(17,8,'jade_fern'),(17,12,'starpetal')])
 s.meuble(6,1,7,'val_banc','east') ; s.p(10,1,7,'val_vase')
+s.garnir(1,5,4,12,1,coffre='soigneur')
 # les murs encore nus
 s.garnir(1,1,4,4,1,'chambre'); s.garnir(6,1,15,4,1,'cuisine'); s.garnir(1,5,4,12,1,'atelier',.8); s.garnir(12,5,15,12,1,'atelier')
 BAT = s.fini(); PARCELLE = (-3,-9,19,16); DEPART = (8,1,17); CENTRE = (8,4); RECUL = 38
 rue = rue([(8,14)], PARCELLE)
-DEDANS = [(0,0,0,16,9,5),(0,0,5,5,9,13),(11,0,5,16,9,13)]; OUVERT = []; TERRASSES = [(5,0,5,11,4,13)]; BAIES = []
+DEDANS = [(0,0,0,16,9,5),(0,0,5,5,9,13),(11,0,5,16,9,13)]; OUVERT = []; TERRASSES = [(5,0,5,11,4,13)]; BAIES = []; ENCLOS = {'jardin': (7,1,-4)}
 PIECES = {'salle commune': (8,1,3), 'lits': (3,1,9), 'atelier des frondes': (13,1,9), 'chambre': (3,1,3), 'patio': (6,1,9) if 0 else (8,1,7)}
 BUTS = {'jardin': (7,1,-4), 'porte du jardin': (8,1,0)}

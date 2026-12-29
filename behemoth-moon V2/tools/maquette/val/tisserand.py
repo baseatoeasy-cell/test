@@ -90,7 +90,7 @@ s.p(14,1,2,'val_tonneau'); s.p(13,1,2,'val_tonneau'); s.p(14,1,3,'val_caisse'); 
 # dedans, en haut : l'atelier sous la verrière et le coin nuit
 s.g = ETAGE
 s.p(5,5,7,'metier_jade',facing='north'); s.pnj(5,5,6,'val_tisserand_jade',0,'travail',.6)
-s.p(7,5,8,'val_caisse'); s.p(7,6,8,'bloc_mousse_douce'); s.p(4,5,8,'val_vase'); s.etagere(7,6,7,'west','etoffes'); s.etagere(7,6,3,'west','pots'); s.p(7,5,3,'val_buffet',facing='west'); s.p(7,5,2,'val_tonneau'); s.etagere(7,6,2,'west','bocaux')
+s.p(7,5,8,'val_caisse'); s.p(7,6,8,'bloc_mousse_douce'); s.p(4,5,8,'val_vase'); s.etagere(7,6,3,'west','pots'); s.p(7,5,3,'val_buffet',facing='west'); s.p(7,5,2,'val_tonneau'); s.etagere(7,6,2,'west','bocaux')
 s.lit(1,5,3,'north'); s.p(1,5,5,'val_buffet',facing='east'); s.p(1,6,5,'val_lampe_miel')
 s.p(2,5,3,'val_tapis_ilun',facing='east'); s.p(2,5,4,'val_tapis_ilun',facing='east'); s.p(4,5,5,'val_tapis_jardin',facing='south'); s.p(5,5,5,'val_tapis_jardin',facing='south'); s.p(6,5,5,'val_tapis_jardin',facing='south')
 s.tenture(3,6,1,'ilun','south') if 0 else None
@@ -122,6 +122,7 @@ for x,c in ((12,'ilun'),(13,'miel'),(14,'violet')): s.etoffe(x,2,-9,c,'south',2)
 s.p(8,1,-4,'val_banc',facing='west'); s.pnj(3,1,-7,'val_habitant_ivoire',200)
 s.cloture(-3,-11,18,1,sauf=[(18,-1)]+[(x,1) for x in range(0,16)]); s.portillon(18,-1,'east')
 for x,z in ((-3,-11),(18,-11)): s.p(x,2,z,'firefly_jar',hanging=False)
+s.garnir(10,2,14,3,1,coffre='tisserand')
 # les murs encore nus
 s.garnir(1,1,7,7,1,'salle',.6); s.garnir(1,1,7,7,5,'chambre',.5)
 BAT = s.fini(); PARCELLE = (-3,-11,18,12); DEPART = (1,1,13)
@@ -132,7 +133,7 @@ def sol(h):
     for x in (19,20,21): o[x,-1] = 'selenian_path'
     return o
 rue = sol
-DEDANS = [(0,0,0,8,3,8),(0,F,0,8,16,8),(3,F,9,8,16,9),(9,0,1,15,3,4)]; OUVERT = [(9,F,1,15,16,7),(9,0,5,15,3,7),(0,F,9,2,16,10)]; BAIES = s.BAIES
+DEDANS = [(0,0,0,8,3,8),(0,F,0,8,16,8),(3,F,9,8,16,9),(9,0,1,15,3,4)]; OUVERT = [(9,F,1,15,16,7),(9,0,5,15,3,7),(0,F,9,2,16,10)]; BAIES = s.BAIES; ENCLOS = {'jardin': (2,1,-3)}
 PIECES = {'salle': (4,1,5), 'réserve': (11,1,3), 'atelier': (5,5,5), 'coin nuit': (2,5,4), 'balcon': (1,5,9), 'galerie': (11,5,3)}
 BUTS = {"porte d'entrée": (1,1,8), 'porte du jardin': (6,1,0), 'porche': (12,1,6), "haut de l'escalier": (10,5,0), 'bassin': (10,1,-3), 'étendoir': (13,1,-8), 'rang 2': (2,1,-5)}
 PAR_DEHORS = {"haut de l'escalier": (10,5,0), 'bassin': (10,1,-3)}

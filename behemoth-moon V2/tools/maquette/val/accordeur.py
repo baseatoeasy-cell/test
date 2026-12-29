@@ -58,12 +58,13 @@ s.p(11,1,-6,'cobbled_lunar_stone'); s.p(9,1,-5,'cobbled_lunar_stone')
 for x in range(-3,14): s.p(x,0,-4,'val_pave' if x%3 else 'cobbled_lunar_stone')
 for z in (-3,-2,-1): s.p(5,0,z,'val_pave')
 s.meuble(5,1,-3,'val_banc','north') if 0 else s.meuble(8,1,-3,'val_banc','north'); s.meuble(2,1,-3,'val_banc','north')
-s.cloture(-5,-8,15,-1,sauf=[(15,-4)]+[(x,-1) for x in range(0,11)]); s.portillon(15,-4,'east'); s.potence(8,13,'west'); s.p(5,1,11,'val_passage',facing='south')
+s.p(-1,1,0,'jade_fence'); s.p(11,1,0,'jade_fence'); s.cloture(-5,-8,15,-1,sauf=[(15,-4)]+[(x,-1) for x in range(0,11)]); s.portillon(15,-4,'east'); s.potence(8,13,'west'); s.p(5,1,11,'val_passage',facing='south')
 s.fleurs([(3,11,'jade_fern'),(7,11,'jade_fern'),(2,11,'starpetal'),(0,11,'dawn_tulip'),(11,9,'jade_bell'),(11,7,'jade_fern'),(11,2,'moonbloom'),(-1,7,'jade_fern'),(-1,3,'lunar_lily'),(-3,-7,'starpetal'),(5,-7,'jade_bell'),(13,-7,'jade_fern')])
+s.garnir(1,1,9,9,1,coffre='accordeur')
 # les murs encore nus
 s.garnir(1,1,9,9,1,'salle'); s.garnir(1,1,9,9,6,'chambre',.5,haut=2)
 BAT = s.fini(); PARCELLE = (-6,-9,16,14); DEPART = (5,1,15); CENTRE = (5,3); RECUL = 40
 rue = rue([(5,12)], PARCELLE)
-DEDANS = [(0,0,0,10,20,10)]; OUVERT = []; BAIES = []
+DEDANS = [(0,0,0,10,20,10)]; OUVERT = []; BAIES = []; ENCLOS = {'jardin des orgues': (6,1,-4)}
 PIECES = {'salle du carillon': (6,1,7) if 0 else (4,1,7), 'cuisine': (3,1,3), 'galerie du haut': (2,6,6), 'coin nuit': (2,6,3)}
 BUTS = {'porte': (5,1,10), 'orgues': (6,1,-4), 'porte du jardin': (5,1,0)}

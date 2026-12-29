@@ -39,7 +39,7 @@ s.pose((9,6,1,'bloc_frondes_sechees'),(10,6,1,'bloc_frondes_sechees'),(11,6,1,'b
 for x in range(9,16): s.p(x,6,3,'jade_fence')
 s.p(13,6,2,'val_lampe_miel')
 # enclos
-s.g = JARDIN; s.cloture(8,9,24,19,sauf=[(15,19)]+[(x,9) for x in range(8,17)]); s.cloture(17,0,24,9,sauf=[(17,z) for z in range(0,10)]+[(x,9) for x in range(17,25)])
+s.g = JARDIN; s.cloture(8,9,24,19,sauf=[(15,19),(8,14)]+[(x,9) for x in range(9,24)]); s.cloture(17,0,24,9,sauf=[(17,z) for z in range(1,10)]+[(x,9) for x in range(17,24)]); s.portillon(8,14,'west',False)
 s.portillon(15,19,'south',False)
 s.pnj(20,1,13,'valcorne_male',60,'broute',.8); s.pnj(17,1,16,'valcorne_petit',-40,'repos',.3)
 s.pose((22,1,2,'bloc_frondes_sechees'),(23,1,2,'bloc_frondes_sechees'),(22,2,2,'bloc_frondes_sechees'),(23,1,3,'bloc_frondes_sechees')); s.eau(20,4,22,5); s.boite(9,0,9,15,0,10,'selenian_soil')
@@ -47,10 +47,11 @@ for x,z in ((24,9),(24,19),(8,19)): s.p(x,2,z,'firefly_jar',hanging=False)
 s.meuble(5,1,10,'val_banc','south'); s.p(3,1,9,'val_passage',facing='south'); s.fleurs([(1,9,'jade_fern'),(5,9,'starpetal'),(-1,6,'dawn_tulip'),(-1,8,'jade_fern'),(7,9,'jade_bell')])
 for z,h in ((5,2),(6,1)): s.boite(-1,1,z,-1,h,z,'jade_log',axis='x')
 s.fleurs([(-1,5,'jade_fern')])
+s.garnir(1,1,6,7,5,coffre='patre')
 # les murs encore nus
 s.garnir(1,1,6,7,1,'cuisine'); s.garnir(1,1,6,7,5,'chambre',.6,haut=2)
 BAT = s.fini(); PARCELLE = (-3,-3,25,20); DEPART = (3,1,21)
 rue = rue([(3,9),(15,20)], PARCELLE)
-DEDANS = [(0,0,0,7,14,8)]; OUVERT = [(8,0,0,16,14,9)]; BAIES = []
+DEDANS = [(0,0,0,7,14,8)]; OUVERT = [(8,0,0,16,14,9)]; BAIES = []; ENCLOS = {'enclos des Valcornes': (18,1,12), 'étable': (11,1,4)}
 PIECES = {'salle': (3,1,7), 'chambre': (3,5,5), 'fenil': (12,6,2) , 'étable': (11,1,4)}
 BUTS = {'porte': (3,1,8), 'enclos': (18,1,12), 'mare': (19,1,5)}

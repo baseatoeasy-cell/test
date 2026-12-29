@@ -43,6 +43,7 @@ s.g = ETAGE; s.lit(1,5,5,'west'); s.meuble(1,5,4,'val_buffet','east'); s.p(1,5,6
 s.g = JARDIN; s.meuble(KX-6 if 0 else 12,1,13,'val_banc','north'); s.meuble(18,1,13,'val_banc','north'); s.meuble(15,1,14,'val_banc','north') if 0 else None; s.pnj(18,1,14,'val_enfant_turquoise',180); s.pnj(11,1,13,'val_habitant_jade_echarpe',-160)
 s.p(2,1,9,'val_passage',facing='south'); s.potence(7,12,'east'); s.fleurs([(0,9,'jade_fern'),(4,9,'starpetal'),(6,9,'jade_bell'),(-1,6,'dawn_tulip'),(-1,2,'jade_fern'),(10,2,'moonbloom'),(10,10,'selenite_rose'),(20,2,'moonbloom'),(20,10,'selenite_rose'),(20,6,'jade_fern'),(15,1,'jade_fern'),(13,0,'starpetal')])
 for x in (8,9): s.p(x,0,6,'val_pave')
+s.garnir(1,1,6,7,5,coffre='musicien')
 # les murs encore nus
 s.garnir(1,1,6,7,1,'salle'); s.garnir(1,1,6,7,5,'chambre')
 BAT = s.fini(); PARCELLE = (-3,-3,22,14); DEPART = (2,1,16); CENTRE = (9,4); RECUL = 40

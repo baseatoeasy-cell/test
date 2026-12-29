@@ -25,7 +25,7 @@ s.g = ETAGE; s.log(5,11,11,5,11,13,'z'); s.p(5,10,13,'jade_fence'); s.p(5,9,13,'
 # ouvertures
 s.g = BAS; s.fenetre(0,4,8,'west',volets=False) ; s.fenetre(10,4,3,'east',volets=False); s.fenetre(10,4,7,'east',volets=False); s.porte(2,2,0,'south'); s.marche(2,1,-1,'val_brique','south')
 s.entree(-4,1,7,'south'); s.fenetre(-6,2,7,'south',volets=False); s.fenetre(-2,2,7,'south',volets=False,bac='dawn_tulip'); s.fenetre(-7,2,4,'west')
-s.vide(-1,1,4,0,3,4); s.porte(-1,1,4,'west'); s.p(-1,3,4,'lunar_stone_bricks'); s.marche(0,1,4,'val_boiserie','east'); s.p(0,4,4,'val_boiserie')
+s.vide(-1,1,4,0,3,4); s.porte(-1,1,4,'west'); s.p(-1,3,4,'lunar_stone_bricks'); s.vide(0,1,4,0,3,4); s.p(0,4,4,'val_boiserie'); s.marche(1,1,4,'val_boiserie','east'); s.interdit |= {(1,2,4),(2,2,4)}
 for x in (-5,-4,-3): s.marche(x,4,8,'val_tuile','north')
 for x in (-5,-3): s.console(x,3,8,'north')
 s.g = ETAGE; s.fenetre(-4,6,7,'south',bac='jade_bell'); s.fenetre(-6,6,1,'north'); s.fenetre(-3,6,1,'north'); s.fenetre(-7,6,4,'west'); s.p(-7,10,4,'val_ogive',facing='west')
@@ -36,18 +36,17 @@ for x,z,h in ((1,1,3),(2,1,2) if 0 else (3,1,2),(4,1,3),(5,1,2),(7,1,2),(9,1,3),
 s.escalier(8,2,7,'north',n=5) if 0 else s.escalier(9,2,7,'north',n=5) if 0 else None
 s.escalier(8,2,8,'north',n=5); s.pose((9,2,4,'val_caisse'),(9,2,5,'val_caisse'),(9,2,6,'val_tonneau'),(9,2,7,'val_caisse'))
 s.p(4,2,4,'val_caisse'); s.p(5,2,4,'val_caisse'); s.p(4,3,4,'val_lampe_miel'); s.meuble(5,2,6,'val_tapis_jardin','south'); s.meuble(5,2,7,'val_tapis_jardin','south'); s.meuble(5,2,8,'val_tapis_jardin','south')
-s.lampe(2,5,3); s.lampe(7,5,3); s.log(1,6,7,8,6,7,'x'); s.lampe(3,5,7); s.lampe(7,5,7) if 0 else s.lampe(6,5,7)
+s.lampe(2,5,3); s.lampe(7,5,3); s.log(1,6,7,7,6,7,'x'); s.lampe(3,5,7); s.lampe(7,5,7) if 0 else s.lampe(6,5,7)
 s.g = ETAGE
 for x in (1,2,3,4,5,6,9): s.p(x,7,4,'jade_fence')
 s.pose((1,7,1,'val_caisse'),(2,7,1,'val_tonneau'),(1,7,2,'val_caisse'),(7,7,1,'bloc_mousse_douce'),(4,7,1,'val_caisse'),(5,7,1,'val_lampe_miel'),(6,7,2,'bloc_frondes_sechees'))
 # bureau : le registre et le cachet
 s.g = BAS; s.p(-4,1,3,'pupitre_departs',facing='south'); s.pnj(-4,1,4,'val_intendant_jade',180,'travail',.7)
-for x in (-6,-5): s.meuble(x,1,2,'val_archives','south') if x != -5 else None
-s.meuble(-6,2,2,'val_archives','south'); s.meuble(-6,1,3,'val_archives','east'); s.meuble(-6,1,6,'val_buffet','east'); s.p(-6,2,6,'val_vase'); s.meuble(-4,1,5,'val_tapis_ilun','south') ; s.meuble(-4,1,6,'val_tapis_ilun','south'); s.lampe(-4,3,5); s.meuble(-6,1,5,'val_banc','east')
+s.meuble(-2,1,2,'val_archives','west'); s.meuble(-2,2,2,'val_archives','west'); s.meuble(-6,1,6,'val_buffet','east'); s.p(-6,2,6,'val_vase'); s.meuble(-4,1,5,'val_tapis_ilun','south') ; s.meuble(-4,1,6,'val_tapis_ilun','south'); s.lampe(-4,3,5); s.meuble(-6,1,5,'val_banc','east')
 s.escalier(-2,1,5,'north',n=4) if 0 else s.escalier(-5,1,2,'east') if 0 else None
 s.escalier(-2,1,6,'north') if 0 else None
 s.g = BAS
-s.escalier(-5,1,2,'east')
+s.escalier_L(-6,2,'north','east',1)
 s.vide(-1,1,4,-1,2,4); s.porte(-1,1,4,'west')
 # logement
 s.g = ETAGE; s.lit(-6,5,5,'west'); s.meuble(-6,5,4,'val_buffet','east'); s.p(-6,6,4,'val_lampe_miel') if 0 else None; s.meuble(-4,5,5,'val_tapis_ilun','east'); s.meuble(-2,5,6,'fourneau_auberge','west'); s.meuble(-2,5,5,'billot_auberge','west'); s.tablee(-3,5,4,'south',('west',)) if 0 else s.meuble(-3,5,6,'val_buffet','north'); s.etagere(-2,7,5,'west','vaisselle'); s.p(-6,5,6,'val_tonneau'); s.log(-6,8,4,-2,8,4,'x'); s.lampe(-4,7,4); s.meuble(-2,5,4,'val_chaise','west') if 0 else None
@@ -55,6 +54,7 @@ s.g = ETAGE; s.lit(-6,5,5,'west'); s.meuble(-6,5,4,'val_buffet','east'); s.p(-6,
 s.g = JARDIN; s.pose((12,1,3,'val_caisse'),(12,1,4,'val_caisse'),(12,2,3,'val_tonneau'),(12,1,6,'val_tonneau'),(12,1,7,'bloc_frondes_sechees')); s.p(-4,1,8,'val_passage',facing='south'); s.potence(-1,11,'west'); s.meuble(-6,1,9,'val_banc','south')
 s.fleurs([(-7,8,'jade_fern'),(-6,8,'dawn_tulip'),(-2,8,'jade_fern'),(-8,5,'jade_fern'),(-8,3,'starpetal'),(11,1,'jade_fern'),(11,9,'dawn_tulip'),(11,10,'jade_fern')])
 s.pnj(7,2,12,'val_habitant_turquoise',20) if 0 else s.pnj(3,2,12,'val_habitant_turquoise',20)
+s.garnir(1,1,9,9,2,coffre='intendant')
 # les murs encore nus
 s.garnir(-6,2,-2,6,1,'salle'); s.garnir(-6,2,-2,6,5,'cuisine'); s.garnir(1,1,9,9,2,'reserve',.7)
 BAT = s.fini(); PARCELLE = (-9,-3,14,15); DEPART = (5,1,16); CENTRE = (2,5); RECUL = 40
