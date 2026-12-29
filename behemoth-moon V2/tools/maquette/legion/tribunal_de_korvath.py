@@ -200,7 +200,7 @@ for a in range(20,360,40):
     x,z = A(11+s.R.random()*3,a); s.p(x,0,z,'scorched_rock')
 s.pnj(-1,1,33,'legionnaire_de_ligne',0,'garde'); s.pnj(2,1,33,'legionnaire_de_ligne',0,'garde',.4); s.pnj(-4,1,34,'briseur_ecarlate',0,'garde')
 for x,z in ((-4,36),(4,36),(-11,33),(11,33)): s.boite(x,1,z,x,2,z,'charred_fence'); s.o(x,3,z,'lanterne')
-BAT = s.fini(); PARCELLE = (-30,-31,30,37); DEPART = (0,1,37)
+s.barils('korvath',8); BAT = s.fini(); PARCELLE = (-30,-31,30,37); DEPART = (0,1,37)
 def rue(sol):
     r = random.Random(4); o = {}
     for z in range(29,52):

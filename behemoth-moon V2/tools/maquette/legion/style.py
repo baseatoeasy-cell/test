@@ -60,6 +60,11 @@ class Fort(Plan):
         s.g = g
     def coffre(s, x,y,z,f,table): s.p(x,y,z,'charred_chest',facing=f); s.butin[x,y,z] = 'behemothmoon:chests/legion/'+table
     def tonneau(s, x,y,z,table): s.o(x,y,z,'baril'); s.butin[x,y,z] = 'behemothmoon:chests/legion/'+table      # baril à butin
+    def barils(s, table, n):
+        """met un butin dans n barils du décor (en tout), répartis dans le bâtiment"""
+        deja = [q for q in s.butin if s.b.get(q,('',))[0].startswith('legion_baril')]; L = sorted(q for q,v in s.b.items() if v[0].startswith('legion_baril') and q not in s.butin and not s.b.get((q[0],q[1]+1,q[2]),('air',))[0].startswith(('legion_baril','legion_caisse')))
+        n -= len(deja)
+        for i in range(min(n,len(L))): s.butin[L[int((i+.5)*len(L)/n)] if n <= len(L) else L[i]] = 'behemothmoon:chests/legion/'+table
     def rampe(s, l, f):
         """garde-corps ; aux angles et aux bouts libres, un poteau de bois : deux garde-corps en équerre laissent un jour"""
         for x,y,z in l: s.o(x,y,z,'bastingage',f,raccord=0)

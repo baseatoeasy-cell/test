@@ -53,10 +53,10 @@ for z in range(-8,-4):
     for y in range(F,F+4): s.p(20,y,z,'raw_lunar_silver_block' if (y*3+z)%4 == 0 else 'lunar_silver_ore'); s.p(-20,y,z,'selenite_ore' if (y+z)%3 else 'lunar_stone')
 s.p(19,F,-5,'raw_lunar_silver_block'); s.p(19,F,-8,'legion_poudre'); s.p(18,F,-8,'legion_poudre'); s.pnj(18,F,-6,'legionnaire_de_ligne',-90,'taille',.4); s.pnj(-17,F,-6,'legionnaire_de_ligne',90,'taille',.1)
 for z in (-3,-1,1): s.o(10,F,z,'paillasse','west')
-s.coffre(10,F,3,'north','mine'); s.tonneau(9,F,3,'mine'); s.o(8,F,3,'caisse'); s.p(-9,F,1,'legion_brasero',facing='east',lit=True); s.o(-9,F,3,'tabouret'); s.o(-7,F,1,'tabouret') if 0 else None; s.o(-10,F,-2,'caisse','east'); s.o(-10,F+1,-2,'caisse','east'); s.tonneau(-10,F,-3,'mine'); s.haut2(-10,F,0,'legion_arsenal','east')
+s.coffre(10,F,3,'north','mine'); s.tonneau(9,F,3,'mine'); s.coffre(8,F,3,'north','mine'); s.p(-9,F,1,'legion_brasero',facing='east',lit=True); s.o(-9,F,3,'tabouret'); s.o(-7,F,1,'tabouret') if 0 else None; s.o(-10,F,-2,'caisse','east'); s.o(-10,F+1,-2,'caisse','east'); s.tonneau(-10,F,-3,'mine'); s.haut2(-10,F,0,'legion_arsenal','east')
 s.tas(6,F,1,1,('lunar_stone','lunar_silver_ore'),2)
 for x,z in ((-5,-4),(5,-4)): s.boite(x,F,z,x,F+1,z,'charred_fence'); s.o(x,F+2,z,'lanterne')
-BAT = s.fini(); PARCELLE = (-18,-17,18,19); LIMITES = (-21,-17,21,19); DEPART = (0,1,18)
+s.barils('mine',5); BAT = s.fini(); PARCELLE = (-18,-17,18,19); LIMITES = (-21,-17,21,19); DEPART = (0,1,18)
 def rue(sol):
     r = random.Random(3); o = {}
     for z in range(8,36):

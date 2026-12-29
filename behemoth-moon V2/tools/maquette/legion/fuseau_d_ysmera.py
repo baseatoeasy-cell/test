@@ -169,7 +169,7 @@ for x,z in ((-4,17),(4,17),(-4,24),(4,24)): s.boite(x,1,z,x,2,z,'charred_fence')
 for x,z in ((-13,8),(-15,4),(13,9),(12,-12)): s.p(x,1,z,'scarlet_crystal_block'); s.p(x,2,z,'scarlet_crystal',facing='up',waterlogged=False)
 s.o(7,1,15,'caisse'); s.o(8,1,15,'caisse','east'); s.o(8,2,15,'baril'); bobine(s,11,1,15,2)
 s.pnj(-2,1,17,'legionnaire_de_ligne',0,'garde'); s.pnj(2,1,17,'legionnaire_de_ligne',0,'garde',.4)
-BAT = s.fini(); PARCELLE = (-36,-36,36,26); DEPART = (0,1,26)
+s.barils('ysmera',8); BAT = s.fini(); PARCELLE = (-36,-36,36,26); DEPART = (0,1,26)
 def rue(sol):
     r = random.Random(8); o = {}
     for z in range(14,42):

@@ -232,7 +232,7 @@ for x,z in ((-3,17),(3,17),(-3,11),(3,11),(-3,6),(3,6),(-7,-12) if 0 else (-8,12
 for x in (-4,4): s.haut2(x,1,18,'legion_sentinelle','south') if 0 else None
 s.pnj(-3,1,29,'legionnaire_de_ligne',0,'garde'); s.pnj(3,1,29,'legionnaire_de_ligne',0,'garde'); s.pnj(-17,1,19,'legionnaire_de_ligne',180,'garde') if 0 else None
 s.g = ETAGE; s.pnj(-26,5,23,'legionnaire_de_ligne',0,'garde')
-BAT = s.fini(); PARCELLE = (-31,-27,31,30); DEPART = (0,1,30)
+s.barils('camp_armee',10); BAT = s.fini(); PARCELLE = (-31,-27,31,30); DEPART = (0,1,30)
 def rue(sol):
     r = random.Random(9); o = {}
     for z in range(25,48):

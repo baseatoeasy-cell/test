@@ -212,7 +212,7 @@ s.coffre(-8,Y,4,'east','fosse') if libre(-8,Y,4) else None
 s.wagon(7,Y,2,'south','couche'); pose(8,Y,3,'caisse'); s.p(-5,Y,6,'legion_brasero',facing='south',lit=False); pose(-7,Y,6,'paillasse','south')
 # ---------------------------------------------------------------- habitants
 s.pnj(-14,1,24,'briseur_ecarlate',-20,'garde'); s.pnj(3,1,27,'legionnaire_de_ligne',0,'garde'); s.pnj(-3,1,27,'legionnaire_de_ligne',0,'garde',.3); s.pnj(24,1,-10,'legionnaire_de_ligne',-60,'marche',.4); s.pnj(-22,1,11,'legionnaire_de_ligne',90,'garde',.5); s.pnj(14,1,29,'tusker',160,'tusker.repos'); s.pnj(28,1,5,'legionnaire_de_ligne',90,'garde',.7); s.pnj(-1,7,-25,'vigie_des_cretes',0,'garde')
-BAT = s.fini(); PARCELLE = (-32,-32,32,32); DEPART = (0,1,30)
+s.barils('fosse',7); BAT = s.fini(); PARCELLE = (-32,-32,32,32); DEPART = (0,1,30)
 def rue(sol):
     r = random.Random(6); o = {}
     for x in range(-31,32):

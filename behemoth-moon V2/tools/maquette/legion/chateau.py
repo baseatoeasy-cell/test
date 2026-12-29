@@ -383,7 +383,7 @@ for x,z in ((-39,12),(-38,12),(-39,13)): s.o(x,1,z,'caisse')
 s.pnj(-3,1,WZ1+7,'legionnaire_de_ligne',0,'garde'); s.pnj(3,1,WZ1+7,'legionnaire_de_ligne',0,'garde'); s.pnj(-4,T+1,12,'legionnaire_de_ligne',0,'garde'); s.pnj(4,T+1,12,'legionnaire_de_ligne',0,'garde')
 for x,z in ((-14,11),(14,11),(-25,-6),(25,-6),(-25,-30),(25,-30),(-15,-47),(15,-47),(-25,4),(25,4)): s.boite(x,T+1,z,x,T+2,z,'charred_fence'); s.o(x,T+3,z,'lanterne')
 s.perce |= {q for q in s.b if q[2] == -24 and q[1] > E[3] and s.b[q][1] != TOIT}          # le donjon dépasse, exprès
-BAT = s.fini(); PARCELLE = (-WX-2,TZ0-7,WX+2,WZ1+8); DEPART = (0,1,WZ1+7)
+s.barils('chateau',24); BAT = s.fini(); PARCELLE = (-WX-2,TZ0-7,WX+2,WZ1+8); DEPART = (0,1,WZ1+7)
 def rue(sol):
     r = random.Random(4); o = {}
     for z in range(20,WZ1+26):

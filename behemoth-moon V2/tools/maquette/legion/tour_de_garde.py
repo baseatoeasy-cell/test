@@ -133,7 +133,7 @@ for x,z,h in ((-5,16,2),(-4,16,1),(-3,16,1),(-2,16,2),(8,17,2),(9,17,1),(10,17,1
 # habitants
 s.g = ETAGE; s.pnj(6,G+1,5,'vigie_des_cretes',0,'Veille'); s.pnj(5,T+1,7,'legionnaire_de_ligne',0,'garde')
 s.g = JARDIN; s.pnj(3,1,-3,'legionnaire_de_ligne',180,'garde'); s.pnj(8,1,15,'legionnaire_de_ligne',90,'marche',.3); s.pnj(10,1,14,'legionnaire_de_ligne',90,'marche',.7)
-BAT = s.fini(); PARCELLE = (-5,-8,14,17); DEPART = (6,1,-7)
+s.barils('tour_de_garde',3); BAT = s.fini(); PARCELLE = (-5,-8,14,17); DEPART = (6,1,-7)
 def rue(sol):
     r = random.Random(3); o = {}
     for z in range(-20,0):

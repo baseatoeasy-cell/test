@@ -134,7 +134,7 @@ s.pnj(3,1,13,'tusker',90,'tusker.repos'); s.p(4,1,8,'legion_brasero',facing='sou
 for x,z in ((-4,3),(4,3),(3,16),(-3,16),(5,10)): s.boite(x,1,z,x,2,z,'charred_fence') if (x,z) not in ((-4,3),(4,3)) else None; s.o(x,3,z,'lanterne') if (x,z) not in ((-4,3),(4,3)) else None
 s.p(-6,1,5,'charred_log',axis='y'); s.log(-8,1,5,-8,3,5); s.log(-6,1,5,-6,3,5); s.log(-8,4,5,-6,4,5,'x'); s.p(-7,3,5,'legion_gong',facing='south',lit=False) if 0 else None; s.p(-7,1,5,'legion_gong',facing='south',lit=False)
 s.pnj(2,1,3,'legionnaire_de_ligne',0,'garde'); s.pnj(6,1,11,'legionnaire_de_ligne',120,'marche',.6)
-BAT = s.fini(); PARCELLE = (-17,-15,17,18); LIMITES = (-27,-45,27,20); DEPART = (0,1,18)
+s.barils('mine',6); BAT = s.fini(); PARCELLE = (-17,-15,17,18); LIMITES = (-27,-45,27,20); DEPART = (0,1,18)
 def rue(sol):
     r = random.Random(6); o = {}
     for z in range(2,36):
