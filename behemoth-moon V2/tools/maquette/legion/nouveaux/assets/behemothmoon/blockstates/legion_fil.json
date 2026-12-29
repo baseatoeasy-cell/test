@@ -1,0 +1,34 @@
+{
+ "variants": {
+  "forme=x": {
+   "model": "behemothmoon:block/legion_neuf/fil_x"
+  },
+  "forme=z": {
+   "model": "behemothmoon:block/legion_neuf/fil_z"
+  },
+  "forme=y": {
+   "model": "behemothmoon:block/legion_neuf/fil_y"
+  },
+  "forme=xz": {
+   "model": "behemothmoon:block/legion_neuf/fil_xz"
+  },
+  "forme=zx": {
+   "model": "behemothmoon:block/legion_neuf/fil_zx"
+  },
+  "forme=monte_est": {
+   "model": "behemothmoon:block/legion_neuf/fil_monte_est"
+  },
+  "forme=monte_ouest": {
+   "model": "behemothmoon:block/legion_neuf/fil_monte_ouest"
+  },
+  "forme=monte_sud": {
+   "model": "behemothmoon:block/legion_neuf/fil_monte_sud"
+  },
+  "forme=monte_nord": {
+   "model": "behemothmoon:block/legion_neuf/fil_monte_nord"
+  },
+  "forme=noeud": {
+   "model": "behemothmoon:block/legion_neuf/fil_noeud"
+  }
+ }
+}

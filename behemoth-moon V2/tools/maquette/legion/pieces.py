@@ -18,7 +18,7 @@ def cone(s, cx,cz,y,R=(6.1,5.45,4.8,4.15,3.5,2.95,2.4,1.9,1.45,1,.5)):
             m = BO if i == 0 else TU; plein = math.hypot(x-cx,z-cz) <= q-.33 or q < 1.5
             s.p(x,y+i,z,m if plein else m+'_dalle',force=(x,y+i,z) not in s.b,**({} if plein else dict(type='bottom')))
     y += len(R); s.p(cx,y,cz,R4); s.p(cx,y+1,cz,'legion_plaque'); s.o(cx,y+2,cz,'fleche'); s.g = g
-def tour_ronde(s, cx,cz,n,portes=(),prof=7,sens=(1,1),toit=True,y0=0,meurtrieres=True):
+def tour_ronde(s, cx,cz,n,portes=(),prof=7,sens=(1,1),toit=True,y0=0,meurtrieres=True,tourne=False):
     """tour de pierre de 4,4 de rayon ; pleine jusqu'à y0, puis n niveaux de six blocs, escalier intérieur, guet à mâchicoulis ; portes : (x, sol, z), percées sur trois de haut
     sens : retourne l'escalier du premier niveau (marches en (2,-1)…(2,2), puis (1,2), (0,2)) ; renvoie la hauteur du sol du guet"""
     S = s.pierre; top = y0+6*n; s.g = BAS
@@ -28,10 +28,10 @@ def tour_ronde(s, cx,cz,n,portes=(),prof=7,sens=(1,1),toit=True,y0=0,meurtrieres
     for x,z in disque(cx,cz,5.4,4.4):
         if (x,1,z) not in s.b: s.boite(x,-prof,z,x,0,z,R4); s.marche(x,1,z,R4,OPP[vers(x-cx,z-cz)])        # talus
     for e in range(n):
-        F = y0+6*e; s.g = BAS if e == 0 else ETAGE; k = 1 if e%2 == 0 else -1; sx,sz = sens[0]*k,sens[1]*k; m = lambda a,b,c: (cx+sx*a,c,cz+sz*b)
+        F = y0+6*e; s.g = BAS if e == 0 else ETAGE; k = 1 if e%2 == 0 else -1; sx,sz = sens[0]*k,sens[1]*k; m = (lambda a,b,c: (cx+sx*b,c,cz+sz*a)) if tourne else (lambda a,b,c: (cx+sx*a,c,cz+sz*b))
         for x,z in disque(cx,cz,4.4): s.vide(x,F+1,z,x,F+5,z); s.p(x,F+6,z,BO if e < n-1 else PV)
         for x,z in disque(cx,cz,4.4,3.4): s.boite(x,F+1,z,x,F+5,z,S); s.p(x,F+6,z,'legion_frise' if e == n-1 else R4)
-        s.volee([m(2,-1,F+1),m(2,0,F+2),m(2,1,F+3),m(2,2,F+4)],'south' if sz > 0 else 'north'); s.volee([m(1,2,F+5),m(0,2,F+6)],'west' if sx > 0 else 'east')
+        s.volee([m(2,-1,F+1),m(2,0,F+2),m(2,1,F+3),m(2,2,F+4)],('east' if sx > 0 else 'west') if tourne else 'south' if sz > 0 else 'north'); s.volee([m(1,2,F+5),m(0,2,F+6)],('north' if sz > 0 else 'south') if tourne else 'west' if sx > 0 else 'east')
         if meurtrieres:
             for a,b in ((4,0),(-4,0),(0,4),(0,-4)):
                 if not any(abs(cx+a-p[0]) < 2 and abs(cz+b-p[2]) < 2 and p[1] == F for p in portes): s.archere(cx+a,F+3,cz+b,vers(a,b))
@@ -100,3 +100,71 @@ def deplace(s, avant, dx,dz):
     nb = {q:v for q,v in s.butin.items() if q not in bu}; s.butin = {**bu,**{(q[0]+dx,q[1],q[2]+dz):v for q,v in nb.items()}}
     s.surface = {**su,**{(q[0]+dx,q[1]+dz):v for q,v in getattr(s,'surface',{}).items() if q not in su}}
 copie = lambda s: (dict(s.b),list(s.BAIES),dict(s.butin),dict(getattr(s,'surface',{})))
+def corde(s, a, b, force=False):
+    """fil d'Ysmera tendu de a à b (compris), droit ou à 45 degrés ; passe derrière ce qui est déjà posé"""
+    d = [b[i]-a[i] for i in range(3)]; n = max(map(abs,d)); u = [(v > 0)-(v < 0) for v in d]; assert all(abs(v) in (0,n) for v in d), (a,b)
+    if u[1] == 0: f = 'x' if not u[2] else 'z' if not u[0] else 'xz' if u[0] == u[2] else 'zx'
+    elif not u[0] and not u[2]: f = 'y'
+    else: k = u[1]; f = 'monte_'+({1:'est',-1:'ouest'}[u[0]*k] if u[0] else {1:'sud',-1:'nord'}[u[2]*k])
+    for i in range(n+1):
+        q = tuple(a[j]+u[j]*i for j in range(3)); v = s.b.get(q)
+        if v and v[0].startswith('legion_fil'): s.b[q] = ('legion_fil[forme=noeud]',v[1])
+        elif not v or force: s.p(*q,'legion_fil',forme=f)
+def bobine(s, x,y,z,h=2,r=1):
+    """grosse bobine de soie, debout"""
+    for i in range(-r,r+1):
+        for j in range(-r,r+1):
+            if r == 1 or abs(i)+abs(j) <= r+1: s.p(x+i,y,z+j,BO+'_dalle',type='bottom'); s.p(x+i,y+h+1,z+j,BO+'_dalle',type='bottom')
+    if r == 1: s.boite(x,y,z,x,y+h,z,'legion_soie'); s.p(x,y+h+1,z,BO+'_dalle',type='bottom')
+def membre(s, pts, mat, epais=lambda y: 1, garde=lambda q: False):
+    """membrure continue (cases qui se touchent par une face) passant par les points pts ; mat(y) : (bloc, propriétés)"""
+    C = []
+    for (x,y,z),(X,Y,Z) in zip(pts,pts[1:]):
+        n = max(abs(X-x),abs(Y-y),abs(Z-z),1)*3; p = (x,y,z)
+        for i in range(n+1):
+            q = (round(x+(X-x)*i/n),round(y+(Y-y)*i/n),round(z+(Z-z)*i/n)); c = list(p)
+            for a in (1,0,2):
+                while c[a] != q[a]: c[a] += 1 if q[a] > c[a] else -1; C.append(tuple(c))
+            p = q
+        C.append(p)
+    for q in dict.fromkeys([tuple(pts[0])]+C):
+        if garde(q) or (q in s.b and not s.b[q][0].startswith(('air','legion_fil'))): continue
+        m,k = mat(q[1]); s.p(*q,m,**k)
+def vis_de_puits(s, cx,cz,w0,F,m=BO,cage=True):
+    """escalier de bois qui tourne dans un puits de 7 × 7 déjà vide ; w0 et F : hauteurs où l'on marche en haut et en bas (écart multiple de 3) ; on y entre par le coin sud-ouest"""
+    COINS = [(-3,2),(2,2),(2,-3),(-3,-3)]; w = w0; k = 0
+    def palier(c,w): s.boite(cx+c[0],w-1-(w == 1),cz+c[1],cx+c[0]+1,w-1,cz+c[1]+1,m)
+    palier(COINS[0],w0)
+    while w > F:
+        i = k%4
+        for j in range(3):
+            y = w-1-j
+            for e in (0,1):
+                a,b = [(-1+j,2+e),(2+e,1-j),(1-j,-3+e),(-3+e,-1+j)][i]; x,z = cx+a,cz+b; f = ['west','south','east','north'][i]
+                for h in range(1,5):
+                    if (x,y+h,z) in s.b and y+h < w0+4: s.p(x,y+h,z,'air')
+                s.marche(x,y,z,m,f)
+                if y > F: s.marche(x,y-1,z,m,OPP[f],True); s.p(x,-1,z,m) if y == 1 else None
+        w -= 3; k += 1
+        if w > F: palier(COINS[k%4],w)
+    if cage:
+        for a in (-1,1):
+            for b in (-1,1): s.log(cx+a,F,cz+b,cx+a,w0,cz+b)
+        for a,b in ((0,-1),(0,1),(-1,0),(1,0)):
+            s.boite(cx+a,F+3,cz+b,cx+a,w0,cz+b,'charred_fence')
+            for y in range(F+3,w0,6): s.log(cx+a,y,cz+b,cx+a,y,cz+b,'x' if a == 0 else 'z')
+        s.boite(cx,F,cz,cx,w0,cz,'air')
+def mur(s, x0,z0,x1,z1,f,saute=lambda x,z: False):
+    """courtine droite de trois d'épaisseur ; x0..z1 : la ligne extérieure ; f : dehors ; chemin de ronde à y=4"""
+    dx,_,dz = DV[OPP[f]]; g = s.g; s.g = BAS
+    for x in range(x0,x1+1):
+        for z in range(z0,z1+1):
+            for e in range(3):
+                X,Z = x+dx*e,z+dz*e
+                if saute(X,Z): continue
+                s.boite(X,-7,Z,X,-1,Z,'scorched_rock'); s.p(X,0,Z,PV); s.boite(X,1,Z,X,3,Z,s.pierre if e in (0,2) else 'scorched_rock')
+                if e: s.p(X,4,Z,PV); continue
+                s.p(X,4,Z,'legion_frise'); s.p(X,5,Z,s.pierre())
+                if (x+z)%2 == 0: s.p(X,6,Z,R4); s.o(X,7,Z,'merlon',f)
+            if (x+z)%6 == 0 and not saute(x-dx,z-dz) and not saute(x,z): X,Z = x-dx,z-dz; s.boite(X,-7,Z,X,-1,Z,'scorched_rock'); s.p(X,0,Z,PV); s.contrefort(X,Z,OPP[f],1,4)
+    s.g = g

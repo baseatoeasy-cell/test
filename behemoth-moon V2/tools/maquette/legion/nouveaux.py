@@ -110,6 +110,27 @@ ecrit(O+'/models/block/legion_neuf/paroi_lisse.json', {'parent':'minecraft:block
 ecrit(O+'/models/block/legion_neuf/paroi_veine.json', {'parent':'minecraft:block/cube_column','textures':{'side':P0+'veine','end':P0+'noeud'}})
 ecrit(O+'/models/block/legion_neuf/paroi_noeud.json', {'parent':'minecraft:block/cube_all','textures':{'all':P0+'noeud'}})
 ecrit(O+'/blockstates/legion_paroi.json', {'variants':{f'veine={v}':ref('paroi_'+v) for v in ('lisse','veine','noeud')}})
+# ---------------------------------------------------------------- le fil et la soie d'Ysmera
+def soie():
+    r = random.Random(5); im = Image.new('RGB',(16,16)); fl = Image.new('RGB',(16,16))
+    for y in range(16):
+        for x in range(16):
+            k = math.sin((x+.45*y)*math.pi/2)*.5+math.sin((x*.5-y)*math.pi/4)*.35+r.uniform(-.18,.18); f = max(0,min(1,.5+.45*k))
+            im.putpixel((x,y),(int(92+118*f),int(8+24*f),int(18+26*f)))
+            g = .75+.25*math.sin(y*math.pi/2+x*.6); fl.putpixel((x,y),(int(214*g+30),int(26*g+8),int(38*g+10)))
+    im.save(TX+'/soie.png'); fl.save(TX+'/fil.png')
+soie(); FL = 'behemothmoon:block/legion_neuf/fil'
+def brin(x,y,z,X,Y,Z,rot=None):
+    e = {'from':[x,y,z],'to':[X,Y,Z],'shade':False,'faces':{d:{'uv':[0,0,16,1],'texture':'#f'} for d in ('north','south','east','west','up','down')}}
+    if rot: e['rotation'] = {'origin':[8,8,8],'axis':rot[0],'angle':rot[1]}
+    return e
+H = 11.32; q, Q = 7.3, 8.7                                       # une diagonale mesure 22,6 : le brin va d'un coin à l'autre du bloc
+FIL = {'x':[brin(0,q,q,16,Q,Q)], 'z':[brin(q,q,0,Q,Q,16)], 'y':[brin(q,0,q,Q,16,Q)], 'xz':[brin(8-H,q,q,8+H,Q,Q,('y',-45))], 'zx':[brin(8-H,q,q,8+H,Q,Q,('y',45))],
+       'monte_est':[brin(8-H,q,q,8+H,Q,Q,('z',45))], 'monte_ouest':[brin(8-H,q,q,8+H,Q,Q,('z',-45))], 'monte_sud':[brin(q,q,8-H,Q,Q,8+H,('x',-45))], 'monte_nord':[brin(q,q,8-H,Q,Q,8+H,('x',45))],
+       'noeud':[brin(0,q,q,16,Q,Q), brin(q,q,0,Q,Q,16), brin(8-H,q,q,8+H,Q,Q,('y',45)), brin(8-H,q,q,8+H,Q,Q,('y',-45)), brin(5.5,5.5,5.5,10.5,10.5,10.5), brin(q,0,q,Q,8,Q)]}
+for n,e in FIL.items(): ecrit(f'{O}/models/block/legion_neuf/fil_{n}.json', {'parent':'minecraft:block/block','ambientocclusion':False,'render_type':'minecraft:solid','textures':{'particle':FL,'f':FL},'elements':e})
+ecrit(O+'/blockstates/legion_fil.json', {'variants':{f'forme={n}':ref('fil_'+n) for n in FIL}})
+ecrit(O+'/models/block/legion_neuf/soie.json', {'parent':'minecraft:block/cube_all','textures':{'all':'behemothmoon:block/legion_neuf/soie'}}); ecrit(O+'/blockstates/legion_soie.json', {'variants':{'':ref('soie')}})
 # ---------------------------------------------------------------- recettes
 def recette(n, motif, cle, nb=1): ecrit(f'{N}/data/behemothmoon/recipes/legion/{n}.json', {'type':'minecraft:crafting_shaped','category':'building','pattern':motif,'key':{k:{'item':v} for k,v in cle.items()},'result':{'item':'behemothmoon:legion_'+n,'count':nb}})
 # lentille en cristal écarlate dans une longue-vue, tube de fer, pieds en bois calciné
@@ -126,8 +147,12 @@ recette('rail', ['I I','IPI','I I'], dict(I='minecraft:iron_ingot', P='behemothm
 recette('wagonnet', ['P P','PIP','N N'], dict(P='behemothmoon:charred_planks', I='minecraft:iron_ingot', N='minecraft:iron_nugget'))
 # un baril de cohorte rempli de poudre, une ficelle pour la mèche
 recette('poudre', [' F ','GBG','GGG'], dict(F='minecraft:string', G='minecraft:gunpowder', B='behemothmoon:legion_baril'))
-NOMS = dict(legion_paroi=('???','???'), legion_rail=('Voie de mine','Mine Track'), legion_wagonnet=('Wagonnet de la Légion','Legion Mine Cart'), legion_poudre=('Baril de poudre','Powder Keg'), legion_cible=('Cible d’entraînement','Training Target'), legion_mannequin=('Mannequin d’entraînement','Training Dummy'), legion_longue_vue=('Longue-vue de guet','Watch Spyglass'), legion_pente=('Pan de tente de campagne','Campaign Tent Canvas'))
-TEXTES = dict(legion_rail=(['Les rails de la Légion. Les wagonnets du jeu roulent dessus.'],["The Legion's rails. The game's minecarts run on them."]),
+recette('fil', ['FFF','FCF','FFF'], dict(F='minecraft:string', C='behemothmoon:scarlet_crystal'), 16)
+recette('soie', ['FF','FF'], dict(F='behemothmoon:legion_fil'))
+NOMS = dict(legion_fil=('Fil d’Ysmera','Ysmera’s Thread'), legion_soie=('Soie écarlate','Scarlet Silk'), legion_paroi=('???','???'), legion_rail=('Voie de mine','Mine Track'), legion_wagonnet=('Wagonnet de la Légion','Legion Mine Cart'), legion_poudre=('Baril de poudre','Powder Keg'), legion_cible=('Cible d’entraînement','Training Target'), legion_mannequin=('Mannequin d’entraînement','Training Dummy'), legion_longue_vue=('Longue-vue de guet','Watch Spyglass'), legion_pente=('Pan de tente de campagne','Campaign Tent Canvas'))
+TEXTES = dict(legion_fil=(['Le fil rouge d’Ysmera. Il se tend dans le sens où on le pose, droit, en travers ou en pente ; clic droit : changer de sens.','On passe au travers. Il se reprend à la main.'],["Ysmera's red thread. It stretches the way you place it: straight, diagonal or sloping; right-click to turn it.",'You can walk through it. It comes back by hand.']),
+  legion_soie=(['La soie que tissent les mages d’Ysmera. Quatre fils font un bloc.'],["The silk Ysmera's mages weave. Four threads make one block."]),
+  legion_rail=(['Les rails de la Légion. Les wagonnets du jeu roulent dessus.'],["The Legion's rails. The game's minecarts run on them."]),
   legion_wagonnet=(['Un wagonnet à l’arrêt. Il se remplit comme un coffre ; clic droit accroupi : vide, chargé de sanguinite, chargé de roche ou renversé.'],['A parked cart. It holds items like a chest; sneak and right-click: empty, full of sanguinite, full of rock or overturned.']),
   legion_poudre=(['Un baril plein de poudre. Le feu ou un signal de redstone le fait exploser, comme la TNT du jeu.'],["A keg full of powder. Fire or a redstone signal sets it off, like the game's TNT."]),
   legion_cible=(['La cible des recrues de la Légion. Une flèche qui la touche donne un signal de redstone, plus fort au centre, comme le bloc cible du jeu.'],["The Legion recruits' target. An arrow that hits it gives a redstone signal, stronger at the centre, like the game's target block."]),

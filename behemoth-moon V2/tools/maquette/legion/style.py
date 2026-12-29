@@ -5,7 +5,7 @@ import toits, blocs, maquette, os, json, math
 _N = os.path.join(os.path.dirname(os.path.realpath(__file__)), 'nouveaux')
 if _N+'/assets' not in blocs.RACINES:                         # blocs proposés pour la Légion (legion/nouveaux.py)
     blocs.RACINES.append(_N+'/assets'); maquette.NOUVEAUX.update({k: v[0] for k, v in json.load(open(_N+'/textes.json'))['noms'].items()})
-    maquette.COLL.update(legion_rail=[], legion_wagonnet=[(1,0,0,15,15,16)], legion_poudre=[(2,0,2,14,14,14)], legion_longue_vue=[(3,0,3,13,16,13)], legion_cible=[(1,0,3,15,16,9)], legion_mannequin=[(4,0,5,12,16,11)], legion_pente=[(0,0,0,16,16,4),(0,0,4,16,12,8),(0,0,8,16,8,12),(0,0,12,16,4,16)]); maquette.ORIENTE.update(legion_wagonnet=True, legion_pente=True, legion_cible=True, legion_mannequin=True)
+    maquette.COLL.update(legion_rail=[], legion_fil=[], legion_wagonnet=[(1,0,0,15,15,16)], legion_poudre=[(2,0,2,14,14,14)], legion_longue_vue=[(3,0,3,13,16,13)], legion_cible=[(1,0,3,15,16,9)], legion_mannequin=[(4,0,5,12,16,11)], legion_pente=[(0,0,0,16,16,4),(0,0,4,16,12,8),(0,0,8,16,8,12),(0,0,12,16,4,16)]); maquette.ORIENTE.update(legion_wagonnet=True, legion_pente=True, legion_cible=True, legion_mannequin=True)
 from toits import prisme
 R4, PV, BO, TU = 'legion_rempart', 'legion_pave', 'legion_bordage', 'legion_tuile'
 SOLS = LEGION

@@ -1,5 +1,13 @@
 {
  "noms": {
+  "legion_fil": [
+   "Fil d’Ysmera",
+   "Ysmera’s Thread"
+  ],
+  "legion_soie": [
+   "Soie écarlate",
+   "Scarlet Silk"
+  ],
   "legion_paroi": [
    "???",
    "???"
@@ -34,6 +42,24 @@
   ]
  },
  "jei": {
+  "legion_fil": [
+   [
+    "Le fil rouge d’Ysmera. Il se tend dans le sens où on le pose, droit, en travers ou en pente ; clic droit : changer de sens.",
+    "On passe au travers. Il se reprend à la main."
+   ],
+   [
+    "Ysmera's red thread. It stretches the way you place it: straight, diagonal or sloping; right-click to turn it.",
+    "You can walk through it. It comes back by hand."
+   ]
+  ],
+  "legion_soie": [
+   [
+    "La soie que tissent les mages d’Ysmera. Quatre fils font un bloc."
+   ],
+   [
+    "The silk Ysmera's mages weave. Four threads make one block."
+   ]
+  ],
   "legion_rail": [
    [
     "Les rails de la Légion. Les wagonnets du jeu roulent dessus."
