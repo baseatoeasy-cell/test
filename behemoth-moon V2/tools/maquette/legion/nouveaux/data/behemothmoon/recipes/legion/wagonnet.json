@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "P P",
+  "PIP",
+  "N N"
+ ],
+ "key": {
+  "P": {
+   "item": "behemothmoon:charred_planks"
+  },
+  "I": {
+   "item": "minecraft:iron_ingot"
+  },
+  "N": {
+   "item": "minecraft:iron_nugget"
+  }
+ },
+ "result": {
+  "item": "behemothmoon:legion_wagonnet",
+  "count": 1
+ }
+}

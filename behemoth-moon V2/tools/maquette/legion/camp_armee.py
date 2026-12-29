@@ -75,7 +75,7 @@ for x,f in ((-6,'west'),(6,'east')):
 for x0 in (-6,4):
     s.boite(x0,6,25,x0+2,11,27,S); s.pavillon(x0-1,24,x0+3,28,11,[2,2]); s.haut2(x0+1,7,28,'legion_banniere_chef','south')
     s.archere(x0+1,9,27,'south') if 0 else None
-s.p(0,6,23,'legion_gong',facing='south',lit=False); s.o(-2,6,21,'baril'); s.p(3,6,21,'charred_chest',facing='south'); s.o(2,6,21,'caisse')
+s.p(0,6,23,'legion_gong',facing='south',lit=False); s.o(-2,6,21,'baril'); s.coffre(3,6,21,'south','camp_armee'); s.o(2,6,21,'caisse')
 # ---------------------------------------------------------------- tours rondes
 def ronde(cx,cz,k,portes):
     """k = 1 ou -1 : la même tour, tournée d'un demi-tour"""
@@ -162,7 +162,7 @@ s.o(0,E1+2,-9,'gamelle'); s.p(3,E1+2,-9,'legion_registre',facing='south',lit=Fal
 for x in range(-4,5): s.o(x,E1+1,-6,'tapis','east')
 s.haut2(3,E1+1,-3,'legion_siege','west'); s.haut2(-5,E1+2,-1,'legion_banniere_chef','east'); s.o(-1,E1+1,1,'rayonnage','north'); s.o(-1,E1+2,1,'rayonnage','north'); s.o(0,E1+2,1,'rayonnage','north'); s.o(1,E1+2,1,'gamelle')
 s.o(3,E1+1,1,'baril'); s.o(4,E1+1,1,'baril'); s.o(3,E1+2,1,'baril'); s.haut2(5,E1+2,-7,'legion_banniere_korvath','west')
-s.p(-5,E1+1,-8,'charred_chest',facing='east'); s.o(-5,E1+1,-7,'baril'); s.haut2(-5,E1+1,-4,'legion_arsenal','east'); s.haut2(-5,E1+1,-3,'legion_arsenal','east')
+s.coffre(-5,E1+1,-8,'east','camp_armee'); s.o(-5,E1+1,-7,'baril'); s.haut2(-5,E1+1,-4,'legion_arsenal','east'); s.haut2(-5,E1+1,-3,'legion_arsenal','east')
 s.p(1,E1+1,-3,'legion_carte',facing='south',lit=False); s.p(2,E1+1,-3,'legion_carte',facing='south',lit=False)
 for x in (1,2): s.o(x,E1+1,-2,'tabouret'); s.o(x,E1+1,-4,'tabouret')
 s.o(0,E1+1,1,'rayonnage','north'); s.o(1,E1+1,1,'rayonnage','north'); s.o(2,E1+1,1,'caisse','north')
@@ -173,7 +173,7 @@ s.g = BAS
 for z in (-9,-8,-7): s.o(-5,1,z,'baril')
 s.o(-5,2,-9,'baril'); s.o(-4,1,-9,'baril')
 for x in (-2,-1,1,2): s.o(x,1,-9,'caisse')
-s.o(-1,2,-9,'caisse'); s.o(2,2,-9,'caisse'); s.p(4,1,-9,'charred_chest',facing='south')
+s.o(-1,2,-9,'caisse'); s.o(2,2,-9,'caisse'); s.coffre(4,1,-9,'south','camp_armee')
 for z in (-3,-2,0): s.haut2(-5,1,z,'legion_arsenal','east')
 s.o(3,1,-8,'baril'); s.haut2(5,1,-7,'legion_arsenal','west'); s.haut2(5,1,-8,'legion_arsenal','west')
 for q,n in (((-3,1,-4),'baril'),((-3,2,-4),'baril'),((-3,1,-5),'caisse'),((-4,1,-4),'baril'),((3,1,-4),'caisse'),((3,1,-5),'caisse'),((3,2,-4),'caisse'),((5,1,-5),'baril'),((5,2,-5),'baril'),((5,1,-4),'baril'),((4,1,-5),'caisse'),((-4,1,-7),'caisse'),((-4,2,-7),'gamelle')): s.o(*q,n,'south')
@@ -199,7 +199,7 @@ s.o(-21,1,14,'baril'); s.o(-20,1,14,'baril') if 0 else None; s.o(-21,1,20,'caiss
 def enclos(x0,z0,x1,z1,ouvert):
     for x in range(x0,x1+1):
         for z in range(z0,z1+1):
-            if (x in (x0,x1) or z in (z0,z1)) and (x,z) not in ouvert: s.p(x,1,z,'charred_fence')
+            if x in (x0,x1) or z in (z0,z1): s.p(x,1,z,'charred_fence') if (x,z) not in ouvert else s.portillon(x,1,z,'east' if x in (x0,x1) else 'south')
 enclos(9,-6,22,17,[(9,5),(9,6),(9,7),(15,-6),(16,-6)])
 for i,z in enumerate((-3,0,3,6,9)):
     for p in (0,1): s.p(20,1+p,z,'legion_mannequin',facing='west',part=p,tenue='val' if i != 4 else 'paille')

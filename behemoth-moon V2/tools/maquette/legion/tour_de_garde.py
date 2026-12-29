@@ -109,7 +109,7 @@ s.g = BAS; s.o(2,4,3,'lanterne_haute'); s.o(7,4,2,'lanterne_haute'); s.o(8,4,8,'
 s.g = BAS
 for x in (1,3,5,7): s.o(x,1,9,'paillasse','north')            # quatre paillasses pour cinq
 for x in (2,6): s.o(x,1,9,'caisse','north')
-s.o(2,2,9,'gamelle'); s.o(4,1,9,'tabouret'); s.p(9,1,9,'charred_chest',facing='west'); s.o(9,1,8,'baril'); s.haut2(9,1,7,'legion_arsenal','west') if 0 else None
+s.o(2,2,9,'gamelle'); s.o(4,1,9,'tabouret'); s.coffre(9,1,9,'west','tour_de_garde'); s.o(9,1,8,'baril'); s.haut2(9,1,7,'legion_arsenal','west') if 0 else None
 s.p(2,1,2,'legion_carte',facing='south',lit=False); s.o(2,1,3,'tabouret'); s.o(1,1,2,'tabouret'); s.o(3,1,2,'tabouret')
 s.haut2(1,1,4,'legion_arsenal','east'); s.o(9,1,1,'baril'); s.o(9,1,2,'baril'); s.o(9,2,1,'baril'); s.o(9,1,3,'caisse','west')
 s.haut2(9,2,4,'legion_banniere_chef','west'); s.o(7,1,5,'baril'); s.o(6,1,5,'caisse','north')
@@ -129,7 +129,7 @@ for x,z in ((1,13),(2,13),(3,13),(1,14),(3,14),(4,14),(1,15),(2,15),(4,15),(5,15
 s.p(2,1,14,'croissant_piquet'); s.p(2,2,14,'croissant_piquet'); s.p(5,1,14,'croissant_quai_escalier',facing='west',half='bottom',shape='straight')
 s.c(6,1,15,'fardeaux','west'); s.c(6,1,13,'voiles','south'); s.p(0,1,15,'crescent_log',axis='z'); s.p(0,1,14,'crescent_log',axis='z')
 s.haut2(9,1,13,'legion_arsenal','south') if 0 else None
-for x,z,h in ((-5,16,1),(-4,16,2),(-3,16,1),(-2,16,1),(8,17,2),(9,17,1),(10,17,1),(11,17,2),(12,17,1),(13,17,1),(13,16,2)): s.boite(x,1,z,x,h,z,'charred_fence')      # clôture éventrée
+for x,z,h in ((-5,16,2),(-4,16,1),(-3,16,1),(-2,16,2),(8,17,2),(9,17,1),(10,17,1),(11,17,2),(12,17,1),(13,17,1),(13,16,2)): s.boite(x,1,z,x,h,z,'charred_fence')      # clôture éventrée
 # habitants
 s.g = ETAGE; s.pnj(6,G+1,5,'vigie_des_cretes',0,'Veille'); s.pnj(5,T+1,7,'legionnaire_de_ligne',0,'garde')
 s.g = JARDIN; s.pnj(3,1,-3,'legionnaire_de_ligne',180,'garde'); s.pnj(8,1,15,'legionnaire_de_ligne',90,'marche',.3); s.pnj(10,1,14,'legionnaire_de_ligne',90,'marche',.7)

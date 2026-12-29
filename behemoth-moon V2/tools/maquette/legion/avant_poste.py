@@ -43,7 +43,7 @@ for z,f in ((3,'south'),(7,'north')):
     for x in (3,5):
         for y in (1,2): s.o(x,y,z,'barreaux',f,raccord=0)
 s.p(5,1,9,'jade_fern'); s.p(5,0,9,'selenian_soil'); s.o(3,1,9,'paillasse','west'); s.o(4,1,9,'gamelle'); s.o(5,2,9,'anneaux','north') if 0 else None
-s.o(3,1,1,'paillasse','west'); s.o(5,2,1,'anneaux','west'); s.p(5,1,5,'legion_registre',facing='west',lit=True); s.o(3,4,5,'lanterne_haute'); s.o(4,5,2,'lanterne_haute') if 0 else None
+s.o(3,1,1,'paillasse','west'); s.o(5,2,1,'anneaux','west'); s.p(5,1,5,'legion_registre',facing='west',lit=True); s.o(3,5,5,'lanterne_haute'); s.o(4,5,2,'lanterne_haute') if 0 else None
 for z in (1,9): s.o(4,5,z,'lanterne_haute')
 def volee(l, f, plein=True, m=BO):
     for k,(x,y,z) in enumerate(l):
@@ -51,7 +51,7 @@ def volee(l, f, plein=True, m=BO):
         if plein and k: s.marche(x,y-1,z,m,OPP[f],True)
 volee([(-5,1+i,9-i) for i in range(6)],'north')
 s.haut2(-3,1,9,'legion_arsenal','west'); s.haut2(-3,1,8,'legion_arsenal','west'); s.p(-5,1,1,'legion_carte',facing='east',lit=False); s.o(-4,1,1,'tabouret'); s.o(-3,1,7,'baril'); s.o(-3,1,6,'caisse','west'); s.o(-3,2,6,'gamelle')
-s.o(-3,5,4,'lanterne_haute'); s.o(-4,5,8,'lanterne_haute'); s.o(-4,5,1,'lanterne_haute'); s.o(0,4,3,'lanterne_haute'); s.o(0,4,7,'lanterne_haute'); s.o(-5,1,5,'baril'); s.p(-5,1,4,'charred_chest',facing='east')
+s.o(-3,5,4,'lanterne_haute'); s.o(-4,5,8,'lanterne_haute'); s.o(-4,5,1,'lanterne_haute'); s.o(0,4,3,'lanterne_haute'); s.o(0,4,7,'lanterne_haute'); s.o(-5,1,5,'baril'); s.coffre(-5,1,4,'east','avant_poste')
 # ---------------------------------------------------------------- étage : il s'élargit d'un bloc
 s.g = ETAGE
 s.anneau(-7,-1,7,11,E1,E1,'legion_frise'); s.anneau(-7,-1,7,11,E1+1,TO-1,S)
@@ -85,8 +85,7 @@ for i in range(6):
         if i: s.boite(x,1,z,x,i,z,R4) if i < 3 else s.marche(x,i,z,BO,'south',True)
 s.boite(-10,E1,2,-8,E1,5,BO)
 for x,z in ((-10,2),(-10,5),(-8,2),(-8,5)): s.log(x,1,z,x,E1-1,z)
-for z in range(2,6): s.o(-10,E1+1,z,'bastingage','west',raccord=0)
-for x in (-9,-8): s.o(x,E1+1,2,'bastingage','north',raccord=0)
+s.rampe([(-10,E1+1,z) for z in (3,4,5)],'west'); s.rampe([(x,E1+1,2) for x in (-9,-8)],'north'); s.poteau(-10,E1+1,2)
 s.vide(-7,E1+1,3,-7,E1+3,4); s.BAIES += [(-7,y,z) for y in range(E1+1,E1+4) for z in (3,4)]
 for z in (2,3): s.o(-9,1,z,'caisse','west')
 s.o(-9,2,2,'caisse','south'); s.o(-9,1,4,'baril'); s.o(-8,1,2,'baril'); s.p(-8,1,3,'charred_log',axis='x'); s.p(-8,1,4,'charred_log',axis='x'); s.p(-8,2,3,'charred_log',axis='x')
@@ -96,7 +95,7 @@ for i in range(4): s.o(-6+i*2,E1+1,10,'paillasse','north')
 for x in (-5,-1): s.o(x,E1+1,10,'caisse','north')
 s.o(2,E1+1,10,'paillasse','north'); s.o(3,E1+1,10,'caisse','north')
 s.o(3,E1+1,4,'tabouret'); s.o(5,E1+1,4,'tabouret'); s.p(4,E1+1,4,'legion_carte',facing='south',lit=False); s.o(4,E1+1,5,'tabouret')
-s.p(6,E1+1,10,'charred_chest',facing='west'); s.o(6,E1+1,9,'baril'); s.haut2(6,E1+1,6,'legion_arsenal','west'); s.haut2(6,E1+1,5,'legion_arsenal','west')
+s.coffre(6,E1+1,10,'west','avant_poste'); s.o(6,E1+1,9,'baril'); s.haut2(6,E1+1,6,'legion_arsenal','west'); s.haut2(6,E1+1,5,'legion_arsenal','west')
 s.o(6,E1+1,1,'baril'); s.o(5,E1+1,1,'baril'); s.o(6,E1+1,2,'caisse','west')
 s.haut2(0,E1+2,10,'legion_banniere_korvath','north')
 for x,z in ((-4,7),(0,8),(4,7),(-3,2),(4,3),(-6,1)): s.o(x,TO-1,z,'lanterne_haute')
@@ -122,8 +121,8 @@ s.boite(6,TO+1,0,6,GU-1,0,'charred_log',axis='y'); s.o(5,TO+4,1,'lanterne_haute'
 s.anneau(3,-3,9,3,GU,GU,'legion_frise'); s.boite(4,GU,-2,8,GU,2,BO)
 for x in (4,6,8): s.o(x,GU-1,3,'console'); s.o(x,GU-1,-3,'console','north')
 for z in (-2,0,2): s.o(3,GU-1,z,'console','west'); s.o(9,GU-1,z,'console','east')
-volee([(7,12,1)],'east',False); volee([(7,13,0),(7,14,-1)],'north'); volee([(6,15,-1),(5,16,-1)],'west')
-s.p(6,GU,0,BO); s.vide(7,GU,-1,7,GU,0)
+volee([(7,12,1)],'east',False); volee([(7,13,0),(7,14,-1)],'north'); volee([(6,15,-1),(5,16,-1)],'west'); volee([(5,17,0)],'south',False)
+s.p(6,GU,0,BO); s.vide(7,GU,-1,7,GU,0); s.p(5,GU,1,BO)
 for y,z,x,f in ((15,2,8,'south') and (15,0,8,'east'),(14,0,4,'west')): s.archere(x,y,z,f)
 for x in range(3,10):
     for z in range(-3,4):
@@ -133,8 +132,8 @@ for x in range(3,10):
             elif (x+z)%2: s.o(x,GU+1,z,'merlon',f)
             else: s.o(x,GU+1,z,'bastingage',f,raccord=0)
 s.log(3,GU+5,-3,9,GU+5,-3,'x'); s.log(3,GU+5,3,9,GU+5,3,'x'); s.log(3,GU+5,-2,3,GU+5,2,'z'); s.log(9,GU+5,-2,9,GU+5,2,'z'); s.log(4,GU+5,0,8,GU+5,0,'x')
-s.o(6,GU+4,0,'lanterne_haute'); s.haut2(6,GU+1,2,'legion_longue_vue','south'); s.p(8,GU+1,2,'legion_plaque'); s.p(8,GU+2,2,'legion_fanal',facing='south',lit=True); s.o(4,GU+1,2,'baril')
-s.o(6,GU+1,0,'bastingage','east',raccord=0)
+s.o(7,GU+4,0,'lanterne_haute'); s.haut2(6,GU+1,2,'legion_longue_vue','south'); s.p(8,GU+1,2,'legion_plaque'); s.p(8,GU+2,2,'legion_fanal',facing='south',lit=True); s.o(4,GU+1,2,'baril')
+s.poteau(6,GU+1,0)
 C = toits.poser(s,[prisme(2,-4,10,4,GU+5,[1,2,2],forme='croupe',mat=TU,rive=None,faite=False)]); s.g = TOIT
 for (x,z),(h,f,fa,*_) in C.items():
     i = min(x-2,10-x,z+4,4-z); e = s.b[x,h,z][0]
@@ -153,15 +152,9 @@ for x,z in [(x,24) for x in range(-14,14)]+[(-14,z) for z in range(1,24)]+[(13,z
     h = 4 if (x*3+z*2)%7 == 0 else 2 if (x*5+z*3)%11 == 0 else 3; s.log(x,1,z,x,h,z)
     if h < 4 and (x+z)%2 == 0: s.p(x,h+1,z,'charred_fence')     # pointes
     if h == 4 and (x*3+z*2)%14: s.p(x,5,z,'charred_fence')
-s.log(-2,1,24,-2,6,24); s.log(2,1,24,2,6,24); s.log(-3,5,24,3,5,24,'x'); s.o(0,6,24,'tusker')
+s.log(-2,1,24,-2,6,24); s.log(2,1,24,2,6,24); s.log(-3,5,24,3,5,24,'x'); s.o(0,5,25,'tusker')
 for x in (-1,1): s.o(x,4,24,'lanterne_haute')
-def tente(x0,z0,n):
-    """tente à deux pans, faîte nord-sud, ouverte au sud : 6 de large, n de long"""
-    for z in range(z0,z0+n):
-        for k in range(3): s.o(x0+k,1+k,z,'pente','west'); s.o(x0+5-k,1+k,z,'pente','east')
-    for k,h in ((1,1),(2,2),(3,2),(4,1)):
-        for y in range(1,h+1): s.o(x0+k,y,z0,'laize')
-    s.p(x0+2,1,z0+n-1,'charred_fence') if 0 else None
+tente = s.tente
 tente(6,14,5); tente(-13,14,5)
 for x0 in (6,-13):
     for z in (15,16): s.o(x0+(1 if x0 > 0 else 4),1,z,'paillasse','south')
@@ -192,7 +185,7 @@ def rue(sol):
 DEDANS = [(-6,0,1,-2,5,9),(2,0,1,6,5,9),(-7,E1,-1,7,TO-1,11),(4,TO+1,-2,8,GU-1,1),(0,TO,-1,4,TO,1),(1,TO+1,-1,3,TO+5,1)]; OUVERT = [(-1,0,0,1,5,10),(4,GU,-2,8,GU+12,2)]
 TERRASSES = [(-7,TO+1,-1,7,TO+3,11)]
 BAIES = s.BAIES+[(x,y,z) for x in (-1,0,1) for y in (1,2,3,4) for z in (0,10)]+[(x,y,z) for x in range(3,10) for z in range(-3,4) for y in range(GU+1,GU+5) if x in (3,9) or z in (-3,3)]
-PIECES = {'corps de garde': (-4,1,3), 'couloir des cachots': (4,1,5), 'salle': (-1,E1+1,7), 'plate-forme': (0,TO+1,7), 'guet': (5,GU+1,0)}
+PIECES = {'corps de garde': (-4,1,3), 'couloir des cachots': (4,1,5), 'salle': (-1,E1+1,7), 'plate-forme': (0,TO+1,7), 'guet': (5,GU+1,1)}
 BUTS = {'passage nord': (0,1,0), 'passage sud': (0,1,10), 'palier': (-9,E1+1,4), 'baliste ouest': (-5,TO+1,9), 'baliste est': (1,TO+1,9), 'longue-vue': (6,GU+1,1), 'feu de cour': (-4,1,16), 'tente est': (9,1,17), 'tente ouest': (-10,1,17), 'attache': (10,1,6)}
 PAR_DEHORS = {'palier': (-9,E1+1,4)}
 bruit = lambda x,z: .8*math.sin(x*.21+1)*math.cos(z*.17)

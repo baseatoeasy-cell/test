@@ -1,5 +1,21 @@
 {
  "noms": {
+  "legion_paroi": [
+   "???",
+   "???"
+  ],
+  "legion_rail": [
+   "Voie de mine",
+   "Mine Track"
+  ],
+  "legion_wagonnet": [
+   "Wagonnet de la Légion",
+   "Legion Mine Cart"
+  ],
+  "legion_poudre": [
+   "Baril de poudre",
+   "Powder Keg"
+  ],
   "legion_cible": [
    "Cible d’entraînement",
    "Training Target"
@@ -18,6 +34,30 @@
   ]
  },
  "jei": {
+  "legion_rail": [
+   [
+    "Les rails de la Légion. Les wagonnets du jeu roulent dessus."
+   ],
+   [
+    "The Legion's rails. The game's minecarts run on them."
+   ]
+  ],
+  "legion_wagonnet": [
+   [
+    "Un wagonnet à l’arrêt. Il se remplit comme un coffre ; clic droit accroupi : vide, chargé de sanguinite, chargé de roche ou renversé."
+   ],
+   [
+    "A parked cart. It holds items like a chest; sneak and right-click: empty, full of sanguinite, full of rock or overturned."
+   ]
+  ],
+  "legion_poudre": [
+   [
+    "Un baril plein de poudre. Le feu ou un signal de redstone le fait exploser, comme la TNT du jeu."
+   ],
+   [
+    "A keg full of powder. Fire or a redstone signal sets it off, like the game's TNT."
+   ]
+  ],
   "legion_cible": [
    [
     "La cible des recrues de la Légion. Une flèche qui la touche donne un signal de redstone, plus fort au centre, comme le bloc cible du jeu."
@@ -46,10 +86,12 @@
   ],
   "legion_pente": [
    [
-    "La toile rayée des tentes de la Légion : le haut au dos, la pente devant."
+    "La toile rayée des tentes de la Légion : le haut au dos, la pente devant.",
+    "Clic droit avec une laize écarlate : ferme le triangle du fond."
    ],
    [
-    "The striped canvas of the Legion's tents: high at the back, sloping to the front."
+    "The striped canvas of the Legion's tents: high at the back, sloping to the front.",
+    "Right-click with a scarlet drape: closes the triangle at the back."
    ]
   ]
  }

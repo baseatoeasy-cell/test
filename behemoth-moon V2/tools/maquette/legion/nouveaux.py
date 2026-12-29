@@ -29,8 +29,10 @@ ecrit(O+'/blockstates/legion_longue_vue.json', {'variants':{f'facing={f},part={p
 el = []
 for i in range(8):
     for x,t in ((0,'rouge'),(8,'blanc')): el.append(b(x,max(0,10.8-2*i),2*i,x+8,16-2*i,2*i+2,t))
-el += [b(0,12.6,0,16,13.8,1.4,'bois')]
-modele('pente', el); ecrit(O+'/blockstates/legion_pente.json', {'variants':{f'facing={f}':ref('pente',r) for f,r in R.items()}})
+modele('pente', el)
+# avec pignon : la toile descend jusqu'en bas dans le plan de la laize (au milieu du bloc), pour fermer le fond d'une tente sans jour
+modele('pente_pignon', el+[b(7,0,2*i,9,max(0,10.8-2*i),2*i+2,'rouge') for i in range(6) if 10.8-2*i > 0])
+ecrit(O+'/blockstates/legion_pente.json', {'variants':{f'facing={f},pignon={g}':ref('pente'+('_pignon' if g == 'true' else ''),r) for f,r in R.items() for g in ('false','true')}})
 # ---------------------------------------------------------------- cible d'entraînement : bottes de paille cerclées, sur pieds
 def disque(r, z, Z, tt, cx=8, cy=9): k = r*.7; q = r*.4; return [b(cx-r,cy-q,z,cx+r,cy+q,Z,tt), b(cx-k,cy-k,z,cx+k,cy+k,Z,tt), b(cx-q,cy-r,z,cx+q,cy+r,Z,tt)]
 modele('cible', [b(1.5,0,3,3.5,9,5,'bois'), b(12.5,0,3,14.5,9,5,'bois'), b(1.5,0,3,3.5,1.6,12,'bois'), b(12.5,0,3,14.5,1.6,12,'bois'), b(1,8,3.2,15,10,4.8,'bois')]
@@ -51,6 +53,52 @@ entaille = [b(5.2,3.4,10.4,11,4.1,10.95,'noir'), b(5.6,-2,10.4,9.4,-1.4,10.95,'n
 modele2('mannequin', bas('lin')); modele2('mannequin_1', buste('lin','cuir',False))
 modele2('mannequin_val', bas('v_jade')); modele2('mannequin_val_1', buste('v_jade','v_or',True)+entaille)
 ecrit(O+'/blockstates/legion_mannequin.json', {'variants':{f'facing={f},part={p},tenue={h}':ref('mannequin'+('_val' if h == 'val' else '')+('_1' if p else ''),r) for f,r in R.items() for p in (0,1) for h in ('paille','val')}})
+# ---------------------------------------------------------------- mine : voie, wagonnet, baril de poudre
+def voie(y0=0): return [b(1,y0,z,15,y0+1.2,z+2.6,'bois') for z in (.7,4.7,8.7,12.7)]+[b(3,y0+1.2,0,4.4,y0+2.4,16,'fer'), b(11.6,y0+1.2,0,13,y0+2.4,16,'fer')]
+modele('rail', voie())
+# en pente : monte vers le nord, une marche de 4 pixels par traverse, rails en biais
+modele('rail_pente', [e for i in range(4) for e in [b(1,12-4*i,1+4*i-1,15,13.2-4*i+2,3.4+4*i-1,'bois')]]+[b(3,7.4,-3.3,4.4,8.8,19.3,'fer',([8,8,8],'x',45)), b(11.6,7.4,-3.3,13,8.8,19.3,'fer',([8,8,8],'x',45))])
+modele('rail_courbe', [b(1,0,9.4,6,1.2,12,'bois'), b(9.4,0,1,12,1.2,6,'bois'), b(4,0,4,12,1.1,12,'bois')]+[b(x,1.2,z,X,2.4,Z,'fer') for x,z,X,Z in ((0,11.6,3,13),(3,11,6,12.4),(6,10,8.4,11.4),(8.4,8.4,10,10.4),(10,6,11.4,8.6),(11,3,12.4,6),(11.6,0,13,3),(0,3,2,4.4),(2,2,3.4,4),(3,0,4.4,2.4))])
+F = lambda m, y: ref(m, y)
+ecrit(O+'/blockstates/legion_rail.json', {'variants':{'shape=north_south':F('rail',0),'shape=east_west':F('rail',90),'shape=ascending_north':F('rail_pente',0),'shape=ascending_east':F('rail_pente',90),'shape=ascending_south':F('rail_pente',180),'shape=ascending_west':F('rail_pente',270),
+  'shape=north_west':F('rail_courbe',0),'shape=north_east':F('rail_courbe',90),'shape=south_east':F('rail_courbe',180),'shape=south_west':F('rail_courbe',270)}})
+roues = [b(x,1.4,z,X,5.4,z+4,'noir') for x,X in ((2.4,4),(12,13.6)) for z in (1.6,10.4)]+[b(2.2,2.8,z+1.2,13.8,4.2,z+2.6,'fer') for z in (1.8,10.6)]
+caisson = [b(2.4,4.4,.4,13.6,6,15.6,'fer'), b(1.4,6,0,2.8,14,16,'bois'), b(13.2,6,0,14.6,14,16,'bois'), b(2.8,6,0,13.2,14,1.4,'bois'), b(2.8,6,14.6,13.2,14,16,'bois')]+[b(1,y,-.3,15,y+1.2,.2,'bronze') for y in (7,12)]+[b(1,y,15.8,15,y+1.2,16.3,'bronze') for y in (7,12)]+[b(1,13.6,-.2,2.9,14.8,16.2,'fer'), b(13.1,13.6,-.2,15,14.8,16.2,'fer')]
+modele('wagonnet', roues+caisson)
+def modele3(n, els, tex):
+    T = sorted({f['texture'][1:] for e in els for f in e['faces'].values()})
+    ecrit(f'{O}/models/block/legion_neuf/{n}.json', {'parent':'minecraft:block/block','render_type':'minecraft:solid','textures':{'particle':'behemothmoon:block/legion/bois',**{t:tex.get(t,'behemothmoon:block/legion/'+t) for t in T}},'elements':els})
+tas = [b(2.8,8,1.4,13.2,14.4,14.6,'m'), b(4,14.4,3,12,16.6,13,'m'), b(5.6,16.6,5,10,18.4,10,'m'), b(3.2,14.4,10,6,15.6,13.6,'m')]
+modele3('wagonnet_sanguinite', roues+caisson+tas, {'m':'behemothmoon:block/raw_sanguinite_block'}); modele3('wagonnet_roche', roues+caisson+tas, {'m':'behemothmoon:block/scorched_rock'})
+def coucher(els):                                                # renversé sur le flanc : (x,y) -> (16-y, x)
+    r = []
+    for e in els:
+        (x,y,z),(X,Y,Z) = e['from'],e['to']; t = next(iter(e['faces'].values()))['texture'][1:]; r.append(b(16-Y,x-1,z,16-y,X-1,Z,t))
+    return r
+modele('wagonnet_couche', coucher(roues+caisson))
+ecrit(O+'/blockstates/legion_wagonnet.json', {'variants':{f'charge={c},facing={f}':ref('wagonnet'+('' if c == 'vide' else '_'+c),r) for f,r in R.items() for c in ('vide','sanguinite','roche','couche')}})
+modele('poudre', [b(2,0,3.4,14,14,12.6,'brai'), b(3.4,0,2,12.6,14,14,'brai')]+[b(1.6,y,3,14.4,y+1.4,13,'fer') for y in (1.4,11)]+[b(3,y,1.6,13,y+1.4,14.4,'fer') for y in (1.4,11)]+[b(5,4.4,1.5,11,9.6,14.5,'rouge'), b(7.2,5.2,1.3,8.8,8.8,14.7,'blanc'), b(1.5,4.4,5,14.5,9.6,11,'rouge'), b(1.3,5.2,7.2,14.7,8.8,8.8,'blanc'), b(4,14,4,12,14.6,12,'bois'), b(7.4,14.6,7.4,8.6,17.6,8.6,'lin'), b(7.2,17.6,7.2,8.8,18.6,8.8,'rouge')])
+ecrit(O+'/blockstates/legion_poudre.json', {'variants':{'':ref('poudre')}})
+# ---------------------------------------------------------------- la paroi que rien n'entame : lisse, sombre, des veines qui battent
+from PIL import Image
+import math, random
+TX = O+'/textures/block/legion_neuf'; os.makedirs(TX, exist_ok=True)
+def paroi():
+    n = 24; im = Image.new('RGB',(16,16*n)); r = random.Random(8); base = [[r.randint(-3,3) for _ in range(16)] for _ in range(16)]
+    V = {}                                                       # veines continues d'un bloc à l'autre
+    for x in range(16):
+        y = 7.5+2.6*math.sin(x/16*2*math.pi); V[x,int(y)%16] = 1
+        y = 3+1.7*math.sin(x/16*2*math.pi+2); V[int(y)%16,x] = 1
+        if 4 < x < 12: V[x,int(12+math.sin(x))%16] = .6
+    for k in range(n):
+        p = k/n; coup = math.exp(-((p-.12)/.05)**2)+.7*math.exp(-((p-.32)/.06)**2)      # deux coups, puis un long silence
+        for (x,y) in [(x,y) for x in range(16) for y in range(16)]:
+            d = base[y][x]; c = [20+d,14+d,26+d]; pres = max([V.get(((x+a)%16,(y+b)%16),0)*(1 if (a,b) == (0,0) else .32) for a in (-1,0,1) for b in (-1,0,1)])
+            f = pres*(.16+.84*coup); c = [min(255,int(c[0]+f*215)),min(255,int(c[1]+f*70)),min(255,int(c[2]+f*60))]; im.putpixel((x,y+16*k),tuple(c))
+    im.save(TX+'/paroi.png'); json.dump({'animation':{'frametime':3,'interpolate':True}}, open(TX+'/paroi.png.mcmeta','w'))
+paroi()
+P0 = 'behemothmoon:block/legion_neuf/paroi'
+ecrit(O+'/models/block/legion_neuf/paroi.json', {'parent':'minecraft:block/cube_all','textures':{'all':P0}}); ecrit(O+'/blockstates/legion_paroi.json', {'variants':{'':ref('paroi')}})
 # ---------------------------------------------------------------- recettes
 def recette(n, motif, cle, nb=1): ecrit(f'{N}/data/behemothmoon/recipes/legion/{n}.json', {'type':'minecraft:crafting_shaped','category':'building','pattern':motif,'key':{k:{'item':v} for k,v in cle.items()},'result':{'item':'behemothmoon:legion_'+n,'count':nb}})
 # lentille en cristal écarlate dans une longue-vue, tube de fer, pieds en bois calciné
@@ -61,10 +109,19 @@ recette('pente', ['LW','LS'], dict(L='behemothmoon:legion_laize', W='minecraft:w
 recette('cible', ['RWR','RHR','S S'], dict(R='minecraft:red_wool', W='minecraft:white_wool', H='minecraft:hay_block', S='minecraft:stick'))
 # de la paille, un bâton en croix, une barrière calcinée pour pied
 recette('mannequin', ['SHS',' H ',' B '], dict(S='minecraft:stick', H='minecraft:hay_block', B='behemothmoon:charred_fence'))
-NOMS = dict(legion_cible=('Cible d’entraînement','Training Target'), legion_mannequin=('Mannequin d’entraînement','Training Dummy'), legion_longue_vue=('Longue-vue de guet','Watch Spyglass'), legion_pente=('Pan de tente de campagne','Campaign Tent Canvas'))
-TEXTES = dict(legion_cible=(['La cible des recrues de la Légion. Une flèche qui la touche donne un signal de redstone, plus fort au centre, comme le bloc cible du jeu.'],["The Legion recruits' target. An arrow that hits it gives a redstone signal, stronger at the centre, like the game's target block."]),
+# des lingots de fer pour les rails, des planches calcinées pour les traverses
+recette('rail', ['I I','IPI','I I'], dict(I='minecraft:iron_ingot', P='behemothmoon:charred_planks'), 16)
+# une caisse de planches cerclée de fer, deux pépites pour les essieux
+recette('wagonnet', ['P P','PIP','N N'], dict(P='behemothmoon:charred_planks', I='minecraft:iron_ingot', N='minecraft:iron_nugget'))
+# un baril de cohorte rempli de poudre, une ficelle pour la mèche
+recette('poudre', [' F ','GBG','GGG'], dict(F='minecraft:string', G='minecraft:gunpowder', B='behemothmoon:legion_baril'))
+NOMS = dict(legion_paroi=('???','???'), legion_rail=('Voie de mine','Mine Track'), legion_wagonnet=('Wagonnet de la Légion','Legion Mine Cart'), legion_poudre=('Baril de poudre','Powder Keg'), legion_cible=('Cible d’entraînement','Training Target'), legion_mannequin=('Mannequin d’entraînement','Training Dummy'), legion_longue_vue=('Longue-vue de guet','Watch Spyglass'), legion_pente=('Pan de tente de campagne','Campaign Tent Canvas'))
+TEXTES = dict(legion_rail=(['Les rails de la Légion. Les wagonnets du jeu roulent dessus.'],["The Legion's rails. The game's minecarts run on them."]),
+  legion_wagonnet=(['Un wagonnet à l’arrêt. Il se remplit comme un coffre ; clic droit accroupi : vide, chargé de sanguinite, chargé de roche ou renversé.'],['A parked cart. It holds items like a chest; sneak and right-click: empty, full of sanguinite, full of rock or overturned.']),
+  legion_poudre=(['Un baril plein de poudre. Le feu ou un signal de redstone le fait exploser, comme la TNT du jeu.'],["A keg full of powder. Fire or a redstone signal sets it off, like the game's TNT."]),
+  legion_cible=(['La cible des recrues de la Légion. Une flèche qui la touche donne un signal de redstone, plus fort au centre, comme le bloc cible du jeu.'],["The Legion recruits' target. An arrow that hits it gives a redstone signal, stronger at the centre, like the game's target block."]),
   legion_mannequin=(['Un mannequin de paille, haut de deux blocs. Clic droit : l’habiller en soldat du Val, ou lui retirer sa tenue.'],['A straw dummy, two blocks tall. Right-click to dress it as a Val soldier, or to undress it.']),
   legion_longue_vue=(['La grande longue-vue des Vigies, haute de deux blocs. Clic droit : regarder dedans.','Une Vigie postée à 3 blocs ou moins voit à 40 blocs au lieu de 18.'],["The Vigies' great spyglass, two blocks tall. Right-click to look through it.",'A Vigie posted within 3 blocks of it sees 40 blocks away instead of 18.']),
-  legion_pente=(['La toile rayée des tentes de la Légion : le haut au dos, la pente devant.'],["The striped canvas of the Legion's tents: high at the back, sloping to the front."]))
+  legion_pente=(['La toile rayée des tentes de la Légion : le haut au dos, la pente devant.','Clic droit avec une laize écarlate : ferme le triangle du fond.'],["The striped canvas of the Legion's tents: high at the back, sloping to the front.",'Right-click with a scarlet drape: closes the triangle at the back.']))
 ecrit(N+'/textes.json', dict(noms=NOMS, jei=TEXTES))
 if __name__ == '__main__': print('blocs :', ', '.join(NOMS))
