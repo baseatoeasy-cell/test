@@ -51,7 +51,7 @@ def volee(l, f, plein=True, m=BO):
         if plein and k: s.marche(x,y-1,z,m,OPP[f],True)
 volee([(-5,1+i,9-i) for i in range(6)],'north')
 s.haut2(-3,1,9,'legion_arsenal','west'); s.haut2(-3,1,8,'legion_arsenal','west'); s.p(-5,1,1,'legion_carte',facing='east',lit=False); s.o(-4,1,1,'tabouret'); s.o(-3,1,7,'baril'); s.o(-3,1,6,'caisse','west'); s.o(-3,2,6,'gamelle')
-s.o(-3,5,4,'lanterne_haute'); s.o(-4,5,8,'lanterne_haute'); s.o(-4,5,1,'lanterne_haute'); s.o(0,4,3,'lanterne_haute'); s.o(0,4,7,'lanterne_haute'); s.o(-5,1,5,'baril'); s.o(-5,1,4,'baril')
+s.o(-3,5,4,'lanterne_haute'); s.o(-4,5,8,'lanterne_haute'); s.o(-4,5,1,'lanterne_haute'); s.o(0,4,3,'lanterne_haute'); s.o(0,4,7,'lanterne_haute'); s.o(-5,1,5,'baril'); s.p(-5,1,4,'charred_chest',facing='east')
 # ---------------------------------------------------------------- étage : il s'élargit d'un bloc
 s.g = ETAGE
 s.anneau(-7,-1,7,11,E1,E1,'legion_frise'); s.anneau(-7,-1,7,11,E1+1,TO-1,S)
@@ -96,7 +96,7 @@ for i in range(4): s.o(-6+i*2,E1+1,10,'paillasse','north')
 for x in (-5,-1): s.o(x,E1+1,10,'caisse','north')
 s.o(2,E1+1,10,'paillasse','north'); s.o(3,E1+1,10,'caisse','north')
 s.o(3,E1+1,4,'tabouret'); s.o(5,E1+1,4,'tabouret'); s.p(4,E1+1,4,'legion_carte',facing='south',lit=False); s.o(4,E1+1,5,'tabouret')
-s.p(6,E1+1,9,'charred_chest',facing='west'); s.p(6,E1+1,10,'charred_chest',facing='west'); s.haut2(6,E1+1,6,'legion_arsenal','west'); s.haut2(6,E1+1,5,'legion_arsenal','west')
+s.p(6,E1+1,10,'charred_chest',facing='west'); s.o(6,E1+1,9,'baril'); s.haut2(6,E1+1,6,'legion_arsenal','west'); s.haut2(6,E1+1,5,'legion_arsenal','west')
 s.o(6,E1+1,1,'baril'); s.o(5,E1+1,1,'baril'); s.o(6,E1+1,2,'caisse','west')
 s.haut2(0,E1+2,10,'legion_banniere_korvath','north')
 for x,z in ((-4,7),(0,8),(4,7),(-3,2),(4,3),(-6,1)): s.o(x,TO-1,z,'lanterne_haute')
@@ -175,7 +175,7 @@ s.o(-5,1,22,'caisse'); s.o(-6,1,22,'caisse','east'); s.o(-6,2,22,'caisse'); s.o(
 for z in range(4,9): s.p(11,1,z,'charred_fence')                 # attache du Cavalier
 s.p(11,2,4,'charred_fence'); s.p(11,2,8,'charred_fence'); s.o(12,1,5,'baril'); s.o(12,1,6,'baril')
 # habitants
-s.g = ETAGE; s.pnj(6,GU+1,1,'vigie_des_cretes',0,'Veille'); s.pnj(-5,TO+1,9,'legionnaire_de_ligne',0,'garde')
+s.g = ETAGE; s.pnj(6,GU+1,1,'vigie_des_cretes',0,'Veille'); s.pnj(-5,TO+1,9,'legionnaire_de_ligne',0,'garde'); s.pnj(1,TO+1,9,'legionnaire_de_ligne',0,'garde')
 s.g = JARDIN; s.pnj(-3,1,13,'legionnaire_de_ligne',0,'garde'); s.pnj(2,1,13,'legionnaire_de_ligne',0,'garde'); s.pnj(-6,1,19,'briseur_ecarlate',140,'garde'); s.pnj(9,1,6,'cavalier_de_bronze',0,'Veille'); s.pnj(3,1,26,'legionnaire_de_ligne',0,'garde')
 BAT = s.fini(); PARCELLE = (-16,-6,15,27); DEPART = (0,1,27)
 def rue(sol):
