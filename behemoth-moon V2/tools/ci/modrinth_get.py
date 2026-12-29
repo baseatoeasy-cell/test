@@ -20,6 +20,13 @@ def fetch(url):
     return json.load(urllib.request.urlopen(urllib.request.Request(url, headers=headers)))
 
 
+if slug.startswith("sha1:"):  # the very file Alexandre has, asked for by its own print (nothing of it is kept here)
+    v = fetch(f"https://api.modrinth.com/v2/version_file/{slug[5:]}?algorithm=sha1")
+    file = [f for f in v["files"] if f["hashes"]["sha1"] == slug[5:]][0]
+    with urllib.request.urlopen(urllib.request.Request(file["url"], headers=headers)) as r, open(f"{dest}/{file['filename']}", "wb") as out:
+        out.write(r.read())
+    print(file["filename"])
+    sys.exit(0)
 try:
     fetch(f"https://api.modrinth.com/v2/project/{slug}")
 except Exception:
