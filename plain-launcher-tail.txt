@@ -1,0 +1,200 @@
+[13:32:05] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q251_baliste_2.png  sky=0.624 ms/frame over 14 frames  fps=17  land=scarlet_wastes  dome=color
+[13:32:06] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q251_baliste_3.png  sky=0.504 ms/frame over 17 frames  fps=17  land=scarlet_wastes  dome=color
+[13:32:06] [Server thread] [INFO] [SkyShots] q235 540 wound: husk -60.0 by player
+[13:32:06] [Server thread] [INFO] [SkyShots] q235 541 wound: husk -60.0 by player
+[13:32:06] [Server thread] [INFO] [SkyShots] q235 541 wound: husk -60.0 by player
+[13:32:06] [Server thread] [INFO] [SkyShots] q235 542 wound: husk -60.0 by player
+[13:32:06] [Server thread] [INFO] [SkyShots] q235 543 wound: husk -60.0 by player
+[13:32:06] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q251_baliste_4.png  sky=0.512 ms/frame over 17 frames  fps=24  land=scarlet_wastes  dome=color
+[13:32:07] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q251_baliste_5.png  sky=0.518 ms/frame over 18 frames  fps=27  land=scarlet_wastes  dome=color
+[13:32:08] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q251_baliste_6.png  sky=0.536 ms/frame over 18 frames  fps=27  land=scarlet_wastes  dome=color
+[13:32:08] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q251_baliste_7.png  sky=0.518 ms/frame over 17 frames  fps=27  land=scarlet_wastes  dome=color
+[13:32:09] [Server thread] [INFO] [SkyShots] q251 PASS the line lost [120, 120, 120, 120, 120, 0, 0] (six husks, then his wolf) in 2 shots; slowed: null
+[13:32:09] [Server thread] [INFO] [SkyShots] q235 600 wound: husk -60.0 by player
+[13:32:09] [Server thread] [INFO] [SkyShots] q235 601 wound: husk -60.0 by player
+[13:32:09] [Server thread] [INFO] [SkyShots] q235 601 wound: husk -60.0 by player
+[13:32:09] [Render thread] [INFO] Behemoth Moon: creature model legionnaire_de_ligne read (43 nodes, 21 meshes, 9 clips)
+[13:32:10] [Server thread] [INFO] [SkyShots] q235 612 wound: legionnaire_de_ligne -200.0 by player
+[13:32:13] [Server thread] [INFO] [SkyShots] q235 672 wound: legionnaire_de_ligne -200.0 by player
+[13:32:16] [Server thread] [INFO] [SkyShots] q235 732 wound: legionnaire_de_ligne -200.0 by player
+[13:32:19] [Server thread] [INFO] [SkyShots] q235 792 wound: legionnaire_de_ligne -200.0 by player
+[13:32:22] [Server thread] [INFO] [SkyShots] q235 852 wound: legionnaire_de_ligne -200.0 by player
+[13:32:24] [Server thread] [INFO] [SkyShots] q251 PASS the bolt on behemothmoon:legionnaire_de_ligne: first 200.0, last 200.0 (hoped for 200.0 and 200.0)
+[13:32:24] [Server thread] [INFO] [SkyShots] q235 904 wound: legionnaire_de_ligne -60.0 by player
+[13:32:25] [Server thread] [INFO] [SkyShots] q235 914 wound: legionnaire_de_ligne -72.0 by player
+[13:32:25] [Server thread] [INFO] [SkyShots] q235 924 wound: legionnaire_de_ligne -84.0 by player
+[13:32:26] [Server thread] [INFO] [SkyShots] q235 934 wound: legionnaire_de_ligne -96.0 by player
+[13:32:26] [Server thread] [INFO] [SkyShots] q235 944 wound: legionnaire_de_ligne -108.0 by player
+[13:32:27] [Server thread] [INFO] [SkyShots] q235 954 wound: legionnaire_de_ligne -120.0 by player
+[13:32:27] [Server thread] [INFO] [SkyShots] q235 964 wound: legionnaire_de_ligne -132.0 by player
+[13:32:28] [Server thread] [INFO] [SkyShots] q235 974 wound: legionnaire_de_ligne -144.0 by player
+[13:32:28] [Server thread] [INFO] [SkyShots] q235 984 wound: legionnaire_de_ligne -156.0 by player
+[13:32:29] [Server thread] [INFO] [SkyShots] q235 994 wound: legionnaire_de_ligne -168.0 by player
+[13:32:29] [Server thread] [INFO] [SkyShots] q235 1004 wound: legionnaire_de_ligne -180.0 by player
+[13:32:30] [Server thread] [INFO] [SkyShots] q235 1014 wound: legionnaire_de_ligne -180.0 by player
+[13:32:30] [Server thread] [INFO] [SkyShots] q235 1024 wound: legionnaire_de_ligne -180.0 by player
+[13:32:31] [Server thread] [INFO] [SkyShots] q235 1034 wound: legionnaire_de_ligne -180.0 by player
+[13:32:31] [Server thread] [INFO] [SkyShots] q235 1044 wound: legionnaire_de_ligne -180.0 by player
+[13:32:32] [Server thread] [INFO] [SkyShots] q235 1054 wound: legionnaire_de_ligne -180.0 by player
+[13:32:32] [Server thread] [INFO] [SkyShots] q235 1064 wound: legionnaire_de_ligne -180.0 by player
+[13:32:33] [Server thread] [INFO] [SkyShots] q235 1074 wound: legionnaire_de_ligne -180.0 by player
+[13:32:33] [Server thread] [INFO] [SkyShots] q235 1084 wound: legionnaire_de_ligne -180.0 by player
+[13:32:34] [Server thread] [INFO] [SkyShots] q235 1094 wound: legionnaire_de_ligne -180.0 by player
+[13:32:34] [Server thread] [INFO] [SkyShots] q235 1104 wound: legionnaire_de_ligne -180.0 by player
+[13:32:35] [Server thread] [INFO] [SkyShots] q235 1114 wound: legionnaire_de_ligne -180.0 by player
+[13:32:35] [Server thread] [INFO] [SkyShots] q235 1124 wound: legionnaire_de_ligne -180.0 by player
+[13:32:36] [Server thread] [INFO] [SkyShots] q235 1134 wound: legionnaire_de_ligne -180.0 by player
+[13:32:36] [Server thread] [INFO] [SkyShots] q235 1144 wound: legionnaire_de_ligne -180.0 by player
+[13:32:37] [Server thread] [INFO] [SkyShots] q235 1154 wound: legionnaire_de_ligne -180.0 by player
+[13:32:37] [Server thread] [INFO] [SkyShots] q235 1164 wound: legionnaire_de_ligne -180.0 by player
+[13:32:38] [Server thread] [INFO] [SkyShots] q235 1174 wound: legionnaire_de_ligne -180.0 by player
+[13:32:38] [Server thread] [INFO] [SkyShots] q251 PASS the sun on behemothmoon:legionnaire_de_ligne: first 60.0, last 180.0 (hoped for 60.0 and 180.0)
+[13:32:38] [Server thread] [INFO] [SkyShots] q235 1184 wound: legionnaire_de_ligne -180.0 by player
+[13:32:39] [Server thread] [INFO] [SkyShots] q235 1195 wound: behemoth_ravager -100.0 by player
+[13:32:42] [Server thread] [INFO] [SkyShots] q235 1255 wound: behemoth_ravager -100.0 by player
+[13:32:45] [Server thread] [INFO] [SkyShots] q235 1315 wound: behemoth_ravager -100.0 by player
+[13:32:48] [Server thread] [INFO] [SkyShots] q235 1375 wound: behemoth_ravager -100.0 by player
+[13:32:51] [Server thread] [INFO] [SkyShots] q235 1435 wound: behemoth_ravager -100.0 by player
+[13:32:51] [Server thread] [INFO] [SkyShots] q251 PASS the bolt on behemothmoon:behemoth_ravager: first 100.0, last 100.0 (hoped for 100.0 and 100.0)
+[13:32:52] [Server thread] [INFO] [SkyShots] q235 1457 wound: behemoth_ravager -60.0 by player
+[13:32:52] [Server thread] [INFO] [SkyShots] q235 1467 wound: behemoth_ravager -72.0 by player
+[13:32:53] [Server thread] [INFO] [SkyShots] q235 1477 wound: behemoth_ravager -84.0 by player
+[13:32:53] [Server thread] [INFO] [SkyShots] q235 1487 wound: behemoth_ravager -96.0 by player
+[13:32:54] [Server thread] [INFO] [SkyShots] q235 1497 wound: behemoth_ravager -108.0 by player
+[13:32:54] [Server thread] [INFO] [SkyShots] q235 1507 wound: behemoth_ravager -120.0 by player
+[13:32:55] [Server thread] [INFO] [SkyShots] q235 1517 wound: behemoth_ravager -132.0 by player
+[13:32:55] [Server thread] [INFO] [SkyShots] q235 1527 wound: behemoth_ravager -144.0 by player
+[13:32:56] [Server thread] [INFO] [SkyShots] q235 1537 wound: behemoth_ravager -156.0 by player
+[13:32:56] [Server thread] [INFO] [SkyShots] q235 1547 wound: behemoth_ravager -168.0 by player
+[13:32:57] [Server thread] [INFO] [SkyShots] q235 1557 wound: behemoth_ravager -180.0 by player
+[13:32:57] [Server thread] [INFO] [SkyShots] q235 1567 wound: behemoth_ravager -180.0 by player
+[13:32:58] [Server thread] [INFO] [SkyShots] q235 1577 wound: behemoth_ravager -180.0 by player
+[13:32:58] [Server thread] [INFO] [SkyShots] q235 1587 wound: behemoth_ravager -180.0 by player
+[13:32:59] [Server thread] [INFO] [SkyShots] q235 1597 wound: behemoth_ravager -180.0 by player
+[13:32:59] [Server thread] [INFO] [SkyShots] q235 1607 wound: behemoth_ravager -180.0 by player
+[13:33:00] [Server thread] [INFO] [SkyShots] q235 1617 wound: behemoth_ravager -180.0 by player
+[13:33:00] [Server thread] [INFO] [SkyShots] q235 1627 wound: behemoth_ravager -180.0 by player
+[13:33:01] [Server thread] [INFO] [SkyShots] q235 1637 wound: behemoth_ravager -180.0 by player
+[13:33:01] [Server thread] [INFO] [SkyShots] q235 1647 wound: behemoth_ravager -180.0 by player
+[13:33:02] [Server thread] [INFO] [SkyShots] q235 1657 wound: behemoth_ravager -180.0 by player
+[13:33:02] [Server thread] [INFO] [SkyShots] q235 1667 wound: behemoth_ravager -180.0 by player
+[13:33:03] [Server thread] [INFO] [SkyShots] q235 1677 wound: behemoth_ravager -180.0 by player
+[13:33:03] [Server thread] [INFO] [SkyShots] q235 1687 wound: behemoth_ravager -180.0 by player
+[13:33:04] [Server thread] [INFO] [SkyShots] q235 1697 wound: behemoth_ravager -180.0 by player
+[13:33:04] [Server thread] [INFO] [SkyShots] q235 1707 wound: behemoth_ravager -180.0 by player
+[13:33:05] [Server thread] [INFO] [SkyShots] q251 PASS the sun on behemothmoon:behemoth_ravager: first 60.0, last 180.0 (hoped for 60.0 and 180.0)
+[13:33:05] [Render thread] [INFO] Behemoth Moon: creature model korvath read (106 nodes, 1 meshes, 25 clips)
+[13:33:05] [Server thread] [INFO] [SkyShots] q235 1724 wound: korvath -14.0 by player
+[13:33:08] [Server thread] [INFO] [trace] korvath begins plongeon at 14.1 from player phase 0
+[13:33:08] [Server thread] [INFO] [SkyShots] q235 1783 wound: korvath -14.0 by player
+[13:33:11] [Server thread] [INFO] [SkyShots] q235 1842 wound: korvath -14.0 by player
+[13:33:13] [Server thread] [INFO] [trace] korvath begins plongeon at 3.7 from player phase 0
+[13:33:14] [Server thread] [INFO] [SkyShots] q235 1902 wound: korvath -14.0 by player
+[13:33:17] [Server thread] [INFO] [SkyShots] q235 1962 wound: korvath -14.0 by player
+[13:33:18] [Server thread] [INFO] [trace] korvath begins plongeon at 2.9 from player phase 0
+[13:33:20] [Server thread] [INFO] [SkyShots] q235 2022 wound: korvath -14.0 by player
+[13:33:21] [Server thread] [INFO] [SkyShots] q251 PASS the bolt on behemothmoon:korvath: first 14.0, last 14.0 (hoped for 13.5 and 13.5)
+[13:33:21] [Server thread] [INFO] [SkyShots] q235 2041 wound: korvath -4.2 by player
+[13:33:22] [Server thread] [INFO] [SkyShots] q235 2051 wound: korvath -5.0 by player
+[13:33:22] [Server thread] [INFO] [SkyShots] q235 2061 wound: korvath -5.9 by player
+[13:33:23] [Server thread] [INFO] [SkyShots] q235 2071 wound: korvath -6.7 by player
+[13:33:23] [Server thread] [INFO] [SkyShots] q235 2081 wound: korvath -7.6 by player
+[13:33:24] [Server thread] [INFO] [SkyShots] q235 2091 wound: korvath -8.4 by player
+[13:33:24] [Server thread] [INFO] [trace] korvath begins plongeon at 14.1 from player phase 0
+[13:33:24] [Server thread] [INFO] [SkyShots] q235 2101 wound: korvath -9.2 by player
+[13:33:25] [Server thread] [INFO] [SkyShots] q235 2111 wound: korvath -10.1 by player
+[13:33:25] [Server thread] [INFO] [SkyShots] q235 2121 wound: korvath -10.9 by player
+[13:33:26] [Server thread] [INFO] [SkyShots] q235 2131 wound: korvath -11.8 by player
+[13:33:26] [Server thread] [INFO] [SkyShots] q235 2141 wound: korvath -12.6 by player
+[13:33:27] [Server thread] [INFO] [SkyShots] q235 2151 wound: korvath -12.6 by player
+[13:33:27] [Server thread] [INFO] [SkyShots] q235 2161 wound: korvath -12.6 by player
+[13:33:28] [Server thread] [INFO] [SkyShots] q235 2171 wound: korvath -12.6 by player
+[13:33:28] [Server thread] [INFO] [SkyShots] q235 2181 wound: korvath -12.6 by player
+[13:33:29] [Server thread] [INFO] [SkyShots] q235 2191 wound: korvath -12.6 by player
+[13:33:29] [Server thread] [INFO] [trace] korvath begins plongeon at 2.9 from player phase 0
+[13:33:29] [Server thread] [INFO] [SkyShots] q235 2201 wound: korvath -12.6 by player
+[13:33:30] [Server thread] [INFO] [SkyShots] q235 2211 wound: korvath -12.6 by player
+[13:33:30] [Server thread] [INFO] [SkyShots] q235 2221 wound: korvath -12.6 by player
+[13:33:31] [Server thread] [INFO] [SkyShots] q235 2231 wound: korvath -12.6 by player
+[13:33:31] [Server thread] [INFO] [SkyShots] q235 2241 wound: korvath -12.6 by player
+[13:33:32] [Server thread] [INFO] [SkyShots] q235 2251 wound: korvath -12.6 by player
+[13:33:32] [Server thread] [INFO] [SkyShots] q235 2261 wound: korvath -12.6 by player
+[13:33:33] [Server thread] [INFO] [SkyShots] q235 2271 wound: korvath -12.6 by player
+[13:33:33] [Server thread] [INFO] [trace] korvath begins plongeon at 2.9 from player phase 0
+[13:33:33] [Server thread] [INFO] [SkyShots] q235 2281 wound: korvath -12.6 by player
+[13:33:34] [Server thread] [INFO] [SkyShots] q235 2291 wound: korvath -12.6 by player
+[13:33:34] [Server thread] [INFO] [SkyShots] q235 2301 wound: korvath -12.6 by player
+[13:33:35] [Server thread] [INFO] [SkyShots] q235 2311 wound: korvath -12.6 by player
+[13:33:35] [Server thread] [INFO] [SkyShots] q235 2321 wound: korvath -12.6 by player
+[13:33:36] [Server thread] [INFO] [SkyShots] q235 2331 wound: korvath -12.6 by player
+[13:33:36] [Server thread] [INFO] [SkyShots] q235 2341 wound: korvath -12.6 by player
+[13:33:36] [Server thread] [INFO] [SkyShots] q251 PASS the sun on behemothmoon:korvath: first 4.20001220703125, last 12.5999755859375 (hoped for 4.2 and 12.6)
+[13:33:37] [Server thread] [INFO] [SkyShots] q235 2358 wound: husk -14.0 by player
+[13:33:40] [Server thread] [INFO] [SkyShots] q235 2418 wound: husk -14.0 by player
+[13:33:43] [Server thread] [INFO] [SkyShots] q235 2478 wound: husk -14.0 by player
+[13:33:46] [Server thread] [INFO] [SkyShots] q235 2538 wound: husk -14.0 by player
+[13:33:49] [Server thread] [INFO] [SkyShots] q251 PASS the bolt on minecraft:husk: first 14.0, last 14.0 (hoped for 13.5 and 13.5)
+[13:33:49] [Server thread] [INFO] [SkyShots] q235 2598 wound: husk -14.0 by player
+[13:33:49] [Server thread] [INFO] [SkyShots] q235 2607 wound: husk -4.2 by player
+[13:33:50] [Server thread] [INFO] [SkyShots] q235 2617 wound: husk -5.0 by player
+[13:33:50] [Server thread] [INFO] [SkyShots] q235 2627 wound: husk -5.9 by player
+[13:33:51] [Server thread] [INFO] [SkyShots] q235 2637 wound: husk -6.7 by player
+[13:33:51] [Server thread] [INFO] [SkyShots] q235 2647 wound: husk -7.6 by player
+[13:33:51] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q251_soleil_1.png  sky=0.501 ms/frame over 2480 frames  fps=27  land=scarlet_wastes  dome=color
+[13:33:52] [Server thread] [INFO] [SkyShots] q235 2657 wound: husk -8.4 by player
+[13:33:52] [Server thread] [INFO] [SkyShots] q235 2667 wound: husk -9.2 by player
+[13:33:53] [Server thread] [INFO] [SkyShots] q235 2677 wound: husk -10.1 by player
+[13:33:53] [Server thread] [INFO] [SkyShots] q235 2687 wound: husk -10.9 by player
+[13:33:54] [Server thread] [INFO] [SkyShots] q235 2697 wound: husk -11.8 by player
+[13:33:54] [Server thread] [INFO] [SkyShots] q235 2707 wound: husk -12.6 by player
+[13:33:55] [Server thread] [INFO] [SkyShots] q235 2717 wound: husk -12.6 by player
+[13:33:55] [Server thread] [INFO] [SkyShots] q235 2727 wound: husk -12.6 by player
+[13:33:56] [Server thread] [INFO] [SkyShots] q235 2737 wound: husk -12.6 by player
+[13:33:56] [Server thread] [INFO] [SkyShots] q235 2747 wound: husk -12.6 by player
+[13:33:57] [Server thread] [INFO] [SkyShots] q235 2757 wound: husk -12.6 by player
+[13:33:57] [Server thread] [INFO] [SkyShots] q235 2767 wound: husk -12.6 by player
+[13:33:58] [Server thread] [INFO] [SkyShots] q235 2777 wound: husk -12.6 by player
+[13:33:58] [Server thread] [INFO] [SkyShots] q235 2787 wound: husk -12.6 by player
+[13:33:59] [Server thread] [INFO] [SkyShots] q235 2797 wound: husk -12.6 by player
+[13:33:59] [Server thread] [INFO] [SkyShots] q235 2807 wound: husk -12.6 by player
+[13:34:00] [Server thread] [INFO] [SkyShots] q235 2817 wound: husk -12.6 by player
+[13:34:00] [Server thread] [INFO] [SkyShots] q235 2827 wound: husk -12.6 by player
+[13:34:01] [Server thread] [INFO] [SkyShots] q235 2837 wound: husk -12.6 by player
+[13:34:01] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q251_soleil_2.png  sky=0.503 ms/frame over 255 frames  fps=26  land=scarlet_wastes  dome=color
+[13:34:01] [Server thread] [INFO] [SkyShots] q235 2847 wound: husk -12.6 by player
+[13:34:02] [Server thread] [INFO] [SkyShots] q235 2857 wound: husk -12.6 by player
+[13:34:02] [Server thread] [INFO] [SkyShots] q235 2867 wound: husk -12.6 by player
+[13:34:03] [Server thread] [INFO] [SkyShots] q235 2877 wound: husk -12.6 by player
+[13:34:03] [Server thread] [INFO] [SkyShots] q251 PASS the sun on minecraft:husk: first 4.20001220703125, last 12.5999755859375 (hoped for 4.2 and 12.6)
+[13:34:04] [Server thread] [INFO] [SkyShots] q235 2891 wound: legionnaire_de_ligne -200.0 by player
+[13:34:04] [Server thread] [INFO] SkyTester has made the advancement [First Blood]
+[13:34:04] [Server thread] [INFO] SkyTester has reached the goal [A Taste of Their Own Medicine]
+[13:34:04] [Render thread] [INFO] [System] [CHAT] SkyTester has made the advancement [First Blood]
+[13:34:04] [Render thread] [INFO] [System] [CHAT] SkyTester has reached the goal [A Taste of Their Own Medicine]
+[13:34:04] [Render thread] [INFO] Loaded 156 advancements
+[13:34:08] [Server thread] [INFO] [SkyShots] q251 PASS advancement of the kill: sentinelles:own_medicine
+[13:34:08] [Server thread] [INFO] [SkyShots] q235 2984 wound: legionnaire_de_ligne -60.0 by player
+[13:34:08] [Server thread] [INFO] SkyTester has reached the goal [High Noon]
+[13:34:08] [Render thread] [INFO] [System] [CHAT] SkyTester has reached the goal [High Noon]
+[13:34:08] [Render thread] [INFO] Loaded 156 advancements
+[13:34:13] [Server thread] [INFO] [SkyShots] q251 PASS advancement of the kill: sentinelles:high_noon
+[13:34:13] [Render thread] [INFO] [SkyShots] q235 done
+[13:34:18] [Render thread] [INFO] [SkyShots] done
+[13:34:18] [Render thread] [INFO] Stopping!
+[13:34:18] [Server thread] [INFO] SkyTester lost connection: Disconnected
+[13:34:18] [Server thread] [INFO] SkyTester left the game
+[13:34:18] [Server thread] [INFO] Stopping singleplayer server as player logged out
+[13:34:18] [Server thread] [INFO] Stopping server
+[13:34:18] [Server thread] [INFO] Saving players
+[13:34:18] [Server thread] [INFO] Saving worlds
+[13:34:19] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:overworld
+[13:34:19] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:the_end
+[13:34:19] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/behemothmoon:memoire
+[13:34:19] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/behemothmoon:behemoon
+[13:34:19] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:the_nether
+[13:34:19] [Server thread] [INFO] ThreadedAnvilChunkStorage (skyshots_plain): All chunks are saved
+[13:34:19] [Server thread] [INFO] ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[13:34:19] [Server thread] [INFO] ThreadedAnvilChunkStorage (memoire): All chunks are saved
+[13:34:19] [Server thread] [INFO] ThreadedAnvilChunkStorage (behemoon): All chunks are saved
+[13:34:19] [Server thread] [INFO] ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[13:34:19] [Server thread] [INFO] ThreadedAnvilChunkStorage: All dimensions are saved

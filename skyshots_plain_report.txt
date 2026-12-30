@@ -1,0 +1,198 @@
+land vale: closest at 672, 100, 640, heart at 763, 100, 731 (reach 128)
+land vale at 763, 78, 731, camera at y=86
+land regolith: closest at 0, 100, 0, heart at 0, 100, 0 (reach 192)
+land regolith at 0, 100, 0, camera at y=69
+land wastes: closest at -832, 100, -768, heart at -923, 100, -859 (reach 128)
+land wastes at -923, 102, -859, camera at y=114
+land sea: closest at -896, 100, -672, heart at -1117, 100, -487 (reach 128)
+land sea at -1117, 63, -487, camera at y=69
+shaders in use: false, dome: color
+scarlet site -922 102 -858, cave BlockPos{x=-915, y=17, z=-854}, sea BlockPos{x=-921, y=63, z=-609}
+scarlet plan: 705 steps
+teleported to -921 103 -845 ok=true
+q235 advancements loaded: 265, recipes 535
+q251 PASS recipes: 1 ballista_turret, 1 heliorite_turret, 12 ballista_bolt
+q251 ballista_turret: [Legion Ballista Turret, The Scarlet Legion's ballista: slow, very long range, goes through a whole line., Ammo: Legion bolts, Burns fuel in combat (coal, wood, any furnace fuel), Hold Shift for details]
+q251 heliorite_turret: [Heliorite Turret, A beam of sunlight that burns harder and harder on the same target., Power: FE energy (Mekanism, Powah... cables), Hold Shift for details]
+q251 ballista_bolt: [Legion Bolt, For the Legion Ballista Turret (1 per shot).]
+q251 PASS advancement ballista_turret
+q251 PASS advancement heliorite_turret
+q251 PASS advancement ballista_bolt
+shot plain_scarlet_q251_portrait.png  sky=1.105 ms/frame over 204 frames  fps=17  land=scarlet_wastes  dome=color
+q251 opened: CONSUME
+shot plain_scarlet_q251_ecran_0.png  sky=0.669 ms/frame over 21 frames  fps=16  land=scarlet_wastes  dome=color
+q251 opened: CONSUME
+shot plain_scarlet_q251_ecran_1.png  sky=0.703 ms/frame over 19 frames  fps=14  land=scarlet_wastes  dome=color
+q235 480 wound: husk -60.0 by player
+q235 481 wound: husk -60.0 by player
+q235 481 wound: husk -60.0 by player
+q235 482 wound: husk -60.0 by player
+q235 483 wound: husk -60.0 by player
+shot plain_scarlet_q251_baliste_0.png  sky=0.779 ms/frame over 20 frames  fps=10  land=scarlet_wastes  dome=color
+shot plain_scarlet_q251_baliste_1.png  sky=0.659 ms/frame over 9 frames  fps=10  land=scarlet_wastes  dome=color
+shot plain_scarlet_q251_baliste_2.png  sky=0.624 ms/frame over 14 frames  fps=17  land=scarlet_wastes  dome=color
+shot plain_scarlet_q251_baliste_3.png  sky=0.504 ms/frame over 17 frames  fps=17  land=scarlet_wastes  dome=color
+q235 540 wound: husk -60.0 by player
+q235 541 wound: husk -60.0 by player
+q235 541 wound: husk -60.0 by player
+q235 542 wound: husk -60.0 by player
+q235 543 wound: husk -60.0 by player
+shot plain_scarlet_q251_baliste_4.png  sky=0.512 ms/frame over 17 frames  fps=24  land=scarlet_wastes  dome=color
+shot plain_scarlet_q251_baliste_5.png  sky=0.518 ms/frame over 18 frames  fps=27  land=scarlet_wastes  dome=color
+shot plain_scarlet_q251_baliste_6.png  sky=0.536 ms/frame over 18 frames  fps=27  land=scarlet_wastes  dome=color
+shot plain_scarlet_q251_baliste_7.png  sky=0.518 ms/frame over 17 frames  fps=27  land=scarlet_wastes  dome=color
+q251 PASS the line lost [120, 120, 120, 120, 120, 0, 0] (six husks, then his wolf) in 2 shots; slowed: null
+q235 600 wound: husk -60.0 by player
+q235 601 wound: husk -60.0 by player
+q235 601 wound: husk -60.0 by player
+q235 612 wound: legionnaire_de_ligne -200.0 by player
+q235 672 wound: legionnaire_de_ligne -200.0 by player
+q235 732 wound: legionnaire_de_ligne -200.0 by player
+q235 792 wound: legionnaire_de_ligne -200.0 by player
+q235 852 wound: legionnaire_de_ligne -200.0 by player
+q251 PASS the bolt on behemothmoon:legionnaire_de_ligne: first 200.0, last 200.0 (hoped for 200.0 and 200.0)
+q235 904 wound: legionnaire_de_ligne -60.0 by player
+q235 914 wound: legionnaire_de_ligne -72.0 by player
+q235 924 wound: legionnaire_de_ligne -84.0 by player
+q235 934 wound: legionnaire_de_ligne -96.0 by player
+q235 944 wound: legionnaire_de_ligne -108.0 by player
+q235 954 wound: legionnaire_de_ligne -120.0 by player
+q235 964 wound: legionnaire_de_ligne -132.0 by player
+q235 974 wound: legionnaire_de_ligne -144.0 by player
+q235 984 wound: legionnaire_de_ligne -156.0 by player
+q235 994 wound: legionnaire_de_ligne -168.0 by player
+q235 1004 wound: legionnaire_de_ligne -180.0 by player
+q235 1014 wound: legionnaire_de_ligne -180.0 by player
+q235 1024 wound: legionnaire_de_ligne -180.0 by player
+q235 1034 wound: legionnaire_de_ligne -180.0 by player
+q235 1044 wound: legionnaire_de_ligne -180.0 by player
+q235 1054 wound: legionnaire_de_ligne -180.0 by player
+q235 1064 wound: legionnaire_de_ligne -180.0 by player
+q235 1074 wound: legionnaire_de_ligne -180.0 by player
+q235 1084 wound: legionnaire_de_ligne -180.0 by player
+q235 1094 wound: legionnaire_de_ligne -180.0 by player
+q235 1104 wound: legionnaire_de_ligne -180.0 by player
+q235 1114 wound: legionnaire_de_ligne -180.0 by player
+q235 1124 wound: legionnaire_de_ligne -180.0 by player
+q235 1134 wound: legionnaire_de_ligne -180.0 by player
+q235 1144 wound: legionnaire_de_ligne -180.0 by player
+q235 1154 wound: legionnaire_de_ligne -180.0 by player
+q235 1164 wound: legionnaire_de_ligne -180.0 by player
+q235 1174 wound: legionnaire_de_ligne -180.0 by player
+q251 PASS the sun on behemothmoon:legionnaire_de_ligne: first 60.0, last 180.0 (hoped for 60.0 and 180.0)
+q235 1184 wound: legionnaire_de_ligne -180.0 by player
+q235 1195 wound: behemoth_ravager -100.0 by player
+q235 1255 wound: behemoth_ravager -100.0 by player
+q235 1315 wound: behemoth_ravager -100.0 by player
+q235 1375 wound: behemoth_ravager -100.0 by player
+q235 1435 wound: behemoth_ravager -100.0 by player
+q251 PASS the bolt on behemothmoon:behemoth_ravager: first 100.0, last 100.0 (hoped for 100.0 and 100.0)
+q235 1457 wound: behemoth_ravager -60.0 by player
+q235 1467 wound: behemoth_ravager -72.0 by player
+q235 1477 wound: behemoth_ravager -84.0 by player
+q235 1487 wound: behemoth_ravager -96.0 by player
+q235 1497 wound: behemoth_ravager -108.0 by player
+q235 1507 wound: behemoth_ravager -120.0 by player
+q235 1517 wound: behemoth_ravager -132.0 by player
+q235 1527 wound: behemoth_ravager -144.0 by player
+q235 1537 wound: behemoth_ravager -156.0 by player
+q235 1547 wound: behemoth_ravager -168.0 by player
+q235 1557 wound: behemoth_ravager -180.0 by player
+q235 1567 wound: behemoth_ravager -180.0 by player
+q235 1577 wound: behemoth_ravager -180.0 by player
+q235 1587 wound: behemoth_ravager -180.0 by player
+q235 1597 wound: behemoth_ravager -180.0 by player
+q235 1607 wound: behemoth_ravager -180.0 by player
+q235 1617 wound: behemoth_ravager -180.0 by player
+q235 1627 wound: behemoth_ravager -180.0 by player
+q235 1637 wound: behemoth_ravager -180.0 by player
+q235 1647 wound: behemoth_ravager -180.0 by player
+q235 1657 wound: behemoth_ravager -180.0 by player
+q235 1667 wound: behemoth_ravager -180.0 by player
+q235 1677 wound: behemoth_ravager -180.0 by player
+q235 1687 wound: behemoth_ravager -180.0 by player
+q235 1697 wound: behemoth_ravager -180.0 by player
+q235 1707 wound: behemoth_ravager -180.0 by player
+q251 PASS the sun on behemothmoon:behemoth_ravager: first 60.0, last 180.0 (hoped for 60.0 and 180.0)
+q235 1724 wound: korvath -14.0 by player
+q235 1783 wound: korvath -14.0 by player
+q235 1842 wound: korvath -14.0 by player
+q235 1902 wound: korvath -14.0 by player
+q235 1962 wound: korvath -14.0 by player
+q235 2022 wound: korvath -14.0 by player
+q251 PASS the bolt on behemothmoon:korvath: first 14.0, last 14.0 (hoped for 13.5 and 13.5)
+q235 2041 wound: korvath -4.2 by player
+q235 2051 wound: korvath -5.0 by player
+q235 2061 wound: korvath -5.9 by player
+q235 2071 wound: korvath -6.7 by player
+q235 2081 wound: korvath -7.6 by player
+q235 2091 wound: korvath -8.4 by player
+q235 2101 wound: korvath -9.2 by player
+q235 2111 wound: korvath -10.1 by player
+q235 2121 wound: korvath -10.9 by player
+q235 2131 wound: korvath -11.8 by player
+q235 2141 wound: korvath -12.6 by player
+q235 2151 wound: korvath -12.6 by player
+q235 2161 wound: korvath -12.6 by player
+q235 2171 wound: korvath -12.6 by player
+q235 2181 wound: korvath -12.6 by player
+q235 2191 wound: korvath -12.6 by player
+q235 2201 wound: korvath -12.6 by player
+q235 2211 wound: korvath -12.6 by player
+q235 2221 wound: korvath -12.6 by player
+q235 2231 wound: korvath -12.6 by player
+q235 2241 wound: korvath -12.6 by player
+q235 2251 wound: korvath -12.6 by player
+q235 2261 wound: korvath -12.6 by player
+q235 2271 wound: korvath -12.6 by player
+q235 2281 wound: korvath -12.6 by player
+q235 2291 wound: korvath -12.6 by player
+q235 2301 wound: korvath -12.6 by player
+q235 2311 wound: korvath -12.6 by player
+q235 2321 wound: korvath -12.6 by player
+q235 2331 wound: korvath -12.6 by player
+q235 2341 wound: korvath -12.6 by player
+q251 PASS the sun on behemothmoon:korvath: first 4.20001220703125, last 12.5999755859375 (hoped for 4.2 and 12.6)
+q235 2358 wound: husk -14.0 by player
+q235 2418 wound: husk -14.0 by player
+q235 2478 wound: husk -14.0 by player
+q235 2538 wound: husk -14.0 by player
+q251 PASS the bolt on minecraft:husk: first 14.0, last 14.0 (hoped for 13.5 and 13.5)
+q235 2598 wound: husk -14.0 by player
+q235 2607 wound: husk -4.2 by player
+q235 2617 wound: husk -5.0 by player
+q235 2627 wound: husk -5.9 by player
+q235 2637 wound: husk -6.7 by player
+q235 2647 wound: husk -7.6 by player
+shot plain_scarlet_q251_soleil_1.png  sky=0.501 ms/frame over 2480 frames  fps=27  land=scarlet_wastes  dome=color
+q235 2657 wound: husk -8.4 by player
+q235 2667 wound: husk -9.2 by player
+q235 2677 wound: husk -10.1 by player
+q235 2687 wound: husk -10.9 by player
+q235 2697 wound: husk -11.8 by player
+q235 2707 wound: husk -12.6 by player
+q235 2717 wound: husk -12.6 by player
+q235 2727 wound: husk -12.6 by player
+q235 2737 wound: husk -12.6 by player
+q235 2747 wound: husk -12.6 by player
+q235 2757 wound: husk -12.6 by player
+q235 2767 wound: husk -12.6 by player
+q235 2777 wound: husk -12.6 by player
+q235 2787 wound: husk -12.6 by player
+q235 2797 wound: husk -12.6 by player
+q235 2807 wound: husk -12.6 by player
+q235 2817 wound: husk -12.6 by player
+q235 2827 wound: husk -12.6 by player
+q235 2837 wound: husk -12.6 by player
+shot plain_scarlet_q251_soleil_2.png  sky=0.503 ms/frame over 255 frames  fps=26  land=scarlet_wastes  dome=color
+q235 2847 wound: husk -12.6 by player
+q235 2857 wound: husk -12.6 by player
+q235 2867 wound: husk -12.6 by player
+q235 2877 wound: husk -12.6 by player
+q251 PASS the sun on minecraft:husk: first 4.20001220703125, last 12.5999755859375 (hoped for 4.2 and 12.6)
+q235 2891 wound: legionnaire_de_ligne -200.0 by player
+q251 PASS advancement of the kill: sentinelles:own_medicine
+q235 2984 wound: legionnaire_de_ligne -60.0 by player
+q251 PASS advancement of the kill: sentinelles:high_noon
+q235 done
+done
