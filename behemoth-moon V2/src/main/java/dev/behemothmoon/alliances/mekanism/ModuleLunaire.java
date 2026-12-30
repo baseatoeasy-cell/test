@@ -14,6 +14,7 @@ import mekanism.api.gear.IModule;
 import mekanism.api.gear.IModuleHelper;
 import mekanism.api.gear.ModuleData;
 import mekanism.api.math.FloatingLong;
+import mekanism.api.providers.IModuleDataProvider;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
@@ -49,10 +50,17 @@ public final class ModuleLunaire implements ICustomModule<ModuleLunaire> {
     private static final RegistryObject<ModuleData<ModuleLunaire>> MODULE = MODULES.register("module_lunaire",
             () -> new ModuleData<>(ModuleData.ModuleDataBuilder.custom(ModuleLunaire::new, () -> OBJET.get()).rarity(Rarity.EPIC)));
 
+    private static final IModuleDataProvider<ModuleLunaire> OFFRE = new IModuleDataProvider<>() {
+        @Override
+        public ModuleData<ModuleLunaire> getModuleData() {
+            return MODULE.get();
+        }
+    };
+
     public static void enregistrer(IEventBus bus) {
-        OBJET = Alliances.ITEMS.register("module_lunaire", () -> IModuleHelper.INSTANCE.createModuleItem(() -> MODULE.get(), new Item.Properties()));
+        OBJET = Alliances.ITEMS.register("module_lunaire", () -> IModuleHelper.INSTANCE.createModuleItem(OFFRE, new Item.Properties()));
         MODULES.register(bus);
-        bus.addListener((InterModEnqueueEvent e) -> MekanismIMC.addMekaSuitBodyarmorModules(() -> MODULE.get()));
+        bus.addListener((InterModEnqueueEvent e) -> MekanismIMC.addMekaSuitBodyarmorModules(OFFRE));
         MinecraftForge.EVENT_BUS.addListener(EventPriority.HIGH, ModuleLunaire::attaque);
     }
 
@@ -61,7 +69,7 @@ public final class ModuleLunaire implements ICustomModule<ModuleLunaire> {
     }
 
     public static boolean porte(LivingEntity e) {
-        return IModuleHelper.INSTANCE.isEnabled(e.getItemBySlot(EquipmentSlot.CHEST), () -> MODULE.get());
+        return IModuleHelper.INSTANCE.isEnabled(e.getItemBySlot(EquipmentSlot.CHEST), OFFRE);
     }
 
     private static void attaque(LivingAttackEvent e) {

@@ -47,7 +47,7 @@ if not chosen:
 version = chosen[0]
 files = [f for f in version["files"] if f.get("primary")] or version["files"]
 file = files[0]
-print(f"{slug}: {version['version_number']} -> {file['filename']}")
+print(f"{slug}: {version['version_number']} (id {version['id']}) -> {file['filename']}")
 request = urllib.request.Request(file["url"], headers=headers)
 with urllib.request.urlopen(request) as response, open(f"{dest}/{file['filename']}", "wb") as out:
     out.write(response.read())
