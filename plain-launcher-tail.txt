@@ -1,0 +1,200 @@
+[14:16:40] [Server thread] [WARN] Behemoth Moon: mob 'undergarden:sploogie' not found (mod not installed or wrong id) - skipped.
+[14:16:40] [Server thread] [WARN] Behemoth Moon: mob 'undergarden:forgotten' not found (mod not installed or wrong id) - skipped.
+[14:16:40] [Server thread] [WARN] Behemoth Moon: mob 'twilightforest:troll' not found (mod not installed or wrong id) - skipped.
+[14:16:40] [Server thread] [WARN] Behemoth Moon: mob 'twilightforest:minotaur' not found (mod not installed or wrong id) - skipped.
+[14:16:40] [Server thread] [WARN] Behemoth Moon: mob 'twilightforest:king_spider' not found (mod not installed or wrong id) - skipped.
+[14:16:40] [Server thread] [WARN] Behemoth Moon: mob 'twilightforest:fire_beetle' not found (mod not installed or wrong id) - skipped.
+[14:16:40] [Server thread] [WARN] Behemoth Moon: mob 'twilightforest:pinch_beetle' not found (mod not installed or wrong id) - skipped.
+[14:16:40] [Server thread] [WARN] Behemoth Moon: mob 'twilightforest:redcap' not found (mod not installed or wrong id) - skipped.
+[14:16:40] [Server thread] [WARN] Behemoth Moon: mob 'twilightforest:blockchain_goblin' not found (mod not installed or wrong id) - skipped.
+[14:16:40] [Server thread] [WARN] Behemoth Moon: mob 'twilightforest:lower_goblin_knight' not found (mod not installed or wrong id) - skipped.
+[14:16:40] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'aether' (is the mod installed? is its id different?).
+[14:16:40] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'alexscaves' (is the mod installed? is its id different?).
+[14:16:40] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'aquamirae' (is the mod installed? is its id different?).
+[14:16:40] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'born_in_chaos_v1' (is the mod installed? is its id different?).
+[14:16:40] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'deeperdarker' (is the mod installed? is its id different?).
+[14:16:40] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'mowziesmobs' (is the mod installed? is its id different?).
+[14:16:40] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'mutantmonsters' (is the mod installed? is its id different?).
+[14:16:40] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'saintsdragons' (is the mod installed? is its id different?).
+[14:16:40] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'twilightforest' (is the mod installed? is its id different?).
+[14:16:40] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'undergarden' (is the mod installed? is its id different?).
+[14:16:40] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'upgrade_aquatic' (is the mod installed? is its id different?).
+[14:16:40] [Server thread] [INFO] Behemoth Moon: namespaces that have mobs: artifacts, behemothmoon, cataclysm, enigmaticlegacy, farmersdelight, forbidden_arcanus, iceandfire, minecraft
+[14:16:40] [Server thread] [INFO] Behemoth Moon: fix the list in config/behemothmoon-common.toml, then restart the world.
+[14:16:40] [Server thread] [INFO] Sending reload packet to clients
+[14:16:40] [Render thread] [INFO] Time elapsed: 25746 ms
+[14:16:40] [Server thread] [INFO] Changing view distance to 8, from 10
+[14:16:40] [Server thread] [INFO] Changing simulation distance to 6, from 0
+[14:16:40] [Render thread] [WARN] Unable to parse the boolean system property 'java.net.preferIPv6Addresses':system - using the default value: false
+[14:16:40] [Render thread] [INFO] Mixing AccessorDisconnectedScreen from enigmaticlegacy.mixins.json into net.minecraft.client.gui.screens.DisconnectedScreen
+[14:16:42] [Server thread] [WARN] Can't keep up! Is the server overloaded? Running 2118ms or 42 ticks behind
+[14:16:42] [Netty Local Client IO #0] [INFO] Connected to a modded server.
+[14:16:43] [Server thread] [INFO] SkyTester[local:E:ad7739b7] logged in with entity id 198 at (8.5, 109.0, 0.5)
+[14:16:43] [Server thread] [INFO] SkyTester joined the game
+[14:16:43] [Server thread] [INFO] Logging in to local integrated server; no synchronization is required.
+[14:16:43] [Server thread] [INFO] Granting starter gear to SkyTester
+[14:16:43] [Render thread] [WARN] Unknown recipe category: cataclysm:weapon_fusion/cataclysm:weapon_infusion/gauntlet_of_bulwark
+[14:16:43] [Render thread] [WARN] Unknown recipe category: cataclysm:weapon_fusion/cataclysm:weapon_infusion/gauntlet_of_maelstrom
+[14:16:43] [Render thread] [WARN] Unknown recipe category: forbidden_arcanus:clibano_combustion/forbidden_arcanus:clibano_combustion/rune_from_clibano_combusting
+[14:16:43] [Render thread] [WARN] Unknown recipe category: forbidden_arcanus:clibano_combustion/forbidden_arcanus:clibano_combustion/emerald_from_clibano_combusting
+[14:16:43] [Render thread] [WARN] Unknown recipe category: cataclysm:weapon_fusion/cataclysm:weapon_infusion/void_forge
+[14:16:43] [Render thread] [WARN] Unknown recipe category: cataclysm:weapon_fusion/cataclysm:weapon_infusion/brontes
+[14:16:43] [Render thread] [WARN] Unknown recipe category: forbidden_arcanus:clibano_combustion/forbidden_arcanus:clibano_combustion/gold_ingot_from_clibano_combusting_raw_gold
+[14:16:43] [Render thread] [WARN] Unknown recipe category: forbidden_arcanus:clibano_combustion/forbidden_arcanus:clibano_combustion/copper_ingot_from_clibano_combusting
+[14:16:43] [Render thread] [WARN] Unknown recipe category: cataclysm:weapon_fusion/cataclysm:weapon_infusion/wrath_of_the_desert
+[14:16:43] [Render thread] [WARN] Unknown recipe category: forbidden_arcanus:clibano_combustion/forbidden_arcanus:clibano_combustion/iron_ingot_from_clibano_combusting
+[14:16:43] [Render thread] [WARN] Unknown recipe category: cataclysm:weapon_fusion/cataclysm:weapon_infusion/ignitium_elytra_chestplate
+[14:16:43] [Render thread] [WARN] Unknown recipe category: forbidden_arcanus:clibano_combustion/forbidden_arcanus:clibano_combustion/lapis_lazuli_from_clibano_combusting
+[14:16:43] [Render thread] [WARN] Unknown recipe category: forbidden_arcanus:clibano_combustion/forbidden_arcanus:clibano_combustion/copper_ingot_from_clibano_combusting_raw_copper
+[14:16:43] [Render thread] [WARN] Unknown recipe category: forbidden_arcanus:clibano_combustion/forbidden_arcanus:clibano_combustion/coal_from_clibano_combusting
+[14:16:43] [Render thread] [WARN] Unknown recipe category: forbidden_arcanus:clibano_combustion/forbidden_arcanus:clibano_combustion/diamond_from_clibano_combusting
+[14:16:43] [Render thread] [WARN] Unknown recipe category: forbidden_arcanus:clibano_combustion/forbidden_arcanus:clibano_combustion/arcane_crystal_from_clibano_combusting
+[14:16:43] [Render thread] [WARN] Unknown recipe category: cataclysm:weapon_fusion/cataclysm:weapon_infusion/the_immolator
+[14:16:43] [Render thread] [WARN] Unknown recipe category: forbidden_arcanus:clibano_combustion/forbidden_arcanus:clibano_combustion/netherite_scrap_from_clibano_combusting
+[14:16:43] [Render thread] [WARN] Unknown recipe category: cataclysm:weapon_fusion/cataclysm:weapon_infusion/void_assault_shoulder_weapon
+[14:16:43] [Render thread] [WARN] Unknown recipe category: forbidden_arcanus:clibano_combustion/forbidden_arcanus:clibano_combustion/arcane_crystal_dust_from_clibano_combusting
+[14:16:43] [Render thread] [WARN] Unknown recipe category: forbidden_arcanus:clibano_combustion/forbidden_arcanus:clibano_combustion/deorum_nugget_from_clibano_combusting
+[14:16:43] [Render thread] [WARN] Unknown recipe category: forbidden_arcanus:clibano_combustion/forbidden_arcanus:clibano_combustion/iron_ingot_from_clibano_combusting_raw_iron
+[14:16:43] [Render thread] [WARN] Unknown recipe category: forbidden_arcanus:clibano_combustion/forbidden_arcanus:clibano_combustion/gold_ingot_from_clibano_combusting
+[14:16:43] [Server thread] [INFO] SkyTester has made the advancement [Ice and Fire]
+[14:16:43] [Server thread] [INFO] Blue Skies detected: false
+[14:16:43] [Render thread] [INFO] Starting JEI...
+[14:16:43] [Render thread] [INFO] Configuring JEI...
+[14:16:43] [Render thread] [INFO] Configuring JEI took 546.4 microseconds
+[14:16:43] [Render thread] [INFO] Registering item subtypes...
+[14:16:43] [Render thread] [INFO] Registering item subtypes took 3.485 milliseconds
+[14:16:43] [Render thread] [INFO] Registering fluid subtypes...
+[14:16:43] [Render thread] [INFO] Registering fluid subtypes took 392.4 microseconds
+[14:16:43] [Render thread] [INFO] Registering ingredients...
+[14:16:44] [Render thread] [INFO] Registering ingredients: jei:minecraft took 108.0 milliseconds
+[14:16:44] [Render thread] [INFO] Registering ingredients took 108.5 milliseconds
+[14:16:44] [Render thread] [INFO] Registering extra ingredients...
+[14:16:44] [Render thread] [INFO] Registering extra ingredients took 252.2 microseconds
+[14:16:44] [Render thread] [INFO] Registering search ingredient aliases...
+[14:16:44] [Render thread] [INFO] Registering search ingredient aliases took 163.7 microseconds
+[14:16:44] [Render thread] [INFO] Registering Mod Info...
+[14:16:44] [Render thread] [INFO] Registering Mod Info took 362.6 microseconds
+[14:16:44] [Render thread] [INFO] Registering categories...
+[14:16:44] [Render thread] [INFO] Registering categories: jei:minecraft took 24.57 milliseconds
+[14:16:44] [Render thread] [INFO] Registering categories took 44.27 milliseconds
+[14:16:44] [Render thread] [INFO] Registering vanilla category extensions...
+[14:16:44] [Render thread] [INFO] Registering vanilla category extensions took 3.532 milliseconds
+[14:16:44] [Render thread] [INFO] Registering recipe catalysts...
+[14:16:44] [Render thread] [INFO] Registering recipe catalysts took 894.7 microseconds
+[14:16:44] [Render thread] [INFO] Building recipe registry...
+[14:16:44] [Render thread] [INFO] Building recipe registry took 8.327 milliseconds
+[14:16:44] [Render thread] [INFO] Registering advanced plugins...
+[14:16:44] [Render thread] [INFO] Registering advanced plugins took 257.7 microseconds
+[14:16:44] [Render thread] [INFO] Registering recipes...
+[14:16:46] [Render thread] [INFO] Registering recipes: jei:minecraft took 1.995 seconds
+[14:16:46] [Render thread] [INFO] Registering recipes: farmersdelight:jei_plugin took 12.81 milliseconds
+[14:16:46] [Render thread] [INFO] Registering recipes: forbidden_arcanus:main took 31.69 milliseconds
+[14:16:46] [Render thread] [INFO] Ingredients are being removed at runtime: 1 net.minecraft.world.item.ItemStack
+[14:16:46] [Render thread] [INFO] [Behemoon] JEI: 19 pages step by step
+[14:16:46] [Render thread] [INFO] [Behemoon] JEI spoils of thalven : crescent_crystal 24-32 100%; behemoth_ingot 8-12 100%; lunar_silver_ingot 16-24 100%; selenite_gem 10-16 100%; thalven_geode 1-1 100%; astrolabe_des_routes_perdues 1-1 100%; thalven_geode 1-1 25%; thalven_claw 1-1 25%;
+[14:16:46] [Render thread] [INFO] [Behemoon] JEI spoils of korvath : trophee_korvath 1-1 100%; sanguinite_block 4-6 100%; raw_sanguinite 6-10 100%; lunar_coal 8-14 100%; korvath_ingot 1-1 100%; korvath_ingot 1-1 25%; korvath_hammer 1-1 12.5%; korvath_horn 1-1 12.5%;
+[14:16:46] [Render thread] [INFO] [Behemoon] JEI spoils of ysmera : trophee_ysmera 1-1 100%; sanguinite_block 5-8 100%; lunar_coal 10-16 100%; ysmera_sun 1-1 100%; ysmera_sun 1-1 25%; ysmera_grimoire 1-1 12.5%; ysmera_bracelet 1-1 12.5%;
+[14:16:46] [Render thread] [INFO] [Behemoon] JEI spoils of chef_des_legions : trophee_chef 1-1 100%; sanguinite_block 10-14 100%; heliorite 3-6 100%; raw_sanguinite 16-24 100%; lunar_coal 20-32 100%; legion_scale 1-1 100%; legion_scale 1-1 25%; legion_sword 1-1 12.5%; legion_dragon 1-1 12.5%;
+[14:16:46] [Render thread] [INFO] [Behemoon] JEI spoils of khar_zuul premiere: khar_zuul_meteor 1-1 100%; statue_de_khar_zuul 1-1 100%; khar_zuul_bow 1-1 2.5%; khar_zuul_heart 1-1 2.5%;
+[14:16:46] [Render thread] [INFO] [Behemoon] JEI spoils of khar_zuul normal: statue_de_khar_zuul 1-1 100%; khar_zuul_meteor 1-1 25%; khar_zuul_bow 1-1 1.5%; khar_zuul_heart 1-1 1.5%;
+[14:16:46] [Render thread] [INFO] [Behemoon] JEI spoils of khar_zuul difficile: khar_zuul_meteor 1-1 50%; khar_zuul_bow 1-1 4%; khar_zuul_heart 1-1 4%;
+[14:16:46] [Render thread] [INFO] [Behemoon] JEI spoils of khar_zuul cauchemar: khar_zuul_meteor 1-1 100%; heliorite 4-8 100%; khar_zuul_meteor 1-1 60%; khar_zuul_meteor 1-1 30%; khar_zuul_bow 1-1 10%; khar_zuul_heart 1-1 10%;
+[14:16:46] [Render thread] [INFO] [Behemoon] JEI: the workshops' visual guides
+[14:16:46] [Render thread] [INFO] [Behemoon] JEI: 498 pages of the Vale
+[14:16:46] [Render thread] [INFO] [Behemoon] JEI: 16 pages of the links with other mods
+[14:16:46] [Render thread] [INFO] Registering recipes: behemothmoon:jei took 64.38 milliseconds
+[14:16:46] [Render thread] [INFO] Registering recipes: jei:internal took 77.23 milliseconds
+[14:16:46] [Render thread] [INFO] Registering recipes took 2.191 seconds
+[14:16:46] [Render thread] [INFO] Registering recipes transfer handlers...
+[14:16:46] [Render thread] [INFO] Registering recipes transfer handlers took 2.314 milliseconds
+[14:16:46] [Render thread] [INFO] Building runtime...
+[14:16:46] [Render thread] [INFO] Registering gui handlers...
+[14:16:46] [Render thread] [INFO] Registering gui handlers took 6.841 milliseconds
+[14:16:46] [Render thread] [INFO] Registering advanced search...
+[14:16:46] [Render thread] [INFO] Registering advanced search took 330.5 microseconds
+[14:16:46] [Render thread] [INFO] Registering Runtime...
+[14:16:46] [Render thread] [INFO] Starting JEI GUI
+[14:16:46] [Render thread] [INFO] Building ingredient list...
+[14:16:46] [Render thread] [INFO] Building ingredient list took 41.81 milliseconds
+[14:16:46] [Render thread] [INFO] Building ingredient filter...
+[14:16:46] [Render thread] [INFO] Adding 3766 ingredients
+[14:16:46] [Render thread] [INFO] Added 3766 ingredients
+[14:16:46] [Render thread] [INFO] Building ingredient filter took 299.3 milliseconds
+[14:16:46] [Render thread] [INFO] Registering Runtime: jei:forge_gui took 406.4 milliseconds
+[14:16:46] [Render thread] [INFO] Registering Runtime took 407.1 milliseconds
+[14:16:46] [Render thread] [INFO] Building runtime took 421.2 milliseconds
+[14:16:46] [Render thread] [INFO] Sending Runtime...
+[14:16:46] [Render thread] [INFO] Sending Runtime took 269.0 microseconds
+[14:16:46] [Render thread] [INFO] Starting JEI took 2.838 seconds
+[14:16:46] [Render thread] [INFO] Possible lunar events for dimension "minecraft:overworld" are [enhancedcelestials:blood_moon, enhancedcelestials:super_moon, enhancedcelestials:super_harvest_moon, enhancedcelestials:super_blood_moon, enhancedcelestials:super_blue_moon, behemothmoon:behemoth_moon, enhancedcelestials:harvest_moon, enhancedcelestials:blue_moon].
+[14:16:46] [Render thread] [INFO] Mixing MixinGuiBook from enigmaticlegacy.mixins.json into vazkii.patchouli.client.book.gui.GuiBook
+[14:16:46] [Render thread] [INFO] Renaming synthetic method lambda$onOpenWebLink$0(Ljava/lang/String;Lnet/minecraft/client/Minecraft;Lnet/minecraft/client/gui/screens/Screen;Z)V to md93331b$lambda$onOpenWebLink$0$0 in enigmaticlegacy.mixins.json:MixinGuiBook
+[14:16:47] [Render thread] [INFO] Mixing MixinGuiBookLanding from enigmaticlegacy.mixins.json into vazkii.patchouli.client.book.gui.GuiBookLanding
+[14:16:47] [Render thread] [INFO] Renaming synthetic method lambda$onInit$0()Lnet/minecraft/client/gui/Font; to md93331b$lambda$onInit$0$0 in enigmaticlegacy.mixins.json:MixinGuiBookLanding
+[14:16:47] [Render thread] [INFO] [System] [CHAT] SkyTester has made the advancement [Ice and Fire]
+[14:16:47] [Render thread] [INFO] Loaded 64 advancements
+[14:16:47] [Render thread] [INFO] BookContentResourceListenerLoader: Files found in 728.3 μs
+[14:16:47] [Render thread] [INFO] BookContentResourceListenerLoader: Files found in 1.135 ms
+[14:16:47] [Render thread] [INFO] BookContentResourceListenerLoader: Files found in 205.8 μs
+[14:16:52] [Server thread] [INFO] [SkyShots] land vale: closest at 672, 100, 640, heart at 763, 100, 731 (reach 128)
+[14:16:52] [Worker-Main-3] [INFO] vanilla surface rule behavior unchanged
+[14:16:53] [Server thread] [INFO] [SkyShots] land vale at 763, 78, 731, camera at y=86
+[14:16:55] [Server thread] [INFO] [SkyShots] land regolith: closest at 0, 100, 0, heart at 0, 100, 0 (reach 192)
+[14:17:30] [Server thread] [INFO] [SkyShots] land regolith at 0, 100, 0, camera at y=69
+[14:17:30] [Server thread] [INFO] [SkyShots] land wastes: closest at -832, 100, -768, heart at -923, 100, -859 (reach 128)
+[14:17:31] [Server thread] [INFO] [SkyShots] land wastes at -923, 102, -859, camera at y=114
+[14:17:31] [Server thread] [INFO] [SkyShots] land sea: closest at -896, 100, -672, heart at -1117, 100, -487 (reach 128)
+[14:17:32] [Server thread] [INFO] [SkyShots] land sea at -1117, 63, -487, camera at y=69
+[14:17:32] [Render thread] [INFO] [SkyShots] shaders in use: false, dome: color
+[14:17:36] [Server thread] [INFO] [SkyShots] scarlet site -922 102 -858, cave BlockPos{x=-915, y=17, z=-854}, sea BlockPos{x=-921, y=63, z=-609}
+[14:17:36] [Render thread] [INFO] [SkyShots] scarlet plan: 46 steps
+[14:17:39] [Render thread] [INFO] [SkyShots] teleported to -921 103 -845 ok=true
+[14:17:39] [Render thread] [INFO] Loaded 187 advancements
+[14:17:44] [Server thread] [INFO] [SkyShots] q235 advancements loaded: 282, recipes 549
+[14:17:45] [Render thread] [INFO] Loaded 187 advancements
+[14:17:47] [Render thread] [WARN] Recipe registry plugin is slow, took 20.99 milliseconds. class mezz.jei.library.recipes.InternalRecipeManagerPlugin
+[14:17:47] [Server thread] [WARN] Can't keep up! Is the server overloaded? Running 49845ms or 996 ticks behind
+[14:17:48] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q252_jei_r_behemothmoon_peuples_arc.png  sky=2.473 ms/frame over 129 frames  fps=5  land=scarlet_wastes  dome=color
+[14:17:49] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q252_jei_u_behemothmoon_peuples_arc.png  sky=1.699 ms/frame over 8 frames  fps=7  land=scarlet_wastes  dome=color
+[14:17:50] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q252_jei_r_behemothmoon_lame_des_dragons.png  sky=0.745 ms/frame over 9 frames  fps=7  land=scarlet_wastes  dome=color
+[14:17:51] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q252_jei_u_behemothmoon_lame_des_dragons.png  sky=1.527 ms/frame over 10 frames  fps=10  land=scarlet_wastes  dome=color
+[14:17:52] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q252_jei_r_behemothmoon_ignitium_ecarlate.png  sky=1.019 ms/frame over 11 frames  fps=9  land=scarlet_wastes  dome=color
+[14:17:53] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q252_jei_u_behemothmoon_ignitium_ecarlate.png  sky=1.089 ms/frame over 8 frames  fps=11  land=scarlet_wastes  dome=color
+[14:17:55] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q252_jei_r_behemothmoon_sceau_eternel.png  sky=0.824 ms/frame over 10 frames  fps=7  land=scarlet_wastes  dome=color
+[14:17:56] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q252_jei_u_behemothmoon_sceau_eternel.png  sky=1.377 ms/frame over 10 frames  fps=9  land=scarlet_wastes  dome=color
+[14:17:57] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q252_jei_r_behemothmoon_relique_val.png  sky=0.906 ms/frame over 10 frames  fps=9  land=scarlet_wastes  dome=color
+[14:17:58] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q252_jei_u_behemothmoon_relique_val.png  sky=0.707 ms/frame over 8 frames  fps=10  land=scarlet_wastes  dome=color
+[14:17:59] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q252_jei_r_behemothmoon_anneau_coeur_noir.png  sky=1.007 ms/frame over 11 frames  fps=10  land=scarlet_wastes  dome=color
+[14:18:00] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q252_jei_u_behemothmoon_anneau_coeur_noir.png  sky=0.718 ms/frame over 9 frames  fps=8  land=scarlet_wastes  dome=color
+[14:18:01] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q252_jei_r_behemothmoon_marteau_dore.png  sky=0.797 ms/frame over 9 frames  fps=8  land=scarlet_wastes  dome=color
+[14:18:02] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q252_jei_u_behemothmoon_marteau_dore.png  sky=1.234 ms/frame over 9 frames  fps=8  land=scarlet_wastes  dome=color
+[14:18:03] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q252_jei_r_behemothmoon_festin_des_trois_peuples.png  sky=1.574 ms/frame over 13 frames  fps=8  land=scarlet_wastes  dome=color
+[14:18:04] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q252_jei_u_behemothmoon_festin_des_trois_peuples.png  sky=0.792 ms/frame over 13 frames  fps=14  land=scarlet_wastes  dome=color
+[14:18:05] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q252_jei_r_behemothmoon_plat_val.png  sky=0.963 ms/frame over 14 frames  fps=12  land=scarlet_wastes  dome=color
+[14:18:06] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q252_jei_u_behemothmoon_plat_val.png  sky=0.654 ms/frame over 17 frames  fps=15  land=scarlet_wastes  dome=color
+[14:18:07] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q252_jei_r_behemothmoon_tete_selenienne.png  sky=0.656 ms/frame over 16 frames  fps=17  land=scarlet_wastes  dome=color
+[14:18:08] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q252_jei_u_behemothmoon_tete_selenienne.png  sky=0.700 ms/frame over 16 frames  fps=16  land=scarlet_wastes  dome=color
+[14:18:09] [Render thread] [INFO] [SkyShots] q235 done
+[14:18:14] [Render thread] [INFO] [SkyShots] done
+[14:18:14] [Render thread] [INFO] Stopping JEI
+[14:18:14] [Render thread] [INFO] Sending Runtime Unavailable...
+[14:18:14] [Render thread] [INFO] Stopping JEI GUI
+[14:18:14] [Render thread] [INFO] Sending Runtime Unavailable took 4.771 milliseconds
+[14:18:14] [Render thread] [INFO] Stopping!
+[14:18:14] [Server thread] [INFO] SkyTester lost connection: Disconnected
+[14:18:14] [Server thread] [INFO] SkyTester left the game
+[14:18:14] [Server thread] [INFO] Stopping singleplayer server as player logged out
+[14:18:14] [Server thread] [INFO] Stopping server
+[14:18:14] [Server thread] [INFO] Saving players
+[14:18:14] [Server thread] [INFO] Saving worlds
+[14:18:15] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:overworld
+[14:18:15] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/behemothmoon:memoire
+[14:18:15] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:the_end
+[14:18:15] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/behemothmoon:behemoon
+[14:18:16] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:the_nether
+[14:18:16] [Server thread] [INFO] ThreadedAnvilChunkStorage (skyshots_plain): All chunks are saved
+[14:18:16] [Server thread] [INFO] ThreadedAnvilChunkStorage (memoire): All chunks are saved
+[14:18:16] [Server thread] [INFO] ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[14:18:16] [Server thread] [INFO] ThreadedAnvilChunkStorage (behemoon): All chunks are saved
+[14:18:16] [Server thread] [INFO] ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[14:18:16] [Server thread] [INFO] ThreadedAnvilChunkStorage: All dimensions are saved
