@@ -113,7 +113,8 @@ public final class SentinellesGameTests {
     private static void assertUnhurt(LivingEntity entity, String what) {
         if (entity.isAlive() && entity.getHealth() < entity.getMaxHealth()) {
             throw new GameTestAssertException(what + " was hurt but should not have been (" + entity.getHealth() + "/"
-                    + entity.getMaxHealth() + ", last damage: " + lastDamage(entity) + ")");
+                    + entity.getMaxHealth() + ", last damage: " + lastDamage(entity) + ", it stands at " + entity.position()
+                    + ", its eyes in " + entity.level().getBlockState(BlockPos.containing(entity.getEyePosition())) + ")");
         }
         if (!entity.isAlive()) {
             throw new GameTestAssertException(what + " died but should not have been shot (" + lastDamage(entity) + ")");
