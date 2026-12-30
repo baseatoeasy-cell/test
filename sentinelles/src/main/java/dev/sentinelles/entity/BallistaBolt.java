@@ -28,18 +28,20 @@ public class BallistaBolt extends AbstractArrow {
     /** Who may be struck, who is a boss: known only to the bolt just shot (one saved in flight strikes nobody any more). */
     private Predicate<LivingEntity> targets = e -> false;
     private Predicate<LivingEntity> bosses = e -> false;
+    private double damage;
 
     public BallistaBolt(EntityType<? extends BallistaBolt> type, Level level) {
         super(type, level);
         pickup = Pickup.DISALLOWED;
     }
 
-    public BallistaBolt(Level level, Vec3 at, double damagePerSpeed, Predicate<LivingEntity> targets, Predicate<LivingEntity> bosses) {
+    public BallistaBolt(Level level, Vec3 at, double damage, Predicate<LivingEntity> targets, Predicate<LivingEntity> bosses) {
         this(ModEntities.BALLISTA_BOLT.get(), level);
         this.targets = targets;
         this.bosses = bosses;
         setPos(at);
-        setBaseDamage(damagePerSpeed);
+        this.damage = damage;
+        setBaseDamage(damage / TurretBlockEntity.ARROW_SPEED);
         setPierceLevel((byte) THROUGH);
         setKnockback(1);
     }
@@ -56,9 +58,8 @@ public class BallistaBolt extends AbstractArrow {
         }
         boolean boss = bosses.test(living);
         double base = getBaseDamage();
-        if (boss) {
-            setBaseDamage(base * SConfig.bossMultiplier());
-        }
+        // the same wound at any distance (an arrow's own depends on its speed)
+        setBaseDamage((damage * (boss ? SConfig.bossMultiplier() : 1.0) - 0.01) / Math.max(0.1, getDeltaMovement().length()));
         living.invulnerableTime = 0;
         super.onHitEntity(hit);
         setBaseDamage(base);

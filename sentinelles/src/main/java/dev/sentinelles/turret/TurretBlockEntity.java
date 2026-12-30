@@ -121,7 +121,7 @@ public class TurretBlockEntity extends BlockEntity implements MenuProvider {
     /** Gets the kill credit (XP, equipment, player loot) when the turret's owner is offline. */
     private static final GameProfile KILL_CREDIT_PROFILE =
             new GameProfile(UUID.fromString("5e471e11-e5c0-4d1e-9a7a-7e5e471e11e5"), "[Sentinelles]");
-    private static final double ARROW_SPEED = 3.0;
+    public static final double ARROW_SPEED = 3.0;
     private static final double SHELL_MAX_SPEED = 8.0;
     private static final double[] MORTAR_ANGLES = {75.0, 68.0, 81.0, 60.0};
 
@@ -1115,7 +1115,7 @@ public class TurretBlockEntity extends BlockEntity implements MenuProvider {
         Vec3 dir = velocity.normalize();
         Vec3 spawn = pivot().add(dir.scale(0.9));
         Player credit = killCredit(level, victim, owner);
-        dev.sentinelles.entity.BallistaBolt bolt = new dev.sentinelles.entity.BallistaBolt(level, spawn, damage() / ARROW_SPEED,
+        dev.sentinelles.entity.BallistaBolt bolt = new dev.sentinelles.entity.BallistaBolt(level, spawn, damage(),
                 this::isValidTarget, this::countsAsBoss);
         if (credit != null) {
             bolt.setOwner(credit);

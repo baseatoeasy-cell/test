@@ -185,7 +185,8 @@ public class TurretScreen extends AbstractContainerScreen<TurretMenu> {
 
         if (type.needsPower()) {
             int k = menu.data(TurretBlockEntity.DATA_ENERGY_K);
-            Component text = Component.literal(k + "k / " + (type.energyCapacity() / 1000) + "k FE");
+            Component text = Component.literal(type.energyCapacity() >= 1_000_000 ? String.format(java.util.Locale.ROOT, "%.2fM / %dM FE", k / 1000.0, type.energyCapacity() / 1_000_000)
+                    : k + "k / " + (type.energyCapacity() / 1000) + "k FE");
             int textY = type.usesEnergy() ? 23 : 67;
             graphics.drawString(font, text, 44 - font.width(text) / 2, textY, 0xFFFFFF, true);
         }
