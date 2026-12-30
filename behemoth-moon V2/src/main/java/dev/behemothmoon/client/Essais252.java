@@ -104,6 +104,9 @@ final class Essais252 {
         if (part.contains("sceau")) {
             sceau(server);
         }
+        if (part.contains("sac")) {
+            sac(server);
+        }
         if (part.contains("jei")) {
             Essais249.pages("q252", "behemothmoon:peuples_arc", "behemothmoon:lame_des_dragons", "behemothmoon:ignitium_ecarlate", "behemothmoon:sceau_eternel", "behemothmoon:relique_val", "behemothmoon:anneau_coeur_noir", "behemothmoon:marteau_dore",
                     "behemothmoon:festin_des_trois_peuples", "behemothmoon:plat_val", "behemothmoon:tete_selenienne");
@@ -413,11 +416,10 @@ final class Essais252 {
         }, 14);
         vue("THIRD_PERSON_FRONT");
         dis(server, q -> clic(false), 4);
-        photo("katana_0");
-        SkyShots.STEPS.add(mc -> 3);
-        photo("katana_1");
-        SkyShots.STEPS.add(mc -> 4);
-        photo("katana_2");
+        for (int k = 0; k < 8; k++) {
+            photo("katana_" + k);
+            SkyShots.STEPS.add(mc -> 2);
+        }
         vue("FIRST_PERSON");
         dis(server, q -> {
         }, 14);
@@ -800,6 +802,55 @@ final class Essais252 {
         dis(server, q -> {
         }, 20);
         dis(server, q -> log("it leaves " + w.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new AABB(p.blockPosition()).inflate(16)).stream().map(e -> e.getItem().toString()).toList()), 4);
+    }
+
+    // ------------------------------------------------------------------ the backpack of Vesh (its own mod)
+
+    private static void ouvrir() {
+        SkyShots.keepScreen = true;
+        p.gameMode.useItem(p, w, p.getMainHandItem(), InteractionHand.MAIN_HAND);
+    }
+
+    private static void sac(MinecraftServer server) {
+        dis(server, q -> {
+            Essais250.nu();
+            main(i("behemoon_backpacks:heliorite_backpack"));
+            ouvrir();
+            var m = p.containerMenu;
+            log("the heliorite one: " + m.getClass().getSimpleName() + ", " + m.slots.size() + " places in all");
+            V[0] = m.slots.size();
+            m.getSlot(0).set(new ItemStack(Items.DIAMOND, 64));
+            m.getSlot(239).set(new ItemStack(Items.EMERALD, 7));
+        }, 20);
+        Essais250.ferme();
+        dis(server, q -> {
+            p.closeContainer();
+            ItemStack e = i("braise_de_vesh"), h = i("heliorite");
+            ItemStack v = Essais.craft(e, i("khar_zuul_heart"), e, h, p.getMainHandItem(), h, e, h, e);
+            log("made: " + v + " " + Essais250.bulle(v));
+            main(v);
+        }, 10);
+        dis(server, q -> {
+            ouvrir();
+            var m = p.containerMenu;
+            ok(p.getMainHandItem().is(i("behemoon_backpacks:vesh_backpack").getItem()) && m.slots.size() == V[0] + 40 && m.getSlot(0).getItem().getCount() == 64 && m.getSlot(239).getItem().is(Items.EMERALD),
+                    "the backpack of Vesh: " + m.slots.size() + " places in all, kept " + m.getSlot(0).getItem() + " and " + m.getSlot(239).getItem());
+            m.getSlot(279).set(new ItemStack(Items.NETHER_STAR));
+        }, 20);
+        photo("sac");
+        Essais250.ferme();
+        dis(server, q -> {
+            p.closeContainer();
+            var a = server.getAdvancements().getAdvancement(new ResourceLocation("behemoon_backpacks", "vesh"));
+            ok(a != null && p.getAdvancements().getOrStartProgress(a).isDone(), "its advancement");
+            BlockPos at = o.offset(0, 0, 3);
+            p.setShiftKeyDown(true);
+            p.gameMode.useItemOn(p, w, p.getMainHandItem(), InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(at.below()).add(0, 0.5, 0), Direction.UP, at.below(), false));
+            p.setShiftKeyDown(false);
+            log("set down: " + w.getBlockState(at));
+            SkyShots.look(server, new Vec3(o.getX() + 0.5, o.getY(), o.getZ() + 1), new Vec3(at.getX() + 0.5, at.getY() + 0.5, at.getZ() + 0.5));
+        }, 14);
+        photo("sac_pose");
     }
 
     // ------------------------------------------------------------------ the anvil, and death
