@@ -21,6 +21,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
@@ -119,9 +120,50 @@ public final class Lames {
                 }
             }
             case "katana_khar_zuul" -> eclipse(p, w);
+            case "soif_ysmera" -> nova(p, w);
             default -> {
             }
         }
+    }
+
+    /** v2.49.0 - Ysmera's Thirst: what it has drunk, all around at once; each one struck gives life back. */
+    public static final float NOVA = 360;
+
+    private static void nova(ServerPlayer p, ServerLevel w) {
+        ItemStack s = p.getMainHandItem();
+        int a = dev.behemothmoon.alliances.SangYsmera.contient(s);
+        if (a < dev.behemothmoon.alliances.SangYsmera.NOVA) {
+            p.displayClientMessage(Component.translatable("behemothmoon.alliances.soif.vide", String.format("%,d", a), String.format("%,d", dev.behemothmoon.alliances.SangYsmera.NOVA)).withStyle(ChatFormatting.RED), true);
+            return;
+        }
+        dev.behemothmoon.alliances.SangYsmera.met(s, a - dev.behemothmoon.alliances.SangYsmera.NOVA, dev.behemothmoon.alliances.SangYsmera.LAME);
+        repos(p, "soif_ysmera", 160);
+        Vec3 c = p.position().add(0, 0.9, 0);
+        float k = NOVA * Pouvoirs.force(p);
+        for (int r = 1; r <= 6; r++) {
+            final int d = r;
+            Greffes.plusTard(p, r, () -> {
+                for (int i = 0; i < d * 12; i++) {
+                    double t = i * Math.PI * 2 / (d * 12);
+                    poudre(w, c.add(Math.cos(t) * d, 0, Math.sin(t) * d), 0.8F, 0.04F, 0.12F, 2, 0.12);
+                }
+            });
+        }
+        w.playSound(null, p.blockPosition(), SoundEvents.WARDEN_HEARTBEAT, SoundSource.PLAYERS, 2.0F, 1.2F);
+        w.playSound(null, p.blockPosition(), SoundEvents.TRIDENT_THUNDER, SoundSource.PLAYERS, 0.5F, 1.8F);
+        Greffes.plusTard(p, 3, () -> {
+            int n = 0;
+            for (LivingEntity e : Pouvoirs.autour(p, c, 6, x -> Pouvoirs.passant(p, x))) {
+                if (Pouvoirs.frapper(p, e, w.damageSources().indirectMagic(p, p), k, 0)) {
+                    n++;
+                    Pouvoirs.pousser(e, e.position().subtract(c), Pouvoirs.lourd(e) ? 0.1 : 0.6, Pouvoirs.lourd(e) ? 0 : 0.3);
+                }
+            }
+            p.heal(Math.min(20, n * 4));
+            if (n >= 3) {
+                ModTriggers.award(p, "soif_etanchee");
+            }
+        });
     }
 
     private static void souffle(ServerPlayer p, ServerLevel w, int t, float k) {

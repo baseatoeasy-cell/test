@@ -21,9 +21,11 @@ import net.minecraftforge.registries.ForgeRegistries;
  * <p>v2.18.0 - each species lives by its sheet (CreatureBrain): movement kind (ground, swim, hover, glide, flyer),
  * routine actions played as clip sequences (the body holds still and keeps its heading meanwhile), reactions.
  */
-public class BehemoonCreature extends PathfinderMob {
+public class BehemoonCreature extends PathfinderMob implements net.minecraft.world.entity.OwnableEntity {
 
     private static final EntityDataAccessor<String> CLIP = SynchedEntityData.defineId(BehemoonCreature.class, EntityDataSerializers.STRING);
+    /** v2.49.0 - a player's familiar: it is in nobody's way. */
+    private static final EntityDataAccessor<Boolean> FAMILIER = SynchedEntityData.defineId(BehemoonCreature.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Integer> CLIP_START = SynchedEntityData.defineId(BehemoonCreature.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> CLIP_LOOP = SynchedEntityData.defineId(BehemoonCreature.class, EntityDataSerializers.BOOLEAN);
     /** A clip forced by the test command: kept until another command. */
@@ -222,6 +224,7 @@ public class BehemoonCreature extends PathfinderMob {
     @Override
     protected void defineSynchedData() {
         super.defineSynchedData();
+        entityData.define(FAMILIER, false);
         entityData.define(CLIP, "");
         entityData.define(CLIP_START, 0);
         entityData.define(CLIP_LOOP, true);
@@ -469,7 +472,17 @@ public class BehemoonCreature extends PathfinderMob {
      */
     @Override
     protected void customServerAiStep() {
+        if (familier) {
+            dev.behemothmoon.alliances.Familier.voler(this); // v2.49.0
+            return;
+        }
         super.customServerAiStep();
+        if (dev.behemothmoon.alliances.Serviteurs.est(this)) {
+            dev.behemothmoon.alliances.Serviteurs.vivre(this);
+            if (isRemoved()) {
+                return;
+            }
+        }
         if (pierre != null && tickCount % 40 == 3) {
             dev.behemothmoon.ronde.Soldats.verifier(this);
         }
@@ -583,7 +596,7 @@ public class BehemoonCreature extends PathfinderMob {
 
     @Override
     public boolean shouldDropExperience() {
-        return !(ValcorneLife.is(this) && ValcorneLife.young(this)) && !baby() && super.shouldDropExperience();
+        return !dev.behemothmoon.alliances.Serviteurs.est(this) && !(ValcorneLife.is(this) && ValcorneLife.young(this)) && !baby() && super.shouldDropExperience();
     }
 
     /** v2.21.0 - the variant says what it is: "Valcorne mâle", "Valcorne femelle", "Petit Valcorne". */
@@ -609,6 +622,9 @@ public class BehemoonCreature extends PathfinderMob {
 
     @Override
     public net.minecraft.world.InteractionResult mobInteract(Player player, net.minecraft.world.InteractionHand hand) {
+        if (!level().isClientSide && dev.behemothmoon.alliances.Serviteurs.est(this)) {
+            return dev.behemothmoon.alliances.Serviteurs.clic(this, player, hand); // v2.49.0
+        }
         net.minecraft.world.item.ItemStack held = player.getItemInHand(hand);
         if (held.getItem() instanceof net.minecraft.world.item.SpawnEggItem egg && egg.spawnsEntity(held.getTag(), getType())
                 && ValcorneLife.is(this) && !ValcorneLife.young(this)) {
@@ -640,6 +656,9 @@ public class BehemoonCreature extends PathfinderMob {
         // v2.26.0 - what it does not feel (a golem in its recess, a bat on its vault) wakes nothing and drops no tail
         if (!level().isClientSide && isInvulnerableTo(source)) {
             return false;
+        }
+        if (!level().isClientSide && dev.behemothmoon.alliances.Serviteurs.est(this) && dev.behemothmoon.alliances.Serviteurs.epargne(this, source)) {
+            return false; // v2.49.0
         }
         // v2.27.0 - the Graveur's rune of repulsion
         if (!level().isClientSide) {
@@ -864,6 +883,54 @@ public class BehemoonCreature extends PathfinderMob {
     public LivingEntity hunting;
     /** v2.23.0 - the player who tamed it (Loup des iles), saved. */
     public java.util.UUID owner;
+    /** v2.49.0 - a soldier of the Legion in its owner's service (alliances.Serviteurs): the ticks left to it; raised by the Scarlet Focus or bound by the oath. */
+    public int service;
+    public boolean releve;
+    /** v2.49.0 - a familiar Moonpecker (alliances.Familier): nothing of it is saved. */
+    public boolean familier;
+    public int immobile, coups, patience;
+    public net.minecraft.core.BlockPos minerai;
+    public net.minecraft.world.item.ItemStack trouvaille = net.minecraft.world.item.ItemStack.EMPTY;
+
+    public void familier(boolean on) {
+        familier = on;
+        entityData.set(FAMILIER, on);
+    }
+
+    @Override
+    public boolean shouldBeSaved() {
+        return !familier && super.shouldBeSaved();
+    }
+
+    @Override
+    public boolean isPickable() {
+        return !entityData.get(FAMILIER) && super.isPickable();
+    }
+
+    @Override
+    protected void pushEntities() {
+        if (!entityData.get(FAMILIER)) {
+            super.pushEntities();
+        }
+    }
+
+    /** What the other mods read: only a servant of the Legion says whose it is (the tamed wolves are as before). */
+    @Override
+    public java.util.UUID getOwnerUUID() {
+        return dev.behemothmoon.alliances.Serviteurs.est(this) ? owner : null;
+    }
+
+    @Override
+    public boolean isAlliedTo(net.minecraft.world.entity.Entity e) {
+        return dev.behemothmoon.alliances.Serviteurs.est(this) && e != null && e.getUUID().equals(owner) || super.isAlliedTo(e);
+    }
+
+    @Override
+    protected void dropAllDeathLoot(net.minecraft.world.damagesource.DamageSource source) {
+        if (!dev.behemothmoon.alliances.Serviteurs.est(this)) {
+            super.dropAllDeathLoot(source);
+        }
+    }
     /** v2.23.0 - a tamed wolf: sitting, harnessed, its next brushing, called back by the whistle until. */
     public boolean sitting;
     public boolean harnessed;
@@ -1029,7 +1096,7 @@ public class BehemoonCreature extends PathfinderMob {
 
     @Override
     public boolean isPushable() {
-        return !"fixed".equals(baseSpecies().move()) && super.isPushable();
+        return !"fixed".equals(baseSpecies().move()) && !entityData.get(FAMILIER) && super.isPushable();
     }
 
     @Override
@@ -1221,6 +1288,8 @@ public class BehemoonCreature extends PathfinderMob {
             tag.putBoolean("Sitting", sitting);
             tag.putBoolean("Harnessed", harnessed);
             tag.putLong("BrushNext", brushNext);
+            tag.putInt("Service", service);
+            tag.putBoolean("Raised", releve);
         }
         if (ValcorneLife.is(this)) {
             tag.putLong("LoveUntil", loveUntil);
@@ -1265,6 +1334,8 @@ public class BehemoonCreature extends PathfinderMob {
         }
         if (tag.hasUUID("Owner")) {
             owner = tag.getUUID("Owner");
+            service = tag.getInt("Service");
+            releve = tag.getBoolean("Raised");
             sitting = tag.getBoolean("Sitting");
             brushNext = tag.getLong("BrushNext");
             if (tag.getBoolean("Harnessed")) {

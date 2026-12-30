@@ -40,6 +40,7 @@ public final class BMConfig {
     public static final ForgeConfigSpec.IntValue GLOIRE_FORTUNE;
     /** v2.45.0 - the rifts of the worlds. */
     public static final ForgeConfigSpec.IntValue RIFT_MINUTES;
+    public static final ForgeConfigSpec.IntValue STAR_MINUTES;
     public static final ForgeConfigSpec.ConfigValue<List<? extends String>> GLOIRE_EFFECTS;
     public static final ForgeConfigSpec.ConfigValue<List<? extends String>> CYCLE_WEIGHTS;
 
@@ -448,6 +449,10 @@ public final class BMConfig {
 
         b.comment(" Rifts of the worlds: on Behemoon, outside the Vale, another dimension of the pack may tear the sky near a player.").push("rifts");
         RIFT_MINUTES = b.comment("About how many minutes a player waits between two rifts (0: none open by themselves; the key of worlds still works).").defineInRange("minutes_between_rifts", 20, 0, 1440);
+        b.pop();
+
+        b.comment(" Falling stars: on Behemoon, now and then, one comes down near a player and leaves star glass. It breaks nothing.").push("falling_stars");
+        STAR_MINUTES = b.comment("About how many minutes a player waits between two stars (0: none).").defineInRange("minutes_between_stars", 15, 0, 1440);
         b.pop();
 
         b.comment(

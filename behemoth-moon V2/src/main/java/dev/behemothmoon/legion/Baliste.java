@@ -456,7 +456,7 @@ public final class Baliste {
         @Override
         public boolean canUse() {
             LivingEntity t = m.getTarget();
-            if (Math.floorMod(m.level().getGameTime() - m.getId(), 20L) >= 2 || t == null || !t.isAlive() || m.asleep || m.busy()) {
+            if (m.owner != null || Math.floorMod(m.level().getGameTime() - m.getId(), 20L) >= 2 || t == null || !t.isAlive() || m.asleep || m.busy()) {
                 return false;
             }
             double d = m.distanceToSqr(t);

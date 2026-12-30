@@ -45,6 +45,8 @@ public class MeteorEntity extends ThrowableItemProjectile {
     /** A harmless shooting star of the Moon Merchant's shower: touches nothing alive, may leave a shard. */
     private boolean shower = false;
     private boolean dropShard = false;
+    /** v2.49.0 - a star of Behemoon: it leaves star glass where it lands. */
+    public boolean verre;
 
     public MeteorEntity(EntityType<? extends MeteorEntity> type, Level level) {
         super(type, level);
@@ -173,6 +175,9 @@ public class MeteorEntity extends ThrowableItemProjectile {
             level.sendParticles(ParticleTypes.END_ROD, at.x, at.y + 0.2, at.z, 18, 0.25, 0.25, 0.25, 0.12);
             level.sendParticles(ParticleTypes.FIREWORK, at.x, at.y + 0.2, at.z, 6, 0.2, 0.2, 0.2, 0.05);
             level.playSound(null, at.x, at.y, at.z, ModSounds.STAR_IMPACT.get(), SoundSource.AMBIENT, 0.45F, 1.2F + random.nextFloat() * 0.3F);
+            if (verre) {
+                dev.behemothmoon.alliances.Etoiles.touche(level, at);
+            }
             if (dropShard) {
                 net.minecraft.world.entity.item.ItemEntity shard = new net.minecraft.world.entity.item.ItemEntity(level, at.x, at.y + 0.4, at.z,
                         new net.minecraft.world.item.ItemStack(ModItems.BEHEMOTH_SHARD.get()));
@@ -207,6 +212,7 @@ public class MeteorEntity extends ThrowableItemProjectile {
         tag.putFloat("MeteorDamage", damage);
         tag.putBoolean("Shower", shower);
         tag.putBoolean("DropShard", dropShard);
+        tag.putBoolean("StarGlass", verre);
     }
 
     @Override
@@ -215,5 +221,6 @@ public class MeteorEntity extends ThrowableItemProjectile {
         damage = tag.getFloat("MeteorDamage");
         shower = tag.getBoolean("Shower");
         dropShard = tag.getBoolean("DropShard");
+        verre = tag.getBoolean("StarGlass");
     }
 }

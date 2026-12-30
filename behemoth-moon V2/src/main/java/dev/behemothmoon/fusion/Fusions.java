@@ -159,7 +159,8 @@ public final class Fusions {
 
     /** What only the forge of the Heliorite anvil can set, at a price that nothing lowers. */
     public static boolean aLaForge(ItemStack s) {
-        return s.getItem() instanceof Greffon || s.is(objet("alliage_des_arts")) || dev.behemothmoon.arsenal.Alliages.aLaForge(s);
+        return s.getItem() instanceof Greffon || s.is(objet("alliage_des_arts")) || dev.behemothmoon.arsenal.Alliages.aLaForge(s)
+                || s.is(objet("verre_d_etoile")); // v2.49.0
     }
 
     public static Item objet(String id) {

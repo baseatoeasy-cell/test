@@ -142,6 +142,21 @@ public final class ArsenalClient {
             super.render(a, yaw, partial, ps, buffers, light);
         }
 
+        /** v2.49.0 - looked at, it says its name and what it holds (Alexandre, 30/12: he did not know which gems, nor how). */
+        @Override
+        protected boolean shouldShowName(Automate a) {
+            return entityRenderDispatcher.crosshairPickEntity == a && !a.isDeadOrDying();
+        }
+
+        @Override
+        protected void renderNameTag(Automate a, net.minecraft.network.chat.Component nom, PoseStack ps, MultiBufferSource buffers, int light) {
+            super.renderNameTag(a, a.ligne(), ps, buffers, light);
+            ps.pushPose();
+            ps.translate(0, 0.27, 0);
+            super.renderNameTag(a, nom, ps, buffers, light);
+            ps.popPose();
+        }
+
         /** Two threads of light about a third, from the stone of its hand to what it mends. */
         private static void rayon(Automate a, Entity but, Vector3f main, PoseStack ps, MultiBufferSource buffers, float partial, double t) {
             HeritageClient.Encre g = new HeritageClient.Encre(buffers.getBuffer(HeritageClient.lumiere()), ps.last().pose(), Vec3.ZERO);

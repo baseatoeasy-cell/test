@@ -77,6 +77,7 @@ public final class Automate extends PathfinderMob implements OwnableEntity {
     public static final int PAR_GEMME = 400, GEMMES = 64, IMPULSION = 15, LENTE = 2;
     public static final double LOIN = 24, PORTEE = 7;
     private BlockPos poste;
+    private int rappel;
 
     public Automate(EntityType<? extends Automate> t, Level l) {
         super(t, l);
@@ -251,6 +252,10 @@ public final class Automate extends PathfinderMob implements OwnableEntity {
             if (!voit || tickCount % 10 != 0 || !(level() instanceof ServerLevel w)) {
                 return;
             }
+            if (charge() <= 0 && tickCount >= rappel && getOwner() instanceof ServerPlayer p) {
+                rappel = tickCount + 6000; // (it says so once in five minutes at most)
+                p.displayClientMessage(Component.translatable("behemothmoon.arsenal.automate.manque").withStyle(ChatFormatting.YELLOW), false);
+            }
             float avant = but.getHealth();
             but.heal(charge() > 0 ? Math.min(IMPULSION, charge()) : LENTE);
             if (charge() > 0) {
@@ -353,15 +358,18 @@ public final class Automate extends PathfinderMob implements OwnableEntity {
         }
         ItemStack s = p.getItemInHand(h);
         if (s.is(MoonSets.SELENITE_GEM.get())) {
-            int place = (PAR_GEMME * GEMMES - charge()) / PAR_GEMME, n = Math.min(place, p.isSecondaryUseActive() ? s.getCount() : 1);
+            int place = (PAR_GEMME * GEMMES - charge()) / PAR_GEMME, n = Math.min(place, s.getCount()); // (v2.49.0: all he holds, without sneaking)
             if (n > 0) {
                 charge(charge() + n * PAR_GEMME);
                 if (!p.getAbilities().instabuild) {
                     s.shrink(n);
                 }
                 level().playSound(null, blockPosition(), SoundEvents.AMETHYST_CLUSTER_PLACE, SoundSource.NEUTRAL, 1.0F, 1.2F);
+                ((ServerLevel) level()).sendParticles(ParticleTypes.HAPPY_VILLAGER, getX(), getY() + 1, getZ(), 10, 0.35, 0.5, 0.35, 0);
+                p.displayClientMessage(Component.translatable("behemothmoon.arsenal.automate.recu", n, gemmes(), GEMMES).withStyle(ChatFormatting.GREEN), true);
+            } else {
+                p.displayClientMessage(Component.translatable("behemothmoon.arsenal.automate.plein", GEMMES).withStyle(ChatFormatting.YELLOW), true);
             }
-            etat(p);
         } else if (p.isSecondaryUseActive()) {
             etat(p);
         } else {
@@ -370,13 +378,25 @@ public final class Automate extends PathfinderMob implements OwnableEntity {
             poste = g ? blockPosition() : null;
             getNavigation().stop();
             level().playSound(null, blockPosition(), SoundEvents.COMPARATOR_CLICK, SoundSource.NEUTRAL, 0.8F, g ? 0.8F : 1.2F);
-            p.displayClientMessage(Component.translatable("behemothmoon.arsenal.automate." + (g ? "garde" : "suit")).withStyle(ChatFormatting.AQUA), true);
+            var mot = Component.translatable("behemothmoon.arsenal.automate." + (g ? "garde" : "suit")).withStyle(ChatFormatting.AQUA);
+            p.displayClientMessage(charge() > 0 ? mot : mot.append(Component.literal(" - ")).append(Component.translatable("behemothmoon.arsenal.automate.faim").withStyle(ChatFormatting.YELLOW)), true);
         }
         return InteractionResult.CONSUME;
     }
 
+    /** Whole gems left in it. */
+    public int gemmes() {
+        return (charge() + PAR_GEMME - 1) / PAR_GEMME;
+    }
+
+    /** What is read above it, under its name: what it holds, or what it wants. */
+    public Component ligne() {
+        return gemmes() == 0 ? Component.translatable("behemothmoon.arsenal.automate.faim").withStyle(ChatFormatting.YELLOW)
+                : Component.translatable("behemothmoon.arsenal.automate.reste", gemmes(), GEMMES).withStyle(ChatFormatting.AQUA);
+    }
+
     private void etat(Player p) {
-        p.displayClientMessage(Component.translatable("behemothmoon.arsenal.automate.etat", (charge() + PAR_GEMME - 1) / PAR_GEMME, GEMMES, Math.round(getHealth()), Math.round(getMaxHealth())).withStyle(ChatFormatting.AQUA), true);
+        p.displayClientMessage(Component.translatable("behemothmoon.arsenal.automate.etat", gemmes(), GEMMES, Math.round(getHealth()), Math.round(getMaxHealth())).withStyle(ChatFormatting.AQUA), true);
     }
 
     @Override

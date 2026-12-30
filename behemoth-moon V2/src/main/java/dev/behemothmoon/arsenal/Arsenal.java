@@ -55,6 +55,7 @@ public final class Arsenal {
         ITEMS.register("peuples_marteau", () -> new Lame("peuples_marteau", 63, -3.1F, 8000, 0.5));
         ITEMS.register("lame_des_dragons", () -> new Lame("lame_des_dragons", 49, -2.4F, 7600, 0.5));
         ITEMS.register("katana_khar_zuul", () -> new Lame("katana_khar_zuul", 43, -2.0F, 7000, 0.5));
+        ITEMS.register("soif_ysmera", () -> new Lame("soif_ysmera", 47, -2.2F, 7600, 0.5)); // v2.49.0
         ITEMS.register("marteau_dore", MarteauDore::new);
         for (Reliques.Peuple p : Reliques.Peuple.values()) {
             ITEMS.register(p.id, () -> new Reliques.Relique(p));

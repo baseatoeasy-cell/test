@@ -97,6 +97,7 @@ public final class BehemothMoon {
         dev.behemothmoon.aelthir.MiroirAelthir.register(modBus);
         dev.behemothmoon.fusion.Fusions.register(modBus); // v2.44.0: what melts the pack's mods together
         dev.behemothmoon.arsenal.Arsenal.register(modBus); // v2.48.0: weapons, relics and companions
+        dev.behemothmoon.alliances.Alliances.register(modBus); // v2.49.0: the last twelve bonds between mods
         if (net.minecraftforge.fml.ModList.get().isLoaded("irons_spellbooks")) {
             dev.behemothmoon.sorts.Parchemins.register(modBus); // v2.46.0: the bosses' spells
         }

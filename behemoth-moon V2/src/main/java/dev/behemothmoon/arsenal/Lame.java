@@ -121,11 +121,26 @@ public final class Lame extends SwordItem implements Heritages.Relief {
             case "peuples_lame" -> ChatFormatting.AQUA;
             case "peuples_marteau" -> ChatFormatting.RED;
             case "lame_des_dragons" -> ChatFormatting.LIGHT_PURPLE;
+            case "soif_ysmera" -> ChatFormatting.DARK_RED;
             default -> ChatFormatting.GOLD;
         });
+        if (dev.behemothmoon.alliances.SangYsmera.soif(s)) {
+            t.add(dev.behemothmoon.alliances.SangYsmera.jauge(s, dev.behemothmoon.alliances.SangYsmera.LAME));
+        }
         if (Peuples.est(s)) {
             t.add(Component.translatable("behemothmoon.arsenal.peuples.changer").withStyle(ChatFormatting.WHITE));
         }
+    }
+
+    /** v2.49.0 - Ysmera's Thirst holds blood. */
+    @Override
+    public net.minecraftforge.common.capabilities.ICapabilityProvider initCapabilities(ItemStack s, @org.jetbrains.annotations.Nullable net.minecraft.nbt.CompoundTag nbt) {
+        return id.equals("soif_ysmera") ? dev.behemothmoon.alliances.SangYsmera.cuve(s, dev.behemothmoon.alliances.SangYsmera.LAME) : super.initCapabilities(s, nbt);
+    }
+
+    @Override
+    public boolean shouldCauseReequipAnimation(ItemStack a, ItemStack b, boolean change) {
+        return id.equals("soif_ysmera") ? change || a.getItem() != b.getItem() : super.shouldCauseReequipAnimation(a, b, change);
     }
 
     @Override

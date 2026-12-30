@@ -83,13 +83,16 @@ public final class LegionBrain {
 
     /** A soldier or a beast of the Legion (Korvath's and Ysmera's included). */
     public static boolean legion(Entity e) {
-        return e instanceof BehemoonCreature c && c.baseSpecies().behavior.has("legion");
+        return e instanceof BehemoonCreature c && c.baseSpecies().behavior.has("legion") && c.owner == null; // (v2.49.0: one in a player's service is of it no more)
     }
 
     static boolean foe(BehemoonCreature m, Entity e) {
         // v2.33.0 - the Val's royal guards have their own friends and foes
         if (RoyalGuard.is(m)) {
             return RoyalGuard.foe(m, e);
+        }
+        if (dev.behemothmoon.alliances.Serviteurs.est(m)) {
+            return dev.behemothmoon.alliances.Serviteurs.foe(m, e); // v2.49.0
         }
         if (!(e instanceof LivingEntity l) || e == m || !l.isAlive() || legion(e)) {
             return false;
@@ -123,7 +126,7 @@ public final class LegionBrain {
         if (l instanceof net.minecraft.world.entity.decoration.ArmorStand || l.isInvulnerable() || legion(l) || l instanceof dev.behemothmoon.val.BehemoonElder) {
             return false;
         }
-        if (RoyalGuard.friend(l) || l instanceof net.minecraft.world.entity.npc.AbstractVillager || l instanceof net.minecraft.world.entity.animal.AbstractGolem
+        if (RoyalGuard.friend(l) || dev.behemothmoon.alliances.Serviteurs.est(l) || l instanceof net.minecraft.world.entity.npc.AbstractVillager || l instanceof net.minecraft.world.entity.animal.AbstractGolem
                 || l instanceof dev.behemothmoon.entity.TravellerMob || l instanceof net.minecraft.world.entity.monster.Enemy) {
             return true;
         }
@@ -142,6 +145,7 @@ public final class LegionBrain {
             goals.addGoal(0, new dev.behemothmoon.legion.Baliste.Tir(m));
         }
         goals.addGoal(3, new dev.behemothmoon.ronde.Soldats.Portes(m));
+        goals.addGoal(3, new dev.behemothmoon.alliances.Serviteurs.Suivre(m)); // v2.49.0
         goals.addGoal(4, new dev.behemothmoon.ronde.Soldats.Consignes(m)); // v2.41.0 - the orders of his round stone, if he has one
         if (b.has("patrol")) {
             goals.addGoal(5, new PatrolGoal(m));
@@ -1755,7 +1759,7 @@ public final class LegionBrain {
 
         @Override
         public boolean canUse() {
-            return m.pierre == null && m.getTarget() == null && !m.busy() && Math.floorMod(m.level().getGameTime() - m.getId(), 20L) < 2 && !(TuskerLife.is(m) && TuskerLife.calmed(m));
+            return m.pierre == null && m.owner == null && m.getTarget() == null && !m.busy() && Math.floorMod(m.level().getGameTime() - m.getId(), 20L) < 2 && !(TuskerLife.is(m) && TuskerLife.calmed(m));
         }
 
         @Override
@@ -1840,7 +1844,7 @@ public final class LegionBrain {
             if (m.home == null) {
                 m.home = m.blockPosition();
             }
-            if (m.pierre != null || m.baseSpecies().behavior.has("patrol") && !(TuskerLife.is(m) && TuskerLife.calmed(m)) || m.isLeashed() || m.baby()) {
+            if (m.pierre != null || dev.behemothmoon.alliances.Serviteurs.est(m) || m.baseSpecies().behavior.has("patrol") && !(TuskerLife.is(m) && TuskerLife.calmed(m)) || m.isLeashed() || m.baby()) {
                 return false;
             }
             // v2.35.0 - those who make rounds (soldiers, golem) come back from beyond them
