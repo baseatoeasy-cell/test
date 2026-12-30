@@ -124,7 +124,8 @@ public final class Festin extends HorizontalDirectionalBlock {
             w.sendParticles(ParticleTypes.HAPPY_VILLAGER, at.getX() + 0.5, at.getY() + 0.6, at.getZ() + 0.5, 12, 0.4, 0.2, 0.4, 0.02);
             int rang = Math.min(4, c.size()); // (amplifier: II alone, V at four)
             for (UUID u : c.keySet()) {
-                if (w.getServer().getPlayerList().getPlayer(u) instanceof ServerPlayer o && o.isAlive()) {
+                ServerPlayer o = w.getServer().getPlayerList().getPlayer(u);
+                if (o != null && o.isAlive()) {
                     float part = o.getHealth() / o.getMaxHealth();
                     o.addEffect(new MobEffectInstance(Arsenal.EFFET_FESTIN.get(), DUREE, rang, false, true));
                     o.setHealth(Math.max(o.getHealth(), part * o.getMaxHealth()));
@@ -134,7 +135,8 @@ public final class Festin extends HorizontalDirectionalBlock {
             ModTriggers.award(sp, "festin");
             if (c.size() >= 3) {
                 c.keySet().forEach(u -> {
-                    if (w.getServer().getPlayerList().getPlayer(u) instanceof ServerPlayer o) {
+                    ServerPlayer o = w.getServer().getPlayerList().getPlayer(u);
+                    if (o != null) {
                         ModTriggers.award(o, "festin_partage");
                     }
                 });
