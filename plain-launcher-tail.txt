@@ -1,0 +1,200 @@
+[13:50:27] [Render thread] [INFO] Preparing spawn area: 87%
+[13:50:27] [Render thread] [INFO] Preparing spawn area: 90%
+[13:50:28] [Render thread] [INFO] Preparing spawn area: 93%
+[13:50:28] [Render thread] [INFO] Preparing spawn area: 97%
+[13:50:29] [Server thread] [INFO] Successfully initialized permission handler forge:default_handler
+[13:50:29] [Server thread] [INFO] {iceandfire:fire_dragon_roost=true, iceandfire:fire_lily=true, iceandfire:spawn_dragon_skeleton_fire=true, iceandfire:lightning_dragon_roost=true, iceandfire:spawn_dragon_skeleton_lightning=true, iceandfire:ice_dragon_roost=true, iceandfire:ice_dragon_cave=true, iceandfire:lightning_dragon_cave=true, iceandfire:cyclops_cave=true, iceandfire:spawn_wandering_cyclops=true, iceandfire:spawn_sea_serpent=true, iceandfire:frost_lily=true, iceandfire:hydra_cave=true, iceandfire:lightning_lily=true, iceandfire:pixie_village=true, iceandfire:myrmex_hive_jungle=true, iceandfire:myrmex_hive_desert=true, iceandfire:silver_ore=true, iceandfire:siren_island=true, iceandfire:spawn_dragon_skeleton_ice=true, iceandfire:spawn_stymphalian_bird=true, iceandfire:fire_dragon_cave=true, iceandfire:sapphire_ore=true, iceandfire:spawn_hippocampus=true, iceandfire:spawn_death_worm=true}
+[13:50:29] [Server thread] [INFO] {TROLL_S=true, HIPPOGRYPH=true, AMPHITHERE=true, COCKATRICE=true, TROLL_M=true, DREAD_LICH=true, TROLL_F=true}
+[13:50:29] [Render thread] [INFO] Time elapsed: 24371 ms
+[13:50:29] [Server thread] [INFO] Behemoth Moon: 21 mob(s) can spawn under the Behemoth Moon: iceandfire:stymphalian_bird, minecraft:phantom, minecraft:blaze, cataclysm:deepling_brute, cataclysm:deepling_angler, cataclysm:deepling_warlock, cataclysm:deepling_priest, cataclysm:lionfish, cataclysm:coralssus, minecraft:drowned, minecraft:guardian, iceandfire:siren, iceandfire:sea_serpent, iceandfire:myrmex_soldier, iceandfire:myrmex_sentinel, iceandfire:dread_ghoul, iceandfire:dread_thrall, iceandfire:dread_knight, iceandfire:dread_scuttler, cataclysm:amethyst_crab, cataclysm:koboleton
+[13:50:29] [Server thread] [WARN] Behemoth Moon: mob 'mutantmonsters:mutant_zombie' not found (mod not installed or wrong id) - skipped.
+[13:50:29] [Server thread] [WARN] Behemoth Moon: mob 'mutantmonsters:mutant_skeleton' not found (mod not installed or wrong id) - skipped.
+[13:50:29] [Server thread] [WARN] Behemoth Moon: mob 'mutantmonsters:mutant_creeper' not found (mod not installed or wrong id) - skipped.
+[13:50:29] [Server thread] [WARN] Behemoth Moon: mob 'mutantmonsters:mutant_enderman' not found (mod not installed or wrong id) - skipped.
+[13:50:29] [Server thread] [WARN] Behemoth Moon: mob 'born_in_chaos_v1:nightmare_stalker' not found (mod not installed or wrong id) - skipped.
+[13:50:29] [Server thread] [WARN] Behemoth Moon: mob 'born_in_chaos_v1:lifestealer' not found (mod not installed or wrong id) - skipped.
+[13:50:29] [Server thread] [WARN] Behemoth Moon: mob 'born_in_chaos_v1:scarlet_persecutor' not found (mod not installed or wrong id) - skipped.
+[13:50:29] [Server thread] [WARN] Behemoth Moon: mob 'born_in_chaos_v1:skeleton_thrasher' not found (mod not installed or wrong id) - skipped.
+[13:50:29] [Server thread] [WARN] Behemoth Moon: mob 'born_in_chaos_v1:zombie_bruiser' not found (mod not installed or wrong id) - skipped.
+[13:50:29] [Server thread] [WARN] Behemoth Moon: mob 'mowziesmobs:umvuthana_raptor' not found (mod not installed or wrong id) - skipped.
+[13:50:29] [Server thread] [WARN] Behemoth Moon: mob 'mowziesmobs:frostmaw' not found (mod not installed or wrong id) - skipped.
+[13:50:29] [Server thread] [WARN] Behemoth Moon: mob 'saintsdragons:latcher' not found (mod not installed or wrong id) - skipped.
+[13:50:29] [Server thread] [WARN] Behemoth Moon: mob 'saintsdragons:whettled' not found (mod not installed or wrong id) - skipped.
+[13:50:29] [Server thread] [WARN] Behemoth Moon: mob 'mowziesmobs:naga' not found (mod not installed or wrong id) - skipped.
+[13:50:29] [Server thread] [WARN] Behemoth Moon: mob 'alexscaves:vesper' not found (mod not installed or wrong id) - skipped.
+[13:50:29] [Server thread] [WARN] Behemoth Moon: mob 'aether:zephyr' not found (mod not installed or wrong id) - skipped.
+[13:50:29] [Server thread] [WARN] Behemoth Moon: mob 'twilightforest:wraith' not found (mod not installed or wrong id) - skipped.
+[13:50:29] [Server thread] [WARN] Behemoth Moon: mob 'twilightforest:carminite_ghastguard' not found (mod not installed or wrong id) - skipped.
+[13:50:29] [Server thread] [WARN] Behemoth Moon: mob 'upgrade_aquatic:great_thrasher' not found (mod not installed or wrong id) - skipped.
+[13:50:29] [Server thread] [WARN] Behemoth Moon: mob 'upgrade_aquatic:thrasher' not found (mod not installed or wrong id) - skipped.
+[13:50:29] [Server thread] [WARN] Behemoth Moon: mob 'alexscaves:deep_one_knight' not found (mod not installed or wrong id) - skipped.
+[13:50:29] [Server thread] [WARN] Behemoth Moon: mob 'alexscaves:deep_one_mage' not found (mod not installed or wrong id) - skipped.
+[13:50:29] [Server thread] [WARN] Behemoth Moon: mob 'alexscaves:deep_one' not found (mod not installed or wrong id) - skipped.
+[13:50:29] [Server thread] [WARN] Behemoth Moon: mob 'aquamirae:maw' not found (mod not installed or wrong id) - skipped.
+[13:50:29] [Server thread] [WARN] Behemoth Moon: mob 'aquamirae:anglerfish' not found (mod not installed or wrong id) - skipped.
+[13:50:29] [Server thread] [WARN] Behemoth Moon: mob 'aquamirae:eel' not found (mod not installed or wrong id) - skipped.
+[13:50:29] [Server thread] [WARN] Behemoth Moon: mob 'undergarden:gwib' not found (mod not installed or wrong id) - skipped.
+[13:50:29] [Server thread] [WARN] Behemoth Moon: mob 'deeperdarker:angler_fish' not found (mod not installed or wrong id) - skipped.
+[13:50:29] [Server thread] [WARN] Behemoth Moon: mob 'alexscaves:vallumraptor' not found (mod not installed or wrong id) - skipped.
+[13:50:29] [Server thread] [WARN] Behemoth Moon: mob 'alexscaves:tremorsaurus' not found (mod not installed or wrong id) - skipped.
+[13:50:29] [Server thread] [WARN] Behemoth Moon: mob 'alexscaves:underzealot' not found (mod not installed or wrong id) - skipped.
+[13:50:29] [Server thread] [WARN] Behemoth Moon: mob 'alexscaves:watcher' not found (mod not installed or wrong id) - skipped.
+[13:50:29] [Server thread] [WARN] Behemoth Moon: mob 'alexscaves:corrodent' not found (mod not installed or wrong id) - skipped.
+[13:50:29] [Server thread] [WARN] Behemoth Moon: mob 'alexscaves:magnetron' not found (mod not installed or wrong id) - skipped.
+[13:50:29] [Server thread] [WARN] Behemoth Moon: mob 'alexscaves:teletor' not found (mod not installed or wrong id) - skipped.
+[13:50:29] [Server thread] [WARN] Behemoth Moon: mob 'alexscaves:boundroid' not found (mod not installed or wrong id) - skipped.
+[13:50:29] [Server thread] [WARN] Behemoth Moon: mob 'alexscaves:brainiac' not found (mod not installed or wrong id) - skipped.
+[13:50:29] [Server thread] [WARN] Behemoth Moon: mob 'alexscaves:caniac' not found (mod not installed or wrong id) - skipped.
+[13:50:29] [Server thread] [WARN] Behemoth Moon: mob 'alexscaves:licowitch' not found (mod not installed or wrong id) - skipped.
+[13:50:29] [Server thread] [WARN] Behemoth Moon: mob 'alexscaves:forsaken' not found (mod not installed or wrong id) - skipped.
+[13:50:29] [Server thread] [WARN] Behemoth Moon: mob 'deeperdarker:shattered' not found (mod not installed or wrong id) - skipped.
+[13:50:29] [Server thread] [WARN] Behemoth Moon: mob 'deeperdarker:sculk_centipede' not found (mod not installed or wrong id) - skipped.
+[13:50:29] [Server thread] [WARN] Behemoth Moon: mob 'deeperdarker:sludge' not found (mod not installed or wrong id) - skipped.
+[13:50:29] [Server thread] [WARN] Behemoth Moon: mob 'deeperdarker:stalker' not found (mod not installed or wrong id) - skipped.
+[13:50:29] [Server thread] [WARN] Behemoth Moon: mob 'undergarden:rotling' not found (mod not installed or wrong id) - skipped.
+[13:50:29] [Server thread] [WARN] Behemoth Moon: mob 'undergarden:rotwalker' not found (mod not installed or wrong id) - skipped.
+[13:50:29] [Server thread] [WARN] Behemoth Moon: mob 'undergarden:rotbeast' not found (mod not installed or wrong id) - skipped.
+[13:50:29] [Server thread] [WARN] Behemoth Moon: mob 'undergarden:nargoyle' not found (mod not installed or wrong id) - skipped.
+[13:50:29] [Server thread] [WARN] Behemoth Moon: mob 'undergarden:muncher' not found (mod not installed or wrong id) - skipped.
+[13:50:29] [Server thread] [WARN] Behemoth Moon: mob 'undergarden:sploogie' not found (mod not installed or wrong id) - skipped.
+[13:50:29] [Server thread] [WARN] Behemoth Moon: mob 'undergarden:forgotten' not found (mod not installed or wrong id) - skipped.
+[13:50:29] [Server thread] [WARN] Behemoth Moon: mob 'twilightforest:troll' not found (mod not installed or wrong id) - skipped.
+[13:50:29] [Server thread] [WARN] Behemoth Moon: mob 'twilightforest:minotaur' not found (mod not installed or wrong id) - skipped.
+[13:50:29] [Server thread] [WARN] Behemoth Moon: mob 'twilightforest:king_spider' not found (mod not installed or wrong id) - skipped.
+[13:50:29] [Server thread] [WARN] Behemoth Moon: mob 'twilightforest:fire_beetle' not found (mod not installed or wrong id) - skipped.
+[13:50:29] [Server thread] [WARN] Behemoth Moon: mob 'twilightforest:pinch_beetle' not found (mod not installed or wrong id) - skipped.
+[13:50:29] [Server thread] [WARN] Behemoth Moon: mob 'twilightforest:redcap' not found (mod not installed or wrong id) - skipped.
+[13:50:29] [Server thread] [WARN] Behemoth Moon: mob 'twilightforest:blockchain_goblin' not found (mod not installed or wrong id) - skipped.
+[13:50:29] [Server thread] [WARN] Behemoth Moon: mob 'twilightforest:lower_goblin_knight' not found (mod not installed or wrong id) - skipped.
+[13:50:29] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'aether' (is the mod installed? is its id different?).
+[13:50:29] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'alexscaves' (is the mod installed? is its id different?).
+[13:50:29] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'aquamirae' (is the mod installed? is its id different?).
+[13:50:29] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'born_in_chaos_v1' (is the mod installed? is its id different?).
+[13:50:29] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'deeperdarker' (is the mod installed? is its id different?).
+[13:50:29] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'mowziesmobs' (is the mod installed? is its id different?).
+[13:50:29] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'mutantmonsters' (is the mod installed? is its id different?).
+[13:50:29] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'saintsdragons' (is the mod installed? is its id different?).
+[13:50:29] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'twilightforest' (is the mod installed? is its id different?).
+[13:50:29] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'undergarden' (is the mod installed? is its id different?).
+[13:50:29] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'upgrade_aquatic' (is the mod installed? is its id different?).
+[13:50:29] [Server thread] [INFO] Behemoth Moon: namespaces that have mobs: artifacts, behemothmoon, cataclysm, enigmaticlegacy, farmersdelight, forbidden_arcanus, iceandfire, minecraft
+[13:50:29] [Server thread] [INFO] Behemoth Moon: fix the list in config/behemothmoon-common.toml, then restart the world.
+[13:50:29] [Server thread] [INFO] Sending reload packet to clients
+[13:50:29] [Server thread] [INFO] Changing view distance to 8, from 10
+[13:50:29] [Server thread] [INFO] Changing simulation distance to 6, from 0
+[13:50:29] [Render thread] [WARN] Unable to parse the boolean system property 'java.net.preferIPv6Addresses':system - using the default value: false
+[13:50:29] [Render thread] [INFO] Mixing AccessorDisconnectedScreen from enigmaticlegacy.mixins.json into net.minecraft.client.gui.screens.DisconnectedScreen
+[13:50:30] [Netty Local Client IO #0] [INFO] Connected to a modded server.
+[13:50:30] [Server thread] [INFO] SkyTester[local:E:7a7fb8a4] logged in with entity id 175 at (3.5, 112.0, 5.5)
+[13:50:30] [Server thread] [INFO] SkyTester joined the game
+[13:50:31] [Server thread] [INFO] Logging in to local integrated server; no synchronization is required.
+[13:50:31] [Server thread] [INFO] Granting starter gear to SkyTester
+[13:50:31] [Render thread] [WARN] Unknown recipe category: cataclysm:weapon_fusion/cataclysm:weapon_infusion/gauntlet_of_bulwark
+[13:50:31] [Render thread] [WARN] Unknown recipe category: cataclysm:weapon_fusion/cataclysm:weapon_infusion/gauntlet_of_maelstrom
+[13:50:31] [Render thread] [WARN] Unknown recipe category: forbidden_arcanus:clibano_combustion/forbidden_arcanus:clibano_combustion/iron_ingot_from_clibano_combusting_raw_iron
+[13:50:31] [Render thread] [WARN] Unknown recipe category: forbidden_arcanus:clibano_combustion/forbidden_arcanus:clibano_combustion/gold_ingot_from_clibano_combusting_raw_gold
+[13:50:31] [Render thread] [WARN] Unknown recipe category: cataclysm:weapon_fusion/cataclysm:weapon_infusion/void_forge
+[13:50:31] [Render thread] [WARN] Unknown recipe category: forbidden_arcanus:clibano_combustion/forbidden_arcanus:clibano_combustion/copper_ingot_from_clibano_combusting_raw_copper
+[13:50:31] [Render thread] [WARN] Unknown recipe category: forbidden_arcanus:clibano_combustion/forbidden_arcanus:clibano_combustion/rune_from_clibano_combusting
+[13:50:31] [Render thread] [WARN] Unknown recipe category: forbidden_arcanus:clibano_combustion/forbidden_arcanus:clibano_combustion/copper_ingot_from_clibano_combusting
+[13:50:31] [Render thread] [WARN] Unknown recipe category: forbidden_arcanus:clibano_combustion/forbidden_arcanus:clibano_combustion/netherite_scrap_from_clibano_combusting
+[13:50:31] [Render thread] [WARN] Unknown recipe category: forbidden_arcanus:clibano_combustion/forbidden_arcanus:clibano_combustion/coal_from_clibano_combusting
+[13:50:31] [Render thread] [WARN] Unknown recipe category: forbidden_arcanus:clibano_combustion/forbidden_arcanus:clibano_combustion/gold_ingot_from_clibano_combusting
+[13:50:31] [Render thread] [WARN] Unknown recipe category: cataclysm:weapon_fusion/cataclysm:weapon_infusion/wrath_of_the_desert
+[13:50:31] [Render thread] [WARN] Unknown recipe category: forbidden_arcanus:clibano_combustion/forbidden_arcanus:clibano_combustion/lapis_lazuli_from_clibano_combusting
+[13:50:31] [Render thread] [WARN] Unknown recipe category: cataclysm:weapon_fusion/cataclysm:weapon_infusion/ignitium_elytra_chestplate
+[13:50:31] [Render thread] [WARN] Unknown recipe category: cataclysm:weapon_fusion/cataclysm:weapon_infusion/void_assault_shoulder_weapon
+[13:50:31] [Render thread] [WARN] Unknown recipe category: forbidden_arcanus:clibano_combustion/forbidden_arcanus:clibano_combustion/arcane_crystal_from_clibano_combusting
+[13:50:31] [Render thread] [WARN] Unknown recipe category: cataclysm:weapon_fusion/cataclysm:weapon_infusion/the_immolator
+[13:50:31] [Render thread] [WARN] Unknown recipe category: forbidden_arcanus:clibano_combustion/forbidden_arcanus:clibano_combustion/iron_ingot_from_clibano_combusting
+[13:50:31] [Render thread] [WARN] Unknown recipe category: forbidden_arcanus:clibano_combustion/forbidden_arcanus:clibano_combustion/diamond_from_clibano_combusting
+[13:50:31] [Render thread] [WARN] Unknown recipe category: forbidden_arcanus:clibano_combustion/forbidden_arcanus:clibano_combustion/emerald_from_clibano_combusting
+[13:50:31] [Render thread] [WARN] Unknown recipe category: cataclysm:weapon_fusion/cataclysm:weapon_infusion/brontes
+[13:50:31] [Render thread] [WARN] Unknown recipe category: forbidden_arcanus:clibano_combustion/forbidden_arcanus:clibano_combustion/deorum_nugget_from_clibano_combusting
+[13:50:31] [Render thread] [WARN] Unknown recipe category: forbidden_arcanus:clibano_combustion/forbidden_arcanus:clibano_combustion/arcane_crystal_dust_from_clibano_combusting
+[13:50:31] [Render thread] [INFO] Possible lunar events for dimension "minecraft:overworld" are [enhancedcelestials:super_moon, enhancedcelestials:super_blue_moon, enhancedcelestials:blue_moon, enhancedcelestials:harvest_moon, behemothmoon:behemoth_moon, enhancedcelestials:blood_moon, enhancedcelestials:super_harvest_moon, enhancedcelestials:super_blood_moon].
+[13:50:32] [Render thread] [INFO] Blue Skies detected: false
+[13:50:32] [Server thread] [INFO] SkyTester has made the advancement [Ice and Fire]
+[13:50:32] [Render thread] [INFO] Mixing MixinGuiBook from enigmaticlegacy.mixins.json into vazkii.patchouli.client.book.gui.GuiBook
+[13:50:32] [Render thread] [INFO] Renaming synthetic method lambda$onOpenWebLink$0(Ljava/lang/String;Lnet/minecraft/client/Minecraft;Lnet/minecraft/client/gui/screens/Screen;Z)V to mdc3f0a3$lambda$onOpenWebLink$0$0 in enigmaticlegacy.mixins.json:MixinGuiBook
+[13:50:32] [Render thread] [INFO] Mixing MixinGuiBookLanding from enigmaticlegacy.mixins.json into vazkii.patchouli.client.book.gui.GuiBookLanding
+[13:50:32] [Render thread] [INFO] Renaming synthetic method lambda$onInit$0()Lnet/minecraft/client/gui/Font; to mdc3f0a3$lambda$onInit$0$0 in enigmaticlegacy.mixins.json:MixinGuiBookLanding
+[13:50:32] [Render thread] [INFO] [System] [CHAT] SkyTester has made the advancement [Ice and Fire]
+[13:50:32] [Render thread] [INFO] Loaded 64 advancements
+[13:50:32] [Render thread] [INFO] BookContentResourceListenerLoader: Files found in 1.038 ms
+[13:50:32] [Render thread] [INFO] BookContentResourceListenerLoader: Files found in 463.6 μs
+[13:50:32] [Render thread] [INFO] BookContentResourceListenerLoader: Files found in 222.9 μs
+[13:50:36] [Server thread] [INFO] [SkyShots] land vale: closest at 672, 100, 640, heart at 763, 100, 731 (reach 128)
+[13:50:37] [Worker-Main-1] [INFO] vanilla surface rule behavior unchanged
+[13:50:38] [Server thread] [INFO] [SkyShots] land vale at 763, 78, 731, camera at y=86
+[13:50:39] [Server thread] [INFO] [SkyShots] land regolith: closest at 0, 100, 0, heart at 0, 100, 0 (reach 192)
+[13:51:17] [Server thread] [INFO] [SkyShots] land regolith at 0, 100, 0, camera at y=69
+[13:51:17] [Server thread] [INFO] [SkyShots] land wastes: closest at -832, 100, -768, heart at -923, 100, -859 (reach 128)
+[13:51:18] [Server thread] [INFO] [SkyShots] land wastes at -923, 102, -859, camera at y=114
+[13:51:18] [Server thread] [INFO] [SkyShots] land sea: closest at -896, 100, -672, heart at -1117, 100, -487 (reach 128)
+[13:51:19] [Server thread] [INFO] [SkyShots] land sea at -1117, 63, -487, camera at y=69
+[13:51:19] [Server thread] [WARN] Can't keep up! Is the server overloaded? Running 42699ms or 853 ticks behind
+[13:51:19] [Render thread] [INFO] [SkyShots] shaders in use: false, dome: color
+[13:51:23] [Server thread] [INFO] [SkyShots] scarlet site -922 102 -858, cave BlockPos{x=-915, y=17, z=-854}, sea BlockPos{x=-921, y=63, z=-609}
+[13:51:23] [Render thread] [INFO] [SkyShots] scarlet plan: 7 steps
+[13:51:25] [Render thread] [INFO] [SkyShots] teleported to -921 103 -845 ok=true
+[13:51:25] [Render thread] [INFO] Loaded 187 advancements
+[13:51:30] [Server thread] [INFO] [SkyShots] q235 advancements loaded: 282, recipes 549
+[13:51:31] [Render thread] [INFO] Loaded 187 advancements
+[13:51:33] [Server thread] [INFO] [SkyShots] q252 PASS recipe of peuples_lame: 1 peuples_lame
+[13:51:33] [Server thread] [INFO] [SkyShots] q252 PASS recipe of lame_des_dragons: 1 lame_des_dragons
+[13:51:33] [Server thread] [INFO] [SkyShots] q252 PASS recipe of ignitium_ecarlate: 1 ignitium_ecarlate
+[13:51:33] [Server thread] [INFO] [SkyShots] q252 PASS recipe of cursium_lunaire: 1 cursium_lunaire
+[13:51:33] [Server thread] [INFO] [SkyShots] q252 PASS recipe of sceau_eternel: 1 sceau_eternel
+[13:51:33] [Server thread] [INFO] [SkyShots] q252 PASS recipe of relique_val: 1 relique_val
+[13:51:33] [Server thread] [INFO] [SkyShots] q252 PASS recipe of relique_croissant: 1 relique_croissant
+[13:51:33] [Server thread] [INFO] [SkyShots] q252 PASS recipe of relique_legion: 1 relique_legion
+[13:51:33] [Server thread] [INFO] [SkyShots] q252 PASS recipe of anneau_coeur_noir: 1 anneau_coeur_noir
+[13:51:33] [Server thread] [INFO] [SkyShots] q252 PASS recipe of festin_des_trois_peuples: 1 festin_des_trois_peuples
+[13:51:33] [Server thread] [INFO] [SkyShots] q252 recipe plat_val: farmersdelight:cooking 5 things, gives 1 plat_val, all known true
+[13:51:33] [Server thread] [INFO] [SkyShots] q252 recipe plat_croissant: farmersdelight:cooking 5 things, gives 1 plat_croissant, all known true
+[13:51:33] [Server thread] [INFO] [SkyShots] q252 recipe plat_legion: farmersdelight:cooking 5 things, gives 1 plat_legion, all known true
+[13:51:33] [Server thread] [INFO] [SkyShots] q252 recipe katana_khar_zuul: absent (its mod is not here)
+[13:51:33] [Server thread] [INFO] [SkyShots] q252 recipe marteau_dore: absent (its mod is not here)
+[13:51:33] [Server thread] [INFO] [SkyShots] q252 recipe tete_selenienne: absent (its mod is not here)
+[13:51:33] [Server thread] [INFO] [SkyShots] q235 223 wound: husk -100.0 by player
+[13:51:33] [Server thread] [INFO] [SkyShots] q235 223 wound: husk -140.0 by player
+[13:51:33] [Server thread] [INFO] [SkyShots] q235 223 wound: husk -140.0 by player
+[13:51:34] [Server thread] [INFO] [SkyShots] q252 PASS cataclysm:the_incinerator: plain 100, scarlet 140 (burns true), lunar 140, health 4 to 10.0; [The Incinerator, Lunar Cursium, +40% damage, 8% life steal, weakens, Hold right click for 3 seconds to charge, When released, summons a flame strike in the direction you are facing, WARNING: Items may be lost when the flame strike explodes, , When in Main Hand:,  1.4 Attack Speed,  14 Attack Damage, +2 Entity Reach]
+[13:51:34] [Server thread] [INFO] [SkyShots] q252 PASS plate on cataclysm:the_incinerator: 80 levels
+[13:51:34] [Server thread] [INFO] [SkyShots] q235 223 wound: husk -100.0 by player
+[13:51:34] [Server thread] [INFO] [SkyShots] q235 223 wound: husk -140.0 by player
+[13:51:34] [Server thread] [INFO] [SkyShots] q235 223 wound: husk -140.0 by player
+[13:51:34] [Server thread] [INFO] [SkyShots] q252 PASS cataclysm:soul_render: plain 100, scarlet 140 (burns true), lunar 140, health 4 to 10.0; [Soul Render, Lunar Cursium, +40% damage, 8% life steal, weakens, Unbreakable, You can Rush of Render, When used while sneaking, it summons Phantom Halberds in a spiral pattern, , When in Main Hand:,  1.05 Attack Speed, +2 Block Reach,  15 Attack Damage, +2 Entity Reach]
+[13:51:34] [Server thread] [INFO] [SkyShots] q252 PASS plate on cataclysm:soul_render: 80 levels
+[13:51:34] [Server thread] [INFO] [SkyShots] q252 PASS plate on cataclysm:the_annihilator: 80 levels
+[13:51:34] [Server thread] [INFO] [SkyShots] q252 PASS plate on cataclysm:ancient_spear: 80 levels
+[13:51:34] [Server thread] [INFO] [SkyShots] q252 PASS plate on cataclysm:cursed_bow: 80 levels
+[13:51:34] [Server thread] [INFO] [SkyShots] q252 PASS plate on cataclysm:void_forge: 80 levels
+[13:51:34] [Server thread] [INFO] [SkyShots] q252 PASS plate on cataclysm:tidal_claws: 80 levels
+[13:51:34] [Server thread] [INFO] [SkyShots] q252 PASS plate on cataclysm:ceraunus: 80 levels
+[13:51:34] [Server thread] [INFO] [SkyShots] q252 PASS plate on cataclysm:gauntlet_of_bulwark: 80 levels
+[13:51:34] [Server thread] [INFO] [SkyShots] q252 PASS plate on cataclysm:meat_shredder: 80 levels
+[13:51:34] [Server thread] [INFO] [SkyShots] q252 PASS plate on cataclysm:wither_assault_shoulder_weapon: 80 levels
+[13:51:34] [Server thread] [INFO] [SkyShots] q252 PASS plate on cataclysm:ignitium_ingot: These two items do not go together
+[13:51:34] [Server thread] [INFO] [SkyShots] q252 PASS plate on cataclysm:ignitium_helmet: These two items do not go together
+[13:51:34] [Render thread] [INFO] [SkyShots] q235 done
+[13:51:39] [Render thread] [INFO] [SkyShots] done
+[13:51:39] [Render thread] [INFO] Stopping!
+[13:51:39] [Server thread] [INFO] SkyTester lost connection: Disconnected
+[13:51:39] [Server thread] [INFO] SkyTester left the game
+[13:51:39] [Server thread] [INFO] Stopping singleplayer server as player logged out
+[13:51:39] [Server thread] [INFO] Stopping server
+[13:51:39] [Server thread] [INFO] Saving players
+[13:51:39] [Server thread] [INFO] Saving worlds
+[13:51:41] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:overworld
+[13:51:41] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:the_end
+[13:51:41] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:the_nether
+[13:51:41] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/behemothmoon:behemoon
+[13:51:42] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/behemothmoon:memoire
+[13:51:42] [Server thread] [INFO] ThreadedAnvilChunkStorage (skyshots_plain): All chunks are saved
+[13:51:42] [Server thread] [INFO] ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[13:51:42] [Server thread] [INFO] ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[13:51:42] [Server thread] [INFO] ThreadedAnvilChunkStorage (behemoon): All chunks are saved
+[13:51:42] [Server thread] [INFO] ThreadedAnvilChunkStorage (memoire): All chunks are saved
+[13:51:42] [Server thread] [INFO] ThreadedAnvilChunkStorage: All dimensions are saved
