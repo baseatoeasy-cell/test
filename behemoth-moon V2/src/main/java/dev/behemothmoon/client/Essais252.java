@@ -186,6 +186,20 @@ final class Essais252 {
                     ItemStack s = i(x);
                     var r = AnvilWork.compute(p, RegionAnvil.Kind.HELIORITE, AnvilWork.Mode.FORGE, s, i("ignitium_ecarlate"), null);
                     boolean arme = !x.contains("ingot") && !x.contains("helmet");
+                    if (r.ok() && x.endsWith("incinerator") || x.endsWith("soul_render")) {
+                        LivingEntity e = husk(0, 3, 100000);
+                        main(s.copy());
+                        double nu = cent(e);
+                        main(Alliages.plaquer(s, "ignitium"));
+                        double feu = cent(e);
+                        boolean brule = e.isOnFire();
+                        main(Alliages.plaquer(s, "cursium"));
+                        p.setHealth(4);
+                        double lune = cent(e);
+                        ok(near(feu / nu, 1.4) && near(lune / nu, 1.4) && brule && p.getHealth() > 5, String.format("%s: plain %.0f, scarlet %.0f (burns %s), lunar %.0f, health 4 to %.1f; %s", x, nu, feu, brule, lune, p.getHealth(), Essais250.bulle(p.getMainHandItem())));
+                        p.setHealth(p.getMaxHealth());
+                        e.discard();
+                    }
                     ok(r.ok() == arme && (!arme || r.cost() == Alliages.PRIX && Alliages.plaque(r.out()).equals("ignitium")), "plate on " + x + ": " + (r.ok() ? r.cost() + " levels" : r.error().getString()));
                 }
             }
@@ -390,8 +404,8 @@ final class Essais252 {
         dis(server, q -> {
             Essais250.sol(24);
             L.clear();
-            husk(0, 4, 5000);
-            husk(0.5, 7, 5000);
+            husk(0, 3, 5000);
+            husk(-1.1, 8.2, 5000);
             husk(5, 6, 5000);
             main(i("katana_khar_zuul"));
             V[5] = p.getZ();
@@ -536,6 +550,7 @@ final class Essais252 {
             ok(p.getHealth() == p.getMaxHealth(), "a fall of 40 blocks: " + (p.getMaxHealth() - p.getHealth()));
             int evites = 0;
             LivingEntity m = husk(5, 5, 100);
+            p.setInvulnerable(false);
             for (int k = 0; k < 600; k++) {
                 p.invulnerableTime = 0;
                 p.setHealth(p.getMaxHealth());
@@ -543,6 +558,11 @@ final class Essais252 {
                 evites += p.getHealth() == p.getMaxHealth() ? 1 : 0;
             }
             ok(evites > 35 && evites < 90, "of 600 blows, " + evites + " dodged");
+            p.setHealth(p.getMaxHealth());
+            p.invulnerableTime = 0;
+            p.causeFallDamage(20, 1, p.damageSources().fall());
+            ok(p.getHealth() == p.getMaxHealth(), "a fall of 20 blocks, truly: " + (p.getMaxHealth() - p.getHealth()));
+            p.setInvulnerable(true);
             p.setHealth(p.getMaxHealth() / 2);
             float h = p.getHealth();
             husk(1, 4, 10).hurt(p.damageSources().playerAttack(p), 1000);

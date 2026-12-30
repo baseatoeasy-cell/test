@@ -146,7 +146,8 @@ public final class Lames {
 
     /** Dragons take half as much again. */
     static float contre(LivingEntity e) {
-        return e.getType().is(DRAGONS) ? 1.5F : 1;
+        // (every creature of Saint's Dragons is one)
+        return e.getType().is(DRAGONS) || net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getKey(e.getType()).getNamespace().equals("saintsdragons") ? 1.5F : 1;
     }
 
     /** The mark of one of the three bloods. */

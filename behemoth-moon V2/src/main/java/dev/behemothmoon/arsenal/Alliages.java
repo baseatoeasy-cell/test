@@ -63,7 +63,7 @@ public final class Alliages {
     /** One of Cataclysm's weapons. */
     public static boolean recoit(ItemStack s) {
         var id = ForgeRegistries.ITEMS.getKey(s.getItem());
-        return id != null && id.getNamespace().equals("cataclysm") && Greffes.recoit(s);
+        return id != null && id.getNamespace().equals("cataclysm") && (Greffes.recoit(s) || id.getPath().endsWith("_shoulder_weapon") || id.getPath().equals("laser_gatling"));
     }
 
     public static boolean scelle(ItemStack s) {
