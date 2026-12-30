@@ -1,6 +1,5 @@
 package dev.sentinelles.entity;
 
-import dev.sentinelles.config.SConfig;
 import dev.sentinelles.registry.ModEntities;
 import dev.sentinelles.turret.TurretBlockEntity;
 import net.minecraft.sounds.SoundEvent;
@@ -27,7 +26,7 @@ public class BallistaBolt extends AbstractArrow {
     public static final int THROUGH = 4;
     /** Who may be struck, who is a boss: known only to the bolt just shot (one saved in flight strikes nobody any more). */
     private Predicate<LivingEntity> targets = e -> false;
-    private Predicate<LivingEntity> bosses = e -> false;
+    private java.util.function.ToDoubleFunction<LivingEntity> part = e -> 1;
     private double damage;
 
     public BallistaBolt(EntityType<? extends BallistaBolt> type, Level level) {
@@ -35,10 +34,10 @@ public class BallistaBolt extends AbstractArrow {
         pickup = Pickup.DISALLOWED;
     }
 
-    public BallistaBolt(Level level, Vec3 at, double damage, Predicate<LivingEntity> targets, Predicate<LivingEntity> bosses) {
+    public BallistaBolt(Level level, Vec3 at, double damage, Predicate<LivingEntity> targets, java.util.function.ToDoubleFunction<LivingEntity> part) {
         this(ModEntities.BALLISTA_BOLT.get(), level);
         this.targets = targets;
-        this.bosses = bosses;
+        this.part = part;
         setPos(at);
         this.damage = damage;
         setBaseDamage(damage / TurretBlockEntity.ARROW_SPEED);
@@ -56,10 +55,11 @@ public class BallistaBolt extends AbstractArrow {
         if (!(hit.getEntity() instanceof LivingEntity living)) {
             return;
         }
-        boolean boss = bosses.test(living);
+        double share = part.applyAsDouble(living);
+        boolean boss = share < 1;
         double base = getBaseDamage();
         // the same wound at any distance (an arrow's own depends on its speed)
-        setBaseDamage((damage * (boss ? SConfig.bossMultiplier() : 1.0) - 0.01) / Math.max(0.1, getDeltaMovement().length()));
+        setBaseDamage((damage * share - 0.01) / Math.max(0.1, getDeltaMovement().length()));
         living.invulnerableTime = 0;
         super.onHitEntity(hit);
         setBaseDamage(base);

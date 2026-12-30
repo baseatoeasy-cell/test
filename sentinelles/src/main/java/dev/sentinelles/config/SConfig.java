@@ -90,7 +90,7 @@ public final class SConfig {
                 "cost: items per shot (arrows, bullets, shells), arcane charges per shot, or FE per shot.");
         b.push("turrets");
         for (TurretType type : TurretType.values()) {
-            b.push(type.id());
+            b.push(type.configKey());
             ForgeConfigSpec.BooleanValue enabled = b.comment("Can this turret be placed and used? (false: it refuses to be placed and existing ones stop.)").define("enabled", true);
             ForgeConfigSpec.DoubleValue damage = b.defineInRange("damage", type.defaultDamage(), 0.0, 1000.0);
             ForgeConfigSpec.IntValue range = b.defineInRange("range", type.defaultRange(), 2, 64);

@@ -329,7 +329,7 @@ public final class SentinellesGameTests {
         TurretBlockEntity turret = place(helper, TurretType.HELIORITE, pos);
         power(turret);
         Mob golem = dummy(helper, EntityType.HUSK, new BlockPos(11, 2, 8));
-        golem.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(149);
+        golem.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(500);
         golem.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR).setBaseValue(0);
         golem.setHealth(golem.getMaxHealth());
         float[] seen = {golem.getHealth(), 0, 0};
@@ -345,7 +345,7 @@ public final class SentinellesGameTests {
             seen[0] = golem.getHealth();
         });
         helper.runAfterDelay(200, () -> {
-            if (Math.abs(seen[1] - 14) > 0.6 || Math.abs(seen[2] - 42) > 0.6) {
+            if (Math.abs(seen[1] - 18) > 0.6 || Math.abs(seen[2] - 54) > 0.6) {
                 throw new GameTestAssertException("first pulse " + seen[1] + ", last " + seen[2] + " / " + describe(turret));
             }
             done(helper, pos);

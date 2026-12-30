@@ -230,7 +230,8 @@ def tags():
           MOD, "tags", "items", "arcane_fuel.json")
     write({"replace": False, "values": ["minecraft:lapis_block"]}, MOD, "tags", "items", "arcane_fuel_rich.json")
 
-    write({"replace": False, "values": ["minecraft:armor_stand"]}, MOD, "tags", "entity_types", "ignored.json")
+    # (nothing hurts the vengeance spirits of EvilCraft but its own weapons)
+    write({"replace": False, "values": ["minecraft:armor_stand"] + optional("evilcraft:vengeance_spirit")}, MOD, "tags", "entity_types", "ignored.json")
     write({"replace": False, "values": ["minecraft:wither", "minecraft:ender_dragon", "minecraft:elder_guardian",
                                         "minecraft:warden"]
            + optional("cataclysm:ender_guardian", "cataclysm:netherite_monstrosity", "cataclysm:ignis",

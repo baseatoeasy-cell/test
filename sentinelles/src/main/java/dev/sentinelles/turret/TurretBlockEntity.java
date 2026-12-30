@@ -848,9 +848,7 @@ public class TurretBlockEntity extends BlockEntity implements MenuProvider {
             return false;
         }
         float dealt = amount;
-        if (countsAsBoss(victim)) {
-            dealt *= (float) SConfig.bossMultiplier();
-        }
+        dealt *= (float) bossFactor(victim);
         Player credit = level instanceof ServerLevel server ? killCredit(server, victim, owner) : null;
         Vec3 motion = victim.getDeltaMovement();
         victim.invulnerableTime = 0;
@@ -860,6 +858,11 @@ public class TurretBlockEntity extends BlockEntity implements MenuProvider {
             calm(victim, credit);
         }
         return hurt;
+    }
+
+    /** What this victim takes of a blow: all of it, or the bosses' part (less still from the two turrets of Behemoon). */
+    private double bossFactor(LivingEntity victim) {
+        return !countsAsBoss(victim) ? 1 : SConfig.bossMultiplier() * (TurretRules.isTrueBoss(victim) ? type.bossShare() : 1);
     }
 
     /** The turrets made of Behemoon's materials strike its large common creatures at full strength; bosses never. */
@@ -1116,7 +1119,7 @@ public class TurretBlockEntity extends BlockEntity implements MenuProvider {
         Vec3 spawn = pivot().add(dir.scale(0.9));
         Player credit = killCredit(level, victim, owner);
         dev.sentinelles.entity.BallistaBolt bolt = new dev.sentinelles.entity.BallistaBolt(level, spawn, damage(),
-                this::isValidTarget, this::countsAsBoss);
+                this::isValidTarget, this::bossFactor);
         if (credit != null) {
             bolt.setOwner(credit);
         }

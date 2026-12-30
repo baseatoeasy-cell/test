@@ -32,9 +32,9 @@ public enum TurretType {
     /** Endgame: Warden-like sonic boom. Goes through walls, ignores armor. Very energy hungry. */
     SCULK("sculk", Resource.ENERGY, 18.0, 22, 100, 25_000, 500_000, false, false, 0),
     /** Behemoth Moon: a beam of sunlight that burns harder the longer it stays on the same target (FE energy). */
-    HELIORITE("heliorite", Resource.ENERGY, 14.0, 28, 10, 5_000, 1_000_000, false, true, 0),
+    HELIORITE("heliorite", Resource.ENERGY, 60.0, 28, 10, 50_000, 10_000_000, false, true, 0),
     /** Behemoth Moon: the Scarlet Legion's ballista. Slow, very long range, heavy bolts that go through a whole line. */
-    BALLISTA("ballista", Resource.BOLTS, 45.0, 44, 60, 1, 0, false, true, 1);
+    BALLISTA("ballista", Resource.BOLTS, 200.0, 44, 60, 1, 0, false, true, 10);
 
     public enum Resource {
         ARROWS, BULLETS, SHELLS, HARPOONS, ARCANE, ENERGY, BOLTS
@@ -198,5 +198,15 @@ public enum TurretType {
             }
         }
         return CROSSBOW;
+    }
+
+    /** 1.6.1: these two became far stronger; under a new name, their old numbers in a config already written do not hold them back. */
+    public String configKey() {
+        return fromBehemoon() ? id + "_v2" : id;
+    }
+
+    /** What a true boss still takes of them: no more than what they did to him before 1.6.1 (14 a pulse, 45 a bolt). */
+    public double bossShare() {
+        return this == HELIORITE ? 14.0 / 60.0 : this == BALLISTA ? 45.0 / 200.0 : 1.0;
     }
 }

@@ -49,6 +49,12 @@ public final class TurretRules {
         return threshold > 0 && entity.getMaxHealth() >= threshold;
     }
 
+    /** A true boss, not merely something big: by its tag, or by a life that no common creature has. */
+    public static boolean isTrueBoss(LivingEntity entity) {
+        EntityType<?> type = entity.getType();
+        return type.is(ModTags.FORGE_BOSSES) || type.is(ModTags.BOSSES) || entity.getMaxHealth() >= 600;
+    }
+
     /** Flak targets: flying mobs, elytra flyers, riders of airborne vehicles, anything high in the air. */
     public static boolean isFlying(LivingEntity entity) {
         if (entity.getType().is(ModTags.FLYING)) {

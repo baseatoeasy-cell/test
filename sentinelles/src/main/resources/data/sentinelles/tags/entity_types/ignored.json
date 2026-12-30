@@ -1,6 +1,10 @@
 {
   "replace": false,
   "values": [
-    "minecraft:armor_stand"
+    "minecraft:armor_stand",
+    {
+      "id": "evilcraft:vengeance_spirit",
+      "required": false
+    }
   ]
 }
