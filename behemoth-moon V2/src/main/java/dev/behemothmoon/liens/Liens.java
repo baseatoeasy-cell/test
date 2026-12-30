@@ -179,6 +179,11 @@ public final class Liens {
             new Page("transcendance", "", "enclume_heliorite alliage_des_arts thalven_chestplate korvath_chestplate ysmera_chestplate legion_chestplate khar_zuul_chestplate"),
             new Page("greffes", "", GREFFONS), new Page("greffes2", "", GREFFONS),
             new Page("prisme", "", "prisme_des_mondes"), new Page("blason", "", "blason_des_cinq"), // v2.46.0
+            // v2.48.0
+            new Page("peuples", "", "peuples_lame peuples_arc peuples_marteau"), new Page("dragons", "iceandfire", "lame_des_dragons"), new Page("katana", "lunardynasty", "katana_khar_zuul"),
+            new Page("plaque", "cataclysm", "ignitium_ecarlate cursium_lunaire"), new Page("sceau", "forbidden_arcanus", "sceau_eternel"), new Page("reliques", "artifacts", "relique_val relique_croissant relique_legion"),
+            new Page("anneau", "enigmaticlegacy", "anneau_coeur_noir"), new Page("marteau", "goldenwarden", "marteau_dore"), new Page("festin", "farmersdelight", "festin_des_trois_peuples plat_val plat_croissant plat_legion"),
+            new Page("automate", "behemoon_robotics", "tete_selenienne"),
             new Page("tourelles", "sentinelles", TOURELLES), new Page("tourelles2", "sentinelles", TOURELLES), // v2.47.0
             new Page("sorts", "irons_spellbooks", "thalven_geode korvath_ingot ysmera_sun legion_scale khar_zuul_meteor"),
             new Page("foyer", "", "foyer_de_vesh"), new Page("failles", "", "eclat_de_faille cle_des_mondes"), // v2.45.0

@@ -198,6 +198,24 @@ public final class PasAPas {
                 rang(it("sentinelles:ballista_bolt"), new ItemStack(Items.COAL)), photo("tourelle_baliste"));
         page(l, "soleil", "sentinelles", "sentinelles:heliorite_turret", donne(un(it("sentinelles:sculk_turret")), List.of(it("heliorite", 3), it("selenite_gem", 2), it("sanguinite_block", 2), it("coeur_de_lava_golem")), un(it("sentinelles:heliorite_turret"))),
                 photo("tourelle_soleil_1"), photo("tourelle_soleil_2"));
+        // v2.48.0 - the arsenal
+        page(l, "peuples", "", "peuples_lame peuples_arc peuples_marteau", donne(tous("selenite_sword lunar_silver_sword sanguinite_sword"), List.of(it("alliage_des_arts"), it("heliorite_block", 3), it("braise_de_vesh")), un(it("peuples_lame"))),
+                rang(it("peuples_lame"), it("peuples_arc"), it("peuples_marteau")), photo("arme_marque"));
+        if (ModList.get().isLoaded("iceandfire") || ModList.get().isLoaded("lunardynasty")) {
+            page(l, "lames", "", "lame_des_dragons katana_khar_zuul", photo("dragon_souffle"), photo("katana_pas"), donne(un(it("lunardynasty:behemoth_katana").isEmpty() ? it("heliorite_sword") : it("lunardynasty:behemoth_katana")), un(it("khar_zuul_meteor")), un(it("katana_khar_zuul"))));
+        }
+        List<ItemStack> armes = tous("cataclysm:the_incinerator cataclysm:soul_render cataclysm:the_annihilator cataclysm:ancient_spear cataclysm:gauntlet_of_bulwark cataclysm:infernal_forge cataclysm:void_forge cataclysm:cursed_bow");
+        if (!armes.isEmpty()) {
+            page(l, "plaque", "cataclysm", "ignitium_ecarlate cursium_lunaire enclume_heliorite", enclume(armes, tous("ignitium_ecarlate cursium_lunaire"), armes.stream().map(s -> dev.behemothmoon.arsenal.Alliages.plaquer(s, "ignitium")).toList()),
+                    rang(it("ignitium_ecarlate")), rang(it("cursium_lunaire")));
+        }
+        page(l, "sceau", "forbidden_arcanus", "sceau_eternel enclume_heliorite", enclume(un(it("khar_zuul_chestplate")), un(it("sceau_eternel")), un(dev.behemothmoon.arsenal.Alliages.sceller(it("khar_zuul_chestplate")))),
+                rang(it("heliorite_sword"), it("peuples_lame"), it("vesh_chestplate"), it("khar_zuul_bow"), it("heliorite_pickaxe"), it("legion_dragon")), rang(it("sceau_eternel")));
+        page(l, "reliques", "artifacts", "relique_val relique_croissant relique_legion", photo("reliques_curios"), rang(it("legionnaire_de_ligne_spawn_egg"), it("behemoth_ravager_spawn_egg"), it("lava_golem_spawn_egg")), rang(it("relique_val"), it("relique_croissant"), it("relique_legion")));
+        page(l, "anneau", "enigmaticlegacy", "anneau_coeur_noir", rang(it("anneau_coeur_noir")), rang(new ItemStack(Items.GLISTERING_MELON_SLICE), new ItemStack(Items.GOLDEN_APPLE)), donne(un(it("anneau_coeur_noir")), un(it("braise_de_vesh")), un(it("anneau_coeur_noir"))));
+        page(l, "marteau", "goldenwarden", "marteau_dore", donne(un(it("goldenwarden:ancient_golden_pickaxe")), List.of(it("goldenwarden:ancient_gold_block", 4), it("coeur_de_lava_golem"), it("heliorite_block")), un(it("marteau_dore"))), photo("marteau_cadre"), rang(new ItemStack(Items.STONE)));
+        page(l, "festin", "farmersdelight", "festin_des_trois_peuples plat_val plat_croissant plat_legion", rang(it("plat_val"), it("plat_croissant"), it("plat_legion"), it("farmersdelight:cooking_pot")), photo("festin_table"), photo("festin_table2"));
+        page(l, "automate", "behemoon_robotics", "tete_selenienne", rang(it("tete_selenienne"), it("selenite_block"), it("selenite_block")), photo("automate_rayon"), photo("automate"));
         // the crest of the five
         List<ItemStack> plastrons = new ArrayList<>(apres);
         page(l, "blason", "", "blason_des_cinq", donne(plastrons, List.of(it("khar_zuul_meteor"), it("heliorite_block", 3)), un(it("blason_des_cinq"))), photo("blason_roue"), photo("blason_change"));

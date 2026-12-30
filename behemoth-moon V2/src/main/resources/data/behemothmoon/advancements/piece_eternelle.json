@@ -1,0 +1,41 @@
+{
+ "__comment": "tools/v245/succes.py",
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "forbidden_arcanus"
+  }
+ ],
+ "parent": "behemothmoon:sceau_eternel",
+ "display": {
+  "icon": {
+   "item": "behemothmoon:enclume_heliorite"
+  },
+  "title": {
+   "translate": "advancements.behemothmoon.piece_eternelle.title"
+  },
+  "description": {
+   "translate": "advancements.behemothmoon.piece_eternelle.description"
+  },
+  "frame": "challenge",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "a": {
+   "trigger": "behemothmoon:event",
+   "conditions": {
+    "event": "piece_eternelle"
+   }
+  }
+ },
+ "requirements": [
+  [
+   "a"
+  ]
+ ],
+ "rewards": {
+  "experience": 300
+ }
+}

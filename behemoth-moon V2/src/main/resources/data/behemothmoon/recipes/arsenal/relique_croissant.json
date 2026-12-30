@@ -1,0 +1,33 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "artifacts"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "SGS",
+  "GCG",
+  "SHS"
+ ],
+ "key": {
+  "S": {
+   "item": "behemothmoon:lunar_silver_ingot"
+  },
+  "G": {
+   "item": "behemothmoon:crescent_crystal"
+  },
+  "C": {
+   "item": "artifacts:cloud_in_a_bottle"
+  },
+  "H": {
+   "item": "behemothmoon:heliorite"
+  }
+ },
+ "result": {
+  "item": "behemothmoon:relique_croissant",
+  "count": 1
+ }
+}

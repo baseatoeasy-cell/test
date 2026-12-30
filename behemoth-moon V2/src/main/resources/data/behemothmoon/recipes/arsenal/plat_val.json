@@ -1,0 +1,35 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "farmersdelight"
+  }
+ ],
+ "type": "farmersdelight:cooking",
+ "recipe_book_tab": "meals",
+ "ingredients": [
+  {
+   "item": "behemothmoon:orge_ilun"
+  },
+  {
+   "item": "behemothmoon:navet_nacre"
+  },
+  {
+   "item": "behemothmoon:truite_ilun_cuit"
+  },
+  {
+   "item": "farmersdelight:cabbage_leaf"
+  },
+  {
+   "item": "behemothmoon:clochette_jade"
+  }
+ ],
+ "result": {
+  "item": "behemothmoon:plat_val"
+ },
+ "container": {
+  "item": "minecraft:bowl"
+ },
+ "experience": 5.0,
+ "cookingtime": 400
+}

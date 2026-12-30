@@ -1,0 +1,21 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "lunardynasty"
+  }
+ ],
+ "type": "minecraft:smithing_transform",
+ "template": {
+  "item": "behemothmoon:heliorite_upgrade_smithing_template"
+ },
+ "base": {
+  "item": "lunardynasty:behemoth_katana"
+ },
+ "addition": {
+  "item": "behemothmoon:khar_zuul_meteor"
+ },
+ "result": {
+  "item": "behemothmoon:katana_khar_zuul"
+ }
+}

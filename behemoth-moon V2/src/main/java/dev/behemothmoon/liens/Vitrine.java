@@ -68,6 +68,15 @@ public final class Vitrine {
             l.add(Greffes.avec(new ItemStack(Items.NETHERITE_SWORD), t));
         }
         tous(l, "sentinelles:ballista_turret sentinelles:heliorite_turret sentinelles:ballista_bolt"); // v2.47.0
+        // v2.48.0 - the arsenal: what its mod is there to make
+        tous(l, "peuples_lame peuples_arc peuples_marteau");
+        for (String[] x : new String[][]{{"iceandfire", "lame_des_dragons"}, {"lunardynasty", "katana_khar_zuul"}, {"goldenwarden", "marteau_dore"}, {"artifacts", "relique_val relique_croissant relique_legion"},
+                {"enigmaticlegacy", "anneau_coeur_noir"}, {"cataclysm", "ignitium_ecarlate cursium_lunaire"}, {"forbidden_arcanus", "sceau_eternel"},
+                {"farmersdelight", "festin_des_trois_peuples plat_val plat_croissant plat_legion"}, {"behemoon_robotics", "tete_selenienne"}}) {
+            if (net.minecraftforge.fml.ModList.get().isLoaded(x[0])) {
+                tous(l, x[1]);
+            }
+        }
         tous(l, "prisme_des_mondes eclat_de_memoire");
         l.add(Souvenirs.de(EntityType.WITHER));
         tous(l, "statue_de_khar_zuul foyer_de_vesh eclat_de_faille cle_des_mondes");

@@ -1,0 +1,57 @@
+{
+ "__comment": "tools/v245/succes.py",
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "cataclysm"
+  }
+ ],
+ "parent": "behemothmoon:autres_mods",
+ "display": {
+  "icon": {
+   "item": "behemothmoon:ignitium_ecarlate"
+  },
+  "title": {
+   "translate": "advancements.behemothmoon.alliages_cataclysme.title"
+  },
+  "description": {
+   "translate": "advancements.behemothmoon.alliages_cataclysme.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "ignitium_ecarlate": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:ignitium_ecarlate"
+      ]
+     }
+    ]
+   }
+  },
+  "cursium_lunaire": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:cursium_lunaire"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "ignitium_ecarlate",
+   "cursium_lunaire"
+  ]
+ ]
+}

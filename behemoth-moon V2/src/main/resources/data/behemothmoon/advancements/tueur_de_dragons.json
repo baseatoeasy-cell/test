@@ -1,0 +1,41 @@
+{
+ "__comment": "tools/v245/succes.py",
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "iceandfire"
+  }
+ ],
+ "parent": "behemothmoon:lame_des_dragons",
+ "display": {
+  "icon": {
+   "item": "behemothmoon:varkhun_fang"
+  },
+  "title": {
+   "translate": "advancements.behemothmoon.tueur_de_dragons.title"
+  },
+  "description": {
+   "translate": "advancements.behemothmoon.tueur_de_dragons.description"
+  },
+  "frame": "challenge",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "a": {
+   "trigger": "behemothmoon:event",
+   "conditions": {
+    "event": "tueur_de_dragons"
+   }
+  }
+ },
+ "requirements": [
+  [
+   "a"
+  ]
+ ],
+ "rewards": {
+  "experience": 200
+ }
+}

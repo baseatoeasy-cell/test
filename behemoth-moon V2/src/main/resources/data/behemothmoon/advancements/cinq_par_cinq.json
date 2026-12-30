@@ -1,0 +1,38 @@
+{
+ "__comment": "tools/v245/succes.py",
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "goldenwarden"
+  }
+ ],
+ "parent": "behemothmoon:marteau_dore",
+ "display": {
+  "icon": {
+   "item": "goldenwarden:ancient_golden_pickaxe"
+  },
+  "title": {
+   "translate": "advancements.behemothmoon.cinq_par_cinq.title"
+  },
+  "description": {
+   "translate": "advancements.behemothmoon.cinq_par_cinq.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "a": {
+   "trigger": "behemothmoon:event",
+   "conditions": {
+    "event": "cinq_par_cinq"
+   }
+  }
+ },
+ "requirements": [
+  [
+   "a"
+  ]
+ ]
+}

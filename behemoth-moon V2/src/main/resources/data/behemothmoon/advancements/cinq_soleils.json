@@ -1,0 +1,41 @@
+{
+ "__comment": "tools/v245/succes.py",
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "lunardynasty"
+  }
+ ],
+ "parent": "behemothmoon:katana_khar_zuul",
+ "display": {
+  "icon": {
+   "item": "behemothmoon:khar_zuul_meteor"
+  },
+  "title": {
+   "translate": "advancements.behemothmoon.cinq_soleils.title"
+  },
+  "description": {
+   "translate": "advancements.behemothmoon.cinq_soleils.description"
+  },
+  "frame": "challenge",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "a": {
+   "trigger": "behemothmoon:event",
+   "conditions": {
+    "event": "cinq_soleils"
+   }
+  }
+ },
+ "requirements": [
+  [
+   "a"
+  ]
+ ],
+ "rewards": {
+  "experience": 200
+ }
+}

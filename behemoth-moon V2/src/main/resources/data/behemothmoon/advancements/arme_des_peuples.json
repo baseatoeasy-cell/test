@@ -1,0 +1,64 @@
+{
+ "__comment": "tools/v245/succes.py",
+ "parent": "behemothmoon:autres_mods",
+ "display": {
+  "icon": {
+   "item": "behemothmoon:peuples_lame"
+  },
+  "title": {
+   "translate": "advancements.behemothmoon.arme_des_peuples.title"
+  },
+  "description": {
+   "translate": "advancements.behemothmoon.arme_des_peuples.description"
+  },
+  "frame": "goal",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "peuples_lame": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:peuples_lame"
+      ]
+     }
+    ]
+   }
+  },
+  "peuples_arc": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:peuples_arc"
+      ]
+     }
+    ]
+   }
+  },
+  "peuples_marteau": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:peuples_marteau"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "peuples_lame",
+   "peuples_arc",
+   "peuples_marteau"
+  ]
+ ]
+}

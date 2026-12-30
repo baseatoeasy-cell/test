@@ -72,6 +72,13 @@ item("khar_zuul_bow", keep="z", tp=jeu((-80, 260, -40), (-1, -2, 2.5), .9) @ arc
 T["khar_zuul_bow"]["tp_g"] = jeu((-80, -280, 40), (-1, -2, 2.5), .9, True) @ arc(.70); T["khar_zuul_bow"]["fp_g"] = jeu((0, 90, -25), (1.13, 3.2, 1.13), .68, True) @ arc(.60)
 # the heart floats before the hand
 item("khar_zuul_heart", tp=pose("-x", "z", (0, 4.2, 2.6), 0.55), fp=pose("x", "y", (-0.8, 4.2, -2.0), 0.44, ("y", -10)), ground=pose("x", "y", (0, 4, 0), 0.5), fixed=pose("x", "y", (0, 0, 0), 0.85))
+# v2.48.0 (tools/v248/armes.py): held like the Lord's sword, the Verdict's hammer, the bow of the three stars
+item("peuples_lame", tp=pose("z", "y", (0, 0.4, 1.6), 0.94, ("x", -10)), fp=pose("-z", "y", (2.0, 1.2, 0.5), 0.62, ("x", -14), ("z", 6)), ground=pose("x", "y", (0, 1, 0), 0.5), fixed=pose("x", "y", (0, 0, 0), 0.44, ("z", -45), grip=(0, 12, 0)))
+item("lame_des_dragons", tp=pose("z", "y", (0, 0.2, 1.6), 0.98, ("x", -10)), fp=pose("-z", "y", (2.0, 1.0, 0.5), 0.60, ("x", -14), ("z", 6)), ground=pose("x", "y", (0, 1, 0), 0.5), fixed=pose("x", "y", (0, 0, 0), 0.40, ("z", -45), grip=(0, 11, 0)))
+item("katana_khar_zuul", tp=pose("-z", "y", (0, 0.4, 1.6), 0.92, ("x", -10)), fp=pose("z", "y", (2.0, 1.2, 0.5), 0.62, ("x", -14), ("z", 6)), ground=pose("x", "y", (0, 1, 0), 0.5), fixed=pose("x", "y", (0, 0, 0), 0.40, ("z", -45), grip=(-1, 13, 0)))
+item("peuples_marteau", tp=pose("z", "y", (0, 0.4, 1.6), 0.84, ("x", -8)), fp=pose("-z", "y", (1.6, 0.6, -3.0), 0.46, ("x", -16), ("y", 24), ("z", 8)), ground=pose("x", "y", (0, 0, 0), 0.5), fixed=pose("x", "y", (0, 0, 0), 0.5, ("z", -45), grip=(0, 8, 0)))
+item("marteau_dore", tp=pose("z", "y", (0, 0.4, 1.6), 0.84, ("x", -8)), fp=pose("-z", "y", (1.6, 0.6, -3.0), 0.46, ("x", -16), ("y", 24), ("z", 8)), ground=pose("x", "y", (0, 0, 0), 0.5), fixed=pose("x", "y", (0, 0, 0), 0.5, ("z", -45), grip=(0, 8, 0)))
+T["peuples_arc"] = {}
 for n, k in (("thalven_geode", 0.46), ("korvath_ingot", 0.50), ("ysmera_sun", 0.40), ("legion_scale", 0.50), ("khar_zuul_meteor", 0.46)):
     item(n, tp=pose("-x", "z", (0, 2.6, 1.6), k, ("x", 10)), fp=pose("x", "y", (-0.6, 4.4, -1.6), k, ("y", 16)), ground=pose("x", "y", (0, 4, 0), k), fixed=pose("x", "y", (0, 0, 0), k * 1.7))
 
@@ -89,6 +96,11 @@ dos("khar_zuul_bow", (.45, -.89, 0), (0, 0, -1), (-0.6, 6.0, 5.4), .60, (0, 0, 0
 dos("thalven_claw", (.10, 1, .10), (-1, 0, 0), (-5.4, 11.5, 0.5), .62, (0, -3, 0))            # hung at the right hip
 for n, t in (("legion_dragon", (5.6, 12, 0.6)), ("ysmera_grimoire", (5.4, 11.5, 0.8)), ("korvath_horn", (5.6, 11, 1.4)), ("ysmera_bracelet", (-5.2, 11, 2.0)), ("khar_zuul_heart", (0, 9.5, 5.2)), ("thalven_astrolabe", (4.0, 11.5, 3.6))):
     dos(n, (0, -1, 0), (0, 0, 1) if n in ("khar_zuul_heart", "thalven_astrolabe") else (1, 0, 0), t, .46, (0, 2, 0))
+
+
+dos("peuples_lame", (.60, .80, .02), (0, 0, 1), (-4.6, 0.6, 4.6), .74, (0, 5, 0)); dos("lame_des_dragons", (.60, .80, .02), (0, 0, 1), (-4.6, 0.6, 4.8), .74, (0, 5, 0)); dos("katana_khar_zuul", (.30, -.75, -.60), (1, 0, 0), (-5.0, 11.0, 1.0), .70, (0, 5, 0))
+dos("peuples_marteau", (.62, -.78, 0), (0, 0, 1), (1.4, 4.6, 7.0), .58, (0, 12, 0)); dos("marteau_dore", (.62, -.78, 0), (0, 0, 1), (1.4, 4.6, 7.2), .56, (0, 12, 0))
+T["peuples_arc"] = dict(T["khar_zuul_bow"])  # (made on the measures of the other: same grip, same nock)
 
 
 def write():

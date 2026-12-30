@@ -1,0 +1,38 @@
+{
+ "__comment": "tools/v245/succes.py",
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "farmersdelight"
+  }
+ ],
+ "parent": "behemothmoon:trois_plats",
+ "display": {
+  "icon": {
+   "item": "behemothmoon:festin_des_trois_peuples"
+  },
+  "title": {
+   "translate": "advancements.behemothmoon.festin.title"
+  },
+  "description": {
+   "translate": "advancements.behemothmoon.festin.description"
+  },
+  "frame": "goal",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "a": {
+   "trigger": "behemothmoon:event",
+   "conditions": {
+    "event": "festin"
+   }
+  }
+ },
+ "requirements": [
+  [
+   "a"
+  ]
+ ]
+}

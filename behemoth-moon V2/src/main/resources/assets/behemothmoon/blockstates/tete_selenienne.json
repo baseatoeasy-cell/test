@@ -1,0 +1,1 @@
+{"variants": {"facing=north": {"model": "behemothmoon:block/tete_selenienne", "y": 0}, "facing=east": {"model": "behemothmoon:block/tete_selenienne", "y": 90}, "facing=south": {"model": "behemothmoon:block/tete_selenienne", "y": 180}, "facing=west": {"model": "behemothmoon:block/tete_selenienne", "y": 270}}}

@@ -101,6 +101,28 @@ public final class Poignet {
         }
     }
 
+    /** v2.46.0 - takes this thing out of Curios's places, wherever it is worn; what was taken, or nothing. */
+    public static ItemStack retirer(LivingEntity e, Item quoi) {
+        if (existe()) {
+            try {
+                Object all = cases(e);
+                if (all != null && portes.invoke(all) instanceof IItemHandlerModifiable h) {
+                    for (int i = 0; i < h.getSlots(); i++) {
+                        ItemStack s = h.getStackInSlot(i);
+                        if (s.is(quoi)) {
+                            ItemStack o = s.copy();
+                            h.setStackInSlot(i, ItemStack.EMPTY);
+                            return o;
+                        }
+                    }
+                }
+            } catch (ReflectiveOperationException | RuntimeException | LinkageError x) {
+                perdre(x);
+            }
+        }
+        return ItemStack.EMPTY;
+    }
+
     /** This thing, worn in one of Curios's places, or nothing. */
     public static ItemStack porte(LivingEntity e, Item quoi) {
         if (!existe()) {

@@ -1,0 +1,44 @@
+{
+ "__comment": "tools/v245/succes.py",
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "artifacts"
+  }
+ ],
+ "parent": "behemothmoon:autres_mods",
+ "display": {
+  "icon": {
+   "item": "behemothmoon:relique_val"
+  },
+  "title": {
+   "translate": "advancements.behemothmoon.relique_val.title"
+  },
+  "description": {
+   "translate": "advancements.behemothmoon.relique_val.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "relique_val": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:relique_val"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "relique_val"
+  ]
+ ]
+}

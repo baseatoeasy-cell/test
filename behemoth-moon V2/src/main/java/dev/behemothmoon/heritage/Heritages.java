@@ -249,7 +249,7 @@ public final class Heritages {
         String modele();
     }
 
-    static void rendu(Consumer<IClientItemExtensions> c) {
+    public static void rendu(Consumer<IClientItemExtensions> c) {
         c.accept(dev.behemothmoon.client.HeritageRenderer.extension());
     }
 

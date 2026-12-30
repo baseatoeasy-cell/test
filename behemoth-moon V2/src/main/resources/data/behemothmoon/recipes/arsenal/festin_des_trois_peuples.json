@@ -1,0 +1,36 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "farmersdelight"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "VCL",
+  "VCL",
+  "SPS"
+ ],
+ "key": {
+  "V": {
+   "item": "behemothmoon:plat_val"
+  },
+  "C": {
+   "item": "behemothmoon:plat_croissant"
+  },
+  "L": {
+   "item": "behemothmoon:plat_legion"
+  },
+  "S": {
+   "item": "behemothmoon:lunar_silver_ingot"
+  },
+  "P": {
+   "item": "minecraft:polished_deepslate_slab"
+  }
+ },
+ "result": {
+  "item": "behemothmoon:festin_des_trois_peuples",
+  "count": 1
+ }
+}

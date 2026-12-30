@@ -1,0 +1,30 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "cataclysm"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "SHS",
+  "SIS",
+  "SHS"
+ ],
+ "key": {
+  "S": {
+   "item": "behemothmoon:lunar_silver_ingot"
+  },
+  "H": {
+   "item": "behemothmoon:heliorite"
+  },
+  "I": {
+   "item": "cataclysm:cursium_ingot"
+  }
+ },
+ "result": {
+  "item": "behemothmoon:cursium_lunaire",
+  "count": 1
+ }
+}

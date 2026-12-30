@@ -142,6 +142,9 @@ public final class PoignetClient {
                     rendu(dev.behemothmoon.fusion.Fusions.objet("prisme_des_mondes"), a -> {
                         rien++; // v2.47.0 - (the prism has its drawing: nothing; so that none is made up for it)
                     });
+                    for (String i : new String[]{"relique_val", "relique_croissant", "relique_legion", "anneau_coeur_noir"}) { // v2.48.0
+                        rendu(dev.behemothmoon.arsenal.Arsenal.objet(i), a -> rien++);
+                    }
                 } catch (ReflectiveOperationException | RuntimeException | LinkageError x) {
                     BehemothMoon.LOGGER.warn("[Behemoon] the bracelet cannot be drawn at the wrist: {}", x.toString());
                 }

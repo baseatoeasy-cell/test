@@ -1,0 +1,41 @@
+{
+ "__comment": "tools/v245/succes.py",
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "farmersdelight"
+  }
+ ],
+ "parent": "behemothmoon:festin",
+ "display": {
+  "icon": {
+   "item": "behemothmoon:festin_des_trois_peuples"
+  },
+  "title": {
+   "translate": "advancements.behemothmoon.festin_partage.title"
+  },
+  "description": {
+   "translate": "advancements.behemothmoon.festin_partage.description"
+  },
+  "frame": "challenge",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "a": {
+   "trigger": "behemothmoon:event",
+   "conditions": {
+    "event": "festin_partage"
+   }
+  }
+ },
+ "requirements": [
+  [
+   "a"
+  ]
+ ],
+ "rewards": {
+  "experience": 200
+ }
+}

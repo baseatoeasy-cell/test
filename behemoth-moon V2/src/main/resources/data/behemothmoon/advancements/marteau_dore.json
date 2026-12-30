@@ -1,0 +1,44 @@
+{
+ "__comment": "tools/v245/succes.py",
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "goldenwarden"
+  }
+ ],
+ "parent": "behemothmoon:autres_mods",
+ "display": {
+  "icon": {
+   "item": "behemothmoon:marteau_dore"
+  },
+  "title": {
+   "translate": "advancements.behemothmoon.marteau_dore.title"
+  },
+  "description": {
+   "translate": "advancements.behemothmoon.marteau_dore.description"
+  },
+  "frame": "goal",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "marteau_dore": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:marteau_dore"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "marteau_dore"
+  ]
+ ]
+}

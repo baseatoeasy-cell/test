@@ -1,0 +1,18 @@
+{
+ "replace": false,
+ "values": [
+  "behemothmoon:automate_selenien",
+  {
+   "id": "behemoon_robotics:create_robot",
+   "required": false
+  },
+  {
+   "id": "behemoon_robotics:ars_robot",
+   "required": false
+  },
+  {
+   "id": "behemoon_robotics:mekanism_robot",
+   "required": false
+  }
+ ]
+}

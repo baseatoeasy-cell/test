@@ -1,0 +1,35 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "farmersdelight"
+  }
+ ],
+ "type": "farmersdelight:cooking",
+ "recipe_book_tab": "meals",
+ "ingredients": [
+  {
+   "item": "behemothmoon:viande_de_tusker_rotie"
+  },
+  {
+   "item": "behemothmoon:viande_de_tusker_rotie"
+  },
+  {
+   "item": "behemothmoon:anguille_des_events_cuit"
+  },
+  {
+   "item": "farmersdelight:onion"
+  },
+  {
+   "item": "minecraft:potato"
+  }
+ ],
+ "result": {
+  "item": "behemothmoon:plat_legion"
+ },
+ "container": {
+  "item": "minecraft:bowl"
+ },
+ "experience": 5.0,
+ "cookingtime": 400
+}

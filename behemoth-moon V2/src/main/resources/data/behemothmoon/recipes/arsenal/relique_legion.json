@@ -1,0 +1,33 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "artifacts"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "SBS",
+  "BCB",
+  "SHS"
+ ],
+ "key": {
+  "S": {
+   "item": "behemothmoon:sanguinite_ingot"
+  },
+  "B": {
+   "item": "behemothmoon:fragment_de_basalte"
+  },
+  "C": {
+   "item": "artifacts:fire_gauntlet"
+  },
+  "H": {
+   "item": "behemothmoon:heliorite"
+  }
+ },
+ "result": {
+  "item": "behemothmoon:relique_legion",
+  "count": 1
+ }
+}

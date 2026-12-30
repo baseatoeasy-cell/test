@@ -1,0 +1,30 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "forbidden_arcanus"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "EHE",
+  "HSH",
+  "EHE"
+ ],
+ "key": {
+  "E": {
+   "item": "behemothmoon:braise_de_vesh"
+  },
+  "H": {
+   "item": "behemothmoon:heliorite_block"
+  },
+  "S": {
+   "item": "forbidden_arcanus:eternal_stella"
+  }
+ },
+ "result": {
+  "item": "behemothmoon:sceau_eternel",
+  "count": 1
+ }
+}

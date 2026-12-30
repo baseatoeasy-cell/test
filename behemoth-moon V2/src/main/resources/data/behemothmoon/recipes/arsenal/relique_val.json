@@ -1,0 +1,33 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "artifacts"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "JGJ",
+  "GCG",
+  "JHJ"
+ ],
+ "key": {
+  "J": {
+   "item": "behemothmoon:etoffe_de_jade"
+  },
+  "G": {
+   "item": "behemothmoon:selenite_gem"
+  },
+  "C": {
+   "item": "artifacts:crystal_heart"
+  },
+  "H": {
+   "item": "behemothmoon:heliorite"
+  }
+ },
+ "result": {
+  "item": "behemothmoon:relique_val",
+  "count": 1
+ }
+}

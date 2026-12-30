@@ -1,0 +1,44 @@
+{
+ "__comment": "tools/v245/succes.py",
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "behemoon_robotics"
+  }
+ ],
+ "parent": "behemothmoon:autres_mods",
+ "display": {
+  "icon": {
+   "item": "behemothmoon:tete_selenienne"
+  },
+  "title": {
+   "translate": "advancements.behemothmoon.tete_selenienne.title"
+  },
+  "description": {
+   "translate": "advancements.behemothmoon.tete_selenienne.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "tete_selenienne": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:tete_selenienne"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "tete_selenienne"
+  ]
+ ]
+}

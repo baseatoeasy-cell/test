@@ -1,0 +1,35 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "farmersdelight"
+  }
+ ],
+ "type": "farmersdelight:cooking",
+ "recipe_book_tab": "meals",
+ "ingredients": [
+  {
+   "item": "behemothmoon:voilier_des_brisants_cuit"
+  },
+  {
+   "item": "behemothmoon:hareng_de_brume_cuit"
+  },
+  {
+   "item": "behemothmoon:seigle_embruns"
+  },
+  {
+   "item": "farmersdelight:onion"
+  },
+  {
+   "item": "farmersdelight:tomato"
+  }
+ ],
+ "result": {
+  "item": "behemothmoon:plat_croissant"
+ },
+ "container": {
+  "item": "minecraft:bowl"
+ },
+ "experience": 5.0,
+ "cookingtime": 400
+}

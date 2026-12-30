@@ -1,0 +1,33 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "behemoon_robotics"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "LHL",
+  "STS",
+  "LSL"
+ ],
+ "key": {
+  "L": {
+   "item": "behemothmoon:lunar_silver_ingot"
+  },
+  "H": {
+   "item": "behemothmoon:heliorite"
+  },
+  "S": {
+   "item": "behemothmoon:selenite_block"
+  },
+  "T": {
+   "item": "behemoon_robotics:technological_head"
+  }
+ },
+ "result": {
+  "item": "behemothmoon:tete_selenienne",
+  "count": 1
+ }
+}

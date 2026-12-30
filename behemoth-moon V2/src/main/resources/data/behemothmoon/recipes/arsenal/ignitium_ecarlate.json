@@ -1,0 +1,30 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "cataclysm"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "SHS",
+  "SIS",
+  "SHS"
+ ],
+ "key": {
+  "S": {
+   "item": "behemothmoon:sanguinite_ingot"
+  },
+  "H": {
+   "item": "behemothmoon:heliorite"
+  },
+  "I": {
+   "item": "cataclysm:ignitium_ingot"
+  }
+ },
+ "result": {
+  "item": "behemothmoon:ignitium_ecarlate",
+  "count": 1
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "enigmaticlegacy"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  " H ",
+  "ETE",
+  "EBE"
+ ],
+ "key": {
+  "H": {
+   "item": "behemothmoon:khar_zuul_heart"
+  },
+  "E": {
+   "item": "enigmaticlegacy:evil_ingot"
+  },
+  "T": {
+   "item": "enigmaticlegacy:twisted_heart"
+  },
+  "B": {
+   "item": "behemothmoon:braise_de_vesh"
+  }
+ },
+ "result": {
+  "item": "behemothmoon:anneau_coeur_noir",
+  "count": 1
+ }
+}

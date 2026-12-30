@@ -1,0 +1,38 @@
+{
+ "__comment": "tools/v245/succes.py",
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "behemoon_robotics"
+  }
+ ],
+ "parent": "behemothmoon:automate",
+ "display": {
+  "icon": {
+   "item": "behemothmoon:selenite_gem"
+  },
+  "title": {
+   "translate": "advancements.behemothmoon.golem_repare.title"
+  },
+  "description": {
+   "translate": "advancements.behemothmoon.golem_repare.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "a": {
+   "trigger": "behemothmoon:event",
+   "conditions": {
+    "event": "golem_repare"
+   }
+  }
+ },
+ "requirements": [
+  [
+   "a"
+  ]
+ ]
+}

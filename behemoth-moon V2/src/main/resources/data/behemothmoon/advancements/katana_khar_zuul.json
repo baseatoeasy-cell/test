@@ -1,0 +1,44 @@
+{
+ "__comment": "tools/v245/succes.py",
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "lunardynasty"
+  }
+ ],
+ "parent": "behemothmoon:autres_mods",
+ "display": {
+  "icon": {
+   "item": "behemothmoon:katana_khar_zuul"
+  },
+  "title": {
+   "translate": "advancements.behemothmoon.katana_khar_zuul.title"
+  },
+  "description": {
+   "translate": "advancements.behemothmoon.katana_khar_zuul.description"
+  },
+  "frame": "goal",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "katana_khar_zuul": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:katana_khar_zuul"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "katana_khar_zuul"
+  ]
+ ]
+}

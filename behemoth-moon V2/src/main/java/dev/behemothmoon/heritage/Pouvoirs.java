@@ -816,7 +816,7 @@ public final class Pouvoirs {
     }
 
     /** Someone the side of an ordinary blow may touch: villagers and peaceful beasts are left alone. */
-    private static boolean passant(Player p, Entity x) {
+    public static boolean passant(Player p, Entity x) {
         if (!victime(p, x) || x instanceof AbstractVillager) {
             return false;
         }
@@ -835,11 +835,11 @@ public final class Pouvoirs {
     }
 
     /** A boss, or as heavy as one: slowed where another would be held. */
-    static boolean lourd(LivingEntity e) {
+    public static boolean lourd(LivingEntity e) {
         return e instanceof Veilleur || e.getMaxHealth() >= 300 || e.getType().is(net.minecraftforge.common.Tags.EntityTypes.BOSSES) || e.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE) >= 0.95;
     }
 
-    static boolean voit(LivingEntity p, Entity e) {
+    public static boolean voit(LivingEntity p, Entity e) {
         for (double h : new double[]{0.6, 0.95, 0.2}) {
             if (p.level().clip(new ClipContext(p.getEyePosition(), new Vec3(e.getX(), e.getY(h), e.getZ()), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, p)).getType() == HitResult.Type.MISS) {
                 return true;
@@ -848,7 +848,7 @@ public final class Pouvoirs {
         return false;
     }
 
-    static List<LivingEntity> autour(Player p, Vec3 at, double r, Predicate<Entity> who) {
+    public static List<LivingEntity> autour(Player p, Vec3 at, double r, Predicate<Entity> who) {
         List<LivingEntity> l = new ArrayList<>(p.level().getEntitiesOfClass(LivingEntity.class, new AABB(at, at).inflate(r + 1.5), e -> ecart(e, at) <= r && who.test(e)));
         l.sort(Comparator.comparingDouble(e -> e.distanceToSqr(at)));
         return l;
@@ -875,25 +875,25 @@ public final class Pouvoirs {
     }
 
     /** All in the cone before him, in sight, the nearest to the middle first. */
-    static List<LivingEntity> devant(Player p, double r, double half, Predicate<Entity> who) {
+    public static List<LivingEntity> devant(Player p, double r, double half, Predicate<Entity> who) {
         List<LivingEntity> l = autour(p, p.getEyePosition(), r, e -> who.test(e) && angle(p, e) <= half && voit(p, e));
         l.sort(Comparator.comparingDouble(e -> angle(p, e)));
         return l;
     }
 
-    static LivingEntity visee(Player p, double r, double half, Predicate<Entity> who) {
+    public static LivingEntity visee(Player p, double r, double half, Predicate<Entity> who) {
         List<LivingEntity> l = devant(p, r, half, who);
         return l.isEmpty() ? null : l.get(0);
     }
 
     // ------------------------------------------------------------------ a blow
 
-    static DamageSource melee(Player p) {
+    public static DamageSource melee(Player p) {
         return p.damageSources().playerAttack(p);
     }
 
     /** What multiplies the player's blows (potions' percentages, the pack's bonuses) multiplies his gestures. */
-    static float force(Player p) {
+    public static float force(Player p) {
         var in = p.getAttribute(Attributes.ATTACK_DAMAGE);
         if (in == null) {
             return Specialites.elan(p);
@@ -910,7 +910,7 @@ public final class Pouvoirs {
     }
 
     /** One blow of a gesture: it is never lost to the instant after another, and pushes only as said. */
-    static boolean frapper(Player p, LivingEntity e, DamageSource src, float amount, double push) {
+    public static boolean frapper(Player p, LivingEntity e, DamageSource src, float amount, double push) {
         Vec3 v = e.getDeltaMovement();
         e.invulnerableTime = 0;
         balaie = true;
@@ -934,7 +934,7 @@ public final class Pouvoirs {
         return ok;
     }
 
-    static void pousser(LivingEntity e, Vec3 dir, double k, double up) {
+    public static void pousser(LivingEntity e, Vec3 dir, double k, double up) {
         double r = 1 - 0.9 * Mth.clamp(e.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE), 0, 1);
         Vec3 d = new Vec3(dir.x, 0, dir.z);
         d = d.lengthSqr() < 1.0E-4 ? Vec3.ZERO : d.normalize().scale(k * r);
@@ -942,7 +942,7 @@ public final class Pouvoirs {
         e.hurtMarked = true;
     }
 
-    static void bruler(LivingEntity e, int s) {
+    public static void bruler(LivingEntity e, int s) {
         if (!e.fireImmune()) {
             e.setSecondsOnFire(s);
         }
@@ -1153,7 +1153,7 @@ public final class Pouvoirs {
 
     // ------------------------------------------------------------------ sounds and messages
 
-    static SoundEvent or(String id, SoundEvent other) {
+    public static SoundEvent or(String id, SoundEvent other) {
         SoundEvent s = ForgeRegistries.SOUND_EVENTS.getValue(BehemothMoon.id(id));
         return s == null ? other : s;
     }
@@ -1194,7 +1194,7 @@ public final class Pouvoirs {
         c.registerMessage(id, Vue.class, Vue::encode, Vue::decode, Vue::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
     }
 
-    static void montrer(ServerPlayer p, int kind, InteractionHand hand, List<Integer> ids, List<Vec3> at) {
+    public static void montrer(ServerPlayer p, int kind, InteractionHand hand, List<Integer> ids, List<Vec3> at) {
         BMNetwork.CHANNEL.send(PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> p), new Vue(p.getId(), kind, p.level().getGameTime(), hand == InteractionHand.OFF_HAND, ids, at));
     }
 }

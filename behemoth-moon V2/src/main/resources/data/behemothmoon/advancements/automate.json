@@ -1,0 +1,38 @@
+{
+ "__comment": "tools/v245/succes.py",
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "behemoon_robotics"
+  }
+ ],
+ "parent": "behemothmoon:tete_selenienne",
+ "display": {
+  "icon": {
+   "item": "behemothmoon:tete_selenienne"
+  },
+  "title": {
+   "translate": "advancements.behemothmoon.automate.title"
+  },
+  "description": {
+   "translate": "advancements.behemothmoon.automate.description"
+  },
+  "frame": "goal",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "a": {
+   "trigger": "behemothmoon:event",
+   "conditions": {
+    "event": "automate"
+   }
+  }
+ },
+ "requirements": [
+  [
+   "a"
+  ]
+ ]
+}

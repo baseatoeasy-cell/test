@@ -1,0 +1,41 @@
+{
+ "__comment": "tools/v245/succes.py",
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "artifacts"
+  }
+ ],
+ "parent": "behemothmoon:relique_val",
+ "display": {
+  "icon": {
+   "item": "behemothmoon:relique_val"
+  },
+  "title": {
+   "translate": "advancements.behemothmoon.relique_val_max.title"
+  },
+  "description": {
+   "translate": "advancements.behemothmoon.relique_val_max.description"
+  },
+  "frame": "challenge",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "a": {
+   "trigger": "behemothmoon:event",
+   "conditions": {
+    "event": "relique_val_max"
+   }
+  }
+ },
+ "requirements": [
+  [
+   "a"
+  ]
+ ],
+ "rewards": {
+  "experience": 300
+ }
+}

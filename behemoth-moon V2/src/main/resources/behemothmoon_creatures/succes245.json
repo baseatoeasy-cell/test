@@ -854,6 +854,173 @@
 ]
 },
 {
+"id": "arme_des_peuples",
+"items": [
+{
+"item": "behemothmoon:peuples_lame"
+},
+{
+"item": "behemothmoon:peuples_arc"
+},
+{
+"item": "behemothmoon:peuples_marteau"
+}
+]
+},
+{
+"id": "trois_formes",
+"items": []
+},
+{
+"id": "lame_des_dragons",
+"items": [
+{
+"item": "behemothmoon:lame_des_dragons"
+}
+]
+},
+{
+"id": "tueur_de_dragons",
+"items": []
+},
+{
+"id": "katana_khar_zuul",
+"items": [
+{
+"item": "behemothmoon:katana_khar_zuul"
+}
+]
+},
+{
+"id": "cinq_soleils",
+"items": []
+},
+{
+"id": "alliages_cataclysme",
+"items": [
+{
+"item": "behemothmoon:ignitium_ecarlate"
+},
+{
+"item": "behemothmoon:cursium_lunaire"
+}
+]
+},
+{
+"id": "arme_plaquee",
+"items": []
+},
+{
+"id": "sceau_eternel",
+"items": [
+{
+"item": "behemothmoon:sceau_eternel"
+}
+]
+},
+{
+"id": "piece_eternelle",
+"items": []
+},
+{
+"id": "relique_val",
+"items": [
+{
+"item": "behemothmoon:relique_val"
+}
+]
+},
+{
+"id": "relique_val_max",
+"items": []
+},
+{
+"id": "relique_croissant",
+"items": [
+{
+"item": "behemothmoon:relique_croissant"
+}
+]
+},
+{
+"id": "relique_croissant_max",
+"items": []
+},
+{
+"id": "relique_legion",
+"items": [
+{
+"item": "behemothmoon:relique_legion"
+}
+]
+},
+{
+"id": "relique_legion_max",
+"items": []
+},
+{
+"id": "anneau_coeur_noir",
+"items": [
+{
+"item": "behemothmoon:anneau_coeur_noir"
+}
+]
+},
+{
+"id": "anneau_porte",
+"items": []
+},
+{
+"id": "marteau_dore",
+"items": [
+{
+"item": "behemothmoon:marteau_dore"
+}
+]
+},
+{
+"id": "cinq_par_cinq",
+"items": []
+},
+{
+"id": "trois_plats",
+"items": [
+{
+"item": "behemothmoon:plat_val"
+},
+{
+"item": "behemothmoon:plat_croissant"
+},
+{
+"item": "behemothmoon:plat_legion"
+}
+]
+},
+{
+"id": "festin",
+"items": []
+},
+{
+"id": "festin_partage",
+"items": []
+},
+{
+"id": "tete_selenienne",
+"items": [
+{
+"item": "behemothmoon:tete_selenienne"
+}
+]
+},
+{
+"id": "automate",
+"items": []
+},
+{
+"id": "golem_repare",
+"items": []
+},
+{
 "id": "batir_val",
 "items": [
 {

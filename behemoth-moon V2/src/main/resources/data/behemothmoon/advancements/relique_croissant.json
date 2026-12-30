@@ -1,0 +1,44 @@
+{
+ "__comment": "tools/v245/succes.py",
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "artifacts"
+  }
+ ],
+ "parent": "behemothmoon:relique_val",
+ "display": {
+  "icon": {
+   "item": "behemothmoon:relique_croissant"
+  },
+  "title": {
+   "translate": "advancements.behemothmoon.relique_croissant.title"
+  },
+  "description": {
+   "translate": "advancements.behemothmoon.relique_croissant.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "relique_croissant": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:relique_croissant"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "relique_croissant"
+  ]
+ ]
+}

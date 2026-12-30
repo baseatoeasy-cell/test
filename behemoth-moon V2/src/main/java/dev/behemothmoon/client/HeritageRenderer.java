@@ -177,7 +177,7 @@ public final class HeritageRenderer extends BlockEntityWithoutLevelRenderer {
         float t = 0;
         boolean loop = false;
         HeritageClient.Vu act = who == null ? null : HeritageClient.geste(who, stack);
-        if (id.equals("khar_zuul_bow")) {
+        if (id.equals("khar_zuul_bow") || id.equals("peuples_arc")) {
             if (using) {
                 float s = (stack.getUseDuration() - who.getUseItemRemainingTicks() + partial) / 20.0F;
                 k = s < 1 ? "tension" : "maintien";
@@ -232,7 +232,7 @@ public final class HeritageRenderer extends BlockEntityWithoutLevelRenderer {
             @Override
             public boolean applyForgeHandTransform(PoseStack ps, LocalPlayer p, HumanoidArm arm, ItemStack stack, float partial, float equip, float swing) {
                 HeritageClient.Vu a = HeritageClient.geste(p, stack);
-                if (a == null || stack.getItem() instanceof Heritages.Arc) {
+                if (a == null || stack.getItem() instanceof net.minecraft.world.item.BowItem) {
                     return false; // (the bow is held and drawn exactly as the game's own: v2.38.0)
                 }
                 int side = arm == HumanoidArm.RIGHT ? 1 : -1;

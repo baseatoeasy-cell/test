@@ -1,0 +1,33 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "VAC",
+  "HEH",
+  " L "
+ ],
+ "key": {
+  "V": {
+   "item": "behemothmoon:selenite_sword"
+  },
+  "C": {
+   "item": "behemothmoon:lunar_silver_sword"
+  },
+  "L": {
+   "item": "behemothmoon:sanguinite_sword"
+  },
+  "A": {
+   "item": "behemothmoon:alliage_des_arts"
+  },
+  "E": {
+   "item": "behemothmoon:braise_de_vesh"
+  },
+  "H": {
+   "item": "behemothmoon:heliorite_block"
+  }
+ },
+ "result": {
+  "item": "behemothmoon:peuples_lame",
+  "count": 1
+ }
+}

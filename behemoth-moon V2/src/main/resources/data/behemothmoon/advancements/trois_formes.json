@@ -1,0 +1,32 @@
+{
+ "__comment": "tools/v245/succes.py",
+ "parent": "behemothmoon:arme_des_peuples",
+ "display": {
+  "icon": {
+   "item": "behemothmoon:peuples_marteau"
+  },
+  "title": {
+   "translate": "advancements.behemothmoon.trois_formes.title"
+  },
+  "description": {
+   "translate": "advancements.behemothmoon.trois_formes.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "a": {
+   "trigger": "behemothmoon:event",
+   "conditions": {
+    "event": "trois_formes"
+   }
+  }
+ },
+ "requirements": [
+  [
+   "a"
+  ]
+ ]
+}

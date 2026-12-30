@@ -1,0 +1,44 @@
+{
+ "__comment": "tools/v245/succes.py",
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "enigmaticlegacy"
+  }
+ ],
+ "parent": "behemothmoon:autres_mods",
+ "display": {
+  "icon": {
+   "item": "behemothmoon:anneau_coeur_noir"
+  },
+  "title": {
+   "translate": "advancements.behemothmoon.anneau_coeur_noir.title"
+  },
+  "description": {
+   "translate": "advancements.behemothmoon.anneau_coeur_noir.description"
+  },
+  "frame": "goal",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "anneau_coeur_noir": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:anneau_coeur_noir"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "anneau_coeur_noir"
+  ]
+ ]
+}

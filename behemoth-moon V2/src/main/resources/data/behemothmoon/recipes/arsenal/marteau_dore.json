@@ -1,0 +1,33 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "goldenwarden"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "GCG",
+  "GPG",
+  " H "
+ ],
+ "key": {
+  "G": {
+   "item": "goldenwarden:ancient_gold_block"
+  },
+  "C": {
+   "item": "behemothmoon:coeur_de_lava_golem"
+  },
+  "P": {
+   "item": "goldenwarden:ancient_golden_pickaxe"
+  },
+  "H": {
+   "item": "behemothmoon:heliorite_block"
+  }
+ },
+ "result": {
+  "item": "behemothmoon:marteau_dore",
+  "count": 1
+ }
+}

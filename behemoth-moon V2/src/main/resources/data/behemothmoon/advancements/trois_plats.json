@@ -1,0 +1,74 @@
+{
+ "__comment": "tools/v245/succes.py",
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "farmersdelight"
+  }
+ ],
+ "parent": "behemothmoon:autres_mods",
+ "display": {
+  "icon": {
+   "item": "behemothmoon:plat_val"
+  },
+  "title": {
+   "translate": "advancements.behemothmoon.trois_plats.title"
+  },
+  "description": {
+   "translate": "advancements.behemothmoon.trois_plats.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "plat_val": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:plat_val"
+      ]
+     }
+    ]
+   }
+  },
+  "plat_croissant": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:plat_croissant"
+      ]
+     }
+    ]
+   }
+  },
+  "plat_legion": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:plat_legion"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "plat_val"
+  ],
+  [
+   "plat_croissant"
+  ],
+  [
+   "plat_legion"
+  ]
+ ]
+}

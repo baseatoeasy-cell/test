@@ -1,0 +1,41 @@
+{
+ "__comment": "tools/v245/succes.py",
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "enigmaticlegacy"
+  }
+ ],
+ "parent": "behemothmoon:anneau_coeur_noir",
+ "display": {
+  "icon": {
+   "item": "behemothmoon:braise_de_vesh"
+  },
+  "title": {
+   "translate": "advancements.behemothmoon.anneau_porte.title"
+  },
+  "description": {
+   "translate": "advancements.behemothmoon.anneau_porte.description"
+  },
+  "frame": "challenge",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "a": {
+   "trigger": "behemothmoon:event",
+   "conditions": {
+    "event": "anneau_porte"
+   }
+  }
+ },
+ "requirements": [
+  [
+   "a"
+  ]
+ ],
+ "rewards": {
+  "experience": 100
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "__comment": "tools/v245/succes.py",
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "cataclysm"
+  }
+ ],
+ "parent": "behemothmoon:alliages_cataclysme",
+ "display": {
+  "icon": {
+   "item": "behemothmoon:cursium_lunaire"
+  },
+  "title": {
+   "translate": "advancements.behemothmoon.arme_plaquee.title"
+  },
+  "description": {
+   "translate": "advancements.behemothmoon.arme_plaquee.description"
+  },
+  "frame": "goal",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "a": {
+   "trigger": "behemothmoon:event",
+   "conditions": {
+    "event": "arme_plaquee"
+   }
+  }
+ },
+ "requirements": [
+  [
+   "a"
+  ]
+ ]
+}

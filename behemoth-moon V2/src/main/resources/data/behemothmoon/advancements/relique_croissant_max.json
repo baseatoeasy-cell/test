@@ -1,0 +1,41 @@
+{
+ "__comment": "tools/v245/succes.py",
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "artifacts"
+  }
+ ],
+ "parent": "behemothmoon:relique_croissant",
+ "display": {
+  "icon": {
+   "item": "behemothmoon:relique_croissant"
+  },
+  "title": {
+   "translate": "advancements.behemothmoon.relique_croissant_max.title"
+  },
+  "description": {
+   "translate": "advancements.behemothmoon.relique_croissant_max.description"
+  },
+  "frame": "challenge",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "a": {
+   "trigger": "behemothmoon:event",
+   "conditions": {
+    "event": "relique_croissant_max"
+   }
+  }
+ },
+ "requirements": [
+  [
+   "a"
+  ]
+ ],
+ "rewards": {
+  "experience": 300
+ }
+}
