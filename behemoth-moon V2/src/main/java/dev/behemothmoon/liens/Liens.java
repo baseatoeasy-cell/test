@@ -161,6 +161,7 @@ public final class Liens {
     private static final String MINES = "lunar_silver_ore deep_lunar_silver_ore sanguinite_ore deep_sanguinite_ore selenite_ore deep_selenite_ore ";
     private static final String ARTS = "alliage_des_arts feuille_heliorite heliorite_chargee circuit_lunaire processeur_lunaire ame_de_sanguinite";
     private static final String GREFFONS = "greffon_thalven greffon_korvath greffon_ysmera greffon_legion greffon_khar_zuul";
+    private static final String TOURELLES = "sentinelles:ballista_turret sentinelles:heliorite_turret sentinelles:ballista_bolt legion_baliste";
     public static final List<Page> PAGES = List.of(
             new Page("create", "create", MINES + "raw_lunar_silver raw_sanguinite crushed_raw_lunar_silver crushed_raw_sanguinite"),
             new Page("plaques", "create", "plaque_inachevee plaque_trempe_1 plaque_trempe_2 plaque_trempe_3 presse_trempe"),
@@ -178,6 +179,7 @@ public final class Liens {
             new Page("transcendance", "", "enclume_heliorite alliage_des_arts thalven_chestplate korvath_chestplate ysmera_chestplate legion_chestplate khar_zuul_chestplate"),
             new Page("greffes", "", GREFFONS), new Page("greffes2", "", GREFFONS),
             new Page("prisme", "", "prisme_des_mondes"), new Page("blason", "", "blason_des_cinq"), // v2.46.0
+            new Page("tourelles", "sentinelles", TOURELLES), new Page("tourelles2", "sentinelles", TOURELLES), // v2.47.0
             new Page("sorts", "irons_spellbooks", "thalven_geode korvath_ingot ysmera_sun legion_scale khar_zuul_meteor"),
             new Page("foyer", "", "foyer_de_vesh"), new Page("failles", "", "eclat_de_faille cle_des_mondes"), // v2.45.0
             new Page("souvenirs", "", "eclat_de_memoire statue_de_khar_zuul"), new Page("souvenirs2", "", "eclat_de_memoire statue_de_khar_zuul"),

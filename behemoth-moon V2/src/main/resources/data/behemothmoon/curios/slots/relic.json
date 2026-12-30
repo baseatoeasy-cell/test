@@ -1,0 +1,9 @@
+{
+ "size": 1,
+ "order": 210,
+ "icon": "behemothmoon:slot/empty_relic_slot",
+ "render_toggle": false,
+ "validators": [
+  "curios:tag"
+ ]
+}

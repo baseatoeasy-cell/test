@@ -11,13 +11,17 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
+import net.minecraft.world.level.Level;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
@@ -40,11 +44,14 @@ import java.util.UUID;
  * v2.44.0 - the prism of the worlds. v2.46.0 (Alexandre, 29/12: "I do not really see what it is for, it costs a lot and does not look that
  * interesting"; and another mod hung a brown box on him from the charm's place) - one rule instead of three families: each different mod one
  * wears - armour, both hands, every place of Curios - makes him stronger, up to eight; the third, the fifth and the eighth open something
- * more. It is worn nowhere: kept anywhere in the bag, it works, and nothing is hung on the body.
+ * more. v2.47.0 (Alexandre, 30/12: "I want the prism to stay an artifact that goes in the relics' places of the inventory") - it is worn
+ * again, in a place of its own among Curios's, "Relic"; nothing of it is drawn on the body. Without Curios, the bag does.
  */
 @Mod.EventBusSubscriber(modid = BehemothMoon.MOD_ID)
 public final class Prisme {
 
+    /** Its place among Curios's (data/behemothmoon/curios/slots/relic.json). */
+    public static final String PLACE = "relic";
     public static final int MAX = 8, GARDE = 3, VIE = 5, SPECTRE = 8;
     static final float FORCE = 0.05F, PEAU = 0.03F, ECLATS = 0.30F;
     static final int REPOS_GARDE = 400, REPOS_VIE = 6000;
@@ -61,6 +68,19 @@ public final class Prisme {
         @Override
         public int getMaxStackSize(ItemStack s) {
             return 1;
+        }
+
+        /** Right click: from the hand to its place. */
+        @Override
+        public InteractionResultHolder<ItemStack> use(Level l, Player p, InteractionHand h) {
+            ItemStack s = p.getItemInHand(h);
+            if (!Poignet.existe()) {
+                return InteractionResultHolder.pass(s);
+            }
+            if (p instanceof ServerPlayer sp) {
+                Poignet.passer(sp, s, PLACE, "behemothmoon.fusion.prisme.relique");
+            }
+            return InteractionResultHolder.sidedSuccess(s, l.isClientSide);
         }
     }
 
@@ -85,7 +105,8 @@ public final class Prisme {
     }
 
     public static boolean porte(Player p) {
-        return p.getInventory().contains(new ItemStack(Fusions.objet("prisme_des_mondes")));
+        Item i = Fusions.objet("prisme_des_mondes");
+        return Poignet.existe() ? !Poignet.porte(p, i).isEmpty() : p.getInventory().contains(new ItemStack(i));
     }
 
     /** How many worlds shine on him now, from 0 to {@link #MAX} (server). */
@@ -97,12 +118,6 @@ public final class Prisme {
     public static void tick(TickEvent.PlayerTickEvent e) {
         if (e.phase != TickEvent.Phase.END || !(e.player instanceof ServerPlayer p) || p.tickCount % 20 != 7) {
             return;
-        }
-        // (one that an older version set in the charm's place comes back to the bag)
-        ItemStack vieux = Poignet.retirer(p, Fusions.objet("prisme_des_mondes"));
-        if (!vieux.isEmpty()) {
-            p.getInventory().placeItemBackInInventory(vieux);
-            p.displayClientMessage(Component.translatable("behemothmoon.fusion.prisme.sac").withStyle(ChatFormatting.AQUA), false);
         }
         if (p.isAlive() && porte(p)) {
             LUS.put(p.getUUID(), Math.min(MAX, mods(p).size()));
@@ -173,6 +188,9 @@ public final class Prisme {
         }
         int n = Math.min(MAX, mods(e.getEntity()).size());
         List<Component> t = e.getToolTip();
+        if (Poignet.existe() && !porte(e.getEntity())) {
+            t.add(Component.translatable("behemothmoon.fusion.prisme.range").withStyle(ChatFormatting.RED));
+        }
         t.add(Component.translatable("behemothmoon.fusion.prisme.compte", n, MAX).withStyle(ChatFormatting.WHITE));
         if (n > 0) {
             t.add(Component.translatable("behemothmoon.fusion.prisme.force", Math.round(100 * FORCE * n), Math.round(100 * PEAU * n)).withStyle(ChatFormatting.GREEN));

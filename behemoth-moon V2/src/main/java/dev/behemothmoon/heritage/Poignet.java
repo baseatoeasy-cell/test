@@ -28,7 +28,7 @@ import java.util.function.Supplier;
  */
 public final class Poignet {
 
-    private static Method inventaire, premier, casier, piles, portes;
+    private static Method inventaire, premier, casier, piles, portes, dessins;
     private static boolean perdu;
 
     private Poignet() {
@@ -81,26 +81,24 @@ public final class Poignet {
         return l;
     }
 
-    /** v2.46.0 - takes this thing out of Curios's places, wherever it is worn; what was taken, or nothing. */
-    public static ItemStack retirer(LivingEntity e, Item quoi) {
+    /** v2.47.0 - on this side, says that nothing worn in this place is to be drawn on the body (the eye of Curios's own screen, shut): any mod that draws trinkets reads it. */
+    public static void cacher(LivingEntity e, String place) {
         if (existe()) {
             try {
-                Object all = cases(e);
-                if (all != null && portes.invoke(all) instanceof IItemHandlerModifiable h) {
-                    for (int i = 0; i < h.getSlots(); i++) {
-                        ItemStack s = h.getStackInSlot(i);
-                        if (s.is(quoi)) {
-                            ItemStack o = s.copy();
-                            h.setStackInSlot(i, ItemStack.EMPTY);
-                            return o;
-                        }
+                Object all = cases(e), row = all == null ? null : ((Optional<?>) casier.invoke(all, place)).orElse(null);
+                if (row != null) {
+                    if (dessins == null) {
+                        dessins = Class.forName("top.theillusivec4.curios.api.type.inventory.ICurioStacksHandler").getMethod("getRenders");
+                    }
+                    @SuppressWarnings("unchecked") java.util.List<Boolean> l = (java.util.List<Boolean>) dessins.invoke(row);
+                    for (int i = 0; i < l.size(); i++) {
+                        l.set(i, false);
                     }
                 }
             } catch (ReflectiveOperationException | RuntimeException | LinkageError x) {
                 perdre(x);
             }
         }
-        return ItemStack.EMPTY;
     }
 
     /** This thing, worn in one of Curios's places, or nothing. */

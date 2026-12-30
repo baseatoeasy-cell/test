@@ -47,6 +47,8 @@ public final class PoignetClient {
     private static final double LOIN = 16;
     /** For the tests: creatures asked for. */
     public static int demandes;
+    /** For the tests: times the prism was to be drawn on someone. */
+    public static int rien;
 
     private PoignetClient() {
     }
@@ -62,6 +64,15 @@ public final class PoignetClient {
     public static void touche(InputEvent.Key e) {
         if (e.getAction() == 1 && Minecraft.getInstance().options.keyUse.matches(e.getKey(), e.getScanCode())) {
             tenter();
+        }
+    }
+
+    /** v2.47.0 - the relic's place is never drawn on anyone. */
+    @SubscribeEvent
+    public static void tick(net.minecraftforge.event.TickEvent.ClientTickEvent e) {
+        Minecraft mc = Minecraft.getInstance();
+        if (e.phase == net.minecraftforge.event.TickEvent.Phase.END && mc.level != null && mc.level.getGameTime() % 10 == 0 && Poignet.existe()) {
+            mc.level.players().forEach(p -> Poignet.cacher(p, dev.behemothmoon.fusion.Prisme.PLACE));
         }
     }
 
@@ -124,25 +135,38 @@ public final class PoignetClient {
             }
             e.enqueueWork(() -> {
                 try {
-                    Class<?> kind = Class.forName("top.theillusivec4.curios.api.client.ICurioRenderer");
-                    Object mine = Proxy.newProxyInstance(kind.getClassLoader(), new Class<?>[]{kind}, (self, m, a) -> {
-                        if (m.getName().equals("render") && a != null && a.length >= 6) {
-                            Object who = a[1].getClass().getMethod("entity").invoke(a[1]);
-                            dessiner((ItemStack) a[0], (LivingEntity) who, (PoseStack) a[2], (RenderLayerParent<?, ?>) a[3], (MultiBufferSource) a[4], (int) a[5]);
-                            return null;
-                        }
-                        return switch (m.getName()) {
-                            case "hashCode" -> System.identityHashCode(self);
-                            case "equals" -> self == a[0];
-                            case "toString" -> "behemothmoon:bracelet";
-                            default -> null;
-                        };
+                    rendu(Heritages.objet("ysmera_bracelet"), a -> {
+                        Object who = a[1].getClass().getMethod("entity").invoke(a[1]);
+                        dessiner((ItemStack) a[0], (LivingEntity) who, (PoseStack) a[2], (RenderLayerParent<?, ?>) a[3], (MultiBufferSource) a[4], (int) a[5]);
                     });
-                    Class.forName("top.theillusivec4.curios.api.client.CuriosRendererRegistry").getMethod("register", Item.class, Supplier.class).invoke(null, Heritages.objet("ysmera_bracelet"), (Supplier<Object>) () -> mine);
+                    rendu(dev.behemothmoon.fusion.Fusions.objet("prisme_des_mondes"), a -> {
+                        rien++; // v2.47.0 - (the prism has its drawing: nothing; so that none is made up for it)
+                    });
                 } catch (ReflectiveOperationException | RuntimeException | LinkageError x) {
                     BehemothMoon.LOGGER.warn("[Behemoon] the bracelet cannot be drawn at the wrist: {}", x.toString());
                 }
             });
+        }
+
+        private static void rendu(Item i, Trait t) throws ReflectiveOperationException {
+            Class<?> kind = Class.forName("top.theillusivec4.curios.api.client.ICurioRenderer");
+            Object mine = Proxy.newProxyInstance(kind.getClassLoader(), new Class<?>[]{kind}, (self, m, a) -> {
+                if (m.getName().equals("render") && a != null && a.length >= 6) {
+                    t.dessiner(a);
+                    return null;
+                }
+                return switch (m.getName()) {
+                    case "hashCode" -> System.identityHashCode(self);
+                    case "equals" -> self == a[0];
+                    case "toString" -> "behemothmoon:" + i;
+                    default -> null;
+                };
+            });
+            Class.forName("top.theillusivec4.curios.api.client.CuriosRendererRegistry").getMethod("register", Item.class, Supplier.class).invoke(null, i, (Supplier<Object>) () -> mine);
+        }
+
+        private interface Trait {
+            void dessiner(Object[] a) throws ReflectiveOperationException;
         }
 
         /** While the chains come back: the bracelet by the hotbar, with the game's own veil of recharge. */

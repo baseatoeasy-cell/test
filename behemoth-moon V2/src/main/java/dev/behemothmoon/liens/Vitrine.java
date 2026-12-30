@@ -67,6 +67,7 @@ public final class Vitrine {
         for (Tenue t : Tenue.values()) {
             l.add(Greffes.avec(new ItemStack(Items.NETHERITE_SWORD), t));
         }
+        tous(l, "sentinelles:ballista_turret sentinelles:heliorite_turret sentinelles:ballista_bolt"); // v2.47.0
         tous(l, "prisme_des_mondes eclat_de_memoire");
         l.add(Souvenirs.de(EntityType.WITHER));
         tous(l, "statue_de_khar_zuul foyer_de_vesh eclat_de_faille cle_des_mondes");

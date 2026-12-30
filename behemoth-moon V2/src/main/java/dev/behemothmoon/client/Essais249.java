@@ -542,23 +542,29 @@ final class Essais249 {
                 return 8;
             });
         }
-        for (String n : new String[]{"foyer_de_vesh", "cle_des_mondes", "blason_des_cinq"}) {
-            SkyShots.STEPS.add(mc -> {
-                dev.behemothmoon.compat.BehemoonJei.showRecipes(Essais.it(n));
-                return 12;
-            });
-            photo("jei_r_" + n);
-            SkyShots.STEPS.add(mc -> {
-                dev.behemothmoon.compat.BehemoonJei.showUses(Essais.it(n));
-                return 12;
-            });
-            photo("jei_u_" + n);
-        }
+        pages("q249", "foyer_de_vesh", "cle_des_mondes", "blason_des_cinq");
         SkyShots.STEPS.add(mc -> {
             SkyShots.keepScreen = false;
             mc.setScreen(null);
             return 4;
         });
+    }
+
+    /** R, then U, on each of these. */
+    static void pages(String quoi, String... ids) {
+        for (String n : ids) {
+            SkyShots.STEPS.add(mc -> {
+                SkyShots.keepScreen = true;
+                dev.behemothmoon.compat.BehemoonJei.showRecipes(Essais.it(n));
+                return 12;
+            });
+            SkyShots.STEPS.add(mc -> SkyShots.shot(mc, "scarlet_" + quoi + "_jei_r_" + n.replace(':', '_')));
+            SkyShots.STEPS.add(mc -> {
+                dev.behemothmoon.compat.BehemoonJei.showUses(Essais.it(n));
+                return 12;
+            });
+            SkyShots.STEPS.add(mc -> SkyShots.shot(mc, "scarlet_" + quoi + "_jei_u_" + n.replace(':', '_')));
+        }
     }
 
     // ------------------------------------------------------------------ the seeds' pictures

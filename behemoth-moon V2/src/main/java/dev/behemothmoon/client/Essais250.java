@@ -396,7 +396,7 @@ final class Essais250 {
                         p.setItemSlot(EquipmentSlot.valueOf(t[0]), v);
                     }
                 }
-                p.getInventory().setItem(20, k == 0 ? ItemStack.EMPTY : Essais.it("prisme_des_mondes"));
+                accessoire("relic", k == 0 ? ItemStack.EMPTY : Essais.it("prisme_des_mondes"));
                 dev.behemothmoon.heritage.Pouvoirs.repos(p, "prisme", 0);
                 dev.behemothmoon.heritage.Pouvoirs.repos(p, "prisme_vie", 0);
             }, 45);
@@ -431,28 +431,8 @@ final class Essais250 {
                 log(bulle(Essais.it("prisme_des_mondes")).toString());
             }, 10);
         }
-        SkyShots.STEPS.add(mc -> {
-            var s = new net.minecraft.client.gui.screens.inventory.InventoryScreen(mc.player);
-            mc.setScreen(s);
-            SkyShots.keepScreen = true;
-            Essais249.souris(mc, s.getGuiLeft() + 16 + 18 * 2, s.getGuiTop() + 92 + 18);
-            return 6;
-        });
-        SkyShots.STEPS.add(mc -> {
-            var s = (net.minecraft.client.gui.screens.inventory.InventoryScreen) mc.screen;
-            Essais249.souris(mc, s.getGuiLeft() + 16 + 18 * 2, s.getGuiTop() + 92 + 18);
-            return 3;
-        });
-        photo("prisme_bulle");
-        ferme();
-        SkyShots.say239(server, q -> { // one that was worn as a charm
-            nu();
-            accessoire("ring", Essais.it("prisme_des_mondes"));
-        }, 30);
         SkyShots.say239(server, q -> {
-            if (ModList.get().isLoaded("curios")) {
-                ok(p.getInventory().contains(Essais.it("prisme_des_mondes")) && !dev.behemothmoon.heritage.Poignet.tous(p).stream().anyMatch(s -> s.is(Fusions.objet("prisme_des_mondes"))), "a prism left in a trinket's place came back to the bag");
-            }
+            accessoire("relic", ItemStack.EMPTY);
             for (var e : c) {
                 e.discard();
             }

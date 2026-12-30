@@ -193,6 +193,11 @@ public final class PasAPas {
         page(l, "prisme", "", "prisme_des_mondes", rang(it("prisme_des_mondes")), rang(it("heliorite_helmet"), it("thalven_chestplate"), it("legion_sword"), it("sanguinite_leggings"), it("selenite_boots"), it("ysmera_bracelet")),
                 famille(Items.IRON_SWORD, "irons_spellbooks:gold_spell_book mekanism:mekasuit_helmet twilightforest:fiery_sword create:brass_hand"));
         page(l, "prisme2", "", "prisme_des_mondes", rang(new ItemStack(Items.SHIELD)), rang(new ItemStack(Items.TOTEM_OF_UNDYING)), rang(new ItemStack(Items.NETHERITE_SWORD)));
+        // the turrets of Sentinelles made of Behemoon's materials
+        page(l, "baliste", "sentinelles", "sentinelles:ballista_turret sentinelles:ballista_bolt legion_baliste", donne(un(it("legion_baliste")), List.of(it("sentinelles:turret_frame"), it("sanguinite_ingot", 4), it("fragment_de_basalte", 2), new ItemStack(Items.REDSTONE_BLOCK)), un(it("sentinelles:ballista_turret"))),
+                rang(it("sentinelles:ballista_bolt"), new ItemStack(Items.COAL)), photo("tourelle_baliste"));
+        page(l, "soleil", "sentinelles", "sentinelles:heliorite_turret", donne(un(it("sentinelles:sculk_turret")), List.of(it("heliorite", 3), it("selenite_gem", 2), it("sanguinite_block", 2), it("coeur_de_lava_golem")), un(it("sentinelles:heliorite_turret"))),
+                photo("tourelle_soleil_1"), photo("tourelle_soleil_2"));
         // the crest of the five
         List<ItemStack> plastrons = new ArrayList<>(apres);
         page(l, "blason", "", "blason_des_cinq", donne(plastrons, List.of(it("khar_zuul_meteor"), it("heliorite_block", 3)), un(it("blason_des_cinq"))), photo("blason_roue"), photo("blason_change"));
