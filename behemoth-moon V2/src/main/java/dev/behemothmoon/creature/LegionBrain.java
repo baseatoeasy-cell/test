@@ -624,6 +624,15 @@ public final class LegionBrain {
                 } else if (d < range.get(0).getAsFloat() || d > range.get(1).getAsFloat()) {
                     continue;
                 }
+                if (b.has("golem") && a.has("hits") && t != null) {
+                    // the golem's arm is slow: on a foe who runs from it, it strikes only once near enough to touch him
+                    Vec3 to = t.position().subtract(m.position()).multiply(1, 0, 1).normalize();
+                    double away = (t.getX() - t.xo) * to.x + (t.getZ() - t.zo) * to.z;
+                    JsonObject h = a.getAsJsonArray("hits").get(0).getAsJsonObject();
+                    if (away > 0.04 && d + away * 20.0 * f(h, "t", 0.5F) - t.getBbWidth() * 0.5 > f(h, "reach", 2.5F) + 0.4) {
+                        continue;
+                    }
+                }
                 if (a.has("crowd")) {
                     int foes = m.level().getEntitiesOfClass(LivingEntity.class, m.getBoundingBox().inflate(3.0), e -> foe(m, e)).size();
                     w += foes >= 2 ? (int) f(a, "crowd", 3.0F) : 0;

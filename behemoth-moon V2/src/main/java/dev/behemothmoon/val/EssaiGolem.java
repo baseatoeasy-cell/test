@@ -142,7 +142,7 @@ public final class EssaiGolem {
                     w.addFreshEntity(zombie);
                 }
             } else if (t > 6000 && t <= 6600) {
-                if (zombie != null && t < 6200 && t % 40 == 0) {
+                if (zombie != null && t % 40 == 0) {
                     suivre("2.", village, zombie);
                 }
                 if (zombie != null && !zombie.isAlive()) {
