@@ -168,3 +168,166 @@ def mur(s, x0,z0,x1,z1,f,saute=lambda x,z: False):
                 if (x+z)%2 == 0: s.p(X,6,Z,R4); s.o(X,7,Z,'merlon',f)
             if (x+z)%6 == 0 and not saute(x-dx,z-dz) and not saute(x,z): X,Z = x-dx,z-dz; s.boite(X,-7,Z,X,-1,Z,'scorched_rock'); s.p(X,0,Z,PV); s.contrefort(X,Z,OPP[f],1,4)
     s.g = g
+# ================================================================ grandes pièces des lieux de combat (30/12)
+def levee(s, x,y,z,troupe='ligne'):
+    """brasier de levée allumé ; troupe : qui en sort (ligne, briseur, mage, bete, cavalier, vigie), rangé dans s.LEVEES pour le .nbt"""
+    s.p(x,y,z,'legion_levee',lit=True); s.LEVEES = {**getattr(s,'LEVEES',{}), (x,y,z): troupe}
+def pique(s, x,y,z): s.p(x,y,z,'scarlet_spike',thickness='tip',vertical_direction='up',waterlogged=False)
+def fut(s, x,z,y0,y1,f='south'):
+    """colonne d'un bloc : base, fût, tête"""
+    s.o(x,y0,z,'socle',f); s.boite(x,y0+1,z,x,y1-1,z,'legion_pilier',facing='south'); s.o(x,y1,z,'chapiteau',f)
+def pile(s, x,z,y0,y1,r=1,ban=None,vers_=(),lampe=5):
+    """pile carrée de 2r+1, socle et tête débordants, bandeaux ; vers_ : faces qui portent bannière et lanterne"""
+    s.boite(x-r,y0,z-r,x+r,y1,z+r,R4)
+    for y in range(y0+8,y1-2,9): s.boite(x-r,y,z-r,x+r,y,z+r,'legion_frise')
+    for y,h in ((y0,False),(y1,True)):
+        for a in range(-r-1,r+2):
+            for b in range(-r-1,r+2):
+                if max(abs(a),abs(b)) == r+1:
+                    if abs(a) == abs(b): s.p(x+a,y,z+b,R4+'_dalle',type='top' if h else 'bottom')
+                    else: s.marche(x+a,y,z+b,R4,OPP[vers(a,b)],h)
+    for f in vers_:
+        dx,_,dz = DV[f]; X,Z = x+dx*(r+1),z+dz*(r+1)
+        if lampe: s.o(X,y0+lampe-1,Z,'console',f); s.o(X,y0+lampe,Z,'lanterne')
+        if ban: s.haut2(X,y0+lampe+4,Z,ban,f)
+def monte2(s, X,z0,n,F,pas,m=BO,garde=True,axe='z'):
+    """grand escalier droit de n marches, sol F -> F+n ; X : les colonnes (ou rangées si axe = x) ; trémie et garde-corps à l'étage"""
+    P = (lambda t,u,y: (t,y,u)) if axe == 'z' else (lambda t,u,y: (u,y,t))
+    f = ('south' if pas > 0 else 'north') if axe == 'z' else ('east' if pas > 0 else 'west')
+    s.volee([P(x,z0+pas*i,F+1+i) for i in range(n) for x in X],f,m=m)
+    for i in range(max(0,n-5),n-1):
+        for x in X: q = P(x,z0+pas*i,F+n); s.vide(*q,*q)
+    if not garde: return
+    c = min(X)-1 if abs(min(X)) < abs(max(X)) else max(X)+1; g = c < min(X); u0 = max(0,n-5); lat = ('west' if g else 'east') if axe == 'z' else ('north' if g else 'south')
+    for i in range(u0,n): s.o(*P(c,z0+pas*i,F+n+1),'bastingage',lat,raccord=0)
+    for x in X: s.o(*P(x,z0+pas*(u0-1),F+n+1),'bastingage',OPP[f],raccord=0)
+    s.poteau(*P(c,z0+pas*(u0-1),F+n+1))
+    e = max(X)+1 if g else min(X)-1                              # l'autre bord, s'il donne sur la pièce
+    for i in range(u0-1,n):
+        q = P(e,z0+pas*i,F+n+1); b = (q[0],q[1]-1,q[2])
+        if q not in s.b and b in s.b: s.o(*q,'bastingage',OPP[lat],raccord=0) if i >= u0 else s.poteau(*q)
+def cone2(s, cx,cz,y,R,h):
+    """grand toit conique, légèrement creusé"""
+    cone(s,cx,cz,y,[max(.5,R*(1-i/h)**1.12) for i in range(h)])
+def grosse_tour(s, cx,cz,n,y0=0,h=8,R=8.4,portes=(),toit=True,k=1,prof=9,ban=None,feu=True,creuse=True,tourne=False):
+    """tour ronde de R de rayon : pleine jusqu'à y0, puis n étages de h blocs, escalier de deux de large le long du mur est ou ouest (k), guet à mâchicoulis"""
+    S = s.pierre; top = y0+n*h; s.g = BAS; ri = R-1.2; a = next(a for a in range(9,1,-1) if math.hypot(a+1,h/2+1) <= ri)
+    for x,z in disque(cx,cz,R):
+        s.boite(x,-prof,z,x,-1,z,'scorched_rock'); s.p(x,0,z,PV); plein = math.hypot(x-cx,z-cz) <= ri
+        if y0: s.boite(x,1,z,x,y0-1,z,'scorched_rock' if plein else S); s.p(x,y0,z,PV)
+    for x,z in disque(cx,cz,R+1.9,R):                            # talus en deux marches
+        d = math.hypot(x-cx,z-cz); H = 3 if d <= R+.95 else 1
+        if (x,1,z) in s.b: continue
+        s.boite(x,-prof,z,x,0,z,R4); s.boite(x,1,z,x,H,z,R4); s.marche(x,H+1,z,R4,OPP[vers(x-cx,z-cz)])
+    for e in range(n):
+        F = y0+h*e; s.g = BAS if e == 0 else ETAGE; q = k*(1 if e%2 == 0 else -1)
+        for x,z in disque(cx,cz,R): s.vide(x,F+1,z,x,F+h-1,z); s.p(x,F+h,z,BO if e < n-1 else PV)
+        for x,z in disque(cx,cz,R,ri): s.boite(x,F+1,z,x,F+h-1,z,S); s.p(x,F+h,z,'legion_frise')
+        if tourne: monte2(s,sorted((cz+q*a,cz+q*(a+1))),cx-q*(h//2),h,F,q,axe='x')
+        else: monte2(s,sorted((cx+q*a,cx+q*(a+1))),cz-q*(h//2),h,F,q)
+        for i,j in ((1,0),(-1,0),(0,1),(0,-1)):
+            if any(abs(cx+i*R-p[0]) < 4 and abs(cz+j*R-p[2]) < 4 and p[1] == F for p in portes) or (j if tourne else i) == q: continue
+            for d in range(int(R),0,-1):
+                c = (cx+i*d,F+3,cz+j*d)
+                if math.hypot(i*d,j*d) <= ri: break
+                for y in (F+3,F+4): s.archere(c[0],y,c[2],vers(i,j))
+        for i,j in ((-q*2,-3),(-q*2,3)): s.o(cx+i,F+h-1,cz+j,'lanterne_haute')
+    for x,y,z in portes: s.vide(x,y+1,z,x,y+4,z); s.BAIES += [(x,y+i,z) for i in (1,2,3,4)]
+    s.g = ETAGE
+    for x,z in disque(cx,cz,R+1,R): s.p(x,top-1,z,R4+'_escalier',facing=OPP[vers(x-cx,z-cz)],half='top',shape='straight'); s.p(x,top,z,PV)
+    for x,z in disque(cx,cz,R+1,R+.15):
+        i,j = x-cx,z-cz; f = vers(i,j); t = math.degrees(math.atan2(j,i))%45
+        if toit and 17 < t < 28 : s.boite(x,top+1,z,x,top+6,z,R4)
+        elif (i+j)%2: s.p(x,top+1,z,R4); s.o(x,top+2,z,'merlon',f)
+        else: s.p(x,top+1,z,R4+'_dalle',type='bottom')
+        s.BAIES += [(x,top+i_,z) for i_ in range(1,7)]
+    if toit:
+        for x,z in disque(cx,cz,R+1,R-.4): s.p(x,top+7,z,BO)
+        s.log(cx-int(R),top+7,cz,cx+int(R),top+7,cz,'x'); s.log(cx,top+7,cz-int(R),cx,top+7,cz-1,'z'); s.log(cx,top+7,cz+1,cx,top+7,cz+int(R),'z'); [s.o(cx+i,top+6,cz+j,'lanterne_haute') for i,j in ((-int(R)+1,0),(int(R)-1,0),(0,-int(R)+1),(0,int(R)-1),(-1,0))]; cone2(s,cx,cz,top+7,R+2.2,int(R*2.3))
+    elif feu: s.boite(cx-1,top+1,cz-1,cx+1,top+1,cz+1,R4); s.p(cx,top+2,cz,'feu_legion',facing='south',lit=True)
+    if ban:
+        for i,j,f in ((1,0,'east'),(-1,0,'west'),(0,1,'south'),(0,-1,'north')):
+            d = next(d for d in range(int(R)+3,0,-1) if math.hypot(i*d,j*d) <= R); s.haut2(cx+i*(d+1),top-6,cz+j*(d+1),ban,f)
+    s.VOL = getattr(s,'VOL',[])+[(cx-int(R),y0,cz-int(R),cx+int(R),top-1,cz+int(R))]; s.VENT = getattr(s,'VENT',[])+[(cx-int(R),top,cz-int(R),cx+int(R),top+30,cz+int(R))]
+    return top
+def etendard(s, x,y,z,f):
+    """grand étendard de 3 × 3 au centre x, bas y, plaqué au mur"""
+    u = {'south':(1,0),'north':(-1,0),'east':(0,-1),'west':(0,1)}[f]
+    for p in range(9): s.p(x+u[0]*(p%3-1),y+p//3,z+u[1]*(p%3-1),'legion_voile',facing=f,part=p)
+def rosace(s, x,y,z,f):
+    u = {'south':(1,0),'north':(-1,0),'east':(0,-1),'west':(0,1)}[f]
+    for p in range(9): q = (x+u[0]*(p%3-1),y+p//3,z+u[1]*(p%3-1)); s.p(*q,'legion_rosace',facing=f,part=p); s.BAIES.append(q)
+def gibet(s, x,z,f='east'):
+    """potence et cage vide"""
+    dx,_,dz = DV[f]; s.boite(x-1,1,z-1,x+1,1,z+1,R4+'_dalle',type='bottom'); s.log(x,1,z,x,8,z); s.log(x+dx,8,z+dz,x+3*dx,8,z+3*dz,'x' if dx else 'z'); s.marche(x+dx,7,z+dz,BO,OPP[f],True)
+    a,b = x+3*dx,z+3*dz; s.o(a,7,b,'chaine'); s.p(a,6,b,'legion_plaque'); s.p(a,3,b,BO+'_dalle',type='top')
+    for y in (4,5):
+        for g in ('north','south','east','west'): X,Z = a+DV[g][0],b+DV[g][2]; 
+    for y in (4,5): s.p(a,y,b,'charred_fence')
+def braise(s, x,y,z,h=2):
+    """grand feu sur un dé de pierre"""
+    s.boite(x-1,y,z-1,x+1,y,z+1,R4+'_dalle',type='bottom') if h > 1 else None; s.boite(x,y,z,x,y+h-1,z,R4); s.p(x,y+h,z,'feu_legion',facing='south',lit=True)
+
+def tourelle(s, cx,cz,R,y0,y1,prof=0,h=None,ban=None,toit=True):
+    """tourelle ronde pleine, bandeaux, couronne en encorbellement, toit pointu"""
+    g = s.g; S = s.pierre; s.g = BAS
+    for x,z in disque(cx,cz,R):
+        d = math.hypot(x-cx,z-cz); m = S if d > R-1.3 else 'scorched_rock'
+        if prof: s.boite(x,-prof,z,x,y0-1,z,m)
+        s.boite(x,y0,z,x,y1,z,m)
+        if d > R-1.3:
+            for y in range(y0+9,y1-3,13): s.p(x,y,z,'legion_frise')
+    s.g = ETAGE
+    for x,z in disque(cx,cz,R+1.1):
+        d = math.hypot(x-cx,z-cz); f = vers(x-cx,z-cz)
+        if d > R and (x,y1-1,z) not in s.b: s.marche(x,y1-1,z,R4,OPP[f],True)
+        s.p(x,y1,z,'legion_frise' if d > R else PV)
+        if d > R:
+            if (x+z)%2 == 0: s.p(x,y1+1,z,R4); s.o(x,y1+2,z,'merlon',f)
+            else: s.p(x,y1+1,z,R4+'_dalle',type='bottom')
+        elif toit: s.boite(x,y1+1,z,x,y1+4,z,S)
+    if toit: cone2(s,cx,cz,y1+4,R+1.6,h or int(R*3.2))
+    else: s.boite(cx,y1+1,cz,cx,y1+1,cz,R4); s.p(cx,y1+2,cz,'feu_legion',facing='south',lit=True)
+    if ban:
+        for i,j,f in ((1,0,'east'),(-1,0,'west'),(0,1,'south'),(0,-1,'north')):
+            q = (cx+i*(int(R)+1),cz+j*(int(R)+1))
+            for y in (y1-5,y1-18):
+                if y > y0+4 and (q[0],y,q[1]) not in s.b and (cx+i*int(R),y,cz+j*int(R)) in s.b: s.haut2(q[0],y,q[1],ban,f)
+    s.g = g
+def epee(s, x,y,z,h=20,axe='x'):
+    """épée géante plantée dans la pierre"""
+    P = (lambda k,j: (x+k,y+j,z)) if axe == 'x' else (lambda k,j: (x,y+j,z+k))
+    for i in range(-2,3):
+        for j in range(-2,3):
+            if abs(i)+abs(j) < 4: s.p(x+i,y,z+j,R4); s.p(x+i,y+1,z+j,R4+'_dalle',type='bottom') if max(abs(i),abs(j)) == 2 else s.p(x+i,y+1,z+j,R4)
+    for j in range(2,h-6):
+        s.p(*P(0,j),'sanguinite_block')
+        if j > 2:
+            for k in (-1,1): s.p(*P(k,j),R4)
+    for k in range(-4,5): s.p(*P(k,h-6),'legion_plaque'); s.p(*P(k,h-5),R4) if abs(k) > 2 else None
+    for j in range(h-5,h-1): s.p(*P(0,j),'charred_log',axis='y')
+    s.p(*P(0,h-1),'legion_plaque')
+def lustre(s, x,y,z,h,r=2):
+    """lustre : chaîne de h maillons sous y, croix de bois, lanternes au bout des bras"""
+    for j in range(h): s.o(x,y-j,z,'chaine')
+    Y = y-h; s.p(x,Y,z,'legion_plaque')
+    for f,(i,j) in dict(e=(1,0),w=(-1,0),s=(0,1),n=(0,-1)).items():
+        for k in range(1,r+1): s.log(x+i*k,Y,z+j*k,x+i*k,Y,z+j*k,'x' if i else 'z')
+        s.o(x+i*r,Y-1,z+j*r,'lanterne_haute')
+    s.o(x,Y-1,z,'lanterne_haute')
+def appliques(s, x0,z0,x1,z1,F,pas=6,h=4,dec=3):
+    """lanternes sur les murs d'une pièce rectangulaire (x0..z1 : les cases libres), là où le mur est plein et la place vide"""
+    L = [(x,z,f) for x in range(x0+dec,x1+1,pas) for z,f in ((z0,'south'),(z1,'north'))]+[(x,z,f) for z in range(z0+dec,z1+1,pas) for x,f in ((x0,'east'),(x1,'west'))]
+    for x,z,f in L:
+        b = (x-DV[f][0],z-DV[f][2])
+        if all(s.b.get((b[0],y,b[1]),('air',))[0] in (R4,PV,'legion_frise','scorched_rock') for y in (F+h,F+h+1)) and all((x,y,z) not in s.b for y in range(F+h-1,F+h+3)): s.o(x,F+h,z,'console',f); s.o(x,F+h+1,z,'lanterne')
+def leve_ici(s, x,y,z,troupe='ligne',r=6):
+    """pose un brasier de levée à la place libre la plus proche (deux de haut, tour dégagé, sol plein)"""
+    L = lambda q: s.b.get(q,('air',))[0]; mou = lambda e: e == 'air' or e.startswith('legion_tapis')
+    def sol(q):
+        e = L(q).split('[')[0]; return q[1] == 0 and q not in s.b or e not in ('air','legion_rail','scarlet_spike','water','eau') and not e.startswith(('pnj','legion_lanterne','legion_fil','legion_bastingage','charred_fence')) and 'escalier' not in e
+    C = sorted(((i*i+j*j,x+i,z+j) for i in range(-r,r+1) for j in range(-r,r+1)))
+    for _,a,b in C:
+        if (a,y,b) in s.b and L((a,y,b)) != 'air': continue
+        if all(mou(L((a+i,y+h,b+j))) and sol((a+i,y-1,b+j)) for i in (-1,0,1) for j in (-1,0,1) for h in (0,1)): levee(s,a,y,b,troupe); return a,y,b
+    print('pas de place pour une levée',(x,y,z))

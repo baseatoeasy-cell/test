@@ -1,5 +1,6 @@
 """Camp d'armée : enceinte de pierre, donjon au centre, deux tours rondes de bois à des coins opposés, terrain d'entraînement à l'est."""
 from legion.style import *
+from legion.pieces import leve_ici
 import math
 TITRE, SOUS, METIER = 'Camp d’armée', 'Légion écarlate', None
 FICHE = fiche("Une garnison entière : douze Légionnaires, deux Briseurs qui les entraînent, un Graveur des sceaux au conseil, un Titan et un Tusker. On dort sous la tente, on mange dehors, on s’entraîne du matin au soir.",
@@ -232,6 +233,12 @@ for x,z in ((-3,17),(3,17),(-3,11),(3,11),(-3,6),(3,6),(-7,-12) if 0 else (-8,12
 for x in (-4,4): s.haut2(x,1,18,'legion_sentinelle','south') if 0 else None
 s.pnj(-3,1,29,'legionnaire_de_ligne',0,'garde'); s.pnj(3,1,29,'legionnaire_de_ligne',0,'garde'); s.pnj(-17,1,19,'legionnaire_de_ligne',180,'garde') if 0 else None
 s.g = ETAGE; s.pnj(-26,5,23,'legionnaire_de_ligne',0,'garde')
+# les brasiers de levée (30/12) : la place libre la plus proche
+leve_ici(s,-6,1,16,'ligne')
+leve_ici(s,8,1,10,'briseur')
+leve_ici(s,-13,1,-10,'cavalier')
+leve_ici(s,14,1,-8,'mage')
+leve_ici(s,-18,1,8,'ligne')
 s.barils('camp_armee',10); BAT = s.fini(); PARCELLE = (-31,-27,31,30); DEPART = (0,1,30)
 def rue(sol):
     r = random.Random(9); o = {}

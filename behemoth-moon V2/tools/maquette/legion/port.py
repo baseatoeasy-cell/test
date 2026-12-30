@@ -146,10 +146,10 @@ for x in (13,22,18): s.log(x,E1+5,8,x,E1+5,8,'z')
 grue(s,20,-2,'north',8,9,2,'raw_sanguinite_block',queue=4); grue(s,-8,1,'north',7,10,1,'legion_poudre')
 # ---------------------------------------------------------------- la cour : tentes, marchandises, feu
 s.g = JARDIN
-s.tente(-26,4,6,garnie=1); s.tente(-18,4,6,garnie=2); s.tente(-24,13,5,garnie=2); s.tente(-16,13,5,garnie=1); s.g = JARDIN
+s.tente(-26,4,6,garnie=1); s.tente(-18,4,6,garnie=2); s.tente(-20,13,5,garnie=2); s.tente(-13,13,5,garnie=1); s.g = JARDIN
 s.p(-10,1,11,'legion_brasero',facing='south',lit=True)
 for x,z in ((-11,11),(-10,10),(-10,12),(-9,11)): s.o(x,1,z,'tabouret')
-for x,z,h in ((-4,-1,2),(-5,-1,1),(-4,0,1),(-15,0,2),(-16,0,1),(-16,1,1),(26,-2,2),(27,-2,1),(27,-1,2),(5,15,1),(6,15,2),(-8,17,1),(30,3,1),(30,4,2)):
+for x,z,h in ((-4,-1,2),(-5,-1,1),(-4,0,1),(-15,0,2),(-16,0,1),(-16,1,1),(26,-2,2),(27,-2,1),(27,-1,2),(5,15,1),(6,15,2),(-6,17,1),(30,3,1),(30,4,2)):
     for j in range(h): s.o(x,1+j,z,s.R.choice(['caisse','baril']),s.R.choice(['south','east']))
 s.p(4,1,8,'legion_bassin',facing='south'); s.haut2(-28,1,1,'legion_arsenal','south'); s.haut2(-27,1,1,'legion_arsenal','south'); s.tonneau(28,1,-2,'port'); s.p(28,1,-1,'raw_sanguinite_block'); s.p(29,1,-1,'raw_sanguinite_block'); s.p(28,2,-1,'raw_sanguinite_block')
 s.tente(13,17,5,garnie=1); s.g = JARDIN; s.o(20,1,17,'baliste','south'); s.o(22,1,17,'caisse')
@@ -180,8 +180,13 @@ for a,b,y in ((-33,-1,5),(33,-1,5),(-33,-1,11),(33,-1,11),(-24,20,5),(24,20,5)):
     g = (1 if a < 0 else -1)*(1 if y == 5 else -1); s.o(a-2*g,y,b,'baril'); s.o(a-2*g,y,b-1,'caisse') if y == 5 else None; s.haut2(a-2*g,y,b+1,'legion_arsenal','east' if g > 0 else 'west')
 # ---------------------------------------------------------------- habitants
 s.g = JARDIN
-s.pnj(-3,1,34,'legionnaire_de_ligne',0,'garde'); s.pnj(3,1,34,'legionnaire_de_ligne',0,'garde'); s.pnj(6,1,-2,'briseur_ecarlate',-30,'garde'); s.pnj(-7,1,-3,'legionnaire_de_ligne',60,'marche',.3); s.pnj(1,1,-13,'legionnaire_de_ligne',180,'marche',.6); s.pnj(-13,1,9,'legionnaire_de_ligne',-60,'garde'); s.pnj(-8,1,20,'tusker',150,'tusker.repos')
+s.pnj(-3,1,34,'legionnaire_de_ligne',0,'garde'); s.pnj(3,1,34,'legionnaire_de_ligne',0,'garde'); s.pnj(6,1,-2,'briseur_ecarlate',-30,'garde'); s.pnj(-7,1,-3,'legionnaire_de_ligne',60,'marche',.3); s.pnj(1,1,-13,'legionnaire_de_ligne',180,'marche',.6); s.pnj(-10,1,9,'legionnaire_de_ligne',-60,'garde'); s.pnj(-8,1,20,'tusker',150,'tusker.repos')
 s.pnj(nx+1,7,nz-4,'briseur_ecarlate',160,'garde'); s.pnj(nx-1,3,nz-10,'legionnaire_de_ligne',40,'marche',.2); s.pnj(nx+2,3,nz-22,'legionnaire_de_ligne',-120,'garde'); s.pnj(12,E1+1,6,'aiguilleur_des_marches' if 0 else 'legionnaire_de_ligne',0,'garde') if 0 else None
+# les brasiers de levée (30/12) : la place libre la plus proche
+leve_ici(s,6,1,20,'ligne')
+leve_ici(s,-8,1,6,'ligne')
+leve_ici(s,26,1,2,'briseur')
+leve_ici(s,0,1,-10,'mage')
 BAT = s.fini(); PARCELLE = (-39,-47,39,36); DEPART = (0,1,36)
 def rue(sol):
     r = random.Random(4); o = {}

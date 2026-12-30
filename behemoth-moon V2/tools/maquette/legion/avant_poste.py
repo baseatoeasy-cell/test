@@ -1,5 +1,6 @@
 """Avant-poste du col : un donjon carré bâti à cheval sur la route. La cour est au sud."""
 from legion.style import *
+from legion.pieces import leve_ici
 import math
 TITRE, SOUS, METIER = 'Avant-poste du col', 'Légion écarlate', None
 FICHE = fiche("Une Vigie dans la tourelle, un Briseur qui commande, cinq Légionnaires et un Cavalier de bronze. Ils tiennent la route : qui veut passer doit traverser leur donjon.",
@@ -170,6 +171,8 @@ s.p(11,2,4,'charred_fence'); s.p(11,2,8,'charred_fence'); s.o(12,1,5,'baril'); s
 # habitants
 s.g = ETAGE; s.pnj(6,GU+1,1,'vigie_des_cretes',0,'Veille'); s.pnj(-5,TO+1,9,'legionnaire_de_ligne',0,'garde'); s.pnj(1,TO+1,9,'legionnaire_de_ligne',0,'garde')
 s.g = JARDIN; s.pnj(-3,1,13,'legionnaire_de_ligne',0,'garde'); s.pnj(2,1,13,'legionnaire_de_ligne',0,'garde'); s.pnj(-6,1,19,'briseur_ecarlate',140,'garde'); s.pnj(9,1,6,'cavalier_de_bronze',0,'Veille'); s.pnj(3,1,26,'legionnaire_de_ligne',0,'garde')
+# les brasiers de levée (30/12) : la place libre la plus proche
+leve_ici(s,-9,1,20,'ligne')
 s.barils('avant_poste',3); BAT = s.fini(); PARCELLE = (-16,-6,15,27); DEPART = (0,1,27)
 def rue(sol):
     r = random.Random(5); o = {}

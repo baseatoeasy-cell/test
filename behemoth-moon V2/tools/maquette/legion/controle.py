@@ -21,6 +21,12 @@ def controle(n):
             if not any(c[3]-c[0] >= 15 and c[5]-c[2] >= 4 or c[5]-c[2] >= 15 and c[3]-c[0] >= 4 for c in m): ko.append(('accroché à rien', (x,y,z), k, 'derrière : '+B.get(q,'vide')[:40]))
         elif k.startswith(PLAFOND) and not plein(v('up')): ko.append(('pendu à rien', (x,y,z), k))
         elif k.startswith(SOL) and k != 'legion_lanterne_haute' and p.get('part','0') == '0' and y > 1 and not plein(v('down')) and nom(B.get(v('up'),'')) != 'legion_chaine': ko.append(('posé sur rien', (x,y,z), k))
+        if k == 'legion_pente' and f in OPP and y > 1:              # le bas de la toile touche le sol, ou continue un cran plus bas vers dehors
+            a = v(f); bas_ = (a[0],y-1,a[2])
+            if not plein(v('down')) and not nom(B.get(bas_,'')).startswith('legion_pente'): ko.append(('toile qui ne touche pas le sol', (x,y,z), k))
+        if k == 'legion_pilier':                                    # un fût plus étroit que le bloc : il lui faut une base et une tête, pas un bloc plein
+            for d,ok in (('down',('legion_socle','legion_pilier','legion_chapiteau')),('up',('legion_chapiteau','legion_pilier','legion_socle'))):
+                if not nom(B.get(v(d),'')).startswith(ok): ko.append(('pilier sans '+('socle' if d == 'down' else 'chapiteau'), (x,y,z), B.get(v(d),'vide')[:30]))
         if k == 'legion_bastingage':
             for d in D6:
                 q = v(d)

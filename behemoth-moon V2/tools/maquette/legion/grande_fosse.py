@@ -1,5 +1,6 @@
 """La grande fosse : trois gradins taillés dans la roche, des rampes de bois sur pilotis, des grues à contrepoids, et ce qu'il y a au fond. On arrive par le sud."""
 from legion.style import *
+from legion.pieces import leve_ici
 TITRE, SOUS, METIER = 'La Grande Fosse', 'Légion écarlate', None
 FICHE = fiche("En haut, une quinzaine de soldats, un Briseur contremaître, un Graveur et deux Tuskers. Au premier gradin, deux Légionnaires. Plus bas, plus personne.",
   "le fond. Les dernières pioches y sont posées en rang, face à quelque chose de lisse et de sombre qu’elles n’ont pas rayé.",
@@ -212,6 +213,12 @@ s.coffre(-8,Y,4,'east','fosse') if libre(-8,Y,4) else None
 s.wagon(7,Y,2,'south','couche'); pose(8,Y,3,'caisse'); s.p(-5,Y,6,'legion_brasero',facing='south',lit=False); pose(-7,Y,6,'paillasse','south')
 # ---------------------------------------------------------------- habitants
 s.pnj(-14,1,24,'briseur_ecarlate',-20,'garde'); s.pnj(3,1,27,'legionnaire_de_ligne',0,'garde'); s.pnj(-3,1,27,'legionnaire_de_ligne',0,'garde',.3); s.pnj(24,1,-10,'legionnaire_de_ligne',-60,'marche',.4); s.pnj(-22,1,11,'legionnaire_de_ligne',90,'garde',.5); s.pnj(14,1,29,'tusker',160,'tusker.repos'); s.pnj(28,1,5,'legionnaire_de_ligne',90,'garde',.7); s.pnj(-1,7,-25,'vigie_des_cretes',0,'garde')
+# les brasiers de levée (30/12) : la place libre la plus proche
+leve_ici(s,18,1,18,'ligne')
+leve_ici(s,-20,1,-14,'briseur')
+leve_ici(s,16,-7,14,'ligne')
+leve_ici(s,-12,-15,10,'mage')
+leve_ici(s,4,-24,3,'ligne')
 s.barils('fosse',7); BAT = s.fini(); PARCELLE = (-32,-32,32,32); DEPART = (0,1,30)
 def rue(sol):
     r = random.Random(6); o = {}

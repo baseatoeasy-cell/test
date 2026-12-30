@@ -1,221 +1,279 @@
-"""Le château du Chef des Légions : basse cour et enceinte au sud, haute cour sur une terrasse, grande salle du trône entre deux ailes, donjon au nord,
-prison sous la salle, puits sous le donjon. On entre par le sud."""
+"""Le château du Chef des Légions. Du sud au nord : douve de magma et châtelet, basse cour et enceinte, terrasse de douze blocs, grande salle du trône entre deux ailes,
+donjon ; prison sous la salle, puits sous le donjon."""
 from legion.style import *
 from legion.pieces import *
 TITRE, SOUS, METIER = 'Le château du Chef des Légions', 'Légion écarlate', None
-FICHE = fiche("Le Chef des Légions, debout sur sa pierre devant un trône où il ne s’assied pas. Autour de lui, toute une garnison : gardes, Briseurs, Cavaliers, Graveurs, geôliers.",
+FICHE = fiche("Le Chef des Légions, debout sur sa pierre devant un trône où il ne s’assied pas. Autour de lui, toute une garnison, et des brasiers de levée à chaque passage : tant qu’ils brûlent, il en sort d’autres.",
   "le tabouret, au fond du puits. Le Chef y descend seul. Il y a là une lanterne, une pile de lettres jamais envoyées, et la même paroi sombre que dans la Grande Fosse.",
   "il a écrit une lettre de plus. Comme les autres, elle n’a pas de nom.",
   "Il fait creuser partout, et d’abord sous son propre trône. À ajouter : le château dans la page du Chef. On ne dit pas à qui il écrit, ni ce qu’il écoute.")
 s = Fort(101); INVISIBLES = {}; S = s.pierre
-T = 6                                                          # sol de la terrasse (on marche à 7)
-F0 = -20                                                       # fond du puits
+T, F0 = 12, -20                                                # sol de la terrasse ; fond du puits
+TX, TZ0, TZ1 = 50, -106, 26
 def pave(*a): return s.R.choices([PV,PV,R4],[7,3,1])[0]
+def double(x0,z0,x1,z1,y0,y1,m=S):
+    """mur de deux d'épaisseur ; x0..z1 : la face du dehors"""
+    s.anneau(x0,z0,x1,z1,y0,y1,m); s.anneau(x0+1,z0+1,x1-1,z1-1,y0,y1,m)
+def baie(x0,x1,y0,y1,z0,z1): s.vide(x0,y0,z0,x1,y1,z1); s.BAIES.extend((x,y,z) for x in range(x0,x1+1) for y in range(y0,y1+1) for z in range(z0,z1+1))
+O = lambda k: 'east' if k > 0 else 'west'                       # vers le dehors, du côté k
+D = lambda k: 'west' if k > 0 else 'east'
+R_ = lambda k,a,b: (min(k*a,k*b),max(k*a,k*b))
 # ================================================================ la terrasse
 s.g = BAS
-TX, TZ0, TZ1 = 30, -50, 14
 for x in range(-TX,TX+1):
     for z in range(TZ0,TZ1+1):
         bord = x in (-TX,TX) or z in (TZ0,TZ1)
         s.boite(x,-7,z,x,-1,z,'scorched_rock'); s.boite(x,0,z,x,T-1,z,S if bord else 'scorched_rock'); s.p(x,T,z,'legion_frise' if bord else pave())
-        if bord and not (z == TZ1 and abs(x) <= 6):
-            if (x+z)%2 == 0: s.p(x,T+1,z,R4); s.o(x,T+2,z,'merlon','south' if z == TZ1 else 'north' if z == TZ0 else 'west' if x < 0 else 'east')
-            else: s.p(x,T+1,z,R4+'_dalle',type='bottom')
-for x in range(-26,27,5):
-    for z,f in ((TZ1+1,'north'),(TZ0-1,'south')):
-        if f == 'north' and abs(x) < 9: continue
-        s.boite(x,-7,z,x,0,z,R4); s.contrefort(x,z,f,1,5)
-for z in range(TZ0+5,TZ1-3,5):
-    for x,f in ((-TX-1,'east'),(TX+1,'west')): s.boite(x,-7,z,x,0,z,R4); s.contrefort(x,z,f,1,5)
-# le grand escalier
+        if bord:
+            s.p(x,5,z,'legion_frise')
+            if not (z == TZ1 and abs(x) <= 10):
+                if (x+z)%2 == 0: s.p(x,T+1,z,R4); s.o(x,T+2,z,'merlon','south' if z == TZ1 else 'north' if z == TZ0 else 'west' if x < 0 else 'east')
+                else: s.p(x,T+1,z,R4+'_dalle',type='bottom')
+def appui(x,z,f):
+    dx,_,dz = DV[f]; s.boite(x,-7,z,x,0,z,R4); s.contrefort(x,z,f,1,10); s.boite(x-dx,-7,z-dz,x-dx,0,z-dz,R4); s.contrefort(x-dx,z-dz,f,1,5)
+for x in range(-36,37,6):
+    if abs(x) > 14: appui(x,TZ1+1,'north')
+    appui(x,TZ0-1,'south')
+for z in range(-90,12,6): appui(-TX-1,z,'east'); appui(TX+1,z,'west')
+for i in range(T):                                              # le grand escalier, dix-neuf de large
+    z = TZ1+T-i
+    for x in range(-9,10): s.boite(x,-1,z,x,i,z,R4) if i else s.p(x,0,z,PV); s.marche(x,1+i,z,PV,'north'); s.vide(x,2+i,z,x,T+8,z)
+    for x in (-11,-10,10,11): s.boite(x,-1,z,x,min(T+1,2+i),z,R4)
+for k in (-1,1):
+    s.boite(min(k*10,k*12),-1,TZ1+T+1,max(k*10,k*12),2,TZ1+T+3,R4); braise(s,k*11,3,TZ1+T+2,2)
+    s.boite(min(k*10,k*12),T+1,TZ1-1,max(k*10,k*12),T+2,TZ1+1,R4); s.boite(min(k*10,k*12),0,TZ1+1,max(k*10,k*12),T,TZ1+1,R4); braise(s,k*11,T+3,TZ1,2)
+# ================================================================ la salle du trône : 49 de large, 70 de long
+s.g = ETAGE
+HX, HZ0, HZ1, HE = 26, -58, 14, 44                             # murs de deux ; égout du toit
+E = [T,20,28,36]
+double(-HX,HZ0,HX,HZ1,T+1,HE,S)
+for y in (E[1],E[2],E[3],HE): s.anneau(-HX,HZ0,HX,HZ1,y,y,'legion_frise')
+WX0, WX1, WZ0, WZ1, REF = 27, 45, -47, 1, -22                  # ailes : x de 27 à 43 dedans, mur du dehors double
+for k in (-1,1):
+    a,b = R_(k,WX0,WX1-2)
+    for z in (WZ0,WZ1): s.boite(*(a,T+1,z),*(b,E[3],z),S)
+    for x in (WX1-1,WX1): s.boite(k*x,T+1,WZ0,k*x,E[3],WZ1,S)
+    s.boite(a,T+1,REF,b,E[3]-1,REF,S)
+    for y in E[1:]:
+        s.boite(a,y,WZ0+1,b,y,WZ1-1,BO if y < E[3] else PV)
+        s.boite(k*WX1,y,WZ0,k*WX1,y,WZ1,'legion_frise'); s.boite(a,y,WZ0,b,y,WZ0,'legion_frise'); s.boite(a,y,WZ1,b,y,WZ1,'legion_frise')
+    for y in E[:3]: baie(*R_(k,33,35),y+1,y+4,REF,REF)
+    # vers la salle : portes en bas et sur la tribune, balcons au second
+    for z in (-11,-33):
+        for y in E[:2]: baie(*R_(k,25,26),y+1,y+4,z-1,z+1); s.boite(k*25,y+5,z-1,k*25,y+5,z+1,'legion_plaque')
+    for z in (-1,-11,-21,-31,-41):
+        if z == -21: continue
+        baie(*R_(k,25,26),E[2]+1,E[2]+4,z-1,z+1)
+        for i in (-1,0,1): s.o(k*25,E[2]+1,z+i,'bastingage',D(k),raccord=0)
+        for x in (25,26): s.marche(k*x,E[2]+4,z-1,R4,'north',True); s.marche(k*x,E[2]+4,z+1,R4,'south',True)
+    for z in (-1,-11,-21,-31,-41,9):                            # jour au-dessus des ailes
+        s.vide(k*25,E[3]+2,z-1,k*25,E[3]+4,z+1); rosace(s,k*26,E[3]+2,z,O(k)); s.BAIES += [(k*25,E[3]+j,z+i) for j in (2,3,4) for i in (-1,0,1)]
+    for z in (4,-6,-16,-26,-36,-46): s.contrefort(k*27,z,D(k),E[3]+1 if z < 1 else T+1,HE-1)
+# piles, arcs et tribunes
+PZ = (4,-6,-16,-26,-36); GZ0 = -45
+for k in (-1,1):
+    a,b = R_(k,16,24)
+    s.boite(a,E[1],GZ0,b,E[1],HZ1-2,BO)
+    s.boite(k*15,E[1],GZ0,k*15,E[1],HZ1-2,'legion_frise'); s.boite(k*14,E[1],GZ0,k*14,E[1],HZ1-2,R4+'_dalle',type='top')
+    s.boite(k*15,E[1]-1,GZ0,k*15,E[1]-1,HZ1-2,R4)
+    for z in range(GZ0,HZ1-1): s.o(k*15,E[1]+1,z,'bastingage',D(k),raccord=0)
+    for x in range(a,b+1): s.o(x,E[1]+1,GZ0,'bastingage','north',raccord=0)
+    s.poteau(k*15,E[1]+1,GZ0)
+    for z in PZ:
+        pile(s,k*15,z,T+1,E[1]-1,1,['legion_banniere_chef','legion_banniere_korvath' if k > 0 else 'legion_banniere_ysmera'][z%4 == 0],(D(k),),4)
+        s.boite(k*14,E[1],z-1,k*16,E[1],z+1,'legion_frise')
+        s.boite(k*14,E[1]+1,z-1,k*16,HE,z+1,R4); [s.boite(k*14,y,z-1,k*16,y,z+1,'legion_frise') for y in (30,)]
+        etendard(s,k*13,E[1]+3,z,D(k)) if 0 else s.haut2(k*13,E[1]+5,z,'legion_banniere_chef',D(k)); s.haut2(k*13,E[1]+13,z,'legion_banniere_chef',D(k))
+        s.o(k*13,E[1]+2,z,'console',D(k)); s.o(k*13,E[1]+3,z,'lanterne')
+        for j,x in enumerate((13,12,11,10,9)):                  # l'arc qui porte la ferme
+            s.boite(k*x,HE-4+j,z-1,k*x,HE,z+1,R4)
+            for i in (-1,0,1): s.marche(k*x,HE-5+j,z+i,R4,O(k),True)
+        s.boite(*(R_(k,17,24)[0],HE-1,z-1),*(R_(k,17,24)[1],HE,z+1),R4); s.o(k*17,E[1]+6,z,'lanterne') if 0 else None
+    for z in (-1,-11,-21,-31,9,-41):                            # arcs entre les piles, sous la tribune
+        n0,n1 = (6,HZ1-2) if z == 9 else (GZ0,-38) if z == -41 else (z-3,z+3)
+        s.marche(k*15,E[1]-2,n0,R4,'north',True) if z != -41 else None; s.marche(k*15,E[1]-2,n1,R4,'south',True) if z != 9 else None
+for z in PZ: s.boite(-14,HE,z-1,14,HE,z+1,R4); s.boite(-14,HE,z,14,HE,z,'legion_frise')
+s.boite(-14,E[1],9,14,E[1],HZ1-2,BO); s.boite(-14,E[1],8,14,E[1],8,'legion_frise')    # tribune du fond, au-dessus de l'entrée
+for x in range(-14,15): s.o(x,E[1]+1,8,'bastingage','north',raccord=0)
+for k in (-1,1):
+    for z in range(9,HZ1-1): s.p(k*15,E[1]+1,z,'air')
+    s.poteau(k*15,E[1]+1,8)
+# le sol du combat
+CZ = -20                                                        # la pierre où il attend
+for x in range(-24,25):
+    for z in range(HZ0+2,HZ1-1):
+        d = math.hypot(x,z-CZ); t = math.degrees(math.atan2(z-CZ,x))%45; e = min(t,45-t)*d*math.pi/180
+        m = 'scarlet_magma' if 12.3 <= d < 13.3 and e > 1.6 or abs(x) == 5 and (5 < z < 12 or -44 < z < -34) and z%3 else 'scarlet_magma' if abs(x) in (20,21) and -44 < z < 6 and not any(abs(z-q) <= 2 for q in (-11,-33)) else 'sanguinite_block' if 11.3 <= d < 12.3 else R4 if 5.4 <= d < 6.4 or 12.3 <= d < 13.2 or 6 < d < 12 and e < .6 or abs(x) in (18,19,22) else 'legion_plaque' if d < 1.2 else s.R.choices([PV,'scorched_rock'],[16,1])[0]
+        s.p(x,T,z,m)
+s.p(0,T,CZ,'veille_du_chef',facing='south',lit=True); s.pnj(0,T+1,CZ,'chef_des_legions',0,'chef.garde',1.)
+# le dais : six marches, puis le trône
+DZ = -45
 for i in range(6):
-    z = TZ1+6-i
-    for x in range(-5,6): s.boite(x,-1,z,x,i,z,R4) if i else s.p(x,0,z,PV); s.marche(x,1+i,z,PV,'north'); s.vide(x,2+i,z,x,T+8,z)
-    for x in (-6,6): s.boite(x,0,z,x,min(T+1,2+i),z,R4)
-for x in (-6,6):
-    s.boite(x,0,TZ1+7,x,2,TZ1+7,R4); s.p(x,3,TZ1+7,'legion_plaque'); s.p(x,4,TZ1+7,'legion_brasero',facing='south',lit=True); s.boite(x,T+1,TZ1,x,T+2,TZ1,R4); s.p(x,T+3,TZ1,'legion_plaque'); s.p(x,T+4,TZ1,'legion_brasero',facing='south',lit=True)
-# ================================================================ la grande salle et ses deux ailes
-PX, PZ0, PZ1 = 21, -24, 8; NX = 10; E = [T,13,20,27]
-s.anneau(-PX,PZ0,PX,PZ1,T+1,E[3],S)
-for x in (-NX,NX): s.boite(x,T+1,PZ0,x,E[3]+3,PZ1,S)
-s.boite(-NX,T+1,PZ1,NX,E[3]+3,PZ1,S); s.boite(-NX,T+1,PZ0,NX,E[3]+3,PZ0,S)
-for x in range(-PX+1,PX):                                       # sols des ailes
-    for z in range(PZ0+1,PZ1):
-        if abs(x) > NX:
-            for y in E[1:3]: s.p(x,y,z,BO)
-            s.p(x,E[3],z,PV)
-for y in E[1:4]: s.anneau(-PX,PZ0,PX,PZ1,y,y,'legion_frise')
-for k in (-1,1):                                               # refends des ailes
-    s.boite(min(k*11,k*20),T+1,-12,max(k*11,k*20),E[3]-1,-12,S)
-    for y in E[:3]: s.vide(min(k*15,k*14),y+1,-12,max(k*15,k*14),y+3,-12); s.BAIES += [(k*x,y+j,-12) for x in (14,15) for j in (1,2,3)]
-    for y in E[1:3]: s.p(k*14,y,-12,BO); s.p(k*15,y,-12,BO)
-# portes des ailes sur la salle, tribunes au-dessus
+    z0 = DZ-1-i*(1 if i < 5 else 1); w = 11-i
+    s.boite(-w,T+1+i,HZ0+2,w,T+1+i,z0-1,R4)
+    for x in range(-w,w+1): s.marche(x,T+1+i,z0,R4 if i%2 else PV,'north')
+    for k in (-1,1):
+        for z in range(HZ0+2,z0+1): s.p(k*w,T+1+i,z,R4)
+Y = T+7
+s.boite(-5,Y-1,HZ0+2,5,Y-1,DZ-7,PV)
+s.haut2(0,Y+1,-54,'legion_siege','south'); s.boite(-1,Y,-55,1,Y,-54,R4); [s.marche(x,Y,-53,R4,'north') for x in (-1,0,1)]
+s.boite(-3,Y,-56,3,Y+13,-56,R4); s.boite(-1,Y+4,-56,1,Y+13,-56,'sanguinite_block'); s.boite(-4,Y,-56,-4,Y+9,-56,'charred_log',axis='y'); s.boite(4,Y,-56,4,Y+9,-56,'charred_log',axis='y')
+for x,h in ((-4,10),(-3,14),(-2,15),(-1,16),(0,18),(1,16),(2,15),(3,14),(4,10)): s.boite(x,Y+10,-56,x,Y+h-1,-56,R4) if abs(x) == 4 and 0 else s.boite(x,min(Y+13,Y+h-1),-56,x,Y+h-1,-56,R4); s.o(x,Y+h,-56,'fleche')
+s.o(0,Y+3,-55,'tusker'); s.o(0,Y+3,-56,'sentinelle') if 0 else None
 for k in (-1,1):
-    for z in (0,-18):
-        s.vide(k*NX,T+1,z-1,k*NX,T+4,z+1); s.BAIES += [(k*NX,T+j,z+i) for i in (-1,0,1) for j in (1,2,3,4)]; s.boite(k*NX,T+5,z-1,k*NX,T+5,z+1,R4)
-    for e in (1,2):
-        for z in (3,-3,-9,-16,-21):
-            s.vide(k*NX,E[e]+1,z-1,k*NX,E[e]+3,z+1); s.BAIES += [(k*NX,E[e]+j,z+i) for i in (-1,0,1) for j in (1,2,3)]
-            for i in (-1,0,1): s.o(k*NX,E[e]+1,z+i,'bastingage','west' if k > 0 else 'east',raccord=0)
-            s.marche(k*NX,E[e]+3,z-1,R4,'north',True); s.marche(k*NX,E[e]+3,z+1,R4,'south',True)
-# piliers de la salle : de vraies piles, reliées par des arcs
+    s.p(k*4,Y,-53,'legion_plaque'); s.p(k*4,Y+1,-53,'legion_fanal',facing='south',lit=True); s.p(k*3,Y,-52,'legion_prisme',facing='south')
+    etendard(s,k*8,T+14,HZ0+2,'south'); etendard(s,k*8,T+17,HZ0+2,'south'); etendard(s,k*8,T+20,HZ0+2,'south'); etendard(s,k*18,T+14,HZ0+2,'south'); etendard(s,k*18,T+17,HZ0+2,'south')
+    epee(s,k*18,T+1,-50,26); braise(s,k*12,T+1,-46,3); braise(s,k*22,T+1,-55,2)
+    baie(*R_(k,12,14),T+1,T+5,HZ0,HZ0+1); s.boite(*(R_(k,12,14)[0],T+6,HZ0+1),*(R_(k,12,14)[1],T+6,HZ0+1),'legion_plaque')
+for ox,oy in ((0,42),(-3,42),(3,42),(0,45),(0,39)): s.vide(ox-1,oy-1,HZ0+1,ox+1,oy+1,HZ0+1); rosace(s,ox,oy-1,HZ0,'north') if 0 else [s.p(ox-1+p%3,oy-1+p//3,HZ0+1,'legion_rosace',facing='south',part=p) for p in range(9)]
+for k in (-1,1):                                                # les bas-côtés
+    for z in (-1,-21): s.haut2(k*24,T+1,z,'legion_sentinelle',D(k)) if 0 else levee(s,k*23,T+1,z,'ligne' if z == -1 else 'briseur')
+    levee(s,k*23,T+1,-42,'mage')
+    for z in (6,-6,-16,-26,-38): s.haut2(k*24,T+1,z,'legion_sentinelle',D(k)); s.haut2(k*24,T+4,z,'legion_banniere_chef',D(k)) if z != -16 else None
+    for z in (-1,-21,-41): s.o(k*24,T+4,z,'console',D(k)); s.o(k*24,T+5,z,'lanterne')
+    for z in (9,-1,-11,-21,-31,-41): s.o(k*19,E[1]-1,z,'lanterne_haute')
+    for z in (6,-6,-16,-21,-26,-37,-41): s.o(k*24,E[1]+4,z,'console',D(k)); s.o(k*24,E[1]+5,z,'lanterne'); s.o(k*19,E[1]+1,z-2,'lanterne') if z in (6,-16,-37) else None
+    levee(s,k*23,E[1]+1,-23,'vigie'); levee(s,k*23,E[1]+1,2,'mage'); s.pnj(k*18,E[1]+1,-11,'vigie_de_sang' if 0 else 'legionnaire_de_ligne',D(k) == 'west' and 90 or -90,'garde'); s.o(k*23,E[1]+1,-30,'baril'); s.o(k*24,E[1]+1,-30,'caisse'); s.o(k*24,E[1]+1,-40,'caisse'); s.o(k*24,E[1]+1,-39,'baril')
+    s.haut2(k*24,E[1]+1,7,'legion_arsenal',D(k)); s.haut2(k*24,E[1]+1,8,'legion_arsenal',D(k))
+s.p(0,E[1]+1,11,'legion_gong',facing='north',lit=False)
+for z in (-1,-11,-21,-31): lustre(s,0,HE+20,z,38+(z%4),3)
+for z in (-41,-50): lustre(s,0,HE+20,z,30,2)
 for k in (-1,1):
-    for z in (5,-1,-7,-13):
-        s.boite(k*7,T+1,z,k*7,24,z,'legion_pilier',facing='south'); [s.p(k*7,y,z,R4) for y in (T+3,T+7,T+8)]; s.o(k*7,T+1,z,'socle','south'); s.p(k*7,24,z,R4); s.boite(min(k*8,k*9),24,z,max(k*8,k*9),24,z,R4); s.boite(k*6,25,z,k*6,25,z,R4)
-        for x,y in ((6,24),(5,25),(4,26)): s.marche(k*x,y,z,R4,'east' if k > 0 else 'west',True)
-        s.boite(min(k*7,k*9),25,z,max(k*7,k*9),29,z,R4); s.haut2(k*6,T+7,z,['legion_banniere_chef','legion_banniere_korvath' if k > 0 else 'legion_banniere_ysmera'][z%4 != 1],'west' if k > 0 else 'east')
-        s.o(k*6,T+4,z,'lanterne'); s.o(k*6,T+3,z,'console','west' if k > 0 else 'east')
-        s.boite(min(k*6,k*5),26,z,max(k*6,k*5),29,z,R4); s.boite(-4,27,z,4,27,z,'charred_log',axis='x'); s.boite(-4,28,z,4,28,z,'charred_log',axis='x') if 0 else None
-for z in range(PZ0+1,PZ1): s.log(0,28,z,0,28,z,'z') if z not in (5,-1,-7,-13) else s.log(0,28,z,0,29,z)
-# tapis, dais, trône
-for z in range(-15,PZ1+1):
-    for x in (-1,0,1): s.o(x,T+1,z,'tapis') if (x,z) != (0,-10) and z < PZ1 else None
-s.boite(-5,T+1,-23,5,T+1,-19,R4); s.boite(-4,T+2,-23,4,T+2,-20,R4); s.boite(-3,T+3,-23,3,T+3,-21,PV)
-for x in range(-5,6): s.marche(x,T+1,-18,R4,'north')
-for x in range(-4,5): s.marche(x,T+2,-19,R4,'north')
-for x in range(-3,4): s.marche(x,T+3,-20,R4,'north')
-s.haut2(0,T+4,-22,'legion_siege','south')
-s.boite(-2,T+4,-23,2,T+11,-23,R4); s.boite(-1,T+12,-23,1,T+13,-23,'legion_plaque'); s.boite(-2,T+4,-22,-2,T+7,-22,R4); s.boite(2,T+4,-22,2,T+7,-22,R4); s.o(-2,T+8,-22,'fleche'); s.o(2,T+8,-22,'fleche')
-for x in (-1,1): s.p(x,T+4,-23,'sanguinite_block'); s.p(x,T+7,-23,'sanguinite_block')
-s.o(0,T+9,-22,'tusker')
-for x in (-3,3): s.p(x,T+4,-21,'legion_prisme',facing='south')
-for x in (-6,6): s.p(x,T+1,-20,'legion_plaque'); s.p(x,T+2,-20,'legion_fanal',facing='south',lit=True)
-for p in range(9): s.p(-1+p%3,T+15+p//3,-23,'legion_rosace',facing='south',part=p); s.p(-5+p%3,T+9+p//3,-23,'legion_voile',facing='south',part=p); s.p(3+p%3,T+9+p//3,-23,'legion_voile',facing='south',part=p)
-s.p(0,T,-10,'veille_du_chef',facing='south',lit=True); s.pnj(0,T+1,-10,'chef_des_legions',0,'chef.garde',1.)
-# la façade : grand portail, rosace, bannières
-s.vide(-2,T+1,PZ1,2,T+5,PZ1); s.BAIES += [(x,T+j,PZ1) for x in range(-2,3) for j in range(1,6)]
-s.marche(-2,T+5,PZ1,R4,'west',True); s.marche(2,T+5,PZ1,R4,'east',True); s.boite(-3,T+6,PZ1,3,T+6,PZ1,'legion_plaque')
-for x in (-3,3): s.boite(x,T+1,PZ1+1,x,T+6,PZ1+1,R4); s.p(x,T+7,PZ1+1,'legion_brasero',facing='south',lit=True)
-for x in (-7,7): s.pilastre(x,PZ1+1,'south',5) if 0 else None
-for ox,oy in ((0,T+10),(0,T+14),(-4,T+12),(4,T+12)):
-    for p in range(9): q = (ox-1+p%3,oy+p//3-1,PZ1); s.p(*q,'legion_rosace',facing='south',part=p); s.BAIES.append(q)
-for x in (-7,7): s.haut2(x,T+8,PZ1+1,'legion_banniere_chef','south'); s.haut2(x,T+12,PZ1+1,'legion_banniere_chef','south')
-for x in (-14,14):
-    for y in (E[1]+2,E[2]+2): s.haut2(x,y,PZ1+1,'legion_banniere_korvath' if x > 0 else 'legion_banniere_ysmera','south')
-# relief de la façade : pilastres, arc du portail, grand emblème sur le pignon
-for x in (-10,-5,5,10):
-    s.o(x,T+1,PZ1+1,'socle','south'); s.boite(x,T+2,PZ1+1,x,E[3]+2,PZ1+1,S); s.o(x,E[3]+3,PZ1+1,'chapiteau','south')
-for y in (E[1],E[2],E[3]):
-    for x in (-10,-5,5,10): s.p(x,y,PZ1+1,'legion_frise')
-for x,y in ((-4,T+6),(4,T+6),(-4,T+7),(4,T+7),(-3,T+8),(3,T+8),(-2,T+8),(2,T+8),(-1,T+8),(0,T+8),(1,T+8)): s.p(x,y,PZ1+1,R4)
-s.o(0,T+7,PZ1+1,'tusker')
+    for z in (-1,-11,-21,-31): lustre(s,k*8,HE+14,z,28,2)
+# le toit
+C = toits.poser(s,[prisme(-HX-1,HZ0-1,HX+1,HZ1+1,HE+1,[1]*27,forme='pignon',bouts=(False,True),axe='z',mat=TU,rive=BO,faite=False)])
+toits.pignons(s,{(x,z): S for x in range(-HX,HX+1) for z in (HZ0,HZ0+1,HZ1-1,HZ1)},ETAGE); s.g = ETAGE
+for z in PZ+(-46,):                                             # les fermes de bois
+    for k in (-1,1):
+        for i in range(0,24): q = (k*(24-i),HE+1+i,z); s.log(*q,q[0],q[1]+1,q[2]) if q not in s.b and (q[0],q[1]+1,q[2]) not in s.b else None
+    s.log(-12,HE+12,z,12,HE+12,z,'x'); s.log(0,HE+13,z,0,HE+24,z)
+s.log(0,HE+25,HZ0+2,0,HE+25,HZ1-2,'z')
+for z in (-1,-11,-21,-31,-41,-50): s.boite(0,HE+21,z,0,HE+24,z,'legion_chaine',facing='south'); [s.boite(k*8,HE+15,z,k*8,HE+16,z,'legion_chaine',facing='south') for k in (-1,1) if z > -40]; None
+for k in (-1,1):
+    for z in range(-46,13): s.log(k*8,HE+17,z,k*8,HE+17,z,'z') if (k*8,HE+17,z) not in s.b else None
+# la façade
+baie(-4,4,T+1,T+7,HZ1-1,HZ1)
+s.boite(-9,T+1,HZ1+1,9,T+19,HZ1+5,S)
+for z,w,h in ((HZ1+1,4,11),(HZ1+2,5,12),(HZ1+3,5,12),(HZ1+4,6,13),(HZ1+5,6,13)):
+    s.vide(-w,T+1,z,w,T+h,z); s.BAIES += [(x,y,z) for x in range(-w,w+1) for y in range(T+1,T+h+1)]
+    for j,x in enumerate((w,w-1,w-2)):
+        for k in (-1,1): s.boite(k*x,T+h-2+j,z,k*x,T+h,z,R4) if j else s.boite(k*x,T+h-2,z,k*x,T+h,z,R4); s.marche(k*x,T+h-3+j,z,R4,O(k),True)
+s.boite(-4,T+8,HZ1,4,T+8,HZ1,'legion_plaque'); rosace(s,0,T+9,HZ1,'south') if 0 else None; s.o(0,T+9,HZ1+1,'tusker')
+s.boite(-9,T+19,HZ1+1,9,T+19,HZ1+5,'legion_frise')
+for x in range(-9,10): s.creneau(x,T+20,HZ1+5,'south',x)
+for z in range(HZ1+1,HZ1+5): s.creneau(-9,T+20,z,'west',z); s.creneau(9,T+20,z,'east',z)
+for k in (-1,1):
+    fut(s,k*8,HZ1+6,T+1,T+12); s.p(k*8,T+13,HZ1+6,'legion_plaque'); s.p(k*8,T+14,HZ1+6,'legion_brasero',facing='south',lit=True)
+    epee(s,k*15,T+1,HZ1+4,22); s.haut2(k*4,T+4,HZ1+2,'legion_banniere_chef',D(k)) if 0 else None
+    for y in (T+22,T+26): etendard(s,k*13,y,HZ1+1,'south'); 
+    etendard(s,k*20,T+16,HZ1+1,'south'); etendard(s,k*20,T+19,HZ1+1,'south'); rosace(s,k*13,T+13,HZ1,'south'); s.vide(k*13-1,T+13,HZ1-1,k*13+1,T+15,HZ1-1)
+    s.o(k*5,T+4,HZ1+1,'console','south') if 0 else None
+for i in (-1,0,1):                                              # la grande rose
+    for j in (-1,0,1): s.vide(i*3-1,33+j*3,HZ1-1,i*3+1,35+j*3,HZ1-1); rosace(s,i*3,33+j*3,HZ1,'south')
+for x in range(-6,7):
+    for y in range(28,41):
+        if max(abs(x),abs(y-34)) in (5,6) and (x,y,HZ1) in s.b: s.p(x,y,HZ1,'legion_frise' if max(abs(x),abs(y-34)) == 5 else R4)
 EMB = ['....X....','X..XXX..X','XX.XXX.XX','XX..X..XX','XXX.X.XXX','.XXXXXXX.','..XXXXX..','...XXX...','....X....']
 for j,l in enumerate(EMB):
     for i,ch in enumerate(l):
-        if ch == 'X': s.p(i-4,E[3]+13-j,PZ1+1,'sanguinite_block')
-# toit de la salle
-s.anneau(-NX,PZ0,NX,PZ1,E[3]+3,E[3]+3,'legion_frise')
-toits.poser(s,[prisme(-NX-1,PZ0,NX+1,PZ1+1,E[3]+4,[2,1,1,1,1,1,1,1,1,1,1],forme='pignon',bouts=(False,True),axe='z',mat=TU,rive=BO,faite=False)]); toits.pignons(s,{(x,z): S for x in range(-NX,NX+1) for z in (PZ0,PZ1)},ETAGE); s.g = ETAGE
-s.boite(-NX+1,E[3]+3,PZ0+1,NX-1,E[3]+3,PZ1-1,BO) if 0 else None
-# créneaux des ailes
+        if ch == 'X':
+            for a in (0,1):
+                for b in (0,1):
+                    q = ((i-4)*2+a-(1 if i > 4 else 0) if i != 4 else a-0,HE+17-j*2-b,HZ1+1)
+                    if i == 4 and a: q = (-1,q[1],q[2]); s.p(1,q[1],q[2],'sanguinite_block')
+                    if (q[0],q[1],HZ1) in s.b: s.p(*q,'sanguinite_block')
+for k in (-1,1): tourelle(s,k*29,15,5.4,T+1,58,ban='legion_banniere_chef')
+# créneaux et fenêtres des ailes
 s.g = ETAGE
 for k in (-1,1):
-    for z in range(PZ0,PZ1+1): s.creneau(k*PX,E[3]+1,z,'east' if k > 0 else 'west',z)
-    for x in range(11,PX):
-        for z,f in ((PZ0,'north'),(PZ1,'south')): s.creneau(k*x,E[3]+1,z,f,x)
-# fenêtres des ailes, contreforts
-for k in (-1,1):
+    for z in range(WZ0,WZ1+1): s.creneau(k*WX1,E[3]+1,z,O(k),z)
+    for x in range(WX0+1,WX1):
+        for z,f in ((WZ0,'north'),(WZ1,'south')): s.creneau(k*x,E[3]+1,z,f,x)
     for y in E[:3]:
-        for z in (4,-2,-8,-15,-20):
-            if (y,z) != (E[0],99): s.o(k*PX,y+3,z,'barreaux','east' if k > 0 else 'west',raccord=0); s.BAIES.append((k*PX,y+3,z))
-        for x in (13,17): s.archere(k*x,y+3,PZ1,'south')
-    for z in (1,-5,-12,-18): s.contrefort(k*(PX+1),z,'west' if k > 0 else 'east',T+1,E[2]-1)
-# escaliers des ailes
-def volee2(X,z0,n,F,pas,bois=BO):
-    """escalier droit de n marches ; garde-corps autour de la trémie à l'étage"""
-    f = 'south' if pas > 0 else 'north'; s.volee([(x,F+1+i,z0+pas*i) for i in range(n) for x in X],f,m=bois)
-    for i in range(n-4,n-1):
-        for x in X: s.vide(x,F+n,z0+pas*i,x,F+n,z0+pas*i)
-    zi = z0+pas*(n-5)
-    for i in range(n-4,n): s.o(X[0]+(1 if X[0] < 0 else -1) if abs(X[0]) < abs(X[1]) else X[1]+(1 if X[1] < 0 else -1),F+n+1,z0+pas*i,'bastingage','east' if X[0] < 0 else 'west',raccord=0)
-    for x in X: s.o(x,F+n+1,zi,'bastingage','north' if pas > 0 else 'south',raccord=0)
-    c = (X[0]+(1 if X[0] < 0 else -1) if abs(X[0]) < abs(X[1]) else X[1]+(1 if X[1] < 0 else -1)); s.poteau(c,F+n+1,zi)
-for k in (-1,1):
-    X = (k*19,k*20); volee2(X,5,7,E[0],-1); volee2(X,-14,7,E[1],-1); volee2(X,5,7,E[2],-1)
+        for z in (-3,-9,-15,-19,-26,-32,-38,-43):
+            for j in (3,4,5): s.o(k*WX1,y+j,z,'barreaux',O(k),raccord=0); s.p(k*(WX1-1),y+j,z,'air'); s.BAIES += [(k*WX1,y+j,z),(k*(WX1-1),y+j,z)]
+        for x in (31,37): 
+            for j in (3,4): s.archere(k*x,y+j,WZ1,'south'); s.archere(k*x,y+j,WZ0,'north')
+    for z in (-6,-12,-22,-29,-35,-41,WZ0,WZ1): s.boite(k*(WX1+1),T+1,z,k*(WX1+1),T+2,z,R4) if 0 else s.contrefort(k*(WX1+1),z,D(k),T+1,E[3]-2); 
+    for z in (-3,-15,-26,-38): s.haut2(k*(WX1+1),E[2]+6 if 0 else E[1]+6,z,'legion_banniere_korvath' if k > 0 else 'legion_banniere_ysmera',O(k)) if 0 else None
+    for y in (E[1]+2,E[2]+2): etendard(s,k*34,y,WZ1+1,'south')
+    X = R_(k,42,43); monte2(s,X,-4,8,E[0],-1); monte2(s,X,-27,8,E[1],-1); monte2(s,X,-4,8,E[2],-1)
 # ================================================================ la prison, sous la salle
 s.g = BAS
-s.boite(-19,1,-11,19,5,5,'air'); s.boite(-19,0,-11,19,0,5,PV)
-for z in (-6,0):
-    for x in (-16,-8,0,8,16): s.boite(x,1,z,x,5,z,R4)
-for z0,z1,f,zb in ((2,5,'north',1),(-11,-8,'south',-7)):       # deux rangs de cellules, un couloir au milieu
-    for x in range(-19,20):
-        if x in (-19,-14,-9,-4,1,6,11,16): s.boite(x,1,min(z0,z1),x,5,max(z0,z1),S)
-        if x in (-14,-9,-4,1,6,11): s.boite(x,1,zb,x,5,zb,R4)
-    for x in range(-13,16):
-        if (x+14)%5 == 0: continue
-        if (x+14)%5 == 2:
-            for p in (0,1): s.p(x,1+p,zb,'legion_cachot',facing=f,part=p,open=False,mouvement=False)
-            s.boite(x,3,zb,x,5,zb,R4)
-        else:
-            for y in (1,2,3): s.o(x,y,zb,'barreaux',f,raccord=0)
-            s.boite(x,4,zb,x,5,zb,R4)
-for z in (1,-7): s.boite(-19,1,z,-14,5,z,S); s.boite(16,1,z,19,5,z,S)
-s.boite(-18,1,2,-15,5,5,S); s.boite(-18,1,-11,-15,5,-8,S); s.boite(17,1,2,19,5,5,S); s.boite(17,1,-11,19,5,-8,S)
-for i,x in enumerate((-13,-8,-3,2,7,12)):
-    for z,f in ((5,'north'),(-11,'south')): s.o(x,1,z,'paillasse',f); s.o(x+2,2,z,'anneaux',f) if i%2 else s.o(x+3,1,z,'gamelle')
-s.p(-10,1,4,'moonbloom') if 0 else None; s.c(4,1,4,'fardeaux','north') if 0 else None; s.p(9,1,-9,'croissant_lanterne'); s.p(-6,1,3,'squelette_humain',facing='north') if 0 else None
-for x in (-12,-4,4,12,17): s.o(x,5,-3,'lanterne_haute')
-for x in (-12,-7,-2,3,8,13):
-    for z in (4,-10): s.o(x,5,z,'lanterne_haute')
-s.o(-16,5,-1,'lanterne_haute'); s.o(-15,1,0,'lanterne')
-s.p(15,1,-3,'legion_registre',facing='west',lit=True); s.o(17,1,-5,'paillasse','west'); s.o(18,1,-1,'rayonnage','west'); s.coffre(18,1,-3,'west','chateau'); s.o(18,1,-2,'baril'); s.haut2(18,1,-4,'legion_arsenal','west'); s.pnj(13,1,-3,'briseur_ecarlate',-90,'garde'); s.pnj(-6,1,-3,'legionnaire_de_ligne',90,'marche',.3)
-# l'escalier de la prison, dans l'aile ouest
-s.boite(-14,1,-10,-11,5,-2,'air') if 0 else None
-s.boite(-19,1,-6,-15,5,0,'air')
-s.volee([(x,1+i,-5+i) for i in range(6) for x in (-18,-17)],'south'); s.boite(-19,1,-6,-19,5,0,S); [s.boite(-18,1,-5+i,-17,i-1,-5+i,S) for i in range(2,6)]; s.boite(-18,1,1,-17,5,1,S); s.vide(-18,T,-2,-17,T,-1); s.vide(-18,5,-3,-17,5,0) if 0 else None
-for z in range(-3,1): s.o(-16,T+1,z,'bastingage','east',raccord=0)
-for x in (-18,-17): s.o(x,T+1,-4,'bastingage','north',raccord=0)
-s.poteau(-16,T+1,-4)
+s.boite(-28,1,-11,28,6,5,'air'); s.boite(-28,0,-11,28,0,5,PV); s.boite(-28,7,-11,28,7,5,R4)
+for z0,z1,f,zb in ((2,5,'north',1),(-11,-8,'south',-7)):
+    s.boite(-28,1,zb,28,6,zb,S); s.boite(-28,6,z0,28,6,z1,'scorched_rock')
+    for x in range(-27,29,5): s.boite(x,1,z0,x,5,z1,S)
+    s.boite(-28,1,z0,-28,5,z1,S)
+    for i in range(11):
+        x = -25+5*i
+        for p in (0,1): s.p(x,1+p,zb,'legion_cachot',facing=f,part=p,open=False,mouvement=False)
+        for u in (x-1,x+1,x+2):
+            for y in (1,2,3): s.o(u,y,zb,'barreaux',f,raccord=0)
+        s.o(x+2 if f == 'north' else x-1,1,5 if f == 'north' else -11,'paillasse',f); s.o(x,1,5 if f == 'north' else -11,['gamelle','baril','anneaux','gamelle'][i%4] if i%4 != 2 else 'gamelle',f); s.o(x,5,3 if f == 'north' else -9,'lanterne_haute')
+        if i%3 == 1: s.o(x+(0 if f == 'north' else 1),3,5 if f == 'north' else -11,'anneaux',f)
+    for x in range(-27,29,5): s.o(x,4,zb+DV[f][2],'console',f); s.o(x,5,zb+DV[f][2],'lanterne')
+for x in (-18,-3,12): s.boite(x,6,-6,x,6,0,'charred_log',axis='z')
+s.p(-20,1,-10,'croissant_lanterne')
+s.p(26,1,-3,'legion_registre',facing='west',lit=True); s.o(28,1,-5,'paillasse','west'); s.o(28,1,-1,'rayonnage','west'); s.coffre(28,1,-3,'west','chateau'); s.o(28,1,-2,'baril'); s.haut2(28,1,-6,'legion_arsenal','west'); s.pnj(24,1,-3,'briseur_ecarlate',-90,'garde'); s.pnj(-12,1,-2,'legionnaire_de_ligne',90,'marche',.3)
+levee(s,-5,1,-5,'ligne'); levee(s,15,1,-1,'briseur')
+s.boite(-37,1,-3,-29,5,2,'air'); s.boite(-37,0,-3,-29,0,2,PV); s.boite(-38,1,-3,-38,5,2,S); s.boite(-37,1,3,-29,5,3,S); s.boite(-28,1,-3,-28,4,0,'air'); s.boite(-29,1,-4,-29,5,-4,S)
+monte2(s,(-34,-33),-4,12,0,-1); s.g = BAS
+for x in range(-37,-29):
+    if x not in (-34,-33): s.boite(x,1,-4,x,5,-4,S)
+s.p(-35,5,-7,'air'); s.p(-35,4,-7,'air'); s.o(-35,4,-7,'console','east'); s.o(-35,5,-7,'lanterne'); s.p(-32,9,-11,'air'); s.p(-32,8,-11,'air'); s.o(-32,8,-11,'console','west'); s.o(-32,9,-11,'lanterne')
+s.o(-36,3,2,'console','north'); s.o(-36,4,2,'lanterne'); s.o(-31,3,2,'console','north'); s.o(-31,4,2,'lanterne'); s.o(-37,1,1,'baril'); s.o(-37,1,0,'caisse')
 # ================================================================ le donjon
-KX, KZ0, KZ1 = 10, -45, -25; K = [T,16,26,36,46]; KC = (0,-35)
+KX, KZ0, KZ1 = 19, -97, -59; K = [T,25,38,51,64,77]; cx,cz = KC = (0,-78)
 s.g = ETAGE
-s.anneau(-KX,KZ0,KX,KZ1,T+1,K[4],S); s.anneau(-KX+1,KZ0+1,KX-1,KZ1-1,T+1,K[4],S)
-for y in K[1:]: s.boite(-KX+2,y,KZ0+2,KX-2,y,KZ1-2,BO if y < K[4] else PV); s.anneau(-KX,KZ0,KX,KZ1,y,y,'legion_frise')
-for x in (-KX,KX):                                              # contreforts d'angle
-    for z in (KZ0,KZ1): s.boite(x-1,T+1,z-1,x+1,K[3],z+1,S) if z == KZ0 else s.boite(x+(1 if x > 0 else -1),T+1,z,x+(1 if x > 0 else -1),K[3],z+1,S)
-for y in K[:4]:
-    for x in (-8,8): s.archere(x,y+4,KZ0,'north'); s.o(x,y+4,KZ0+1,'archere','north'); s.BAIES.append((x,y+4,KZ0+1))
-    for z in (-39,-31):
-        for x,f in ((-KX,'west'),(KX,'east')): s.archere(x,y+4,z,f); s.o(x+(1 if x < 0 else -1),y+4,z,'archere',f); s.BAIES.append((x+(1 if x < 0 else -1),y+4,z))
-s.anneau(-KX-1,KZ0-1,KX+1,KZ1+1,K[4]-1,K[4]-1,R4+'_dalle',type='top') if 0 else None
-for x in range(-KX-1,KX+2):
+double(-KX,KZ0,KX,KZ1,T+1,K[5],S)
+for y in K[1:]: s.boite(-KX+2,y,KZ0+2,KX-2,y,KZ1-2,BO if y < K[5] else PV); s.anneau(-KX,KZ0,KX,KZ1,y,y,'legion_frise')
+for y in K[:5]:                                                 # hautes fentes
+    for u in (-10,-3,3,10):
+        for j in (4,5,6,7):
+            s.archere(u,y+j,KZ0,'north'); s.p(u,y+j,KZ0+1,'air'); s.BAIES.append((u,y+j,KZ0+1))
+            for k in (-1,1): s.archere(k*KX,y+j,cz+u,O(k)); s.p(k*(KX-1),y+j,cz+u,'air'); s.BAIES.append((k*(KX-1),y+j,cz+u))
+for x in range(-KX-1,KX+2):                                    # mâchicoulis et créneaux
     for z in range(KZ0-1,KZ1+2):
         if x in (-KX-1,KX+1) or z in (KZ0-1,KZ1+1):
             f = 'west' if x == -KX-1 else 'east' if x == KX+1 else 'north' if z == KZ0-1 else 'south'
-            s.p(x,K[4],z,'legion_frise'); s.o(x,K[4]-1,z,'console',f) if (x+z)%2 and not (abs(x) == KX+1 and z in (KZ0-1,KZ1+1)) and (x,K[4]-1,z) not in s.b else None; s.creneau(x,K[4]+1,z,f,x+z)
-for x in (-KX-1,KX+1):
-    for z in (KZ0-1,KZ1+1): s.boite(x,K[4]+1,z,x,K[4]+4,z,R4); s.p(x,K[4]+5,z,'legion_plaque'); s.p(x,K[4]+6,z,'legion_brasero',facing='south',lit=True)
-for u in (-6,0,6):                                             # pilastres et grands étendards sur les faces libres du donjon
-    for y0,y1 in ((T+1,K[4]-2),):
-        s.o(u,y0,KZ0-1,'socle','north'); s.boite(u,y0+1,KZ0-1,u,y1-1,KZ0-1,S); s.o(u,y1,KZ0-1,'chapiteau','north')
-        if u:
-            for sx,f in ((-1,'west'),(1,'east')):
-                x,z = sx*(KX+1),KC[1]+u; s.o(x,y0,z,'socle',f); s.boite(x,y0+1,z,x,y1-1,z,S); s.o(x,y1,z,'chapiteau',f)
-for y in (K[2]+3,K[3]+3):
-    for p in range(9):
-        for u in (-3,3): s.p(u+1-p%3,y+p//3,KZ0-1,'legion_voile',facing='north',part=p)
-        s.p(-KX-1,y+p//3,KC[1]-1+p%3,'legion_voile',facing='west',part=p); s.p(KX+1,y+p//3,KC[1]+1-p%3,'legion_voile',facing='east',part=p)
-# passages entre la salle et le donjon, de part et d'autre du trône
-for x in (-7,7):
-    s.vide(x-1,T+1,-26,x+1,T+4,-24); s.BAIES += [(x+i,T+j,z) for i in (-1,0,1) for j in (1,2,3,4) for z in (-24,-25,-26)]; s.boite(x-1,T+5,-24,x+1,T+5,-24,'legion_plaque')
-    s.boite(x-1,T,-26,x+1,T,-24,PV)
-volee2((7,8),-29,10,K[0],-1); volee2((-8,-7),-41,10,K[1],1); volee2((7,8),-29,10,K[2],-1); volee2((-8,-7),-41,10,K[3],1)
-# la tour haute, sur la terrasse du donjon
-ax,az = KC
-s.anneau(ax-4,az-4,ax+4,az+4,K[4]+1,K[4]+13,S); s.anneau(ax-4,az-4,ax+4,az+4,K[4]+9,K[4]+9,'legion_frise'); s.vide(ax-1,K[4]+1,az+4,ax+1,K[4]+3,az+4); s.BAIES += [(ax+i,K[4]+j,az+4) for i in (-1,0,1) for j in (1,2,3)]
-for x in (ax-4,ax+4):
-    for z in (az-4,az+4): s.log(x,K[4]+1,z,x,K[4]+13,z)
-for p in range(9):
-    for d,(f,cx,cz) in dict(n=('north',ax,az-4),e=('east',ax+4,az),o=('west',ax-4,az)).items():
-        u = {'north':(-1,0),'east':(0,-1),'west':(0,1)}[f]; q = (cx+u[0]*(p%3-1),K[4]+4+p//3,cz+u[1]*(p%3-1)); s.p(*q,'legion_rosace',facing=f,part=p); s.BAIES.append(q)
-s.boite(ax-3,K[4]+8,az-3,ax+3,K[4]+8,az+3,BO); s.boite(ax-3,K[4]+9,az-3,ax+3,K[4]+12,az+3,'scorched_rock')
-s.boite(ax-6,K[4]+13,az-6,ax+6,K[4]+13,az+6,BO)
-s.pavillon(ax-6,az-6,ax+6,az+6,K[4]+14,[1,3,4,4,3,2]); s.g = ETAGE
-for x in (ax-4,ax+4): s.haut2(x,K[4]+10,az+5,'legion_banniere_chef','south') if 0 else None
+            coin = abs(x) == KX+1 and z in (KZ0-1,KZ1+1)
+            s.p(x,K[5],z,'legion_frise')
+            if (x+z)%2 and not coin: s.o(x,K[5]-1,z,'console',f)
+            s.creneau(x,K[5]+1,z,f,x+z)
+for u in (-6,6):                                                # pilastres et étendards
+    for sx,sz,f in ((0,-1,'north'),(-1,0,'west'),(1,0,'east')):
+        x,z = (u,KZ0-1) if sz else (sx*(KX+1),cz+u); s.o(x,T+1,z,'socle',f); s.boite(x,T+2,z,x,K[5]-3,z,S); s.o(x,K[5]-2,z,'chapiteau',f)
+for y in (K[1]+2,K[2]+2,K[3]+2,K[4]+2):
+    for j in (0,3): etendard(s,0,y+j,KZ0-1,'north'); [etendard(s,k*(KX+1),y+j,cz,O(k)) for k in (-1,1)]
+for y in (K[5]-6,): [etendard(s,u,y,KZ1+1,'south') for u in (-9,0,9)]
+for k in (-1,1): baie(*R_(k,12,14),T+1,T+5,KZ1-1,KZ1); s.boite(*(R_(k,12,14)[0],T,KZ1-1),*(R_(k,12,14)[1],T,HZ0+1),PV)
+for k in (-1,1):
+    for z in (-62,-94): tourelle(s,k*20,z,4.4,T+1,86,h=17)
+s.g = ETAGE
+for i in range(5):
+    k = 1 if i%2 == 0 else -1; monte2(s,R_(k,15,16),cz+k*6,13,K[i],-k)
+for i in range(5):
+    for a in (-8,8):
+        for b in (-8,8): pile(s,a,cz+b,K[i]+1,K[i+1]-1,1,['legion_banniere_chef',None,'legion_banniere_korvath',None,'legion_banniere_chef'][i],('south' if b < 0 else 'north',),4)
+    for x,z in ((0,cz-13),(0,cz+13),(-13 if i%2 == 0 else 13,cz)): lustre(s,x,K[i+1]-1,z,4,2)
+    if i: lustre(s,0,K[i+1]-1,cz,4,3)
+# la tour haute
+Q = K[5]; ax,az = KC
+double(ax-8,az-8,ax+8,az+8,Q+1,Q+19,S)
+for y in (Q+9,Q+19): s.anneau(ax-8,az-8,ax+8,az+8,y,y,'legion_frise')
+baie(ax-1,ax+1,Q+1,Q+5,az+7,az+8); s.boite(ax-2,Q+6,az+8,ax+2,Q+6,az+8,'legion_plaque')
+for f,i,j in (('north',0,-1),('east',1,0),('west',-1,0),('south',0,1)):
+    for y in (Q+11,Q+14): 
+        for p in range(9): u = {'north':(-1,0),'east':(0,-1),'west':(0,1),'south':(1,0)}[f]; q = (ax+i*8+u[0]*(p%3-1),y+p//3,az+j*8+u[1]*(p%3-1)); s.p(*q,'legion_rosace',facing=f,part=p); s.p(q[0]-i,q[1],q[2]-j,'air'); s.BAIES += [q,(q[0]-i,q[1],q[2]-j)]
+s.boite(ax-11,Q+20,az-11,ax+11,Q+20,az+11,BO); s.anneau(ax-9,az-9,ax+9,az+9,Q+19,Q+19,R4)
+s.pavillon(ax-11,az-11,ax+11,az+11,Q+21,[1,2,3,3,3,3,3,3,3,2,2]); s.g = ETAGE
+for k in (-1,1):
+    for z in (-1,1): tourelle(s,k*8+ax,az+z*8,2.3,Q+1,Q+24,h=11) if 0 else None
+lustre(s,ax,Q+19,az,5,3)
 # ---- le puits sous le donjon
-s.g = BAS
-cx,cz = KC
-s.creuser(-7,F0,-42,18,F0+6,-28,lambda *a: s.R.choice(['scorched_rock','scorched_rock','scarlet_ash']),.0)
+s.g = BAS; dz = cz+35
+s.creuser(-7,F0,-42+dz,18,F0+6,-28+dz,lambda *a: s.R.choice(['scorched_rock','scorched_rock','scarlet_ash']),.0)
 s.boite(cx-3,F0,cz-3,cx+3,T+3,cz+3,'air')
 for x in range(cx-4,cx+5):
     for z in range(cz-4,cz+5):
@@ -223,179 +281,294 @@ for x in range(cx-4,cx+5):
             for y in range(F0+6,T): s.p(x,y,z,S() if y > -2 else s.roche())
             s.p(x,T,z,R4)
 for x in range(6,20):                                           # ce qui affleure, à l'est de la salle
-    for z in range(-43,-26):
+    for z in range(-43+dz,-26+dz):
         for y in range(F0-1,F0+8):
             if math.sqrt((x-22.5)**2+(y-F0+2)**2+((z-cz)*.95)**2) < 12.6:
                 a = math.atan2(z-cz,22.5-x); pas = math.pi/8; q = abs((a/pas+.5+.12*math.sin(y*.6))%1-.5)*pas*math.hypot(x-22.5,z-cz)
                 s.p(x,y,z,'legion_paroi',veine='lisse' if q > .5 else 'noeud' if y%7 == 2 else 'veine')
 vis_de_puits(s,cx,cz,T+1,F0,cage=False)
 for y in range(-2,T+4): s.o(cx,y,cz,'chaine')
-s.p(cx,-3,cz,'legion_fanal',facing='south',lit=True); s.log(cx-4,T+4,cz,cx+4,T+4,cz,'x') if 0 else None
-for y in (T-5,T-11,T-17,T-23): pass
-for x,y,z in ((-3,-2,-34),(3,-8,-36),(-3,-14,-36)): pass
-s.g = ETAGE; s.log(cx,T+4,cz,cx,K[1]-1,cz); s.g = BAS
-for x in range(cx-4,cx+5):                                      # garde-corps autour de la bouche ; on entre par le sud, au coin ouest
+[s.p(cx,y,cz,'legion_fanal',facing='south',lit=True) for y in (-3,6)]
+s.g = ETAGE; s.boite(cx,T+4,cz,cx,K[1]-1,cz,'legion_chaine',facing='south'); s.g = BAS
+for x in range(cx-4,cx+5):
     for z in range(cz-4,cz+5):
-        if max(abs(x-cx),abs(z-cz)) == 4 and not (z == cz+4 and x in (cx-3,cx-2)): s.p(x,T+1,z,R4+'_muret' if 0 else 'charred_fence')
+        if max(abs(x-cx),abs(z-cz)) == 4 and not (z == cz+4 and x in (cx-3,cx-2)): s.p(x,T+1,z,'charred_fence')
 s.o(7,F0,cz,'tabouret','east'); s.o(7,F0,cz-2,'caisse'); s.o(7,F0+1,cz-2,'lanterne'); s.p(7,F0,cz+2,'legion_codex',facing='east',lit=False)
-s.o(-6,F0,-30,'caisse'); s.haut2(5,F0,-29,'legion_arsenal','north'); s.haut2(4,F0,-29,'legion_arsenal','north'); s.wagon(5,F0,-31,'north','couche'); s.coffre(-5,F0,-29,'north','chateau_tresor'); s.o(-6,F0,-33,'baril')
-for x,z in ((-6,-35),(5,-40),(1,-29),(11,-29)): s.boite(x,F0,z,x,F0+1,z,'charred_fence'); s.o(x,F0+2,z,'lanterne')
+s.o(-6,F0,-30+dz,'caisse'); s.haut2(5,F0,-29+dz,'legion_arsenal','north'); s.haut2(4,F0,-29+dz,'legion_arsenal','north'); s.wagon(5,F0,-31+dz,'north','couche'); s.coffre(-5,F0,-29+dz,'north','chateau_tresor'); s.o(-6,F0,-33+dz,'baril')
+for x,z in ((-6,-35),(5,-40),(1,-29),(11,-29)): s.boite(x,F0,z+dz,x,F0+1,z+dz,'charred_fence'); s.o(x,F0+2,z+dz,'lanterne')
 # ================================================================ les pièces meublées
 s.g = ETAGE
 def pose(L):
     for q in L:
-        x,y,z,n,f = q[:5]
+        x,y,z,n = q[:4]; f = q[4] if len(q) > 4 else 'south'
         if n in ('legion_arsenal','legion_siege','legion_sentinelle','legion_banniere_chef','legion_banniere_korvath','legion_banniere_ysmera'): s.haut2(x,y,z,n,f)
-        elif n in ('caisse','baril','paillasse','tabouret','gamelle','rayonnage','bassin','prisme','tapis','lanterne_haute','lanterne','console','anneaux','laize'): s.o(x,y,z,n,f)
+        elif n in ('caisse','baril','paillasse','tabouret','gamelle','rayonnage','bassin','prisme','tapis','console','anneaux','laize','sceau'): s.o(x,y,z,n,f)
         elif n == 'feu': s.p(x,y,z,'legion_brasero',facing=f,lit=True)
-        elif n in ('carte','codex','registre','autel'): s.p(x,y,z,'legion_'+n,facing=f,lit=bool(q[5]) if len(q) > 5 else False)
-        elif n == 'table': s.p(x,y,z,BO+'_dalle',type='top')
+        elif n in ('carte','codex','registre','autel'): s.p(x,y,z,'legion_'+n,facing=f,lit=bool(q[5]) if len(q) > 5 else True)
         elif n == 'butin': s.tonneau(x,y,z,'chateau')
         elif n == 'coffre': s.coffre(x,y,z,f,q[5] if len(q) > 5 else 'chateau')
-        elif n == 'sceau': s.o(x,y,z,'sceau',f,signe=q[5])
-        else: s.p(x,y,z,n,**(dict(facing=f) if f else {}))
-def plafond(y,L,bas=0):
-    for x,z in L:
-        for j in range(bas): s.o(x,y-j,z,'chaine')
-        s.o(x,y-bas,z,'lanterne_haute')
-a = E[0]+1
-# aile ouest, bas : salle des gardes ; cuisine
-pose([(-12,a,5,'legion_arsenal','north'),(-13,a,5,'legion_arsenal','north'),(-14,a,5,'legion_arsenal','north'),(-13,a,-4,'table','south'),(-13,a,-5,'table','south'),(-13,a,-6,'table','south'),(-13,a+1,-4,'gamelle','south'),(-13,a+1,-6,'gamelle','south'),(-12,a,-5,'tabouret','south'),(-14,a,-4,'tabouret','south'),(-14,a,-6,'tabouret','south'),(-11,a,-9,'butin','south'),(-11,a,-10,'baril','south'),(-20,a,-8,'paillasse','east'),(-20,a,-10,'paillasse','east'),(-18,a,-11,'coffre','south'),(-17,a,-11,'caisse','south')])
-pose([(-20,a,-22,'fumoir_de_campagne',None) if 0 else (-20,a,-22,'baril','east'),(-20,a,-21,'baril','east'),(-20,a+1,-22,'baril','east'),(-20,a,-19,'butin','east'),(-16,a,-23,'feu','south'),(-15,a,-23,'bassin','south'),(-17,a,-23,'caisse','south'),(-13,a,-20,'table','south'),(-13,a,-19,'table','south'),(-13,a,-21,'table','south'),(-13,a+1,-20,'gamelle','south'),(-13,a+1,-21,'gamelle','south'),(-12,a,-23,'rayonnage','south'),(-11,a,-23,'rayonnage','south'),(-20,a,-14,'caisse','east'),(-20,a,-15,'caisse','east'),(-20,a+1,-14,'caisse','south'),(-16,a,-20,'raw_sanguinite_block',None) if 0 else (-17,a,-19,'tabouret','south')])
-plafond(E[1]-1,[(18,-20),(12,-10),(-15,2),(-15,-5),(-13,-9),(-15,-16),(-14,-21),(15,2),(15,-5),(15,-16),(14,-21)])
+        elif n == 'levee': levee(s,x,y,z,f)
+        else: s.p(x,y,z,n)
+def mannequin(x,y,z,f): [s.p(x,y+i,z,'legion_mannequin',facing=f,part=i,tenue='val') for i in (0,1)]
+def table(x0,z0,x1,z1,y,plats=True):
+    """longue table, un tabouret tous les deux blocs de chaque côté"""
+    for x in range(x0,x1+1):
+        for z in range(z0,z1+1): s.p(x,y,z,BO+'_dalle',type='top'); s.o(x,y+1,z,'gamelle') if plats and (x+z)%3 == 0 else s.o(x,y+1,z,'lanterne') if plats and (x+z)%7 == 1 else None
+    if x1-x0 >= z1-z0: [s.o(x,y,z,'tabouret') for x in range(x0,x1+1,2) for z in (z0-1,z1+1)]
+    else: [s.o(x,y,z,'tabouret') for z in range(z0,z1+1,2) for x in (x0-1,x1+1)]
+def lits(L,y,f):
+    for i,(x,z) in enumerate(L):
+        s.o(x,y,z,'paillasse',f); a,b = (x+1,z) if f in ('south','north') else (x,z+1)
+        if (a,y,b) not in s.b: s.o(a,y,b,'caisse' if i%2 else 'baril',f)
+def rayons(L,y,f,h=3): [s.o(x,y+j,z,'rayonnage',f) for x,z in L for j in range(h)]
+def pilement(L,y): [s.o(x,y+j,z,s.R.choice(['caisse','baril','caisse']),s.R.choice(['south','west'])) for x,z,h in L for j in range(h)]
+def feux(y,L,h=2): [(([s.o(x,y-j,z,'chaine') for j in range(h)]),s.o(x,y-h,z,'lanterne_haute')) for x,z in L]
+a,b,c = E[0]+1,E[1]+1,E[2]+1
+# aile ouest, bas : salle des gardes (l'escalier de la prison y débouche), cuisine et réfectoire
+table(-39,-17,-37,-14,a); table(-31,-5,-30,-1,a)
+pose([(x,a,0,'legion_arsenal','north') for x in range(-40,-35)]+[(-43,a,z,'legion_arsenal','east') for z in (-15,-16,-17,-18)]+[(-29,a,-21,'butin'),(-28,a,-21,'baril'),(-27,a,-20,'caisse'),(-38,a,-21,'coffre','south'),(-30,a,-18,'feu'),(-27,a,-5,'legion_sentinelle','east'),(-27,a,-16,'legion_sentinelle','east'),(-37,a,-8,'levee','ligne')])
+table(-37,-40,-35,-29,a); table(-31,-29,-30,-26,a)
+s.boite(-43,a,-46,-39,a,-46,R4); s.boite(-43,a,-45,-43,a,-42,R4)
+pose([(-41,a+1,-46,'feu'),(-43,a+1,-43,'feu','east'),(-39,a+1,-46,'gamelle'),(-43,a+1,-45,'gamelle'),(-38,a,-46,'bassin'),(-37,a,-46,'bassin'),(-43,a,-40,'baril','east'),(-43,a,-39,'baril','east'),(-43,a+1,-40,'baril','east'),(-43,a,-38,'butin'),(-27,a,-46,'coffre','south'),(-28,a,-46,'caisse'),(-29,a,-46,'butin'),(-31,a,-43,'levee','ligne')])
+rayons([(x,-46) for x in (-34,-33,-32,-31)],a,'south'); pilement([(-27,-40,2),(-27,-41,3),(-28,-41,1),(-27,-42,2)],a)
 # aile est, bas : la forge ; la chambre des ordres
-s.boite(12,a,4,14,a,5,R4); s.p(13,a+1,5,'feu_legion',facing='north',lit=True); s.p(12,a+1,5,R4+'_dalle',type='bottom'); s.p(14,a+1,5,R4+'_dalle',type='bottom')
-s.p(13,a,1,'enclume_sanguinite',facing='east',usure=0)
-pose([(16,a,5,'bassin','north'),(11,a,-9,'legion_arsenal','west') if 0 else (20,a,-3,'legion_arsenal','west'),(20,a,-4,'legion_arsenal','west'),(20,a,-5,'legion_arsenal','west'),(20,a,-7,'sanguinite_block',None),(20,a,-8,'raw_sanguinite_block',None),(20,a+1,-8,'raw_sanguinite_block',None),(19,a,-8,'raw_sanguinite_block',None),(12,a,-10,'coffre','south'),(13,a,-11,'caisse','south'),(11,a,-8,'butin','west'),(17,a,-11,'baril','south'),(18,a,-11,'baril','south'),(15,a,-2,'legion_mannequin','south') if 0 else (15,a,-2,'tabouret','south')])
-pose([(15,a,-18,'carte','south',1),(16,a,-18,'carte','south',0),(15,a,-17,'tabouret','south'),(16,a,-17,'tabouret','south'),(15,a,-20,'legion_siege','south'),(20,a,-22,'rayonnage','west'),(20,a,-21,'rayonnage','west'),(20,a+1,-22,'rayonnage','west'),(20,a+1,-21,'rayonnage','west'),(12,a,-23,'codex','south',1),(20,a,-15,'legion_sentinelle','west'),(18,a+1,-23,'legion_banniere_chef','south'),(16,a+1,-23,'legion_banniere_korvath','south'),(14,a+1,-23,'legion_banniere_ysmera','south'),(12,a,-14,'caisse','south')])
-# premier étage : dortoirs à l'ouest, magasins à l'est
-b = E[1]+1
-for z in (5,3,1,-1,-8,-10): pose([(-11,b,z,'paillasse','west'),(-12,b,z,'gamelle','west') if z in (3,-8) else (-11,b,z-1,'caisse','west')])
-pose([(-20,b,-8,'legion_arsenal','east'),(-20,b,-9,'legion_arsenal','east'),(-20,b,-10,'coffre','east'),(-15,b,-4,'feu','south'),(-14,b,-4,'tabouret','south'),(-15,b,-3,'tabouret','south'),(-16,b,-4,'tabouret','south'),(-13,b,5,'baril','north')])
-for z in (-14,-16,-18,-20): pose([(-11,b,z,'paillasse','west')]); [s.o(-11,b+j,z-1,'laize','south') for j in (0,1)]
-pose([(-14,b,-23,'rayonnage','south'),(-13,b,-23,'rayonnage','south'),(-14,b+1,-23,'rayonnage','south'),(-15,b,-19,'table','south'),(-16,b,-19,'table','south'),(-15,b+1,-19,'gamelle','south'),(-16,b,-18,'tabouret','south'),(-15,b,-20,'tabouret','south'),(-12,b,-23,'butin','south'),(-17,b,-23,'coffre','south')])
-for x,z,h in ((12,4,3),(13,5,2),(12,5,3),(14,5,2),(12,-3,2),(12,-4,3),(13,-4,1),(18,-9,2),(19,-9,3),(20,-9,3),(20,-10,3),(18,-10,2),(14,-10,1),(15,0,1),(16,0,2),(16,1,1)):
-    for j in range(h): s.o(x,b+j,z,s.R.choice(['caisse','baril','caisse']),s.R.choice(['south','west']))
-pose([(12,b,-9,'coffre','south'),(16,b,-10,'butin','south'),(15,b,5,'butin','north')])
-bobine(s,13,b,-21,2); bobine(s,18,b,-22,3) if 0 else None; bobine(s,13,b,-15,1); pose([(16,b,-22,'legion_soie',None),(17,b,-22,'legion_soie',None),(16,b+1,-22,'legion_soie',None),(16,b,-15,'autel','south',1),(16,b,-19,'caisse','south'),(17,b,-23,'legion_banniere_ysmera','south') if 0 else (18,b,-22,'legion_soie',None),(11,b,-18,'baril','south'),(11,b,-19,'butin','south')])
-plafond(E[2]-1,[(-18,-21),(-15,1),(-15,-7),(-14,-16),(-14,-21),(15,2),(15,-7),(15,-17),(15,-21)])
-# second étage : trophées et invités
-c = E[2]+1
-s.c(-12,c,4,'lunette','west') if 0 else None
-pose([(-12,c,-3,'legion_plaque',None),(-12,c,-6,'legion_plaque',None),(-12,c,0,'legion_plaque',None),(-16,c,-9,'legion_plaque',None),(-19,c,-9,'legion_plaque',None),(-14,c,5,'legion_sentinelle','north')])
-s.p(-12,c+1,-3,'croissant_lanterne'); s.p(-12,c+1,-6,'crescent_crystal'); s.p(-12,c+1,0,'moon_lantern' if 0 else 'selenite_block'); s.p(-16,c+1,-9,'crescent_geode' if 0 else 'behemoth_ore'); s.p(-19,c+1,-9,'jade_lantern' if 0 else 'lunar_silver_block')
-s.c(-20,c,-10,'fardeaux','east'); s.c(-14,c,-5,'voiles','south') if 0 else None; pose([(-20,c,-11,'coffre','east') if 0 else (-18,c,-11,'coffre','south'),(-16,c,-2,'tabouret','south')])
-pose([(-11,c,-14,'paillasse','west'),(-11,c,-16,'rayonnage','west') if 0 else (-11,c,-17,'paillasse','west'),(-12,c,-23,'rayonnage','south'),(-13,c,-23,'rayonnage','south'),(-13,c+1,-23,'rayonnage','south'),(-16,c,-19,'legion_siege','east'),(-14,c,-19,'carte','west',0),(-20,c,-22,'butin','east'),(-20,c,-21,'baril','east'),(-18,c,-23,'legion_sentinelle','south')])
-pose([(15,c,-2,'carte','south',1),(16,c,-2,'carte','south',0),(15,c,-3,'carte','south',0),(16,c,-3,'carte','south',0),(14,c,-2,'tabouret','south'),(17,c,-3,'tabouret','south'),(12,c,-9,'codex','south',1),(12,c,4,'rayonnage','west') if 0 else (13,c,5,'rayonnage','north'),(12,c,5,'rayonnage','north'),(13,c+1,5,'rayonnage','north'),(12,c+1,5,'rayonnage','north'),(20,c,-9,'coffre','west'),(20,c,-10,'baril','west')])
-s.haut2(14,c,5,'legion_longue_vue','north') if 0 else None
-pose([(11,c,-14,'paillasse','east') if 0 else (12,c,-23,'paillasse','south'),(14,c,-23,'paillasse','south'),(16,c,-23,'paillasse','south'),(13,c,-23,'caisse','south'),(15,c,-23,'caisse','south'),(15,c,-18,'feu','south'),(14,c,-18,'tabouret','south'),(15,c,-17,'tabouret','south'),(12,c,-15,'butin','south'),(18,c,-23,'legion_arsenal','south')])
-plafond(E[3]-1,[(17,-1),(-18,6),(12,6),(-15,1),(-15,-7),(-14,-16),(-14,-21),(15,2),(15,-7),(15,-17),(15,-21)])
-# le donjon : salle du puits, conseil de guerre, archives, appartement
+s.boite(29,a,-1,35,a,0,R4); s.boite(30,a+1,0,34,a+6,0,R4); s.boite(31,a+1,-1,33,a+1,-1,'feu_legion',facing='north',lit=True); s.boite(30,a+4,-1,34,a+4,-1,R4+'_dalle',type='top'); s.boite(29,a+1,0,29,a+3,0,R4); s.boite(35,a+1,0,35,a+3,0,R4)
+for x in (30,34): s.p(x,a,-4,'enclume_sanguinite',facing='east',usure=0)
+pose([(37,a,-1,'bassin','north'),(38,a,-1,'bassin','north'),(39,a,0,'legion_arsenal','north'),(40,a,0,'legion_arsenal','north'),(41,a,0,'legion_arsenal','north'),(43,a,-15,'legion_arsenal','west'),(43,a,-16,'legion_arsenal','west'),(43,a,-17,'legion_arsenal','west'),(27,a,-3,'sanguinite_block'),(27,a,-4,'raw_sanguinite_block'),(27,a+1,-3,'raw_sanguinite_block'),(27,a,-5,'raw_sanguinite_block'),(28,a,-3,'raw_sanguinite_block'),(29,a,-21,'coffre','south'),(28,a,-21,'butin'),(27,a,-20,'caisse'),(38,a,-20,'levee','briseur'),(37,a,-10,'tabouret')])
+table(31,-15,35,-14,a,False); pose([(31,a+1,-15,'prisme'),(33,a+1,-14,'prisme'),(35,a+1,-15,'lanterne') if 0 else (35,a+1,-15,'gamelle')])
+pose([(x,a,z,'carte','south',(x+z)%3 == 0) for x in range(33,38) for z in (-36,-35,-34)]+[(35,a,-39,'legion_siege','south'),(33,a,-32,'tabouret'),(35,a,-32,'tabouret'),(37,a,-32,'tabouret'),(28,a,-46,'codex','south'),(30,a,-46,'registre','south'),(32,a+1,-46,'legion_banniere_ysmera'),(35,a+1,-46,'legion_banniere_chef'),(38,a+1,-46,'legion_banniere_korvath'),(43,a,-44,'legion_sentinelle','west'),(43,a,-39,'legion_sentinelle','west'),(27,a,-27,'legion_sentinelle','east'),(41,a,-46,'coffre','south'),(42,a,-46,'butin'),(38,a,-26,'levee','mage')])
+rayons([(27,z) for z in (-37,-38,-39,-40,-41)],a,'east')
+# premier étage : dortoirs à l'ouest ; magasin et réserve de soie à l'est
+for z in (-19,-16,-7,-4,-1): lits([(-27,z)],b,'west')
+for x in (-40,-37,-34,-31): lits([(x,0)],b,'north')
+for x in (-40,-37,-31,-29): lits([(x,-21)],b,'south')
+for z in (-44,-41,-38,-29,-26): lits([(-27,z)],b,'west')
+for x in (-42,-39,-36,-33,-30): lits([(x,-46)],b,'south')
+table(-37,-12,-35,-9,b); table(-36,-38,-34,-34,b)
+pose([(-43,b,z,'legion_arsenal','east') for z in (-15,-16,-17,-39,-40,-41)]+[(-32,b,-8,'feu'),(-31,b,-30,'feu'),(-43,b,-19,'coffre','east'),(-43,b,-43,'coffre','east'),(-32,b,-15,'levee','ligne'),(-31,b,-41,'levee','ligne'),(-38,b,-24,'laize'),(-38,b+1,-24,'laize')])
+pilement([(27,0,3),(28,0,4),(29,0,2),(27,-1,2),(28,-1,1),(27,-5,3),(28,-5,2),(27,-6,1),(33,-1,2),(34,-1,3),(34,0,4),(35,0,3),(36,0,2),(35,-1,1),(43,-16,3),(43,-17,4),(42,-17,2),(43,-18,2),(33,-9,3),(34,-9,2),(33,-10,2),(34,-10,1),(37,-15,2),(38,-15,3),(38,-16,1),(28,-20,2),(27,-19,3),(27,-20,4),(30,-15,1),(30,-14,2)],b)
+pose([(40,b,-1,'coffre','west'),(31,b,-21,'coffre','south'),(39,b,-21,'butin'),(31,b,-4,'butin'),(36,b,-19,'levee','ligne')])
+for x,z,h in ((28,-44,3),(31,-44,4),(34,-44,2),(37,-44,3),(28,-39,1),(28,-28,4)): bobine(s,x,b,z,h)
+for x,z,h in ((41,-45,2),(42,-45,3),(43,-45,3),(43,-44,2),(42,-44,1),(43,-40,2),(43,-39,3),(42,-40,1)): s.boite(x,b,z,x,b+h-1,z,'legion_soie')
+table(33,-37,36,-36,b,False); pose([(34,b+1,-37,'legion_soie'),(36,b+1,-36,'lanterne') if 0 else (36,b+1,-36,'gamelle'),(39,b,-45,'autel','south'),(30,b,-35,'levee','mage'),(28,b,-33,'butin') if 0 else (28,b,-36,'butin'),(38,b,-24,'coffre','south')])
+# second étage : trophées et chambres d'hôte à l'ouest ; cartes et salle d'armes à l'est
+for i,(x,z,n) in enumerate(((-30,-4,'croissant_lanterne'),(-30,-9,'crescent_crystal'),(-30,-14,'selenite_block'),(-36,-4,'behemoth_ore'),(-36,-9,'lunar_silver_block'),(-36,-14,'croissant_lanterne'))): s.boite(x-1,c,z-1,x+1,c,z+1,R4+'_dalle',type='bottom'); s.p(x,c,z,R4); s.p(x,c+1,z,'legion_plaque'); s.p(x,c+2,z,n)
+s.c(-40,c,-20,'fardeaux','south'); s.c(-37,c,-20,'fardeaux','south')
+pose([(-28,c,-21,'coffre','south'),(-43,c,-16,'legion_sentinelle','east'),(-43,c,-19,'legion_sentinelle','east'),(-33,c,0,'legion_sentinelle','north'),(-38,c,0,'legion_sentinelle','north'),(-33,c,-9,'tabouret'),(-33,c,-17,'levee','briseur')])
+for z in (-44,-38,-28): pose([(-27,c,z,'paillasse','west'),(-27,c,z+1,'caisse','west'),(-29,c,z+3,'laize','north'),(-28,c,z+3,'laize','north'),(-27,c,z+3,'laize','north'),(-28,c+1,z+3,'laize','north'),(-27,c+1,z+3,'laize','north')]) if z != -28 else pose([(-27,c,z,'paillasse','west'),(-27,c,z+1,'caisse','west')])
+rayons([(x,-46) for x in range(-40,-33)],c,'south'); table(-36,-35,-35,-29,c)
+pose([(-31,c,-35,'feu'),(-42,c,-46,'coffre','south'),(-43,c,-42,'legion_siege','east'),(-41,c,-42,'carte','west'),(-43,c,-39,'butin'),(-32,c,-40,'levee','mage')])
+pose([(x,c,z,'carte','south',(x*z)%3 == 0) for x in range(31,37) for z in (-9,-8,-7,-6)]+[(x,c,z,'tabouret') for x in (31,33,35) for z in (-11,-4)]+[(29,c,-7,'legion_siege','east'),(28,c,-20,'codex','south'),(30,c,-21,'registre','south'),(39,c,0,'coffre','north'),(38,c,0,'butin'),(38,c,-18,'levee','mage')]); rayons([(x,0) for x in range(28,35)],c,'north')
+for x in (30,34,38): mannequin(x,c,-30,'south')
+for x in (30,34,38): s.p(x,c+1,-46,'legion_cible',facing='south'); s.p(x,c,-46,'legion_plaque')
+pose([(27,c,z,'legion_arsenal','east') for z in (-36,-37,-38,-39)]+[(43,c,z,'legion_arsenal','west') for z in (-24,-25,-43,-44,-45)]+[(43,c,-40,'coffre','west'),(43,c,-39,'butin'),(41,c,-24,'baril'),(42,c,-24,'baril'),(36,c,-36,'levee','ligne'),(31,c,-36,'levee','briseur') if 0 else (31,c,-35,'tabouret')])
+for k in (-1,1):
+    for e in range(3):
+        x0,x1 = R_(k,27,43); appliques(s,x0,-21,x1,0,E[e],5,4,2); appliques(s,x0,-46,x1,-23,E[e],5,4,2)
+        feux(E[e+1]-1,[(k*31,-7),(k*37,-7),(k*31,-15),(k*37,-17),(k*31,-29),(k*37,-29),(k*31,-39),(k*37,-39)],1)
+# le donjon : salle du puits
 d = K[0]+1
-for x,z in ((-6,-41),(6,-41),(-6,-29)): s.boite(x,d,z,x,d+1,z,R4) if 0 else s.boite(x,d,z,x,K[1]-1,z,'legion_pilier',facing='south')
-pose([(-8,d,-43,'legion_arsenal','south'),(-7,d,-43,'legion_arsenal','south'),(4,d,-43,'butin','south'),(5,d,-43,'baril','south'),(-8,d,-36,'legion_sentinelle','east'),(-8,d,-34,'legion_sentinelle','east'),(0,d,-43,'autel','south',1),(2,d,-43,'legion_sentinelle','south'),(-2,d,-43,'legion_sentinelle','south')])
-plafond(K[1]-1,[(6,-38),(-6,-35),(5,-30),(0,-41),(-4,-29)],3)
+pose([(x,d,-95,'legion_arsenal','south') for x in (-14,-13,-12,12,13,14)]+[(k*17,d,z,'legion_sentinelle',D(k)) for k in (-1,1) for z in (-90,-66)]+[(0,d,-94,'autel','south'),(-2,d,-94,'legion_sentinelle'),(2,d,-94,'legion_sentinelle'),(-16,d,-87,'butin'),(-17,d,-86,'baril'),(-17,d,-87,'caisse'),(0,d,-63,'legion_sentinelle','north'),(-3,d,-66,'levee','briseur') if 0 else (-13,d,-78,'levee','briseur'),(9,d,-91,'levee','mage'),(4,d,-66,'levee','ligne')])
+# conseil de guerre
 d = K[1]+1
-for x in range(-3,4):
-    for z in (-36,-35,-34): pose([(x,d,z,'carte','south',(x+z)%5 == 0)])
-for x in (-3,-1,1,3): pose([(x,d,-33,'tabouret','south'),(x,d,-37,'tabouret','south')])
-pose([(5,d,-35,'legion_siege','west') if 0 else (-5,d,-35,'legion_siege','east'),(-3,d,-43,'rayonnage','south'),(-2,d,-43,'rayonnage','south'),(3,d,-43,'rayonnage','south'),(2,d,-43,'rayonnage','south'),(0,d,-43,'codex','south',1),(5,d,-27,'coffre','north'),(4,d,-27,'butin','north'),(-7,d+1,-27,'legion_banniere_korvath','north'),(-5,d+1,-27,'legion_banniere_chef','north'),(-3,d+1,-27,'legion_banniere_ysmera','north'),(0,d,-27,'legion_sentinelle','north'),(6,d,-42,'registre','west',1)])
-for z in range(-41,-27): pose([(0,d,z,'tapis','south')]) if z > -32 or z < -38 else None
-plafond(K[2]-1,[(0,-35),(-4,-30),(4,-40),(-3,-40),(4,-30),(-6,-34)],3)
+for x in range(-5,6):
+    for z in range(-81,-75): s.p(x,d,z,'legion_carte',facing='south',lit=(x+z)%5 == 0)
+for x in (-5,-3,-1,1,3,5): s.o(x,d,-74,'tabouret'); s.o(x,d,-83,'tabouret')
+pose([(-8,d,-79,'legion_siege','east')]+[(0,d,-94,'codex','south'),(-3,d,-94,'registre','south'),(3,d,-94,'registre','south'),(-13,d,-62,'coffre','north'),(-14,d,-62,'butin'),(13,d,-94,'coffre','south'),(12,d,-93,'levee','mage'),(-13,d,-91,'levee','briseur'),(9,d,-65,'levee','ligne')]); rayons([(x,-95) for x in (-12,-11,-10,-9,9,10)],d,'south'); rayons([(x,-61) for x in (-8,-7,-6,6,7,8)],d,'north')
+# archives
 d = K[2]+1
-for x in (-4,-1,2,5):
-    for z in (-38,-37,-33,-32): 
-        for j in (0,1,2): s.o(x,d+j,z,'rayonnage','east' if z%2 else 'west')
-pose([(-8,d,-30,'rayonnage','east'),(-8,d,-31,'rayonnage','east'),(-8,d+1,-31,'rayonnage','east'),(-8,d+1,-30,'rayonnage','east'),(0,d,-41,'registre','south',1),(-3,d,-41,'codex','south',0),(3,d,-41,'codex','south',1),(0,d,-40,'tabouret','north'),(-5,d,-27,'coffre','north'),(-4,d,-27,'butin','north'),(2,d,-28,'carte','south',0),(2,d,-29,'tabouret','south')])
-plafond(K[3]-1,[(0,-35),(-3,-29),(3,-41),(-3,-41),(4,-29),(6,-33)],3)
-d = K[3]+1; s.o(-6,d,-43,'lanterne')
-pose([(0,d,-42,'paillasse','south'),(1,d,-42,'paillasse','south'),(-1,d,-43,'caisse','south'),(2,d,-43,'caisse','south'),(0,d+2,-43,'legion_banniere_chef','south'),(-4,d,-35,'carte','east',1),(-5,d,-35,'legion_siege','east'),(4,d,-43,'legion_arsenal','south'),(5,d,-43,'legion_sentinelle','south'),(5,d,-27,'rayonnage','north'),(4,d,-27,'rayonnage','north'),(4,d+1,-27,'rayonnage','north'),(5,d+1,-27,'rayonnage','north'),(0,d,-27,'coffre','north','chateau_tresor'),(-3,d,-27,'coffre','north','chateau_tresor') if 0 else (-3,d,-27,'butin','north'),(1,d,-35,'feu','south'),(1,d,-33,'tabouret','south'),(-8,d,-29,'legion_sentinelle','east'),(3,d,-38,'codex','west',0)])
-for x in range(-2,3):
-    for z in range(-40,-36): pose([(x,d,z,'tapis','east')])
-plafond(K[4]-1,[(0,-32),(-4,-39),(4,-39),(4,-30),(-4,-30)],3)
+for x in (-12,-4,4,12):
+    for z0,z1 in ((-93,-88),(-68,-63)): [(s.o(x,d+j,z,'rayonnage','east' if x < 0 else 'west'),s.o(x-1 if x < 0 else x+1,d+j,z,'rayonnage','west' if x < 0 else 'east')) for z in range(z0,z1+1) for j in range(5)]
+for z in (-82,-74): [(s.o(x,d+j,z,'rayonnage','south' if z < -78 else 'north'),s.o(x,d+j,z-1 if z < -78 else z+1,'rayonnage','north' if z < -78 else 'south')) for x in range(-3,4) for j in range(4)]
+pose([(0,d,-78,'registre','south'),(-1,d,-76,'codex','north') if 0 else (-3,d,-78,'codex','east'),(3,d,-78,'codex','west'),(0,d,-91,'carte','south'),(0,d,-89,'tabouret'),(0,d,-65,'carte','south'),(0,d,-67,'tabouret'),(-10,d,-95,'coffre','south'),(16,d,-63,'butin'),(13,d,-76,'tabouret'),(-8,d,-91,'levee','mage'),(8,d,-65,'levee','mage')]); rayons([(17,z) for z in (-88,-89,-90,-66,-67)],d,'west')
+# salle d'armes de la garde du Chef
+d = K[3]+1
+for x in (-14,-11,-5,-2,1,4): lits([(x,-95)],d,'south')
+for x in (-13,-10,-4,-1,2,5): lits([(x,-61)],d,'north')
+table(-2,-80,2,-76,d); s.p(-13,d,-71,'legion_mannequin',facing='south') if 0 else None
+for x in (11,14): mannequin(x,d,-92,'west')
+pose([(17,d,z,'legion_arsenal','west') for z in range(-70,-63)]+[(17,d,z,'legion_arsenal','west') for z in (-88,-89,-90)]+[(-17,d,-90,'coffre','east'),(-17,d,-89,'butin'),(12,d,-62,'coffre','north'),(-13,d,-88,'levee','briseur'),(12,d,-86,'levee','ligne'),(-12,d,-66,'levee','ligne')])
+# l'appartement : une paillasse, comme les autres
 d = K[4]+1
-s.haut2(0,d,-37,'legion_longue_vue','north'); pose([(3,d,-32,'baril','west'),(-3,d,-32,'coffre','east'),(-3,d,-37,'carte','south',1),(2,d,-38,'legion_siege','south')]); plafond(K[4]+7,[(0,-35)])
-# ================================================================ tours de la haute cour
-s.g = BAS
-H = {}
-for x in (-1,1):
-    H[x] = tour_ronde(s,x*21,10,4,[(x*17,T,11),(x*25,T,11)],y0=T,sens=(x,-1),tourne=True)          # on traverse la tour pour passer derrière
-    tour_ronde(s,x*TX,TZ0,3,[(x*26,T,TZ0+1)] if 0 else [(x*(TX-1),T,TZ0+4)],y0=T,sens=(-x,-1))
-# ================================================================ la basse cour
-WX, WZ0, WZ1 = 46, -18, 46; s.g = JARDIN
-TOURS = [(-WX+1,WZ1-1),(WX-1,WZ1-1),(-24,WZ1-1),(24,WZ1-1),(-WX+1,WZ0),(WX-1,WZ0)]
-pres = lambda x,z: any(math.hypot(x-a,z-b) <= 4.4 for a,b in TOURS) or abs(x) <= 6 and z >= WZ1-4 or abs(x) <= TX
-for x in range(-WX+3,WX-2):
-    for z in range(WZ0+1,WZ1-2):
-        if abs(x) <= TX+1 and z <= TZ1+1: continue
-        if (x,0,z) not in s.b: s.p(x,0,z,s.R.choices(['scarlet_ash',PV,'scorched_rock'],[7,1,1.2])[0])
-s.g = BAS
-mur(s,-WX,WZ1,WX,WZ1,'south',lambda x,z: any(math.hypot(x-a,z-b) <= 4.4 for a,b in TOURS) or abs(x) <= 6 and z >= WZ1-4)
-for k,f in ((-1,'west'),(1,'east')): mur(s,k*WX,WZ0,k*WX,WZ1-3,f,pres)
-for k in (-1,1): mur(s,min(k*(TX+1),k*WX),WZ0-2,max(k*(TX+1),k*WX),WZ0-2,'north',lambda x,z: any(math.hypot(x-a,z-b) <= 4.4 for a,b in TOURS) or abs(x) <= TX)
-chatelet(s,WZ1-24,'chateau',INVISIBLES); s.g = BAS
+pose([(0,d,-94,'paillasse','south'),(1,d,-94,'caisse'),(-1,d,-94,'baril'),(0,d+2,-95,'legion_banniere_chef'),(-3,d,-94,'legion_sentinelle'),(3,d,-94,'legion_arsenal'),(-13,d,-78,'carte','east'),(-14,d,-78,'legion_siege','east'),(-13,d,-79,'carte','east',0),(13,d,-64,'coffre','north','chateau_tresor'),(14,d,-64,'butin'),(2,d,-78,'feu'),(2,d,-75,'tabouret'),(4,d,-78,'tabouret'),(-17,d,-66,'legion_sentinelle','east'),(17,d,-66,'legion_sentinelle','west'),(5,d,-90,'codex','west'),(-4,d,-62,'lanterne') if 0 else (-4,d,-62,'registre','north'),(12,d,-92,'levee','briseur'),(-12,d,-92,'levee','mage')]); rayons([(x,-61) for x in range(-3,4)],d,'north',4)
+for x in range(-3,4):
+    for z in range(-91,-85): s.o(x,d,z,'tapis','east') if (x,d,z) not in s.b else None
+pose([(-17,d,z,'legion_arsenal','east') for z in (-69,-70,-71,-85,-86,-87)]+[(17,d,z,'legion_arsenal','west') for z in (-73,-74,-75)]+[(k*3,d,z,'legion_sentinelle',D(k)) for k in (-1,1) for z in (-68,)]+[(-10,d,-95,'baril'),(-11,d,-95,'caisse'),(9,d,-95,'butin'),(-14,d,-62,'baril')])
+table(9,-80,11,-75,d); table(-1,-73,1,-70,d,False); s.o(0,d+1,-71,'prisme')
 for k in (-1,1):
-    s.boite(min(7*k,10*k),1,WZ1-3,max(7*k,10*k),3,WZ1-3,S); s.boite(min(7*k,10*k),4,WZ1-3,max(7*k,10*k),4,WZ1-3,PV); s.boite(min(7*k,9*k),1,WZ1-4,max(7*k,9*k),3,WZ1-4,S) if 0 else None
-    s.volee([(k*(15-i),1+i,WZ1-3) for i in range(4)],'east' if k < 0 else 'west'); s.p(k*11,4,WZ1-3,PV); s.boite(k*11,1,WZ1-3,k*11,3,WZ1-3,S)
-    for x in range(7,12): s.o(k*x,5,WZ1-3,'bastingage','north',raccord=0)
-def ouv(a,b):
-    """portes d'une tour sur le chemin de ronde : cases de paroi qui touchent une courtine"""
-    o = []
-    for x,z in ((a-4,b),(a+4,b),(a,b-4),(a,b+4)):
-        X,Z = x+(x > a)-(x < a),z+(z > b)-(z < b)
-        if s.b.get((X,4,Z),('',))[0] == PV and (X,5,Z) not in s.b: o.append((x,4,z))
-    return o
-for a,b in TOURS: tour_ronde(s,a,b,1 if abs(a) == 24 else 2,ouv(a,b),y0=4,sens=(1,1) if abs(a) == 24 else (1 if a > 0 else -1,1 if b > 0 else -1),tourne=abs(a) == 24)
-# bâtiments de la cour : écurie à l'ouest, caserne à l'est
-s.g = ETAGE
-def halle(x0,z0,x1,z1,ouvert):
-    """longue halle de bois ; ouvert : le côté sans mur"""
-    s.fondation(x0,z0,x1,z1,3)
-    for x in range(x0,x1+1,5):
-        for z in (z0,z1): s.log(x,1,z,x,4,z)
-    for z in (z0,z1): s.log(x0,5,z,x1,5,z,'x')
-    for x in (x0,x1): s.boite(x,1,z0,x,5,z1,BO); s.log(x,1,z0,x,4,z0); s.log(x,1,z1,x,4,z1)
-    zc = z0 if ouvert == 'south' else z1
-    s.boite(x0+1,1,zc,x1-1,4,zc,BO)
-    for x in range(x0,x1+1,5): s.log(x,1,zc,x,4,zc); s.log(x,5,z0+1,x,5,z1-1,'z')
-    toits.poser(s,[prisme(x0-1,z0-1,x1+1,z1+1,6,[1,1,1,1,1,1],forme='pignon',axe='x',mat=TU,rive=BO,faite=False)]); toits.pignons(s,{(x,z): BO for x in (x0,x1) for z in range(z0,z1+1)},ETAGE); s.g = JARDIN
-halle(-42,20,-27,28,'south')
-for i,x in enumerate((-37,-32)): s.boite(x,1,21,x,1,25,'charred_fence'); s.boite(x,2,21,x,2,21,'charred_fence'); s.p(x,2,25,'charred_fence')
-for x in (-40,-35,-30): s.o(x,1,21,'bassin'); s.o(x+1,1,21,'baril')
-s.pnj(-39,1,24,'cavalier_de_bronze',0,'Veille'); s.pnj(-34,1,24,'cavalier_de_bronze',0,'Veille',.5); s.pnj(-29,1,24,'tusker',0,'tusker.repos')
-for x in (-37,-32): s.o(x,4,25,'lanterne_haute')
-halle(27,20,42,28,'south')
-for x in (28,30,33,35,38,40): s.o(x,1,21,'paillasse','south')
-s.coffre(41,1,22,'west','chateau'); s.tonneau(41,1,23,'chateau'); s.haut2(41,1,25,'legion_arsenal','west'); s.haut2(41,1,26,'legion_arsenal','west')
-for x in (32,33,34): s.p(x,1,25,BO+'_dalle',type='top'); s.o(x,2,25,'gamelle') if x != 33 else None
-for x in (32,34): s.o(x,1,24,'tabouret'); s.o(x,1,26,'tabouret')
-for x in (32,37): s.o(x,4,25,'lanterne_haute')
-# la place d'armes
+    for j in (3,6): etendard(s,k*10,d+j,-95,'south')
+    for z in (-86,-70): etendard(s,k*17,d+7,z,D(k)) if 0 else None
+for i in range(5): appliques(s,-17,-95,17,-61,K[i],5,4,2)
+for i in range(5):
+    for x in (-5,5):
+        for z in (-70,-86):
+            if all((x,K[i]+j,z) not in s.b for j in (1,2)): s.p(x,K[i]+1,z,'legion_brasero',facing='south',lit=True)
+# la tour haute
+d = Q+1
+s.haut2(0,d,-84,'legion_longue_vue','north'); pose([(5,d,-73,'baril'),(-5,d,-73,'coffre','east','chateau_tresor'),(-4,d,-84,'carte','south'),(3,d,-84,'legion_siege','south'),(0,d,-78,'legion_gong') if 0 else (5,d,-80,'butin'),(-5,d,-79,'levee','vigie')]); appliques(s,-6,-84,6,-72,Q,4,4,2)
+for k in (-1,1): levee(s,k*14,d,-64,'vigie'); levee(s,k*14,d,-92,'vigie')
+# ================================================================ tours de la terrasse
+s.g = BAS
+for k in (-1,1):
+    grosse_tour(s,k*47,23,2,T,portes=[(k*x,T,z) for x in (38,39,40,41) for z in (22,23,24)],k=k,ban='legion_banniere_chef')
+    grosse_tour(s,k*47,-103,2,T,portes=[(k*x,T,z) for x in (38,39,40,41) for z in (-104,-103,-102)],k=k,ban='legion_banniere_chef')
 s.g = JARDIN
-for x,z in ((-10,24),(10,24),(-10,34),(10,34),(-20,20),(20,20),(-22,36),(22,36),(-36,6),(36,6),(-36,-8),(36,-8),(-38,36),(38,36)): s.boite(x,1,z,x,2,z,'charred_fence'); s.o(x,3,z,'lanterne')
+for x,z in ((20,22),(33,22),(48,8),(48,-12),(48,-32),(48,-52),(30,-54),(30,-70),(48,-72),(30,-90),(48,-90),(0,-103),(24,-103)):
+    for k in (-1,1): braise(s,k*x,T+1,z,2)
+for k in (-1,1): levee(s,k*14,T+1,23,'ligne'); levee(s,k*36,T+1,18,'mage'); levee(s,k*48,T+1,-42,'ligne'); levee(s,k*38,T+1,-78,'cavalier'); levee(s,k*12,T+1,-102,'ligne')
+for k in (-1,1):                                                # machines et bois derrière la salle
+    for z in (-62,-84): s.boite(k*36-1,T+1,z-1,k*36+1,T+1,z+1,BO+'_dalle',type='bottom'); 
+    pilement([(k*32,-58,2),(k*33,-58,3),(k*33,-59,1),(k*45,-64,2),(k*46,-64,1),(k*45,-65,3)],T+1); gibet_z = 0
+# ================================================================ la basse cour
+CX, CZ0, CZ1 = 72, -8, 88                                       # la ligne du dehors
+TOURS = [(-CX+2,CZ1-2,-1,0),(CX-2,CZ1-2,1,0),(-49,CZ1-2,1,1),(49,CZ1-2,1,1),(-CX+2,40,-1,0),(CX-2,40,1,0),(-CX+2,CZ0+2,-1,0),(CX-2,CZ0+2,1,0)]
+PORTE = [(-14,CZ1-2),(14,CZ1-2)]; H9 = 9
+pris = lambda x,z: any(math.hypot(x-a,z-b) <= 8.4 for a,b,*_ in TOURS) or any(math.hypot(x-a,z-b) <= 8.4 for a,b in PORTE) or abs(x) <= 7 and z >= CZ1-9 or abs(x) <= TX and z <= TZ1
+for x in range(-CX+5,CX-4):
+    for z in range(CZ0+5,CZ1-4):
+        if abs(x) <= TX+1 and z <= TZ1+1 or (x,0,z) in s.b: continue
+        s.p(x,0,z,PV if abs(x-1.5*math.sin(z*.2)) < 7 and s.R.random() < .92 else s.R.choices(['scarlet_ash',PV,'scorched_rock'],[7,1,1.4])[0])
+def courtine(x0,z0,x1,z1,f):
+    """mur de cinq d'épaisseur et neuf de haut ; x0..z1 : la ligne du dehors"""
+    dx,_,dz_ = DV[OPP[f]]; s.g = BAS
+    for x in range(x0,x1+1):
+        for z in range(z0,z1+1):
+            for e in range(5):
+                X,Z = x+dx*e,z+dz_*e
+                if pris(X,Z): continue
+                s.boite(X,-7,Z,X,-1,Z,'scorched_rock'); s.p(X,0,Z,PV); s.boite(X,1,Z,X,H9-1,Z,S if e in (0,4) else 'scorched_rock')
+                if e == 0:
+                    s.p(X,4,Z,'legion_frise'); s.p(X,H9,Z,'legion_frise'); s.p(X,H9+1,Z,S())
+                    if (x+z)%2 == 0: s.p(X,H9+2,Z,R4); s.o(X,H9+3,Z,'fleche' if (x+z)%4 else 'merlon',f)
+                    else: s.p(X,H9+2,Z,R4+'_dalle',type='bottom') if 0 else None
+                else: s.p(X,H9,Z,PV)
+            if (x+z)%7 == 0:
+                for e,h in ((-1,H9-1),(5,5)):
+                    X,Z = x+dx*e,z+dz_*e
+                    if not pris(X,Z) and not pris(x,z): s.boite(X,-7,Z,X,-1,Z,'scorched_rock'); s.p(X,0,Z,PV); s.contrefort(X,Z,OPP[f] if e < 0 else f,1,h)
+courtine(-CX,CZ1,CX,CZ1,'south')
+for k in (-1,1): courtine(k*CX,CZ0,k*CX,CZ1-5,O(k)); courtine(*(R_(k,TX+1,CX)[0],CZ0),*(R_(k,TX+1,CX)[1],CZ0),'north')
+def portes(a,b,F,cotes):
+    o = []
+    for f in cotes:
+        dx,_,dz_ = DV[f]
+        for e in (7,8,9): o += [(a+dx*e+(i if dz_ else 0),F,b+dz_*e+(i if dx else 0)) for i in (-1,0,1)]
+    return o
+for a_,b_,k,t in TOURS:
+    co = ['east','west'] if t else [c_ for c_ in (['west' if a_ > 0 else 'east'] if abs(b_-40) > 1 else [])+(['north'] if b_ > CZ0+10 else [])+(['south'] if b_ < CZ1-10 else [])]
+    grosse_tour(s,a_,b_,1 if t else 2,H9,portes=portes(a_,b_,H9,co),k=k,tourne=bool(t),toit=not t and abs(b_-40) > 1,ban=None if t else 'legion_banniere_korvath' if a_ > 0 else 'legion_banniere_ysmera')
+# le châtelet : deux grosses tours, un passage voûté de sept de large
+for a_,b_ in PORTE: grosse_tour(s,a_,b_,2,H9,portes=portes(a_,b_,H9,['west' if a_ < 0 else 'east'])+portes(a_,b_,H9+8,['east' if a_ < 0 else 'west']),k=1,tourne=True)
+s.g = BAS; G0,G1 = CZ1-9,CZ1+4
+s.boite(-6,-7,G0,6,-1,G1,'scorched_rock'); s.boite(-6,0,G0,6,0,G1,PV); s.boite(-6,1,G0,6,16,G1,S); s.vide(-3,1,G0,3,9,G1); s.boite(-4,1,G0+2,-4,9,G1-3,R4); s.boite(4,1,G0+2,4,9,G1-3,R4)
+s.boite(-6,H9+8,G0,6,H9+8,G1,PV); s.boite(-6,16,G1,6,16,G1,'legion_frise'); s.boite(-6,17,G1,6,17,G1,'legion_frise')
+s.vide(-7,H9+9,CZ1-6,7,H9+12,CZ1+2) if 0 else None
+for z in (G0,G0+6,G1-1):
+    for k in (-1,1):
+        for j in range(3): s.marche(k*3,7+j,z,R4,O(k),True) if j == 0 else s.p(k*3,7+j,z,R4)
+        s.marche(k*2,8,z,R4,O(k),True); s.p(k*2,9,z,R4)
+for z in (G1-3,G0+3): [s.o(x,y,z,'barreaux','south',raccord=0) for x in range(-3,4) for y in (8,9)]; [s.o(x,7,z,'fleche') for x in range(-3,4)] if 0 else None
+for x in range(-6,7): s.creneau(x,H9+9,G1,'south',x); s.creneau(x,H9+9,G0,'north',x)
+s.boite(-3,10,G1+1,3,10,G1+1,'legion_plaque'); s.o(0,12,G1+1,'tusker'); [etendard(s,x,12,G1+1,'south') for x in (-4,4)]
+for z in (G0+4,G1-4): s.o(-3,5,z,'console','east'); s.o(-3,6,z,'lanterne'); s.o(3,5,z,'console','west'); s.o(3,6,z,'lanterne')
+s.p(0,H9+9,CZ1-2,'legion_gong',facing='south',lit=False); levee(s,0,H9+9,G0+3,'vigie'); s.coffre(-5,H9+9,G0+1,'south','chateau'); s.tonneau(5,H9+9,G0+1,'chateau')
+# montées au chemin de ronde
+s.g = BAS
 for k in (-1,1):
-    for z in (26,32): s.boite(k*7-1,0,z-1,k*7+1,1,z+1,R4); s.boite(k*7,2,z,k*7,5,z,'legion_pilier',facing='south'); s.p(k*7,3,z,R4); s.p(k*7,4,z,R4); s.p(k*7,6,z,'legion_plaque'); s.p(k*7,7,z,'legion_fanal',facing='south',lit=True); s.haut2(k*7,3,z+1,'legion_banniere_chef','south')
-for i,x in enumerate((-18,-16,-14)): s.pnj(x,1,30,'legionnaire_de_ligne',90,'garde',i*.2); s.pnj(x,1,32,'legionnaire_de_ligne',90,'garde',i*.3)
-for i,x in enumerate((14,16,18)): s.pnj(x,1,30,'legionnaire_de_ligne',-90,'garde',i*.2); s.pnj(x,1,32,'legionnaire_de_ligne',-90,'garde',i*.3)
-s.pnj(-11,1,31,'briseur_ecarlate',-90,'garde'); s.o(-40,1,38,'baliste','west') if 0 else None
-s.tente(-37,-2,6,garnie=1); s.tente(32,-2,6,garnie=2); s.g = JARDIN; s.p(-36,1,8,'legion_brasero',facing='south',lit=True); s.p(36,1,9,'legion_brasero',facing='south',lit=True); s.o(-37,1,9,'tabouret'); s.o(37,1,10,'tabouret'); s.tas(39,1,14,1,('raw_sanguinite_block',),2)
-for x,z in ((-39,12),(-38,12),(-39,13)): s.o(x,1,z,'caisse')
-s.pnj(-3,1,WZ1+7,'legionnaire_de_ligne',0,'garde'); s.pnj(3,1,WZ1+7,'legionnaire_de_ligne',0,'garde'); s.pnj(-4,T+1,12,'legionnaire_de_ligne',0,'garde'); s.pnj(4,T+1,12,'legionnaire_de_ligne',0,'garde')
-for x,z in ((-14,11),(14,11),(-25,-6),(25,-6),(-25,-30),(25,-30),(-15,-47),(15,-47),(-25,4),(25,4)): s.boite(x,T+1,z,x,T+2,z,'charred_fence'); s.o(x,T+3,z,'lanterne')
-s.perce |= {q for q in s.b if q[2] == -24 and q[1] > E[3] and s.b[q][1] != TOIT}          # le donjon dépasse, exprès
-s.barils('chateau',24); BAT = s.fini(); PARCELLE = (-WX-2,TZ0-7,WX+2,WZ1+8); DEPART = (0,1,WZ1+7)
+    s.boite(*(R_(k,57,58)[0],1,CZ1-5),*(R_(k,57,58)[1],H9-1,CZ1-5),S) if 0 else None
+    for i in range(H9):
+        x = k*(26+i); s.boite(x,1,CZ1-6,x,i,CZ1-5,S) if i else None; [(s.marche(x,1+i,z,R4,O(k)),s.vide(x,2+i,z,x,14,z)) for z in (CZ1-6,CZ1-5)]; s.p(x,0,CZ1-6,PV); s.p(x,0,CZ1-5,PV)
+    s.boite(*(R_(k,35,35)[0],1,CZ1-6),k*35,H9-1,CZ1-5,S); s.boite(k*35,H9,CZ1-6,k*35,H9,CZ1-5,PV)
+# la douve : magma au fond, pointes sur les bords, deux rampes pour en sortir
+s.g = JARDIN; M0,M1 = CZ1+7,CZ1+17
+for x in range(-CX,CX+1):
+    for z in range(M0,M1+1):
+        if abs(x) <= 4: continue
+        fond = 'scarlet_magma' if M0+1 < z < M1-1 else 'scorched_rock'
+        s.boite(x,-3,z,x,0,z,'air'); s.p(x,-4,z,fond)
+        if fond == 'scorched_rock' and s.R.random() < .5 and abs(x) < CX-7 and z in (M0,M1): pique(s,x,-3,z)
+    for z in (M0-1,M1+1): s.boite(x,-4,z,x,0,z,R4); s.p(x,1,z,R4+'_dalle',type='bottom') if x%2 and abs(x) > 5 and abs(x) < CX-3 else None
+for k in (-1,1):
+    s.boite(k*(CX+1),-4,M0-1,k*(CX+1),0,M1+1,R4)
+    for i in range(4):                                          # rampe vers le dehors
+        for z in (M1-1,M1): s.marche(k*(CX-3+i),-3+i,z,R4,O(k)); s.boite(k*(CX-3+i),-4,z,k*(CX-3+i),-4+i,z,R4)
+    for z in range(M0,M1+1): s.p(k*(CX-4),-4,z,'scorched_rock'); s.p(k*(CX-5),-4,z,'scorched_rock')
+s.boite(-4,-4,M0,4,-1,M1,R4); s.boite(-4,0,M0-1,4,0,M1+1,PV)
+for k in (-1,1):
+    for z in range(M0-1,M1+2): s.creneau(k*4,1,z,O(k),z)
+    braise(s,k*5,1,M1+2,3); 
+# ce qui remplit la cour
+def halle(x0,z0,x1,z1,ouvert,pas=5):
+    s.g = ETAGE; s.fondation(x0,z0,x1,z1,3)
+    for z in (z0,z1): s.log(x0,6,z,x1,6,z,'x')
+    for x in (x0,x1): s.boite(x,1,z0,x,6,z1,BO); s.log(x,1,z0,x,5,z0); s.log(x,1,z1,x,5,z1)
+    zc = z0 if ouvert == 'south' else z1; s.boite(x0+1,1,zc,x1-1,5,zc,BO)
+    for x in range(x0,x1+1,pas): s.log(x,1,z0,x,5,z0); s.log(x,1,z1,x,5,z1); s.log(x,6,z0+1,x,6,z1-1,'z')
+    n = (z1-z0+3)//2; toits.poser(s,[prisme(x0-1,z0-1,x1+1,z1+1,7,[1]*(n+1),forme='pignon',axe='x',mat=TU,rive=BO,faite=False)]); toits.pignons(s,{(x,z): BO for x in (x0,x1) for z in range(z0,z1+1)},ETAGE); s.g = JARDIN
+halle(-64,56,-39,66,'south'); halle(39,56,64,66,'south')
+for x in (-59,-54,-49,-44): s.boite(x,1,57,x,1,62,'charred_fence'); s.boite(x,2,57,x,2,57,'charred_fence'); s.p(x,2,62,'charred_fence')
+for x in (-62,-57,-52,-47,-42): s.o(x,1,57,'bassin'); s.o(x+1,1,57,'baril')
+for i,x in enumerate((-61,-56,-51)): s.pnj(x,1,61,'cavalier_de_bronze',0,'Veille',i*.4)
+s.pnj(-46,1,61,'tusker',0,'tusker.repos')
+for x in (-59,-49,-44,44,49,54,59): s.o(x,5,61,'lanterne_haute')
+lits([(x,57) for x in range(41,62,3)],1,'south'); table(44,62,52,62,1); pose([(63,1,58,'coffre','west'),(63,1,59,'butin'),(63,1,62,'legion_arsenal','west'),(63,1,63,'legion_arsenal','west'),(63,1,64,'legion_arsenal','west'),(58,1,62,'levee','ligne'),(-64+1,1,65,'coffre','east') if 0 else (-40,1,58,'coffre','west')])
+for k in (-1,1):                                                # l'avenue : épées, feux, gibets
+    for z in (46,58,70): braise(s,k*10,1,z,3)
+    epee(s,k*14,1,52,18,'z'); epee(s,k*14,1,64,18,'z')
+    gibet(s,k*20,46,O(k)); gibet(s,k*20,72,O(k)); levee(s,k*18,1,58,'ligne'); levee(s,k*32,1,48,'mage'); levee(s,k*32,1,70,'briseur'); levee(s,k*61,1,18,'ligne'); levee(s,k*58,1,48,'cavalier')
+    for x,z in ((61,4),(61,28),(34,60),(26,40),(54,72),(36,76),(62,48)): s.boite(k*x,1,z,k*x,3,z,'charred_fence'); s.o(k*x,4,z,'lanterne')
+    for z in (32,37): s.haut2(k*54 if 0 else k*30,1,z,'legion_arsenal','north') if z == 32 else None
+for z in (30,20,10): s.tente(-60 if 0 else 57,z-2,6,garnie=1+z//10%2) if z != 10 else s.tente(57,z-4,6,garnie=1)
+for z in (32,22,10): s.tente(-62,z-4,6,garnie=1+z//10%2)
+s.g = JARDIN
+for x in (-28,-25,-22): mannequin(x,1,54,'south')
+for x in (22,25,28): s.p(x,1,53,'legion_cible',facing='south')
+for i in range(4):
+    for j in range(3): s.pnj(-30+i*3,1,63+j*3,'legionnaire_de_ligne',90,'garde',(i+j)*.2); s.pnj(21+i*3,1,63+j*3,'legionnaire_de_ligne',-90,'garde',(i*j)*.2)
+s.pnj(-16,1,66,'briseur_ecarlate',-90,'garde'); s.pnj(17,1,68,'briseur_ecarlate',90,'garde',.5)
+for x,z in ((-34,40),(-33,40),(-34,41),(35,41),(36,41),(36,42)): s.o(x,1,z,'caisse')
+s.pnj(-3,1,M1+5,'legionnaire_de_ligne',0,'garde'); s.pnj(3,1,M1+5,'legionnaire_de_ligne',0,'garde',.3); s.pnj(-7,T+1,22,'briseur_ecarlate',0,'garde'); s.pnj(7,T+1,22,'briseur_ecarlate',0,'garde',.4)
+levee(s,-9,1,M1+6,'ligne'); levee(s,9,1,M1+6,'ligne')
+s.perce |= {q for q,v in s.b.items() if v[1] != TOIT and q[1] > HE and (q[2] <= HZ0+1 or abs(q[0]) >= 22 and q[2] >= 9)}          # donjon et tourelles dépassent, exprès
+for k in (-1,1): s.BAIES += [(k*x,y,z) for x in (42,43) for y in range(E[3]-4,E[3]+2) for z in range(-13,-3)]
+s.o(0,T+12,HZ1+1,'lanterne_haute') if 0 else None
+for k in (-1,1): s.o(k*4,T+4,HZ1-1,'console',D(k)) if 0 else None
+s.BAIES += [(x,y,z) for x in (15,16) for y in range(K[5]-5,K[5]+2) for z in range(-86,-73)]
+for x in (-12,-5,5,12): s.o(x,E[1]-1,10,'lanterne_haute')
+for x in (-10,10): s.o(x,E[1]+4,12,'console','north'); s.o(x,E[1]+5,12,'lanterne')
+for k in (-1,1):
+    s.o(k*4,T+4,HZ1+1,'lanterne') if 0 else None
+    for z in (-1,-11,-21,-31,-41): s.o(k*17,T+1,z,'socle') if 0 else None
+    for z in PZ: s.p(k*15,T+3,z-2,'air') if 0 else [(s.o(k*15,T+4,z+e,'console','north' if e < 0 else 'south'),s.o(k*15,T+5,z+e,'lanterne')) for e in (-2,2)]
+for z in range(HZ0+2,HZ1+1,2): q = next(y for y in range(HE+34,HE,-1) if (0,y-1,z) in s.b); s.o(0,q,z,'fleche'); s.perce.add((0,q,z))
+for k in (-1,1):                                                # sur les ailes : feux et vigies
+    for z in (-3,-15,-30,-43): braise(s,k*36,E[3]+1,z,2)
+    levee(s,k*39,E[3]+1,-22,'vigie'); s.haut2(k*31,E[3]+1,-36,'legion_longue_vue','south') if 0 else None
+    for z in (-9,-18,-32,-44): etendard(s,k*(WX1+1),E[1]+5,z,O(k)); etendard(s,k*(WX1+1),E[1]+8,z,O(k))
+for x,z in ((0,-9),(0,-38),(0,8)): lustre(s,x,HE+20,z,36,2) if (x,HE+21,z) in s.b else None
+for k in (-1,1):                                                # la salle : feux hauts entre les piles, abris pour le combat
+    for z in (-1,-11,-31,-40): braise(s,k*12,T+1,z,2)
+    for z in (6,-21): s.p(k*10,T+1,z,'legion_plaque') if 0 else None
+for k in (-1,1):
+    for x in (23,24,25,26):
+        for z in range(6,13): [s.p(k*x,y,z,S()) for y in range(HE+1,HE+6) if (k*x,y,z) not in s.b and any((k*x,q,z) in s.b for q in range(y+1,y+5))]
+    s.o(k*41,5,65,'lanterne_haute') if (k*41,6,65) in s.b else s.o(k*40,4,65,'lanterne') if 0 else None
+    s.boite(k*66,1,67,k*66,2,67,'charred_fence') if 0 else None; s.o(k*62,5,61,'lanterne_haute') if (k*62,6,61) in s.b and (k*62,5,61) not in s.b else None; s.o(k*63,1,65,'lanterne') if (k*63,1,65) not in s.b else None
+    s.boite(k*37,1,67,k*37,3,67,'charred_fence'); s.o(k*37,4,67,'lanterne')
+for k in (-1,1): s.boite(k*26,47,9,k*26,47,10,TU); s.perce |= {(k*26,47,9),(k*26,47,10)}
+s.barils('chateau',44); BAT = s.fini(); PARCELLE = (-CX-8,TZ0-13,CX+8,M1+12); DEPART = (0,1,M1+9)
 def rue(sol):
     r = random.Random(4); o = {}
-    for z in range(20,WZ1+26):
-        for x in range(-6,7):
-            q = abs(x-1.4*math.sin((z-WZ1-8)*.2)*(z > WZ1+8))
-            if q < 2.6 or q < 4 and r.random() < .5: o[x,z] = r.choices([PV,'scorched_rock'],[4,1])[0]
+    for z in range(M1+1,M1+30):
+        for x in range(-8,9):
+            q = abs(x-1.4*math.sin((z-M1-8)*.2)*(z > M1+8))
+            if q < 4 or q < 5.5 and r.random() < .5: o[x,z] = r.choices([PV,'scorched_rock'],[4,1])[0]
     return o
-DEDANS = [(-PX,T,PZ0,PX,E[3]-1,PZ1),(-NX,T,PZ0,NX,E[3]+3,PZ1),(-KX,T,KZ0,KX,K[4]-1,KZ1),(ax-4,K[4],az-4,ax+4,K[4]+8,az+4),(-19,0,-11,19,5,5)]
-OUVERT = getattr(s,'VENT',[])+[(-8,F0,-43,19,T-1,-27)]+[(-42,0,20,-27,5,28),(27,0,20,42,5,28)]
-TERRASSES = [(-TX,T,TZ0,TX,T+4,TZ1),(-PX,E[3],PZ0,PX,E[3]+4,PZ1),(-KX-1,K[4],KZ0-1,KX+1,K[4]+5,KZ1+1),(-WX,4,WZ0-3,WX,9,WZ1+4)]+s.VOL
-BAIES = s.BAIES+[(x,y,z) for x in (-8,-7) for y in range(K[4]-2,K[4]+3) for z in range(-41,-30)]+[(k*x,y,z) for k in (-1,1) for x in (19,20) for y in range(E[3]-2,E[3]+3) for z in range(-2,6)]
-PIECES = {'salle du trône': (0,T+1,3), 'gardes': (-13,T+1,1), 'cuisine': (-15,T+1,-17), 'forge': (16,T+1,0), 'ordres': (18,T+1,-18), 'dortoir': (-14,E[1]+1,2), 'chambrée': (-17,E[1]+1,-14) if 0 else (-13,E[1]+1,-18), 'magasin': (14,E[1]+1,-7), 'soie': (16,E[1]+1,-17), 'trophées': (-14,E[2]+1,-8), 'hôte': (-14,E[2]+1,-16), 'cartes': (14,E[2]+1,0), 'invités': (13,E[2]+1,-19), 'prison': (0,1,-3), 'puits (bord)': (-2,T+1,-30), 'fond du puits': (0,F0,-31), 'conseil': (5,K[1]+1,-32) if 0 else (4,K[1]+1,-39), 'archives': (0,K[2]+1,-30), 'appartement': (0,K[3]+1,-30), 'haut du donjon': (0,K[4]+1,-29), 'vigie': (0,K[4]+1,-34)}
-BUTS = {'trône': (1,T+4,-21), 'place d’armes': (0,1,30), 'écurie': (-35,1,26), 'caserne': (36,1,24), 'chemin de ronde': (-20,5,WZ1-1), 'chemin de ronde est': (WX-1,5,20), 'chemin de ronde ouest': (-WX+1,5,20), 'porte': (0,6,WZ1), 'toit de l’aile ouest': (-15,E[3]+1,-5), 'toit de l’aile est': (15,E[3]+1,-5), 'arrière': (0,T+1,-48)}
-SITES = [dict(nom='Plateau', naturel=lambda p: lambda x,z: 1.4*math.sin(x*.09+1)*math.cos(z*.08)+2.5*lisse((-z-50)/14))]
-VUES = [('Entrée',.4,.4,1.25),('Façade',0,.2,1.15),('Est',1.4,.35,1.2),('Arrière',2.8,.4,1.25),('Ouest',-1.2,.35,1.2),('Dessus',0,1.45,1.35)]
+DEDANS = [(-WX1,T,WZ0,WX1,E[3]-1,WZ1),(-HX,T,HZ0,HX,HE+3,HZ1),(-KX,T,KZ0,KX,K[5]-1,KZ1),(ax-8,Q,az-8,ax+8,Q+19,az+8),(-38,0,-17,29,6,5),(-38,0,-17,-28,T,3)]
+OUVERT = getattr(s,'VENT',[])+[(-8,F0,-43+dz,19,T-1,-27+dz)]+[(-64,0,56,-39,6,66),(39,0,56,64,6,66),(-6,0,G0,6,9,G1)]
+TERRASSES = [(-TX-6,T,TZ0-6,TX+6,T+4,TZ1),(-WX1,E[3],WZ0,WX1,E[3]+4,WZ1),(-KX-1,K[5],KZ0-1,KX+1,K[5]+5,KZ1+1),(-CX,H9,CZ0,CX,H9+5,CZ1),(-7,H9+8,G0,7,H9+13,G1)]+s.VOL
+BAIES = s.BAIES
+PIECES = {'salle du trône': (0,T+1,3), 'tribune ouest': (-18,E[1]+1,-2), 'tribune est': (18,E[1]+1,-2), 'gardes': (-35,a,-19), 'réfectoire': (-33,a,-34), 'forge': (35,a,-18), 'ordres': (34,a,-28), 'dortoir': (-33,b,-18), 'chambrée': (-32,b,-33), 'magasin': (32,b,-18), 'soie': (33,b,-32), 'trophées': (-33,c,-11), 'hôtes': (-32,c,-30), 'cartes': (34,c,-15), 'salle d’armes': (34,c,-33), 'prison': (0,1,-3), 'puits (bord)': (-2,T+1,-71), 'fond du puits': (0,F0,-31+dz), 'conseil': (0,K[1]+1,-70), 'archives': (0,K[2]+1,-71), 'garde du Chef': (0,K[3]+1,-70), 'appartement': (0,K[4]+1,-66), 'haut du donjon': (0,Q+1,-65), 'vigie': (0,Q+1,-76)}
+BUTS = {'trône': (0,T+7,-51), 'cour': (0,1,60), 'écurie': (-51,1,64), 'caserne': (50,1,64), 'ronde sud': (28,H9+1,CZ1-2), 'ronde est': (CX-2,H9+1,60), 'ronde ouest': (-CX+2,H9+1,60), 'ronde nord-est': (CX-2,H9+1,15), 'porte': (0,H9+9,CZ1-4), 'toit de l’aile ouest': (-35,E[3]+1,-25), 'toit de l’aile est': (35,E[3]+1,-25), 'arrière': (0,T+1,-102), 'cour ouest': (-58,1,0), 'cour est': (54,1,0)}
+SITES = [dict(nom='Plateau', naturel=lambda p: lambda x,z: 1.4*math.sin(x*.09+1)*math.cos(z*.08)+2.5*lisse((-z-120)/14))]
+VUES = [('Entrée',.4,.35,1.1),('Façade',0,.2,1.),('Est',1.4,.35,1.1),('Arrière',2.8,.4,1.1),('Ouest',-1.2,.35,1.1),('Dessus',0,1.45,1.2)]

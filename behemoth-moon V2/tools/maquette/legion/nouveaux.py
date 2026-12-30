@@ -4,7 +4,33 @@ Longue-vue : clic droit = regarder dedans (zoom de la longue-vue du jeu) ; une V
 import json, os
 ICI = os.path.dirname(os.path.realpath(__file__)); N = ICI+'/nouveaux'; O = N+'/assets/behemothmoon'
 for d in (O+'/blockstates', O+'/models/block/legion_neuf', N+'/data/behemothmoon/recipes/legion'): os.makedirs(d, exist_ok=True)
-def ecrit(f, o): json.dump(o, open(f, 'w'), ensure_ascii=False, indent=1)
+UV = lambda e: {d:[0,0,min(16,round(u,2)),min(16,round(v,2))] for d,(u,v) in (lambda w,h,l: dict(down=(w,l),up=(w,l),north=(w,h),south=(w,h),west=(l,h),east=(l,h)))(*[e['to'][i]-e['from'][i] for i in range(3)]).items()}
+AXES = dict(up=(1,1),down=(1,0),south=(2,1),north=(2,0),east=(0,1),west=(0,0))
+def detache(E, pas=.34):
+    """deux faces du même côté et presque au même plan se disputent l'affichage : la seconde avance d'un tiers de pixel (ou recule, si elle touche le sol)"""
+    for tour in range(80):
+        bouge = False
+        for i,a in enumerate(E):
+            for c in E[:i]:
+                if a.get('rotation') != c.get('rotation'): continue
+                for d,(ax,s) in AXES.items():
+                    k = 'to' if s else 'from'; e = a[k][ax]-c[k][ax]
+                    if abs(e) >= .3 or d not in a['faces'] or d not in c['faces']: continue
+                    r = [min(a['to'][j],c['to'][j])-max(a['from'][j],c['from'][j]) for j in range(3) if j != ax]
+                    if min(r) <= .05 or r[0]*r[1] <= .3: continue
+                    sol = d == 'down' and c[k][ax] <= 0 and not a.get('rotation'); sens = (1 if s else -1)*(-1 if sol else 1)
+                    v = round(c[k][ax]+sens*pas,3)
+                    if a['to'][ax] <= v if not s else a['from'][ax] >= v: continue
+                    a[k][ax] = v; bouge = True
+        if not bouge: break
+    for e in E:
+        if any(f['uv'] != [0,0,16,1] for f in e['faces'].values()):
+            for d,q in UV(e).items():
+                if d in e['faces']: e['faces'][d]['uv'] = q
+    return E
+def ecrit(f, o):
+    if '/legion_neuf/' in f and 'elements' in o: o['elements'] = detache(json.loads(json.dumps(o['elements'])))
+    json.dump(o, open(f, 'w'), ensure_ascii=False, indent=1)
 def b(x,y,z,X,Y,Z,t,rot=None):
     e = {'from':[x,y,z],'to':[X,Y,Z],'faces':{}}
     for f,(u,v) in dict(down=(X-x,Z-z),up=(X-x,Z-z),north=(X-x,Y-y),south=(X-x,Y-y),west=(Z-z,Y-y),east=(Z-z,Y-y)).items(): e['faces'][f] = {'texture':'#'+t,'uv':[0,0,min(16,round(u,2)),min(16,round(v,2))]}
@@ -20,7 +46,7 @@ P = [8,20,8]; pied = []
 for ax, s in (('x',22.5),('x',-22.5),('z',22.5),('z',-22.5)):
     pied += [b(7,0,7,9,20,9,'bois',(P,ax,s)), b(6.6,-1.4,6.6,9.4,1.6,9.4,'fer',(P,ax,s)), b(6.7,9,6.7,9.3,10.4,9.3,'bronze',(P,ax,s))]
 modele('longue_vue', pied+[b(7,7,7,9,16,9,'fer'), b(6.4,5,6.4,9.6,7.4,9.6,'or'), b(7.2,3.6,7.2,8.8,5,8.8,'sang'), b(5.6,13,5.6,10.4,14.6,10.4,'bronze')])
-def tube(r, z, Z, t, cy=14.5): k = r*.68; return [b(8-r,cy-k,z,8+r,cy+k,Z,t), b(8-k,cy-r,z,8+k,cy+r,Z,t)]
+def tube(r, z, Z, t, cy=14.5): k = round(r*.6,2); return [b(8-r,cy-k,z,8+r,cy+k,Z,t), b(8-k,cy+k,z,8+k,cy+r,Z,t), b(8-k,cy-r,z,8+k,cy-k,Z,t)]       # trois morceaux qui ne se recouvrent pas
 modele('longue_vue_1', [b(5,2,5,11,4.4,11,'fer'), b(5.6,4.4,5.6,10.4,6,10.4,'bronze'), b(2.2,6,6.2,13.8,8,9.8,'bronze'), b(2.2,8,6.6,3.8,17,9.4,'bronze'), b(12.2,8,6.6,13.8,17,9.4,'bronze'), b(1.5,13.4,7,2.2,15.6,9,'or'), b(13.8,13.4,7,14.5,15.6,9,'or'), b(7,0,7,9,2,9,'fer')]
   + tube(2.5,-5,-4,'or') + tube(1.8,-4,-1,'noir') + tube(2.6,-1,8,'cuir') + tube(3.2,1,2,'or') + tube(3.3,7,8.4,'or') + tube(3.1,8.4,17.4,'cuir') + tube(4,16.6,18,'or') + tube(3.8,18,26.4,'fer') + tube(4.2,21,22,'bronze') + tube(5,26.4,29.6,'bronze') + tube(3.9,29.4,29.9,'rubis') + tube(5.3,29,30,'or')[:0]
   + [b(7.3,18,19,8.7,19.8,25,'sang'), b(7.3,19.8,23.4,8.7,21,25,'or')])
@@ -34,9 +60,9 @@ modele('pente', el)
 modele('pente_pignon', el+[b(7,0,2*i,9,max(0,10.8-2*i),2*i+2,'rouge') for i in range(6) if 10.8-2*i > 0])
 ecrit(O+'/blockstates/legion_pente.json', {'variants':{f'facing={f},pignon={g}':ref('pente'+('_pignon' if g == 'true' else ''),r) for f,r in R.items() for g in ('false','true')}})
 # ---------------------------------------------------------------- cible d'entraînement : bottes de paille cerclées, sur pieds
-def disque(r, z, Z, tt, cx=8, cy=9): k = r*.7; q = r*.4; return [b(cx-r,cy-q,z,cx+r,cy+q,Z,tt), b(cx-k,cy-k,z,cx+k,cy+k,Z,tt), b(cx-q,cy-r,z,cx+q,cy+r,Z,tt)]
+def disque(r, z, Z, tt, cx=8, cy=9): k = r*.72; q = r*.38; return [b(cx-r,cy-q,z,cx+r,cy+q,Z,tt)]+[b(cx-w,y,z,cx+w,Y,Z,tt) for w,y,Y in ((k,cy+q,cy+k),(k,cy-k,cy-q),(q,cy+k,cy+r),(q,cy-r,cy-k))]
 modele('cible', [b(1.5,0,3,3.5,9,5,'bois'), b(12.5,0,3,14.5,9,5,'bois'), b(1.5,0,3,3.5,1.6,12,'bois'), b(12.5,0,3,14.5,1.6,12,'bois'), b(1,8,3.2,15,10,4.8,'bois')]
-  + disque(7,5,8.6,'lin') + disque(7,6.4,7.2,'bronze') + disque(5.6,8.6,9,'rouge') + disque(4,9,9.3,'blanc') + disque(2.4,9.3,9.6,'rouge') + disque(1,9.6,9.9,'or')
+  + disque(7,5,6.2,'lin') + disque(7.4,6.2,7.2,'bronze') + disque(7,7.2,8.6,'lin') + disque(5.6,8.6,9,'rouge') + disque(4,9,9.4,'blanc') + disque(2.4,9.4,9.8,'rouge') + disque(1.1,9.8,10.2,'or')
   + [b(10.6,11,9,11,11.4,15,'bois'), b(10.3,10.7,14,11.3,11.7,15.6,'os'), b(5.4,7,9,5.8,7.4,14,'bois'), b(5.1,6.7,13,6.1,7.7,14.6,'os')])
 ecrit(O+'/blockstates/legion_cible.json', {'variants':{f'facing={f}':ref('cible',r) for f,r in R.items()}})
 # ---------------------------------------------------------------- mannequin d'entraînement, deux blocs : nu, ou habillé en soldat du Val
@@ -58,7 +84,16 @@ def voie(y0=0): return [b(1,y0,z,15,y0+1.2,z+2.6,'bois') for z in (.7,4.7,8.7,12
 modele('rail', voie())
 # en pente : monte vers le nord, une marche de 4 pixels par traverse, rails en biais
 modele('rail_pente', [e for i in range(4) for e in [b(1,12-4*i,1+4*i-1,15,13.2-4*i+2,3.4+4*i-1,'bois')]]+[b(3,7.4,-3.3,4.4,8.8,19.3,'fer',([8,8,8],'x',45)), b(11.6,7.4,-3.3,13,8.8,19.3,'fer',([8,8,8],'x',45))])
-modele('rail_courbe', [b(1,0,9.4,6,1.2,12,'bois'), b(9.4,0,1,12,1.2,6,'bois'), b(4,0,4,12,1.1,12,'bois')]+[b(x,1.2,z,X,2.4,Z,'fer') for x,z,X,Z in ((0,11.6,3,13),(3,11,6,12.4),(6,10,8.4,11.4),(8.4,8.4,10,10.4),(10,6,11.4,8.6),(11,3,12.4,6),(11.6,0,13,3),(0,3,2,4.4),(2,2,3.4,4),(3,0,4.4,2.4))])
+def courbe():
+    """un quart de tour, de l'ouest vers le nord, centré sur le coin nord-ouest : cinq morceaux droits par rail, deux traverses rayonnantes"""
+    import math
+    E = [b(6.7,0,4.2,9.3,1.2,13.6,'bois',([0,0,0],'y',22.5)), b(4.2,0,6.7,13.6,1.2,9.3,'bois',([0,0,0],'y',-22.5))]
+    E[0]['from'][0],E[0]['to'][0] = -1.3,1.3; E[1]['from'][2],E[1]['to'][2] = -1.3,1.3; E[0]['from'][2],E[0]['to'][2] = 4.2,13.6; E[1]['from'][0],E[1]['to'][0] = 4.2,13.6
+    for r in (3.7,12.3):
+        l = r*math.tan(math.radians(11.25)); a,c = r-.7,r+.7; o = [0,0,0]
+        E += [b(0,1.2,a,l,2.4,c,'fer'), b(a,1.2,0,c,2.4,l,'fer'), b(-l,1.2,a,l,2.4,c,'fer',(o,'y',22.5)), b(-l,1.2,a,l,2.4,c,'fer',(o,'y',45)), b(a,1.2,-l,c,2.4,l,'fer',(o,'y',-22.5))]
+    return E
+modele('rail_courbe', courbe())
 F = lambda m, y: ref(m, y)
 ecrit(O+'/blockstates/legion_rail.json', {'variants':{'shape=north_south':F('rail',0),'shape=east_west':F('rail',90),'shape=ascending_north':F('rail_pente',0),'shape=ascending_east':F('rail_pente',90),'shape=ascending_south':F('rail_pente',180),'shape=ascending_west':F('rail_pente',270),
   'shape=north_west':F('rail_courbe',0),'shape=north_east':F('rail_courbe',90),'shape=south_east':F('rail_courbe',180),'shape=south_west':F('rail_courbe',270)}})
@@ -77,7 +112,9 @@ def coucher(els):                                                # renversé sur
     return r
 modele('wagonnet_couche', coucher(roues+caisson))
 ecrit(O+'/blockstates/legion_wagonnet.json', {'variants':{f'charge={c},facing={f}':ref('wagonnet'+('' if c == 'vide' else '_'+c),r) for f,r in R.items() for c in ('vide','sanguinite','roche','couche')}})
-modele('poudre', [b(2,0,3.4,14,14,12.6,'brai'), b(3.4,0,2,12.6,14,14,'brai')]+[b(1.6,y,3,14.4,y+1.4,13,'fer') for y in (1.4,11)]+[b(3,y,1.6,13,y+1.4,14.4,'fer') for y in (1.4,11)]+[b(5,4.4,1.5,11,9.6,14.5,'rouge'), b(7.2,5.2,1.3,8.8,8.8,14.7,'blanc'), b(1.5,4.4,5,14.5,9.6,11,'rouge'), b(1.3,5.2,7.2,14.7,8.8,8.8,'blanc'), b(4,14,4,12,14.6,12,'bois'), b(7.4,14.6,7.4,8.6,17.6,8.6,'lin'), b(7.2,17.6,7.2,8.8,18.6,8.8,'rouge')])
+def rond(r, k, y, Y, t): return [b(8-r,y,8-k,8+r,Y,8+k,t), b(8-k,y,8+k,8+k,Y,8+r,t), b(8-k,y,8-r,8+k,Y,8-k,t)]
+modele('poudre', rond(6,4,0,1.4,'brai')+rond(6.4,4.3,1.4,2.8,'fer')+rond(6,4,2.8,4.6,'brai')+rond(6.35,4,4.6,9.4,'rouge')+rond(6,4,9.4,11,'brai')+rond(6.4,4.3,11,12.4,'fer')+rond(6,4,12.4,14,'brai')+rond(4.4,3,14,14.6,'bois')
+  + [b(7.3,5.4,1.2,8.7,8.6,14.8,'blanc'), b(1.2,5.4,7.3,14.8,8.6,8.7,'blanc'), b(7.4,14.6,7.4,8.6,17.6,8.6,'lin'), b(7.2,17.6,7.2,8.8,18.6,8.8,'rouge')])
 ecrit(O+'/blockstates/legion_poudre.json', {'variants':{'':ref('poudre')}})
 # ---------------------------------------------------------------- la paroi que rien n'entame : lisse, sombre, des veines qui battent
 from PIL import Image
@@ -131,6 +168,14 @@ FIL = {'x':[brin(0,q,q,16,Q,Q)], 'z':[brin(q,q,0,Q,Q,16)], 'y':[brin(q,0,q,Q,16,
 for n,e in FIL.items(): ecrit(f'{O}/models/block/legion_neuf/fil_{n}.json', {'parent':'minecraft:block/block','ambientocclusion':False,'render_type':'minecraft:solid','textures':{'particle':FL,'f':FL},'elements':e})
 ecrit(O+'/blockstates/legion_fil.json', {'variants':{f'forme={n}':ref('fil_'+n) for n in FIL}})
 ecrit(O+'/models/block/legion_neuf/soie.json', {'parent':'minecraft:block/cube_all','textures':{'all':'behemothmoon:block/legion_neuf/soie'}}); ecrit(O+'/blockstates/legion_soie.json', {'variants':{'':ref('soie')}})
+# ---------------------------------------------------------------- le brasier de levée : le générateur de soldats de la Légion
+cage = [b(0,0,0,16,2,16,'basalte'), b(1,2,1,15,3.4,15,'fer')]+[b(x,3.4,z,x+2.2,13.4,z+2.2,'fer') for x in (.6,13.2) for z in (.6,13.2)]+[b(0,13.4,0,16,15,3,'noir'), b(0,13.4,13,16,15,16,'noir'), b(0,13.4,3,3,15,13,'noir'), b(13,13.4,3,16,15,13,'noir')]
+cage += [b(x,3.4,1.2,x+.9,13.4,2.1,'acier') for x in (4.4,7.55,10.7)]+[b(x,3.4,13.9,x+.9,13.4,14.8,'acier') for x in (4.4,7.55,10.7)]+[b(1.2,3.4,z,2.1,13.4,z+.9,'acier') for z in (4.4,7.55,10.7)]+[b(13.9,3.4,z,14.8,13.4,z+.9,'acier') for z in (4.4,7.55,10.7)]
+cage += [b(x,15,z,x+2.4,17.4,z+2.4,'bronze') for x in (.4,13.2) for z in (.4,13.2)]
+vasque = lambda feu: [b(4,3.4,4,12,5,12,'bronze'), b(4.8,5,4.8,11.2,6,11.2,'lave' if feu else 'cendre')]
+coeur = [b(6,7,6,10,12.4,10,'rubis',([8,9.7,8],'y',45)), b(7,5.9,7,9,14,9,'rubis',([8,9.7,8],'y',22.5)), b(5.2,8.6,5.2,10.8,10.6,10.8,'or',([8,9.7,8],'y',-22.5))]
+modele('levee', cage+vasque(True)+coeur); modele('levee_eteinte', cage+vasque(False)+[b(6.4,6,6.4,9.6,8.6,9.6,'noir',([8,7,8],'y',22.5)), b(5,6,8,6.2,7.2,10,'noir')])
+ecrit(O+'/blockstates/legion_levee.json', {'variants':{'lit=true':ref('levee'),'lit=false':ref('levee_eteinte')}})
 # ---------------------------------------------------------------- recettes
 def recette(n, motif, cle, nb=1): ecrit(f'{N}/data/behemothmoon/recipes/legion/{n}.json', {'type':'minecraft:crafting_shaped','category':'building','pattern':motif,'key':{k:{'item':v} for k,v in cle.items()},'result':{'item':'behemothmoon:legion_'+n,'count':nb}})
 # lentille en cristal écarlate dans une longue-vue, tube de fer, pieds en bois calciné
@@ -148,16 +193,20 @@ recette('wagonnet', ['P P','PIP','N N'], dict(P='behemothmoon:charred_planks', I
 # un baril de cohorte rempli de poudre, une ficelle pour la mèche
 recette('poudre', [' F ','GBG','GGG'], dict(F='minecraft:string', G='minecraft:gunpowder', B='behemothmoon:legion_baril'))
 recette('fil', ['FFF','FCF','FFF'], dict(F='minecraft:string', C='behemothmoon:scarlet_crystal'), 16)
+# un brasero de la Légion enfermé dans une cage, quatre cristaux écarlates pour le cœur
+recette('levee', ['CIC','IBI','CIC'], dict(C='behemothmoon:scarlet_crystal', I='minecraft:iron_bars', B='behemothmoon:legion_brasero'))
 recette('soie', ['FF','FF'], dict(F='behemothmoon:legion_fil'))
-NOMS = dict(legion_fil=('Fil d’Ysmera','Ysmera’s Thread'), legion_soie=('Soie écarlate','Scarlet Silk'), legion_paroi=('???','???'), legion_rail=('Voie de mine','Mine Track'), legion_wagonnet=('Wagonnet de la Légion','Legion Mine Cart'), legion_poudre=('Baril de poudre','Powder Keg'), legion_cible=('Cible d’entraînement','Training Target'), legion_mannequin=('Mannequin d’entraînement','Training Dummy'), legion_longue_vue=('Longue-vue de guet','Watch Spyglass'), legion_pente=('Pan de tente de campagne','Campaign Tent Canvas'))
-TEXTES = dict(legion_fil=(['Le fil rouge d’Ysmera. Il se tend dans le sens où on le pose, droit, en travers ou en pente ; clic droit : changer de sens.','On passe au travers. Il se reprend à la main.'],["Ysmera's red thread. It stretches the way you place it: straight, diagonal or sloping; right-click to turn it.",'You can walk through it. It comes back by hand.']),
-  legion_soie=(['La soie que tissent les mages d’Ysmera. Quatre fils font un bloc.'],["The silk Ysmera's mages weave. Four threads make one block."]),
-  legion_rail=(['Les rails de la Légion. Les wagonnets du jeu roulent dessus.'],["The Legion's rails. The game's minecarts run on them."]),
-  legion_wagonnet=(['Un wagonnet à l’arrêt. Il se remplit comme un coffre ; clic droit accroupi : vide, chargé de sanguinite, chargé de roche ou renversé.'],['A parked cart. It holds items like a chest; sneak and right-click: empty, full of sanguinite, full of rock or overturned.']),
-  legion_poudre=(['Un baril plein de poudre. Le feu ou un signal de redstone le fait exploser, comme la TNT du jeu.'],["A keg full of powder. Fire or a redstone signal sets it off, like the game's TNT."]),
-  legion_cible=(['La cible des recrues de la Légion. Une flèche qui la touche donne un signal de redstone, plus fort au centre, comme le bloc cible du jeu.'],["The Legion recruits' target. An arrow that hits it gives a redstone signal, stronger at the centre, like the game's target block."]),
-  legion_mannequin=(['Un mannequin de paille, haut de deux blocs. Clic droit : l’habiller en soldat du Val, ou lui retirer sa tenue.'],['A straw dummy, two blocks tall. Right-click to dress it as a Val soldier, or to undress it.']),
+NOMS = dict(legion_levee=('Brasier de levée','Muster Brazier'), legion_fil=('Fil d’Ysmera','Ysmera’s Thread'), legion_soie=('Soie écarlate','Scarlet Silk'), legion_paroi=('???','???'), legion_rail=('Voie de mine','Mine Track'), legion_wagonnet=('Wagonnet de la Légion','Legion Mine Cart'), legion_poudre=('Baril de poudre','Powder Keg'), legion_cible=('Cible d’entraînement','Training Target'), legion_mannequin=('Mannequin d’entraînement','Training Dummy'), legion_longue_vue=('Longue-vue de guet','Watch Spyglass'), legion_pente=('Pan de tente de campagne','Campaign Tent Canvas'))
+TEXTES = dict(
+  legion_levee=(['Tant qu’il brûle, des soldats de la Légion en sortent dès qu’un joueur approche à 20 blocs : quatre à la fois, douze en tout, puis il s’éteint.','Le casser y met fin pour de bon et rend ses cristaux. Fabriqué, il est éteint : un bloc de sanguinite brut le rallume pour une levée. À poser où tu veux te battre.'],['While it burns, Legion soldiers come out of it as soon as a player is within 20 blocks: four at a time, twelve in all, then it goes out.','Breaking it ends it for good and returns its crystals. A crafted one is unlit: a block of raw sanguinite lights it for one muster. Place it wherever you want a fight.']),
+  legion_rail=(['De vrais rails : tous les wagonnets roulent dessus, celui de la Légion comme ceux du jeu. Virages et pentes comme les rails classiques.'],["Real rails: every minecart runs on them, the Legion's and the game's. Curves and slopes work like ordinary rails."]),
+  legion_wagonnet=(['Un vrai wagonnet : posé sur des rails, il roule, se pousse et se laisse tirer. 27 cases, comme un coffre ; un entonnoir le vide.','Hors des rails il reste à l’arrêt, debout ou renversé. Chargé de minerai, son tas se voit.'],['A real minecart: on rails it rolls and can be pushed. 27 slots, like a chest; a hopper empties it.','Off the rails it stays parked, upright or overturned. When it carries ore, the heap shows.']),
+  legion_poudre=(['Une charge de mine. Le feu, une flèche enflammée ou un signal de redstone l’allume.','Elle ouvre la roche mieux que la TNT et tout ce qu’elle casse tombe au sol, sans perte.'],['A mining charge. Fire, a flaming arrow or a redstone signal sets it off.','It opens rock better than TNT, and everything it breaks drops, nothing is lost.']),
+  legion_cible=(['La cible des recrues. Une flèche qui la touche donne un signal de redstone, plus fort au centre, comme le bloc cible du jeu.'],["The recruits' target. An arrow that hits it gives a redstone signal, stronger at the centre, like the game's target block."]),
+  legion_mannequin=(['Un mannequin de paille, haut de deux blocs. Frappe-le : il affiche les dégâts de ton coup, sans jamais casser.','Clic droit : l’habiller en soldat du Val, qui encaisse comme un joueur en armure.'],['A straw dummy, two blocks tall. Hit it: it shows the damage of your blow and never breaks.','Right-click to dress it as a Val soldier, which takes hits like an armoured player.']),
   legion_longue_vue=(['La grande longue-vue des Vigies, haute de deux blocs. Clic droit : regarder dedans.','Une Vigie postée à 3 blocs ou moins voit à 40 blocs au lieu de 18.'],["The Vigies' great spyglass, two blocks tall. Right-click to look through it.",'A Vigie posted within 3 blocks of it sees 40 blocks away instead of 18.']),
-  legion_pente=(['La toile rayée des tentes de la Légion : le haut au dos, la pente devant.','Clic droit avec une laize écarlate : ferme le triangle du fond.'],["The striped canvas of the Legion's tents: high at the back, sloping to the front.",'Right-click with a scarlet drape: closes the triangle at the back.']))
+  legion_pente=(['La toile des tentes de la Légion : le haut au dos, la pente devant. Elle abrite de la pluie de cendre, et on tombe dessus sans se faire mal.','Clic droit avec une laize écarlate : ferme le triangle du fond.'],["The canvas of the Legion's tents: high at the back, sloping to the front. It shelters from the ash rain, and falling on it does not hurt.",'Right-click with a scarlet drape: closes the triangle at the back.']),
+  legion_fil=(['Le fil d’Ysmera. Tendu, il ralentit qui le traverse, sauf la Légion, et donne un signal de redstone au passage, comme un fil de détente.','Il se tend dans le sens où on le pose, droit, en travers ou en pente ; clic droit : changer de sens.'],["Ysmera's thread. Once stretched, it slows whoever crosses it, except the Legion, and gives a redstone signal, like a tripwire.",'It stretches the way you place it: straight, diagonal or sloping; right-click to turn it.']),
+  legion_soie=(['La soie des mages d’Ysmera. On tombe dessus sans se faire mal, et elle étouffe les bruits comme la laine.'],["The silk of Ysmera's mages. Falling on it does not hurt, and it muffles sounds like wool."]))
 ecrit(N+'/textes.json', dict(noms=NOMS, jei=TEXTES))
 if __name__ == '__main__': print('blocs :', ', '.join(NOMS))

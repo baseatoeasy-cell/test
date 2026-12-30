@@ -16,7 +16,7 @@ def tag(v):
 class Court(int): pass
 class Entiers(list): pass
 def exporte(m, f):
-    B = {q:v[0] for q,v in m.BAT.items() if not v[0].startswith('pnj:')}; B.update(getattr(m,'INVISIBLES',{})); butin = getattr(m.s,'butin',{}); roche = getattr(m,'SOLS',dict(herbe='scarlet_ash',terre='scarlet_ash',roche='scorched_rock'))
+    B = {q:v[0] for q,v in m.BAT.items() if not v[0].startswith('pnj:')}; B.update(getattr(m,'INVISIBLES',{})); butin = getattr(m.s,'butin',{}); leve = getattr(m.s,'LEVEES',{}); roche = getattr(m,'SOLS',dict(herbe='scarlet_ash',terre='scarlet_ash',roche='scorched_rock'))
     X,Y,Z = [(min(q[i] for q in B),max(q[i] for q in B)) for i in range(3)]; W,H,L = [b-a+1 for a,b in (X,Y,Z)]; P = {'minecraft:air':0}; d = bytearray(); E = []
     for y in range(Y[0],Y[1]+1):
         for z in range(Z[0],Z[1]+1):
@@ -26,9 +26,10 @@ def exporte(m, f):
                 i = P.setdefault(e,len(P))
                 while i > 127: d.append(i&127|128); i >>= 7
                 d.append(i)
+                if (x,y,z) in leve: E.append({'Pos':Entiers([x-X[0],y-Y[0],z-Z[0]]),'Id':'behemothmoon:legion_levee','Troupe':leve[x,y,z]})
                 if (x,y,z) in butin and '_chest' in e: E.append({'Pos':Entiers([x-X[0],y-Y[0],z-Z[0]]),'Id':'behemothmoon:'+e.split(':')[1].split('[')[0],'LootTable':butin[x,y,z]})
     S = {'Version':2,'DataVersion':3465,'Width':Court(W),'Height':Court(H),'Length':Court(L),'Offset':Entiers([X[0],Y[0],Z[0]]),'Metadata':{'WEOffsetX':X[0],'WEOffsetY':Y[0],'WEOffsetZ':Z[0]},'PaletteMax':len(P),'Palette':P,'BlockData':bytes(d),'BlockEntities':E}
-    open(f,'wb').write(gzip.compress(b'\x0a'+nom('Schematic')+tag(S)[1])); return (W,H,L), len(P), len(E), [k for k in P if any(n in k for n in ('legion_fil','legion_soie','legion_paroi','legion_rail','legion_wagonnet','legion_poudre','legion_pente','legion_cible','legion_mannequin','legion_longue_vue'))]
+    open(f,'wb').write(gzip.compress(b'\x0a'+nom('Schematic')+tag(S)[1])); return (W,H,L), len(P), len(E), [k for k in P if any(n in k for n in ('legion_levee','legion_fil','legion_soie','legion_paroi','legion_rail','legion_wagonnet','legion_poudre','legion_pente','legion_cible','legion_mannequin','legion_longue_vue'))]
 if __name__ == '__main__':
     a = sys.argv[1:]; o = a[a.index('-o')+1] if '-o' in a else '.'; os.makedirs(o,exist_ok=True)
     for n in [i for i in a if i.startswith('legion/')]:

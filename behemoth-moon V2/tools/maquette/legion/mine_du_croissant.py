@@ -1,5 +1,6 @@
 """Mine de la Légion en pleine Mer de Régolithe : un puits sous chevalement, dans le sable blanc du Croissant."""
 from legion.style import *
+from legion.pieces import leve_ici
 import legion.puits as P
 F = P.F
 TITRE, SOUS, METIER = 'Mine du Croissant', 'Légion écarlate, dans les Mers de Régolithe', None
@@ -27,7 +28,7 @@ s.coffre(13,2,9,'north','mine'); s.o(12,2,9,'caisse'); s.o(11,2,9,'caisse','east
 s.log(9,5,8,13,5,8,'x'); s.o(11,4,8,'lanterne_haute')
 s.haut2(-9,1,1,'legion_arsenal','east'); s.haut2(-9,1,2,'legion_arsenal','east')
 # tentes, feu, abreuvoir
-s.tente(-15,-9,8,2); s.tente(9,-10,7,2)
+s.tente(-15,-9,8,garnie=1); s.tente(9,-10,7,garnie=2)
 s.g = JARDIN; s.p(-10,1,6,'legion_brasero',facing='south',lit=True); s.o(-11,1,6,'tabouret'); s.o(-10,1,7,'tabouret'); s.o(-9,1,6,'tabouret'); s.o(-13,1,5,'baril'); s.o(-13,1,6,'baril'); s.o(-13,2,5,'baril'); s.o(-13,1,7,'caisse','east')
 s.p(-12,1,2,'legion_gong',facing='south',lit=False) if 0 else None
 # déblais blancs, argent brut
@@ -38,6 +39,7 @@ for x in (-3,3): s.haut2(x,2,15,'legion_banniere_chef','south') if 0 else None
 for k in range(40):
     a = 2*math.pi*k/40; x,z = round(17.2*math.cos(a)),round(17.2*math.sin(a))+1
     if abs(x) < 4 and z > 0: continue
+    if -15 <= x <= -10 and -9 <= z <= -2 or 9 <= x <= 14 and -10 <= z <= -4: continue
     s.p(x,1,z,'croissant_piquet') if k%4 else s.p(x,1,z,'croissant_lanterne')
 s.p(16,1,-4,'croissant_fardeaux',facing='west')
 s.pnj(-1,1,8,'briseur_ecarlate',0,'garde'); s.pnj(4,1,11,'legionnaire_de_ligne',30,'garde'); s.pnj(-12,1,9,'legionnaire_de_ligne',150,'garde',.4); s.pnj(6,1,3,'legionnaire_de_ligne',90,'marche',.2); s.pnj(-9,3,14,'vigie_des_cretes',200,'garde') if 0 else None
@@ -56,6 +58,9 @@ for z in (-3,-1,1): s.o(10,F,z,'paillasse','west')
 s.coffre(10,F,3,'north','mine'); s.tonneau(9,F,3,'mine'); s.coffre(8,F,3,'north','mine'); s.p(-9,F,1,'legion_brasero',facing='east',lit=True); s.o(-9,F,3,'tabouret'); s.o(-7,F,1,'tabouret') if 0 else None; s.o(-10,F,-2,'caisse','east'); s.o(-10,F+1,-2,'caisse','east'); s.tonneau(-10,F,-3,'mine'); s.haut2(-10,F,0,'legion_arsenal','east')
 s.tas(6,F,1,1,('lunar_stone','lunar_silver_ore'),2)
 for x,z in ((-5,-4),(5,-4)): s.boite(x,F,z,x,F+1,z,'charred_fence'); s.o(x,F+2,z,'lanterne')
+# les brasiers de levée (30/12) : la place libre la plus proche
+leve_ici(s,3,1,9,'ligne')
+leve_ici(s,3,-14,-4,'ligne')
 s.barils('mine',5); BAT = s.fini(); PARCELLE = (-18,-17,18,19); LIMITES = (-21,-17,21,19); DEPART = (0,1,18)
 def rue(sol):
     r = random.Random(3); o = {}
