@@ -69,7 +69,7 @@ dependencies {
     // v2.49.0 - the neighbours of lot 7 (compile only: their classes are touched only when they are there)
     compileOnly fg.deobf("maven.modrinth:create:mc1.20.1-6.0.8")
     compileOnly fg.deobf("maven.modrinth:mekanism:10.4.16.80")
-    compileOnly fg.deobf("maven.modrinth:ae2:15.4.12")
+    compileOnly fg.deobf("maven.modrinth:ae2:QRpVsqDI")
     compileOnly fg.deobf("maven.modrinth:refined-storage:1.12.4")
     compileOnly fg.deobf("maven.modrinth:ars-nouveau:4.12.7")
     compileOnly fg.deobf("maven.modrinth:goety:2.5.60.6")
