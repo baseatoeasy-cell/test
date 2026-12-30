@@ -1,0 +1,22 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "ae2"
+  }
+ ],
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "behemothmoon:composant_heliorite"
+  },
+  {
+   "item": "ae2:item_cell_housing"
+  }
+ ],
+ "result": {
+  "item": "behemothmoon:cellule_heliorite",
+  "count": 1
+ }
+}

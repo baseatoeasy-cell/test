@@ -1,0 +1,18 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "mekanism"
+  }
+ ],
+ "type": "mekanism:enriching",
+ "input": {
+  "ingredient": {
+   "item": "behemothmoon:black_nickel_ore"
+  }
+ },
+ "output": {
+  "item": "behemothmoon:raw_black_nickel",
+  "count": 2
+ }
+}

@@ -1,0 +1,57 @@
+{
+ "__comment": "tools/v245/succes.py",
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "refinedstorage"
+  }
+ ],
+ "parent": "behemothmoon:nickel_noir",
+ "display": {
+  "icon": {
+   "item": "behemothmoon:disque_heliorite"
+  },
+  "title": {
+   "translate": "advancements.behemothmoon.disque_heliorite.title"
+  },
+  "description": {
+   "translate": "advancements.behemothmoon.disque_heliorite.description"
+  },
+  "frame": "goal",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "disque_heliorite": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:disque_heliorite"
+      ]
+     }
+    ]
+   }
+  },
+  "disque_heliorite_fluide": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:disque_heliorite_fluide"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "disque_heliorite",
+   "disque_heliorite_fluide"
+  ]
+ ]
+}

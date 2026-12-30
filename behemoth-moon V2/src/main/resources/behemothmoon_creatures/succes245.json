@@ -1021,6 +1021,162 @@
 "items": []
 },
 {
+"id": "nickel_noir",
+"items": [
+{
+"item": "behemothmoon:black_nickel_ingot"
+}
+]
+},
+{
+"id": "verre_d_etoile",
+"items": [
+{
+"item": "behemothmoon:verre_d_etoile"
+}
+]
+},
+{
+"id": "bruleur_de_vesh",
+"items": [
+{
+"item": "behemothmoon:bruleur_de_vesh"
+}
+]
+},
+{
+"id": "bruleur_allume",
+"items": []
+},
+{
+"id": "module_lunaire",
+"items": [
+{
+"item": "behemothmoon:module_lunaire"
+}
+]
+},
+{
+"id": "module_lunaire_porte",
+"items": []
+},
+{
+"id": "cellule_heliorite",
+"items": [
+{
+"item": "behemothmoon:cellule_heliorite"
+},
+{
+"item": "behemothmoon:cellule_heliorite_fluide"
+}
+]
+},
+{
+"id": "composant_heliorite",
+"items": [
+{
+"item": "behemothmoon:composant_heliorite"
+}
+]
+},
+{
+"id": "disque_heliorite",
+"items": [
+{
+"item": "behemothmoon:disque_heliorite"
+},
+{
+"item": "behemothmoon:disque_heliorite_fluide"
+}
+]
+},
+{
+"id": "glyphes_de_behemoon",
+"items": [
+{
+"item": "behemothmoon:glyph_sceau_de_sang"
+},
+{
+"item": "behemothmoon:glyph_lumiere_de_jade"
+},
+{
+"item": "behemothmoon:glyph_maree_lunaire"
+}
+]
+},
+{
+"id": "glyphe_de_behemoon",
+"items": []
+},
+{
+"id": "serment_legionnaire",
+"items": [
+{
+"item": "behemothmoon:serment_legionnaire"
+}
+]
+},
+{
+"id": "serment",
+"items": []
+},
+{
+"id": "sifflet_picore_lune",
+"items": [
+{
+"item": "behemothmoon:sifflet_picore_lune"
+}
+]
+},
+{
+"id": "picore_familier",
+"items": []
+},
+{
+"id": "focus_ecarlate",
+"items": [
+{
+"item": "behemothmoon:focus_ecarlate"
+}
+]
+},
+{
+"id": "releve",
+"items": []
+},
+{
+"id": "sang_ysmera",
+"items": [
+{
+"item": "behemothmoon:sang_ysmera"
+}
+]
+},
+{
+"id": "soif_ysmera",
+"items": [
+{
+"item": "behemothmoon:soif_ysmera"
+}
+]
+},
+{
+"id": "soif_etanchee",
+"items": []
+},
+{
+"id": "aura_de_jade",
+"items": []
+},
+{
+"id": "quille_selenite",
+"items": [
+{
+"item": "behemothmoon:quille_selenite"
+}
+]
+},
+{
 "id": "batir_val",
 "items": [
 {

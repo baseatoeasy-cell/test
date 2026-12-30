@@ -1,0 +1,38 @@
+{
+ "__comment": "tools/v245/succes.py",
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "goety"
+  }
+ ],
+ "parent": "behemothmoon:focus_ecarlate",
+ "display": {
+  "icon": {
+   "item": "behemothmoon:legion_helmet"
+  },
+  "title": {
+   "translate": "advancements.behemothmoon.releve.title"
+  },
+  "description": {
+   "translate": "advancements.behemothmoon.releve.description"
+  },
+  "frame": "challenge",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "a": {
+   "trigger": "behemothmoon:event",
+   "conditions": {
+    "event": "releve"
+   }
+  }
+ },
+ "requirements": [
+  [
+   "a"
+  ]
+ ]
+}

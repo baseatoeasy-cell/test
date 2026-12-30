@@ -215,7 +215,30 @@ public final class PasAPas {
         page(l, "anneau", "enigmaticlegacy", "anneau_coeur_noir", rang(it("anneau_coeur_noir")), rang(new ItemStack(Items.GLISTERING_MELON_SLICE), new ItemStack(Items.GOLDEN_APPLE)), donne(un(it("anneau_coeur_noir")), un(it("braise_de_vesh")), un(it("anneau_coeur_noir"))));
         page(l, "marteau", "goldenwarden", "marteau_dore", donne(un(it("goldenwarden:ancient_golden_pickaxe")), List.of(it("goldenwarden:ancient_gold_block", 4), it("coeur_de_lava_golem"), it("heliorite_block")), un(it("marteau_dore"))), photo("marteau_cadre"), rang(new ItemStack(Items.STONE)));
         page(l, "festin", "farmersdelight", "festin_des_trois_peuples plat_val plat_croissant plat_legion", rang(it("plat_val"), it("plat_croissant"), it("plat_legion"), it("farmersdelight:cooking_pot")), photo("festin_table"), photo("festin_table2"));
-        page(l, "automate", "behemoon_robotics", "tete_selenienne", rang(it("tete_selenienne"), it("selenite_block"), it("selenite_block")), photo("automate_rayon"), photo("automate"));
+        page(l, "automate", "behemoon_robotics", "tete_selenienne", rang(it("tete_selenienne"), it("selenite_block"), it("selenite_block")), photo("automate_gemmes"), photo("automate_rayon"));
+        // v2.49.0 - lot 7
+        page(l, "nickel", "", "black_nickel_ore raw_black_nickel black_nickel_ingot black_nickel_block", photo("nickel_noir"), rang(dev.behemothmoon.camp.Tempering.temper(it("heliorite_pickaxe"), 3)),
+                rang(tous("bruleur_de_vesh module_lunaire cellule_heliorite disque_heliorite quille_selenite soif_ysmera").toArray(new ItemStack[0])));
+        List<ItemStack> gemmes = new ArrayList<>(), montees = new ArrayList<>();
+        for (String g : new String[]{"val", "croissant", "legion", "vesh"}) {
+            gemmes.add(dev.behemothmoon.liens.Liens.gemme(g, "epic", net.minecraft.util.RandomSource.create()));
+            montees.add(dev.behemothmoon.liens.Liens.gemme(g, "mythic", net.minecraft.util.RandomSource.create()));
+        }
+        gemmes.removeIf(ItemStack::isEmpty);
+        montees.removeIf(ItemStack::isEmpty);
+        page(l, "etoile", "", "etoile_tombee verre_d_etoile", photo("etoile_chute"), photo("etoile_au_sol"), gemmes.isEmpty() ? rang(it("verre_d_etoile")) : enclume(gemmes, un(it("verre_d_etoile")), montees));
+        page(l, "bruleur", "create", "bruleur_de_vesh", donne(un(it("bruleur_de_vesh")), tous("braise_de_vesh ecaille_de_vesh"), un(it("bruleur_de_vesh"))), photo("bruleur"), photo("bruleur_bassine"));
+        page(l, "fontes", "create", "bruleur_de_vesh raw_black_nickel raw_sanguinite raw_lunar_silver ignitium_ecarlate cursium_lunaire", donne(un(it("raw_black_nickel", 2)), un(it("lunar_coal")), un(it("black_nickel_ingot", 5))),
+                donne(List.of(it("raw_sanguinite", 4), it("raw_lunar_silver", 4)), un(it("lunar_coal")), List.of(it("sanguinite_ingot", 14), it("lunar_silver_ingot", 14))),
+                it("cataclysm:ignitium_ingot").isEmpty() ? rang(it("ignitium_ecarlate", 2)) : donne(List.of(it("cataclysm:ignitium_ingot"), it("cataclysm:cursium_ingot")), List.of(it("sanguinite_ingot", 4), it("heliorite")), List.of(it("ignitium_ecarlate", 2), it("cursium_lunaire", 2))));
+        page(l, "cellules", "ae2", "composant_heliorite cellule_heliorite cellule_heliorite_fluide disque_heliorite disque_heliorite_fluide",
+                donne(un(it("composant_heliorite")), tous("ae2:item_cell_housing ae2:fluid_cell_housing"), tous("cellule_heliorite cellule_heliorite_fluide")), rang(it("cellule_heliorite"), it("ae2:drive"), it("cellule_heliorite_fluide")),
+                rang(tous("disque_heliorite refinedstorage:disk_drive disque_heliorite_fluide").toArray(new ItemStack[0])));
+        page(l, "glyphes", "ars_nouveau", "glyph_sceau_de_sang glyph_lumiere_de_jade glyph_maree_lunaire", photo("glyphe_sang"), photo("glyphe_jade"), photo("glyphe_maree"));
+        page(l, "serment", "occultism", "serment_legionnaire", rang(it("occultism:golden_sacrificial_bowl"), it("occultism:book_of_binding_bound_afrit"), it("serment_legionnaire")), photo("serment"), photo("serviteur"));
+        page(l, "picore", "occultism", "sifflet_picore_lune", rang(it("occultism:golden_sacrificial_bowl"), it("occultism:book_of_binding_bound_foliot"), it("sifflet_picore_lune")), photo("picore_epaule"), photo("picore_minerai"));
+        page(l, "focus", "goety", "focus_ecarlate", rang(it("legionnaire_de_ligne_spawn_egg"), it("focus_ecarlate"), it("briseur_ecarlate_spawn_egg")), donne(un(it("focus_ecarlate")), un(it("goety:dark_wand")), un(it("legionnaire_de_ligne_spawn_egg"))), photo("releves"));
+        page(l, "sang", "evilcraft", "sang_ysmera soif_ysmera", donne(un(it("sang_ysmera")), un(it("evilcraft:dark_tank")), un(it("evilcraft:bucket_blood"))), rang(it("soif_ysmera")), photo("soif_nova"));
         // the crest of the five
         List<ItemStack> plastrons = new ArrayList<>(apres);
         page(l, "blason", "", "blason_des_cinq", donne(plastrons, List.of(it("khar_zuul_meteor"), it("heliorite_block", 3)), un(it("blason_des_cinq"))), photo("blason_roue"), photo("blason_change"));

@@ -1,0 +1,38 @@
+{
+ "__comment": "tools/v245/succes.py",
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "naturesaura"
+  }
+ ],
+ "parent": "behemothmoon:autres_mods",
+ "display": {
+  "icon": {
+   "item": "behemothmoon:jade_sapling"
+  },
+  "title": {
+   "translate": "advancements.behemothmoon.aura_de_jade.title"
+  },
+  "description": {
+   "translate": "advancements.behemothmoon.aura_de_jade.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "a": {
+   "trigger": "behemothmoon:event",
+   "conditions": {
+    "event": "aura_de_jade"
+   }
+  }
+ },
+ "requirements": [
+  [
+   "a"
+  ]
+ ]
+}

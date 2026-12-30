@@ -183,6 +183,13 @@
   "behemothmoon:statue_de_khar_zuul",
   "behemothmoon:statue_de_fenwillow",
   "behemothmoon:foyer_de_vesh",
-  "behemothmoon:tete_selenienne"
+  "behemothmoon:tete_selenienne",
+  "behemothmoon:black_nickel_ore",
+  "behemothmoon:black_nickel_block",
+  "behemothmoon:etoile_tombee",
+  {
+   "id": "behemothmoon:bruleur_de_vesh",
+   "required": false
+  }
  ]
 }

@@ -1,0 +1,44 @@
+{
+ "__comment": "tools/v245/succes.py",
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "ae2"
+  }
+ ],
+ "parent": "behemothmoon:nickel_noir",
+ "display": {
+  "icon": {
+   "item": "behemothmoon:composant_heliorite"
+  },
+  "title": {
+   "translate": "advancements.behemothmoon.composant_heliorite.title"
+  },
+  "description": {
+   "translate": "advancements.behemothmoon.composant_heliorite.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "composant_heliorite": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:composant_heliorite"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "composant_heliorite"
+  ]
+ ]
+}

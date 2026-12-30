@@ -1,0 +1,29 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "create"
+  }
+ ],
+ "type": "create:crushing",
+ "ingredients": [
+  {
+   "item": "behemothmoon:black_nickel_ore"
+  }
+ ],
+ "processingTime": 400,
+ "results": [
+  {
+   "item": "behemothmoon:raw_black_nickel",
+   "count": 2
+  },
+  {
+   "item": "behemothmoon:raw_black_nickel",
+   "chance": 0.25
+  },
+  {
+   "item": "create:experience_nugget",
+   "chance": 0.75
+  }
+ ]
+}

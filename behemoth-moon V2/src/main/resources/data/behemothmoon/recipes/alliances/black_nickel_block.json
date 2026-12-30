@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "NNN",
+  "NNN",
+  "NNN"
+ ],
+ "key": {
+  "N": {
+   "item": "behemothmoon:black_nickel_ingot"
+  }
+ },
+ "result": {
+  "item": "behemothmoon:black_nickel_block",
+  "count": 1
+ }
+}

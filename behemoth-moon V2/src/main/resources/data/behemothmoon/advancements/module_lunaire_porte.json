@@ -1,0 +1,38 @@
+{
+ "__comment": "tools/v245/succes.py",
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "mekanism"
+  }
+ ],
+ "parent": "behemothmoon:module_lunaire",
+ "display": {
+  "icon": {
+   "item": "behemothmoon:varkhun_scale"
+  },
+  "title": {
+   "translate": "advancements.behemothmoon.module_lunaire_porte.title"
+  },
+  "description": {
+   "translate": "advancements.behemothmoon.module_lunaire_porte.description"
+  },
+  "frame": "challenge",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "a": {
+   "trigger": "behemothmoon:event",
+   "conditions": {
+    "event": "module_lunaire_porte"
+   }
+  }
+ },
+ "requirements": [
+  [
+   "a"
+  ]
+ ]
+}

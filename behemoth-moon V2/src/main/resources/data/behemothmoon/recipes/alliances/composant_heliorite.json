@@ -1,0 +1,33 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "ae2"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "CNC",
+  "NPN",
+  "CHC"
+ ],
+ "key": {
+  "C": {
+   "item": "ae2:cell_component_256k"
+  },
+  "N": {
+   "item": "behemothmoon:black_nickel_ingot"
+  },
+  "P": {
+   "item": "behemothmoon:processeur_lunaire"
+  },
+  "H": {
+   "item": "behemothmoon:heliorite_block"
+  }
+ },
+ "result": {
+  "item": "behemothmoon:composant_heliorite",
+  "count": 1
+ }
+}

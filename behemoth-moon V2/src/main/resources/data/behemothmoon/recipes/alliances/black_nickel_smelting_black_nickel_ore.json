@@ -1,0 +1,10 @@
+{
+ "type": "minecraft:smelting",
+ "category": "misc",
+ "ingredient": {
+  "item": "behemothmoon:black_nickel_ore"
+ },
+ "result": "behemothmoon:black_nickel_ingot",
+ "experience": 2.0,
+ "cookingtime": 200
+}

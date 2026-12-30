@@ -1,0 +1,36 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "create"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "NEN",
+  "SBS",
+  "NCN"
+ ],
+ "key": {
+  "N": {
+   "item": "behemothmoon:black_nickel_ingot"
+  },
+  "E": {
+   "item": "behemothmoon:braise_de_vesh"
+  },
+  "S": {
+   "item": "behemothmoon:sanguinite_block"
+  },
+  "B": {
+   "item": "create:blaze_burner"
+  },
+  "C": {
+   "item": "behemothmoon:coeur_de_lava_golem"
+  }
+ },
+ "result": {
+  "item": "behemothmoon:bruleur_de_vesh",
+  "count": 1
+ }
+}

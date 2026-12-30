@@ -1,0 +1,36 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "mekanism"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "AVA",
+  "NMN",
+  "AEA"
+ ],
+ "key": {
+  "A": {
+   "item": "mekanism:alloy_atomic"
+  },
+  "V": {
+   "item": "behemothmoon:verre_d_etoile"
+  },
+  "N": {
+   "item": "behemothmoon:black_nickel_ingot"
+  },
+  "M": {
+   "item": "mekanism:module_base"
+  },
+  "E": {
+   "item": "behemothmoon:ecaille_de_vesh"
+  }
+ },
+ "result": {
+  "item": "behemothmoon:module_lunaire",
+  "count": 1
+ }
+}

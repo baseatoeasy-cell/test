@@ -1,0 +1,39 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "ars_nouveau"
+  }
+ ],
+ "type": "ars_nouveau:glyph",
+ "count": 1,
+ "exp": 160,
+ "inputItems": [
+  {
+   "item": {
+    "item": "behemothmoon:verre_d_etoile"
+   }
+  },
+  {
+   "item": {
+    "item": "behemothmoon:etoffe_de_jade"
+   }
+  },
+  {
+   "item": {
+    "item": "behemothmoon:etoffe_de_jade"
+   }
+  },
+  {
+   "item": {
+    "item": "ars_nouveau:water_essence"
+   }
+  },
+  {
+   "item": {
+    "item": "ars_nouveau:abjuration_essence"
+   }
+  }
+ ],
+ "output": "behemothmoon:glyph_lumiere_de_jade"
+}

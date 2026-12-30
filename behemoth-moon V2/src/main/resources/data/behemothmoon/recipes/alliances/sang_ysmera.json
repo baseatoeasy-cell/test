@@ -1,0 +1,19 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "evilcraft"
+  }
+ ],
+ "type": "evilcraft:blood_infuser",
+ "item": "behemothmoon:ysmera_sun",
+ "fluid": {
+  "fluid": "evilcraft:blood",
+  "amount": 10000
+ },
+ "result": {
+  "item": "behemothmoon:sang_ysmera"
+ },
+ "duration": 600,
+ "xp": 20.0
+}

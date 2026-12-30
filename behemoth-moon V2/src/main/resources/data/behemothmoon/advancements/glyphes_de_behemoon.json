@@ -1,0 +1,74 @@
+{
+ "__comment": "tools/v245/succes.py",
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "ars_nouveau"
+  }
+ ],
+ "parent": "behemothmoon:verre_d_etoile",
+ "display": {
+  "icon": {
+   "item": "behemothmoon:glyph_maree_lunaire"
+  },
+  "title": {
+   "translate": "advancements.behemothmoon.glyphes_de_behemoon.title"
+  },
+  "description": {
+   "translate": "advancements.behemothmoon.glyphes_de_behemoon.description"
+  },
+  "frame": "goal",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "glyph_sceau_de_sang": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:glyph_sceau_de_sang"
+      ]
+     }
+    ]
+   }
+  },
+  "glyph_lumiere_de_jade": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:glyph_lumiere_de_jade"
+      ]
+     }
+    ]
+   }
+  },
+  "glyph_maree_lunaire": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:glyph_maree_lunaire"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "glyph_sceau_de_sang"
+  ],
+  [
+   "glyph_lumiere_de_jade"
+  ],
+  [
+   "glyph_maree_lunaire"
+  ]
+ ]
+}

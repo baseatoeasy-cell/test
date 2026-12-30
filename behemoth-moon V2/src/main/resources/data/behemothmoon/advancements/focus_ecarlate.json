@@ -1,0 +1,44 @@
+{
+ "__comment": "tools/v245/succes.py",
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "goety"
+  }
+ ],
+ "parent": "behemothmoon:verre_d_etoile",
+ "display": {
+  "icon": {
+   "item": "behemothmoon:focus_ecarlate"
+  },
+  "title": {
+   "translate": "advancements.behemothmoon.focus_ecarlate.title"
+  },
+  "description": {
+   "translate": "advancements.behemothmoon.focus_ecarlate.description"
+  },
+  "frame": "goal",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "focus_ecarlate": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:focus_ecarlate"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "focus_ecarlate"
+  ]
+ ]
+}

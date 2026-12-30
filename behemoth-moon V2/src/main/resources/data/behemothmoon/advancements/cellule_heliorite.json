@@ -1,0 +1,57 @@
+{
+ "__comment": "tools/v245/succes.py",
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "ae2"
+  }
+ ],
+ "parent": "behemothmoon:nickel_noir",
+ "display": {
+  "icon": {
+   "item": "behemothmoon:cellule_heliorite"
+  },
+  "title": {
+   "translate": "advancements.behemothmoon.cellule_heliorite.title"
+  },
+  "description": {
+   "translate": "advancements.behemothmoon.cellule_heliorite.description"
+  },
+  "frame": "goal",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "cellule_heliorite": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:cellule_heliorite"
+      ]
+     }
+    ]
+   }
+  },
+  "cellule_heliorite_fluide": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "behemothmoon:cellule_heliorite_fluide"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "cellule_heliorite",
+   "cellule_heliorite_fluide"
+  ]
+ ]
+}

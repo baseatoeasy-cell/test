@@ -1,10 +1,11 @@
 {
-  "replace": false,
-  "values": [
-    "behemothmoon:behemoth_block",
-    "behemothmoon:selenite_block",
-    "behemothmoon:lunar_silver_block",
-    "behemothmoon:sanguinite_block",
-    "behemothmoon:heliorite_block"
-  ]
+ "replace": false,
+ "values": [
+  "behemothmoon:behemoth_block",
+  "behemothmoon:selenite_block",
+  "behemothmoon:lunar_silver_block",
+  "behemothmoon:sanguinite_block",
+  "behemothmoon:heliorite_block",
+  "behemothmoon:black_nickel_block"
+ ]
 }

@@ -660,6 +660,7 @@ def placed():
         "lunar_silver_ore": ("lunar_silver_ore", [{"type": "minecraft:count", "count": 16}, SQUARE, height(-48, 64), BIOME]),
         "sanguinite_ore": ("sanguinite_ore", [{"type": "minecraft:count", "count": 10}, SQUARE, trapezoid(-80, 8), BIOME]),
         "sanguinite_ore_deep": ("sanguinite_ore", [{"type": "minecraft:count", "count": 6}, SQUARE, height(-64, -40), BIOME]),
+        "black_nickel_ore": ("black_nickel_ore", [{"type": "minecraft:count", "count": 4}, SQUARE, height(-62, -44), BIOME]),  # v2.49.0 (tools/v249/donnees.py)
         "ember_vein": ("ember_vein", [{"type": "minecraft:count", "count": 6}, SQUARE, height(-64, -24), BIOME]),
         "lunar_coal_ore": ("lunar_coal_ore", [{"type": "minecraft:count", "count": 18}, SQUARE, trapezoid(-64, 128), BIOME]),
         "behemoth_ore": ("behemoth_ore", [{"type": "minecraft:count", "count": 12}, SQUARE, height(-60, 96), BIOME]),
@@ -809,11 +810,11 @@ def biomes():
     ash = {"options": {"type": "minecraft:ash"}, "probability": 0.012}
     biome("scarlet_wastes", False, 2.0, 0.0, 0xB95348, 0xF6A16E, 0xB0221A, 0x3A0A08, 0x6B4A3A, 0x8A1A1A,
           features(s1=["lava_lake_underground", "lava_lake_surface", "lava_lake_cave"], s2=["scarlet_geode"],
-                   s6=["scarlet_cave_rock", "lunar_coal_ore", "ancient_debris", "behemoth_ore", "heliorite_ore", "sanguinite_ore", "sanguinite_ore_deep", "ember_vein"],
+                   s6=["scarlet_cave_rock", "lunar_coal_ore", "ancient_debris", "behemoth_ore", "heliorite_ore", "sanguinite_ore", "sanguinite_ore_deep", "black_nickel_ore", "ember_vein"],
                    s7=["scarlet_cave_magma", "scarlet_cave_spikes", "scarlet_crystal_floor", "scarlet_crystal_ceiling"],
                    s9=["scarlet_magma_vent", "charred_tree", "ember_shrub", "ember_bloom"]), ash)
     biome("scarlet_sea", False, 2.0, 0.0, 0x9F4D4E, 0xED966E, 0xB0221A, 0x3A0A08, 0x6B4A3A, 0x8A1A1A,
-          features(s1=["lava_lake_cave"], s2=["scarlet_geode"], s6=["scarlet_cave_rock", "lunar_coal_ore", "ancient_debris", "behemoth_ore", "heliorite_ore", "sanguinite_ore", "sanguinite_ore_deep", "ember_vein"],
+          features(s1=["lava_lake_cave"], s2=["scarlet_geode"], s6=["scarlet_cave_rock", "lunar_coal_ore", "ancient_debris", "behemoth_ore", "heliorite_ore", "sanguinite_ore", "sanguinite_ore_deep", "black_nickel_ore", "ember_vein"],
                    s7=["scarlet_cave_magma", "scarlet_cave_spikes", "scarlet_crystal_floor", "scarlet_crystal_ceiling"],
                    s9=["scarlet_magma_vent", "charred_tree", "ember_shrub", "ember_bloom"]), ash)
 

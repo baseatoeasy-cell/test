@@ -1,7 +1,8 @@
 {
-  "replace": false,
-  "values": [
-    "behemothmoon:raw_lunar_silver",
-    "behemothmoon:raw_sanguinite"
-  ]
+ "replace": false,
+ "values": [
+  "behemothmoon:raw_lunar_silver",
+  "behemothmoon:raw_sanguinite",
+  "behemothmoon:raw_black_nickel"
+ ]
 }

@@ -1,0 +1,38 @@
+{
+ "__comment": "tools/v245/succes.py",
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "create"
+  }
+ ],
+ "parent": "behemothmoon:bruleur_de_vesh",
+ "display": {
+  "icon": {
+   "item": "behemothmoon:bruleur_de_vesh"
+  },
+  "title": {
+   "translate": "advancements.behemothmoon.bruleur_allume.title"
+  },
+  "description": {
+   "translate": "advancements.behemothmoon.bruleur_allume.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "a": {
+   "trigger": "behemothmoon:event",
+   "conditions": {
+    "event": "bruleur_allume"
+   }
+  }
+ },
+ "requirements": [
+  [
+   "a"
+  ]
+ ]
+}

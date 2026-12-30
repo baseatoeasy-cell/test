@@ -1,0 +1,33 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "refinedstorage"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "CNC",
+  "NPN",
+  "CHC"
+ ],
+ "key": {
+  "C": {
+   "item": "refinedstorage:4096k_fluid_storage_part"
+  },
+  "N": {
+   "item": "behemothmoon:black_nickel_ingot"
+  },
+  "P": {
+   "item": "refinedstorage:advanced_processor"
+  },
+  "H": {
+   "item": "behemothmoon:heliorite_block"
+  }
+ },
+ "result": {
+  "item": "behemothmoon:disque_heliorite_fluide",
+  "count": 1
+ }
+}

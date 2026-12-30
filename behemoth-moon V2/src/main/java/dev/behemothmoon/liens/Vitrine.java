@@ -72,9 +72,18 @@ public final class Vitrine {
         tous(l, "peuples_lame peuples_arc peuples_marteau");
         for (String[] x : new String[][]{{"iceandfire", "lame_des_dragons"}, {"lunardynasty", "katana_khar_zuul"}, {"goldenwarden", "marteau_dore"}, {"artifacts", "relique_val relique_croissant relique_legion"},
                 {"enigmaticlegacy", "anneau_coeur_noir"}, {"cataclysm", "ignitium_ecarlate cursium_lunaire"}, {"forbidden_arcanus", "sceau_eternel"},
-                {"farmersdelight", "festin_des_trois_peuples plat_val plat_croissant plat_legion"}, {"behemoon_robotics", "tete_selenienne"}}) {
+                {"farmersdelight", "festin_des_trois_peuples plat_val plat_croissant plat_legion"}, {"behemoon_robotics", "tete_selenienne"},
+                // v2.49.0 - lot 7
+                {"behemothmoon", "black_nickel_ore raw_black_nickel black_nickel_ingot black_nickel_block etoile_tombee verre_d_etoile"}, {"create", "bruleur_de_vesh"}, {"mekanism", "module_lunaire"},
+                {"ae2", "composant_heliorite cellule_heliorite cellule_heliorite_fluide"}, {"refinedstorage", "disque_heliorite disque_heliorite_fluide"}, {"ars_nouveau", "glyph_sceau_de_sang glyph_lumiere_de_jade glyph_maree_lunaire"},
+                {"occultism", "serment_legionnaire sifflet_picore_lune"}, {"goety", "focus_ecarlate"}, {"evilcraft", "@sang soif_ysmera"}, {"immersive_aircraft", "quille_selenite"}}) {
             if (net.minecraftforge.fml.ModList.get().isLoaded(x[0])) {
-                tous(l, x[1]);
+                tous(l, x[1].replace("@sang ", ""));
+                if (x[1].startsWith("@sang")) {
+                    ItemStack f = de("sang_ysmera", null);
+                    dev.behemothmoon.alliances.SangYsmera.met(f, dev.behemothmoon.alliances.SangYsmera.FIOLE, dev.behemothmoon.alliances.SangYsmera.FIOLE);
+                    l.add(f);
+                }
             }
         }
         tous(l, "prisme_des_mondes eclat_de_memoire");

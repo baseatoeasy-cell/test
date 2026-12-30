@@ -1,0 +1,41 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "occultism"
+  }
+ ],
+ "type": "occultism:ritual",
+ "ritual_type": "occultism:craft",
+ "activation_item": {
+  "item": "occultism:book_of_binding_bound_afrit"
+ },
+ "pentacle_id": "occultism:craft_afrit",
+ "duration": 60,
+ "ritual_dummy": {
+  "item": "behemothmoon:serment_legionnaire"
+ },
+ "ingredients": [
+  {
+   "item": "behemothmoon:sanguinite_ingot"
+  },
+  {
+   "item": "behemothmoon:sanguinite_ingot"
+  },
+  {
+   "item": "behemothmoon:sanguinite_ingot"
+  },
+  {
+   "item": "behemothmoon:fragment_de_basalte"
+  },
+  {
+   "item": "behemothmoon:verre_d_etoile"
+  },
+  {
+   "item": "minecraft:chain"
+  }
+ ],
+ "result": {
+  "item": "behemothmoon:serment_legionnaire"
+ }
+}

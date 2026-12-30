@@ -1,0 +1,39 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "ars_nouveau"
+  }
+ ],
+ "type": "ars_nouveau:glyph",
+ "count": 1,
+ "exp": 160,
+ "inputItems": [
+  {
+   "item": {
+    "item": "behemothmoon:verre_d_etoile"
+   }
+  },
+  {
+   "item": {
+    "item": "behemothmoon:sanguinite_block"
+   }
+  },
+  {
+   "item": {
+    "item": "behemothmoon:legion_scale"
+   }
+  },
+  {
+   "item": {
+    "item": "ars_nouveau:fire_essence"
+   }
+  },
+  {
+   "item": {
+    "item": "ars_nouveau:fire_essence"
+   }
+  }
+ ],
+ "output": "behemothmoon:glyph_sceau_de_sang"
+}

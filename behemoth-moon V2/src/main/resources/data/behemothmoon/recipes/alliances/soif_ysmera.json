@@ -1,0 +1,36 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "evilcraft"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " V ",
+  "PFP",
+  "NSN"
+ ],
+ "key": {
+  "V": {
+   "item": "behemothmoon:verre_d_etoile"
+  },
+  "P": {
+   "item": "evilcraft:dark_power_gem"
+  },
+  "F": {
+   "item": "behemothmoon:sang_ysmera"
+  },
+  "S": {
+   "item": "behemothmoon:heliorite_sword"
+  },
+  "N": {
+   "item": "behemothmoon:black_nickel_ingot"
+  }
+ },
+ "result": {
+  "item": "behemothmoon:soif_ysmera",
+  "count": 1
+ }
+}

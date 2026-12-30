@@ -1,7 +1,8 @@
 {
-  "replace": false,
-  "values": [
-    "behemothmoon:lunar_silver_ingot",
-    "behemothmoon:sanguinite_ingot"
-  ]
+ "replace": false,
+ "values": [
+  "behemothmoon:lunar_silver_ingot",
+  "behemothmoon:sanguinite_ingot",
+  "behemothmoon:black_nickel_ingot"
+ ]
 }

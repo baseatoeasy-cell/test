@@ -1,0 +1,24 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "create"
+  }
+ ],
+ "type": "behemothmoon:feu_de_vesh",
+ "ingredients": [
+  {
+   "item": "behemothmoon:raw_lunar_silver",
+   "count": 4
+  },
+  {
+   "item": "behemothmoon:lunar_coal",
+   "count": 1
+  }
+ ],
+ "result": {
+  "item": "behemothmoon:lunar_silver_ingot",
+  "count": 14
+ },
+ "time": 200
+}

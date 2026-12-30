@@ -1,0 +1,33 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "immersive_aircraft"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "  G",
+  "NPG",
+  "BN "
+ ],
+ "key": {
+  "G": {
+   "item": "behemothmoon:selenite_gem"
+  },
+  "B": {
+   "item": "behemothmoon:selenite_block"
+  },
+  "N": {
+   "item": "behemothmoon:black_nickel_ingot"
+  },
+  "P": {
+   "item": "immersive_aircraft:enhanced_propeller"
+  }
+ },
+ "result": {
+  "item": "behemothmoon:quille_selenite",
+  "count": 1
+ }
+}

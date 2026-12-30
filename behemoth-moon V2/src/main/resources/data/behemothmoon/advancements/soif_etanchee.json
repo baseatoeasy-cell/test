@@ -1,0 +1,38 @@
+{
+ "__comment": "tools/v245/succes.py",
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "evilcraft"
+  }
+ ],
+ "parent": "behemothmoon:soif_ysmera",
+ "display": {
+  "icon": {
+   "item": "behemothmoon:soif_ysmera"
+  },
+  "title": {
+   "translate": "advancements.behemothmoon.soif_etanchee.title"
+  },
+  "description": {
+   "translate": "advancements.behemothmoon.soif_etanchee.description"
+  },
+  "frame": "challenge",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "a": {
+   "trigger": "behemothmoon:event",
+   "conditions": {
+    "event": "soif_etanchee"
+   }
+  }
+ },
+ "requirements": [
+  [
+   "a"
+  ]
+ ]
+}

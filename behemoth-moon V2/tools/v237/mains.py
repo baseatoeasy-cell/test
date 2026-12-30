@@ -76,6 +76,7 @@ item("khar_zuul_heart", tp=pose("-x", "z", (0, 4.2, 2.6), 0.55), fp=pose("x", "y
 item("peuples_lame", tp=pose("z", "y", (0, 0.4, 1.6), 0.94, ("x", -10)), fp=pose("-z", "y", (2.0, 1.2, 0.5), 0.62, ("x", -14), ("z", 6)), ground=pose("x", "y", (0, 1, 0), 0.5), fixed=pose("x", "y", (0, 0, 0), 0.44, ("z", -45), grip=(0, 12, 0)))
 item("lame_des_dragons", tp=pose("z", "y", (0, 0.2, 1.6), 0.98, ("x", -10)), fp=pose("-z", "y", (2.0, 1.0, 0.5), 0.60, ("x", -14), ("z", 6)), ground=pose("x", "y", (0, 1, 0), 0.5), fixed=pose("x", "y", (0, 0, 0), 0.40, ("z", -45), grip=(0, 11, 0)))
 item("katana_khar_zuul", tp=pose("-z", "y", (0, 0.4, 1.6), 0.92, ("x", -10)), fp=pose("z", "y", (2.0, 1.2, 0.5), 0.62, ("x", -14), ("z", 6)), ground=pose("x", "y", (0, 1, 0), 0.5), fixed=pose("x", "y", (0, 0, 0), 0.40, ("z", -45), grip=(-1, 13, 0)))
+item("soif_ysmera", tp=pose("z", "y", (0, 0.3, 1.6), 0.96, ("x", -10)), fp=pose("-z", "y", (2.0, 1.1, 0.5), 0.60, ("x", -14), ("z", 6)), ground=pose("x", "y", (0, 1, 0), 0.5), fixed=pose("x", "y", (0, 0, 0), 0.40, ("z", -45), grip=(0, 12, 0)))
 item("peuples_marteau", tp=pose("z", "y", (0, 0.4, 1.6), 0.84, ("x", -8)), fp=pose("-z", "y", (1.6, 0.6, -3.0), 0.46, ("x", -16), ("y", 24), ("z", 8)), ground=pose("x", "y", (0, 0, 0), 0.5), fixed=pose("x", "y", (0, 0, 0), 0.5, ("z", -45), grip=(0, 8, 0)))
 item("marteau_dore", tp=pose("z", "y", (0, 0.4, 1.6), 0.84, ("x", -8)), fp=pose("-z", "y", (1.6, 0.6, -3.0), 0.46, ("x", -16), ("y", 24), ("z", 8)), ground=pose("x", "y", (0, 0, 0), 0.5), fixed=pose("x", "y", (0, 0, 0), 0.5, ("z", -45), grip=(0, 8, 0)))
 T["peuples_arc"] = {}
@@ -98,7 +99,7 @@ for n, t in (("legion_dragon", (5.6, 12, 0.6)), ("ysmera_grimoire", (5.4, 11.5, 
     dos(n, (0, -1, 0), (0, 0, 1) if n in ("khar_zuul_heart", "thalven_astrolabe") else (1, 0, 0), t, .46, (0, 2, 0))
 
 
-dos("peuples_lame", (.60, .80, .02), (0, 0, 1), (-4.6, 0.6, 4.6), .74, (0, 5, 0)); dos("lame_des_dragons", (.60, .80, .02), (0, 0, 1), (-4.6, 0.6, 4.8), .74, (0, 5, 0)); dos("katana_khar_zuul", (.30, -.75, -.60), (1, 0, 0), (-5.0, 11.0, 1.0), .70, (0, 5, 0))
+dos("soif_ysmera", (.60, .80, .02), (0, 0, 1), (-4.6, 0.6, 4.7), .74, (0, 5, 0)); dos("peuples_lame", (.60, .80, .02), (0, 0, 1), (-4.6, 0.6, 4.6), .74, (0, 5, 0)); dos("lame_des_dragons", (.60, .80, .02), (0, 0, 1), (-4.6, 0.6, 4.8), .74, (0, 5, 0)); dos("katana_khar_zuul", (.30, -.75, -.60), (1, 0, 0), (-5.0, 11.0, 1.0), .70, (0, 5, 0))
 dos("peuples_marteau", (.62, -.78, 0), (0, 0, 1), (1.4, 4.6, 7.0), .58, (0, 12, 0)); dos("marteau_dore", (.62, -.78, 0), (0, 0, 1), (1.4, 4.6, 7.2), .56, (0, 12, 0))
 T["peuples_arc"] = dict(T["khar_zuul_bow"])  # (made on the measures of the other: same grip, same nock)
 
