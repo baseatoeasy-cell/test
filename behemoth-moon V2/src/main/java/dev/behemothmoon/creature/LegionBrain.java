@@ -1641,6 +1641,13 @@ public final class LegionBrain {
             }
             reach = reach == Float.MAX_VALUE ? 2.0F : Math.max(2.0F, reach);
             boolean golem = b.has("golem"), runs = golem && away(t) > 0.04;
+            if (runs && d > 1.4 && d < 6.0 && sees && Math.abs(t.getY() - m.getY()) < 1.2) {
+                // on the heels of one who runs: straight at him (a way asked for again and again so near him made it halt at every step)
+                m.fleeing = true;
+                m.getNavigation().stop();
+                m.getMoveControl().setWantedPosition(t.getX() + pace.x * 5.0, t.getY(), t.getZ() + pace.z * 5.0, m.modifierFor(f(b, "chase", 3.35F)));
+                return;
+            }
             if (d > (runs ? 1.4F : reach)) {
                 m.fleeing = d > 5.0 || runs;
                 if (now >= repath || m.getNavigation().isDone()) {
