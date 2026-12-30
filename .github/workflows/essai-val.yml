@@ -41,5 +41,5 @@ jobs:
           grep -nE "ERROR|Exception|Caused by|at dev.behemothmoon.val" run/logs/latest.log | head -40 | cut -c1-260 || true
           echo "===== REPORT ====="
           # (as an annotation too: it can be read without the log)
-          test -f run/val-essai.txt && echo "::notice title=val-essai::$(sed ':a;N;$!ba;s/%/%25/g;s/\n/%0A/g' run/val-essai.txt)"
+          test -f run/val-essai.txt && echo "::notice title=val-essai::$(grep -v ' golem .*cible .*but' run/val-essai.txt | sed ':a;N;$!ba;s/%/%25/g;s/\n/%0A/g')"
           cat run/val-essai.txt || (tail -n 40 /tmp/serveur.txt | cut -c1-300; exit 1)
