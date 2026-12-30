@@ -411,7 +411,7 @@ final class Essais252 {
             V[5] = p.getZ();
             SkyShots.look(server, new Vec3(o.getX() + 0.5, o.getY(), o.getZ() + 0.5), new Vec3(o.getX() + 0.5, o.getY() + 1.4, o.getZ() + 8));
         }, 14);
-        vue("THIRD_PERSON_BACK");
+        vue("THIRD_PERSON_FRONT");
         dis(server, q -> clic(false), 4);
         photo("katana_0");
         SkyShots.STEPS.add(mc -> 3);
@@ -678,6 +678,7 @@ final class Essais252 {
             ok(e != null && e.getAmplifier() == 1 && near(p.getMaxHealth(), v * 1.2) && w.getBlockState(at.above()).getValue(Festin.PARTS) == 5 && p.getFoodData().getFoodLevel() > 15 && succes("festin"),
                     "alone: " + e + ", health " + v + " to " + p.getMaxHealth() + ", left " + w.getBlockState(at.above()).getValue(Festin.PARTS) + " after a second try, hunger " + p.getFoodData().getFoodLevel());
         }, 10);
+        dis(server, q -> p.removeAllEffects(), 60);
         for (int n : new int[]{5, 4, 3, 2, 1, 0}) {
             dis(server, q -> w.setBlock(at.above(), w.getBlockState(at.above()).setValue(Festin.PARTS, n), 3), 6);
             Essais250.hud(false);
