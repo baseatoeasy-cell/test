@@ -43,6 +43,20 @@ public class TurretRenderer implements BlockEntityRenderer<TurretBlockEntity> {
         BlockState state = turret.getBlockState();
         if (state.hasProperty(dev.sentinelles.turret.TurretBlock.CARRIED) && state.getValue(dev.sentinelles.turret.TurretBlock.CARRIED)) return;
         draw(turret, partialTick, poseStack, buffers, light, overlay);
+        if (turret.type().focuses()) {
+            BehemoonTurrets.beam(turret, partialTick, poseStack, buffers);
+        }
+    }
+
+    /** The beam goes far beyond the block: it is drawn even when the block itself is behind the player. */
+    @Override
+    public boolean shouldRenderOffScreen(TurretBlockEntity turret) {
+        return turret.type().focuses();
+    }
+
+    @Override
+    public int getViewDistance() {
+        return 80;
     }
 
     /**
@@ -74,6 +88,11 @@ public class TurretRenderer implements BlockEntityRenderer<TurretBlockEntity> {
         poseStack.translate(-0.5F, -0.5F, -0.5F);
         poseStack.translate(0.5F, pivot, 0.5F);
         poseStack.mulPose(Axis.YP.rotationDegrees(yaw));
+        if (type == TurretType.BALLISTA) {
+            BehemoonTurrets.ballista(turret, partialTick, pitch, poseStack, buffers, light, overlay);
+            poseStack.popPose();
+            return;
+        }
         poseStack.mulPose(Axis.XP.rotationDegrees(pitch));
         if (turret.recoil > 0) {
             poseStack.translate(0.0F, 0.0F, (turret.recoil - partialTick) * 0.015F);
@@ -81,6 +100,9 @@ public class TurretRenderer implements BlockEntityRenderer<TurretBlockEntity> {
         poseStack.translate(-0.5F, -pivot, -0.5F);
         Minecraft.getInstance().getBlockRenderer().getModelRenderer().renderModel(poseStack.last(),
                 buffers.getBuffer(Sheets.cutoutBlockSheet()), null, model, 1.0F, 1.0F, 1.0F, light, overlay);
+        if (type.focuses()) {
+            BehemoonTurrets.ring(turret, partialTick, poseStack, buffers, overlay);
+        }
         poseStack.popPose();
     }
 }

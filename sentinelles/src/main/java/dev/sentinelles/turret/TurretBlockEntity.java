@@ -83,6 +83,10 @@ public class TurretBlockEntity extends BlockEntity implements MenuProvider {
     public static final int EVENT_CHARGE = 5;
     public static final int EVENT_HEAL = 6;
 
+    /** Heliorite: pulses on one target before the beam is at its strongest, and how many times stronger it is then. */
+    public static final int FOCUS_MAX = 10;
+    public static final float FOCUS_POWER = 3.0F;
+
     // ---- status shown in the menu
     public static final int STATUS_IDLE = 0;
     public static final int STATUS_ACTIVE = 1;
@@ -161,6 +165,12 @@ public class TurretBlockEntity extends BlockEntity implements MenuProvider {
 
     // ---- synced to clients
     private int syncedTargetId = -1;
+    private boolean syncedLoaded;
+
+    // ---- heliorite: what the beam has gathered (server)
+    private int focus;
+    private int focusId = -1;
+    private long focusTime;
 
     // ---- client animation (degrees)
     public float yaw;
@@ -169,6 +179,14 @@ public class TurretBlockEntity extends BlockEntity implements MenuProvider {
     public float prevPitch;
     public int recoil;
     private int lastChainId = -1;
+    /** Client: ballista (ticks since the last bolt, ticks to draw the next), heliorite (beam and ring). */
+    public int sinceShot = 200;
+    public int drawTicks = 36;
+    public int beamTicks;
+    public int beamFocus;
+    private int beamId = -1;
+    public float spin;
+    public float prevSpin;
 
     private final ContainerData data = new ContainerData() {
         @Override
@@ -181,7 +199,7 @@ public class TurretBlockEntity extends BlockEntity implements MenuProvider {
                 case DATA_ENERGY_PERMILLE -> energy.getMaxEnergyStored() <= 0 ? 0
                         : (int) (1000L * energy.getEnergyStored() / energy.getMaxEnergyStored());
                 case DATA_ENERGY_K -> energy.getEnergyStored() / 1000;
-                case DATA_HEAT -> heat;
+                case DATA_HEAT -> type.focuses() ? focus * 100 / FOCUS_MAX : heat;
                 case DATA_CHARGES -> Math.min(charges, Short.MAX_VALUE);
                 case DATA_STATUS -> status;
                 case DATA_AMMO -> inventory.countAmmo();
@@ -249,6 +267,10 @@ public class TurretBlockEntity extends BlockEntity implements MenuProvider {
         damageModules = inventory.countUpgrades(UpgradeItem.Kind.DAMAGE);
         efficiencyModules = inventory.countUpgrades(UpgradeItem.Kind.EFFICIENCY);
         setChanged();
+        if (type == TurretType.BALLISTA && syncedLoaded != inventory.countAmmo() > 0) {
+            syncedLoaded = !syncedLoaded;
+            syncToClients();
+        }
     }
 
     // ---- effective stats (config x modules)
@@ -425,7 +447,7 @@ public class TurretBlockEntity extends BlockEntity implements MenuProvider {
      * The crossbow fires real arrows, which glass stops: it needs a free path (COLLIDER shapes).
      */
     private boolean clear(Vec3 from, Vec3 to, Entity entity) {
-        ClipContext.Block mode = type == TurretType.CROSSBOW ? ClipContext.Block.COLLIDER : ClipContext.Block.VISUAL;
+        ClipContext.Block mode = type == TurretType.CROSSBOW || type == TurretType.BALLISTA ? ClipContext.Block.COLLIDER : ClipContext.Block.VISUAL;
         // only the aquatic turret sees (and shoots) through water
         ClipContext.Fluid fluid = type == TurretType.AQUATIC ? ClipContext.Fluid.NONE : ClipContext.Fluid.ANY;
         return level.clip(new ClipContext(from, to, mode, fluid, entity)).getType() == HitResult.Type.MISS;
@@ -462,7 +484,7 @@ public class TurretBlockEntity extends BlockEntity implements MenuProvider {
     @Nullable
     private Vec3 firingSolution(LivingEntity entity) {
         return switch (type) {
-            case CROSSBOW -> arrowSolution(entity);
+            case CROSSBOW, BALLISTA -> arrowSolution(entity);
             case MORTAR -> mortarSolution(entity);
             default -> canSee(entity) ? Vec3.ZERO : null;
         };
@@ -613,6 +635,9 @@ public class TurretBlockEntity extends BlockEntity implements MenuProvider {
         }
         if (target == null) {
             chargeTicks = 0;
+            if (focus > 0 && level.getGameTime() - focusTime > 40) {
+                focus = 0;
+            }
             status = idleStatus();
             return;
         }
@@ -662,6 +687,8 @@ public class TurretBlockEntity extends BlockEntity implements MenuProvider {
             case FLAMETHROWER -> fireFlames(level, target);
             case TESLA -> fireTesla(level, target);
             case FROST -> fireFrost(level, target);
+            case HELIORITE -> fireSun(level, target);
+            case BALLISTA -> fireBallista(level, target, solution);
             case SCULK -> {
                 chargeTicks = SCULK_CHARGE_TICKS;
                 status = STATUS_CHARGING;
@@ -821,7 +848,7 @@ public class TurretBlockEntity extends BlockEntity implements MenuProvider {
             return false;
         }
         float dealt = amount;
-        if (TurretRules.isBoss(victim)) {
+        if (countsAsBoss(victim)) {
             dealt *= (float) SConfig.bossMultiplier();
         }
         Player credit = level instanceof ServerLevel server ? killCredit(server, victim, owner) : null;
@@ -833,6 +860,11 @@ public class TurretBlockEntity extends BlockEntity implements MenuProvider {
             calm(victim, credit);
         }
         return hurt;
+    }
+
+    /** The turrets made of Behemoon's materials strike its large common creatures at full strength; bosses never. */
+    private boolean countsAsBoss(LivingEntity victim) {
+        return TurretRules.isBoss(victim) && !(type.fromBehemoon() && victim.getType().is(dev.sentinelles.registry.ModTags.FULL_DAMAGE));
     }
 
     /**
@@ -867,7 +899,7 @@ public class TurretBlockEntity extends BlockEntity implements MenuProvider {
         Vec3 from = pivot();
         Vec3 to = aimPoint(entity);
         Vec3 start = from.add(to.subtract(from).normalize().scale(0.8));
-        ClipContext.Block mode = type == TurretType.CROSSBOW ? ClipContext.Block.COLLIDER : ClipContext.Block.VISUAL;
+        ClipContext.Block mode = type == TurretType.CROSSBOW || type == TurretType.BALLISTA ? ClipContext.Block.COLLIDER : ClipContext.Block.VISUAL;
         ClipContext.Fluid fluid = type == TurretType.AQUATIC ? ClipContext.Fluid.NONE : ClipContext.Fluid.ANY;
         net.minecraft.world.phys.BlockHitResult hit = level.clip(new ClipContext(start, to, mode, fluid, entity));
         String los = hit.getType() == HitResult.Type.MISS ? "clear"
@@ -1055,6 +1087,51 @@ public class TurretBlockEntity extends BlockEntity implements MenuProvider {
         playSound(SoundEvents.AMETHYST_BLOCK_CHIME, 1.0F, 0.7F);
     }
 
+    /**
+     * One pulse of the beam. On the same target each pulse is stronger than the last, up to three times after ten of them;
+     * turned to another, it keeps half of what it had gathered; two seconds without a target and all is lost.
+     */
+    private void fireSun(ServerLevel level, LivingEntity victim) {
+        long now = level.getGameTime();
+        if (now - focusTime > 40) {
+            focus = 0;
+        } else if (victim.getId() != focusId) {
+            focus /= 2;
+        } else {
+            focus = Math.min(FOCUS_MAX, focus + 1);
+        }
+        focusId = victim.getId();
+        focusTime = now;
+        hurt(victim, damage() * (1.0F + (FOCUS_POWER - 1.0F) * focus / FOCUS_MAX), ModDamage.TURRET_SOLAR);
+        consume();
+        level.blockEvent(worldPosition, getBlockState().getBlock(), EVENT_SHOT, victim.getId());
+        playSound(SoundEvents.AMETHYST_BLOCK_RESONATE, 0.7F, 0.6F + 0.9F * focus / FOCUS_MAX);
+        if (focus == 0) {
+            playSound(SoundEvents.BEACON_POWER_SELECT, 0.6F, 1.6F);
+        }
+    }
+
+    private void fireBallista(ServerLevel level, LivingEntity victim, Vec3 velocity) {
+        Vec3 dir = velocity.normalize();
+        Vec3 spawn = pivot().add(dir.scale(0.9));
+        Player credit = killCredit(level, victim, owner);
+        dev.sentinelles.entity.BallistaBolt bolt = new dev.sentinelles.entity.BallistaBolt(level, spawn, damage() / ARROW_SPEED,
+                this::isValidTarget, this::countsAsBoss);
+        if (credit != null) {
+            bolt.setOwner(credit);
+        }
+        bolt.getPersistentData().putBoolean(TURRET_PROJECTILE_TAG, true);
+        if (owner != null) {
+            bolt.getPersistentData().putUUID(TURRET_OWNER_TAG, owner);
+        }
+        bolt.shoot(dir.x, dir.y, dir.z, (float) ARROW_SPEED, 0.0F);
+        level.addFreshEntity(bolt);
+        consume();
+        level.blockEvent(worldPosition, getBlockState().getBlock(), EVENT_SHOT, victim.getId());
+        playSound(SoundEvents.CROSSBOW_SHOOT, 1.6F, 0.55F);
+        playSound(SoundEvents.TRIDENT_RIPTIDE_1, 0.5F, 0.8F);
+    }
+
     private void fireSculk(ServerLevel level, LivingEntity victim) {
         if (!victim.isAlive() || !inRange(victim) || !isValidTarget(victim) || !energy.has(energyCost())) {
             status = STATUS_IDLE;
@@ -1173,6 +1250,25 @@ public class TurretBlockEntity extends BlockEntity implements MenuProvider {
         if (recoil > 0) {
             recoil--;
         }
+        if (sinceShot < 1000) {
+            sinceShot++;
+        }
+        if (type == TurretType.BALLISTA && sinceShot == drawTicks && syncedLoaded) {
+            level.playLocalSound(worldPosition, SoundEvents.CROSSBOW_LOADING_END, SoundSource.BLOCKS, 0.6F * SConfig.volume(), 0.7F, false);
+        }
+        if (type.focuses()) {
+            prevSpin = spin;
+            if (beamTicks > 0) {
+                beamTicks--;
+            } else if (beamFocus > 0 && level.getGameTime() % 4 == 0) {
+                beamFocus--;
+            }
+            spin += 0.8F + (beamTicks > 0 ? 3.0F + 1.5F * beamFocus : 0.9F * beamFocus);
+            if (spin > 720) {
+                spin -= 360;
+                prevSpin -= 360;
+            }
+        }
         Entity aimed = syncedTargetId >= 0 ? level.getEntity(syncedTargetId) : null;
         float wantedYaw;
         float wantedPitch;
@@ -1190,6 +1286,17 @@ public class TurretBlockEntity extends BlockEntity implements MenuProvider {
         }
         yaw = approach(yaw, wantedYaw, 12.0F);
         pitch = approach(pitch, Mth.clamp(wantedPitch, -40.0F, 90.0F), 8.0F);
+    }
+
+    /** Client: is there a bolt on the ballista? */
+    public boolean loaded() {
+        return syncedLoaded;
+    }
+
+    /** Client: what the beam is on, or null. */
+    @Nullable
+    public Entity beamTarget() {
+        return beamTicks > 0 && beamId >= 0 && level != null ? level.getEntity(beamId) : null;
     }
 
     private static float approach(float current, float wanted, float maxStep) {
@@ -1219,6 +1326,19 @@ public class TurretBlockEntity extends BlockEntity implements MenuProvider {
                 Vec3 to = aimPoint(hit);
                 Vec3 muzzle = from.add(to.subtract(from).normalize().scale(0.7));
                 switch (type) {
+                    case HELIORITE -> {
+                        recoil = 0;
+                        beamFocus = param == beamId ? Math.min(FOCUS_MAX, beamFocus + 1) : beamFocus / 2;
+                        beamId = param;
+                        beamTicks = 14;
+                        burst(level, ParticleTypes.END_ROD, to, 2 + beamFocus / 2, 0.5);
+                        burst(level, new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(1.0F, 0.82F, 0.42F), 1.2F), to, 5, 0.9);
+                    }
+                    case BALLISTA -> {
+                        drawTicks = Mth.clamp(sinceShot - 8, 8, 36);
+                        sinceShot = 0;
+                        burst(level, ParticleTypes.CRIT, muzzle, 6, 0.4);
+                    }
                     case GATLING -> {
                         level.addParticle(ParticleTypes.SMOKE, muzzle.x, muzzle.y, muzzle.z, 0, 0.02, 0);
                         line(level, ParticleTypes.CRIT, muzzle, to, 1.6, 0.0);
@@ -1342,6 +1462,7 @@ public class TurretBlockEntity extends BlockEntity implements MenuProvider {
         CompoundTag tag = new CompoundTag();
         tag.putInt("Target", syncedTargetId);
         tag.putString("OwnerName", ownerName);
+        tag.putBoolean("Loaded", inventory.countAmmo() > 0);
         return tag;
     }
 
@@ -1366,6 +1487,7 @@ public class TurretBlockEntity extends BlockEntity implements MenuProvider {
 
     private void readClientTag(CompoundTag tag) {
         syncedTargetId = tag.contains("Target") ? tag.getInt("Target") : -1;
+        syncedLoaded = tag.getBoolean("Loaded");
         ownerName = tag.getString("OwnerName");
     }
 
@@ -1446,7 +1568,8 @@ public class TurretBlockEntity extends BlockEntity implements MenuProvider {
     /** The head (barrels) sticks out of the block: keep rendering it when only the barrel is on screen. */
     @Override
     public AABB getRenderBoundingBox() {
-        return new AABB(worldPosition).inflate(1.0);
+        // (the beam reaches as far as the turret does)
+        return new AABB(worldPosition).inflate(type.focuses() && beamTicks > 0 ? range() + 2.0 : 1.5);
     }
 
     // =================================================================== menu

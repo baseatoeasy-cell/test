@@ -1,0 +1,4300 @@
+{
+  "parent": "block/block",
+  "render_type": "minecraft:cutout",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        -0.5,
+        0
+      ],
+      "scale": [
+        0.54,
+        0.54,
+        0.54
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.25,
+        0.25,
+        0.25
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        75,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        2.5,
+        0
+      ],
+      "scale": [
+        0.375,
+        0.375,
+        0.375
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.4,
+        0.4,
+        0.4
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.4,
+        0.4,
+        0.4
+      ]
+    }
+  },
+  "textures": {
+    "side": "sentinelles:block/base_side_ballista",
+    "top": "sentinelles:block/base_top_ballista",
+    "trim": "sentinelles:block/base_top_ballista",
+    "metal": "sentinelles:block/behemoon/legion_fer",
+    "particle": "sentinelles:block/base_side_ballista",
+    "h_legion_bois": "sentinelles:block/behemoon/legion_bois",
+    "h_legion_bronze": "sentinelles:block/behemoon/legion_bronze",
+    "h_legion_or": "sentinelles:block/behemoon/legion_or",
+    "h_legion_brai": "sentinelles:block/behemoon/legion_brai",
+    "h_legion_acier": "sentinelles:block/behemoon/legion_acier",
+    "h_legion_lin": "sentinelles:block/behemoon/legion_lin",
+    "h_legion_fer": "sentinelles:block/behemoon/legion_fer"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        0,
+        1
+      ],
+      "to": [
+        15,
+        4,
+        15
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            14,
+            4
+          ],
+          "texture": "#side"
+        },
+        "east": {
+          "uv": [
+            2,
+            3,
+            16,
+            7
+          ],
+          "texture": "#side"
+        },
+        "south": {
+          "uv": [
+            1,
+            6,
+            15,
+            10
+          ],
+          "texture": "#side"
+        },
+        "west": {
+          "uv": [
+            0,
+            9,
+            14,
+            13
+          ],
+          "texture": "#side"
+        },
+        "up": {
+          "uv": [
+            2,
+            0,
+            16,
+            14
+          ],
+          "texture": "#top"
+        },
+        "down": {
+          "uv": [
+            1,
+            0,
+            15,
+            14
+          ],
+          "texture": "#top"
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        4,
+        2
+      ],
+      "to": [
+        14,
+        5,
+        14
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            9,
+            12,
+            10
+          ],
+          "texture": "#trim"
+        },
+        "east": {
+          "uv": [
+            0,
+            12,
+            12,
+            13
+          ],
+          "texture": "#trim"
+        },
+        "south": {
+          "uv": [
+            0,
+            15,
+            12,
+            16
+          ],
+          "texture": "#trim"
+        },
+        "west": {
+          "uv": [
+            0,
+            2,
+            12,
+            3
+          ],
+          "texture": "#trim"
+        },
+        "up": {
+          "uv": [
+            0,
+            1,
+            12,
+            13
+          ],
+          "texture": "#trim"
+        },
+        "down": {
+          "uv": [
+            0,
+            4,
+            12,
+            16
+          ],
+          "texture": "#trim"
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        5,
+        5
+      ],
+      "to": [
+        11,
+        8,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            1,
+            9,
+            4
+          ],
+          "texture": "#metal"
+        },
+        "east": {
+          "uv": [
+            8,
+            4,
+            14,
+            7
+          ],
+          "texture": "#metal"
+        },
+        "south": {
+          "uv": [
+            2,
+            7,
+            8,
+            10
+          ],
+          "texture": "#metal"
+        },
+        "west": {
+          "uv": [
+            7,
+            10,
+            13,
+            13
+          ],
+          "texture": "#metal"
+        },
+        "up": {
+          "uv": [
+            1,
+            5,
+            7,
+            11
+          ],
+          "texture": "#metal"
+        },
+        "down": {
+          "uv": [
+            6,
+            8,
+            12,
+            14
+          ],
+          "texture": "#metal"
+        }
+      }
+    },
+    {
+      "from": [
+        4.976,
+        8.64,
+        6.208
+      ],
+      "to": [
+        11.024,
+        9.536,
+        9.792
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            3,
+            3,
+            13.8,
+            4.6
+          ],
+          "texture": "#h_legion_bronze"
+        },
+        "north": {
+          "uv": [
+            1,
+            1,
+            11.8,
+            2.6
+          ],
+          "texture": "#h_legion_bronze"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            6.4,
+            1.6
+          ],
+          "texture": "#h_legion_bronze"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            10.4,
+            5.6
+          ],
+          "texture": "#h_legion_bronze"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            13.8,
+            9.4
+          ],
+          "texture": "#h_legion_bronze",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            12.8,
+            8.4
+          ],
+          "texture": "#h_legion_bronze",
+          "rotation": 180
+        }
+      }
+    },
+    {
+      "from": [
+        10.016,
+        9.536,
+        6.656
+      ],
+      "to": [
+        11.024,
+        13.344,
+        9.344
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            3,
+            3,
+            4.8,
+            9.8
+          ],
+          "texture": "#h_legion_brai"
+        },
+        "north": {
+          "uv": [
+            1,
+            1,
+            2.8,
+            7.8
+          ],
+          "texture": "#h_legion_brai"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            4.8,
+            6.8
+          ],
+          "texture": "#h_legion_brai"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            8.8,
+            10.8
+          ],
+          "texture": "#h_legion_brai"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            4.8,
+            7.8
+          ],
+          "texture": "#h_legion_brai",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            3.8,
+            6.8
+          ],
+          "texture": "#h_legion_brai",
+          "rotation": 180
+        }
+      }
+    },
+    {
+      "from": [
+        4.976,
+        9.536,
+        6.656
+      ],
+      "to": [
+        5.984,
+        13.344,
+        9.344
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            3,
+            3,
+            4.8,
+            9.8
+          ],
+          "texture": "#h_legion_brai"
+        },
+        "north": {
+          "uv": [
+            1,
+            1,
+            2.8,
+            7.8
+          ],
+          "texture": "#h_legion_brai"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            4.8,
+            6.8
+          ],
+          "texture": "#h_legion_brai"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            8.8,
+            10.8
+          ],
+          "texture": "#h_legion_brai"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            4.8,
+            7.8
+          ],
+          "texture": "#h_legion_brai",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            3.8,
+            6.8
+          ],
+          "texture": "#h_legion_brai",
+          "rotation": 180
+        }
+      }
+    },
+    {
+      "from": [
+        10.968,
+        11.104,
+        7.104
+      ],
+      "to": [
+        11.304,
+        12.896,
+        8.896
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            3,
+            3,
+            3.6,
+            6.2
+          ],
+          "texture": "#h_legion_or"
+        },
+        "north": {
+          "uv": [
+            1,
+            1,
+            1.6,
+            4.2
+          ],
+          "texture": "#h_legion_or"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            3.2,
+            3.2
+          ],
+          "texture": "#h_legion_or"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            7.2,
+            7.2
+          ],
+          "texture": "#h_legion_or"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            3.6,
+            6.2
+          ],
+          "texture": "#h_legion_or",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            2.6,
+            5.2
+          ],
+          "texture": "#h_legion_or",
+          "rotation": 180
+        }
+      }
+    },
+    {
+      "from": [
+        4.696,
+        11.104,
+        7.104
+      ],
+      "to": [
+        5.032,
+        12.896,
+        8.896
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            3,
+            3,
+            3.6,
+            6.2
+          ],
+          "texture": "#h_legion_or"
+        },
+        "north": {
+          "uv": [
+            1,
+            1,
+            1.6,
+            4.2
+          ],
+          "texture": "#h_legion_or"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            3.2,
+            3.2
+          ],
+          "texture": "#h_legion_or"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            7.2,
+            7.2
+          ],
+          "texture": "#h_legion_or"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            3.6,
+            6.2
+          ],
+          "texture": "#h_legion_or",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            2.6,
+            5.2
+          ],
+          "texture": "#h_legion_or",
+          "rotation": 180
+        }
+      }
+    },
+    {
+      "from": [
+        9.904,
+        13.344,
+        6.544
+      ],
+      "to": [
+        11.136,
+        13.792,
+        9.456
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            3,
+            3,
+            5.2,
+            3.8
+          ],
+          "texture": "#h_legion_bronze"
+        },
+        "north": {
+          "uv": [
+            1,
+            1,
+            3.2,
+            1.8
+          ],
+          "texture": "#h_legion_bronze"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            5.2,
+            0.8
+          ],
+          "texture": "#h_legion_bronze"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            9.2,
+            4.8
+          ],
+          "texture": "#h_legion_bronze"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            5.2,
+            8.2
+          ],
+          "texture": "#h_legion_bronze",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            4.2,
+            7.2
+          ],
+          "texture": "#h_legion_bronze",
+          "rotation": 180
+        }
+      }
+    },
+    {
+      "from": [
+        4.864,
+        13.344,
+        6.544
+      ],
+      "to": [
+        6.096,
+        13.792,
+        9.456
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            3,
+            3,
+            5.2,
+            3.8
+          ],
+          "texture": "#h_legion_bronze"
+        },
+        "north": {
+          "uv": [
+            1,
+            1,
+            3.2,
+            1.8
+          ],
+          "texture": "#h_legion_bronze"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            5.2,
+            0.8
+          ],
+          "texture": "#h_legion_bronze"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            9.2,
+            4.8
+          ],
+          "texture": "#h_legion_bronze"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            5.2,
+            8.2
+          ],
+          "texture": "#h_legion_bronze",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            4.2,
+            7.2
+          ],
+          "texture": "#h_legion_bronze",
+          "rotation": 180
+        }
+      }
+    },
+    {
+      "from": [
+        5.424,
+        8.976,
+        5.76
+      ],
+      "to": [
+        10.576,
+        9.312,
+        10.24
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            3,
+            3,
+            12.2,
+            3.6
+          ],
+          "texture": "#h_legion_or"
+        },
+        "north": {
+          "uv": [
+            1,
+            1,
+            10.2,
+            1.6
+          ],
+          "texture": "#h_legion_or"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            8,
+            0.6
+          ],
+          "texture": "#h_legion_or"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            12,
+            4.6
+          ],
+          "texture": "#h_legion_or"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            12.2,
+            11
+          ],
+          "texture": "#h_legion_or",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            11.2,
+            10
+          ],
+          "texture": "#h_legion_or",
+          "rotation": 180
+        }
+      }
+    },
+    {
+      "from": [
+        6.88,
+        10.992,
+        -2.64
+      ],
+      "to": [
+        9.12,
+        12.56,
+        20.88
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            3,
+            3,
+            7,
+            5.8
+          ],
+          "texture": "#h_legion_bois"
+        },
+        "north": {
+          "uv": [
+            1,
+            1,
+            5,
+            3.8
+          ],
+          "texture": "#h_legion_bois"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            2.8
+          ],
+          "texture": "#h_legion_bois"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            16,
+            6.8
+          ],
+          "texture": "#h_legion_bois"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            7,
+            16
+          ],
+          "texture": "#h_legion_bois",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            6,
+            16
+          ],
+          "texture": "#h_legion_bois",
+          "rotation": 180
+        }
+      }
+    },
+    {
+      "from": [
+        6.656,
+        10.768,
+        19.536
+      ],
+      "to": [
+        9.344,
+        12.784,
+        21.104
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            3,
+            3,
+            7.8,
+            6.6
+          ],
+          "texture": "#h_legion_bronze"
+        },
+        "north": {
+          "uv": [
+            1,
+            1,
+            5.8,
+            4.6
+          ],
+          "texture": "#h_legion_bronze"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            2.8,
+            3.6
+          ],
+          "texture": "#h_legion_bronze"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            6.8,
+            7.6
+          ],
+          "texture": "#h_legion_bronze"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            7.8,
+            5.8
+          ],
+          "texture": "#h_legion_bronze",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            6.8,
+            4.8
+          ],
+          "texture": "#h_legion_bronze",
+          "rotation": 180
+        }
+      }
+    },
+    {
+      "from": [
+        6.656,
+        10.768,
+        -2.976
+      ],
+      "to": [
+        9.344,
+        12.784,
+        -1.52
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            3,
+            3,
+            7.8,
+            6.6
+          ],
+          "texture": "#h_legion_bronze"
+        },
+        "north": {
+          "uv": [
+            1,
+            1,
+            5.8,
+            4.6
+          ],
+          "texture": "#h_legion_bronze"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            2.6,
+            3.6
+          ],
+          "texture": "#h_legion_bronze"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            6.6,
+            7.6
+          ],
+          "texture": "#h_legion_bronze"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            7.8,
+            5.6
+          ],
+          "texture": "#h_legion_bronze",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            6.8,
+            4.6
+          ],
+          "texture": "#h_legion_bronze",
+          "rotation": 180
+        }
+      }
+    },
+    {
+      "from": [
+        6.712,
+        10.824,
+        6.88
+      ],
+      "to": [
+        9.288,
+        12.728,
+        9.12
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            3,
+            3,
+            7.6,
+            6.4
+          ],
+          "texture": "#h_legion_fer"
+        },
+        "north": {
+          "uv": [
+            1,
+            1,
+            5.6,
+            4.4
+          ],
+          "texture": "#h_legion_fer"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            4,
+            3.4
+          ],
+          "texture": "#h_legion_fer"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            8,
+            7.4
+          ],
+          "texture": "#h_legion_fer"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            7.6,
+            7
+          ],
+          "texture": "#h_legion_fer",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            6.6,
+            6
+          ],
+          "texture": "#h_legion_fer",
+          "rotation": 180
+        }
+      }
+    },
+    {
+      "from": [
+        8.448,
+        12.56,
+        -2.08
+      ],
+      "to": [
+        9.008,
+        13.064,
+        18.64
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            3,
+            3,
+            4.0,
+            3.9
+          ],
+          "texture": "#h_legion_acier"
+        },
+        "north": {
+          "uv": [
+            1,
+            1,
+            2.0,
+            1.9
+          ],
+          "texture": "#h_legion_acier"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            0.9
+          ],
+          "texture": "#h_legion_acier"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            16,
+            4.9
+          ],
+          "texture": "#h_legion_acier"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            4.0,
+            16
+          ],
+          "texture": "#h_legion_acier",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            3.0,
+            16
+          ],
+          "texture": "#h_legion_acier",
+          "rotation": 180
+        }
+      }
+    },
+    {
+      "from": [
+        6.992,
+        12.56,
+        -2.08
+      ],
+      "to": [
+        7.552,
+        13.064,
+        18.64
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            3,
+            3,
+            4.0,
+            3.9
+          ],
+          "texture": "#h_legion_acier"
+        },
+        "north": {
+          "uv": [
+            1,
+            1,
+            2.0,
+            1.9
+          ],
+          "texture": "#h_legion_acier"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            0.9
+          ],
+          "texture": "#h_legion_acier"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            16,
+            4.9
+          ],
+          "texture": "#h_legion_acier"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            4.0,
+            16
+          ],
+          "texture": "#h_legion_acier",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            3.0,
+            16
+          ],
+          "texture": "#h_legion_acier",
+          "rotation": 180
+        }
+      }
+    },
+    {
+      "from": [
+        5.984,
+        11.552,
+        7.44
+      ],
+      "to": [
+        10.016,
+        12.448,
+        8.56
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            3,
+            3,
+            10.2,
+            4.6
+          ],
+          "texture": "#h_legion_or"
+        },
+        "north": {
+          "uv": [
+            1,
+            1,
+            8.2,
+            2.6
+          ],
+          "texture": "#h_legion_or"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            2,
+            1.6
+          ],
+          "texture": "#h_legion_or"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            6,
+            5.6
+          ],
+          "texture": "#h_legion_or"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            10.2,
+            5
+          ],
+          "texture": "#h_legion_or",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            9.2,
+            4
+          ],
+          "texture": "#h_legion_or",
+          "rotation": 180
+        }
+      }
+    },
+    {
+      "from": [
+        2.624,
+        8.976,
+        -1.296
+      ],
+      "to": [
+        13.376,
+        9.984,
+        2.736
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            3,
+            3,
+            16,
+            4.8
+          ],
+          "texture": "#h_legion_brai"
+        },
+        "north": {
+          "uv": [
+            1,
+            1,
+            16,
+            2.8
+          ],
+          "texture": "#h_legion_brai"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            7.2,
+            1.8
+          ],
+          "texture": "#h_legion_brai"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            11.2,
+            5.8
+          ],
+          "texture": "#h_legion_brai"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            16,
+            10.2
+          ],
+          "texture": "#h_legion_brai",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            16,
+            9.2
+          ],
+          "texture": "#h_legion_brai",
+          "rotation": 180
+        }
+      }
+    },
+    {
+      "from": [
+        2.624,
+        15.136,
+        -1.296
+      ],
+      "to": [
+        13.376,
+        16.144,
+        2.736
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            3,
+            3,
+            16,
+            4.8
+          ],
+          "texture": "#h_legion_brai"
+        },
+        "north": {
+          "uv": [
+            1,
+            1,
+            16,
+            2.8
+          ],
+          "texture": "#h_legion_brai"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            7.2,
+            1.8
+          ],
+          "texture": "#h_legion_brai"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            11.2,
+            5.8
+          ],
+          "texture": "#h_legion_brai"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            16,
+            10.2
+          ],
+          "texture": "#h_legion_brai",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            16,
+            9.2
+          ],
+          "texture": "#h_legion_brai",
+          "rotation": 180
+        }
+      }
+    },
+    {
+      "from": [
+        12.424,
+        9.984,
+        -0.96
+      ],
+      "to": [
+        13.432,
+        15.136,
+        2.4
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            3,
+            3,
+            4.8,
+            12.2
+          ],
+          "texture": "#h_legion_bois"
+        },
+        "north": {
+          "uv": [
+            1,
+            1,
+            2.8,
+            10.2
+          ],
+          "texture": "#h_legion_bois"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            6,
+            9.2
+          ],
+          "texture": "#h_legion_bois"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            10,
+            13.2
+          ],
+          "texture": "#h_legion_bois"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            4.8,
+            9
+          ],
+          "texture": "#h_legion_bois",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            3.8,
+            8
+          ],
+          "texture": "#h_legion_bois",
+          "rotation": 180
+        }
+      }
+    },
+    {
+      "from": [
+        2.568,
+        9.984,
+        -0.96
+      ],
+      "to": [
+        3.576,
+        15.136,
+        2.4
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            3,
+            3,
+            4.8,
+            12.2
+          ],
+          "texture": "#h_legion_bois"
+        },
+        "north": {
+          "uv": [
+            1,
+            1,
+            2.8,
+            10.2
+          ],
+          "texture": "#h_legion_bois"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            6,
+            9.2
+          ],
+          "texture": "#h_legion_bois"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            10,
+            13.2
+          ],
+          "texture": "#h_legion_bois"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            4.8,
+            9
+          ],
+          "texture": "#h_legion_bois",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            3.8,
+            8
+          ],
+          "texture": "#h_legion_bois",
+          "rotation": 180
+        }
+      }
+    },
+    {
+      "from": [
+        9.4,
+        9.984,
+        -0.96
+      ],
+      "to": [
+        10.184,
+        15.136,
+        2.4
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            3,
+            3,
+            4.4,
+            12.2
+          ],
+          "texture": "#h_legion_bois"
+        },
+        "north": {
+          "uv": [
+            1,
+            1,
+            2.4,
+            10.2
+          ],
+          "texture": "#h_legion_bois"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            6,
+            9.2
+          ],
+          "texture": "#h_legion_bois"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            10,
+            13.2
+          ],
+          "texture": "#h_legion_bois"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            4.4,
+            9
+          ],
+          "texture": "#h_legion_bois",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            3.4,
+            8
+          ],
+          "texture": "#h_legion_bois",
+          "rotation": 180
+        }
+      }
+    },
+    {
+      "from": [
+        5.816,
+        9.984,
+        -0.96
+      ],
+      "to": [
+        6.6,
+        15.136,
+        2.4
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            3,
+            3,
+            4.4,
+            12.2
+          ],
+          "texture": "#h_legion_bois"
+        },
+        "north": {
+          "uv": [
+            1,
+            1,
+            2.4,
+            10.2
+          ],
+          "texture": "#h_legion_bois"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            6,
+            9.2
+          ],
+          "texture": "#h_legion_bois"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            10,
+            13.2
+          ],
+          "texture": "#h_legion_bois"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            4.4,
+            9
+          ],
+          "texture": "#h_legion_bois",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            3.4,
+            8
+          ],
+          "texture": "#h_legion_bois",
+          "rotation": 180
+        }
+      }
+    },
+    {
+      "from": [
+        10.408,
+        8.584,
+        -0.288
+      ],
+      "to": [
+        12.2,
+        16.536,
+        1.728
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            3,
+            3,
+            6.2,
+            16
+          ],
+          "texture": "#h_legion_lin"
+        },
+        "north": {
+          "uv": [
+            1,
+            1,
+            4.2,
+            15.2
+          ],
+          "texture": "#h_legion_lin"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            3.6,
+            14.2
+          ],
+          "texture": "#h_legion_lin"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            7.6,
+            16
+          ],
+          "texture": "#h_legion_lin"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            6.2,
+            6.6
+          ],
+          "texture": "#h_legion_lin",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            5.2,
+            5.6
+          ],
+          "texture": "#h_legion_lin",
+          "rotation": 180
+        }
+      }
+    },
+    {
+      "from": [
+        3.8,
+        8.584,
+        -0.288
+      ],
+      "to": [
+        5.592,
+        16.536,
+        1.728
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            3,
+            3,
+            6.2,
+            16
+          ],
+          "texture": "#h_legion_lin"
+        },
+        "north": {
+          "uv": [
+            1,
+            1,
+            4.2,
+            15.2
+          ],
+          "texture": "#h_legion_lin"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            3.6,
+            14.2
+          ],
+          "texture": "#h_legion_lin"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            7.6,
+            16
+          ],
+          "texture": "#h_legion_lin"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            6.2,
+            6.6
+          ],
+          "texture": "#h_legion_lin",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            5.2,
+            5.6
+          ],
+          "texture": "#h_legion_lin",
+          "rotation": 180
+        }
+      }
+    },
+    {
+      "from": [
+        10.184,
+        8.304,
+        -0.512
+      ],
+      "to": [
+        12.424,
+        8.976,
+        1.952
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            3,
+            3,
+            7.0,
+            4.2
+          ],
+          "texture": "#h_legion_bronze"
+        },
+        "north": {
+          "uv": [
+            1,
+            1,
+            5.0,
+            2.2
+          ],
+          "texture": "#h_legion_bronze"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            4.4,
+            1.2
+          ],
+          "texture": "#h_legion_bronze"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            8.4,
+            5.2
+          ],
+          "texture": "#h_legion_bronze"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            7.0,
+            7.4
+          ],
+          "texture": "#h_legion_bronze",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            6.0,
+            6.4
+          ],
+          "texture": "#h_legion_bronze",
+          "rotation": 180
+        }
+      }
+    },
+    {
+      "from": [
+        3.576,
+        8.304,
+        -0.512
+      ],
+      "to": [
+        5.816,
+        8.976,
+        1.952
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            3,
+            3,
+            7.0,
+            4.2
+          ],
+          "texture": "#h_legion_bronze"
+        },
+        "north": {
+          "uv": [
+            1,
+            1,
+            5.0,
+            2.2
+          ],
+          "texture": "#h_legion_bronze"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            4.4,
+            1.2
+          ],
+          "texture": "#h_legion_bronze"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            8.4,
+            5.2
+          ],
+          "texture": "#h_legion_bronze"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            7.0,
+            7.4
+          ],
+          "texture": "#h_legion_bronze",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            6.0,
+            6.4
+          ],
+          "texture": "#h_legion_bronze",
+          "rotation": 180
+        }
+      }
+    },
+    {
+      "from": [
+        10.184,
+        16.144,
+        -0.512
+      ],
+      "to": [
+        12.424,
+        16.816,
+        1.952
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            3,
+            3,
+            7.0,
+            4.2
+          ],
+          "texture": "#h_legion_bronze"
+        },
+        "north": {
+          "uv": [
+            1,
+            1,
+            5.0,
+            2.2
+          ],
+          "texture": "#h_legion_bronze"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            4.4,
+            1.2
+          ],
+          "texture": "#h_legion_bronze"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            8.4,
+            5.2
+          ],
+          "texture": "#h_legion_bronze"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            7.0,
+            7.4
+          ],
+          "texture": "#h_legion_bronze",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            6.0,
+            6.4
+          ],
+          "texture": "#h_legion_bronze",
+          "rotation": 180
+        }
+      }
+    },
+    {
+      "from": [
+        3.576,
+        16.144,
+        -0.512
+      ],
+      "to": [
+        5.816,
+        16.816,
+        1.952
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            3,
+            3,
+            7.0,
+            4.2
+          ],
+          "texture": "#h_legion_bronze"
+        },
+        "north": {
+          "uv": [
+            1,
+            1,
+            5.0,
+            2.2
+          ],
+          "texture": "#h_legion_bronze"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            4.4,
+            1.2
+          ],
+          "texture": "#h_legion_bronze"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            8.4,
+            5.2
+          ],
+          "texture": "#h_legion_bronze"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            7.0,
+            7.4
+          ],
+          "texture": "#h_legion_bronze",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            6.0,
+            6.4
+          ],
+          "texture": "#h_legion_bronze",
+          "rotation": 180
+        }
+      }
+    },
+    {
+      "from": [
+        11.024,
+        8.024,
+        -0.96
+      ],
+      "to": [
+        11.584,
+        8.304,
+        2.4
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            3,
+            3,
+            4.0,
+            3.5
+          ],
+          "texture": "#h_legion_fer"
+        },
+        "north": {
+          "uv": [
+            1,
+            1,
+            2.0,
+            1.5
+          ],
+          "texture": "#h_legion_fer"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            6,
+            0.5
+          ],
+          "texture": "#h_legion_fer"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            10,
+            4.5
+          ],
+          "texture": "#h_legion_fer"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            4.0,
+            9
+          ],
+          "texture": "#h_legion_fer",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            3.0,
+            8
+          ],
+          "texture": "#h_legion_fer",
+          "rotation": 180
+        }
+      }
+    },
+    {
+      "from": [
+        4.416,
+        8.024,
+        -0.96
+      ],
+      "to": [
+        4.976,
+        8.304,
+        2.4
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            3,
+            3,
+            4.0,
+            3.5
+          ],
+          "texture": "#h_legion_fer"
+        },
+        "north": {
+          "uv": [
+            1,
+            1,
+            2.0,
+            1.5
+          ],
+          "texture": "#h_legion_fer"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            6,
+            0.5
+          ],
+          "texture": "#h_legion_fer"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            10,
+            4.5
+          ],
+          "texture": "#h_legion_fer"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            4.0,
+            9
+          ],
+          "texture": "#h_legion_fer",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            3.0,
+            8
+          ],
+          "texture": "#h_legion_fer",
+          "rotation": 180
+        }
+      }
+    },
+    {
+      "from": [
+        11.024,
+        16.816,
+        -0.96
+      ],
+      "to": [
+        11.584,
+        17.096,
+        2.4
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            3,
+            3,
+            4.0,
+            3.5
+          ],
+          "texture": "#h_legion_fer"
+        },
+        "north": {
+          "uv": [
+            1,
+            1,
+            2.0,
+            1.5
+          ],
+          "texture": "#h_legion_fer"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            6,
+            0.5
+          ],
+          "texture": "#h_legion_fer"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            10,
+            4.5
+          ],
+          "texture": "#h_legion_fer"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            4.0,
+            9
+          ],
+          "texture": "#h_legion_fer",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            3.0,
+            8
+          ],
+          "texture": "#h_legion_fer",
+          "rotation": 180
+        }
+      }
+    },
+    {
+      "from": [
+        4.416,
+        16.816,
+        -0.96
+      ],
+      "to": [
+        4.976,
+        17.096,
+        2.4
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            3,
+            3,
+            4.0,
+            3.5
+          ],
+          "texture": "#h_legion_fer"
+        },
+        "north": {
+          "uv": [
+            1,
+            1,
+            2.0,
+            1.5
+          ],
+          "texture": "#h_legion_fer"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            6,
+            0.5
+          ],
+          "texture": "#h_legion_fer"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            10,
+            4.5
+          ],
+          "texture": "#h_legion_fer"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            4.0,
+            9
+          ],
+          "texture": "#h_legion_fer",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            3.0,
+            8
+          ],
+          "texture": "#h_legion_fer",
+          "rotation": 180
+        }
+      }
+    },
+    {
+      "from": [
+        9.344,
+        8.864,
+        -1.632
+      ],
+      "to": [
+        13.544,
+        10.096,
+        -1.296
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            3,
+            3,
+            10.5,
+            5.2
+          ],
+          "texture": "#h_legion_or"
+        },
+        "north": {
+          "uv": [
+            1,
+            1,
+            8.5,
+            3.2
+          ],
+          "texture": "#h_legion_or"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            0.6,
+            2.2
+          ],
+          "texture": "#h_legion_or"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            4.6,
+            6.2
+          ],
+          "texture": "#h_legion_or"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            10.5,
+            3.6
+          ],
+          "texture": "#h_legion_or",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            9.5,
+            2.6
+          ],
+          "texture": "#h_legion_or",
+          "rotation": 180
+        }
+      }
+    },
+    {
+      "from": [
+        2.456,
+        8.864,
+        -1.632
+      ],
+      "to": [
+        6.656,
+        10.096,
+        -1.296
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            3,
+            3,
+            10.5,
+            5.2
+          ],
+          "texture": "#h_legion_or"
+        },
+        "north": {
+          "uv": [
+            1,
+            1,
+            8.5,
+            3.2
+          ],
+          "texture": "#h_legion_or"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            0.6,
+            2.2
+          ],
+          "texture": "#h_legion_or"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            4.6,
+            6.2
+          ],
+          "texture": "#h_legion_or"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            10.5,
+            3.6
+          ],
+          "texture": "#h_legion_or",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            9.5,
+            2.6
+          ],
+          "texture": "#h_legion_or",
+          "rotation": 180
+        }
+      }
+    },
+    {
+      "from": [
+        9.344,
+        15.024,
+        -1.632
+      ],
+      "to": [
+        13.544,
+        16.256,
+        -1.296
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            3,
+            3,
+            10.5,
+            5.2
+          ],
+          "texture": "#h_legion_or"
+        },
+        "north": {
+          "uv": [
+            1,
+            1,
+            8.5,
+            3.2
+          ],
+          "texture": "#h_legion_or"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            0.6,
+            2.2
+          ],
+          "texture": "#h_legion_or"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            4.6,
+            6.2
+          ],
+          "texture": "#h_legion_or"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            10.5,
+            3.6
+          ],
+          "texture": "#h_legion_or",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            9.5,
+            2.6
+          ],
+          "texture": "#h_legion_or",
+          "rotation": 180
+        }
+      }
+    },
+    {
+      "from": [
+        2.456,
+        15.024,
+        -1.632
+      ],
+      "to": [
+        6.656,
+        16.256,
+        -1.296
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            3,
+            3,
+            10.5,
+            5.2
+          ],
+          "texture": "#h_legion_or"
+        },
+        "north": {
+          "uv": [
+            1,
+            1,
+            8.5,
+            3.2
+          ],
+          "texture": "#h_legion_or"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            0.6,
+            2.2
+          ],
+          "texture": "#h_legion_or"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            4.6,
+            6.2
+          ],
+          "texture": "#h_legion_or"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            10.5,
+            3.6
+          ],
+          "texture": "#h_legion_or",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            9.5,
+            2.6
+          ],
+          "texture": "#h_legion_or",
+          "rotation": 180
+        }
+      }
+    },
+    {
+      "from": [
+        6.992,
+        16.144,
+        -0.064
+      ],
+      "to": [
+        9.008,
+        17.264,
+        1.504
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            3,
+            3,
+            6.6,
+            5.0
+          ],
+          "texture": "#h_legion_bronze"
+        },
+        "north": {
+          "uv": [
+            1,
+            1,
+            4.6,
+            3.0
+          ],
+          "texture": "#h_legion_bronze"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            2.8,
+            2.0
+          ],
+          "texture": "#h_legion_bronze"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            6.8,
+            6.0
+          ],
+          "texture": "#h_legion_bronze"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            6.6,
+            5.8
+          ],
+          "texture": "#h_legion_bronze",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            5.6,
+            4.8
+          ],
+          "texture": "#h_legion_bronze",
+          "rotation": 180
+        }
+      }
+    },
+    {
+      "from": [
+        7.44,
+        17.264,
+        0.272
+      ],
+      "to": [
+        8.56,
+        18.496,
+        1.168
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            3,
+            3,
+            5,
+            5.2
+          ],
+          "texture": "#h_legion_or"
+        },
+        "north": {
+          "uv": [
+            1,
+            1,
+            3,
+            3.2
+          ],
+          "texture": "#h_legion_or"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            1.6,
+            2.2
+          ],
+          "texture": "#h_legion_or"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            5.6,
+            6.2
+          ],
+          "texture": "#h_legion_or"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            5,
+            4.6
+          ],
+          "texture": "#h_legion_or",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            4,
+            3.6
+          ],
+          "texture": "#h_legion_or",
+          "rotation": 180
+        }
+      }
+    },
+    {
+      "from": [
+        5.312,
+        10.544,
+        17.296
+      ],
+      "to": [
+        10.688,
+        10.992,
+        19.2
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            3,
+            3,
+            12.6,
+            3.8
+          ],
+          "texture": "#h_legion_fer"
+        },
+        "north": {
+          "uv": [
+            1,
+            1,
+            10.6,
+            1.8
+          ],
+          "texture": "#h_legion_fer"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            3.4,
+            0.8
+          ],
+          "texture": "#h_legion_fer"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            7.4,
+            4.8
+          ],
+          "texture": "#h_legion_fer"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            12.6,
+            6.4
+          ],
+          "texture": "#h_legion_fer",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            11.6,
+            5.4
+          ],
+          "texture": "#h_legion_fer",
+          "rotation": 180
+        }
+      }
+    },
+    {
+      "from": [
+        10.016,
+        10.096,
+        17.072
+      ],
+      "to": [
+        10.688,
+        12.56,
+        19.424
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            3,
+            3,
+            4.2,
+            7.4
+          ],
+          "texture": "#h_legion_fer"
+        },
+        "north": {
+          "uv": [
+            1,
+            1,
+            2.2,
+            5.4
+          ],
+          "texture": "#h_legion_fer"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            4.2,
+            4.4
+          ],
+          "texture": "#h_legion_fer"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            8.2,
+            8.4
+          ],
+          "texture": "#h_legion_fer"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            4.2,
+            7.2
+          ],
+          "texture": "#h_legion_fer",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            3.2,
+            6.2
+          ],
+          "texture": "#h_legion_fer",
+          "rotation": 180
+        }
+      }
+    },
+    {
+      "from": [
+        5.312,
+        10.096,
+        17.072
+      ],
+      "to": [
+        5.984,
+        12.56,
+        19.424
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            3,
+            3,
+            4.2,
+            7.4
+          ],
+          "texture": "#h_legion_fer"
+        },
+        "north": {
+          "uv": [
+            1,
+            1,
+            2.2,
+            5.4
+          ],
+          "texture": "#h_legion_fer"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            4.2,
+            4.4
+          ],
+          "texture": "#h_legion_fer"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            8.2,
+            8.4
+          ],
+          "texture": "#h_legion_fer"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            4.2,
+            7.2
+          ],
+          "texture": "#h_legion_fer",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            3.2,
+            6.2
+          ],
+          "texture": "#h_legion_fer",
+          "rotation": 180
+        }
+      }
+    },
+    {
+      "from": [
+        3.744,
+        11.216,
+        17.856
+      ],
+      "to": [
+        12.256,
+        12.0,
+        18.64
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            3,
+            3,
+            16,
+            4.4
+          ],
+          "texture": "#h_legion_acier"
+        },
+        "north": {
+          "uv": [
+            1,
+            1,
+            16,
+            2.4
+          ],
+          "texture": "#h_legion_acier"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            1.4,
+            1.4
+          ],
+          "texture": "#h_legion_acier"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            5.4,
+            5.4
+          ],
+          "texture": "#h_legion_acier"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            16,
+            4.4
+          ],
+          "texture": "#h_legion_acier",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            16,
+            3.4
+          ],
+          "texture": "#h_legion_acier",
+          "rotation": 180
+        }
+      }
+    },
+    {
+      "from": [
+        12.256,
+        9.536,
+        17.8
+      ],
+      "to": [
+        12.928,
+        13.68,
+        18.696
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            3,
+            3,
+            4.2,
+            10.4
+          ],
+          "texture": "#h_legion_bois"
+        },
+        "north": {
+          "uv": [
+            1,
+            1,
+            2.2,
+            8.4
+          ],
+          "texture": "#h_legion_bois"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            1.6,
+            7.4
+          ],
+          "texture": "#h_legion_bois"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            5.6,
+            11.4
+          ],
+          "texture": "#h_legion_bois"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            4.2,
+            4.6
+          ],
+          "texture": "#h_legion_bois",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            3.2,
+            3.6
+          ],
+          "texture": "#h_legion_bois",
+          "rotation": 180
+        }
+      }
+    },
+    {
+      "from": [
+        3.072,
+        9.536,
+        17.8
+      ],
+      "to": [
+        3.744,
+        13.68,
+        18.696
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            3,
+            3,
+            4.2,
+            10.4
+          ],
+          "texture": "#h_legion_bois"
+        },
+        "north": {
+          "uv": [
+            1,
+            1,
+            2.2,
+            8.4
+          ],
+          "texture": "#h_legion_bois"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            1.6,
+            7.4
+          ],
+          "texture": "#h_legion_bois"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            5.6,
+            11.4
+          ],
+          "texture": "#h_legion_bois"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            4.2,
+            4.6
+          ],
+          "texture": "#h_legion_bois",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            3.2,
+            3.6
+          ],
+          "texture": "#h_legion_bois",
+          "rotation": 180
+        }
+      }
+    },
+    {
+      "from": [
+        12.312,
+        11.16,
+        16.344
+      ],
+      "to": [
+        12.984,
+        12.056,
+        20.152
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            3,
+            3,
+            4.2,
+            4.6
+          ],
+          "texture": "#h_legion_bois"
+        },
+        "north": {
+          "uv": [
+            1,
+            1,
+            2.2,
+            2.6
+          ],
+          "texture": "#h_legion_bois"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            6.8,
+            1.6
+          ],
+          "texture": "#h_legion_bois"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            10.8,
+            5.6
+          ],
+          "texture": "#h_legion_bois"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            4.2,
+            9.8
+          ],
+          "texture": "#h_legion_bois",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            3.2,
+            8.8
+          ],
+          "texture": "#h_legion_bois",
+          "rotation": 180
+        }
+      }
+    },
+    {
+      "from": [
+        3.016,
+        11.16,
+        16.344
+      ],
+      "to": [
+        3.688,
+        12.056,
+        20.152
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            3,
+            3,
+            4.2,
+            4.6
+          ],
+          "texture": "#h_legion_bois"
+        },
+        "north": {
+          "uv": [
+            1,
+            1,
+            2.2,
+            2.6
+          ],
+          "texture": "#h_legion_bois"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            6.8,
+            1.6
+          ],
+          "texture": "#h_legion_bois"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            10.8,
+            5.6
+          ],
+          "texture": "#h_legion_bois"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            4.2,
+            9.8
+          ],
+          "texture": "#h_legion_bois",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            3.2,
+            8.8
+          ],
+          "texture": "#h_legion_bois",
+          "rotation": 180
+        }
+      }
+    },
+    {
+      "from": [
+        6.32,
+        10.992,
+        17.632
+      ],
+      "to": [
+        9.68,
+        12.224,
+        18.864
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            3,
+            3,
+            9,
+            5.2
+          ],
+          "texture": "#h_legion_lin"
+        },
+        "north": {
+          "uv": [
+            1,
+            1,
+            7,
+            3.2
+          ],
+          "texture": "#h_legion_lin"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            2.2,
+            2.2
+          ],
+          "texture": "#h_legion_lin"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            6.2,
+            6.2
+          ],
+          "texture": "#h_legion_lin"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            9,
+            5.2
+          ],
+          "texture": "#h_legion_lin",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            8,
+            4.2
+          ],
+          "texture": "#h_legion_lin",
+          "rotation": 180
+        }
+      }
+    },
+    {
+      "from": [
+        11.304,
+        11.832,
+        0.16
+      ],
+      "to": [
+        19.48,
+        13.176,
+        1.28
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            3,
+            3,
+            16,
+            5.4
+          ],
+          "texture": "#h_legion_bois"
+        },
+        "north": {
+          "uv": [
+            1,
+            1,
+            15.6,
+            3.4
+          ],
+          "texture": "#h_legion_bois"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            2,
+            2.4
+          ],
+          "texture": "#h_legion_bois"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            6,
+            6.4
+          ],
+          "texture": "#h_legion_bois"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            16,
+            5
+          ],
+          "texture": "#h_legion_bois",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            16,
+            4
+          ],
+          "texture": "#h_legion_bois",
+          "rotation": 180
+        }
+      }
+    },
+    {
+      "from": [
+        18.304,
+        11.664,
+        -0.064
+      ],
+      "to": [
+        19.704,
+        13.344,
+        1.504
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            3,
+            3,
+            5.5,
+            6.0
+          ],
+          "texture": "#h_legion_bronze"
+        },
+        "north": {
+          "uv": [
+            1,
+            1,
+            3.5,
+            4.0
+          ],
+          "texture": "#h_legion_bronze"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            2.8,
+            3.0
+          ],
+          "texture": "#h_legion_bronze"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            6.8,
+            7.0
+          ],
+          "texture": "#h_legion_bronze"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            5.5,
+            5.8
+          ],
+          "texture": "#h_legion_bronze",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            4.5,
+            4.8
+          ],
+          "texture": "#h_legion_bronze",
+          "rotation": 180
+        }
+      }
+    },
+    {
+      "from": [
+        15.392,
+        11.72,
+        0.048
+      ],
+      "to": [
+        16.176,
+        13.288,
+        1.392
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            3,
+            3,
+            4.4,
+            5.8
+          ],
+          "texture": "#h_legion_fer"
+        },
+        "north": {
+          "uv": [
+            1,
+            1,
+            2.4,
+            3.8
+          ],
+          "texture": "#h_legion_fer"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            2.4,
+            2.8
+          ],
+          "texture": "#h_legion_fer"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            6.4,
+            6.8
+          ],
+          "texture": "#h_legion_fer"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            4.4,
+            5.4
+          ],
+          "texture": "#h_legion_fer",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            3.4,
+            4.4
+          ],
+          "texture": "#h_legion_fer",
+          "rotation": 180
+        }
+      }
+    },
+    {
+      "from": [
+        13.04,
+        11.72,
+        0.048
+      ],
+      "to": [
+        13.824,
+        13.288,
+        1.392
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            3,
+            3,
+            4.4,
+            5.8
+          ],
+          "texture": "#h_legion_fer"
+        },
+        "north": {
+          "uv": [
+            1,
+            1,
+            2.4,
+            3.8
+          ],
+          "texture": "#h_legion_fer"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            2.4,
+            2.8
+          ],
+          "texture": "#h_legion_fer"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            6.4,
+            6.8
+          ],
+          "texture": "#h_legion_fer"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            4.4,
+            5.4
+          ],
+          "texture": "#h_legion_fer",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            3.4,
+            4.4
+          ],
+          "texture": "#h_legion_fer",
+          "rotation": 180
+        }
+      }
+    },
+    {
+      "from": [
+        19.704,
+        12.224,
+        0.384
+      ],
+      "to": [
+        20.152,
+        12.784,
+        1.056
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            3,
+            3,
+            3.8,
+            4.0
+          ],
+          "texture": "#h_legion_or"
+        },
+        "north": {
+          "uv": [
+            1,
+            1,
+            1.8,
+            2.0
+          ],
+          "texture": "#h_legion_or"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            1.2,
+            1.0
+          ],
+          "texture": "#h_legion_or"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            5.2,
+            5.0
+          ],
+          "texture": "#h_legion_or"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            3.8,
+            4.2
+          ],
+          "texture": "#h_legion_or",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            2.8,
+            3.2
+          ],
+          "texture": "#h_legion_or",
+          "rotation": 180
+        }
+      }
+    },
+    {
+      "from": [
+        -3.48,
+        11.832,
+        0.16
+      ],
+      "to": [
+        4.696,
+        13.176,
+        1.28
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            3,
+            16,
+            5.4
+          ],
+          "texture": "#h_legion_bois"
+        },
+        "south": {
+          "uv": [
+            1,
+            1,
+            15.6,
+            3.4
+          ],
+          "texture": "#h_legion_bois"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            2,
+            2.4
+          ],
+          "texture": "#h_legion_bois"
+        },
+        "west": {
+          "uv": [
+            4,
+            4,
+            6,
+            6.4
+          ],
+          "texture": "#h_legion_bois"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            16,
+            5
+          ],
+          "texture": "#h_legion_bois",
+          "rotation": 0
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            16,
+            4
+          ],
+          "texture": "#h_legion_bois",
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -3.704,
+        11.664,
+        -0.064
+      ],
+      "to": [
+        -2.304,
+        13.344,
+        1.504
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            3,
+            5.5,
+            6.0
+          ],
+          "texture": "#h_legion_bronze"
+        },
+        "south": {
+          "uv": [
+            1,
+            1,
+            3.5,
+            4.0
+          ],
+          "texture": "#h_legion_bronze"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            2.8,
+            3.0
+          ],
+          "texture": "#h_legion_bronze"
+        },
+        "west": {
+          "uv": [
+            4,
+            4,
+            6.8,
+            7.0
+          ],
+          "texture": "#h_legion_bronze"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            5.5,
+            5.8
+          ],
+          "texture": "#h_legion_bronze",
+          "rotation": 0
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            4.5,
+            4.8
+          ],
+          "texture": "#h_legion_bronze",
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -0.176,
+        11.72,
+        0.048
+      ],
+      "to": [
+        0.608,
+        13.288,
+        1.392
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            3,
+            4.4,
+            5.8
+          ],
+          "texture": "#h_legion_fer"
+        },
+        "south": {
+          "uv": [
+            1,
+            1,
+            2.4,
+            3.8
+          ],
+          "texture": "#h_legion_fer"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            2.4,
+            2.8
+          ],
+          "texture": "#h_legion_fer"
+        },
+        "west": {
+          "uv": [
+            4,
+            4,
+            6.4,
+            6.8
+          ],
+          "texture": "#h_legion_fer"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            4.4,
+            5.4
+          ],
+          "texture": "#h_legion_fer",
+          "rotation": 0
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            3.4,
+            4.4
+          ],
+          "texture": "#h_legion_fer",
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "from": [
+        2.176,
+        11.72,
+        0.048
+      ],
+      "to": [
+        2.96,
+        13.288,
+        1.392
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            3,
+            4.4,
+            5.8
+          ],
+          "texture": "#h_legion_fer"
+        },
+        "south": {
+          "uv": [
+            1,
+            1,
+            2.4,
+            3.8
+          ],
+          "texture": "#h_legion_fer"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            2.4,
+            2.8
+          ],
+          "texture": "#h_legion_fer"
+        },
+        "west": {
+          "uv": [
+            4,
+            4,
+            6.4,
+            6.8
+          ],
+          "texture": "#h_legion_fer"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            4.4,
+            5.4
+          ],
+          "texture": "#h_legion_fer",
+          "rotation": 0
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            3.4,
+            4.4
+          ],
+          "texture": "#h_legion_fer",
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -4.152,
+        12.224,
+        0.384
+      ],
+      "to": [
+        -3.704,
+        12.784,
+        1.056
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            3,
+            3.8,
+            4.0
+          ],
+          "texture": "#h_legion_or"
+        },
+        "south": {
+          "uv": [
+            1,
+            1,
+            1.8,
+            2.0
+          ],
+          "texture": "#h_legion_or"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            1.2,
+            1.0
+          ],
+          "texture": "#h_legion_or"
+        },
+        "west": {
+          "uv": [
+            4,
+            4,
+            5.2,
+            5.0
+          ],
+          "texture": "#h_legion_or"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            3.8,
+            4.2
+          ],
+          "texture": "#h_legion_or",
+          "rotation": 0
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            2.8,
+            3.2
+          ],
+          "texture": "#h_legion_or",
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -2.92,
+        12.336,
+        0.608
+      ],
+      "to": [
+        18.92,
+        12.784,
+        0.832
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            7,
+            16,
+            8
+          ],
+          "texture": "#h_legion_lin"
+        },
+        "north": {
+          "uv": [
+            0,
+            7,
+            16,
+            8
+          ],
+          "texture": "#h_legion_lin"
+        },
+        "up": {
+          "uv": [
+            0,
+            7,
+            16,
+            8
+          ],
+          "texture": "#h_legion_lin",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            0,
+            7,
+            16,
+            8
+          ],
+          "texture": "#h_legion_lin",
+          "rotation": 180
+        }
+      }
+    }
+  ]
+}

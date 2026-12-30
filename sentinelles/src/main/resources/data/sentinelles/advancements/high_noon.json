@@ -1,0 +1,44 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "behemothmoon"
+    }
+  ],
+  "parent": "sentinelles:heliorite_turret",
+  "display": {
+    "icon": {
+      "item": "behemothmoon:heliorite"
+    },
+    "title": {
+      "translate": "advancements.sentinelles.high_noon.title"
+    },
+    "description": {
+      "translate": "advancements.sentinelles.high_noon.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "turret": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "killing_blow": {
+          "tags": [
+            {
+              "id": "sentinelles:is_solar",
+              "expected": true
+            }
+          ]
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "turret"
+    ]
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "conditions": [
+    {
+      "type": "forge:item_exists",
+      "item": "behemothmoon:sanguinite_ingot"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "behemothmoon:charred_planks"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "behemothmoon:sanguinite_ingot"
+    },
+    {
+      "item": "behemothmoon:charred_planks"
+    },
+    {
+      "item": "minecraft:string"
+    }
+  ],
+  "result": {
+    "item": "sentinelles:ballista_bolt",
+    "count": 12
+  }
+}

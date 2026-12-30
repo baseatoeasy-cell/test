@@ -1,0 +1,49 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#behemothmoon:scarlet_natives",
+      "required": false
+    },
+    {
+      "id": "behemothmoon:drake_de_vesh",
+      "required": false
+    },
+    {
+      "id": "behemothmoon:spectre_infernal",
+      "required": false
+    },
+    {
+      "id": "behemothmoon:behemoth_ravager",
+      "required": false
+    },
+    {
+      "id": "behemothmoon:behemoth_ravager_minion",
+      "required": false
+    },
+    {
+      "id": "behemothmoon:behemoth_stalker",
+      "required": false
+    },
+    {
+      "id": "behemothmoon:behemoth_burrower",
+      "required": false
+    },
+    {
+      "id": "behemothmoon:behemoth_deep_burrower",
+      "required": false
+    },
+    {
+      "id": "behemothmoon:behemoth_burrower_fragment",
+      "required": false
+    },
+    {
+      "id": "behemothmoon:sautefaille_du_croissant",
+      "required": false
+    },
+    {
+      "id": "behemothmoon:kraken_des_profondeurs",
+      "required": false
+    }
+  ]
+}

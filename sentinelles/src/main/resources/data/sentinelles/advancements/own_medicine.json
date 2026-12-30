@@ -1,0 +1,44 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "behemothmoon"
+    }
+  ],
+  "parent": "sentinelles:ballista_turret",
+  "display": {
+    "icon": {
+      "item": "behemothmoon:legion_banniere_korvath"
+    },
+    "title": {
+      "translate": "advancements.sentinelles.own_medicine.title"
+    },
+    "description": {
+      "translate": "advancements.sentinelles.own_medicine.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "bolt": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "#behemothmoon:scarlet_natives"
+        },
+        "killing_blow": {
+          "direct_entity": {
+            "type": "sentinelles:ballista_bolt"
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "bolt"
+    ]
+  ]
+}

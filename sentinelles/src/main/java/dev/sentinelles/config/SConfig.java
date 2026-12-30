@@ -20,6 +20,7 @@ public final class SConfig {
     public static final ForgeConfigSpec.IntValue SCAN_INTERVAL;
     public static final ForgeConfigSpec.IntValue MAX_TURRETS_PER_PLAYER;
     public static final ForgeConfigSpec.IntValue MAX_SCULK_PER_PLAYER;
+    public static final ForgeConfigSpec.IntValue MAX_HELIORITE_PER_PLAYER;
     public static final ForgeConfigSpec.BooleanValue PROTECT_TURRETS;
     public static final ForgeConfigSpec.BooleanValue OPS_BYPASS;
     public static final ForgeConfigSpec.DoubleValue SOUND_VOLUME;
@@ -55,6 +56,8 @@ public final class SConfig {
                 .defineInRange("maxTurretsPerPlayer", 24, 0, 10_000);
         MAX_SCULK_PER_PLAYER = b.comment("Maximum number of sculk turrets one player can own (0 = no limit).")
                 .defineInRange("maxSculkTurretsPerPlayer", 3, 0, 10_000);
+        MAX_HELIORITE_PER_PLAYER = b.comment("Maximum number of heliorite turrets one player can own (0 = no limit).")
+                .defineInRange("maxHelioriteTurretsPerPlayer", 3, 0, 10_000);
         PROTECT_TURRETS = b.comment("Only the owner and their team can open or break a turret.")
                 .define("protectTurrets", true);
         OPS_BYPASS = b.comment("Operators (permission level 2+) can open and break any turret.")
@@ -159,6 +162,10 @@ public final class SConfig {
 
     public static int maxSculk() {
         return get(MAX_SCULK_PER_PLAYER::get, 3);
+    }
+
+    public static int maxHeliorite() {
+        return get(MAX_HELIORITE_PER_PLAYER::get, 3);
     }
 
     public static boolean protect() {

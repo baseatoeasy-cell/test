@@ -1,0 +1,48 @@
+{
+  "conditions": [
+    {
+      "type": "forge:item_exists",
+      "item": "behemothmoon:coeur_de_lava_golem"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "behemothmoon:heliorite"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "behemothmoon:sanguinite_block"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "behemothmoon:selenite_gem"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GHG",
+    "HTH",
+    "BCB"
+  ],
+  "key": {
+    "G": {
+      "item": "behemothmoon:selenite_gem"
+    },
+    "H": {
+      "item": "behemothmoon:heliorite"
+    },
+    "T": {
+      "item": "sentinelles:sculk_turret"
+    },
+    "B": {
+      "item": "behemothmoon:sanguinite_block"
+    },
+    "C": {
+      "item": "behemothmoon:coeur_de_lava_golem"
+    }
+  },
+  "result": {
+    "item": "sentinelles:heliorite_turret",
+    "count": 1
+  }
+}

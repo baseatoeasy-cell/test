@@ -1,0 +1,44 @@
+{
+  "conditions": [
+    {
+      "type": "forge:item_exists",
+      "item": "behemothmoon:fragment_de_basalte"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "behemothmoon:legion_baliste"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "behemothmoon:sanguinite_ingot"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SRS",
+    "SBS",
+    "VFV"
+  ],
+  "key": {
+    "S": {
+      "item": "behemothmoon:sanguinite_ingot"
+    },
+    "R": {
+      "item": "minecraft:redstone_block"
+    },
+    "B": {
+      "item": "behemothmoon:legion_baliste"
+    },
+    "F": {
+      "item": "sentinelles:turret_frame"
+    },
+    "V": {
+      "item": "behemothmoon:fragment_de_basalte"
+    }
+  },
+  "result": {
+    "item": "sentinelles:ballista_turret",
+    "count": 1
+  }
+}

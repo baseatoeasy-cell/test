@@ -54,6 +54,9 @@ public final class ModBlocks {
             case SUPPORT -> props.mapColor(MapColor.GOLD).sound(SoundType.AMETHYST).lightLevel(s -> 7);
             case SCULK -> props.mapColor(MapColor.COLOR_CYAN).sound(SoundType.SCULK_CATALYST).strength(6.0F, 30.0F)
                     .lightLevel(s -> 5);
+            case HELIORITE -> props.mapColor(MapColor.GOLD).sound(SoundType.NETHERITE_BLOCK).strength(6.0F, 30.0F)
+                    .lightLevel(s -> 9);
+            case BALLISTA -> props.mapColor(MapColor.COLOR_RED).sound(SoundType.WOOD).strength(5.0F, 16.0F);
             default -> props.mapColor(MapColor.METAL).sound(SoundType.METAL);
         };
     }

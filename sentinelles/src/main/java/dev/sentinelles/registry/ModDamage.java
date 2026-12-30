@@ -17,6 +17,8 @@ public final class ModDamage {
     public static final ResourceKey<DamageType> TURRET_FIRE = ResourceKey.create(Registries.DAMAGE_TYPE, Sentinelles.id("turret_fire"));
     public static final ResourceKey<DamageType> TURRET_SONIC = ResourceKey.create(Registries.DAMAGE_TYPE, Sentinelles.id("turret_sonic"));
 
+    public static final ResourceKey<DamageType> TURRET_SOLAR = ResourceKey.create(Registries.DAMAGE_TYPE, Sentinelles.id("turret_solar"));
+
     public static DamageSource source(Level level, ResourceKey<DamageType> key) {
         return new DamageSource(level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(key));
     }
@@ -31,7 +33,7 @@ public final class ModDamage {
     }
 
     public static boolean isTurretDamage(DamageSource source) {
-        return source.is(TURRET) || source.is(TURRET_SONIC) || source.is(TURRET_FIRE);
+        return source.is(TURRET) || source.is(TURRET_SONIC) || source.is(TURRET_FIRE) || source.is(TURRET_SOLAR);
     }
 
     private ModDamage() {

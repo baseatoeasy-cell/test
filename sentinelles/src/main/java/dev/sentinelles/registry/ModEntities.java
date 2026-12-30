@@ -19,6 +19,13 @@ public final class ModEntities {
                     .updateInterval(1)
                     .build(Sentinelles.MOD_ID + ":mortar_shell"));
 
+    public static final RegistryObject<EntityType<dev.sentinelles.entity.BallistaBolt>> BALLISTA_BOLT = ENTITIES.register("ballista_bolt",
+            () -> EntityType.Builder.<dev.sentinelles.entity.BallistaBolt>of(dev.sentinelles.entity.BallistaBolt::new, MobCategory.MISC)
+                    .sized(0.5F, 0.5F)
+                    .clientTrackingRange(8)
+                    .updateInterval(2)
+                    .build(Sentinelles.MOD_ID + ":ballista_bolt"));
+
     private ModEntities() {
     }
 }

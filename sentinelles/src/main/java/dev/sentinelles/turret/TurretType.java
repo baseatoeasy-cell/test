@@ -30,10 +30,14 @@ public enum TurretType {
     /** Never shoots; heals and protects allies around it (FE energy). */
     SUPPORT("support", Resource.ENERGY, 3.0, 10, 60, 400, 50_000, false, false, 0),
     /** Endgame: Warden-like sonic boom. Goes through walls, ignores armor. Very energy hungry. */
-    SCULK("sculk", Resource.ENERGY, 18.0, 22, 100, 25_000, 500_000, false, false, 0);
+    SCULK("sculk", Resource.ENERGY, 18.0, 22, 100, 25_000, 500_000, false, false, 0),
+    /** Behemoth Moon: a beam of sunlight that burns harder the longer it stays on the same target (FE energy). */
+    HELIORITE("heliorite", Resource.ENERGY, 14.0, 28, 10, 5_000, 1_000_000, false, true, 0),
+    /** Behemoth Moon: the Scarlet Legion's ballista. Slow, very long range, heavy bolts that go through a whole line. */
+    BALLISTA("ballista", Resource.BOLTS, 45.0, 44, 60, 1, 0, false, true, 1);
 
     public enum Resource {
-        ARROWS, BULLETS, SHELLS, HARPOONS, ARCANE, ENERGY
+        ARROWS, BULLETS, SHELLS, HARPOONS, ARCANE, ENERGY, BOLTS
     }
 
     private final String id;
@@ -131,6 +135,16 @@ public enum TurretType {
         return resource != Resource.ENERGY;
     }
 
+    /** Made of Behemoth Moon's materials: without that mod these turrets have no recipe and stay out of the menus. */
+    public boolean fromBehemoon() {
+        return this == HELIORITE || this == BALLISTA;
+    }
+
+    /** The heliorite turret: its beam gathers strength on one target. */
+    public boolean focuses() {
+        return this == HELIORITE;
+    }
+
     /** The support turret heals instead of shooting. */
     public boolean isSupport() {
         return this == SUPPORT;
@@ -162,6 +176,7 @@ public enum TurretType {
             case HARPOONS -> stack.is(ModItems.HARPOON.get());
             case ARCANE -> arcaneValue(stack) > 0;
             case ENERGY -> false;
+            case BOLTS -> stack.is(ModItems.BALLISTA_BOLT.get());
         };
     }
 

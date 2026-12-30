@@ -138,6 +138,13 @@ public final class SentinellesGameTests {
         RecipeManager recipes = helper.getLevel().getRecipeManager();
         RegistryAccess access = helper.getLevel().registryAccess();
         for (TurretType type : TurretType.values()) {
+            if (type.fromBehemoon()) {
+                // made of Behemoth Moon's materials: nothing without that mod
+                if (recipes.byKey(Sentinelles.id(type.blockId())).isPresent()) {
+                    throw new GameTestAssertException(type.blockId() + " is craftable although Behemoth Moon is missing");
+                }
+                continue;
+            }
             Item item = ModItems.TURRETS.get(type).get();
             boolean craftable = false;
             for (Recipe<?> recipe : recipes.getRecipes()) {
@@ -289,6 +296,57 @@ public final class SentinellesGameTests {
         helper.succeedWhen(() -> {
             assertHurt(first, "first husk / " + describe(turret));
             assertHurt(second, "second husk (chain) / " + describe(turret));
+            done(helper, pos);
+        });
+    }
+
+    /** One bolt goes through the whole line, past an animal that it leaves alone. */
+    @GameTest(template = ARENA, timeoutTicks = 200, batch = "ballistaPierces")
+    public static void ballistaPierces(GameTestHelper helper) {
+        TurretBlockEntity turret = place(helper, TurretType.BALLISTA, TURRET);
+        load(turret, new ItemStack(ModItems.BALLISTA_BOLT.get(), 16), true);
+        Mob first = dummy(helper, EntityType.HUSK, new BlockPos(7, 2, 8));
+        Mob second = dummy(helper, EntityType.HUSK, new BlockPos(9, 2, 8));
+        Mob third = dummy(helper, EntityType.HUSK, new BlockPos(11, 2, 8));
+        Mob pig = dummy(helper, EntityType.PIG, new BlockPos(13, 2, 8));
+        helper.runAfterDelay(35, () -> {
+            assertHurt(first, "first husk / " + describe(turret));
+            assertHurt(second, "second husk / " + describe(turret));
+            assertHurt(third, "third husk / " + describe(turret));
+            assertUnhurt(pig, "pig behind them / " + describe(turret));
+            if (turret.inventory().countAmmo() != 15) {
+                throw new GameTestAssertException("one bolt should have done it: " + turret.inventory().countAmmo() + " left");
+            }
+            done(helper, TURRET);
+        });
+    }
+
+    /** The same target: each pulse of the beam is stronger, up to three times the first. */
+    @GameTest(template = ARENA, timeoutTicks = 260, batch = "sunGathersStrength")
+    public static void sunGathersStrength(GameTestHelper helper) {
+        BlockPos pos = new BlockPos(4, 2, 8);
+        TurretBlockEntity turret = place(helper, TurretType.HELIORITE, pos);
+        power(turret);
+        Mob golem = dummy(helper, EntityType.HUSK, new BlockPos(11, 2, 8));
+        golem.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(149);
+        golem.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR).setBaseValue(0);
+        golem.setHealth(golem.getMaxHealth());
+        float[] seen = {golem.getHealth(), 0, 0};
+        helper.onEachTick(() -> {
+            float lost = seen[0] - golem.getHealth();
+            if (lost > 0) {
+                if (seen[1] == 0) {
+                    seen[1] = lost;
+                }
+                seen[2] = lost;
+                golem.setHealth(golem.getMaxHealth());
+            }
+            seen[0] = golem.getHealth();
+        });
+        helper.runAfterDelay(200, () -> {
+            if (Math.abs(seen[1] - 14) > 0.6 || Math.abs(seen[2] - 42) > 0.6) {
+                throw new GameTestAssertException("first pulse " + seen[1] + ", last " + seen[2] + " / " + describe(turret));
+            }
             done(helper, pos);
         });
     }

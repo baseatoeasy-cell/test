@@ -162,6 +162,13 @@ public class TurretScreen extends AbstractContainerScreen<TurretMenu> {
                 graphics.fill(x + 9, y + 64, x + 9 + width, y + 66, 0xFFFF7A6A);
             }
         }
+        if (type.focuses()) {
+            int focus = menu.data(TurretBlockEntity.DATA_HEAT);
+            graphics.fill(x + 8, y + 64, x + 80, y + 78, BAR_BACK);
+            int width = (int) (70 * Math.min(focus, 100) / 100.0);
+            graphics.fill(x + 9, y + 65, x + 9 + width, y + 77, 0xFFE0A030);
+            graphics.fill(x + 9, y + 65, x + 9 + width, y + 68, 0xFFFFE9A8);
+        }
         if (type.usesHeat()) {
             int heat = menu.data(TurretBlockEntity.DATA_HEAT);
             graphics.fill(x + 8, y + 83, x + 80, y + 89, BAR_BACK);
@@ -181,6 +188,11 @@ public class TurretScreen extends AbstractContainerScreen<TurretMenu> {
             Component text = Component.literal(k + "k / " + (type.energyCapacity() / 1000) + "k FE");
             int textY = type.usesEnergy() ? 23 : 67;
             graphics.drawString(font, text, 44 - font.width(text) / 2, textY, 0xFFFFFF, true);
+        }
+        if (type.focuses()) {
+            Component text = Component.translatable("gui.sentinelles.focus", String.format(Locale.ROOT, "%.1f",
+                    1.0 + (TurretBlockEntity.FOCUS_POWER - 1.0) * menu.data(TurretBlockEntity.DATA_HEAT) / 100.0));
+            graphics.drawString(font, text, 44 - font.width(text) / 2, 67, 0xFFFFFF, true);
         }
         int status = menu.data(TurretBlockEntity.DATA_STATUS);
         graphics.drawString(font, Component.translatable("gui.sentinelles.status." + status), 8, 96, statusColor(status), false);
@@ -246,6 +258,8 @@ public class TurretScreen extends AbstractContainerScreen<TurretMenu> {
                     menu.data(TurretBlockEntity.DATA_BURN_PERMILLE) / 10, menu.data(TurretBlockEntity.DATA_FUEL)), mouseX, mouseY);
         } else if (type.needsFuel() && rx >= 8 && rx < 44 && ry >= 62 && ry < 80 && isEmptyHover()) {
             graphics.renderTooltip(font, Component.translatable("gui.sentinelles.tip.fuel"), mouseX, mouseY);
+        } else if (type.focuses() && rx >= 8 && rx < 80 && ry >= 64 && ry < 78) {
+            graphics.renderTooltip(font, Component.translatable("gui.sentinelles.tip.focus"), mouseX, mouseY);
         } else if (type.usesHeat() && rx >= 8 && rx < 80 && ry >= 83 && ry < 89) {
             graphics.renderTooltip(font, Component.translatable("gui.sentinelles.tip.heat",
                     menu.data(TurretBlockEntity.DATA_HEAT)), mouseX, mouseY);

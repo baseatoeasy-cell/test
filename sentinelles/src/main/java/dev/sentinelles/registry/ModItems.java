@@ -22,7 +22,7 @@ public final class ModItems {
 
     static {
         for (TurretType type : TurretType.values()) {
-            Rarity rarity = type == TurretType.SCULK ? Rarity.EPIC
+            Rarity rarity = type == TurretType.SCULK || type == TurretType.HELIORITE ? Rarity.EPIC
                     : type == TurretType.CROSSBOW ? Rarity.COMMON : Rarity.UNCOMMON;
             TURRETS.put(type, ITEMS.register(type.blockId(),
                     () -> new TurretBlockItem(ModBlocks.turret(type), new Item.Properties().rarity(rarity))));
@@ -47,6 +47,10 @@ public final class ModItems {
     /** Ammunition of the aquatic turret. */
     public static final RegistryObject<Item> HARPOON = ITEMS.register("harpoon",
             () -> new TooltipItem(new Item.Properties().stacksTo(32), "item.sentinelles.harpoon.desc"));
+
+    /** Ammunition of the Legion's ballista. */
+    public static final RegistryObject<Item> BALLISTA_BOLT = ITEMS.register("ballista_bolt",
+            () -> new TooltipItem(new Item.Properties(), "item.sentinelles.ballista_bolt.desc"));
 
     public static final RegistryObject<Item> BLANK_MODULE = ITEMS.register("blank_module",
             () -> new TooltipItem(new Item.Properties(), "item.sentinelles.blank_module.desc"));

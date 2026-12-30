@@ -19,6 +19,12 @@ Le mod n'a aucune dépendance obligatoire.
 | Givre | Magie | Carburant arcanique | Ralentit et gèle en zone |
 | Soutien | Magie | Énergie FE (400/impulsion) | Soigne les alliés, ne tire jamais |
 | Sculk | Endgame | Énergie FE (25 000/tir) | Onde sonique : traverse les murs, ignore l'armure |
+| Baliste de la Légion (Behemoth Moon) | Béhémoon | Carreaux de la Légion + combustible | 44 blocs, 45 dégâts toutes les 3 s : le carreau traverse 5 cibles, les repousse et les ralentit |
+| Héliorite (Behemoth Moon) | Béhémoon | Énergie FE (5 000 par impulsion, 2 par seconde) | Rayon de soleil : 14 dégâts, jusqu'à 42 après 5 s sur la même cible |
+
+Les deux tourelles de Béhémoon n'ont de recette que si Behemoth Moon est installé. Elles frappent à pleine force les
+grosses créatures de Béhémoon (tag `sentinelles:full_damage`) ; les boss gardent la règle × 0,3. 3 tourelles d'héliorite
+au plus par joueur. Modèles et textures : `tools/make_behemoon.py`.
 
 **Combustible** (arbalète, gatling, mortier, flak) : tout combustible de four, de n'importe quel mod (charbon,
 bois, bâtons de Blaze, seau de lave...). Il ne brûle que quand la tourelle a une cible : une tourelle en veille ne

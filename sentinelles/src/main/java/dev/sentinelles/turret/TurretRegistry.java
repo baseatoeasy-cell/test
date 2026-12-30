@@ -77,6 +77,13 @@ public class TurretRegistry extends SavedData {
                 return Component.translatable("message.sentinelles.limit_sculk", maxSculk);
             }
         }
+        if (type == TurretType.HELIORITE) {
+            int maxHeliorite = SConfig.maxHeliorite();
+            long heliorite = map.values().stream().filter(TurretType.HELIORITE.id()::equals).count();
+            if (maxHeliorite > 0 && heliorite >= maxHeliorite) {
+                return Component.translatable("message.sentinelles.limit_heliorite", maxHeliorite);
+            }
+        }
         return null;
     }
 

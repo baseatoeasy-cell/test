@@ -3,6 +3,7 @@
   "values": [
     "sentinelles:turret",
     "sentinelles:turret_sonic",
-    "sentinelles:turret_fire"
+    "sentinelles:turret_fire",
+    "sentinelles:turret_solar"
   ]
 }

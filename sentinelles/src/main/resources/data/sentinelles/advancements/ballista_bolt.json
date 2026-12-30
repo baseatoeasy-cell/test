@@ -1,0 +1,43 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "behemothmoon"
+    }
+  ],
+  "parent": "sentinelles:root",
+  "display": {
+    "icon": {
+      "item": "sentinelles:ballista_bolt"
+    },
+    "title": {
+      "translate": "advancements.sentinelles.ballista_bolt.title"
+    },
+    "description": {
+      "translate": "advancements.sentinelles.ballista_bolt.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "sentinelles:ballista_bolt"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ]
+}

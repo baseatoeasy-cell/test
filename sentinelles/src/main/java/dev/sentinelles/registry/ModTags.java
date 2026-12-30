@@ -19,6 +19,8 @@ public final class ModTags {
     public static final TagKey<EntityType<?>> IGNORED = entity("ignored");
     /** Extra bosses (on top of forge:bosses): turrets deal reduced damage to them. */
     public static final TagKey<EntityType<?>> BOSSES = entity("bosses");
+    /** Large but common creatures of Behemoon: the turrets made there strike them at full strength (they are no bosses). */
+    public static final TagKey<EntityType<?>> FULL_DAMAGE = entity("full_damage");
     /** Extra flying mobs for the flak turret (on top of the automatic detection). */
     public static final TagKey<EntityType<?>> FLYING = entity("flying");
     public static final TagKey<EntityType<?>> FORGE_BOSSES =

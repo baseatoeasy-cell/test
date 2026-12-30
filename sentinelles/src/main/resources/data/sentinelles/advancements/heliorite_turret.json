@@ -1,0 +1,43 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "behemothmoon"
+    }
+  ],
+  "parent": "sentinelles:sculk_turret",
+  "display": {
+    "icon": {
+      "item": "sentinelles:heliorite_turret"
+    },
+    "title": {
+      "translate": "advancements.sentinelles.heliorite_turret.title"
+    },
+    "description": {
+      "translate": "advancements.sentinelles.heliorite_turret.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "sentinelles:heliorite_turret"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ]
+}

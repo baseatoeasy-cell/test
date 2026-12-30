@@ -14,6 +14,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "src", "main", "resources", "data")
 MOD = "sentinelles"
 TYPES = ["crossbow", "gatling", "mortar", "flak", "aquatic", "tesla", "flamethrower", "frost", "support", "sculk"]
+# made of Behemoth Moon's materials: no recipe without it, and not asked by the old "all turrets" advancements
+BEHEMOON = ["heliorite", "ballista"]
 
 
 def write(data, *path):
@@ -192,8 +194,19 @@ def recipes():
                          f"{MOD}:sculk_turret")
 
 
+    # ---------------- Behemoth Moon: the Legion's own ballista set on a frame; the sun over a sculk turret. No fallback: they
+    # are made of Behemoon, the last dimension of all, and of what its creatures leave (basalt and heart of the Lava Golem)
+    bm = "behemothmoon:"
+    key = {"S": bm + "sanguinite_ingot", "R": "minecraft:redstone_block", "B": bm + "legion_baliste", "F": frame, "V": bm + "fragment_de_basalte"}
+    shaped("ballista_turret", ["SRS", "SBS", "VFV"], key, f"{MOD}:ballista_turret", conditions=exists(mod_items(key)))
+    key = {"G": bm + "selenite_gem", "H": bm + "heliorite", "T": f"{MOD}:sculk_turret", "B": bm + "sanguinite_block", "C": bm + "coeur_de_lava_golem"}
+    shaped("heliorite_turret", ["GHG", "HTH", "BCB"], key, f"{MOD}:heliorite_turret", conditions=exists(mod_items(key)))
+    bolt = [bm + "sanguinite_ingot", bm + "charred_planks", "minecraft:string"]
+    shapeless("ballista_bolt", bolt, f"{MOD}:ballista_bolt", 12, conditions=exists(bolt[:2]))
+
+
 def loot_tables():
-    for name in [f"{t}_turret" for t in TYPES] + ["engineer_workbench"]:
+    for name in [f"{t}_turret" for t in TYPES + BEHEMOON] + ["engineer_workbench"]:
         write({
             "type": "minecraft:block",
             "pools": [{
@@ -209,7 +222,7 @@ def optional(*ids):
 
 
 def tags():
-    turrets = [f"{MOD}:{t}_turret" for t in TYPES] + [f"{MOD}:engineer_workbench"]
+    turrets = [f"{MOD}:{t}_turret" for t in TYPES + BEHEMOON] + [f"{MOD}:engineer_workbench"]
     write({"replace": False, "values": turrets}, "minecraft", "tags", "blocks", "mineable", "pickaxe.json")
 
     write({"replace": False, "values": ["minecraft:lapis_lazuli", "minecraft:amethyst_shard"]
@@ -224,6 +237,11 @@ def tags():
                       "cataclysm:the_harbinger", "cataclysm:the_leviathan", "cataclysm:ancient_remnant",
                       "cataclysm:maledictus", "cataclysm:scylla")},
           MOD, "tags", "entity_types", "bosses.json")
+    # large but common there: the two turrets made of Behemoon's materials strike them at full strength
+    write({"replace": False, "values": optional("#behemothmoon:scarlet_natives", *("behemothmoon:" + i for i in (
+        "drake_de_vesh", "spectre_infernal", "behemoth_ravager", "behemoth_ravager_minion", "behemoth_stalker", "behemoth_burrower",
+        "behemoth_deep_burrower", "behemoth_burrower_fragment", "sautefaille_du_croissant", "kraken_des_profondeurs")))},
+          MOD, "tags", "entity_types", "full_damage.json")
     write({"replace": False, "values": ["minecraft:phantom", "minecraft:ghast", "minecraft:vex", "minecraft:blaze"]},
           MOD, "tags", "entity_types", "flying.json")
 
@@ -234,18 +252,20 @@ def tags():
     # villagers only apply for job sites listed here: without it nobody would become a Sentinel Armorer
     write({"replace": False, "values": [f"{MOD}:engineer_workbench"]}, "minecraft", "tags", "point_of_interest_type",
           "acquirable_job_site.json")
-    write({"replace": False, "values": [f"{MOD}:turret", f"{MOD}:turret_sonic", f"{MOD}:turret_fire"]}, MOD, "tags",
+    write({"replace": False, "values": [f"{MOD}:turret", f"{MOD}:turret_sonic", f"{MOD}:turret_fire", f"{MOD}:turret_solar"]}, MOD, "tags",
           "damage_type", "is_turret.json")
     # fire damage: fire-immune mobs and Fire Resistance ignore it
     write({"replace": False, "values": [f"{MOD}:turret_fire"]}, "minecraft", "tags", "damage_type", "is_fire.json")
     write({"replace": False, "values": [f"{MOD}:turret_fire"]}, MOD, "tags", "damage_type", "is_flame.json")
     write({"replace": False, "values": [f"{MOD}:turret_sonic"]}, MOD, "tags", "damage_type", "is_sonic.json")
+    write({"replace": False, "values": [f"{MOD}:turret_solar"]}, MOD, "tags", "damage_type", "is_solar.json")
 
 
 def damage_types():
     write({"exhaustion": 0.0, "message_id": f"{MOD}.turret", "scaling": "never"}, MOD, "damage_type", "turret.json")
     write({"exhaustion": 0.0, "message_id": f"{MOD}.turret_sonic", "scaling": "never"}, MOD, "damage_type",
           "turret_sonic.json")
+    write({"exhaustion": 0.0, "message_id": f"{MOD}.turret_solar", "scaling": "never"}, MOD, "damage_type", "turret_solar.json")
     write({"exhaustion": 0.0, "message_id": f"{MOD}.turret_fire", "scaling": "never", "effects": "burning"}, MOD,
           "damage_type", "turret_fire.json")
 
@@ -273,7 +293,7 @@ def turret_kills(entity=None, blow=None):
     return out
 
 
-def advancement(name, parent, icon, criteria, frame="task", requirements=None, hidden=False, background=None):
+def advancement(name, parent, icon, criteria, frame="task", requirements=None, hidden=False, background=None, mod=None):
     display = {
         "icon": {"item": icon},
         "title": {"translate": f"advancements.{MOD}.{name}.title"},
@@ -286,6 +306,8 @@ def advancement(name, parent, icon, criteria, frame="task", requirements=None, h
     if background:
         display["background"] = background
     data = {}
+    if mod:
+        data["conditions"] = [{"type": "forge:mod_loaded", "modid": mod}]
     if parent:
         data["parent"] = f"{MOD}:{parent}"
     data["display"] = display
@@ -335,6 +357,17 @@ def advancements():
     advancement("sculk_turret", "tesla_turret", t("sculk"), {"has": has(t("sculk"))}, frame="challenge")
     advancement("total_silence", "sculk_turret", "minecraft:echo_shard",
                 turret_kills(blow={"tags": [{"id": f"{MOD}:is_sonic", "expected": True}]}), frame="goal")
+    # Behemoth Moon
+    bm = "behemothmoon"
+    advancement("ballista_bolt", "root", f"{MOD}:ballista_bolt", {"has": has(f"{MOD}:ballista_bolt")}, mod=bm)
+    advancement("ballista_turret", "ballista_bolt", t("ballista"), {"has": has(t("ballista"))}, frame="goal", mod=bm)
+    advancement("own_medicine", "ballista_turret", "behemothmoon:legion_banniere_korvath",
+                {"bolt": {"trigger": "minecraft:player_killed_entity", "conditions": {
+                    "entity": {"type": "#behemothmoon:scarlet_natives"},
+                    "killing_blow": {"direct_entity": {"type": f"{MOD}:ballista_bolt"}}}}}, frame="goal", mod=bm)
+    advancement("heliorite_turret", "sculk_turret", t("heliorite"), {"has": has(t("heliorite"))}, frame="challenge", mod=bm)
+    advancement("high_noon", "heliorite_turret", "behemothmoon:heliorite",
+                turret_kills(blow={"tags": [{"id": f"{MOD}:is_solar", "expected": True}]}), frame="goal", mod=bm)
     # the Sentinel Armorer
     armorer = "{VillagerData:{profession:\"sentinelles:sentinel_armorer\"}}"
     advancement("engineer_workbench", "root", f"{MOD}:engineer_workbench", {"has": has(f"{MOD}:engineer_workbench")})

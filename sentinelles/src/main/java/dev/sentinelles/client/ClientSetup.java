@@ -29,6 +29,7 @@ public final class ClientSetup {
     public static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(ModBlocks.TURRET_ENTITY.get(), TurretRenderer::new);
         event.registerEntityRenderer(ModEntities.MORTAR_SHELL.get(), ThrownItemRenderer::new);
+        event.registerEntityRenderer(ModEntities.BALLISTA_BOLT.get(), BallistaBoltRenderer::new);
     }
 
     /** The heads are separate models (models/block/*_head.json), drawn rotated by the block entity renderer. */
@@ -37,5 +38,6 @@ public final class ClientSetup {
         for (TurretType type : TurretType.values()) {
             event.register(TurretRenderer.headModel(type));
         }
+        BehemoonTurrets.PARTS.forEach(event::register);
     }
 }

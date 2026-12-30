@@ -1,0 +1,43 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "behemothmoon"
+    }
+  ],
+  "parent": "sentinelles:ballista_bolt",
+  "display": {
+    "icon": {
+      "item": "sentinelles:ballista_turret"
+    },
+    "title": {
+      "translate": "advancements.sentinelles.ballista_turret.title"
+    },
+    "description": {
+      "translate": "advancements.sentinelles.ballista_turret.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "sentinelles:ballista_turret"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ]
+}
