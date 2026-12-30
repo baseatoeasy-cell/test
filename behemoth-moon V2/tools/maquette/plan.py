@@ -22,7 +22,7 @@ class Plan:
         for i in range(x, (x if X is None else X)+1):
             for j in range(y, (y if Y is None else Y)+1):
                 for l in range(z, (z if Z is None else Z)+1): s.b.pop((i,j,l), None)
-    def marche(s, x, y, z, m, f, haut=False, **k): s.p(x, y, z, m + ('_stairs' if m == 'jade' else '_escalier'), facing=f, half='top' if haut else 'bottom', shape='straight', **k)
+    def marche(s, x, y, z, m, f, haut=False, **k): s.p(x, y, z, m + ('_stairs' if m in ('jade','charred','crescent') else '_escalier'), facing=f, half='top' if haut else 'bottom', shape='straight', **k)
     def volet(s, x, y, z, f): s.p(x, y, z, 'jade_trapdoor', facing=f, half='bottom', open=True)
     def porte(s, x, y, z, f, g='left', ouverte=False):
         for i, h in enumerate(('lower','upper')): s.p(x, y+i, z, 'jade_door', facing=f, half=h, hinge=g, open=ouverte)

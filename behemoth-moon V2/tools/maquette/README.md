@@ -31,7 +31,8 @@ Il donne : `TITRE, SOUS, FICHE` (HTML), `METIER` (ou `None`), `BAT` (le plan ter
 
 Habitant ou bête dans la maquette : état `pnj:<nom du glb>[geste=repos,t=0,yaw=0]`. Il ne fait pas partie de la construction.
 
-Une rivière : `SITES` avec `lit` (voir `val/passeur.py`). Exemples : 34 pièces dans `val/` (très grand : `val/temple.py`).
+Petite structure isolée : `val/petites.py` (`petite(...)` donne un module complet, `sentier(...)` un chemin qui s'efface, `elaguer(s)` ôte les feuilles qui ne tiennent à rien).
+Une rivière : `SITES` avec `lit` (voir `val/passeur.py`). Exemples : 47 pièces dans `val/` (très grand : `val/temple.py`).
 
 ## Ce que ça ne vérifie pas
 

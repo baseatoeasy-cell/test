@@ -39,6 +39,12 @@ if __name__ == '__main__':
     table('auberge', (3,5,[('boisson_orge_mousseuse',8,1,3),('pain_ilun',8,1,4),('viande_valcorne_cuite',7,1,3),('ragout_treille',6,1,1),('truite_ilun_cuit',5,1,2),('orge_ilun',6,2,6),('lanterne_ronde',4,1,1),('minecraft:paper',3,1,2)]), (1,2,SOU))
     table('chapelle', (3,4,[('selenite_gem',6,1,2),('etoffe_de_jade',6,1,2),('clochette_jade',6,1,2),('moonbloom',6,1,3),('lunar_silver_nugget',7,2,6),('paillette_voute',4,1,2),('minecraft:book',4,1,1)]), (1,2,REPAS))
     table('offrandes', (4,6,[('pain_ilun',8,1,4),('orge_ilun',7,2,6),('feve_treille',7,2,6),('tranche_melon_lanterne',6,2,5),('jade_bell',6,1,3),('dawn_tulip',6,1,3),('lunar_silver_nugget',7,2,8),('etoffe_vert_mousse',5,1,3),('selenite_gem',4,1,2)]), (0,1,SOU))
+    # petites structures dispersées
+    table('voyageur', (2,4,[('minecraft:string',6,1,4),('jade_log',7,1,4),('lunar_coal',7,1,4),('lanterne_ronde',5,1,1),('etoffe_vert_mousse',5,1,2),('minecraft:paper',4,1,3),('mousse_douce',5,1,3)]), (1,3,REPAS), (0,1,SOU))
+    table('bucheron', (3,5,[('jade_log',9,3,10),('jade_planks',8,4,12),('jade_sapling',7,1,3),('minecraft:stick',6,2,8),('lunar_coal',5,1,4),('mousse_douce',4,1,3)]), (1,2,REPAS), (0,1,SOU))
+    table('moulin', (3,5,[('orge_ilun',9,4,12),('graines_orge_ilun',7,2,8),('pain_ilun',8,1,4),('feve_treille',5,2,5),('etoffe_vert_mousse',4,1,2),('jade_planks',4,1,4)]), (0,2,SOU))
+    table('eclaireuse', (2,4,[('minecraft:paper',7,1,4),('minecraft:string',6,1,5),('lanterne_ronde',5,1,2),('jade_bell',5,1,2),('minecraft:arrow',6,2,8),('paillette_voute',4,1,2),('criniere_valcorne',4,1,2)]), (1,2,REPAS), (0,2,SOU))
+    table('ruine', (3,5,[('selenite_gem',7,1,3),('raw_lunar_silver',6,1,4),('lunar_silver_nugget',7,2,8),('paillette_voute',5,1,3),('clochette_jade',4,1,1),('selenite_rose',3,1,1),('minecraft:book',3,1,1),('lunar_silver_ingot',3,1,2)]), (0,1,REPAS))
     # recettes, en attente du Java
     R = f'{N}/recipes'; os.makedirs(R, exist_ok=True); K = {'P':'jade_planks','B':'val_boiserie','L':'lunar_silver_nugget','E':'etoffe_de_jade','V':'etoffe_vert_mousse','S':'minecraft:stick','G':'glass_jar','C':'minecraft:string','D':'val_boiserie_dalle','J':'jade_bell','F':'jade_leaves','A':'minecraft:brown_dye','K':'jade_chest'}
     ident = lambda i: i if ':' in i else 'behemothmoon:'+i
@@ -50,4 +56,4 @@ if __name__ == '__main__':
     W = f'{N}/worldgen'; os.makedirs(f'{W}/configured_feature/behemoon', exist_ok=True); os.makedirs(f'{W}/placed_feature/behemoon', exist_ok=True)
     json.dump({'type':'minecraft:random_patch','config':{'tries':14,'xz_spread':6,'y_spread':1,'feature':{'feature':{'type':'minecraft:simple_block','config':{'to_place':{'type':'minecraft:simple_state_provider','state':{'Name':'behemothmoon:val_nenuphar'}}}},'placement':[{'type':'minecraft:block_predicate_filter','predicate':{'type':'minecraft:all_of','predicates':[{'type':'minecraft:matching_blocks','blocks':'minecraft:air'},{'type':'minecraft:matching_fluids','offset':[0,-1,0],'fluids':'minecraft:water'}]}}]}}}, open(f'{W}/configured_feature/behemoon/val_nenuphar.json','w'), indent=1)
     json.dump({'feature':'behemothmoon:behemoon/val_nenuphar','placement':[{'type':'minecraft:rarity_filter','chance':3},{'type':'minecraft:in_square'},{'type':'minecraft:heightmap','heightmap':'WORLD_SURFACE_WG'},{'type':'minecraft:biome'}]}, open(f'{W}/placed_feature/behemoon/val_nenuphar.json','w'), indent=1)
-    print(len(T)+6, 'butins,', len(os.listdir(R)), 'recettes en attente')
+    print(len(T)+11, 'butins,', len(os.listdir(R)), 'recettes en attente')
