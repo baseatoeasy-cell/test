@@ -136,7 +136,10 @@ const tex=gl.createTexture();
 function dessine(){const e=matrices(),C=nuit?NUIT:JOUR;gl.viewport(0,0,cv.width,cv.height);gl.disable(gl.CULL_FACE);gl.disable(gl.BLEND);gl.depthMask(true);gl.disable(gl.DEPTH_TEST);gl.clear(gl.DEPTH_BUFFER_BIT);
   gl.useProgram(PC);gl.uniform3fv(U(PC,'h'),C[0]);gl.uniform3fv(U(PC,'mi'),C[1]);gl.uniform3fv(U(PC,'ze'),C[2]);gl.uniform2f(U(PC,'f'),marche?Math.sin(pl.pit)+.05:.35,marche?.6:.45);gl.bindVertexArray(null);gl.drawArrays(gl.TRIANGLES,0,3);
   gl.enable(gl.DEPTH_TEST);gl.useProgram(P);gl.bindTexture(gl.TEXTURE_2D,tex);gl.uniformMatrix4fv(U(P,'m'),false,mvp);gl.uniform3fv(U(P,'o'),e.o);gl.uniform3fv(U(P,'ciel'),nuit?[.15,.2,.32]:[1,1,1]);gl.uniform3fv(U(P,'brume'),C[0]);gl.uniform1f(U(P,'loin'),marche?120:400);
-  bufs.forEach((b,i)=>{if(!b.n)return;gl.uniform1f(U(P,'seuil'),i?.02:.4);if(i){gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false)}gl.bindVertexArray(b.v);gl.drawElements(gl.TRIANGLES,b.n,gl.UNSIGNED_INT,0)});gl.depthMask(true);
+  const trace=(b,s)=>{if(!b.n)return;gl.uniform1f(U(P,'seuil'),s);gl.bindVertexArray(b.v);gl.drawElements(gl.TRIANGLES,b.n,gl.UNSIGNED_INT,0)};
+  // blocs pleins et plombs des vitres, puis le verre et l'eau : seule la vitre la plus proche se dessine, celles de derrière ne passent jamais devant
+  trace(bufs[0],.4);trace(bufs[1],.97);gl.depthFunc(gl.LEQUAL);gl.colorMask(false,false,false,false);trace(bufs[1],.02);gl.colorMask(true,true,true,true);
+  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);trace(bufs[1],.02);gl.disable(gl.BLEND);gl.depthFunc(gl.LESS);
   $('reps').innerHTML=notes.map((n,i)=>{if(n.s!==B.nom+', '+S.nom)return'';const p=[n.x+.5,n.y+.5,n.z+.5,1],q=[0,1,3].map(j=>mvp[j]*p[0]+mvp[4+j]*p[1]+mvp[8+j]*p[2]+mvp[12+j]);return q[2]<0?'':`<div class="rep" style="left:${(q[0]/q[2]+1)*50}%;top:${(1-q[1]/q[2])*50}%">${i+1}</div>`}).join('')}
 // ---------- viser un bloc
 function viser(px,py){const e=matrices(),x=(px*2-1)*e.a/e.t,y=(1-py*2)/e.t,d=[0,1,2].map(i=>e.f[i]+e.r[i]*x+e.u[i]*y),n=Math.hypot(...d);d.forEach((v,i)=>d[i]=v/n);

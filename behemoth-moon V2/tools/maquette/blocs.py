@@ -106,7 +106,7 @@ def image(nom):
                 k = 1 + .05*math.sin(i*.8+math.sin(j*.8)*1.5); r = px[i,j]; px[i,j] = tuple(min(255,int(q*k)) for q in r[:3]) + (r[3],)
         return im
     if nom.startswith('glb:'):
-        import glb; f, i = nom[4:].split('#'); return glb.image(f'{ASSETS}/behemothmoon/creatures/{f}.glb', int(i))
+        import glb, ast; f, i = nom[4:].split('#'); return glb.image(f'{ASSETS}/behemothmoon/creatures/{f}.glb', ast.literal_eval(i))
     ns, p = nom.split(':') if ':' in nom else ('minecraft', nom)
     f = chemin(f'{ns}/textures/{p}.png'); im = Image.open(f).convert('RGBA')
     if os.path.exists(f + '.mcmeta') and 'animation' in open(f + '.mcmeta').read(): im = im.crop((0,0,im.width,im.width))

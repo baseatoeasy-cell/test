@@ -45,12 +45,14 @@ def pose(f, clip=None, t=None):
                 S = J['skins'][n['skin']]; I = acces(J,B,S['inverseBindMatrices']).reshape(-1,4,4).transpose(0,2,1); G = np.stack([monde(j)@I[k] for k, j in enumerate(S['joints'])])
                 W = acces(J,B,A['WEIGHTS_0']); W = W/W.sum(1, keepdims=True); K = acces(J,B,A['JOINTS_0']).astype(int); P = np.einsum('vk,vkij,vj->vi', W, G[K], P)
             else: P = P@monde(i).T
-            uv = acces(J,B,A['TEXCOORD_0']); ix = acces(J,B,p['indices'])[:,0].astype(int); m = J['materials'][p['material']].get('pbrMetallicRoughness', {}); tx = m.get('baseColorTexture')
-            if tx is None: continue
-            im = J['textures'][tx['index']]['source']
+            ix = acces(J,B,p['indices'])[:,0].astype(int); m = J['materials'][p['material']].get('pbrMetallicRoughness', {}); tx = m.get('baseColorTexture')
+            if tx is None or 'TEXCOORD_0' not in A:                     # pièce d'une seule couleur
+                uv = np.full((len(P),2), .5); im = ('uni', *(int(round(255*max(0,min(1,c))**(1/2.2))) for c in m.get('baseColorFactor',[1,1,1,1])[:3]))
+            else: uv = acces(J,B,A['TEXCOORD_0']); im = J['textures'][tx['index']]['source']
             for a in range(0, len(ix), 3): out.append((P[ix[a:a+3],:3], uv[ix[a:a+3]], im))
     return out
 @functools.lru_cache(None)
 def image(f, i, maxi=512):
+    if isinstance(i, tuple): return Image.new('RGBA', (4,4), i[1:]+(255,))
     J, B = charge(f); v = J['bufferViews'][J['images'][i]['bufferView']]; o = v.get('byteOffset',0); im = Image.open(io.BytesIO(B[o:o+v['byteLength']])).convert('RGBA')
     return im.resize((maxi, im.height*maxi//im.width), 0) if im.width > maxi else im
