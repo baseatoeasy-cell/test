@@ -8,6 +8,7 @@ NOUVEAUX = dict(val_lit='Lit du Val', val_tonneau='Tonneau du Val', val_caisse='
 GROUPES = ['Terrain', 'Toit', 'Étage', 'Bas', 'Jardin']
 def nom(e):
     n = blocs.lire(e)[0]; 
+    if n.startswith('pnj:') and (q := LANG.get('entity.behemothmoon.'+n[4:]) or LANG.get('entity.behemothmoon.garde_'+n[4:].split('_')[0])): return q
     if n.startswith('pnj:'): return LANG.get('entity.minecraft.villager.behemothmoon.'+'_'.join(n[4:].split('_')[:2])) or n[4:].replace('_', ' ').capitalize()
     if n in blocs.BOITE: return LANG.get('block.behemothmoon.'+n, n)+' (montré par une boîte)'
     return 'Eau' if n == 'eau' else NOUVEAUX[n]+' (bloc nouveau)' if n in NOUVEAUX else LANG.get('block.behemothmoon.' + n, n)
@@ -69,10 +70,13 @@ def paquet(o): return base64.b64encode(gzip.compress(json.dumps(o, separators=('
 def page(titre, resume, cle, batiments, gabarit=os.path.join(blocs.ICI, 'gabarit.html')):
     """batiments : [dict(id, nom, sous, fiche, scenes=[dict(nom, monde, dim, centre, entree, vues)])]"""
     etats = {e for b in batiments for s in b['scenes'] for e, _ in s['monde'].values()}; etats |= {bascule(e) for e in etats} - {None}
+    # un habitant n'est écrit qu'une fois, de face ; la page le tourne elle-même
+    face = {e: re.sub(r'yaw=[-\d.]+', 'yaw=0', e) for e in etats if e.startswith('pnj:')}; etats |= set(face.values())
     etats = sorted(etats); num = {e: i+1 for i, e in enumerate(etats)}
-    pos, (AW, AH), url = blocs.atlas({f['t'] for e in etats for f in blocs.etat(e)})
+    pos, (AW, AH), url = blocs.atlas({f['t'] for e in etats for f in blocs.etat(face.get(e, e))})
     M = [None]; r = lambda v: round(v, 3)
     for e in etats:
+        if face.get(e, e) != e: M.append(dict(r=num[face[e]], a=-float(blocs.lire(e)[1]['yaw']), n=nom(e), e=e)); continue
         fs = blocs.etat(e); Q = []; glb = any(f['t'].startswith('glb:') for f in fs)
         for f in fs:
             X, Y, w, h = pos[f['t']]

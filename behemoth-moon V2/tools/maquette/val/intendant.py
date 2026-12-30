@@ -57,6 +57,8 @@ s.pnj(7,2,12,'val_habitant_turquoise',20) if 0 else s.pnj(3,2,12,'val_habitant_t
 s.garnir(1,1,9,9,2,coffre='intendant')
 # les murs encore nus
 s.garnir(-6,2,-2,6,1,'salle'); s.garnir(-6,2,-2,6,5,'cuisine'); s.garnir(1,1,9,9,2,'reserve',.7)
+# dans le village d'arrivée seulement : le Gardien des mémoires tient son registre au bout du quai couvert, là où passent les arrivants (il ne loge pas au Temple, ses paroles le disent)
+MEMOIRES = {(8,2,11): ('fauteuil_des_memoires[facing=south]', JARDIN), (9,2,11): ('val_archives[facing=south]', JARDIN), (9,2,12): ('pupitre_des_memoires[facing=west]', JARDIN), (8,2,12): ('pnj:gardien_des_memoires[geste=expliquer,t=0.8,yaw=30]', JARDIN), (6,2,12): ('pnj:val_enfant_jade[geste=repos,t=0,yaw=-90]', JARDIN)}
 BAT = s.fini(); PARCELLE = (-9,-3,14,15); DEPART = (5,1,16); CENTRE = (2,5); RECUL = 40
 rue = rue([(5,14),(-4,9)], PARCELLE)
 DEDANS = [(-7,0,1,-1,14,7)]; OUVERT = [(0,1,0,10,20,10)]; TERRASSES = [(0,1,11,10,5,12)]; BAIES = []

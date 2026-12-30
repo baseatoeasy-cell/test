@@ -337,6 +337,9 @@ class Village:
                 if not (0 <= X < W and 0 <= Z < W and 0 <= Y): continue
                 if e == 'air': m.pop((X,Y,Z), None)
                 else: m[X,Y,Z] = (tourne_etat(e, q['k']), g)
+        if s.genre == 'arrivee':
+            q = next((q for q in s.pieces if q['n'] == 'intendant'), None)
+            for (x,y,z), (e, g) in (piece('intendant')['m'].MEMOIRES.items() if q else ()): a, b = tour(x, z, q['k']); met(a+q['o'][0], y+q['y'], b+q['o'][1], tourne_etat(e, q['k']), g)
         for (x,z), n in sorted(s.props.items()):
             if (x,z) not in s.T or (x,z) in s.fixe: continue
             y = s.T[x,z]
@@ -345,7 +348,7 @@ class Village:
             elif n == 'entree':
                 for h in (1,2): met(x,y+h,z,'val_appareil',4)
                 met(x,y+3,z,'val_liseret_jade',4); met(x,y+4,z,'val_brasero',4)
-            elif (x+o[0],y+1+o[1],z+o[2]) not in m and (x,z) not in s.dalles: met(x,y+1,z,f"pnj:{['val_habitant_ivoire','val_habitant_jade','val_habitant_turquoise','val_habitant_jade_echarpe','val_habitant_ivoire_echarpe','val_enfant_jade','val_enfant_ivoire','lancier_jade'][A.entier(8)]}[geste=repos,t=0,yaw={A.entier(12)*30}]",4)
+            elif (x+o[0],y+1+o[1],z+o[2]) not in m and (x,z) not in s.dalles: met(x,y+1,z,f"pnj:{['val_habitant_ivoire','val_habitant_jade','val_habitant_turquoise','val_habitant_jade_echarpe','val_habitant_ivoire_echarpe','val_enfant_jade','val_enfant_ivoire','val_habitant_turquoise_echarpe'][A.entier(8)]}[geste=repos,t=0,yaw={A.entier(12)*30}]",4)
         pris = {(k[0]-o[0],k[2]-o[2]) for k, v in m.items() if v[1]}; arbres = []
         for _ in range(int(W*W/60)):                                     # arbres loin des toits
             x, z = A.entier(W-10)-r+5, A.entier(W-10)-r+5
@@ -363,7 +366,102 @@ class Village:
         if s.riviere:
             for (x,z), t in s.T.items():
                 if s.eau(x,z) and A.reel() < .02 and (x+o[0],s.YW+1+o[1],z+o[2]) not in m and m.get((x+o[0],s.YW+o[1],z+o[2]),('',))[0] == 'eau': met(x,s.YW+1,z,'val_nenuphar')
-        s.o, s.dim = o, dim; return m
+        s.o, s.dim = o, dim; s.peupler(m, met); return m
+    # ---- 6 bis. la garde et les bêtes. Leur propre hasard : le plan du village ne change pas
+    GARDE = dict(arrivee=['rempart_ivoire','archer_jade','cavalier_ivoire','eclaireuse_jade','archer_ivoire','rempart_jade'], bourg=['rempart_jade','archer_ivoire','cavalier_jade','eclaireuse_ivoire'], village=['archer_jade','eclaireuse_jade','rempart_ivoire'], hameau=['eclaireuse_ivoire','archer_ivoire'])
+    def peupler(s, m, met):
+        A = Alea(s.graine*31+7); o, r = s.o, s.rayon; V = plan.VAL; herbes = {V['brin'], *V['plantes']}; s.betes = []; pris = []
+        def libre(x, z, l=0, h=2):
+            if any((x+a,z+b) not in s.T or s.eau(x+a,z+b) or s.T[x+a,z+b] != s.T[x,z] for a in range(-l,l+1) for b in range(-l,l+1)) or (x,z) in s.dalles: return False
+            return not any(m.get((x+a+o[0], s.T[x,z]+y+o[1], z+b+o[2]), (V['brin'],))[0] not in herbes for a in range(-l,l+1) for b in range(-l,l+1) for y in range(1,h+1))
+        def pose(x, z, n, yaw, geste='repos', t=0, y=None): met(x, s.T[x,z]+1 if y is None else y, z, f'pnj:{n}[geste={geste},t={t},yaw={round(yaw)}]', 4); s.betes.append((n,x,z)); pris.append((x,z))
+        loin = lambda x, z, d: all(math.hypot(x-a, z-b) >= d for a, b in pris)
+        R = []                                                           # cases du milieu des rues, avec leur direction
+        for q in s.rues:
+            P = q['p']
+            for i in range(4, len(P)-2, 2): R.append((round(P[i][0]), round(P[i][1]), -math.degrees(math.atan2(P[i+2][0]-P[i-2][0], P[i+2][1]-P[i-2][1])), q['l'], i == len(P)-3 or i == len(P)-4, q['nom']))
+        A.melange(R); large = [c for c in R if c[3] >= 4 and libre(c[0], c[1], 1, 4)] or [c for c in R if libre(c[0], c[1], 1, 4)]
+        # les golems : le premier près de la place, l'autre à l'autre bout du village
+        s.golems = []
+        for i in range(dict(arrivee=2, bourg=2).get(s.genre, 1)):
+            if not large: break
+            c = min(large, key=lambda c: abs(math.hypot(c[0],c[1])-s.rp-9)) if i == 0 else max(large, key=lambda c: min(math.hypot(c[0]-s.golems[0][0], c[1]-s.golems[0][1]), s.portee*1.1)-.3*abs(math.hypot(c[0],c[1])-s.portee*.6))
+            s.golems.append(c[:2]); a = c[2]; f = (round(-math.sin(math.radians(a))*2), round(math.cos(math.radians(a))*2)); e = (c[0]+f[0], c[1]+f[1])
+            if i == 0 and libre(*e): pose(*c[:2], 'golem_de_selenite', a, 'fleur', 2.4); pose(*e, 'val_enfant_ivoire', a+180)          # il tend sa fleur à un enfant
+            else: pose(*c[:2], 'golem_de_selenite', a, 'marche', .4)
+        # un lancier au bout de chaque grande rue, le reste de la garde en ronde
+        for q in s.rues:
+            P = q['p']
+            if q['nom'] in ('rue','rue haute','rue du pont') and len(P) > 30:
+                for i in range(len(P)-3, len(P)-12, -1):
+                    x, z = round(P[i][0]), round(P[i][1])
+                    if libre(x, z) and loin(x, z, 4): pose(x, z, ('lancier_ivoire','lancier_jade')[len(pris)%2], -math.degrees(math.atan2(P[i][0]-P[i-3][0], P[i][1]-P[i-3][1]))); break
+        for n in s.GARDE[s.genre]:
+            g = n.startswith('cavalier'); c = next((c for d in (16,10,6) for c in (large if g else R) if loin(c[0], c[1], d) and libre(c[0], c[1], 1 if g else 0, 4 if g else 3)), None)
+            if c: pose(*c[:2], n, c[2]+(180 if A.entier(2) else 0), 'marche_calme' if n[:3] == 'ecl' else 'marche', .3+.1*A.entier(4))
+        for b, n in (('soigneur','soigneuse_turquoise'),('magie','prismiste_turquoise' if os.path.exists(f"{blocs.ASSETS}/behemothmoon/creatures/prismiste_turquoise.glb") else 'prismiste_jade')):          # devant leur maison
+            q = next((q for q in s.pieces if q['n'] == b), None)
+            if not q: continue
+            f = ('south','west','north','east')[q['k']]; g = DV[f]; h = DV[CCW[f]]; x, z = q['porte']
+            c = next(((x+g[0]*i+h[0]*j, z+g[2]*i+h[2]*j) for i in (0,1,2) for j in (1,-1,2,-2) if libre(x+g[0]*i+h[0]*j, z+g[2]*i+h[2]*j)), None)
+            if c: pose(*c, n, {'south':0,'west':90,'north':180,'east':-90}[f])
+        # ---- les bêtes, dehors, à l'écart des rues
+        B = [q['boite'] for q in s.pieces]; ecart = lambda x, z: min(math.hypot(max(b[0]-x,0,x-b[2]), max(b[1]-z,0,z-b[3])) for b in B)
+        rue = [c for c in s.route if (c[0]+c[1])%3 == 0]; P = []
+        for _ in range(700):
+            x, z = A.entier(2*r-7)-r+4, A.entier(2*r-7)-r+4
+            if libre(x, z, 1, 3) and (x,z) not in s.route: e = ecart(x, z); P.append((x, z, e, min(math.hypot(x-a, z-b) for a, b in rue)))
+        def pre(e0, d0, d=7, l=99): return next((c for c in P if c[2] >= e0 and d0 <= c[3] <= l and loin(c[0], c[1], d)), None)
+        c = pre(5, 5)
+        if c:                                                            # une petite harde de valcornes
+            for i, (n, a, b) in enumerate((('valcorne_male',0,0),('valcorne_femelle',3,1),('valcorne_petit',2,3),('valcorne_femelle',-2,3))):
+                v = next(((c[0]+a+i_, c[1]+b+j_) for i_ in (0,1,-1) for j_ in (0,1,-1) if libre(c[0]+a+i_, c[1]+b+j_)), None)
+                if v and v not in pris: pose(*v, n, A.entier(360), 'broute' if n != 'valcorne_petit' else 'repos', .4*i)
+        c = max((c for c in P if loin(c[0], c[1], 14)), key=lambda c: min(c[2], c[3]), default=None)
+        if c and min(c[2], c[3]) >= 9: pose(c[0], c[1], 'lynx_du_val', A.entier(360), 'repos-couche', .3)          # le plus loin possible des maisons : il attaque si l'on reste près de lui
+        for _ in range(2):
+            c = pre(3, 3, 12)
+            if c:                                                        # un affleurement, et le sonde-roche dessus
+                for a, b in ((0,0),(1,0),(0,1),(-1,0)): met(c[0]+a, s.T[c[0],c[1]]+1, c[1]+b, 'lunar_stone' if a or b else 'cobbled_lunar_stone')
+                pose(c[0], c[1], 'sonde_roche', A.entier(360), 'veille', .3, y=s.T[c[0],c[1]]+2)
+        c = pre(2, 4, 6); k = 0
+        for (x, z, e, d) in sorted(P, key=lambda q: math.hypot(q[0]-c[0], q[1]-c[1])) if c else ():          # un groupe d'oriflammes au-dessus d'une prairie dégagée
+            if k == 3: break
+            h = (8,10,7)[k]
+            if loin(x, z, 3) and not any((x+o[0]+a, s.T[x,z]+y+o[1], z+o[2]+b) in m for a in (-1,0,1) for b in (-1,0,1) for y in range(h-2,h+4)): pose(x, z, 'oriflamme_du_val', 40*k, 'flotte', .5*k, y=s.T[x,z]+h); k += 1
+        cime = {}
+        for (x,y,z), (e, g) in m.items():
+            if e.startswith('jade_leaves') and g == 0: cime[x,z] = max(cime.get((x,z), 0), y)
+        C = sorted((c, h) for c, h in cime.items() if (c[0],h+1,c[1]) not in m); A.melange(C); k = 0
+        for (x,z), h in C:                                               # deux plieurs de cime sur les jades
+            if k == 2: break
+            if loin(x-o[0], z-o[2], 12): pose(x-o[0], z-o[2], 'plieur_de_cime', A.entier(360), 'perche', .3, y=h+1-o[1]); k += 1
+        if s.riviere:
+            E = A.melange([(x,z) for (x,z) in s.T if s.eau(x,z) and max(abs(x),abs(z)) < r-4 and all(s.eau(x+a,z+b) and m.get((x+a+o[0],s.YW-1+o[1],z+b+o[2]),('',))[0] == 'eau' for a in (-1,0,1) for b in (-1,0,1))]); prox = [c for c in E if math.hypot(*c) < s.portee*1.1] or E
+            for n, k in (('poisson_de_jade',6),('deux_rames',4)):        # des bancs : chacun près du premier
+                if not prox: break
+                c = prox[A.entier(len(prox))]
+                for v in [v for v in E if math.hypot(v[0]-c[0], v[1]-c[1]) < 5][:k]: pose(*v, n, 20+A.entier(40), 'stationnaire' if n[0] == 'p' else 'nage', .1*A.entier(9), y=s.YW-1)
+            L = A.melange([(x,z) for (x,z) in s.T if not s.eau(x,z) and libre(x,z,0,3) and (s.eau(x+1,z) or s.eau(x-1,z)) and (x,z) not in s.route and s.T[x,z] <= s.YW+1])
+            for (x,z) in L:
+                if sum(b[0] == 'echassier_ilun' for b in s.betes) == 3: break
+                if loin(x, z, 7) and ecart(x, z) > 2: pose(x, z, 'echassier_ilun', -90 if s.eau(x+1,z) else 90, ('veille','picore','lisse-plumes')[A.entier(3)], .5)
+    def ronde(s, w):
+        """le golem (1,65 de large, 3,41 de haut) peut-il aller au bout de chaque rue ? Part des points de rue qu'il approche à moins de trois blocs"""
+        import robot; o = s.o; M = robot.Marcheur(w, (3, 3, s.dim[0]-4, s.dim[2]-4), saut=17, demi=13.2, haut=54.5, coin=8); g = s.golems[0]; x, z = g[0]+o[0], g[1]+o[2]; y = (s.T[g]+1+o[1])*16
+        dep = next(((a, b, y+k) for k in (0,8,16) for a, b in ((x,z),(x-1,z),(x,z-1),(x-1,z-1)) if not M.touche(a*16+16, y+k, b*16+16)), None)
+        if not dep: return 0, ['le golem est coincé où il se tient']
+        pres = {(a+i+o[0], b+j+o[2]) for a, b in s.route for i in (-2,-1,0,1,2) for j in (-2,-1,0,1,2)} | {(a+o[0], b+o[2]) for a in range(-s.rp-1,s.rp+2) for b in range(-s.rp-1,s.rp+2)}; vu = {dep}; F = collections.deque([dep])
+        while F:
+            n = F.popleft()
+            for d in DV:
+                v = M.glisse(n, d)
+                if v and (v[0],v[1]) in pres and v not in vu: vu.add(v); F.append(v)
+        sol = {(v[0]-o[0], v[1]-o[2]) for v in vu}; tot = bon = 0; ko = []
+        for q in s.rues:
+            k = [any((round(p[0])+a, round(p[1])+b) in sol for a in range(-3,4) for b in range(-3,4)) for p in q['p'][::3]]; tot += len(k); bon += sum(k)
+            if sum(k) < .9*len(k): ko.append(f"{q['nom']} vers ({round(q['p'][-1][0])}, {round(q['p'][-1][1])}) : {sum(k)}/{len(k)}")
+        return round(100*bon/tot), ko
     def occupe_bat(s):
         if not hasattr(s, '_ob'): s._ob = {(tour(x,z,q['k'])[0]+q['o'][0], tour(x,z,q['k'])[1]+q['o'][1]) for q in s.pieces for (x,y,z) in piece(q['n'])['bat'] if y >= 0}
         return s._ob
@@ -375,11 +473,22 @@ class Village:
     def compte(s): return collections.Counter(q['n'] for q in s.pieces)
     def noms(s):
         c = s.compte(); t = lambda n: piece(n)['m'].TITRE; return ', '.join(t(n)+(f' × {k}' if k > 1 else '') for n, k in c.items() if not n.startswith('etal'))
+    def garde(s):
+        c = collections.Counter(maquette.nom(f'pnj:{b[0]}[yaw=0]') for b in s.betes if not b[0].startswith('val_enfant')); return ', '.join(n+(f' × {k}' if k > 1 else '') for n, k in c.items())+('. Au Temple : les deux gardiens royaux. Sur le quai de l’intendant : le Gardien des mémoires.' if s.genre == 'arrivee' else '.')
+    def portraits(s, w):
+        """des vues toutes prêtes sur les golems et les autres : le village est grand"""
+        o = s.o; L = []; V = lambda n, x, y, z, yaw, d, h: L.append(dict(n=n, v=[math.radians(-yaw)+.35, .22, d, [x+.5, y+h, z+.5]]))
+        P = [(k, e) for k, (e, g) in w.items() if e.startswith('pnj:')]; g = [q for q in P if 'golem_de_selenite' in q[1]]
+        for i, (k, e) in enumerate(g): V('Golem' if len(g) == 1 else f'Golem {i+1}', *k, float(blocs.lire(e)[1]['yaw']), 15, 1.6)
+        for n, m, d, h in (('Cavalier','cavalier_',14,1.6),('Valcornes','valcorne_male',14,1),('Mémoires','gardien_des_memoires',11,1.2)):
+            q = next((q for q in P if m in q[1]), None)
+            if q: V(n, *q[0], float(blocs.lire(q[1])[1]['yaw']), d, h)
+        return L
     def batiment(s):
         w = s.monde(); o = s.o; r = s.rayon; d = min(((x,z) for (x,z) in s.route if (x,z) in s.T), key=lambda c: abs(math.hypot(*c)-s.rp-9)+.01*c[0]); yaw = math.atan2(-d[0], -d[1]); T = {'arrivee':'Village d’arrivée','bourg':'Bourg','village':'Village','hameau':'Hameau'}[s.genre]
         F = dict(croisee='Deux rues qui se croisent sur la place.', rue='Un village-rue, tout en longueur.', etoile='Des rues en étoile autour de la place.', ronde='Une rue en anneau autour de la place, coupée de rayons.', coteau='Deux rues de niveau à flanc de colline, reliées par une montée.', rive='Une rue le long de l’eau, des ruelles et un pont.')[s.forme]
         dist = 2.1*r; vues = [('Vue',.5,.5),('Autre côté',.5+math.pi,.5),('Est',2.0,.4),('Ouest',-1.1,.4),('Dessus',0,1.5)]
-        return dict(id=f'{s.genre}_{s.forme}_{s.graine}', nom=s.nom or T, sous=T+' · '+F, fiche=f'<section><h2>Ce qu’il y a là</h2><p>{sum('etal' not in q for q in s.pieces)} bâtiments et parcelles : {s.noms()}.</p></section>', scenes=[dict(nom='Jour', monde=w, tops=s.T, dim=s.dim, o=o, centre=[o[0], o[1]+6, o[2]], entree=[d[0]+o[0], s.T[d]+1.6+o[1], d[1]+o[2], yaw], vues=[dict(n=n, v=[a,b,dist*(1.15 if b > 1 else 1)]) for n,a,b in vues])])
+        return dict(id=f'{s.genre}_{s.forme}_{s.graine}', nom=s.nom or T, sous=T+' · '+F, fiche=f'<section><h2>Ce qu’il y a là</h2><p>{sum('etal' not in q for q in s.pieces)} bâtiments et parcelles : {s.noms()}.</p></section><section><h2>Qui garde le village</h2><p>{s.garde()}</p></section>', scenes=[dict(nom='Jour', monde=w, tops=s.T, dim=s.dim, o=o, centre=[o[0], o[1]+6, o[2]], entree=[d[0]+o[0], s.T[d]+1.6+o[1], d[1]+o[2], yaw], vues=[dict(n=n, v=[a,b,dist*(1.15 if b > 1 else 1)]) for n,a,b in vues]+s.portraits(w))])
     # ---- 7. contrôle : un habitant part de la place et va dans chaque pièce de chaque bâtiment, sans sauter
     def controle(s):
         import robot; ko = []; w = s.monde(); o = s.o; r = s.rayon
@@ -439,5 +548,6 @@ if __name__ == '__main__':
         for v in V:
             t = time.time(); n, ko = v.controle(); print(f'{v.nom:24} {n} endroits à atteindre, {len(ko)} bâtiment(s) en défaut, {time.time()-t:.0f} s')
             for k in ko: print('   -', k)
+            p, ko = v.ronde(v.monde()); c = collections.Counter(b[0] for b in v.betes); print(f'{"":24} golem : {p} % des rues à sa portée', *ko, sep='\n   - '); print('  ', ', '.join(f'{k} {n}' for k, n in c.items()))
     if '-o' in sys.argv:
         s = sys.argv[sys.argv.index('-o')+1]; h = maquette.page('Villages du Val', "Villages d'exemple du Val, assemblés avec les bâtiments validés du mod Béhémoon. Chaque graine donne une forme différente.", 'Villages du Val', [v.batiment() for v in V]); open(s, 'w').write(h); print(s, len(h)//1024, 'Ko')

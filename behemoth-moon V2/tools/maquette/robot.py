@@ -21,8 +21,8 @@ NENUPHARS = ('moon_lily', 'val_nenuphar')
 class Marcheur:
     """Un vrai corps qui avance, pas une case : 0,6 de large, 1,95 de haut, comme un habitant. Il monte 0,6 sans sauter (une marche prise de face).
     Portes et portillons ouverts, sauf ferme=True. saut : hauteur qu'il franchit, en seizièmes."""
-    def __init__(s, monde, limites, ferme=False, saut=9.6):
-        s.m, s.l, s.saut, s.cache = monde, limites, saut, {}; s.ferme = ferme
+    def __init__(s, monde, limites, ferme=False, saut=9.6, demi=4.79, haut=31.2, coin=0):
+        s.m, s.l, s.saut, s.cache = monde, limites, saut, {}; s.ferme = ferme; s.r, s.h, s.c = demi, haut, 8+coin          # coin=8 : une bête de deux cases de large, centrée sur l'angle de quatre cases
     def boites(s, c):
         if c in s.cache: return s.cache[c]
         e = s.m.get(c, (None,))[0]; r = ()
@@ -31,7 +31,7 @@ class Marcheur:
             r = tuple((b[0]+16*c[0], b[1]+16*c[1], b[2]+16*c[2], b[3]+16*c[0], b[4]+16*c[1], b[5]+16*c[2]) for b in coll(e))
         s.cache[c] = r; return r
     def touche(s, x, y, z):
-        a, b, c, d = x-4.79, x+4.79, z-4.79, z+4.79; h = y+31.2
+        a, b, c, d = x-s.r, x+s.r, z-s.r, z+s.r; h = y+s.h
         for i in range(int(a//16), int(b//16)+1):
             for k in range(int(c//16), int(d//16)+1):
                 for j in range(int(y//16)-1, int(h//16)+1):
@@ -39,7 +39,7 @@ class Marcheur:
                         if q[0] < b and q[3] > a and q[2] < d and q[5] > c and q[1] < h and q[4] > y+.01: return True
         return False
     def glisse(s, n, d):
-        x, z, y = n; px, pz = x*16+8, z*16+8; dx, dz = DV[d][0], DV[d][2]; chute = 0
+        x, z, y = n; px, pz = x*16+s.c, z*16+s.c; dx, dz = DV[d][0], DV[d][2]; chute = 0
         if not (s.l[0] <= x+dx <= s.l[2] and s.l[1] <= z+dz <= s.l[3]): return None
         for _ in range(8):
             qx, qz = px+2*dx, pz+2*dz
@@ -277,7 +277,7 @@ def controle(monde, dim, o, m):
         for q in ps:
             if not pres(q): dit('poste inaccessible', q)
     for q in pnj:
-        if E((q[0],q[1]+1,q[2])) and coll(E((q[0],q[1]+1,q[2]))) or not E((q[0],q[1]-1,q[2])): dit('habitant mal placé', q)
+        if E((q[0],q[1]+1,q[2])) and coll(E((q[0],q[1]+1,q[2]))) or not E((q[0],q[1]-1,q[2])) and not any(v in E(q) for v in ('papillon','oriflamme')): dit('habitant mal placé', q)
     # 7. nuit : aucun sol couvert à lumière 0 (seuil d'apparition des monstres dans la dimension)
     lum = {}; F = collections.deque()
     for q, (e, _) in monde.items():

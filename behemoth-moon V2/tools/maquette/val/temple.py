@@ -370,7 +370,7 @@ s.g = JARDIN
 for x,f in ((3,'south'),(16,'south')):
     s.p(x,H,52,'val_socle'); [s.p(x,H+1+y,52,'val_valcorne',facing=f,part=y) for y in (0,1)]
 for x in (2,17): s.p(x,H,50,'val_brasero'); s.p(x,H,53,'val_vase')
-s.pnj(6,H,50,'lancier_ivoire',0); s.pnj(13,H,50,'lancier_jade',0); s.pnj(11,H,28,'val_habitant_ivoire',180); s.pnj(6,H,30,'val_habitant_jade_echarpe',180) if 0 else None
+s.pnj(6,H,50,'gardien_espadon',0,'repos_plante'); s.pnj(13,H,50,'gardien_gantelets',0); s.pnj(4,H,33,'lancier_ivoire',90); s.pnj(15,H,33,'lancier_jade',-90); s.pnj(11,H,28,'val_habitant_ivoire',180); s.pnj(6,H,30,'val_habitant_jade_echarpe',180) if 0 else None
 # ================= les tours habitées
 s.g = ETAGE; s.p(0,27,45,'val_cloche')
 s.p(19,22,45,'val_brasero'); s.meuble(17,22,47,'val_banc','north'); s.meuble(21,22,43,'val_banc','west')

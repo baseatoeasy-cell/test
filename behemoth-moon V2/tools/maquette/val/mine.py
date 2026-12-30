@@ -65,6 +65,12 @@ s.pose((0,-7,-9,'val_caisse'),(1,-7,-9,'val_caisse'),(0,-6,-9,'val_caisse'),(0,-
 s.meuble(0,-7,-7,'val_banc','east') if 0 else None; s.meuble(1,-7,-3,'val_banc','north') 
 s.coffre(-10,-7,-5,'east','mine'); s.coffre(3,-7,-19,'east','mine') if 0 else s.coffre(5,-7,-19,'west','mine')
 s.pnj(15,-7,-6,'val_habitant_jade',-90); s.pnj(4,-7,-7,'val_habitant_turquoise_echarpe',20)
+# les bêtes des grottes du Val : des papillons aux lianes, un mousselet sur la mousse
+for x,z,n in ((2,-6,2),(6,-6,1),(-5,-7,1)):
+    for i in range(1,n+1): s.p(x,-4-i,z,'jade_vines',tip=i == n)
+s.log(-5,-4,-7,-5,-4,-5,'z'); s.pnj(3,-5,-6,'papillon_des_voutes',90,'papillon.vol',.3); s.pnj(5,-5,-5,'papillon_des_voutes',200,'papillon.vol',.7)
+for x in (-9,-8,-7): s.p(x,-8,-7,'bloc_mousse_douce')
+s.p(-9,-7,-7,'jade_fern'); s.pnj(-8,-7,-7,'mousselet_des_corniches',60,'mousselet.pature',.6)
 # abri : outils et treuil
 s.g = BAS; s.pose((1,1,1,'val_caisse'),(1,1,2,'val_tonneau'),(7,1,1,'val_caisse'),(7,2,1,'val_caisse'),(1,1,7,'val_tonneau'),(7,1,7,'val_caisse')); s.lampe(2,3,4); s.lampe(6,3,4)
 s.g = ETAGE; s.boite(4,3,4,4,3,4,'jade_fence'); s.p(4,2,4,'val_caisse') if 0 else s.lampe(4,2,4) if 0 else None; s.b.pop((4,3,4),None)

@@ -69,6 +69,11 @@ const degz=async s=>new Uint8Array(await new Response(new Blob([u8(s)]).stream()
 let B,S,W,H,L,G,GR,cache=new Set(),coupe=999,nuit=false,LB,LS;
 const idx=(x,y,z)=>x+W*(z+L*y),dans=(x,y,z)=>x>=0&&y>=0&&z>=0&&x<W&&y<H&&z<L;
 const M=JSON.parse(new TextDecoder().decode(await degz($('modeles').textContent))); // index 0 = air
+// un même habitant tourné autrement : on tourne son modèle ici, il n'est écrit qu'une fois
+M.forEach((m,i)=>{if(!m||!m.r)return;const s=M[m.r],a=m.a*Math.PI/180,c=Math.cos(a),n=Math.sin(a),lo=[1e9,1e9,1e9],hi=[-1e9,-1e9,-1e9];
+  const Q=s.q.map(q=>{const w=q.slice();for(let j=6;j<26;j+=5){const x=q[j]-8,z=q[j+2]-8;w[j]=8+x*c+z*n;w[j+2]=8-x*n+z*c;for(let k=0;k<3;k++){lo[k]=Math.min(lo[k],w[j+k]/16);hi[k]=Math.max(hi[k],w[j+k]/16)}}
+    const e=[0,1,2].map(k=>w[11+k]-w[6+k]),f=[0,1,2].map(k=>w[16+k]-w[6+k]),N=[e[1]*f[2]-e[2]*f[1],e[2]*f[0]-e[0]*f[2],e[0]*f[1]-e[1]*f[0]];let d=0,b=-1e9;V.forEach((v,k)=>{const p=v[0]*N[0]+v[1]*N[1]+v[2]*N[2];if(p>b){b=p;d=k}});w[1]=d;return w});
+  M[i]={...s,q:Q,b:[...lo,...hi],n:m.n,e:m.e}});
 const vis=(x,y,z)=>{if(!dans(x,y,z)||y>=coupe)return 0;const i=idx(x,y,z),k=G[i];return k&&cache.has(GR[i])?0:k};
 // ---------- lumière, comme dans le jeu : 15 niveaux, bloquée par les côtés pleins
 function lumiere(){
