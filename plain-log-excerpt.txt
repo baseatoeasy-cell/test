@@ -1,0 +1,732 @@
+[13:50:28] [main/WARN]: Error loading class: net/darkhax/darkutils/features/charms/CharmEffects (java.lang.ClassNotFoundException: net.darkhax.darkutils.features.charms.CharmEffects)
+[13:50:28] [main/WARN]: Error loading class: com/brandon3055/csg/ModEventHandler (java.lang.ClassNotFoundException: com.brandon3055.csg.ModEventHandler)
+[13:50:28] [main/WARN]: Error loading class: vazkii/quark/content/tweaks/module/AutomaticRecipeUnlockModule (java.lang.ClassNotFoundException: vazkii.quark.content.tweaks.module.AutomaticRecipeUnlockModule)
+[13:50:28] [main/WARN]: Error loading class: vazkii/quark/content/management/client/screen/widgets/MiniInventoryButton (java.lang.ClassNotFoundException: vazkii.quark.content.management.client.screen.widgets.MiniInventoryButton)
+[13:50:34] [Render thread/ERROR]: Failed to verify authentication
+com.mojang.authlib.exceptions.InvalidCredentialsException: Status: 401
+	at com.mojang.authlib.exceptions.MinecraftClientHttpException.toAuthenticationException(MinecraftClientHttpException.java:56) ~[authlib-4.0.43.jar%2399!/:?]
+Caused by: com.mojang.authlib.exceptions.MinecraftClientHttpException: Status: 401
+[13:50:40] [Render thread/ERROR]: Error while loading the narrator
+com.mojang.text2speech.Narrator$InitializeException: Failed to load library flite
+	Suppressed: java.io.IOException: Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/mc/libraries/cpw/mods/securejarhandler/2.1.10/securejarhandler-2.1.10.jar:/home/runner/mc/libraries/org/ow2/asm/asm/9.7.1/asm-9.7.1.jar:/home/runner/mc/libraries/org/ow2/asm/asm-commons/9.7.1/asm-commons-9.7.1.jar:/home/runner/mc/libraries/org/ow2/asm/asm-tree/9.7.1/asm-tree-9.7.1.jar:/home/runner/mc/libraries/org/ow2/asm/asm-util/9.7.1/asm-util-9.7.1.jar:/home/runner/mc/libraries/org/ow2/asm/asm-analysis/9.7.1/asm-analysis-9.7.1.jar:/home/runner/mc/libraries/net/minecraftforge/accesstransformers/8.0.4/accesstransformers-8.0.4.jar:/home/runner/mc/libraries/org/antlr/antlr4-runtime/4.9.1/antlr4-runtime-4.9.1.jar:/home/runner/mc/libraries/net/minecraftforge/eventbus/6.0.5/eventbus-6.0.5.jar:/home/runner/mc/libraries/net/minecraftforge/forgespi/7.0.1/forgespi-7.0.1.jar:/home/runner/mc/libraries/net/minecraftforge/coremods/5.2.4/coremods-5.2.4.jar:/home/runner/mc/libraries/cpw/mods/modlauncher/10.0.9/modlauncher-10.0.9.jar:/home/runner/mc/libraries/net/minecraftforge/unsafe/0.2.0/unsafe-0.2.0.jar:/home/runner/mc/libraries/net/minecraftforge/mergetool/1.1.5/mergetool-1.1.5-api.jar:/home/runner/mc/libraries/com/electronwill/night-config/core/3.6.4/core-3.6.4.jar:/home/runner/mc/libraries/com/electronwill/night-config/toml/3.6.4/toml-3.6.4.jar:/home/runner/mc/libraries/org/apache/maven/maven-artifact/3.8.5/maven-artifact-3.8.5.jar:/home/runner/mc/libraries/net/jodah/typetools/0.6.3/typetools-0.6.3.jar:/home/runner/mc/libraries/net/minecrell/terminalconsoleappender/1.2.0/terminalconsoleappender-1.2.0.jar:/home/runner/mc/libraries/org/jline/jline-reader/3.12.1/jline-reader-3.12.1.jar:/home/runner/mc/libraries/org/jline/jline-terminal/3.12.1/jline-terminal-3.12.1.jar:/home/runner/mc/libraries/org/spongepowered/mixin/0.8.5/mixin-0.8.5.jar:/home/runner/mc/libraries/org/openjdk/nashorn/nashorn-core/15.4/nashorn-core-15.4.jar:/home/runner/mc/libraries/net/minecraftforge/JarJarSelector/0.3.19/JarJarSelector-0.3.19.jar:/home/runner/mc/libraries/net/minecraftforge/JarJarMetadata/0.3.19/JarJarMetadata-0.3.19.jar:/home/runner/mc/libraries/cpw/mods/bootstraplauncher/1.1.2/bootstraplauncher-1.1.2.jar:/home/runner/mc/libraries/net/minecraftforge/JarJarFileSystems/0.3.19/JarJarFileSystems-0.3.19.jar:/home/runner/mc/libraries/net/minecraftforge/fmlloader/1.20.1-47.4.0/fmlloader-1.20.1-47.4.0.jar:/home/runner/mc/libraries/net/minecraftforge/fmlearlydisplay/1.20.1-47.4.0/fmlearlydisplay-1.20.1-47.4.0.jar:/home/runner/mc/libraries/com/github/oshi/oshi-core/6.2.2/oshi-core-6.2.2.jar:/home/runner/mc/libraries/com/google/code/gson/gson/2.10/gson-2.10.jar:/home/runner/mc/libraries/com/google/guava/failureaccess/1.0.1/failureaccess-1.0.1.jar:/home/runner/mc/libraries/com/google/guava/guava/31.1-jre/guava-31.1-jre.jar:/home/runner/mc/libraries/com/ibm/icu/icu4j/71.1/icu4j-71.1.jar:/home/runner/mc/libraries/com/mojang/authlib/4.0.43/authlib-4.0.43.jar:/home/runner/mc/libraries/com/mojang/blocklist/1.0.10/blocklist-1.0.10.jar:/home/runner/mc/libraries/com/mojang/brigadier/1.1.8/brigadier-1.1.8.jar:/home/runner/mc/libraries/com/mojang/datafixerupper/6.0.8/datafixerupper-6.0.8.jar:/home/runner/mc/libraries/com/mojang/logging/1.1.1/logging-1.1.1.jar:/home/runner/mc/libraries/com/mojang/patchy/2.2.10/patchy-2.2.10.jar:/home/runner/mc/libraries/com/mojang/text2speech/1.17.9/text2speech-1.17.9.jar:/home/runner/mc/libraries/commons-codec/commons-codec/1.15/commons-codec-1.15.jar:/home/runner/mc/libraries/commons-io/commons-io/2.11.0/commons-io-2.11.0.jar:/home/runner/mc/libraries/commons-logging/commons-logging/1.2/commons-logging-1.2.jar:/home/runner/mc/libraries/io/netty/netty-buffer/4.1.82.Final/netty-buffer-4.1.82.Final.jar:/home/runner/mc/libraries/io/netty/netty-codec/4.1.82.Final/netty-codec-4.1.82.Final.jar:/home/runner/mc/libraries/io/netty/netty-common/4.1.82.Final/netty-common-4.1.82.Final.jar:/home/runner/mc/libraries/io/netty/netty-handler/4.1.82.Final/netty-handler-4.1.82.Final.jar:/home/runner/mc/libraries/io/netty/netty-resolver/4.1.82.Final/netty-resolver-4.1.82.Final.jar:/home/runner/mc/libraries/io/netty/netty-transport-classes-epoll/4.1.82.Final/netty-transport-classes-epoll-4.1.82.Final.jar:/home/runner/mc/libraries/io/netty/netty-transport-native-epoll/4.1.82.Final/netty-transport-native-epoll-4.1.82.Final-linux-aarch_64.jar:/home/runner/mc/libraries/io/netty/netty-transport-native-epoll/4.1.82.Final/netty-transport-native-epoll-4.1.82.Final-linux-x86_64.jar:/home/runner/mc/libraries/io/netty/netty-transport-native-unix-common/4.1.82.Final/netty-transport-native-unix-common-4.1.82.Final.jar:/home/runner/mc/libraries/io/netty/netty-transport/4.1.82.Final/netty-transport-4.1.82.Final.jar:/home/runner/mc/libraries/it/unimi/dsi/fastutil/8.5.9/fastutil-8.5.9.jar:/home/runner/mc/libraries/net/java/dev/jna/jna-platform/5.12.1/jna-platform-5.12.1.jar:/home/runner/mc/libraries/net/java/dev/jna/jna/5.12.1/jna-5.12.1.jar:/home/runner/mc/libraries/net/sf/jopt-simple/jopt-simple/5.0.4/jopt-simple-5.0.4.jar:/home/runner/mc/libraries/org/apache/commons/commons-compress/1.21/commons-compress-1.21.jar:/home/runner/mc/libraries/org/apache/commons/commons-lang3/3.12.0/commons-lang3-3.12.0.jar:/home/runner/mc/libraries/org/apache/httpcomponents/httpclient/4.5.13/httpclient-4.5.13.jar:/home/runner/mc/libraries/org/apache/httpcomponents/httpcore/4.4.15/httpcore-4.4.15.jar:/home/runner/mc/libraries/org/apache/logging/log4j/log4j-api/2.19.0/log4j-api-2.19.0.jar:/home/runner/mc/libraries/org/apache/logging/log4j/log4j-core/2.19.0/log4j-core-2.19.0.jar:/home/runner/mc/libraries/org/apache/logging/log4j/log4j-slf4j2-impl/2.19.0/log4j-slf4j2-impl-2.19.0.jar:/home/runner/mc/libraries/org/joml/joml/1.10.5/joml-1.10.5.jar:/home/runner/mc/libraries/org/lwjgl/lwjgl-glfw/3.3.1/lwjgl-glfw-3.3.1.jar:/home/runner/mc/libraries/org/lwjgl/lwjgl-glfw/3.3.1/lwjgl-glfw-3.3.1-natives-linux.jar:/home/runner/mc/libraries/org/lwjgl/lwjgl-jemalloc/3.3.1/lwjgl-jemalloc-3.3.1.jar:/home/runner/mc/libraries/org/lwjgl/lwjgl-jemalloc/3.3.1/lwjgl-jemalloc-3.3.1-natives-linux.jar:/home/runner/mc/libraries/org/lwjgl/lwjgl-openal/3.3.1/lwjgl-openal-3.3.1.jar:/home/runner/mc/libraries/org/lwjgl/lwjgl-openal/3.3.1/lwjgl-openal-3.3.1-natives-linux.jar:/home/runner/mc/libraries/org/lwjgl/lwjgl-opengl/3.3.1/lwjgl-opengl-3.3.1.jar:/home/runner/mc/libraries/org/lwjgl/lwjgl-opengl/3.3.1/lwjgl-opengl-3.3.1-natives-linux.jar:/home/runner/mc/libraries/org/lwjgl/lwjgl-stb/3.3.1/lwjgl-stb-3.3.1.jar:/home/runner/mc/libraries/org/lwjgl/lwjgl-stb/3.3.1/lwjgl-stb-3.3.1-natives-linux.jar:/home/runner/mc/libraries/org/lwjgl/lwjgl-tinyfd/3.3.1/lwjgl-tinyfd-3.3.1.jar:/home/runner/mc/libraries/org/lwjgl/lwjgl-tinyfd/3.3.1/lwjgl-tinyfd-3.3.1-natives-linux.jar:/home/runner/mc/libraries/org/lwjgl/lwjgl/3.3.1/lwjgl-3.3.1.jar:/home/runner/mc/libraries/org/lwjgl/lwjgl/3.3.1/lwjgl-3.3.1-natives-linux.jar:/home/runner/mc/libraries/org/slf4j/slf4j-api/2.0.1/slf4j-api-2.0.1.jar:/home/runner/mc/versions/forge-1.20.1-47.4.0/forge-1.20.1-47.4.0.jar)
+[13:50:40] [modloading-worker-0/WARN]: Configuration file /home/runner/game/config/behemothmoon-common.toml is not correct. Correcting
+[13:50:40] [modloading-worker-0/WARN]: Incorrect key behemoth_moon was corrected from null to its default, SimpleCommentedConfig:{}. 
+[13:50:40] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.frequency was corrected from null to its default, SimpleCommentedConfig:{}. 
+[13:50:40] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.frequency.chance was corrected from null to its default, 0.06. 
+[13:50:40] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.frequency.min_nights_between was corrected from null to its default, 12. 
+[13:50:40] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.frequency.valid_moon_phases was corrected from null to its default, [0, 1, 2, 3, 4, 5, 6, 7]. 
+[13:50:40] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.frequency.block_sleeping was corrected from null to its default, true. 
+[13:50:40] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns was corrected from null to its default, SimpleCommentedConfig:{}. 
+[13:50:40] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.ground_mobs was corrected from null to its default, [mutantmonsters:mutant_zombie, 12, 1, 1, mutantmonsters:mutant_skeleton, 12, 1, 1, mutantmonsters:mutant_creeper, 9, 1, 1, mutantmonsters:mutant_enderman, 7, 1, 1, born_in_chaos_v1:nightmare_stalker, 9, 1, 1, born_in_chaos_v1:lifestealer, 9, 1, 1, born_in_chaos_v1:scarlet_persecutor, 9, 1, 1, born_in_chaos_v1:skeleton_thrasher, 10, 1, 2, born_in_chaos_v1:zombie_bruiser, 10, 1, 2, mowziesmobs:umvuthana_raptor, 5, 1, 1, mowziesmobs:frostmaw, 2, 1, 1]. 
+[13:50:40] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.flying_mobs was corrected from null to its default, [iceandfire:stymphalian_bird, 6, 1, 2, saintsdragons:latcher, 8, 1, 2, saintsdragons:whettled, 8, 1, 2, mowziesmobs:naga, 6, 1, 1, alexscaves:vesper, 6, 1, 2, aether:zephyr, 5, 1, 1, twilightforest:wraith, 5, 1, 2, twilightforest:carminite_ghastguard, 3, 1, 1, minecraft:phantom, 6, 2, 3, minecraft:blaze, 4, 1, 2]. 
+[13:50:40] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.sea_mobs was corrected from null to its default, [cataclysm:deepling_brute, 10, 1, 2, cataclysm:deepling_angler, 8, 1, 2, cataclysm:deepling_warlock, 5, 1, 1, cataclysm:deepling_priest, 5, 1, 1, cataclysm:lionfish, 6, 1, 3, cataclysm:coralssus, 2, 1, 1, upgrade_aquatic:great_thrasher, 5, 1, 1, upgrade_aquatic:thrasher, 9, 1, 2, alexscaves:deep_one_knight, 7, 1, 2, alexscaves:deep_one_mage, 4, 1, 1, alexscaves:deep_one, 6, 1, 2, aquamirae:maw, 7, 1, 2, aquamirae:anglerfish, 7, 1, 2, aquamirae:eel, 4, 1, 1, undergarden:gwib, 5, 1, 2, deeperdarker:angler_fish, 4, 1, 2, minecraft:drowned, 5, 2, 3, minecraft:guardian, 4, 1, 2, iceandfire:siren, 3, 1, 1, iceandfire:sea_serpent, 2, 1, 1]. 
+[13:50:40] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.cave_mobs was corrected from null to its default, [alexscaves:vallumraptor, 5, 2, 3, alexscaves:tremorsaurus, 3, 1, 1, alexscaves:underzealot, 5, 1, 2, alexscaves:watcher, 3, 1, 1, alexscaves:corrodent, 5, 1, 2, alexscaves:magnetron, 3, 1, 1, alexscaves:teletor, 3, 1, 1, alexscaves:boundroid, 2, 1, 1, alexscaves:brainiac, 3, 1, 1, alexscaves:caniac, 3, 1, 2, alexscaves:licowitch, 2, 1, 1, alexscaves:forsaken, 1, 1, 1, deeperdarker:shattered, 5, 1, 2, deeperdarker:sculk_centipede, 4, 1, 2, deeperdarker:sludge, 3, 1, 1, deeperdarker:stalker, 2, 1, 1, undergarden:rotling, 4, 2, 3, undergarden:rotwalker, 5, 1, 2, undergarden:rotbeast, 2, 1, 1, undergarden:nargoyle, 3, 1, 1, undergarden:muncher, 3, 1, 2, undergarden:sploogie, 3, 1, 2, undergarden:forgotten, 4, 1, 2, twilightforest:troll, 4, 1, 2, twilightforest:minotaur, 4, 1, 2, twilightforest:king_spider, 3, 1, 1, twilightforest:fire_beetle, 3, 1, 2, twilightforest:pinch_beetle, 3, 1, 2, twilightforest:redcap, 3, 2, 3, twilightforest:blockchain_goblin, 3, 1, 1, twilightforest:lower_goblin_knight, 2, 1, 1, iceandfire:myrmex_soldier, 3, 1, 2, iceandfire:myrmex_sentinel, 2, 1, 1, iceandfire:dread_ghoul, 4, 1, 2, iceandfire:dread_thrall, 4, 2, 3, iceandfire:dread_knight, 2, 1, 1, iceandfire:dread_scuttler, 2, 1, 1, cataclysm:amethyst_crab, 2, 1, 1, cataclysm:koboleton, 4, 1, 2]. 
+[13:50:40] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.burrower_weight was corrected from null to its default, 10. 
+[13:50:40] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.deep_burrower_weight was corrected from null to its default, 4. 
+[13:50:40] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.deep_burrower_digs was corrected from null to its default, true. 
+[13:50:40] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.endgels_enabled was corrected from null to its default, true. 
+[13:50:40] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.endgels_min was corrected from null to its default, 1. 
+[13:50:40] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.endgels_max was corrected from null to its default, 2. 
+[13:50:40] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.deep_burrower_natural_spawns was corrected from null to its default, true. 
+[13:50:40] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.deep_burrower_max_y was corrected from null to its default, 0. 
+[13:50:40] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.deep_burrower_natural_chance was corrected from null to its default, 1.0. 
+[13:50:40] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.deep_burrower_biome_blacklist was corrected from null to its default, [alexscaves:*, minecraft:deep_dark, biomesoplenty:glowing_grotto, biomesoplenty:spider_nest, regions_unexplored:ancient_delta, regions_unexplored:bioshroom_caves, regions_unexplored:prismachasm, regions_unexplored:redstone_caves, deeperdarker:*, undergarden:*]. 
+[13:50:40] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.wave_ravagers was corrected from null to its default, 1. 
+[13:50:40] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.wave_stalkers was corrected from null to its default, 4. 
+[13:50:40] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.max_mobs_per_player was corrected from null to its default, 10. 
+[13:50:40] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.flying_share was corrected from null to its default, 0.25. 
+[13:50:40] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.spawn_interval_seconds was corrected from null to its default, 4. 
+[13:50:40] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.spawn_distance_min was corrected from null to its default, 24. 
+[13:50:40] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.spawn_distance_max was corrected from null to its default, 48. 
+[13:50:40] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.xp_multiplier was corrected from null to its default, 2.0. 
+[13:50:40] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.despawn_when_moon_ends was corrected from null to its default, true. 
+[13:50:40] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.waves_enabled was corrected from null to its default, true. 
+[13:50:40] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.wave_count was corrected from null to its default, 5. 
+[13:50:40] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.wave_seconds was corrected from null to its default, 120. 
+[13:50:40] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.wave_stat_bonus was corrected from null to its default, 0.15. 
+[13:50:40] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.wave_spawn_boost was corrected from null to its default, 0.5. 
+[13:50:40] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.wave_interval_cut was corrected from null to its default, 0.15. 
+[13:50:40] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.hunt_range was corrected from null to its default, 64.0. 
+[13:50:40] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.clear_skies was corrected from null to its default, true. 
+[13:50:40] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.messages was corrected from null to its default, SimpleCommentedConfig:{}. 
+[13:50:40] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.messages.name was corrected from null to its default, Behemoth Moon. 
+[13:50:40] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.messages.rise_message was corrected from null to its default, The Heavy Hitters Are Out.... 
+[13:50:40] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.messages.set_message was corrected from null to its default, The Behemoth Moon fades. The heavy hitters retreat into the dark.. 
+[13:50:40] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.messages.color was corrected from null to its default, c2185b. 
+[13:50:40] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.visuals_and_sounds was corrected from null to its default, SimpleCommentedConfig:{}. 
+[13:50:40] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.visuals_and_sounds.heritage_auras was corrected from null to its default, true. 
+[13:50:40] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.visuals_and_sounds.moon_color was corrected from null to its default, d81b72. 
+[13:50:40] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.visuals_and_sounds.sky_light_color was corrected from null to its default, 7a1060. 
+[13:50:40] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.visuals_and_sounds.moon_size was corrected from null to its default, 34.0. 
+[13:50:40] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.visuals_and_sounds.custom_moon_texture was corrected from null to its default, true. 
+[13:50:40] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.visuals_and_sounds.rise_sound was corrected from null to its default, true. 
+[13:50:40] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.visuals_and_sounds.rise_sound_volume was corrected from null to its default, 1.0. 
+[13:50:40] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.visuals_and_sounds.ambient_music was corrected from null to its default, true. 
+[13:50:40] [modloading-worker-0/WARN]: Incorrect key moon_cycle.moon_weights was corrected from null to its default, [behemothmoon:behemoth_moon, 21, enhancedcelestials:super_blood_moon, 15, enhancedcelestials:super_blue_moon, 15, enhancedcelestials:super_harvest_moon, 15, enhancedcelestials:super_moon, 15, enhancedcelestials:blood_moon, 40, enhancedcelestials:blue_moon, 40, enhancedcelestials:harvest_moon, 40, behemothmoon:ordinary_night, 99]. 
+[13:50:40] [modloading-worker-0/WARN]: Incorrect key happy_day.moon_merchant.offers was corrected from null to its default, [behemothmoon:behemoth_shard, 3, minecraft:emerald, 8, 10, behemothmoon:behemoth_ingot, 1, minecraft:emerald_block, 3, 3, behemothmoon:behemoth_block, 8, minecraft:emerald, 10, 4, behemothmoon:blank_lunar_seal, 2, behemothmoon:behemoth_shard, 4, 4, behemothmoon:seal_super_moon, 1, behemothmoon:behemoth_shard, 8, 2, behemothmoon:seal_harvest_moon, 1, behemothmoon:behemoth_shard, 8, 2, behemothmoon:seal_blue_moon, 1, behemothmoon:behemoth_shard, 8, 2, behemothmoon:seal_blood_moon, 1, behemothmoon:behemoth_shard, 8, 2, behemothmoon:seal_super_harvest_moon, 1, behemothmoon:behemoth_shard, 14, 1, behemothmoon:seal_super_blue_moon, 1, behemothmoon:behemoth_shard, 14, 1, behemothmoon:seal_super_blood_moon, 1, behemothmoon:behemoth_shard, 14, 1, behemothmoon:seal_behemoth_moon, 1, behemothmoon:behemoth_shard, 24, 1]. 
+[13:50:41] [Worker-Main-2/ERROR]: Invalid path in pack: enigmaticlegacy:textures/item/3d/alt textures/the_twist_3d.png, ignoring
+[13:50:42] [Worker-Main-2/WARN]: Texture behemothmoon:item/encensoir_frondes with size 24x24 limits mip level from 4 to 3
+[13:50:43] [Render thread/INFO]: [Behemoon] health limit raised to 1000000.0
+[13:50:43] [Render thread/INFO]: [Behemoon] armour limit raised to 1000.0
+[13:50:43] [Render thread/INFO]: [Behemoon] toughness limit raised to 1000.0
+[13:50:44] [Worker-Main-3/WARN]: Exception loading blockstate definition: 'forbidden_arcanus:blockstates/upwind.json' missing model for variant: 'forbidden_arcanus:upwind#'
+[13:50:44] [Worker-Main-3/WARN]: Unable to load model: 'enigmaticlegacy:relic_of_testing#inventory' referenced from: enigmaticlegacy:relic_of_testing#inventory: java.io.FileNotFoundException: enigmaticlegacy:models/item/relic_of_testing.json
+[13:50:48] [Render thread/ERROR]: Error starting SoundSystem. Turning off sounds & music
+java.lang.IllegalStateException: Failed to open OpenAL device
+[13:50:49] [Render thread/INFO]: [SkyShots] creating the test world
+[13:50:49] [Worker-Main-1/ERROR]: GET request failed. Response Code: 301
+[13:50:49] [Realms Notification Availability checker #1/INFO]: Could not authorize you against Realms server: javax.ws.rs.BadRequestException: Invalid session
+[13:50:49] [Render thread/WARN]: Creating a MAX function between two non-overlapping inputs: HolderHolder[function=Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/factor]=Marker[type=FlatCache, wrapped=HolderHolder[function=Direct{Marker[type=Cache2D, wrapped=HolderHolder[function=Direct{Ap2[type=ADD, argument1=HolderHolder[function=Direct{Constant[value=10.0]}], argument2=HolderHolder[function=Direct{Ap2[type=MUL, argument1=HolderHolder[function=Direct{INSTANCE}], argument2=HolderHolder[function=Direct{Ap2[type=ADD, argument1=HolderHolder[function=Direct{Constant[value=-10.0]}], argument2=HolderHolder[function=Direct{Spline[spline=Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/continents]=Marker[type=FlatCache, wrapped=HolderHolder[function=Direct{Spline[spline=Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/temperature]=null}], locations=[F@1332f571, values=[Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_continents]=null}], locations=[F@66075044, values=[Constant[value=-0.32], Constant[value=0.78]], derivatives=[F@2c193600, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_continents]=null}], locations=[F@421d9b57, values=[Constant[value=-0.62], Constant[value=-0.35], Constant[value=-0.12], Constant[value=0.12], Constant[value=0.45]], derivatives=[F@46807718, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_continents]=null}], locations=[F@1ad98afc, values=[Constant[value=-0.62], Constant[value=-0.35], Constant[value=-0.12], Constant[value=0.12], Constant[value=0.45]], derivatives=[F@7f150691, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_continents]=null}], locations=[F@517cfd07, values=[Constant[value=-0.71], Constant[value=1.05]], derivatives=[F@14017887, minValue=-Infinity, maxValue=Infinity]], derivatives=[F@42d99e91, minValue=-Infinity, maxValue=Infinity]]}]]}], locations=[F@15af39d5, values=[Constant[value=3.95], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/erosion]=Marker[type=FlatCache, wrapped=HolderHolder[function=Direct{Spline[spline=Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/temperature]=null}], locations=[F@238d6aa2, values=[Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@3c57fb14, values=[Constant[value=-0.07], Constant[value=0.43]], derivatives=[F@32f4d719, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@5ef92103, values=[Constant[value=-0.88], Constant[value=-0.12]], derivatives=[F@16e98804, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@15654e96, values=[Constant[value=-0.88], Constant[value=-0.12]], derivatives=[F@1bd0f3c, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@16dbc731, values=[Constant[value=-1.05], Constant[value=-0.05]], derivatives=[F@4ca8d446, minValue=-Infinity, maxValue=Infinity]], derivatives=[F@730632bb, minValue=-Infinity, maxValue=Infinity]]}]]}], locations=[F@1a2b0708, values=[Multipoint[coordinate=weirdness, locations=[F@5281a933, values=[Constant[value=6.3], Constant[value=6.25]], derivatives=[F@58814dc1, minValue=6.25, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@1ad03f80, values=[Constant[value=6.3], Constant[value=2.67]], derivatives=[F@58817895, minValue=2.67, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@7169a87, values=[Constant[value=6.3], Constant[value=6.25]], derivatives=[F@55ab20e1, minValue=6.25, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@4e9c29eb, values=[Constant[value=6.3], Constant[value=6.25]], derivatives=[F@1d0aa57d, minValue=6.25, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@2efbc6f9, values=[Constant[value=2.67], Constant[value=6.3]], derivatives=[F@22db47ef, minValue=2.67, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@d27f12e, values=[Constant[value=6.3], Constant[value=6.25]], derivatives=[F@454e8cba, minValue=6.25, maxValue=6.3], Constant[value=6.25], Multipoint[coordinate=ridges, locations=[F@357256e4, values=[Constant[value=6.25], Multipoint[coordinate=weirdness, locations=[F@4dee8b9a, values=[Constant[value=6.25], Constant[value=0.625]], derivatives=[F@7ff2ad88, minValue=0.625, maxValue=6.25]], derivatives=[F@4e68c590, minValue=0.625, maxValue=6.25], Multipoint[coordinate=ridges, locations=[F@690a7fcf, values=[Constant[value=6.25], Multipoint[coordinate=weirdness, locations=[F@50818b2f, values=[Constant[value=6.25], Constant[value=0.625]], derivatives=[F@3a75e25a, minValue=0.625, maxValue=6.25]], derivatives=[F@3239f4c1, minValue=0.625, maxValue=6.25], Constant[value=6.25]], derivatives=[F@877114e, minValue=0.625, maxValue=6.3], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/erosion]=Marker[type=FlatCache, wrapped=HolderHolder[function=Direct{Spline[spline=Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/temperature]=null}], locations=[F@238d6aa2, values=[Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@3c57fb14, values=[Constant[value=-0.07], Constant[value=0.43]], derivatives=[F@32f4d719, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@5ef92103, values=[Constant[value=-0.88], Constant[value=-0.12]], derivatives=[F@16e98804, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@15654e96, values=[Constant[value=-0.88], Constant[value=-0.12]], derivatives=[F@1bd0f3c, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@16dbc731, values=[Constant[value=-1.05], Constant[value=-0.05]], derivatives=[F@4ca8d446, minValue=-Infinity, maxValue=Infinity]], derivatives=[F@730632bb, minValue=-Infinity, maxValue=Infinity]]}]]}], locations=[F@54733b9c, values=[Multipoint[coordinate=weirdness, locations=[F@4101747a, values=[Constant[value=6.3], Constant[value=5.47]], derivatives=[F@3ce30f67, minValue=5.47, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@cae84d4, values=[Constant[value=6.3], Constant[value=2.67]], derivatives=[F@414cf106, minValue=2.67, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@b24fff1, values=[Constant[value=6.3], Constant[value=5.47]], derivatives=[F@2f1841c5, minValue=5.47, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@57e8e8d6, values=[Constant[value=6.3], Constant[value=5.47]], derivatives=[F@710ae7ec, minValue=5.47, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@5d7d454b, values=[Constant[value=2.67], Constant[value=6.3]], derivatives=[F@30862148, minValue=2.67, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@2038d1d6, values=[Constant[value=6.3], Constant[value=5.47]], derivatives=[F@62b67ba, minValue=5.47, maxValue=6.3], Constant[value=5.47], Multipoint[coordinate=ridges, locations=[F@314b2d29, values=[Constant[value=5.47], Multipoint[coordinate=weirdness, locations=[F@30c6c629, values=[Constant[value=5.47], Constant[value=0.625]], derivatives=[F@56961786, minValue=0.625, maxValue=5.47]], derivatives=[F@bddac59, minValue=0.625, maxValue=5.47], Multipoint[coordinate=ridges, locations=[F@6397fa6e, values=[Constant[value=5.47], Multipoint[coordinate=weirdness, locations=[F@65669fbb, values=[Constant[value=5.47], Constant[value=0.625]], derivatives=[F@32a8eb6, minValue=0.625, maxValue=5.47]], derivatives=[F@65f345ee, minValue=0.625, maxValue=5.47], Constant[value=5.47]], derivatives=[F@39eb97b4, minValue=0.625, maxValue=6.3], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/erosion]=Marker[type=FlatCache, wrapped=HolderHolder[function=Direct{Spline[spline=Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/temperature]=null}], locations=[F@238d6aa2, values=[Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@3c57fb14, values=[Constant[value=-0.07], Constant[value=0.43]], derivatives=[F@32f4d719, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@5ef92103, values=[Constant[value=-0.88], Constant[value=-0.12]], derivatives=[F@16e98804, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@15654e96, values=[Constant[value=-0.88], Constant[value=-0.12]], derivatives=[F@1bd0f3c, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@16dbc731, values=[Constant[value=-1.05], Constant[value=-0.05]], derivatives=[F@4ca8d446, minValue=-Infinity, maxValue=Infinity]], derivatives=[F@730632bb, minValue=-Infinity, maxValue=Infinity]]}]]}], locations=[F@68a15c75, values=[Multipoint[coordinate=weirdness, locations=[F@3f2930e9, values=[Constant[value=6.3], Constant[value=5.08]], derivatives=[F@408aced7, minValue=5.08, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@2539b745, values=[Constant[value=6.3], Constant[value=2.67]], derivatives=[F@47190563, minValue=2.67, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@3141db11, values=[Constant[value=6.3], Constant[value=5.08]], derivatives=[F@272b4798, minValue=5.08, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@4f405fa7, values=[Constant[value=6.3], Constant[value=5.08]], derivatives=[F@40fd6931, minValue=5.08, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@7fdbab6c, values=[Constant[value=2.67], Constant[value=6.3]], derivatives=[F@2b12488, minValue=2.67, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@4fc1ee1e, values=[Constant[value=6.3], Constant[value=5.08]], derivatives=[F@64deb236, minValue=5.08, maxValue=6.3], Constant[value=5.08], Multipoint[coordinate=ridges, locations=[F@467ce50a, values=[Constant[value=5.08], Multipoint[coordinate=weirdness, locations=[F@4de20c29, values=[Constant[value=5.08], Constant[value=0.625]], derivatives=[F@d13ba95, minValue=0.625, maxValue=5.08]], derivatives=[F@1c4de603, minValue=0.625, maxValue=5.08], Multipoint[coordinate=ridges, locations=[F@3d381435, values=[Constant[value=5.08], Multipoint[coordinate=weirdness, locations=[F@6066c4ff, values=[Constant[value=5.08], Constant[value=0.625]], derivatives=[F@70b11d74, minValue=0.625, maxValue=5.08]], derivatives=[F@33f909f, minValue=0.625, maxValue=5.08], Constant[value=5.08]], derivatives=[F@7edba571, minValue=0.625, maxValue=6.3], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/erosion]=Marker[type=FlatCache, wrapped=HolderHolder[function=Direct{Spline[spline=Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/temperature]=null}], locations=[F@238d6aa2, values=[Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@3c57fb14, values=[Constant[value=-0.07], Constant[value=0.43]], derivatives=[F@32f4d719, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@5ef92103, values=[Constant[value=-0.88], Constant[value=-0.12]], derivatives=[F@16e98804, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@15654e96, values=[Constant[value=-0.88], Constant[value=-0.12]], derivatives=[F@1bd0f3c, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@16dbc731, values=[Constant[value=-1.05], Constant[value=-0.05]], derivatives=[F@4ca8d446, minValue=-Infinity, maxValue=Infinity]], derivatives=[F@730632bb, minValue=-Infinity, maxValue=Infinity]]}]]}], locations=[F@28ccc769, values=[Multipoint[coordinate=weirdness, locations=[F@506e35b9, values=[Constant[value=6.3], Constant[value=4.69]], derivatives=[F@2faaec43, minValue=4.69, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@c7934ea, values=[Constant[value=6.3], Constant[value=2.67]], derivatives=[F@42404d83, minValue=2.67, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@63a26b8f, values=[Constant[value=6.3], Constant[value=4.69]], derivatives=[F@1b124b4c, minValue=4.69, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@5e09e2a0, values=[Constant[value=6.3], Constant[value=4.69]], derivatives=[F@1ee590b7, minValue=4.69, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@6eeb6ef7, values=[Constant[value=2.67], Constant[value=6.3]], derivatives=[F@67aa004d, minValue=2.67, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@76a7f2fa, values=[Constant[value=6.3], Constant[value=4.69]], derivatives=[F@4475b4b1, minValue=4.69, maxValue=6.3], Multipoint[coordinate=ridges, locations=[F@71dce61e, values=[Multipoint[coordinate=weirdness, locations=[F@46433800, values=[Constant[value=6.3], Constant[value=4.69]], derivatives=[F@f3a3210, minValue=4.69, maxValue=6.3], Constant[value=1.56]], derivatives=[F@6683cf7a, minValue=1.56, maxValue=6.3], Multipoint[coordinate=ridges, locations=[F@707929a2, values=[Multipoint[coordinate=weirdness, locations=[F@2f258c95, values=[Constant[value=6.3], Constant[value=4.69]], derivatives=[F@71d191d3, minValue=4.69, maxValue=6.3], Constant[value=1.56]], derivatives=[F@9d1788c, minValue=1.56, maxValue=6.3], Multipoint[coordinate=ridges, locations=[F@30dc642d, values=[Multipoint[coordinate=weirdness, locations=[F@339e1787, values=[Constant[value=6.3], Constant[value=4.69]], derivatives=[F@4e3c572e, minValue=4.69, maxValue=6.3], Constant[value=1.37]], derivatives=[F@4c2b537d, minValue=1.37, maxValue=6.3], Multipoint[coordinate=ridges, locations=[F@1f85abd9, values=[Multipoint[coordinate=weirdness, locations=[F@5ce4a581, values=[Constant[value=6.3], Constant[value=4.69]], derivatives=[F@70cd0c14, minValue=4.69, maxValue=6.3], Constant[value=1.37]], derivatives=[F@666b19cb, minValue=1.37, maxValue=6.3], Constant[value=4.69]], derivatives=[F@5482bdbc, minValue=1.37, maxValue=6.3]], derivatives=[F@2d33c200, minValue=0.625, maxValue=6.3]]}], minValue=-9.375, maxValue=-3.6999998092651367]}], minValue=-9.375, maxValue=-3.6999998092651367]}], minValue=0.625, maxValue=6.300000190734863]}]]}]]}] and HolderHolder[function=Direct{Constant[value=6.5]}]
+[13:50:51] [Render thread/ERROR]: Parsing error loading recipe forbidden_arcanus:fungyss_fence
+com.google.gson.JsonParseException: An ingredient entry needs either a tag or an item
+	at dev.behemothmoon.client.SkyShots.onClientTick(SkyShots.java:118) ~[behemothmoon-2.48.0.jar%23167!/:2.48.0]
+	at dev.behemothmoon.client.__SkyShots_onClientTick_ClientTickEvent.invoke(.dynamic) ~[behemothmoon-2.48.0.jar%23167!/:2.48.0]
+[13:50:51] [Render thread/ERROR]: Parsing error loading recipe forbidden_arcanus:aurum_fence
+com.google.gson.JsonParseException: An ingredient entry needs either a tag or an item
+	at dev.behemothmoon.client.SkyShots.onClientTick(SkyShots.java:118) ~[behemothmoon-2.48.0.jar%23167!/:2.48.0]
+	at dev.behemothmoon.client.__SkyShots_onClientTick_ClientTickEvent.invoke(.dynamic) ~[behemothmoon-2.48.0.jar%23167!/:2.48.0]
+[13:50:51] [Render thread/ERROR]: Parsing error loading recipe forbidden_arcanus:edelwood_fence
+com.google.gson.JsonParseException: An ingredient entry needs either a tag or an item
+	at dev.behemothmoon.client.SkyShots.onClientTick(SkyShots.java:118) ~[behemothmoon-2.48.0.jar%23167!/:2.48.0]
+	at dev.behemothmoon.client.__SkyShots_onClientTick_ClientTickEvent.invoke(.dynamic) ~[behemothmoon-2.48.0.jar%23167!/:2.48.0]
+[13:50:51] [Render thread/ERROR]: Parsing error loading recipe forbidden_arcanus:aurum_chest_boat
+com.google.gson.JsonParseException: An ingredient entry needs either a tag or an item
+	at dev.behemothmoon.client.SkyShots.onClientTick(SkyShots.java:118) ~[behemothmoon-2.48.0.jar%23167!/:2.48.0]
+	at dev.behemothmoon.client.__SkyShots_onClientTick_ClientTickEvent.invoke(.dynamic) ~[behemothmoon-2.48.0.jar%23167!/:2.48.0]
+[13:50:51] [Render thread/ERROR]: Parsing error loading recipe forbidden_arcanus:corrupted_pixie
+com.google.gson.JsonSyntaxException: Unknown item 'forbidden_arcanus:dark_soul'
+	at dev.behemothmoon.client.SkyShots.onClientTick(SkyShots.java:118) ~[behemothmoon-2.48.0.jar%23167!/:2.48.0]
+	at dev.behemothmoon.client.__SkyShots_onClientTick_ClientTickEvent.invoke(.dynamic) ~[behemothmoon-2.48.0.jar%23167!/:2.48.0]
+[13:50:51] [Render thread/ERROR]: Parsing error loading recipe forbidden_arcanus:edelwood_chest_boat
+com.google.gson.JsonParseException: An ingredient entry needs either a tag or an item
+	at dev.behemothmoon.client.SkyShots.onClientTick(SkyShots.java:118) ~[behemothmoon-2.48.0.jar%23167!/:2.48.0]
+	at dev.behemothmoon.client.__SkyShots_onClientTick_ClientTickEvent.invoke(.dynamic) ~[behemothmoon-2.48.0.jar%23167!/:2.48.0]
+[13:50:51] [Render thread/ERROR]: Parsing error loading recipe forbidden_arcanus:aurum_fence_gate
+com.google.gson.JsonParseException: An ingredient entry needs either a tag or an item
+	at dev.behemothmoon.client.SkyShots.onClientTick(SkyShots.java:118) ~[behemothmoon-2.48.0.jar%23167!/:2.48.0]
+	at dev.behemothmoon.client.__SkyShots_onClientTick_ClientTickEvent.invoke(.dynamic) ~[behemothmoon-2.48.0.jar%23167!/:2.48.0]
+[13:50:51] [Render thread/ERROR]: Parsing error loading recipe forbidden_arcanus:edelwood_fence_gate
+com.google.gson.JsonParseException: An ingredient entry needs either a tag or an item
+	at dev.behemothmoon.client.SkyShots.onClientTick(SkyShots.java:118) ~[behemothmoon-2.48.0.jar%23167!/:2.48.0]
+	at dev.behemothmoon.client.__SkyShots_onClientTick_ClientTickEvent.invoke(.dynamic) ~[behemothmoon-2.48.0.jar%23167!/:2.48.0]
+[13:50:51] [Render thread/ERROR]: Parsing error loading recipe forbidden_arcanus:fungyss_fence_gate
+com.google.gson.JsonParseException: An ingredient entry needs either a tag or an item
+	at dev.behemothmoon.client.SkyShots.onClientTick(SkyShots.java:118) ~[behemothmoon-2.48.0.jar%23167!/:2.48.0]
+	at dev.behemothmoon.client.__SkyShots_onClientTick_ClientTickEvent.invoke(.dynamic) ~[behemothmoon-2.48.0.jar%23167!/:2.48.0]
+[13:50:52] [Render thread/INFO]: [Behemoon] no shader loader (Iris API) found: the sky is drawn for the plain game
+[13:51:33] [Render thread/INFO]: [System] [CHAT] SkyTester has made the advancement [Ice and Fire]
+[13:51:38] [Server thread/INFO]: [SkyShots] land vale: closest at 672, 100, 640, heart at 763, 100, 731 (reach 128)
+[13:51:39] [Server thread/INFO]: [SkyShots] land vale at 763, 78, 731, camera at y=86
+[13:51:41] [Server thread/INFO]: [SkyShots] land regolith: closest at 0, 100, 0, heart at 0, 100, 0 (reach 192)
+[13:52:23] [Server thread/INFO]: [SkyShots] land regolith at 0, 100, 0, camera at y=69
+[13:52:24] [Server thread/INFO]: [SkyShots] land wastes: closest at -832, 100, -768, heart at -923, 100, -859 (reach 128)
+[13:52:25] [Server thread/INFO]: [SkyShots] land wastes at -923, 102, -859, camera at y=114
+[13:52:25] [Server thread/INFO]: [SkyShots] land sea: closest at -896, 100, -672, heart at -1117, 100, -487 (reach 128)
+[13:52:26] [Server thread/INFO]: [SkyShots] land sea at -1117, 63, -487, camera at y=69
+[13:52:26] [Render thread/INFO]: [SkyShots] shaders in use: false, dome: color
+[13:52:30] [Server thread/INFO]: [SkyShots] scarlet site -922 102 -858, cave BlockPos{x=-915, y=17, z=-854}, sea BlockPos{x=-921, y=63, z=-609}
+[13:52:30] [Render thread/INFO]: [SkyShots] scarlet plan: 30 steps
+[13:52:32] [Render thread/INFO]: [SkyShots] teleported to -921 103 -845 ok=true
+[13:52:41] [Server thread/INFO]: [SkyShots] q235 advancements loaded: 282, recipes 549
+[13:52:44] [Server thread/INFO]: [SkyShots] q252 PASS relique_val worn at level 0: [1 relique_val]
+[13:52:45] [Server thread/INFO]: [SkyShots] q252 PASS relique_croissant worn at level 0: [1 relique_val, 1 relique_croissant]
+[13:52:46] [Server thread/INFO]: [SkyShots] q252 PASS relique_legion worn at level 0: [1 relique_val, 1 relique_legion, 1 relique_croissant]
+[13:52:46] [Server thread/INFO]: [SkyShots] q252 places [1 relique_val, 1 relique_legion, 1 relique_croissant]
+[13:52:46] [Server thread/INFO]: [SkyShots] q252 relique_val: [Relic of the Vale, Slot: Necklace, Level 4 of 10, Experience: 200 / 300, +4 heart(s), Level 5: gives back half a heart every 3 s, Level 10: below 25% health, gives back 40% of it (3 min), Grows when you kill on Behemoon while wearing it]
+[13:52:46] [Server thread/INFO]: [SkyShots] q252 relique_croissant: [Relic of the Crescent, Slot: Belt, Level 4 of 10, Experience: 200 / 300, +8% speed, -40% fall damage, Level 5: swim 50% faster, Level 10: dodge one blow in ten, Grows when you kill on Behemoon while wearing it]
+[13:52:46] [Server thread/INFO]: [SkyShots] q252 relique_legion: [Relic of the Legion, Slot: Ring, Level 4 of 10, Experience: 200 / 300, +12% damage, Level 5: your blows set on fire, Level 10: each kill gives back 5% of your health, Grows when you kill on Behemoon while wearing it]
+[13:52:46] [Render thread/INFO]: [System] [CHAT] Relic of the Vale: level 1
+[13:52:46] [Render thread/INFO]: [System] [CHAT] Relic of the Crescent: level 1
+[13:52:47] [Render thread/INFO]: [System] [CHAT] Relic of the Legion: level 1
+[13:52:47] [Render thread/INFO]: [System] [CHAT] Relic of the Vale: level 2
+[13:52:47] [Render thread/INFO]: [System] [CHAT] Relic of the Crescent: level 2
+[13:52:47] [Render thread/INFO]: [System] [CHAT] Relic of the Legion: level 2
+[13:52:47] [Render thread/INFO]: [System] [CHAT] Relic of the Vale: level 3
+[13:52:47] [Render thread/INFO]: [System] [CHAT] Relic of the Crescent: level 3
+[13:52:47] [Render thread/INFO]: [System] [CHAT] Relic of the Legion: level 3
+[13:52:47] [Render thread/INFO]: [System] [CHAT] Relic of the Vale: level 4
+[13:52:47] [Render thread/INFO]: [System] [CHAT] Relic of the Crescent: level 4
+[13:52:47] [Render thread/INFO]: [System] [CHAT] Relic of the Legion: level 4
+[13:52:48] [Server thread/INFO]: [SkyShots] q252 PASS 800 of experience: level 4, health 20.0 to 28.0, speed 0.10000000149011612 to 0.10800000160932541
+[13:52:48] [Server thread/INFO]: [SkyShots] q235 371 wound: husk -130.0 by player
+[13:52:48] [Server thread/INFO]: [SkyShots] q252 PASS level 10: a blow of 100 does 130.0, burns true
+[13:52:48] [Render thread/INFO]: [System] [CHAT] Relic of the Vale: level 5
+[13:52:48] [Render thread/INFO]: [System] [CHAT] Relic of the Crescent: level 5
+[13:52:48] [Render thread/INFO]: [System] [CHAT] Relic of the Legion: level 5
+[13:52:48] [Render thread/INFO]: [System] [CHAT] Relic of the Vale: level 6
+[13:52:48] [Render thread/INFO]: [System] [CHAT] Relic of the Crescent: level 6
+[13:52:48] [Render thread/INFO]: [System] [CHAT] Relic of the Legion: level 6
+[13:52:48] [Render thread/INFO]: [System] [CHAT] Relic of the Vale: level 7
+[13:52:48] [Render thread/INFO]: [System] [CHAT] Relic of the Crescent: level 7
+[13:52:48] [Render thread/INFO]: [System] [CHAT] Relic of the Legion: level 7
+[13:52:48] [Render thread/INFO]: [System] [CHAT] Relic of the Vale: level 8
+[13:52:48] [Render thread/INFO]: [System] [CHAT] Relic of the Crescent: level 8
+[13:52:48] [Render thread/INFO]: [System] [CHAT] Relic of the Legion: level 8
+[13:52:48] [Render thread/INFO]: [System] [CHAT] Relic of the Vale: level 9
+[13:52:48] [Render thread/INFO]: [System] [CHAT] Relic of the Crescent: level 9
+[13:52:48] [Render thread/INFO]: [System] [CHAT] Relic of the Legion: level 9
+[13:52:48] [Render thread/INFO]: [System] [CHAT] Relic of the Vale: level 10
+[13:52:48] [Render thread/INFO]: [System] [CHAT] Relic of the Crescent: level 10
+[13:52:48] [Render thread/INFO]: [System] [CHAT] Relic of the Legion: level 10
+[13:52:49] [Server thread/INFO]: [SkyShots] q235 392 wound: husk -1.0 by onFire
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 412 wound: husk -1.0 by onFire
+[13:52:50] [Server thread/INFO]: [SkyShots] q252 PASS the Vale's rescue: 8.0 to 25.833334 of 40.0
+[13:52:50] [Server thread/INFO]: [SkyShots] q252 PASS a fall of 40 blocks: 0.0
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:50] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:51] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:51] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:51] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:51] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:51] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:51] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:51] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:51] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:51] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:51] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:51] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:51] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:51] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:51] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:51] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:51] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:51] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:51] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:51] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:51] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:51] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:51] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:51] [Server thread/INFO]: [SkyShots] q235 418 wound: player -4.0 by husk
+[13:52:51] [Server thread/INFO]: [SkyShots] q252 PASS of 600 blows, 64 dodged
+[13:52:51] [Server thread/INFO]: [SkyShots] q252 PASS a fall of 20 blocks, truly: 0.0
+[13:52:51] [Server thread/INFO]: [SkyShots] q235 418 wound: husk -1300.0 by player
+[13:52:51] [Server thread/INFO]: [SkyShots] q252 PASS a kill gives back 2.0 of 40.0
+[13:52:51] [Server thread/INFO]: [SkyShots] q235 418 wound: husk -1300.0 by player
+[13:52:51] [Server thread/INFO]: [SkyShots] q252 PASS a kill in behemothmoon:behemoon: 60 to 70
+[13:52:51] [Render thread/INFO]: [System] [CHAT] SkyTester has made the advancement [Monster Hunter]
+[13:52:53] [Render thread/INFO]: [SkyShots] shot plain_scarlet_q252_reliques_curios.png  sky=2.473 ms/frame over 148 frames  fps=7  land=scarlet_wastes  dome=color
+[13:52:53] [Render thread/INFO]: [SkyShots] q252 CurioSlot 1 relique_val: can be taken off true
+[13:52:53] [Render thread/INFO]: [SkyShots] q252 CurioSlot 1 relique_legion: can be taken off true
+[13:52:53] [Render thread/INFO]: [SkyShots] q252 CurioSlot 1 relique_croissant: can be taken off true
+[13:52:56] [Server thread/INFO]: [SkyShots] q252 the ring: [Ring of the Black Heart, Slot: Ring, +60% damage, Your blows give back 8% of what they do, Maximum health halved, healing halved, Once on, it does not come off, Unless: sneak + right click with an Ember of Vesh (burnt up)]
+[13:52:56] [Server thread/INFO]: [SkyShots] q252 PASS the ring is on: [1 anneau_coeur_noir]
+[13:52:57] [Server thread/INFO]: [SkyShots] q252 of 200 of health, 100.0
+[13:52:57] [Server thread/INFO]: [SkyShots] q235 561 wound: husk -160.0 by player
+[13:52:57] [Server thread/INFO]: [SkyShots] q252 PASS health 100 to 50, a blow of 100 does 160, drinks 8.0, a healing of 2 gives 1.0
+[13:52:59] [Render thread/INFO]: [SkyShots] shot plain_scarlet_q252_anneau_curios.png  sky=1.361 ms/frame over 50 frames  fps=8  land=scarlet_wastes  dome=color
+[13:53:00] [Render thread/INFO]: [SkyShots] q252 CurioSlot 1 anneau_coeur_noir: can be taken off false
+[13:53:01] [Server thread/INFO]: [SkyShots] q252 PASS an ember, sneaking: worn false, embers left 1
+[13:53:03] [Server thread/INFO]: [SkyShots] q252 PASS health back to 20.0
+[13:53:03] [Render thread/INFO]: [SkyShots] q235 done
+[13:53:08] [Render thread/INFO]: [SkyShots] done
