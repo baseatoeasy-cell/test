@@ -228,11 +228,12 @@ s.pnj(14,1,-12,'briseur_ecarlate',-160,'garde')
 # ---------------------------------------------------------------- parc des bêtes, au nord-ouest
 enclos(-20,-18,-9,-11,[(-14,-11),(-13,-11),(-12,-11)])
 s.pnj(-15,1,-15,'tusker',60,'tusker.repos'); s.o(-10,1,-17,'bassin'); s.o(-11,1,-17,'baril'); s.p(-19,1,-17,'legion_caisse',facing='south'); s.p(-18,1,-17,'legion_caisse',facing='east'); s.p(-19,2,-17,'legion_baril',facing='south')
-# route, lanternes sur piquets ; le Titan garde la cour en (6,1,13), l'outil ne sait pas encore l'afficher (couleurs sans texture)
+# route, lanternes sur piquets ; le Titan garde la cour en (6,1,13)
 for x,z in ((-3,17),(3,17),(-3,11),(3,11),(-3,6),(3,6),(-7,-12) if 0 else (-8,12),(8,-7),(-23,6),(-8,-9),(8,19),(-23,-9),(23,9),(23,-9)): s.boite(x,1,z,x,2,z,'charred_fence'); s.o(x,3,z,'lanterne')
 for x in (-4,4): s.haut2(x,1,18,'legion_sentinelle','south') if 0 else None
 s.pnj(-3,1,29,'legionnaire_de_ligne',0,'garde'); s.pnj(3,1,29,'legionnaire_de_ligne',0,'garde'); s.pnj(-17,1,19,'legionnaire_de_ligne',180,'garde') if 0 else None
 s.g = ETAGE; s.pnj(-26,5,23,'legionnaire_de_ligne',0,'garde')
+s.pnj(6,1,13,'titan_de_korvath',0,'garde')
 # les brasiers de levée (30/12) : la place libre la plus proche
 leve_ici(s,-6,1,16,'ligne')
 leve_ici(s,8,1,10,'briseur')

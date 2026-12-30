@@ -243,6 +243,7 @@ for k in (-1,1):
     s.boite(k*9-1,1,78,k*9+1,3,80,R4); s.boite(k*9-1,4,78,k*9+1,4,80,'legion_frise'); s.boite(k*9,5,79,k*9,8,79,R4); s.p(k*9,9,79,'legion_plaque'); s.p(k*9,10,79,'feu_legion',facing='south',lit=True); s.haut2(k*9,2,81,'legion_banniere_korvath','south')
     levee(s,k*7,1,69,'ligne'); levee(s,k*7,1,59,'briseur' if k > 0 else 'ligne')
 s.pnj(-3,1,60,'briseur_ecarlate',0,'garde'); s.pnj(3,1,70,'legionnaire_de_ligne',0,'garde'); s.pnj(-4,1,72,'legionnaire_de_ligne',0,'garde',.4); s.pnj(5,1,55,'legionnaire_de_ligne',0,'garde',.7); s.pnj(20,1,16,'legionnaire_de_ligne',0,'garde') if 0 else None
+s.pnj(-14,1,61,'titan_de_korvath',0,'garde'); s.pnj(14,1,61,'titan_de_korvath',0,'garde',.6)
 s.barils('korvath',10); BAT = s.fini(); PARCELLE = (-46,-49,46,82); DEPART = (0,1,82)
 def rue(sol):
     r = random.Random(4); o = {}

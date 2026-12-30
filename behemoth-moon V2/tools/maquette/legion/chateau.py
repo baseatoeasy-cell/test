@@ -528,7 +528,7 @@ for i in range(4):
 s.pnj(-16,1,66,'briseur_ecarlate',-90,'garde'); s.pnj(17,1,68,'briseur_ecarlate',90,'garde',.5)
 for x,z in ((-34,40),(-33,40),(-34,41),(35,41),(36,41),(36,42)): s.o(x,1,z,'caisse')
 s.pnj(-3,1,M1+5,'legionnaire_de_ligne',0,'garde'); s.pnj(3,1,M1+5,'legionnaire_de_ligne',0,'garde',.3); s.pnj(-7,T+1,22,'briseur_ecarlate',0,'garde'); s.pnj(7,T+1,22,'briseur_ecarlate',0,'garde',.4)
-levee(s,-9,1,M1+6,'ligne'); levee(s,9,1,M1+6,'ligne')
+s.pnj(-15,1,42,'titan_de_korvath',0,'garde'); s.pnj(15,1,42,'titan_de_korvath',0,'garde',.7); levee(s,-9,1,M1+6,'ligne'); levee(s,9,1,M1+6,'ligne')
 s.perce |= {q for q,v in s.b.items() if v[1] != TOIT and q[1] > HE and (q[2] <= HZ0+1 or abs(q[0]) >= 22 and q[2] >= 9)}          # donjon et tourelles dépassent, exprès
 for k in (-1,1): s.BAIES += [(k*x,y,z) for x in (42,43) for y in range(E[3]-4,E[3]+2) for z in range(-13,-3)]
 s.o(0,T+12,HZ1+1,'lanterne_haute') if 0 else None
