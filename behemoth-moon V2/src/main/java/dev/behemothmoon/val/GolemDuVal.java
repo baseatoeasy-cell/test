@@ -32,7 +32,8 @@ import java.util.List;
 /**
  * v2.35.0 - the Val's selenite golem (ChatGPT's lot): built like an iron golem, four selenite blocks in a T and a carved
  * pumpkin set last, by a player. It guards the place where it was built (RoyalGuard: monsters, the Legion, who hunts a
- * Sélénien or a player), never a player; a selenite gem mends 80 HP; by day it holds a flower out to a child.
+ * Sélénien or a player), never its builder; a selenite gem mends 80 HP; by day it holds a flower out to a child.
+ * A golem nobody built belongs to its village: it walks all its streets and goes for the player who strikes a Sélénien.
  */
 @Mod.EventBusSubscriber(modid = BehemothMoon.MOD_ID)
 public final class GolemDuVal {
@@ -128,6 +129,42 @@ public final class GolemDuVal {
             net.minecraft.advancements.CriteriaTriggers.SUMMONED_ENTITY.trigger(sp, golem);
         }
         return true;
+    }
+
+    // ------------------------------------------------------------------ the golem of a village
+
+    static final net.minecraft.tags.TagKey<Block> STREETS = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.BLOCK, BehemothMoon.id("rues_du_val"));
+
+    /** Where the golem of a village walks next: once in three towards a villager who is out, else along a street, else over the grass. */
+    public static Vec3 stroll(BehemoonCreature m, float round) {
+        Vec3 home = Vec3.atBottomCenterOf(m.home);
+        if (m.getRandom().nextInt(3) == 0) {
+            List<Villager> out = m.level().getEntitiesOfClass(Villager.class, m.getBoundingBox().inflate(24, 6, 24),
+                    v -> !v.isSleeping() && v.distanceToSqr(m) > 36 && v.distanceToSqr(home) < round * round && m.level().canSeeSky(v.blockPosition().above()));
+            if (!out.isEmpty()) {
+                return out.get(m.getRandom().nextInt(out.size())).position();
+            }
+        }
+        Vec3 other = null;
+        for (int i = 0; i < 16; i++) {
+            Vec3 to = net.minecraft.world.entity.ai.util.DefaultRandomPos.getPos(m, 20, 5);
+            if (to == null || to.distanceToSqr(home) > round * round) {
+                continue;
+            }
+            BlockPos feet = BlockPos.containing(to);
+            BlockState under = m.level().getBlockState(feet.below());
+            if (!m.level().getFluidState(feet).isEmpty() || !m.level().getFluidState(feet.below()).isEmpty() || !m.level().canSeeSky(feet.above())
+                    || under.getBlock() instanceof net.minecraft.world.level.block.FarmBlock) {
+                continue;
+            }
+            if (under.is(STREETS)) {
+                return to;
+            }
+            if (other == null) {
+                other = to;
+            }
+        }
+        return other;
     }
 
     // ------------------------------------------------------------------ mended

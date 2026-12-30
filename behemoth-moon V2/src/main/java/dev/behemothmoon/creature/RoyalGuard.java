@@ -50,8 +50,8 @@ public final class RoyalGuard {
             return false;
         }
         if (e instanceof Player p) {
-            if (m.baseSpecies().behavior.has("golem")) {
-                return false; // v2.35.0 - a player's golem never turns on a player
+            if (p.getUUID().equals(m.owner)) {
+                return false; // a golem never turns on the player who built it; on anyone else who strikes a Sélénien, it does (Alexandre, 30/12)
             }
             Long until = ANGER.get(p.getUUID());
             return !p.isCreative() && !p.isSpectator() && until != null && until > m.level().getGameTime();
@@ -154,8 +154,9 @@ public final class RoyalGuard {
             }
             ANGER.put(p.getUUID(), victim.level().getGameTime() + 600);
         }
-        for (BehemoonCreature g : victim.level().getEntitiesOfClass(BehemoonCreature.class, victim.getBoundingBox().inflate(24.0), RoyalGuard::is)) {
-            if (g != victim && g.getTarget() == null && !g.baseSpecies().behavior.has("care") && foe(g, by)) {
+        for (BehemoonCreature g : victim.level().getEntitiesOfClass(BehemoonCreature.class, victim.getBoundingBox().inflate(40.0), RoyalGuard::is)) {
+            // (the soldiers hear it from 24 blocks, the golem from the other end of the street)
+            if (g != victim && (g.distanceToSqr(victim) < 24.0 * 24.0 || dev.behemothmoon.val.GolemDuVal.is(g)) && g.getTarget() == null && !g.baseSpecies().behavior.has("care") && foe(g, by)) {
                 g.setTarget(by);
             }
         }

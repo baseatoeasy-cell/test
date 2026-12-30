@@ -193,6 +193,11 @@ public final class LegionBrain {
         }
     }
 
+    /** How far a creature goes about its place: the golem nobody built belongs to its whole village ("village_round", "village_leash"). */
+    static float place(BehemoonCreature m, JsonObject b, String k, float d) {
+        return f(b, m.owner == null && b.has("village_" + k) ? "village_" + k : k, d);
+    }
+
     static float f(JsonObject o, String k, float d) {
         return o != null && o.has(k) ? o.get(k).getAsFloat() : d;
     }
@@ -455,7 +460,7 @@ public final class LegionBrain {
 
         /** v2.35.0 - a guard of a place does not leave it for good (Golem de sélénite: 24 blocks). */
         private boolean strayed(LivingEntity t, float more) {
-            float leash = f(beh(), "leash", 0.0F);
+            float leash = place(m, beh(), "leash", 0.0F);
             return leash > 0.0F && m.home != null && t.distanceToSqr(Vec3.atBottomCenterOf(m.home)) > (leash + more) * (leash + more);
         }
 
@@ -1844,7 +1849,7 @@ public final class LegionBrain {
                 return false;
             }
             // v2.35.0 - those who make rounds (soldiers, golem) come back from beyond them
-            float round = f(m.baseSpecies().behavior, "round", 0.0F);
+            float round = place(m, m.baseSpecies().behavior, "round", 0.0F);
             return m.getTarget() == null && !m.busy() && m.home.distSqr(m.blockPosition()) > Math.max(64.0F, (round + 2.0F) * (round + 2.0F)) && Math.floorMod(m.level().getGameTime() - m.getId(), 20L) < 2;
         }
 
