@@ -274,7 +274,7 @@ final class Essais251 {
             SkyShots.look(server, new Vec3(o.getX() - 4.5, o.getY() + 1.6, o.getZ() + 1), new Vec3(o.getX() + 0.5, o.getY() + 0.6, o.getZ() + 9));
         }, 1);
         Essais250.hud(false);
-        for (int i = 0; i < 14; i++) {
+        for (int i = 0; i < 8; i++) {
             SkyShots.STEPS.add(mc -> 5);
             photo("baliste_" + i);
         }

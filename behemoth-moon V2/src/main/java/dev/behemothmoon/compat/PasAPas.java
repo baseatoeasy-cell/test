@@ -190,7 +190,7 @@ public final class PasAPas {
         }
         page(l, "transcendance", "", pieces + " enclume_heliorite", enclume(avant, un(it("alliage_des_arts")), apres), rang(Transcendance.avec(it("khar_zuul_helmet")), Transcendance.avec(it("khar_zuul_chestplate")), Transcendance.avec(it("khar_zuul_leggings")), Transcendance.avec(it("khar_zuul_boots"))), photo("transcendance"));
         // the prism
-        page(l, "prisme", "", "prisme_des_mondes", rang(it("prisme_des_mondes")), rang(it("heliorite_helmet"), it("thalven_chestplate"), it("legion_sword"), it("sanguinite_leggings"), it("selenite_boots"), it("ysmera_bracelet")),
+        page(l, "prisme", "", "prisme_des_mondes", photo("prisme_relique"), rang(it("heliorite_helmet"), it("thalven_chestplate"), it("legion_sword"), it("sanguinite_leggings"), it("selenite_boots"), it("ysmera_bracelet")),
                 famille(Items.IRON_SWORD, "irons_spellbooks:gold_spell_book mekanism:mekasuit_helmet twilightforest:fiery_sword create:brass_hand"));
         page(l, "prisme2", "", "prisme_des_mondes", rang(new ItemStack(Items.SHIELD)), rang(new ItemStack(Items.TOTEM_OF_UNDYING)), rang(new ItemStack(Items.NETHERITE_SWORD)));
         // the turrets of Sentinelles made of Behemoon's materials

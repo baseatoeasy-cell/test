@@ -188,20 +188,21 @@ public final class Prisme {
         }
         int n = Math.min(MAX, mods(e.getEntity()).size());
         List<Component> t = e.getToolTip();
-        if (Poignet.existe() && !porte(e.getEntity())) {
+        boolean mis = !Poignet.existe() || porte(e.getEntity());
+        if (!mis) {
             t.add(Component.translatable("behemothmoon.fusion.prisme.range").withStyle(ChatFormatting.RED));
         }
         t.add(Component.translatable("behemothmoon.fusion.prisme.compte", n, MAX).withStyle(ChatFormatting.WHITE));
         if (n > 0) {
-            t.add(Component.translatable("behemothmoon.fusion.prisme.force", Math.round(100 * FORCE * n), Math.round(100 * PEAU * n)).withStyle(ChatFormatting.GREEN));
+            t.add(Component.translatable("behemothmoon.fusion.prisme.force", Math.round(100 * FORCE * n), Math.round(100 * PEAU * n)).withStyle(mis ? ChatFormatting.GREEN : ChatFormatting.DARK_GRAY));
         }
-        ligne(t, n, GARDE, "garde", REPOS_GARDE / 20);
-        ligne(t, n, VIE, "vie", REPOS_VIE / 1200);
-        ligne(t, n, SPECTRE, "spectre", Math.round(100 * ECLATS));
+        ligne(t, mis, n, GARDE, "garde", REPOS_GARDE / 20);
+        ligne(t, mis, n, VIE, "vie", REPOS_VIE / 1200);
+        ligne(t, mis, n, SPECTRE, "spectre", Math.round(100 * ECLATS));
     }
 
-    private static void ligne(List<Component> t, int n, int seuil, String cle, int combien) {
+    private static void ligne(List<Component> t, boolean mis, int n, int seuil, String cle, int combien) {
         MutableComponent c = Component.translatable("behemothmoon.fusion.prisme." + cle, combien);
-        t.add(n >= seuil ? c.withStyle(ChatFormatting.GREEN) : Component.translatable("behemothmoon.fusion.prisme.seuil", seuil, c).withStyle(ChatFormatting.DARK_GRAY));
+        t.add(n >= seuil ? c.withStyle(mis ? ChatFormatting.GREEN : ChatFormatting.DARK_GRAY) : Component.translatable("behemothmoon.fusion.prisme.seuil", seuil, c).withStyle(ChatFormatting.DARK_GRAY));
     }
 }
