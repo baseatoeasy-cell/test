@@ -114,6 +114,11 @@ final class Essais252 {
         return Essais.it(id);
     }
 
+    @SuppressWarnings("unchecked")
+    private static EntityType<? extends Mob> type(String id) {
+        return (EntityType<? extends Mob>) ForgeRegistries.ENTITY_TYPES.getValue(new ResourceLocation(id));
+    }
+
     private static void main(ItemStack s) {
         p.getInventory().selected = 0;
         p.setItemInHand(InteractionHand.MAIN_HAND, s);
@@ -338,7 +343,7 @@ final class Essais252 {
             ok(near(perdu(L.get(1)), 50) && near(perdu(L.get(2)), 50), String.format("the lightning leapt: %.1f, %.1f", perdu(L.get(1)), perdu(L.get(2))));
             Essais250.sol(20);
             L.clear();
-            LivingEntity d = SkyShots.foe(w, ForgeRegistries.ENTITY_TYPES.getValue(new ResourceLocation("behemothmoon:drake_de_vesh")), o.getX() + 0.5, o.getY(), o.getZ() + 9.5, 100000, false);
+            LivingEntity d = SkyShots.foe(w, type("behemothmoon:drake_de_vesh"), o.getX() + 0.5, o.getY(), o.getZ() + 9.5, 100000, false);
             d.getAttribute(Attributes.ARMOR).setBaseValue(0);
             float a = d.getHealth();
             double c = cent(d);
