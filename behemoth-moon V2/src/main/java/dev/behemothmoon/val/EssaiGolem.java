@@ -203,7 +203,24 @@ public final class EssaiGolem {
                 pres2.hurt(w.damageSources().playerAttack(a), 1.0F);
             } else if (t == 7480) {
                 ecrire("4. A fait pareil, cible : " + qui(bati.getTarget()));
-                rapport(e);
+                a.setPos(0, y + 60, 300);
+                // 5. the village's golem falls: it comes back; one from an egg does not
+                habitant(w, 6, 6);
+                village.getPersistentData().putBoolean(RetourDuGolem.VILLAGE, true);
+                BehemoonCreature oeuf = golem(w, 0, 60, null);
+                oeuf.hurt(w.damageSources().fellOutOfWorld(), 100000.0F);
+                village.hurt(w.damageSources().fellOutOfWorld(), 100000.0F);
+                ecrire("5. les deux golems tombent : village " + (village.isAlive() ? "VIVANT" : "mort") + ", oeuf " + (oeuf.isAlive() ? "VIVANT" : "mort"));
+            } else if (t == 7780 || t == 8080) {
+                List<BehemoonCreature> l = w.getEntitiesOfClass(BehemoonCreature.class, new net.minecraft.world.phys.AABB(-90, y - 5, -90, 90, y + 20, 90), g -> g.isAlive() && GolemDuVal.is(g));
+                StringBuilder s = new StringBuilder("5. " + (t - 7480) / 20 + " s apres (delai d'essai " + RetourDuGolem.DELAI / 20 + " s) : " + l.size() + " golem(s)");
+                for (BehemoonCreature g : l) {
+                    s.append(String.format(" en %.0f %.0f, coeur %s, du village %s", g.getX(), g.getZ(), g.home.toShortString(), g.getPersistentData().getBoolean(RetourDuGolem.VILLAGE)));
+                }
+                ecrire(s.toString());
+                if (t == 8080) {
+                    rapport(e);
+                }
             }
         } catch (Throwable x) {
             ecrire("ERREUR " + x);
