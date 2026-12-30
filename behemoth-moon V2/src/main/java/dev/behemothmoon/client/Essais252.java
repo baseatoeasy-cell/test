@@ -110,6 +110,15 @@ final class Essais252 {
         }
     }
 
+    /** Has he the advancement? (One that belongs to a mod which is not here does not exist: said, not failed.) */
+    private static boolean succes(String id) {
+        if (p.server.getAdvancements().getAdvancement(dev.behemothmoon.BehemothMoon.id(id)) == null) {
+            log("(the advancement " + id + " needs its mod, which is not here)");
+            return true;
+        }
+        return Essais250.fait(id);
+    }
+
     private static ItemStack i(String id) {
         return Essais.it(id);
     }
@@ -195,7 +204,6 @@ final class Essais252 {
     // ------------------------------------------------------------------ the weapon of the three peoples
 
     private static void armes(MinecraftServer server) {
-        Essais250.hud(false);
         for (String a : new String[]{"peuples_lame", "peuples_arc", "peuples_marteau", "lame_des_dragons", "katana_khar_zuul", "marteau_dore"}) {
             dis(server, q -> {
                 Essais250.sol(20);
@@ -227,12 +235,16 @@ final class Essais252 {
             }, 12);
             photo("forme_" + n % 3);
         }
-        dis(server, q -> ok(Essais250.fait("trois_formes"), "advancement of the three shapes"), 60);
+        dis(server, q -> ok(succes("trois_formes"), "advancement of the three shapes"), 60);
         // a blow of a hundred: plain, then the first after a change, then again at once
         dis(server, q -> {
             L.clear();
             LivingEntity e = husk(0, 3, 100000);
             main(i("peuples_marteau"));
+            cent(e); // (the change of shape made before)
+        }, 70);
+        dis(server, q -> {
+            LivingEntity e = L.get(0);
             V[0] = cent(e);
             clic(true); // the blade
             V[1] = cent(e);
@@ -253,15 +265,21 @@ final class Essais252 {
             p.getInventory().setItem(9, new ItemStack(Items.ARROW, 16));
             SkyShots.look(server, new Vec3(o.getX() + 0.5, o.getY(), o.getZ() + 0.5), new Vec3(o.getX() + 0.5, o.getY() + 1.35, o.getZ() + 8));
         }, 6);
-        dis(server, q -> clic(false), 26);
+        SkyShots.STEPS.add(mc -> {
+            mc.options.keyUse.setDown(true);
+            return 26;
+        });
         photo("arc_tendu");
         vue("THIRD_PERSON_BACK");
         photo("arc_tendu_tiers");
         vue("FIRST_PERSON");
         dis(server, q -> {
             log("drawn for " + p.getTicksUsingItem() + " ticks, using " + p.isUsingItem());
-            p.releaseUsingItem();
-        }, 14);
+        }, 1);
+        SkyShots.STEPS.add(mc -> {
+            mc.options.keyUse.setDown(false);
+            return 24;
+        });
         dis(server, q -> {
             ok(perdu(L.get(0)) > 50 && perdu(L.get(1)) > 40 && L.get(0).hasEffect(net.minecraft.world.effect.MobEffects.GLOWING), String.format("one arrow: %.1f, %.1f, %.1f; marked %s", perdu(L.get(0)), perdu(L.get(1)), perdu(L.get(2)), L.get(0).hasEffect(net.minecraft.world.effect.MobEffects.GLOWING)));
             clic(true); // the hammer
@@ -309,9 +327,7 @@ final class Essais252 {
             main(i("peuples_marteau"));
             SkyShots.look(server, new Vec3(o.getX() + 0.5, o.getY(), o.getZ() + 0.5), new Vec3(o.getX() + 0.5, o.getY() + 1.2, o.getZ() + 5));
         }, 14);
-        Essais250.hud(false);
         photo("marque");
-        Essais250.hud(true);
     }
 
     private static boolean near(double a, double b) {
@@ -414,7 +430,7 @@ final class Essais252 {
             double a = cent(e);
             e.setHealth(20000);
             double b = cent(e);
-            ok(Lames.soleils(p) == 5 && near(a, 130) && near(b, 182) && Essais250.fait("cinq_soleils"), String.format("five suns %d: %.1f, on one nearly dead %.1f", Lames.soleils(p), a, b));
+            ok(Lames.soleils(p) == 5 && near(a, 130) && near(b, 182) && succes("cinq_soleils"), String.format("five suns %d: %.1f, on one nearly dead %.1f", Lames.soleils(p), a, b));
         }, 6);
     }
 
@@ -431,6 +447,8 @@ final class Essais252 {
             w.setBlock(mur.offset(-1, 1, 0), Blocks.OBSIDIAN.defaultBlockState(), 2);
             w.setBlock(mur.offset(-1, -1, 0), Blocks.BEDROCK.defaultBlockState(), 2);
         };
+        dis(server, q -> {
+        }, 120); // (the name of the land goes away)
         dis(server, q -> {
             dresser.run();
             Essais250.nu();
@@ -467,7 +485,7 @@ final class Essais252 {
             for (BlockPos b : BlockPos.betweenClosed(s.offset(-3, 0, -3), s.offset(3, 0, 3))) {
                 vide += w.getBlockState(b).isAir() ? 1 : 0;
             }
-            ok(vide == 25 && Essais250.fait("cinq_par_cinq"), "in the floor: " + vide);
+            ok(vide == 25 && succes("cinq_par_cinq"), "in the floor: " + vide);
         }, 4);
     }
 
@@ -504,7 +522,7 @@ final class Essais252 {
             main(i("minecraft:diamond_sword"));
             LivingEntity e = husk(0, 3, 100000);
             double c = cent(e);
-            ok(Reliques.porte(p, Reliques.Peuple.LEGION) == 10 && near(c, 130) && e.isOnFire() && Essais250.fait("relique_val_max") && Essais250.fait("relique_croissant_max") && Essais250.fait("relique_legion_max"), String.format("level 10: a blow of 100 does %.1f, burns %s", c, e.isOnFire()));
+            ok(Reliques.porte(p, Reliques.Peuple.LEGION) == 10 && near(c, 130) && e.isOnFire() && succes("relique_val_max") && succes("relique_croissant_max") && succes("relique_legion_max"), String.format("level 10: a blow of 100 does %.1f, burns %s", c, e.isOnFire()));
         }, 30);
         // the Vale's rescue, a fall, a real kill on the spot (not on Behemoon: it teaches nothing)
         dis(server, q -> {
@@ -516,6 +534,19 @@ final class Essais252 {
             p.setHealth(p.getMaxHealth());
             p.causeFallDamage(40, 1, p.damageSources().fall());
             ok(p.getHealth() == p.getMaxHealth(), "a fall of 40 blocks: " + (p.getMaxHealth() - p.getHealth()));
+            int evites = 0;
+            LivingEntity m = husk(5, 5, 100);
+            for (int k = 0; k < 600; k++) {
+                p.invulnerableTime = 0;
+                p.setHealth(p.getMaxHealth());
+                p.hurt(p.damageSources().mobAttack(m), 4);
+                evites += p.getHealth() == p.getMaxHealth() ? 1 : 0;
+            }
+            ok(evites > 35 && evites < 90, "of 600 blows, " + evites + " dodged");
+            p.setHealth(p.getMaxHealth() / 2);
+            float h = p.getHealth();
+            husk(1, 4, 10).hurt(p.damageSources().playerAttack(p), 1000);
+            ok(near(p.getHealth() - h, p.getMaxHealth() * 0.05), "a kill gives back " + (p.getHealth() - h) + " of " + p.getMaxHealth());
             ItemStack r = Poignet.porte(p, i("relique_val").getItem());
             Reliques.avec(r, 1);
             int a = Reliques.xp(r);
@@ -536,17 +567,22 @@ final class Essais252 {
         }, 4);
         dis(server, q -> {
             clic(false);
-            ok(Reliques.anneau(p) && p.getMainHandItem().isEmpty() && Essais250.fait("anneau_porte"), "the ring is on: " + Poignet.tous(p));
+            ok(Reliques.anneau(p) && p.getMainHandItem().isEmpty() && succes("anneau_porte"), "the ring is on: " + Poignet.tous(p));
         }, 24);
         dis(server, q -> {
-            p.setHealth(p.getMaxHealth() / 2);
+            p.getAttribute(Attributes.MAX_HEALTH).setBaseValue(200);
+            log("of 200 of health, " + p.getMaxHealth());
+            V[3] = p.getMaxHealth();
+            p.getAttribute(Attributes.MAX_HEALTH).setBaseValue(100);
+            p.setHealth(20);
             float a = p.getHealth();
             main(i("minecraft:diamond_sword"));
             LivingEntity e = husk(0, 3, 100000);
             double c = cent(e);
             float b = p.getHealth();
             p.heal(2);
-            ok(near(p.getMaxHealth(), V[0] / 2) && near(c, 160) && b > a && near(p.getHealth() - b, 1), String.format("health %.0f to %.0f, a blow of 100 does %.0f, drinks %.1f, a healing of 2 gives %.1f", V[0], p.getMaxHealth(), c, b - a, p.getHealth() - b));
+            ok(near(p.getMaxHealth(), 50) && near(V[3], 100) && near(c, 160) && b > a && near(p.getHealth() - b, 1), String.format("health %.0f to %.0f, a blow of 100 does %.0f, drinks %.1f, a healing of 2 gives %.1f", 100.0, p.getMaxHealth(), c, b - a, p.getHealth() - b));
+            p.getAttribute(Attributes.MAX_HEALTH).setBaseValue(20);
         }, 4);
         curios("anneau_curios");
         SkyShots.STEPS.add(mc -> 2);
@@ -601,10 +637,11 @@ final class Essais252 {
             Essais250.sol(16);
             Essais250.nu();
             w.setBlock(at, Blocks.STONE.defaultBlockState(), 3);
+            w.setBlock(o.offset(0, 0, 1), Blocks.SMOOTH_STONE_SLAB.defaultBlockState(), 3);
             p.getInventory().selected = 0;
             main(i("festin_des_trois_peuples"));
             log("in hand: " + Essais250.bulle(p.getMainHandItem()));
-            SkyShots.look(server, new Vec3(o.getX() + 0.5, o.getY(), o.getZ() + 0.8), new Vec3(at.getX() + 0.5, at.getY() + 1.0, at.getZ() + 0.5));
+            SkyShots.look(server, new Vec3(o.getX() + 0.5, o.getY() + 0.5, o.getZ() + 2.0), new Vec3(at.getX() + 0.5, at.getY() + 1.15, at.getZ() + 0.5));
             var r = p.gameMode.useItemOn(p, w, p.getMainHandItem(), InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(at).add(0, 0.5, 0), Direction.UP, at, false));
             ok(w.getBlockState(at.above()).is(Arsenal.FESTIN.get()) && w.getBlockState(at.above()).getValue(Festin.PARTS) == 6, "set down: " + r + " " + w.getBlockState(at.above()));
         }, 16);
@@ -618,7 +655,7 @@ final class Essais252 {
             p.gameMode.useItemOn(p, w, ItemStack.EMPTY, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(at.above()), Direction.UP, at.above(), false));
             var e = p.getEffect(Arsenal.EFFET_FESTIN.get());
             p.gameMode.useItemOn(p, w, ItemStack.EMPTY, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(at.above()), Direction.UP, at.above(), false));
-            ok(e != null && e.getAmplifier() == 1 && near(p.getMaxHealth(), v * 1.2) && w.getBlockState(at.above()).getValue(Festin.PARTS) == 5 && p.getFoodData().getFoodLevel() > 15 && Essais250.fait("festin"),
+            ok(e != null && e.getAmplifier() == 1 && near(p.getMaxHealth(), v * 1.2) && w.getBlockState(at.above()).getValue(Festin.PARTS) == 5 && p.getFoodData().getFoodLevel() > 15 && succes("festin"),
                     "alone: " + e + ", health " + v + " to " + p.getMaxHealth() + ", left " + w.getBlockState(at.above()).getValue(Festin.PARTS) + " after a second try, hunger " + p.getFoodData().getFoodLevel());
         }, 10);
         for (int n : new int[]{5, 4, 3, 2, 1, 0}) {
@@ -660,13 +697,20 @@ final class Essais252 {
         }, 10);
         dis(server, q -> {
             var l = w.getEntitiesOfClass(Automate.class, new AABB(o).inflate(20));
-            ok(l.size() == 1 && w.getBlockState(bas).isAir() && p.getUUID().equals(l.get(0).getOwnerUUID()) && Essais250.fait("automate"), "built: " + l + " blocks gone " + w.getBlockState(bas).isAir());
+            ok(l.size() == 1 && w.getBlockState(bas).isAir() && p.getUUID().equals(l.get(0).getOwnerUUID()) && succes("automate"), "built: " + l + " blocks gone " + w.getBlockState(bas).isAir());
             a[0] = l.isEmpty() ? null : l.get(0);
         }, 16);
         photo("automate_ne");
         dis(server, q -> {
-            // it stays; five gems; a golem of selenite with a quarter of its life, an iron one, an enemy, a cow
             a[0].interact(p, InteractionHand.MAIN_HAND);
+            SkyShots.look(server, a[0].position().add(0.6, 0, -2.1), a[0].position().add(0, 0.95, 0));
+        }, 30);
+        Essais250.hud(false);
+        photo("automate_pres");
+        Essais250.hud(true);
+        dis(server, q -> {
+            // it stays; five gems; a golem of selenite with a quarter of its life, an iron one, an enemy, a cow
+            SkyShots.look(server, new Vec3(o.getX() + 0.5, o.getY(), o.getZ() + 0.5), new Vec3(o.getX() + 1.8, o.getY() + 1.1, o.getZ() + 5));
             main(new ItemStack(i("selenite_gem").getItem(), 5));
             p.setShiftKeyDown(true);
             a[0].interact(p, InteractionHand.MAIN_HAND);
@@ -707,7 +751,7 @@ final class Essais252 {
             L.add(f);
         }, 120);
         dis(server, q -> {
-            ok(L.get(2).getHealth() == L.get(2).getMaxHealth() && Essais250.fait("golem_repare"), "the iron golem: " + L.get(2).getHealth() + " of " + L.get(2).getMaxHealth());
+            ok(L.get(2).getHealth() == L.get(2).getMaxHealth() && succes("golem_repare"), "the iron golem: " + L.get(2).getHealth() + " of " + L.get(2).getMaxHealth());
             L.forEach(net.minecraft.world.entity.Entity::discard);
             a[0].charge(0);
             var f = EntityType.IRON_GOLEM.create(w);

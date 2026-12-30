@@ -261,7 +261,7 @@ final class Essais251 {
             p.closeContainer();
             Essais250.sol(26);
             for (int i = 0; i < 6; i++) {
-                l.add(bete("minecraft:husk", 0, 8 + i * 2, 149));
+                l.add(bete("minecraft:husk", 0, 8 + i * 2, 500));
             }
             var loup = EntityType.WOLF.create(w);
             loup.moveTo(o.getX() + 0.5, o.getY(), o.getZ() + 7, 0, 0);
@@ -281,8 +281,8 @@ final class Essais251 {
         Essais250.hud(true);
         SkyShots.say239(server, q -> {
             List<String> v = l.stream().map(m -> String.format("%.0f", m.getMaxHealth() - m.getHealth())).toList();
-            int tirs = Math.round((l.get(0).getMaxHealth() - l.get(0).getHealth()) / 45);
-            ok(tirs > 0 && l.subList(0, 5).stream().allMatch(m -> Math.abs(m.getMaxHealth() - m.getHealth() - 45 * tirs) < 2) && l.get(5).getHealth() == l.get(5).getMaxHealth() && l.get(6).getHealth() == l.get(6).getMaxHealth(),
+            int tirs = Math.round((l.get(0).getMaxHealth() - l.get(0).getHealth()) / 60);
+            ok(tirs > 0 && l.subList(0, 5).stream().allMatch(m -> Math.abs(m.getMaxHealth() - m.getHealth() - 60 * tirs) < 2) && l.get(5).getHealth() == l.get(5).getMaxHealth() && l.get(6).getHealth() == l.get(6).getMaxHealth(),
                     "the line lost " + v + " (six husks, then his wolf) in " + tirs + " shots; slowed: " + l.get(0).getEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN));
         }, 4);
         // full strength on Behemoon's creatures, not on a boss; both turrets
@@ -325,7 +325,7 @@ final class Essais251 {
             SkyShots.say239(server, q -> {
                 if (!l.isEmpty()) {
                     // (a husk of 1000 lives counts as a boss, as for the other turrets; the ravager takes half of every arrow)
-                    double k = id.endsWith("korvath") || id.endsWith("husk") ? 0.3 : id.endsWith("ravager") && !soleil ? 0.5 : 1, a = (soleil ? 14 : 45) * k, b = (soleil ? 42 : 45) * k;
+                    double k = id.endsWith("korvath") || id.endsWith("husk") ? 0.3 : id.endsWith("ravager") && !soleil ? 0.5 : 1, n = k == 0.3 ? (soleil ? 14 : 45) : soleil ? 60 : 200, a = n * k, b = (soleil ? 3 : 1) * n * k;
                     ok(Math.abs(perdu[1] - a) < 1.5 && Math.abs(perdu[2] - b) < 1.5, (soleil ? "the sun" : "the bolt") + " on " + id + ": first " + perdu[1] + ", last " + perdu[2] + " (hoped for " + a + " and " + b + ")");
                 }
             }, 2);
