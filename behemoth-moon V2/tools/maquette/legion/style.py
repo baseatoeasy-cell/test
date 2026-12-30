@@ -1,11 +1,12 @@
 """Boîte à outils des constructions de la Légion : pierre calcinée, bois goudronné, tuiles de scorie. x : est, z : sud, y=0 : le sol."""
-import random
+import random, re
 from plan import *
 import toits, blocs, maquette, os, json, math
+import legion.betes
 _N = os.path.join(os.path.dirname(os.path.realpath(__file__)), 'nouveaux')
 if _N+'/assets' not in blocs.RACINES:                         # blocs proposés pour la Légion (legion/nouveaux.py)
     blocs.RACINES.append(_N+'/assets'); maquette.NOUVEAUX.update({k: v[0] for k, v in json.load(open(_N+'/textes.json'))['noms'].items()})
-    maquette.COLL.update(legion_rail=[], legion_levee=[], legion_fil=[], legion_wagonnet=[(1,0,0,15,15,16)], legion_poudre=[(2,0,2,14,14,14)], legion_longue_vue=[(3,0,3,13,16,13)], legion_cible=[(1,0,3,15,16,9)], legion_mannequin=[(4,0,5,12,16,11)], legion_pente=[(0,0,0,16,16,4),(0,0,4,16,12,8),(0,0,8,16,8,12),(0,0,12,16,4,16)]); maquette.ORIENTE.update(legion_wagonnet=True, legion_pente=True, legion_cible=True, legion_mannequin=True)
+    maquette.COLL.update(legion_rail=[], legion_levee=[(0,0,0,16,16,16)], legion_fil=[], legion_wagonnet=[(1,0,0,15,15,16)], legion_poudre=[(2,0,2,14,14,14)], legion_longue_vue=[(3,0,3,13,16,13)], legion_cible=[(1,0,3,15,16,9)], legion_mannequin=[(4,0,5,12,16,11)], legion_pente=[(0,0,0,16,16,4),(0,0,4,16,12,8),(0,0,8,16,8,12),(0,0,12,16,4,16)]); maquette.ORIENTE.update(legion_wagonnet=True, legion_pente=True, legion_cible=True, legion_mannequin=True)
 maquette.LUM.update(legion_levee=12, scarlet_magma=12, ember_vein=8)
 from toits import prisme
 R4, PV, BO, TU = 'legion_rempart', 'legion_pave', 'legion_bordage', 'legion_tuile'
@@ -108,7 +109,38 @@ class Fort(Plan):
                 k = round(h*(1-math.hypot(a,b)/(r+.6))+s.R.random()*.7-.2)
                 for j in range(k):
                     if (x+a,y+j,z+b) not in s.b or s.b[x+a,y+j,z+b][0] == 'air': s.p(x+a,y+j,z+b,s.R.choice(mats))
-    def fini(s): s.relier(lambda e: not e.startswith(('pnj:','air')) and blocs.masque(blocs.etat(e)) == 63); return s.b
+    MINERAI = 4                                                 # on garde un minerai sur quatre : c'est au joueur de miner (30/12)
+    def sobre(s):
+        """pas de richesse toute prête dans les murs (Alexandre, 30/12) : ni bloc de sanguinite, ni bloc brut, ni cristal ; les filons sont rares"""
+        i = 0
+        for q in sorted(s.b):
+            e,g = s.b[q]; n = e.split('[')[0]
+            if n == 'sanguinite_block': s.b[q] = ('legion_email',g)
+            elif n in ('raw_sanguinite_block','scarlet_crystal_block'): s.b[q] = ('scorched_rock' if sum(q)%3 else 'scarlet_ash',g)
+            elif n == 'raw_lunar_silver_block': s.b[q] = ('lunar_stone',g)
+            elif n == 'scarlet_crystal': s.b[q] = ('scarlet_spike[thickness=tip,vertical_direction=up,waterlogged=false]',g)
+            elif n == 'enclume_sanguinite': s.b[q] = (re.sub('usure=.','usure=2',e),g)
+            elif n in ('deep_sanguinite_ore','sanguinite_ore','lunar_silver_ore','selenite_ore'):
+                i += 1
+                if not s.MINERAI or i%s.MINERAI: s.b[q] = ('lunar_stone' if n[0] in 'ls' and n != 'sanguinite_ore' else 'scorched_rock',g)
+    def nouer(s):
+        """les fils touchent ce qu'ils portent : un brin descend (bas) ou monte (haut) jusqu'à la soie ou au fil d'à côté"""
+        for q in [q for q,v in s.b.items() if v[0] in ('legion_fil[forme=x]','legion_fil[forme=z]')]:      # un fil qui s'arrête dans le vide va jusqu'au mur
+            e,g = s.b[q]; a = 0 if 'forme=x' in e else 2
+            for d in (1,-1):
+                L = []; c = list(q); c[a] += d
+                while len(L) < 14 and s.b.get(tuple(c),('air',))[0] == 'air': L.append(tuple(c)); c[a] += d
+                if L and len(L) < 14 and not s.b[tuple(c)][0].startswith('pnj'):
+                    for i in L: s.b[i] = (e,g)
+        F = {q for q,v in s.b.items() if v[0].startswith('legion_fil')}
+        fo = lambda q: s.b[q][0].split('forme=')[1].rstrip(']').split(',')[0] if q in F else None
+        P = {q: fo(q) for q in F}
+        for q in F:
+            f = P[q]; g = s.b[q][1]; o = {}
+            for k,d in (('bas',-1),('haut',1)):
+                v = (q[0],q[1]+d,q[2]); n = s.b.get(v,('',))[0].split('[')[0]; o[k] = f != 'y' and (P.get(v) == 'y' or n == 'legion_soie')
+            s.b[q] = (f"legion_fil[bas={str(o['bas']).lower()},forme={f},haut={str(o['haut']).lower()}]",g)
+    def fini(s): s.sobre(); s.nouer(); s.relier(lambda e: not e.startswith(('pnj:','air')) and blocs.masque(blocs.etat(e)) == 63); return s.b
 def fiche(qui, detail, avant, lore):
     p = lambda t: '<p>'+t+'</p>'
     return '<section><h2>Qui vit là</h2>'+p(qui)+p('Le détail à retenir : '+detail)+p('Il y a cinq minutes : '+avant)+'</section><section><h2>Lore</h2>'+p(lore)+'</section>'

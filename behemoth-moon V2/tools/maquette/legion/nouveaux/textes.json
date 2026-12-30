@@ -1,5 +1,9 @@
 {
  "noms": {
+  "legion_email": [
+   "Brique émaillée écarlate",
+   "Scarlet Glazed Brick"
+  ],
   "legion_levee": [
    "Brasier de levée",
    "Muster Brazier"
@@ -46,14 +50,22 @@
   ]
  },
  "jei": {
+  "legion_email": [
+   [
+    "Le rouge de la Légion : une brique de rempart émaillée. Décor, sans sanguinite dedans."
+   ],
+   [
+    "The red of the Legion: a glazed rampart brick. Decorative, with no sanguinite in it."
+   ]
+  ],
   "legion_levee": [
    [
     "Tant qu’il brûle, des soldats de la Légion en sortent dès qu’un joueur approche à 20 blocs : quatre à la fois, douze en tout, puis il s’éteint.",
-    "Le casser y met fin pour de bon et rend ses cristaux. Fabriqué, il est éteint : un bloc de sanguinite brut le rallume pour une levée. À poser où tu veux te battre."
+    "Le casser y met fin pour de bon ; il ne rend que ses barreaux de fer, et les soldats levés ne portent pas de sanguinite. Fabriqué, il est éteint : un bloc de sanguinite brut le rallume pour une levée. À poser où tu veux te battre."
    ],
    [
     "While it burns, Legion soldiers come out of it as soon as a player is within 20 blocks: four at a time, twelve in all, then it goes out.",
-    "Breaking it ends it for good and returns its crystals. A crafted one is unlit: a block of raw sanguinite lights it for one muster. Place it wherever you want a fight."
+    "Breaking it ends it for good; it only returns its iron bars, and mustered soldiers carry no sanguinite. A crafted one is unlit: a block of raw sanguinite lights it for one muster. Place it wherever you want a fight."
    ]
   ],
   "legion_rail": [
@@ -124,12 +136,12 @@
   ],
   "legion_fil": [
    [
-    "Le fil d’Ysmera. Tendu, il ralentit qui le traverse, sauf la Légion, et donne un signal de redstone au passage, comme un fil de détente.",
-    "Il se tend dans le sens où on le pose, droit, en travers ou en pente ; clic droit : changer de sens."
+    "Le fil d’Ysmera. Tendu, il coupe : un demi-cœur et un ralentissement à chaque passage, sauf pour la Légion. Il donne aussi un signal de redstone, comme un fil de détente.",
+    "Il se tend dans le sens où on le pose, droit, en travers ou en pente ; clic droit : changer de sens. Il se casse d’un coup, à la main, et tombe au sol ; aux cisailles, sans déclencher son signal."
    ],
    [
-    "Ysmera's thread. Once stretched, it slows whoever crosses it, except the Legion, and gives a redstone signal, like a tripwire.",
-    "It stretches the way you place it: straight, diagonal or sloping; right-click to turn it."
+    "Ysmera's thread. Once stretched, it cuts: half a heart and a slow each time you cross it, except for the Legion. It also gives a redstone signal, like a tripwire.",
+    "It stretches the way you place it: straight, diagonal or sloping; right-click to turn it. It breaks in one hit by hand and drops; with shears, it breaks without setting off its signal."
    ]
   ],
   "legion_soie": [

@@ -36,7 +36,7 @@ def puits(s, ruine, roche, sol):
     haut = 14
     bas = F if ruine else 1
     for y in range(bas+2,haut): s.o(0,y,0,'chaine')
-    s.p(0,bas,0,'raw_lunar_silver_block' if s.croissant else 'raw_sanguinite_block') if not ruine else None; s.p(0,bas+1,0,'legion_caisse',facing='north') if not ruine else s.p(0,F+2,0,'legion_chaine')
+    s.p(0,bas,0,'legion_baril[facing=south]') if not ruine else None; s.p(0,bas+1,0,'legion_caisse',facing='north') if not ruine else s.p(0,F+2,0,'legion_chaine')
     if ruine: s.boite(0,F,0,0,F+3,0,'air'); s.marche(0,F,0,BO,'east')
     # le chevalement
     s.g = ETAGE

@@ -301,7 +301,7 @@ def epee(s, x,y,z,h=20,axe='x'):
         for j in range(-2,3):
             if abs(i)+abs(j) < 4: s.p(x+i,y,z+j,R4); s.p(x+i,y+1,z+j,R4+'_dalle',type='bottom') if max(abs(i),abs(j)) == 2 else s.p(x+i,y+1,z+j,R4)
     for j in range(2,h-6):
-        s.p(*P(0,j),'sanguinite_block')
+        s.p(*P(0,j),'legion_email')
         if j > 2:
             for k in (-1,1): s.p(*P(k,j),R4)
     for k in range(-4,5): s.p(*P(k,h-6),'legion_plaque'); s.p(*P(k,h-5),R4) if abs(k) > 2 else None
@@ -331,3 +331,14 @@ def leve_ici(s, x,y,z,troupe='ligne',r=6):
         if (a,y,b) in s.b and L((a,y,b)) != 'air': continue
         if all(mou(L((a+i,y+h,b+j))) and sol((a+i,y-1,b+j)) for i in (-1,0,1) for j in (-1,0,1) for h in (0,1)): levee(s,a,y,b,troupe); return a,y,b
     print('pas de place pour une levée',(x,y,z))
+
+def poste(s, x,y,z,yaw,qui='aiguilleur_de_sang',geste='aiguilleur.attente',t=0.,r=3):
+    """met un habitant à la case libre la plus proche de (x, y, z)"""
+    for _,a,b in sorted(((i*i+j*j,x+i,z+j) for i in range(-r,r+1) for j in range(-r,r+1))):
+        if all(s.b.get((a,y+h,b),('air',))[0] == 'air' for h in (0,1,2)) and s.b.get((a,y-1,b),('air',))[0].split('[')[0] in (PV,R4,BO,'legion_plaque','legion_frise'): s.pnj(a,y,b,qui,yaw,geste,t); return a,b
+    print('pas de place pour',qui,(x,y,z))
+def mages(s, cx,cz,y,yaws,R=5):
+    """garde de mages en haut d'une tour : un par direction (yaw : 0 sud, 90 ouest, 180 nord, -90 est), et le brasier qui les relève"""
+    for i,w in enumerate(yaws):
+        a = math.radians(w); poste(s,round(cx-R*math.sin(a)),y,round(cz+R*math.cos(a)),w,*(('graveur_des_sceaux','graveur.attente') if i%3 == 2 else ('aiguilleur_de_sang','aiguilleur.attente')),t=.3*i)
+    leve_ici(s,cx+(2 if yaws[0] != -90 else -2),y,cz,'mage')

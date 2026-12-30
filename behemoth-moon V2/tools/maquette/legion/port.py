@@ -143,7 +143,7 @@ s.p(19,y,10,BO+'_dalle',type='top'); s.o(19,y+1,10,'gamelle'); s.haut2(17,y,12,'
 for x,z in ((13,8),(22,8),(18,8)): s.o(x,E1+4,z,'lanterne_haute')
 for x in (13,22,18): s.log(x,E1+5,8,x,E1+5,8,'z')
 # ---------------------------------------------------------------- grues du quai
-grue(s,20,-2,'north',8,9,2,'raw_sanguinite_block',queue=4); grue(s,-8,1,'north',7,10,1,'legion_poudre')
+grue(s,20,-2,'north',8,9,2,'legion_caisse[facing=south]',queue=4); grue(s,-8,1,'north',7,10,1,'legion_poudre')
 # ---------------------------------------------------------------- la cour : tentes, marchandises, feu
 s.g = JARDIN
 s.tente(-26,4,6,garnie=1); s.tente(-18,4,6,garnie=2); s.tente(-20,13,5,garnie=2); s.tente(-13,13,5,garnie=1); s.g = JARDIN
@@ -151,7 +151,7 @@ s.p(-10,1,11,'legion_brasero',facing='south',lit=True)
 for x,z in ((-11,11),(-10,10),(-10,12),(-9,11)): s.o(x,1,z,'tabouret')
 for x,z,h in ((-4,-1,2),(-5,-1,1),(-4,0,1),(-15,0,2),(-16,0,1),(-16,1,1),(26,-2,2),(27,-2,1),(27,-1,2),(5,15,1),(6,15,2),(-6,17,1),(30,3,1),(30,4,2)):
     for j in range(h): s.o(x,1+j,z,s.R.choice(['caisse','baril']),s.R.choice(['south','east']))
-s.p(4,1,8,'legion_bassin',facing='south'); s.haut2(-28,1,1,'legion_arsenal','south'); s.haut2(-27,1,1,'legion_arsenal','south'); s.tonneau(28,1,-2,'port'); s.p(28,1,-1,'raw_sanguinite_block'); s.p(29,1,-1,'raw_sanguinite_block'); s.p(28,2,-1,'raw_sanguinite_block')
+s.p(4,1,8,'legion_bassin',facing='south'); s.haut2(-28,1,1,'legion_arsenal','south'); s.haut2(-27,1,1,'legion_arsenal','south'); s.tonneau(28,1,-2,'port'); s.p(28,1,-1,'legion_caisse',facing='west'); s.p(29,1,-1,'raw_sanguinite_block'); s.p(28,2,-1,'raw_sanguinite_block')
 s.tente(13,17,5,garnie=1); s.g = JARDIN; s.o(20,1,17,'baliste','south'); s.o(22,1,17,'caisse')
 for x,z in ((-5,3),(5,3),(-5,13),(5,12),(-5,21),(5,21),(-30,-1),(16,-2),(28,8),(-21,21),(13,23)): s.boite(x,1,z,x,2,z,'charred_fence'); s.o(x,3,z,'lanterne')
 # ---------------------------------------------------------------- muraille en arc, tours, porte

@@ -110,8 +110,8 @@ def grue(x,z,f,h,bras,prof,charge):
     for i in (-1,1): s.p(ex+px*i,prof+1,ez+pz*i,'charred_fence')
     s.p(ex,prof+1,ez,charge); s.o(x,2,z,'treuil',f,lit=False); s.log(x-dx,1,z-dz,x-dx,3,z-dz); s.o(x+px,3,z+pz,'lanterne_haute') if 0 else None
     s.o(x-dx*2,1,z-dz*2,'caisse') if 0 else None
-grue(-26,-3,'east',8,11,-3,'raw_sanguinite_block')
-grue(26,8,'west',9,13,-5,'legion_caisse[facing=south]') if 0 else grue(26,8,'west',9,13,-5,'raw_sanguinite_block')
+grue(-26,-3,'east',8,11,-3,'legion_caisse[facing=south]')
+grue(26,8,'west',9,13,-5,'legion_caisse[facing=south]') if 0 else grue(26,8,'west',9,13,-5,'legion_caisse[facing=south]')
 grue(9,26,'north',7,10,2,'scorched_rock')
 # ---------------------------------------------------------------- la tour de levage, au nord
 s.g = ETAGE

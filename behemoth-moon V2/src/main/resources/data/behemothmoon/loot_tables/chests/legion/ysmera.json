@@ -11,22 +11,7 @@
     {
      "type": "minecraft:item",
      "name": "behemothmoon:sanguinite_nugget",
-     "weight": 8,
-     "functions": [
-      {
-       "function": "minecraft:set_count",
-       "count": {
-        "type": "minecraft:uniform",
-        "min": 2,
-        "max": 7
-       }
-      }
-     ]
-    },
-    {
-     "type": "minecraft:item",
-     "name": "behemothmoon:raw_sanguinite",
-     "weight": 6,
+     "weight": 3,
      "functions": [
       {
        "function": "minecraft:set_count",
@@ -34,6 +19,21 @@
         "type": "minecraft:uniform",
         "min": 1,
         "max": 3
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:iron_nugget",
+     "weight": 6,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 3,
+        "max": 9
        }
       }
      ]
@@ -71,14 +71,14 @@
     {
      "type": "minecraft:item",
      "name": "behemothmoon:scarlet_crystal",
-     "weight": 9,
+     "weight": 3,
      "functions": [
       {
        "function": "minecraft:set_count",
        "count": {
         "type": "minecraft:uniform",
-        "min": 2,
-        "max": 7
+        "min": 1,
+        "max": 2
        }
       }
      ]
@@ -86,14 +86,14 @@
     {
      "type": "minecraft:item",
      "name": "behemothmoon:sanguinite_ingot",
-     "weight": 6,
+     "weight": 2,
      "functions": [
       {
        "function": "minecraft:set_count",
        "count": {
         "type": "minecraft:uniform",
-        "min": 2,
-        "max": 5
+        "min": 1,
+        "max": 2
        }
       }
      ]
@@ -125,14 +125,14 @@
     {
      "type": "minecraft:item",
      "name": "minecraft:diamond",
-     "weight": 6,
+     "weight": 3,
      "functions": [
       {
        "function": "minecraft:set_count",
        "count": {
         "type": "minecraft:uniform",
         "min": 1,
-        "max": 4
+        "max": 2
        }
       }
      ]
@@ -154,23 +154,8 @@
     },
     {
      "type": "minecraft:item",
-     "name": "behemothmoon:sanguinite_block",
-     "weight": 2
-    },
-    {
-     "type": "minecraft:item",
      "name": "minecraft:ancient_debris",
-     "weight": 2,
-     "functions": [
-      {
-       "function": "minecraft:set_count",
-       "count": {
-        "type": "minecraft:uniform",
-        "min": 1,
-        "max": 2
-       }
-      }
-     ]
+     "weight": 1
     }
    ]
   }
