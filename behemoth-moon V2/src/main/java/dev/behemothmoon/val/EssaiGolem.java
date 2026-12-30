@@ -41,7 +41,7 @@ public final class EssaiGolem {
     private static ServerPlayer a, b;
     private static Villager pres, pres2;
     private static LivingEntity zombie;
-    private static int t = -300, y, rue, vus;
+    private static int t = -300, y, rue, vus, vues;
     private static double large, large2, proche = 99;
     private static String gestes = "";
     private static boolean fini;
@@ -72,6 +72,25 @@ public final class EssaiGolem {
         g.owner = owner;
         g.home = new BlockPos(x, y, z);
         return g;
+    }
+
+    /** A golem that takes a villager for its foe: who asked it ? */
+    @SubscribeEvent
+    public static void cible(net.minecraftforge.event.entity.living.LivingChangeTargetEvent e) {
+        if (OUI && !fini && (e.getEntity() == village || e.getEntity() == bati) && e.getNewTarget() instanceof Villager v && vues++ < 3) {
+            StringBuilder s = new StringBuilder("?? cible villageois : " + v.getVillagerData().getType() + " a " + Math.round(v.distanceTo(e.getEntity())) + " blocs, par");
+            for (StackTraceElement x : new Throwable().getStackTrace()) {
+                if (x.getClassName().startsWith("dev.behemothmoon") || x.getClassName().contains("goal")) {
+                    s.append(" ").append(x.getFileName()).append(":").append(x.getLineNumber());
+                }
+            }
+            ecrire(s.toString());
+        }
+    }
+
+    private static void suivre(String s, BehemoonCreature g, LivingEntity c) {
+        ecrire(String.format("%s golem %.1f %.1f %.1f, cible %s, but %.1f %.1f %.1f, chemin %s, geste %s, occupe %s", s, g.getX(), g.getY(), g.getZ(), qui(g.getTarget()),
+                c.getX(), c.getY(), c.getZ(), g.getNavigation().isDone() ? "fini" : "en cours", g.clip(), g.busy()));
     }
 
     @SubscribeEvent
@@ -114,6 +133,8 @@ public final class EssaiGolem {
                 }
                 if (t == 6000) {
                     ecrire(String.format("1. promenade, 5 min : le golem du village s'eloigne jusqu'a %.0f blocs, %d %% du temps dans une rue ; celui de B jusqu'a %.0f blocs", large, 100 * rue / vus, large2));
+                    village.getNavigation().stop();
+                    village.teleportTo(0.5, y, 0.5);
                     pres = habitant(w, village.getX() + 14, village.getZ());
                     zombie = EntityType.ZOMBIE.create(w);
                     zombie.moveTo(village.getX() + 17, y, village.getZ(), 0, 0);
@@ -121,6 +142,9 @@ public final class EssaiGolem {
                     w.addFreshEntity(zombie);
                 }
             } else if (t > 6000 && t <= 6600) {
+                if (zombie != null && t < 6200 && t % 40 == 0) {
+                    suivre("2.", village, zombie);
+                }
                 if (zombie != null && !zombie.isAlive()) {
                     ecrire("2. zombie pres d'un habitant : abattu en " + (t - 6000) / 20 + " s, habitant " + (pres.isAlive() ? "vivant" : "mort"));
                     zombie = null;
@@ -131,6 +155,8 @@ public final class EssaiGolem {
                         zombie.discard();
                     }
                     pres.discard();
+                    village.getNavigation().stop();
+                    village.teleportTo(0.5, y, 0.5);
                     // 28 blocks away: farther than a soldier hears
                     pres = habitant(w, village.getX() + 28, village.getZ());
                     a.setPos(village.getX() + 30, y, village.getZ());
@@ -142,6 +168,9 @@ public final class EssaiGolem {
                 ecrire("3. A frappe un Selenien a " + Math.round(village.distanceTo(pres)) + " blocs, cible : " + qui(village.getTarget()));
             } else if (t > 6605 && t <= 7400) {
                 pres.setHealth(pres.getMaxHealth());
+                if (t < 6860 && t % 40 == 0) {
+                    suivre("3.", village, a);
+                }
                 double d = village.distanceTo(a);
                 proche = Math.min(proche, d);
                 String c = village.clip();
@@ -157,6 +186,8 @@ public final class EssaiGolem {
                     b.setPos(bati.getX() + 8, y, bati.getZ());
                     a.setPos(0, y + 60, 300);
                 }
+            } else if (t == 7404) {
+                suivre("4.", bati, pres2);
             } else if (t == 7405) {
                 pres2.hurt(w.damageSources().playerAttack(b), 1.0F);
             } else if (t == 7440) {

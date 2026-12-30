@@ -145,26 +145,18 @@ public final class GolemDuVal {
                 return out.get(m.getRandom().nextInt(out.size())).position();
             }
         }
-        Vec3 other = null;
-        for (int i = 0; i < 16; i++) {
-            Vec3 to = net.minecraft.world.entity.ai.util.DefaultRandomPos.getPos(m, 20, 5);
-            if (to == null || to.distanceToSqr(home) > round * round) {
-                continue;
-            }
-            BlockPos feet = BlockPos.containing(to);
-            BlockState under = m.level().getBlockState(feet.below());
-            if (!m.level().getFluidState(feet).isEmpty() || !m.level().getFluidState(feet.below()).isEmpty() || !m.level().canSeeSky(feet.above())
-                    || under.getBlock() instanceof net.minecraft.world.level.block.FarmBlock) {
-                continue;
-            }
-            if (under.is(STREETS)) {
-                return to;
-            }
-            if (other == null) {
-                other = to;
+        // a street within 20 blocks, under the open sky, rather far from where it stands
+        for (int i = 0; i < 80; i++) {
+            int x = m.getBlockX() + m.getRandom().nextInt(41) - 20, z = m.getBlockZ() + m.getRandom().nextInt(41) - 20;
+            BlockPos feet = m.level().getHeightmapPos(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, new BlockPos(x, 0, z));
+            double d = feet.distSqr(m.blockPosition());
+            if (d > 49 && d < 400 && feet.distToCenterSqr(home) < round * round && Math.abs(feet.getY() - m.getY()) < 6
+                    && m.level().getBlockState(feet.below()).is(STREETS)) {
+                return Vec3.atBottomCenterOf(feet);
             }
         }
-        return other;
+        // no street here: back towards the middle of its village
+        return net.minecraft.world.entity.ai.util.DefaultRandomPos.getPosTowards(m, 16, 5, home, Math.PI / 2);
     }
 
     // ------------------------------------------------------------------ mended

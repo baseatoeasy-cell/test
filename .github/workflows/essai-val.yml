@@ -35,7 +35,7 @@ jobs:
           sed -i '/modId="enhancedcelestials"/,/mandatory/ s/mandatory=true/mandatory=false/' src/main/resources/META-INF/mods.toml
           mkdir -p run
           echo "eula=true" > run/eula.txt
-          printf "online-mode=false\nspawn-protection=0\nlevel-type=minecraft\\\\:flat\ndifficulty=hard\nmax-tick-time=-1\n" > run/server.properties
+          printf "online-mode=false\nspawn-protection=0\nlevel-type=minecraft\\\\:flat\ngenerate-structures=false\ndifficulty=hard\nmax-tick-time=-1\n" > run/server.properties
           ulimit -f 1048576
           timeout -k 30 1500 ./gradlew runServer --no-daemon > /tmp/serveur.txt 2>&1 || true
           grep -nE "ERROR|Exception|Caused by|at dev.behemothmoon.val" run/logs/latest.log | head -40 | cut -c1-260 || true
