@@ -8,7 +8,7 @@ FICHE = fiche("Le Chef des Légions, debout sur sa pierre devant un trône où i
   "le tabouret, au fond du puits. Le Chef y descend seul. Il y a là une lanterne, une pile de lettres jamais envoyées, et la même paroi sombre que dans la Grande Fosse.",
   "il a écrit une lettre de plus. Comme les autres, elle n’a pas de nom.",
   "Il fait creuser partout, et d’abord sous son propre trône. À ajouter : le château dans la page du Chef. On ne dit pas à qui il écrit, ni ce qu’il écoute.")
-s = Fort(101); INVISIBLES = {}; S = s.pierre
+s = Fort(101); s.MINERAI = 0; INVISIBLES = {}; S = s.pierre
 T, F0 = 12, -20                                                # sol de la terrasse ; fond du puits
 TX, TZ0, TZ1 = 50, -106, 26
 def pave(*a): return s.R.choices([PV,PV,R4],[7,3,1])[0]
@@ -445,7 +445,7 @@ for x,z,h in ((28,-44,3),(31,-44,4),(34,-44,2),(37,-44,3),(28,-39,1),(28,-28,4))
 for x,z,h in ((41,-45,2),(42,-45,3),(43,-45,3),(43,-44,2),(42,-44,1),(43,-40,2),(43,-39,3),(42,-40,1)): s.boite(x,b,z,x,b+h-1,z,'legion_soie')
 table(33,-37,36,-36,b,False); pose([(34,b+1,-37,'legion_soie'),(36,b+1,-36,'lanterne') if 0 else (36,b+1,-36,'gamelle'),(39,b,-45,'autel','south'),(30,b,-35,'levee','mage'),(28,b,-33,'butin') if 0 else (28,b,-36,'butin'),(38,b,-24,'coffre','south')])
 # second étage : trophées et chambres d'hôte à l'ouest ; cartes et salle d'armes à l'est
-for i,(x,z,n) in enumerate(((-30,-4,'croissant_lanterne'),(-30,-9,'crescent_crystal'),(-30,-14,'selenite_block'),(-36,-4,'behemoth_ore'),(-36,-9,'lunar_silver_block'),(-36,-14,'croissant_lanterne'))): s.boite(x-1,c,z-1,x+1,c,z+1,R4+'_dalle',type='bottom'); s.p(x,c,z,R4); s.p(x,c+1,z,'legion_plaque'); s.p(x,c+2,z,n)
+for i,(x,z,n) in enumerate(((-30,-4,'croissant_lanterne'),(-30,-9,'firefly_jar'),(-30,-14,'croissant_lanterne'),(-36,-4,'firefly_jar'),(-36,-9,'croissant_lanterne'),(-36,-14,'croissant_lanterne'))): s.boite(x-1,c,z-1,x+1,c,z+1,R4+'_dalle',type='bottom'); s.p(x,c,z,R4); s.p(x,c+1,z,'legion_plaque'); s.p(x,c+2,z,n)
 s.c(-40,c,-20,'fardeaux','south'); s.c(-37,c,-20,'fardeaux','south')
 pose([(-28,c,-21,'coffre','south'),(-43,c,-16,'legion_sentinelle','east'),(-43,c,-19,'legion_sentinelle','east'),(-33,c,0,'legion_sentinelle','north'),(-38,c,0,'legion_sentinelle','north'),(-33,c,-9,'tabouret'),(-33,c,-17,'levee','briseur')])
 for z in (-44,-38,-28): pose([(-27,c,z,'paillasse','west'),(-27,c,z+1,'caisse','west'),(-29,c,z+3,'laize','north'),(-28,c,z+3,'laize','north'),(-27,c,z+3,'laize','north'),(-28,c+1,z+3,'laize','north'),(-27,c+1,z+3,'laize','north')]) if z != -28 else pose([(-27,c,z,'paillasse','west'),(-27,c,z+1,'caisse','west')])
