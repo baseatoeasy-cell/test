@@ -1,0 +1,200 @@
+[13:29:02] [Server thread] [WARN] Behemoth Moon: mob 'alexscaves:deep_one' not found (mod not installed or wrong id) - skipped.
+[13:29:02] [Server thread] [WARN] Behemoth Moon: mob 'aquamirae:maw' not found (mod not installed or wrong id) - skipped.
+[13:29:02] [Server thread] [WARN] Behemoth Moon: mob 'aquamirae:anglerfish' not found (mod not installed or wrong id) - skipped.
+[13:29:02] [Server thread] [WARN] Behemoth Moon: mob 'aquamirae:eel' not found (mod not installed or wrong id) - skipped.
+[13:29:02] [Server thread] [WARN] Behemoth Moon: mob 'undergarden:gwib' not found (mod not installed or wrong id) - skipped.
+[13:29:02] [Server thread] [WARN] Behemoth Moon: mob 'deeperdarker:angler_fish' not found (mod not installed or wrong id) - skipped.
+[13:29:02] [Server thread] [WARN] Behemoth Moon: mob 'iceandfire:siren' not found (mod not installed or wrong id) - skipped.
+[13:29:02] [Server thread] [WARN] Behemoth Moon: mob 'iceandfire:sea_serpent' not found (mod not installed or wrong id) - skipped.
+[13:29:02] [Server thread] [WARN] Behemoth Moon: mob 'alexscaves:vallumraptor' not found (mod not installed or wrong id) - skipped.
+[13:29:02] [Server thread] [WARN] Behemoth Moon: mob 'alexscaves:tremorsaurus' not found (mod not installed or wrong id) - skipped.
+[13:29:02] [Server thread] [WARN] Behemoth Moon: mob 'alexscaves:underzealot' not found (mod not installed or wrong id) - skipped.
+[13:29:02] [Server thread] [WARN] Behemoth Moon: mob 'alexscaves:watcher' not found (mod not installed or wrong id) - skipped.
+[13:29:02] [Server thread] [WARN] Behemoth Moon: mob 'alexscaves:corrodent' not found (mod not installed or wrong id) - skipped.
+[13:29:02] [Server thread] [WARN] Behemoth Moon: mob 'alexscaves:magnetron' not found (mod not installed or wrong id) - skipped.
+[13:29:02] [Server thread] [WARN] Behemoth Moon: mob 'alexscaves:teletor' not found (mod not installed or wrong id) - skipped.
+[13:29:02] [Server thread] [WARN] Behemoth Moon: mob 'alexscaves:boundroid' not found (mod not installed or wrong id) - skipped.
+[13:29:02] [Server thread] [WARN] Behemoth Moon: mob 'alexscaves:brainiac' not found (mod not installed or wrong id) - skipped.
+[13:29:02] [Server thread] [WARN] Behemoth Moon: mob 'alexscaves:caniac' not found (mod not installed or wrong id) - skipped.
+[13:29:02] [Server thread] [WARN] Behemoth Moon: mob 'alexscaves:licowitch' not found (mod not installed or wrong id) - skipped.
+[13:29:02] [Server thread] [WARN] Behemoth Moon: mob 'alexscaves:forsaken' not found (mod not installed or wrong id) - skipped.
+[13:29:02] [Server thread] [WARN] Behemoth Moon: mob 'deeperdarker:shattered' not found (mod not installed or wrong id) - skipped.
+[13:29:02] [Server thread] [WARN] Behemoth Moon: mob 'deeperdarker:sculk_centipede' not found (mod not installed or wrong id) - skipped.
+[13:29:02] [Server thread] [WARN] Behemoth Moon: mob 'deeperdarker:sludge' not found (mod not installed or wrong id) - skipped.
+[13:29:02] [Server thread] [WARN] Behemoth Moon: mob 'deeperdarker:stalker' not found (mod not installed or wrong id) - skipped.
+[13:29:02] [Server thread] [WARN] Behemoth Moon: mob 'undergarden:rotling' not found (mod not installed or wrong id) - skipped.
+[13:29:02] [Server thread] [WARN] Behemoth Moon: mob 'undergarden:rotwalker' not found (mod not installed or wrong id) - skipped.
+[13:29:02] [Server thread] [WARN] Behemoth Moon: mob 'undergarden:rotbeast' not found (mod not installed or wrong id) - skipped.
+[13:29:02] [Server thread] [WARN] Behemoth Moon: mob 'undergarden:nargoyle' not found (mod not installed or wrong id) - skipped.
+[13:29:02] [Server thread] [WARN] Behemoth Moon: mob 'undergarden:muncher' not found (mod not installed or wrong id) - skipped.
+[13:29:02] [Server thread] [WARN] Behemoth Moon: mob 'undergarden:sploogie' not found (mod not installed or wrong id) - skipped.
+[13:29:02] [Server thread] [WARN] Behemoth Moon: mob 'undergarden:forgotten' not found (mod not installed or wrong id) - skipped.
+[13:29:02] [Server thread] [WARN] Behemoth Moon: mob 'twilightforest:troll' not found (mod not installed or wrong id) - skipped.
+[13:29:02] [Server thread] [WARN] Behemoth Moon: mob 'twilightforest:minotaur' not found (mod not installed or wrong id) - skipped.
+[13:29:02] [Server thread] [WARN] Behemoth Moon: mob 'twilightforest:king_spider' not found (mod not installed or wrong id) - skipped.
+[13:29:02] [Server thread] [WARN] Behemoth Moon: mob 'twilightforest:fire_beetle' not found (mod not installed or wrong id) - skipped.
+[13:29:02] [Server thread] [WARN] Behemoth Moon: mob 'twilightforest:pinch_beetle' not found (mod not installed or wrong id) - skipped.
+[13:29:02] [Server thread] [WARN] Behemoth Moon: mob 'twilightforest:redcap' not found (mod not installed or wrong id) - skipped.
+[13:29:02] [Server thread] [WARN] Behemoth Moon: mob 'twilightforest:blockchain_goblin' not found (mod not installed or wrong id) - skipped.
+[13:29:02] [Server thread] [WARN] Behemoth Moon: mob 'twilightforest:lower_goblin_knight' not found (mod not installed or wrong id) - skipped.
+[13:29:02] [Server thread] [WARN] Behemoth Moon: mob 'iceandfire:myrmex_soldier' not found (mod not installed or wrong id) - skipped.
+[13:29:02] [Server thread] [WARN] Behemoth Moon: mob 'iceandfire:myrmex_sentinel' not found (mod not installed or wrong id) - skipped.
+[13:29:02] [Server thread] [WARN] Behemoth Moon: mob 'iceandfire:dread_ghoul' not found (mod not installed or wrong id) - skipped.
+[13:29:02] [Server thread] [WARN] Behemoth Moon: mob 'iceandfire:dread_thrall' not found (mod not installed or wrong id) - skipped.
+[13:29:02] [Server thread] [WARN] Behemoth Moon: mob 'iceandfire:dread_knight' not found (mod not installed or wrong id) - skipped.
+[13:29:02] [Server thread] [WARN] Behemoth Moon: mob 'iceandfire:dread_scuttler' not found (mod not installed or wrong id) - skipped.
+[13:29:02] [Server thread] [WARN] Behemoth Moon: mob 'cataclysm:amethyst_crab' not found (mod not installed or wrong id) - skipped.
+[13:29:02] [Server thread] [WARN] Behemoth Moon: mob 'cataclysm:koboleton' not found (mod not installed or wrong id) - skipped.
+[13:29:02] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'aether' (is the mod installed? is its id different?).
+[13:29:02] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'alexscaves' (is the mod installed? is its id different?).
+[13:29:02] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'aquamirae' (is the mod installed? is its id different?).
+[13:29:02] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'born_in_chaos_v1' (is the mod installed? is its id different?).
+[13:29:02] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'cataclysm' (is the mod installed? is its id different?).
+[13:29:02] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'deeperdarker' (is the mod installed? is its id different?).
+[13:29:02] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'iceandfire' (is the mod installed? is its id different?).
+[13:29:02] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'mowziesmobs' (is the mod installed? is its id different?).
+[13:29:02] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'mutantmonsters' (is the mod installed? is its id different?).
+[13:29:02] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'saintsdragons' (is the mod installed? is its id different?).
+[13:29:02] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'twilightforest' (is the mod installed? is its id different?).
+[13:29:02] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'undergarden' (is the mod installed? is its id different?).
+[13:29:02] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'upgrade_aquatic' (is the mod installed? is its id different?).
+[13:29:02] [Server thread] [INFO] Behemoth Moon: namespaces that have mobs: behemothmoon, epicfight, irons_spellbooks, minecraft
+[13:29:02] [Server thread] [INFO] Behemoth Moon: fix the list in config/behemothmoon-common.toml, then restart the world.
+[13:29:02] [Server thread] [INFO] Changing view distance to 8, from 10
+[13:29:02] [Server thread] [INFO] Changing simulation distance to 6, from 0
+[13:29:02] [Render thread] [WARN] Unable to parse the boolean system property 'java.net.preferIPv6Addresses':system - using the default value: false
+[13:29:02] [ForkJoinPool.commonPool-worker-1] [INFO] Loaded 305
+[13:29:04] [Netty Local Client IO #0] [INFO] Connected to a modded server.
+[13:29:04] [Server thread] [INFO] SkyTester[local:E:528b7947] logged in with entity id 177 at (5.5, 109.0, 2.5)
+[13:29:04] [Server thread] [INFO] SkyTester joined the game
+[13:29:04] [Render thread] [INFO] Handling spell config sync 0 files
+[13:29:04] [Server thread] [WARN] Can't keep up! Is the server overloaded? Running 2127ms or 42 ticks behind
+[13:29:04] [Render thread] [INFO] Possible lunar events for dimension "minecraft:overworld" are [enhancedcelestials:super_blood_moon, enhancedcelestials:harvest_moon, enhancedcelestials:super_moon, enhancedcelestials:blue_moon, behemothmoon:behemoth_moon, enhancedcelestials:blood_moon, enhancedcelestials:super_harvest_moon, enhancedcelestials:super_blue_moon].
+[13:29:05] [Render thread] [INFO] Loaded 2 advancements
+[13:29:10] [Server thread] [INFO] [SkyShots] land vale: closest at 672, 100, 640, heart at 763, 100, 731 (reach 128)
+[13:29:11] [Server thread] [INFO] [SkyShots] land vale at 763, 78, 731, camera at y=86
+[13:29:13] [Server thread] [INFO] [SkyShots] land regolith: closest at 0, 100, 0, heart at 0, 100, 0 (reach 192)
+[13:29:25] [ForkJoinPool.commonPool-worker-1] [ERROR] Failed at connecting Epic Fight web server: java.net.ConnectException
+[13:29:48] [Server thread] [INFO] [SkyShots] land regolith at 0, 100, 0, camera at y=69
+[13:29:48] [Server thread] [INFO] [SkyShots] land wastes: closest at -832, 100, -768, heart at -923, 100, -859 (reach 128)
+[13:29:49] [Server thread] [INFO] [SkyShots] land wastes at -923, 102, -859, camera at y=114
+[13:29:49] [Server thread] [INFO] [SkyShots] land sea: closest at -896, 100, -672, heart at -1117, 100, -487 (reach 128)
+[13:29:50] [Server thread] [INFO] [SkyShots] land sea at -1117, 63, -487, camera at y=69
+[13:29:50] [Render thread] [INFO] [SkyShots] shaders in use: false, dome: color
+[13:29:53] [Server thread] [INFO] [SkyShots] scarlet site -922 102 -858, cave BlockPos{x=-915, y=17, z=-854}, sea BlockPos{x=-921, y=63, z=-609}
+[13:29:53] [Render thread] [INFO] [SkyShots] scarlet plan: 68 steps
+[13:29:56] [Render thread] [INFO] [SkyShots] teleported to -921 103 -845 ok=true
+[13:29:57] [Render thread] [INFO] Loaded 118 advancements
+[13:30:00] [Render thread] [INFO] Loaded 118 advancements
+[13:30:01] [Server thread] [INFO] [SkyShots] q235 advancements loaded: 272, recipes 540
+[13:30:02] [Server thread] [INFO] [SkyShots] q235 211 wound: glow_squid -2.0 by axolotl
+[13:30:03] [Server thread] [INFO] [SkyShots] q235 263 wound: glow_squid -2.0 by axolotl
+[13:30:04] [Server thread] [INFO] [SkyShots] q235 284 wound: glow_squid -2.0 by axolotl
+[13:30:04] [Server thread] [WARN] Can't keep up! Is the server overloaded? Running 44715ms or 894 ticks behind
+[13:30:05] [Render thread] [INFO] Loaded 118 advancements
+[13:30:05] [Server thread] [INFO] [SkyShots] q235 305 wound: glow_squid -2.0 by axolotl
+[13:30:05] [Render thread] [INFO] Behemoth Moon: creature model butin_peuples_lame read (3 nodes, 1 meshes, 0 clips)
+[13:30:05] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q252_main_peuples_lame.png  sky=2.630 ms/frame over 111 frames  fps=9  land=scarlet_wastes  dome=color
+[13:30:06] [Server thread] [INFO] [SkyShots] q235 326 wound: glow_squid -2.0 by axolotl
+[13:30:06] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q252_tiers_peuples_lame.png  sky=2.157 ms/frame over 8 frames  fps=6  land=scarlet_wastes  dome=color
+[13:30:07] [Server thread] [INFO] [SkyShots] q235 347 wound: glow_squid -2.0 by axolotl
+[13:30:07] [Render thread] [INFO] Behemoth Moon: creature model butin_peuples_arc read (7 nodes, 1 meshes, 3 clips)
+[13:30:08] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q252_main_peuples_arc.png  sky=1.105 ms/frame over 17 frames  fps=11  land=scarlet_wastes  dome=color
+[13:30:09] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q252_tiers_peuples_arc.png  sky=1.558 ms/frame over 8 frames  fps=11  land=scarlet_wastes  dome=color
+[13:30:10] [Render thread] [INFO] Behemoth Moon: creature model butin_peuples_marteau read (3 nodes, 1 meshes, 0 clips)
+[13:30:10] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q252_main_peuples_marteau.png  sky=1.606 ms/frame over 15 frames  fps=10  land=scarlet_wastes  dome=color
+[13:30:11] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q252_tiers_peuples_marteau.png  sky=1.441 ms/frame over 8 frames  fps=11  land=scarlet_wastes  dome=color
+[13:30:12] [Render thread] [INFO] Behemoth Moon: creature model butin_lame_des_dragons read (3 nodes, 1 meshes, 0 clips)
+[13:30:12] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q252_main_lame_des_dragons.png  sky=1.403 ms/frame over 17 frames  fps=10  land=scarlet_wastes  dome=color
+[13:30:13] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q252_tiers_lame_des_dragons.png  sky=0.858 ms/frame over 8 frames  fps=11  land=scarlet_wastes  dome=color
+[13:30:14] [Render thread] [INFO] Behemoth Moon: creature model butin_katana_khar_zuul read (3 nodes, 1 meshes, 0 clips)
+[13:30:15] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q252_main_katana_khar_zuul.png  sky=1.168 ms/frame over 16 frames  fps=12  land=scarlet_wastes  dome=color
+[13:30:15] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q252_tiers_katana_khar_zuul.png  sky=0.841 ms/frame over 8 frames  fps=10  land=scarlet_wastes  dome=color
+[13:30:16] [Render thread] [INFO] Behemoth Moon: creature model butin_marteau_dore read (3 nodes, 1 meshes, 0 clips)
+[13:30:17] [ForkJoinPool.commonPool-worker-1] [ERROR] Failed at connecting Epic Fight web server: java.net.ConnectException
+[13:30:17] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q252_main_marteau_dore.png  sky=1.000 ms/frame over 18 frames  fps=11  land=scarlet_wastes  dome=color
+[13:30:18] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q252_tiers_marteau_dore.png  sky=0.808 ms/frame over 8 frames  fps=11  land=scarlet_wastes  dome=color
+[13:30:19] [Server thread] [INFO] [SkyShots] q252 peuples_lame: [Weapon of the Three Peoples (Blade), Right click: a dash that cuts all in its way (8 s), First blow after a change of shape: +50%, Sneak + right click: change shape, , When in Main Hand:,  52 Attack Damage,  1.6 Attack Speed, +0.5 Entity Reach]
+[13:30:19] [Server thread] [INFO] [SkyShots] q252 peuples_arc: [Weapon of the Three Peoples (Bow), Its arrows go through 2 foes and mark them for 6 s, A marked foe takes +25% from the blade and the hammer, First blow after a change of shape: +50%, Sneak + right click: change shape]
+[13:30:19] [Server thread] [INFO] [SkyShots] q252 peuples_marteau: [Weapon of the Three Peoples (Hammer), Right click: a slam that throws and burns within 5 blocks (11 s), First blow after a change of shape: +50%, Sneak + right click: change shape, , When in Main Hand:,  70 Attack Damage,  0.9 Attack Speed, +0.5 Entity Reach]
+[13:30:19] [Server thread] [INFO] [SkyShots] q252 lame_des_dragons: [Blade of the Dragons, Right click: a breath of fire, ice and lightning (15 s), Its blows burn, freeze, then strike 2 other foes with lightning, +50% against dragons, , When in Main Hand:,  56 Attack Damage,  1.6 Attack Speed, +0.5 Entity Reach]
+[13:30:19] [Server thread] [INFO] [SkyShots] q252 katana_khar_zuul: [Khar'Zuul's Katana, Right click: a 10-block step that cuts everything (10 s), If it kills, it is ready again almost at once, +40% below 30% health; each kill: +6%, up to 5 times, , When in Main Hand:,  50 Attack Damage,  2 Attack Speed, +0.5 Entity Reach]
+[13:30:19] [Server thread] [INFO] [SkyShots] q252 marteau_dore: [Ancient Golden Hammer, Breaks 5 x 5 blocks at once, stone and earth, Sneaking: a single block, It leaves chests and machines in place, , When in Main Hand:,  18 Attack Damage,  1 Attack Speed]
+[13:30:19] [Server thread] [INFO] [SkyShots] q252 PASS sneak and right click: 1 peuples_arc, wear 321, Trinity
+[13:30:20] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q252_forme_1.png  sky=0.927 ms/frame over 21 frames  fps=7  land=scarlet_wastes  dome=color
+[13:30:20] [Server thread] [INFO] [SkyShots] q252 PASS sneak and right click: 1 peuples_marteau, wear 321, Trinity
+[13:30:21] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q252_forme_2.png  sky=1.311 ms/frame over 10 frames  fps=9  land=scarlet_wastes  dome=color
+[13:30:22] [Server thread] [INFO] [SkyShots] q252 PASS sneak and right click: 1 peuples_lame, wear 321, Trinity
+[13:30:22] [Render thread] [INFO] Loaded 118 advancements
+[13:30:22] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q252_forme_0.png  sky=0.950 ms/frame over 12 frames  fps=8  land=scarlet_wastes  dome=color
+[13:30:23] [Server thread] [INFO] [SkyShots] q252 PASS advancement of the three shapes
+[13:30:26] [Server thread] [INFO] [SkyShots] q235 726 wound: husk -150.0 by player
+[13:30:29] [Server thread] [INFO] [SkyShots] q235 796 wound: husk -100.0 by player
+[13:30:29] [Server thread] [INFO] [SkyShots] q235 796 wound: husk -150.0 by player
+[13:30:29] [Server thread] [INFO] [SkyShots] q235 796 wound: husk -100.0 by player
+[13:30:29] [Server thread] [INFO] [SkyShots] q235 796 wound: husk -100.0 by player
+[13:30:29] [Server thread] [INFO] [SkyShots] q252 PASS blows of 100: hammer 100.0, blade just taken 150.0, again 100.0, changed too soon 100.0
+[13:30:34] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q252_arc_tendu.png  sky=0.740 ms/frame over 177 frames  fps=13  land=scarlet_wastes  dome=color
+[13:30:35] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q252_arc_tendu_tiers.png  sky=0.821 ms/frame over 8 frames  fps=14  land=scarlet_wastes  dome=color
+[13:30:36] [Server thread] [INFO] [SkyShots] q252 drawn for 51 ticks, using true
+[13:30:36] [Server thread] [INFO] [SkyShots] q235 936 wound: husk -71.0 by player
+[13:30:36] [Server thread] [INFO] SkyTester has made the advancement [Take Aim]
+[13:30:36] [Server thread] [INFO] [SkyShots] q235 936 wound: husk -81.0 by player
+[13:30:36] [Server thread] [INFO] [SkyShots] q235 937 wound: husk -86.0 by player
+[13:30:36] [Render thread] [INFO] [System] [CHAT] SkyTester has made the advancement [Take Aim]
+[13:30:36] [Render thread] [INFO] Loaded 123 advancements
+[13:30:37] [Server thread] [INFO] [SkyShots] q252 PASS one arrow: 71.0, 81.0, 86.0; marked true
+[13:30:37] [Server thread] [INFO] [SkyShots] q235 958 wound: husk -187.5 by player
+[13:30:37] [Server thread] [INFO] [SkyShots] q235 958 wound: husk -125.0 by player
+[13:30:37] [Server thread] [INFO] [SkyShots] q252 PASS on the marked one: first 187.5 (150 x 1.25), then 125.0
+[13:30:38] [Server thread] [INFO] [SkyShots] q235 982 wound: husk -300.0 by player
+[13:30:38] [Server thread] [INFO] [SkyShots] q235 984 wound: husk -300.0 by player
+[13:30:38] [Server thread] [INFO] [SkyShots] q235 984 wound: husk -300.0 by player
+[13:30:39] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q252_charge.png  sky=0.756 ms/frame over 45 frames  fps=13  land=scarlet_wastes  dome=color
+[13:30:40] [Server thread] [INFO] [SkyShots] q252 PASS the dash: 300, 300, 300, beside 0; 16.2 blocks
+[13:30:41] [Server thread] [INFO] [SkyShots] q235 1028 wound: husk -380.0 by player
+[13:30:41] [Server thread] [INFO] [SkyShots] q235 1028 wound: husk -380.0 by player
+[13:30:41] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q252_fracas.png  sky=0.753 ms/frame over 33 frames  fps=13  land=scarlet_wastes  dome=color
+[13:30:42] [Server thread] [INFO] [SkyShots] q235 1049 wound: husk -1.0 by onFire
+[13:30:42] [Server thread] [INFO] [SkyShots] q235 1049 wound: husk -1.0 by onFire
+[13:30:42] [Server thread] [INFO] [SkyShots] q252 PASS the slam: 381, 381, far 0
+[13:30:43] [Render thread] [INFO] [SkyShots] shot plain_scarlet_q252_marque.png  sky=0.729 ms/frame over 21 frames  fps=12  land=scarlet_wastes  dome=color
+[13:30:43] [Render thread] [INFO] [SkyShots] q235 done
+[13:30:48] [Render thread] [INFO] [SkyShots] done
+[13:30:48] [Render thread] [INFO] Stopping!
+[13:30:48] [Server thread] [INFO] SkyTester lost connection: Disconnected
+[13:30:48] [Server thread] [INFO] SkyTester left the game
+[13:30:49] [Server thread] [INFO] Stopping singleplayer server as player logged out
+[13:30:49] [Server thread] [INFO] Stopping server
+[13:30:49] [Server thread] [INFO] Saving players
+[13:30:49] [Server thread] [INFO] Saving worlds
+[13:30:50] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:overworld
+[13:30:50] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:the_end
+[13:30:50] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/behemothmoon:behemoon
+[13:30:50] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:the_nether
+[13:30:50] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/behemothmoon:memoire
+[13:30:50] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/irons_spellbooks:pocket_dimension
+[13:30:50] [Server thread] [INFO] ThreadedAnvilChunkStorage (skyshots_plain): All chunks are saved
+[13:30:50] [Server thread] [INFO] ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[13:30:50] [Server thread] [INFO] ThreadedAnvilChunkStorage (behemoon): All chunks are saved
+[13:30:50] [Server thread] [INFO] ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[13:30:50] [Server thread] [INFO] ThreadedAnvilChunkStorage (memoire): All chunks are saved
+[13:30:50] [Server thread] [INFO] ThreadedAnvilChunkStorage (pocket_dimension): All chunks are saved
+[13:30:50] [Server thread] [INFO] ThreadedAnvilChunkStorage: All dimensions are saved
+[13:30:50] [Server thread] [INFO] Data keys [epicfight:basic_attack_active, epicfight:combo_counter] for epicfight:basic_attack
+[13:30:50] [Server thread] [INFO] Data keys [epicfight:penalty, epicfight:penalty_restore_counter] for epicfight:guard
+[13:30:50] [Server thread] [INFO] Data keys [epicfight:parry_motion_counter, epicfight:penalty, epicfight:penalty_restore_counter, epicfight:last_active] for epicfight:parrying
+[13:30:50] [Server thread] [INFO] Data keys [epicfight:penalty, epicfight:penalty_restore_counter] for epicfight:impact_guard
+[13:30:50] [Server thread] [INFO] Data keys [epicfight:tick_record, epicfight:resisting_damage_type, epicfight:stacks] for epicfight:adaptive_skin
+[13:30:50] [Server thread] [INFO] Data keys [epicfight:tick_record] for epicfight:adrenaline_fiend
+[13:30:50] [Server thread] [INFO] Data keys [epicfight:entity_id, epicfight:stacks] for epicfight:bonebreaker
+[13:30:50] [Server thread] [INFO] Data keys [epicfight:entity_id, epicfight:tick_record] for epicfight:vengeance
+[13:30:50] [Server thread] [INFO] Data keys [epicfight:slam_protect_next_fall, epicfight:fall_distance] for epicfight:meteor_slam
+[13:30:50] [Server thread] [INFO] Data keys [epicfight:stacks] for epicfight:revelation
+[13:30:50] [Server thread] [INFO] Data keys [epicfight:slam_protect_next_fall] for epicfight:demolition_leap
+[13:30:50] [Server thread] [INFO] Data keys [epicfight:jump_key_pressed_last_tick, epicfight:slam_protect_next_fall, epicfight:jump_count] for epicfight:phantom_ascent
+[13:30:50] [Server thread] [INFO] Data keys [epicfight:last_hit_count] for epicfight:grasping_spire
+[13:30:50] [Server thread] [INFO] Data keys [epicfight:sheath] for epicfight:battojutsu_passive
+[13:30:50] [Server thread] [INFO] Data keys [epicfight:sheath] for epicfight:battojutsu
+[13:30:50] [Server thread] [INFO] Data keys [epicfight:combo_counter] for epicfight:blade_rush
+[13:30:50] [Server thread] [INFO] Data keys [epicfight:thrown_trident_entity_id] for epicfight:everlasting_allegiance
