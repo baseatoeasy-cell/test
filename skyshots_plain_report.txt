@@ -1,0 +1,57 @@
+land vale: closest at 672, 100, 640, heart at 763, 100, 731 (reach 128)
+land vale at 763, 78, 731, camera at y=86
+land regolith: closest at 0, 100, 0, heart at 0, 100, 0 (reach 192)
+land regolith at 0, 100, 0, camera at y=69
+land wastes: closest at -832, 100, -768, heart at -923, 100, -859 (reach 128)
+land wastes at -923, 102, -859, camera at y=114
+land sea: closest at -896, 100, -672, heart at -1117, 100, -487 (reach 128)
+land sea at -1117, 63, -487, camera at y=69
+shaders in use: false, dome: color
+scarlet site -922 102 -858, cave BlockPos{x=-915, y=17, z=-854}, sea BlockPos{x=-921, y=63, z=-609}
+scarlet plan: 49 steps
+teleported to -921 103 -845 ok=true
+q235 advancements loaded: 282, recipes 549
+q235 210 wound: glow_squid -2.0 by axolotl
+q249 page souvenir
+q249 page greffe
+q249 page greffe_pouvoirs
+q249 page greffe_pouvoirs2
+q249 page transcendance
+q249 page prisme
+q249 page prisme2
+q249 page peuples
+q249 page lames
+q249 page plaque
+q249 page sceau
+q249 page reliques
+q249 page anneau
+q249 page festin
+q249 page blason
+q249 page foyer
+q249 page foyer_feux
+q249 page faille
+q249 page cle
+q249 PASS JEI's sentences hold in their place
+shot plain_scarlet_q249_jei_0.png  sky=4.657 ms/frame over 82 frames  fps=3  land=scarlet_wastes  dome=color
+shot plain_scarlet_q249_jei_1.png  sky=1.205 ms/frame over 8 frames  fps=7  land=scarlet_wastes  dome=color
+shot plain_scarlet_q249_jei_2.png  sky=1.520 ms/frame over 8 frames  fps=8  land=scarlet_wastes  dome=color
+shot plain_scarlet_q249_jei_3.png  sky=1.868 ms/frame over 8 frames  fps=9  land=scarlet_wastes  dome=color
+shot plain_scarlet_q249_jei_4.png  sky=1.496 ms/frame over 8 frames  fps=8  land=scarlet_wastes  dome=color
+shot plain_scarlet_q249_jei_5.png  sky=1.841 ms/frame over 8 frames  fps=7  land=scarlet_wastes  dome=color
+shot plain_scarlet_q249_jei_6.png  sky=1.235 ms/frame over 8 frames  fps=8  land=scarlet_wastes  dome=color
+shot plain_scarlet_q249_jei_7.png  sky=1.039 ms/frame over 8 frames  fps=8  land=scarlet_wastes  dome=color
+shot plain_scarlet_q249_jei_8.png  sky=1.387 ms/frame over 8 frames  fps=7  land=scarlet_wastes  dome=color
+shot plain_scarlet_q249_jei_9.png  sky=1.330 ms/frame over 8 frames  fps=7  land=scarlet_wastes  dome=color
+shot plain_scarlet_q249_jei_10.png  sky=0.980 ms/frame over 8 frames  fps=7  land=scarlet_wastes  dome=color
+shot plain_scarlet_q249_jei_11.png  sky=1.612 ms/frame over 8 frames  fps=8  land=scarlet_wastes  dome=color
+shot plain_scarlet_q249_jei_12.png  sky=1.476 ms/frame over 8 frames  fps=8  land=scarlet_wastes  dome=color
+shot plain_scarlet_q249_jei_13.png  sky=1.200 ms/frame over 8 frames  fps=8  land=scarlet_wastes  dome=color
+shot plain_scarlet_q249_jei_14.png  sky=1.436 ms/frame over 8 frames  fps=9  land=scarlet_wastes  dome=color
+shot plain_scarlet_q249_jei_r_foyer_de_vesh.png  sky=1.479 ms/frame over 12 frames  fps=8  land=scarlet_wastes  dome=color
+shot plain_scarlet_q249_jei_u_foyer_de_vesh.png  sky=1.232 ms/frame over 9 frames  fps=8  land=scarlet_wastes  dome=color
+shot plain_scarlet_q249_jei_r_cle_des_mondes.png  sky=1.290 ms/frame over 8 frames  fps=7  land=scarlet_wastes  dome=color
+shot plain_scarlet_q249_jei_u_cle_des_mondes.png  sky=1.419 ms/frame over 8 frames  fps=7  land=scarlet_wastes  dome=color
+shot plain_scarlet_q249_jei_r_blason_des_cinq.png  sky=2.154 ms/frame over 8 frames  fps=7  land=scarlet_wastes  dome=color
+shot plain_scarlet_q249_jei_u_blason_des_cinq.png  sky=1.324 ms/frame over 12 frames  fps=9  land=scarlet_wastes  dome=color
+q235 done
+done
