@@ -288,7 +288,7 @@ public final class Lames {
                 ModTriggers.award(p, "cinq_soleils");
             }
         }
-        if (e.getSource().getEntity() instanceof ServerPlayer p && e.getEntity().getType().is(DRAGONS) && p.getMainHandItem().is(Arsenal.objet("lame_des_dragons"))) {
+        if (e.getSource().getEntity() instanceof ServerPlayer p && contre(e.getEntity()) > 1 && p.getMainHandItem().is(Arsenal.objet("lame_des_dragons"))) {
             ModTriggers.award(p, "tueur_de_dragons");
         }
     }

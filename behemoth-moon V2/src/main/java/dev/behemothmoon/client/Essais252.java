@@ -187,18 +187,18 @@ final class Essais252 {
                     var r = AnvilWork.compute(p, RegionAnvil.Kind.HELIORITE, AnvilWork.Mode.FORGE, s, i("ignitium_ecarlate"), null);
                     boolean arme = !x.contains("ingot") && !x.contains("helmet");
                     if (r.ok() && x.endsWith("incinerator") || x.endsWith("soul_render")) {
-                        LivingEntity e = husk(0, 3, 100000);
+                        LivingEntity cible = husk(0, 3, 100000);
                         main(s.copy());
-                        double nu = cent(e);
+                        double nu = cent(cible);
                         main(Alliages.plaquer(s, "ignitium"));
-                        double feu = cent(e);
-                        boolean brule = e.isOnFire();
+                        double feu = cent(cible);
+                        boolean brule = cible.isOnFire();
                         main(Alliages.plaquer(s, "cursium"));
                         p.setHealth(4);
-                        double lune = cent(e);
+                        double lune = cent(cible);
                         ok(near(feu / nu, 1.4) && near(lune / nu, 1.4) && brule && p.getHealth() > 5, String.format("%s: plain %.0f, scarlet %.0f (burns %s), lunar %.0f, health 4 to %.1f; %s", x, nu, feu, brule, lune, p.getHealth(), Essais250.bulle(p.getMainHandItem())));
                         p.setHealth(p.getMaxHealth());
-                        e.discard();
+                        cible.discard();
                     }
                     ok(r.ok() == arme && (!arme || r.cost() == Alliages.PRIX && Alliages.plaque(r.out()).equals("ignitium")), "plate on " + x + ": " + (r.ok() ? r.cost() + " levels" : r.error().getString()));
                 }
