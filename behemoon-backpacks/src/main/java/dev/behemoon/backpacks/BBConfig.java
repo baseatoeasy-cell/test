@@ -16,6 +16,8 @@ public final class BBConfig {
     public static final ForgeConfigSpec.IntValue SELENITE_UPGRADES;
     public static final ForgeConfigSpec.IntValue HELIORITE_SLOTS;
     public static final ForgeConfigSpec.IntValue HELIORITE_UPGRADES;
+    public static final ForgeConfigSpec.IntValue VESH_SLOTS;
+    public static final ForgeConfigSpec.IntValue VESH_UPGRADES;
 
     static {
         ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
@@ -39,9 +41,13 @@ public final class BBConfig {
         SELENITE_SLOTS = b.defineInRange("inventorySlotCount", 220, 1, 512);
         SELENITE_UPGRADES = b.defineInRange("upgradeSlotCount", 10, 0, 10);
         b.pop();
-        b.comment("Heliorite Backpack (the greatest)").push("helioriteBackpack");
+        b.comment("Heliorite Backpack").push("helioriteBackpack");
         HELIORITE_SLOTS = b.defineInRange("inventorySlotCount", 240, 1, 512);
         HELIORITE_UPGRADES = b.defineInRange("upgradeSlotCount", 10, 0, 10);
+        b.pop();
+        b.comment("Backpack of Vesh (the greatest)").push("veshBackpack");
+        VESH_SLOTS = b.defineInRange("inventorySlotCount", 280, 1, 512);
+        VESH_UPGRADES = b.defineInRange("upgradeSlotCount", 10, 0, 10);
         b.pop();
         SPEC = b.build();
     }

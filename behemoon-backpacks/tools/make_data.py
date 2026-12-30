@@ -15,6 +15,7 @@ PACKS = {
     "sanguinite": ("Sanguinite Backpack", "Sac à dos en sanguinite", 200, 9),
     "selenite": ("Selenite Backpack", "Sac à dos en sélénite", 220, 10),
     "heliorite": ("Heliorite Backpack", "Sac à dos en héliorite", 240, 10),
+    "vesh": ("Backpack of Vesh", "Sac de Vesh", 280, 10),
 }
 MOON = ["behemoth", "lunar_silver", "sanguinite", "selenite", "heliorite"]
 
@@ -71,6 +72,12 @@ w(D + "behemoon_backpacks/recipes/heliorite_backpack.json", {
     "template": {"item": BM + "heliorite_upgrade_smithing_template"}, "base": {"item": M + "selenite_backpack"},
     "addition": {"item": BM + "heliorite"}, "result": {"item": M + "heliorite_backpack"}})
 
+# 1.2.0: a Black Heart and four Embers of Vesh, sewn on the Heliorite Backpack
+w(D + "behemoon_backpacks/recipes/vesh_backpack.json", {
+    "type": "sophisticatedbackpacks:backpack_upgrade", "conditions": needs("behemothmoon"), "pattern": ["EHE", "GBG", "EGE"],
+    "key": {"E": {"item": BM + "braise_de_vesh"}, "H": {"item": BM + "khar_zuul_heart"}, "G": {"item": BM + "heliorite"}, "B": {"item": M + "heliorite_backpack"}},
+    "result": {"item": M + "vesh_backpack"}})
+
 
 # ---- advancements
 def adv(name, icon, frame, parent, xp, title, desc, items=None, mod=None):
@@ -108,8 +115,10 @@ adv("sanguinite", M + "sanguinite_backpack", "goal", "lunar_silver", 250, ("Spoi
 adv("selenite", M + "selenite_backpack", "goal", "sanguinite", 300, ("Moonlight Luggage", "Bagage de clair de lune"),
     ("Craft the Selenite Backpack: 220 slots", "Fabrique le sac à dos en sélénite : 220 emplacements"), [[M + "selenite_backpack"]], "behemothmoon")
 adv("heliorite", M + "heliorite_backpack", "challenge", "selenite", 500, ("The Sun in a Bag", "Le soleil dans un sac"),
-    ("Forge the Heliorite Backpack, the greatest of all: 240 slots", "Forge le sac à dos en héliorite, le plus grand de tous : 240 emplacements"),
+    ("Forge the Heliorite Backpack: 240 slots", "Forge le sac à dos en héliorite : 240 emplacements"),
     [[M + "heliorite_backpack"]], "behemothmoon")
+adv("vesh", M + "vesh_backpack", "challenge", "heliorite", 1000, ("It Beats Under the Leather", "Ça bat sous le cuir"),
+    ("Sew a Black Heart into a Heliorite Backpack: 280 slots", "Couds un Cœur noir dans un sac en héliorite : 280 emplacements"), [[M + "vesh_backpack"]], "behemothmoon")
 adv("stack_enderite", M + "stack_upgrade_enderite_tier", "task", "enderite", 100, ("Fold It Small", "Bien plié, ça rentre"),
     ("Craft the Enderite Stack Upgrade (x32)", "Fabrique le module d'empilement en Enderite (×32)"), [[M + "stack_upgrade_enderite_tier"]])
 adv("stack_behemoth", M + "stack_upgrade_behemoth_tier", "challenge", "stack_enderite", 200, ("Bottomless", "Sans fond"),

@@ -1,0 +1,38 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "behemothmoon"
+    }
+  ],
+  "parent": "behemoon_backpacks:heliorite",
+  "display": {
+    "icon": {
+      "item": "behemoon_backpacks:vesh_backpack"
+    },
+    "title": {
+      "translate": "advancements.behemoon_backpacks.vesh.title"
+    },
+    "description": {
+      "translate": "advancements.behemoon_backpacks.vesh.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "has_0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemoon_backpacks:vesh_backpack"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 1000
+  }
+}

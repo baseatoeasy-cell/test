@@ -47,6 +47,8 @@ public class BehemoonBackpacks {
     public static final RegistryObject<BackpackBlock> SANGUINITE_BACKPACK_BLOCK = BLOCKS.register("sanguinite_backpack", () -> new BackpackBlock(1200.0F));
     public static final RegistryObject<BackpackBlock> SELENITE_BACKPACK_BLOCK = BLOCKS.register("selenite_backpack", () -> new BackpackBlock(1200.0F));
     public static final RegistryObject<BackpackBlock> HELIORITE_BACKPACK_BLOCK = BLOCKS.register("heliorite_backpack", () -> new BackpackBlock(1200.0F));
+    // 1.2.0: after the Heliorite, a Black Heart sewn in it.
+    public static final RegistryObject<BackpackBlock> VESH_BACKPACK_BLOCK = BLOCKS.register("vesh_backpack", () -> new BackpackBlock(1200.0F));
 
     public static final RegistryObject<BackpackItem> ENDERITE_BACKPACK = ITEMS.register("enderite_backpack",
             () -> new BackpackItem(BBConfig.ENDERITE_SLOTS::get, BBConfig.ENDERITE_UPGRADES::get, ENDERITE_BACKPACK_BLOCK, Item.Properties::fireResistant));
@@ -61,12 +63,14 @@ public class BehemoonBackpacks {
             () -> new BackpackItem(BBConfig.SELENITE_SLOTS::get, BBConfig.SELENITE_UPGRADES::get, SELENITE_BACKPACK_BLOCK, Item.Properties::fireResistant));
     public static final RegistryObject<BackpackItem> HELIORITE_BACKPACK = ITEMS.register("heliorite_backpack",
             () -> new BackpackItem(BBConfig.HELIORITE_SLOTS::get, BBConfig.HELIORITE_UPGRADES::get, HELIORITE_BACKPACK_BLOCK, Item.Properties::fireResistant));
+    public static final RegistryObject<BackpackItem> VESH_BACKPACK = ITEMS.register("vesh_backpack",
+            () -> new BackpackItem(BBConfig.VESH_SLOTS::get, BBConfig.VESH_UPGRADES::get, VESH_BACKPACK_BLOCK, Item.Properties::fireResistant));
 
     /** Every backpack of the mod, from the smallest to the greatest. */
     public static final List<RegistryObject<BackpackItem>> BACKPACKS = List.of(ENDERITE_BACKPACK, BEHEMOTH_BACKPACK,
-            LUNAR_SILVER_BACKPACK, SANGUINITE_BACKPACK, SELENITE_BACKPACK, HELIORITE_BACKPACK);
+            LUNAR_SILVER_BACKPACK, SANGUINITE_BACKPACK, SELENITE_BACKPACK, HELIORITE_BACKPACK, VESH_BACKPACK);
     public static final List<RegistryObject<BackpackBlock>> BACKPACK_BLOCKS = List.of(ENDERITE_BACKPACK_BLOCK, BEHEMOTH_BACKPACK_BLOCK,
-            LUNAR_SILVER_BACKPACK_BLOCK, SANGUINITE_BACKPACK_BLOCK, SELENITE_BACKPACK_BLOCK, HELIORITE_BACKPACK_BLOCK);
+            LUNAR_SILVER_BACKPACK_BLOCK, SANGUINITE_BACKPACK_BLOCK, SELENITE_BACKPACK_BLOCK, HELIORITE_BACKPACK_BLOCK, VESH_BACKPACK_BLOCK);
 
     // Tier 4 is x16 in Sophisticated Backpacks: Enderite x32, Behemoth x64 (Omega stays above).
     public static final RegistryObject<StackUpgradeItem> STACK_UPGRADE_ENDERITE = ITEMS.register("stack_upgrade_enderite_tier",

@@ -1,0 +1,31 @@
+{
+  "type": "sophisticatedbackpacks:backpack_upgrade",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "behemothmoon"
+    }
+  ],
+  "pattern": [
+    "EHE",
+    "GBG",
+    "EGE"
+  ],
+  "key": {
+    "E": {
+      "item": "behemothmoon:braise_de_vesh"
+    },
+    "H": {
+      "item": "behemothmoon:khar_zuul_heart"
+    },
+    "G": {
+      "item": "behemothmoon:heliorite"
+    },
+    "B": {
+      "item": "behemoon_backpacks:heliorite_backpack"
+    }
+  },
+  "result": {
+    "item": "behemoon_backpacks:vesh_backpack"
+  }
+}
