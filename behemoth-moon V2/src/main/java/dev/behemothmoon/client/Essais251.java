@@ -261,7 +261,7 @@ final class Essais251 {
             p.closeContainer();
             Essais250.sol(26);
             for (int i = 0; i < 6; i++) {
-                l.add(bete("minecraft:husk", 0, 8 + i * 2, 1000));
+                l.add(bete("minecraft:husk", 0, 8 + i * 2, 149));
             }
             var loup = EntityType.WOLF.create(w);
             loup.moveTo(o.getX() + 0.5, o.getY(), o.getZ() + 7, 0, 0);
@@ -324,7 +324,8 @@ final class Essais251 {
             }
             SkyShots.say239(server, q -> {
                 if (!l.isEmpty()) {
-                    double k = id.endsWith("korvath") ? 0.3 : 1, a = (soleil ? 14 : 45) * k, b = (soleil ? 42 : 45) * k;
+                    // (a husk of 1000 lives counts as a boss, as for the other turrets; the ravager takes half of every arrow)
+                    double k = id.endsWith("korvath") || id.endsWith("husk") ? 0.3 : id.endsWith("ravager") && !soleil ? 0.5 : 1, a = (soleil ? 14 : 45) * k, b = (soleil ? 42 : 45) * k;
                     ok(Math.abs(perdu[1] - a) < 1.5 && Math.abs(perdu[2] - b) < 1.5, (soleil ? "the sun" : "the bolt") + " on " + id + ": first " + perdu[1] + ", last " + perdu[2] + " (hoped for " + a + " and " + b + ")");
                 }
             }, 2);
