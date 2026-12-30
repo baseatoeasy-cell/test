@@ -441,6 +441,15 @@ public final class LegionBrain {
         private double lungeDist = -1;
         /** v2.35.0 - a leap on the foe: where it took off, where it comes down. */
         private Vec3 leapFrom, leapTo;
+        /** The golem's foe, where it was a tick ago and how it moves (blocks a tick, smoothed). */
+        private LivingEntity paced;
+        private Vec3 pacedAt = Vec3.ZERO, pace = Vec3.ZERO;
+
+        /** How fast the foe runs from this one, in blocks a tick. */
+        private double away(LivingEntity t) {
+            Vec3 to = t.position().subtract(m.position()).multiply(1, 0, 1).normalize();
+            return paced == t ? pace.x * to.x + pace.z * to.z : 0.0;
+        }
 
         FightGoal(BehemoonCreature m) {
             this.m = m;
@@ -516,6 +525,11 @@ public final class LegionBrain {
         public void tick() {
             long now = m.level().getGameTime();
             LivingEntity t = m.getTarget();
+            if (t != null) {
+                pace = t == paced ? pace.scale(0.8).add(t.position().subtract(pacedAt).scale(0.2)) : Vec3.ZERO;
+                paced = t;
+                pacedAt = t.position();
+            }
             if (cur != null) {
                 // v2.35.0 - struck while she winds up: the Éclaireuse gives up her blow and rolls aside
                 if (!(beh().has("dodge") && m.hurtTime > 0 && t != null && cur.has("hits") && t() < firstHit() - 0.1F && dodge(now, t, m.distanceTo(t)))) {
@@ -626,8 +640,7 @@ public final class LegionBrain {
                 }
                 if (b.has("golem") && a.has("hits") && t != null) {
                     // the golem's arm is slow: on a foe who runs from it, it strikes only once near enough to touch him
-                    Vec3 to = t.position().subtract(m.position()).multiply(1, 0, 1).normalize();
-                    double away = (t.getX() - t.xo) * to.x + (t.getZ() - t.zo) * to.z;
+                    double away = away(t);
                     JsonObject h = a.getAsJsonArray("hits").get(0).getAsJsonObject();
                     if (away > 0.04 && d + away * 20.0 * f(h, "t", 0.5F) - t.getBbWidth() * 0.5 > f(h, "reach", 2.5F) + 0.4) {
                         continue;
@@ -1627,11 +1640,13 @@ public final class LegionBrain {
                 }
             }
             reach = reach == Float.MAX_VALUE ? 2.0F : Math.max(2.0F, reach);
-            if (d > reach) {
-                m.fleeing = d > 5.0;
+            boolean golem = b.has("golem"), runs = golem && away(t) > 0.04;
+            if (d > (runs ? 1.4F : reach)) {
+                m.fleeing = d > 5.0 || runs;
                 if (now >= repath || m.getNavigation().isDone()) {
                     repath = now + 8;
-                    m.getNavigation().moveTo(t, d > 5.0 ? m.runModifier() : m.walkModifier() * 1.4);
+                    // (the golem comes on faster than one walks: only a sprint leaves it behind)
+                    m.getNavigation().moveTo(t, golem && (d > 5.0 || runs) ? m.modifierFor(f(b, "chase", 3.35F)) : d > 5.0 ? m.runModifier() : m.walkModifier() * 1.4);
                 }
             } else {
                 m.getNavigation().stop();

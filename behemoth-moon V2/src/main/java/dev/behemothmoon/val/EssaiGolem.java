@@ -178,6 +178,13 @@ public final class EssaiGolem {
                     gestes += " " + c;
                     ecrire(String.format("3. sur A : %s, a %.1f blocs, %.1f s apres le coup", c, d, (t - 6605) / 20.0));
                 }
+                if (t >= 6900 && t < 7100) {
+                    // he walks away (4.3 blocks a second)
+                    a.setPos(a.getX(), y, a.getZ() + 0.215);
+                    if (t % 20 == 0) {
+                        suivre("3bis. A s'en va en marchant :", village, a);
+                    }
+                }
                 if (t == 7180 || t == 7400) {
                     ecrire("3. " + (t - 6605) / 20 + " s apres le coup, cible : " + qui(village.getTarget()) + String.format(", au plus pres %.1f blocs", proche));
                 }
