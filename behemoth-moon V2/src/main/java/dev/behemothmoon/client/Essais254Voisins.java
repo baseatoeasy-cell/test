@@ -118,8 +118,10 @@ final class Essais254Voisins {
                 }
                 ok(q.getMainHandItem().isEmpty(), "a shift click puts the Heliorite Item Cell in the drive: " + q.getMainHandItem());
                 q.closeContainer();
+                q.setShiftKeyDown(true); // (otherwise the click opens the drive)
                 main(i("ae2:fluix_glass_cable"));
                 sur(at, Direction.UP);
+                q.setShiftKeyDown(false);
                 main(i("ae2:terminal"));
                 sur(cable, Direction.NORTH);
                 log("above the drive: " + w.getBlockState(cable) + " " + w.getBlockState(bout));
