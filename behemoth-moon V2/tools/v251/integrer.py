@@ -3,7 +3,7 @@ import json, os, shutil, glob, sys
 ICI = os.path.dirname(os.path.realpath(__file__)); M = ICI+'/../maquette'; R = ICI+'/../../src/main/resources'; A = R+'/assets/behemothmoon'; D = R+'/data/behemothmoon'; T = R+'/data/minecraft/tags'
 def lis(f): return json.load(open(f, encoding='utf-8'))
 def ecris(f, d): os.makedirs(os.path.dirname(f), exist_ok=True); open(f, 'w', encoding='utf-8').write(json.dumps(d, indent=2, ensure_ascii=False)+'\n')
-SOURCES = [(M+'/nouveaux', ''), (M+'/legion/nouveaux', 'legion'), (M+'/croissant/nouveaux', 'croissant')]
+SOURCES = [(M+'/nouveaux', ''), (M+'/legion/nouveaux', 'legion'), (M+'/croissant', 'croissant'), (M+'/croissant/nouveaux', 'croissant2')]
 blocs = []
 for s, peuple in SOURCES:
     if not os.path.isdir(s+'/assets'): continue
@@ -13,7 +13,7 @@ for s, peuple in SOURCES:
     for f in glob.glob(s+'/assets/behemothmoon/blockstates/*.json'): blocs.append(os.path.basename(f)[:-5])
     for d, _, F in os.walk(s+'/data/behemothmoon'):
         for f in F:
-            if f.endswith('.json') and 'loot_tables' not in d: o = D+d[len(s+'/data/behemothmoon'):]+'/'+f; os.makedirs(os.path.dirname(o), exist_ok=True); shutil.copyfile(d+'/'+f, o)
+            if f.endswith('.json') and ('loot_tables' not in d or peuple == 'croissant2'): o = D+d[len(s+'/data/behemothmoon'):]+'/'+f; os.makedirs(os.path.dirname(o), exist_ok=True); shutil.copyfile(d+'/'+f, o)
 # ---- modèles d'objets
 def uv(f, a, b):
     (x,y,z), (X,Y,Z) = a, b
@@ -48,9 +48,9 @@ PLATS = {'val_nenuphar':'behemothmoon:block/val/nenuphar', 'legion_rail':None, '
 def premier(n):
     d = lis(f'{A}/blockstates/{n}.json'); v = d.get('variants') or {'':d['multipart'][0]['apply']}; q = next(iter(v.values())); q = q[0] if isinstance(q, list) else q; return q['model']
 MODELE = {'val_boiserie_dalle':VN+'boiserie_dalle','val_boiserie_escalier':VN+'boiserie_escalier','legion_levee':LN+'levee','legion_fil':LN+'fil_xz'}
-if os.path.exists(ICI+'/croissant.py'): exec(open(ICI+'/croissant.py', encoding='utf-8').read())
 for n in blocs:
     f = f'{A}/models/item/{n}.json'
+    if n.startswith('croissant_'): continue                          # déjà faits par la conversation du Croissant
     if n in MULTI: p, r, e = MULTI[n]; ecris(f, compose(p, r, e)); continue
     if n == 'legion_rail': t = lis(f"{A}/models/{premier(n).split(':')[1]}.json"); ecris(f, compose([(premier(n),(0,0,0))], (60,0,0), 1.) if 'elements' in t else {'parent':'minecraft:item/generated','textures':{'layer0':t['textures'].get('rail') or next(iter(t['textures'].values()))}}); continue
     if PLATS.get(n): ecris(f, {'parent':'minecraft:item/generated','textures':{'layer0':PLATS[n]}}); continue
@@ -66,7 +66,7 @@ def butin(n, objet=None, compte=None, prop=None, dalle=False):
     return {'type':'minecraft:block','pools':[{'rolls':1.0,'entries':[e]}]}
 SPECIAUX = {'val_lit':dict(prop={'part':'head'}), 'val_vitrail':dict(prop={'part':'0'}), 'val_rose':dict(prop={'part':'0'}), 'legion_longue_vue':dict(prop={'part':'0'}), 'legion_mannequin':dict(prop={'part':'0'}), 'val_boiserie_dalle':dict(dalle=True), 'legion_levee':dict(objet='minecraft:iron_bars', compte=4), **globals().get('BUTINS_CROISSANT', {})}
 for n in blocs:
-    if n == 'legion_paroi': continue
+    if n == 'legion_paroi' or n.startswith('croissant_'): continue
     v = SPECIAUX.get(n, {}); ecris(f'{D}/loot_tables/blocks/{n}.json', v if 'pools' in v else butin(n, **v))
 # ---- recettes qui manquaient : les verrières
 def rec(f, n, pat, cle, c=1): ecris(f'{D}/recipes/{f}.json', {'type':'minecraft:crafting_shaped','category':'building','pattern':pat,'key':{k:{'item':v} for k, v in cle.items()},'result':{'item':'behemothmoon:'+n,'count':c}})
@@ -79,10 +79,10 @@ def etiq(f, L):
         n = 'behemothmoon:'+n
         if n not in V: V.append(n)
     ecris(f, d)
-VB = [b for b in blocs if b.startswith('val_')]
+for f in glob.glob(M+'/croissant/nouveaux/data/minecraft/tags/**/*.json', recursive=True): etiq(f.split('/tags/')[1][:-5], [v.split(':')[1] if isinstance(v, str) else v['id'].split(':')[1] for v in lis(f)['values']])
 etiq('blocks/mineable/axe', ['val_boiserie','val_boiserie_dalle','val_boiserie_escalier','val_lit','val_tonneau','val_caisse','val_etagere','legion_mannequin','legion_poudre']+globals().get('HACHE', []))
 etiq('blocks/mineable/pickaxe', ['legion_email','legion_levee','legion_wagonnet','legion_longue_vue','val_cloche','legion_rail']+globals().get('PIOCHE', []))
-etiq('blocks/beds', ['val_lit']+globals().get('LITS', [])); etiq('items/beds', ['val_lit']+globals().get('LITS', [])); etiq('blocks/rails', ['legion_rail']); etiq('items/rails', ['legion_rail'])
+etiq('blocks/beds', ['val_lit']+['croissant_matelas']); etiq('items/beds', ['val_lit']+['croissant_matelas']); etiq('blocks/rails', ['legion_rail']); etiq('items/rails', ['legion_rail'])
 etiq('blocks/wooden_slabs', ['val_boiserie_dalle']); etiq('blocks/wooden_stairs', ['val_boiserie_escalier']); etiq('items/wooden_slabs', ['val_boiserie_dalle']); etiq('items/wooden_stairs', ['val_boiserie_escalier'])
 etiq('blocks/dampens_vibrations', ['legion_soie']); etiq('blocks/occludes_vibration_signals', ['legion_soie'])
 # ---- textes

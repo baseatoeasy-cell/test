@@ -252,6 +252,14 @@ public final class Plan {
         if (p.containsKey("shape") && (p.get("shape").contains("_") || p.get("shape").contains("north")) && e.contains("rail")) {
             p.put("shape", rail(p.get("shape"), k));
         }
+        boolean couche = p.getOrDefault("pose", "").equals("couchee"), rond = e.contains("croissant_cercle");
+        if (couche || rond) { // (flat on the ground: its cells change places)
+            int i = Integer.parseInt(p.get("part"));
+            for (int j = 0; j < k; j++) {
+                i = couche ? i / 2 + 2 * (1 - i % 2) : 2 - i / 3 + 3 * (i % 3);
+            }
+            p.put("part", Integer.toString(i));
+        }
         StringBuilder o = new StringBuilder(e.substring(0, c + 1));
         p.forEach((a, b) -> o.append(o.charAt(o.length() - 1) == '[' ? "" : ",").append(a).append('=').append(b));
         return o.append(']').toString();

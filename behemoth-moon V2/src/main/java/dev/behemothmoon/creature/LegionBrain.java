@@ -393,7 +393,7 @@ public final class LegionBrain {
             if (TRACE && m.swimmer() && Math.floorMod(m.level().getGameTime() - m.getId(), 40L) < 2) {
                 trace(m.baseSpecies().id + " looks: " + (p == null ? "nobody in sight" : p.getName().getString() + " in water " + p.isInWater()));
             }
-            if (p == null || m.swimmer() && !p.isInWater() || ScarletFauna.dormant(m)) {
+            if (p == null || m.swimmer() && !p.isInWater() || ScarletFauna.dormant(m) || legion(m) && m.distanceToSqr(p) > 16 * 16 && dev.behemothmoon.batir.Gardes.cache(m.level(), p.blockPosition())) {
                 return false;
             }
             m.setTarget(p);

@@ -95,6 +95,22 @@ public final class Peuplement extends SavedData {
     @Nullable
     static Mob creer(ServerLevel w, boolean legion, String qui, double x, double y, double z, float yaw) {
         Mob m;
+        if (qui.startsWith("crescent_")) {
+            var t = net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getValue(BehemothMoon.id(qui.replaceAll("_\\d$", "")));
+            if (t == null || !(t.create(w) instanceof dev.behemothmoon.entity.TravellerMob v)) {
+                return null;
+            }
+            v.moveTo(x, y, z, yaw, 0); // (not "finalized": a scout would bring his own mage and his cart)
+            if (v instanceof dev.behemothmoon.entity.CrescentTraveller e && qui.matches(".*_\\d")) {
+                CompoundTag s = new CompoundTag();
+                e.addAdditionalSaveData(s);
+                s.putInt("Skin", qui.charAt(qui.length() - 1) - '0');
+                e.readAdditionalSaveData(s);
+            }
+            v.rester(v.blockPosition());
+            v.setPersistenceRequired();
+            return v;
+        }
         String couleur = COULEURS.stream().filter(qui::contains).findFirst().orElse(null);
         if (qui.startsWith("val_") || qui.startsWith("croissant_")) {
             Villager v = EntityType.VILLAGER.create(w);
@@ -216,7 +232,15 @@ public final class Peuplement extends SavedData {
         }
     }
 
+    /** Left aside: Thalven comes to the refuge by himself (thalven/Refuge), a cart is a block. */
+    private static boolean ailleurs(String qui) {
+        return qui.equals("thalven_voyageur") || qui.equals("crescent_cart");
+    }
+
     private static int poser(ServerLevel l, boolean legion, String qui, String geste, int x, int y, int z, int yaw, @Nullable BlockPos coeur) {
+        if (ailleurs(qui)) {
+            return 0;
+        }
         if (qui.equals("varkhun")) {
             return Antre.poser(l, new BlockPos(x, y, z), yaw) ? 1 : 0;
         }
@@ -234,6 +258,19 @@ public final class Peuplement extends SavedData {
             Prisonniers.enfermer(l, m);
         }
         return l.addFreshEntity(m) ? 1 : 0;
+    }
+
+    /** Nor by the mod's own hand (world/RegolithLife, ScarletLife): the night's Trackers, the caves' beasts stay out of every place. */
+    @SubscribeEvent
+    public static void intrus(net.minecraftforge.event.entity.EntityJoinLevelEvent e) {
+        if (e.loadedFromDisk() || !(e.getLevel() instanceof ServerLevel l) || !(e.getEntity() instanceof Mob m) || !l.dimension().equals(Behemoon.LEVEL) || Pose.ancien) {
+            return;
+        }
+        MobSpawnType t = m.getSpawnType();
+        if ((t == MobSpawnType.NATURAL || t == null && m instanceof dev.behemothmoon.entity.BehemothCreature) && !m.getPersistentData().contains(dev.behemothmoon.batir.Levee.LEVE)
+                && !Lieux.sur(Lieux.Monde.de(l), m.getBlockX(), m.getBlockZ(), m.getBlockX(), m.getBlockZ(), null).isEmpty()) {
+            e.setCanceled(true);
+        }
     }
 
     /** No beast of the wild appears by itself inside a village or a stronghold: who lives there has been brought there. */

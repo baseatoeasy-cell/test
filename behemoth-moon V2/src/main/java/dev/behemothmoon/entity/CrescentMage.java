@@ -160,8 +160,100 @@ public class CrescentMage extends TravellerMob {
         if (healCooldown == 0 && partner != null && partner.getHealth() < partner.getMaxHealth() * 0.7F && distanceToSqr(partner) < 20 * 20) {
             mend(partner);
         }
-        if (mourning >= 0 && target == null && ++mourning > 60) {
+        if (chezLui() != null) {
+            veiller((ServerLevel) level(), target);
+        }
+        if (chezLui() == null && mourning >= 0 && target == null && ++mourning > 60) {
             leaveTheWorld();
+        }
+    }
+
+    // ------------------------------------------------------------------ v2.51.0: the mages who guard a place (Alexandre, 01/01)
+
+    private int voile, voileCooldown;
+    private Vec3 voileAt;
+    /** How wide the veil of moonlight is. */
+    private static final double VOILE = 6.0;
+
+    /** Someone needs him: he is there at once, a few steps from the danger. */
+    public void appeler(LivingEntity danger) {
+        if (!(level() instanceof ServerLevel server) || chezLui() == null || danger.blockPosition().distSqr(chezLui()) > 52 * 52) {
+            return;
+        }
+        if (distanceToSqr(danger) > 14 * 14) {
+            for (int i = 0; i < 24; i++) {
+                double a = random.nextDouble() * Math.PI * 2, d = 7 + random.nextDouble() * 5;
+                BlockPos p = BlockPos.containing(danger.getX() + Math.cos(a) * d, danger.getY() + 3, danger.getZ() + Math.sin(a) * d);
+                boolean fait = false;
+                for (int dy = 0; dy < 7 && !fait; dy++) {
+                    BlockPos q = p.below(dy);
+                    if (standable(server, q)) {
+                        server.sendParticles(ParticleTypes.REVERSE_PORTAL, getX(), getY() + 1.0, getZ(), 40, 0.3, 0.8, 0.3, 0.1);
+                        teleportTo(q.getX() + 0.5, q.getY(), q.getZ() + 0.5);
+                        getNavigation().stop();
+                        server.sendParticles(ParticleTypes.REVERSE_PORTAL, getX(), getY() + 1.0, getZ(), 40, 0.3, 0.8, 0.3, 0.1);
+                        server.playSound(null, getX(), getY(), getZ(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.NEUTRAL, 1.0F, 1.4F);
+                        fait = true;
+                    }
+                }
+                if (fait) {
+                    break;
+                }
+            }
+        }
+        if (canAttack(danger)) {
+            setTarget(danger);
+        }
+    }
+
+    /** The veil against arrows and spells, the wounded of the camp, the stones to fill again at night. */
+    private void veiller(ServerLevel server, LivingEntity target) {
+        if (voileCooldown > 0) {
+            voileCooldown--;
+        }
+        if (voile > 0) {
+            voile--;
+            if (voile % 3 == 0) {
+                for (int i = 0; i < 14; i++) {
+                    double a = random.nextDouble() * Math.PI * 2, h = random.nextDouble(), r = Math.sqrt(1 - h * h) * VOILE;
+                    server.sendParticles(i % 4 == 0 ? ParticleTypes.END_ROD : VIOLET, voileAt.x + Math.cos(a) * r, voileAt.y + h * VOILE, voileAt.z + Math.sin(a) * r, 1, 0, 0, 0, 0);
+                }
+            }
+            for (net.minecraft.world.entity.projectile.Projectile p : server.getEntitiesOfClass(net.minecraft.world.entity.projectile.Projectile.class,
+                    new net.minecraft.world.phys.AABB(voileAt, voileAt).inflate(VOILE + 1.5), p -> !(p.getOwner() instanceof TravellerMob))) {
+                double d = p.position().distanceTo(voileAt), dans = p.position().add(p.getDeltaMovement()).distanceTo(voileAt);
+                boolean amie = p.getOwner() instanceof Player j && target != j;
+                if (!amie && dans < VOILE && d > VOILE - 2.5) {
+                    server.sendParticles(ParticleTypes.ENCHANTED_HIT, p.getX(), p.getY(), p.getZ(), 10, 0.1, 0.1, 0.1, 0.2);
+                    server.playSound(null, p.blockPosition(), SoundEvents.AMETHYST_BLOCK_HIT, SoundSource.NEUTRAL, 1.2F, 1.4F);
+                    p.discard();
+                }
+            }
+        } else if (voileCooldown == 0 && target != null && tickCount % 10 == 0 && (getHealth() < getMaxHealth() * 0.8F || target.distanceToSqr(this) > 8 * 8)) {
+            voile = 200;
+            voileCooldown = 1200;
+            voileAt = position();
+            level().broadcastEntityEvent(this, EVENT_CAST);
+            server.playSound(null, getX(), getY(), getZ(), SoundEvents.BEACON_ACTIVATE, SoundSource.NEUTRAL, 1.0F, 1.7F);
+        }
+        if (healCooldown == 0 && tickCount % 20 == 0) {
+            for (LivingEntity l : server.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(16, 6, 16), dev.behemothmoon.batir.Gardes::desLeurs)) {
+                if (l != this && l.isAlive() && l.getHealth() < l.getMaxHealth() * 0.7F) {
+                    mend(l);
+                    break;
+                }
+            }
+        }
+        if (target == null && tickCount % 100 == 0 && server.isNight()) {
+            BlockPos p = dev.behemothmoon.batir.Gardes.aRecharger(server, blockPosition(), 24);
+            if (p != null) {
+                if (p.distSqr(blockPosition()) < 4 * 4) {
+                    level().broadcastEntityEvent(this, EVENT_CAST);
+                    dev.behemothmoon.batir.Gardes.recharger(server, p);
+                } else {
+                    getNavigation().moveTo(p.getX() + 0.5, p.getY(), p.getZ() + 0.5, 0.7);
+                }
+            }
         }
     }
 
@@ -192,7 +284,7 @@ public class CrescentMage extends TravellerMob {
     }
 
     /** Closes the explorer's wounds: a thread of light between them. */
-    private void mend(TravellerMob partner) {
+    private void mend(LivingEntity partner) {
         ServerLevel server = (ServerLevel) level();
         face(partner); // the staff points at the explorer
         aimTicks = 14;

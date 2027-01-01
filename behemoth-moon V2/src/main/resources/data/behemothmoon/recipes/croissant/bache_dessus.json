@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "TTT",
+  " S "
+ ],
+ "key": {
+  "S": {
+   "item": "minecraft:stick"
+  },
+  "T": {
+   "item": "behemothmoon:toile_du_croissant"
+  }
+ },
+ "result": {
+  "item": "behemothmoon:croissant_bache_dessus",
+  "count": 4
+ }
+}

@@ -44,6 +44,10 @@ public final class BatirRegistre {
     public static final RegistryObject<BlockEntityType<Levee.Entite>> LEVEE = entite("levee", Levee.Entite::new, Levee.class);
     public static final RegistryObject<BlockEntityType<Mannequin.Entite>> MANNEQUIN = entite("mannequin", Mannequin.Entite::new, Mannequin.class);
 
+    public static final RegistryObject<BlockEntityType<Gardes.PierreEntite>> PIERRE_DE_GARDE = entite("pierre_de_garde", Gardes.PierreEntite::new, Gardes.Pierre.class);
+    public static final RegistryObject<BlockEntityType<Gardes.CarillonEntite>> CARILLON = entite("carillon", Gardes.CarillonEntite::new, Gardes.Carillon.class);
+    public static final RegistryObject<BlockEntityType<Gardes.CercleEntite>> CERCLE = entite("cercle", Gardes.CercleEntite::new, Gardes.Cercle.class);
+
     public static final RegistryObject<EntityType<Mannequin.Corps>> CORPS_DE_PAILLE = TYPES.register("corps_de_paille", () -> EntityType.Builder.<Mannequin.Corps>of(Mannequin.Corps::new, MobCategory.MISC)
             .sized(0.72F, 1.95F).clientTrackingRange(6).noSave().build("corps_de_paille"));
     public static final RegistryObject<EntityType<Poudre.Charge>> CHARGE = TYPES.register("baril_de_poudre", () -> EntityType.Builder.<Poudre.Charge>of(Poudre.Charge::new, MobCategory.MISC)

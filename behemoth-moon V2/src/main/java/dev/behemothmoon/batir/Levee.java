@@ -69,12 +69,17 @@ public class Levee extends BaseEntityBlock {
         this.ensemble = ensemble;
         this.total = total;
         this.portee = portee;
-        registerDefaultState(stateDefinition.any().setValue(LIT, false));
+        registerDefaultState(stateDefinition.any().setValue(feu(), false));
+    }
+
+    /** What says that it burns (asked while the block is being made: a constant). */
+    protected BooleanProperty feu() {
+        return LIT;
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
-        b.add(LIT);
+        b.add(feu());
     }
 
     @Override
@@ -95,7 +100,7 @@ public class Levee extends BaseEntityBlock {
     @Nullable
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level l, BlockState s, BlockEntityType<T> t) {
-        return l.isClientSide || !s.getValue(LIT) ? null : createTickerHelper(t, BatirRegistre.LEVEE.get(), Entite::tick);
+        return l.isClientSide || !s.getValue(feu()) ? null : createTickerHelper(t, BatirRegistre.LEVEE.get(), Entite::tick);
     }
 
     /** What lights it again. */
@@ -115,6 +120,29 @@ public class Levee extends BaseEntityBlock {
         };
     }
 
+    /** One of them, where it comes out; null if there is no room. */
+    @Nullable
+    protected Mob creer(ServerLevel w, BlockPos p, String troupe, Player j) {
+        var type = ModCreatures.TYPES.get(tirer(troupe, w.random));
+        if (type == null || !type.isPresent()) {
+            return null;
+        }
+        Vec3 ou = place(w, p, type.get());
+        BehemoonCreature m = ou == null ? null : type.get().create(w);
+        if (m != null) {
+            m.moveTo(ou.x, ou.y, ou.z, 0, 0);
+            m.home = BlockPos.containing(ou);
+        }
+        return m;
+    }
+
+    @Nullable
+    protected static Vec3 place(ServerLevel w, BlockPos p, EntityType<?> t) {
+        double a = w.random.nextDouble() * Math.PI * 2;
+        Vec3 ou = Soldats.place(w, t, Vec3.atBottomCenterOf(p).add(Math.cos(a) * 2, 0, Math.sin(a) * 2), 4);
+        return ou == null || Math.abs(ou.y - p.getY()) > 2.5 ? null : ou;
+    }
+
     protected void paraitre(ServerLevel w, BlockPos p, Entity m) {
         w.sendParticles(ParticleTypes.FLAME, m.getX(), m.getY(0.5), m.getZ(), 30, 0.35, 0.7, 0.35, 0.03);
         w.sendParticles(ParticleTypes.LAVA, p.getX() + 0.5, p.getY() + 1.1, p.getZ() + 0.5, 8, 0.2, 0.1, 0.2, 0);
@@ -124,14 +152,14 @@ public class Levee extends BaseEntityBlock {
     @Override
     public InteractionResult use(BlockState s, Level l, BlockPos p, Player j, InteractionHand h, BlockHitResult hit) {
         ItemStack i = j.getItemInHand(h);
-        if (s.getValue(LIT) || !combustible(i)) {
+        if (s.getValue(feu()) || !combustible(i)) {
             return InteractionResult.PASS;
         }
         if (!l.isClientSide) {
             if (!j.getAbilities().instabuild) {
                 i.shrink(1);
             }
-            l.setBlock(p, s.setValue(LIT, true), 3);
+            l.setBlock(p, s.setValue(feu(), true), 3);
             l.playSound(null, p, SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 1, 0.6F);
             if (l.getBlockEntity(p) instanceof Entite e) {
                 e.sortis = 0;
@@ -144,7 +172,7 @@ public class Levee extends BaseEntityBlock {
 
     @Override
     public void animateTick(BlockState s, Level l, BlockPos p, RandomSource r) {
-        if (s.getValue(LIT)) {
+        if (s.getValue(feu())) {
             l.addParticle(ParticleTypes.SMALL_FLAME, p.getX() + 0.3 + r.nextDouble() * 0.4, p.getY() + 1.02, p.getZ() + 0.3 + r.nextDouble() * 0.4, 0, 0.02, 0);
             if (r.nextInt(12) == 0) {
                 l.playLocalSound(p.getX() + 0.5, p.getY() + 0.5, p.getZ() + 0.5, SoundEvents.FIRE_AMBIENT, SoundSource.BLOCKS, 0.6F, 0.8F, false);
@@ -174,7 +202,7 @@ public class Levee extends BaseEntityBlock {
             e.dehors.removeIf(u -> !(w.getEntity(u) instanceof Mob m) || !m.isAlive());
             if (e.sortis >= b.total) {
                 if (e.dehors.isEmpty()) {
-                    w.setBlock(p, s.setValue(LIT, false), 3);
+                    w.setBlock(p, s.setValue(b.feu(), false), 3);
                     w.playSound(null, p, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 1, 0.7F);
                     w.sendParticles(ParticleTypes.LARGE_SMOKE, p.getX() + 0.5, p.getY() + 1.1, p.getZ() + 0.5, 20, 0.2, 0.2, 0.2, 0.02);
                 }
@@ -187,24 +215,13 @@ public class Levee extends BaseEntityBlock {
             if (j == null || Math.abs(j.getY() - p.getY()) > 9 || duel(w, p)) {
                 return;
             }
-            var type = ModCreatures.TYPES.get(b.tirer(e.troupe, w.random));
-            if (type == null || !type.isPresent()) {
-                return;
-            }
-            EntityType<BehemoonCreature> t = type.get();
-            double a = w.random.nextDouble() * Math.PI * 2;
-            Vec3 ou = Soldats.place(w, t, Vec3.atBottomCenterOf(p).add(Math.cos(a) * 2, 0, Math.sin(a) * 2), 4);
-            if (ou == null || Math.abs(ou.y - p.getY()) > 2.5) {
-                return;
-            }
-            BehemoonCreature m = t.create(w);
+            Mob m = b.creer(w, p, e.troupe, j);
             if (m == null) {
                 return;
             }
-            m.moveTo(ou.x, ou.y, ou.z, (float) Math.toDegrees(Math.atan2(-(j.getX() - ou.x), j.getZ() - ou.z)), 0);
+            m.setYRot((float) Math.toDegrees(Math.atan2(-(j.getX() - m.getX()), j.getZ() - m.getZ())));
             ForgeEventFactory.onFinalizeSpawn(m, w, w.getCurrentDifficultyAt(p), MobSpawnType.SPAWNER, null, null);
             m.getPersistentData().putBoolean(LEVE, true);
-            m.home = BlockPos.containing(ou);
             m.setPersistenceRequired();
             if (!w.addFreshEntity(m)) {
                 return;

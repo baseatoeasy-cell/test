@@ -66,6 +66,48 @@ public abstract class TravellerMob extends PathfinderMob {
     /** The way they travel (radians), kept for a while so they really go somewhere. */
     private float heading;
 
+    /** v2.51.0 - one of a camp's or a refuge's own: he stays there and defends it, and comes back a day after his death (lieux/Retours). */
+    @Nullable
+    protected net.minecraft.core.BlockPos chezLui;
+
+    @Nullable
+    public net.minecraft.core.BlockPos chezLui() {
+        return chezLui;
+    }
+
+    public void rester(net.minecraft.core.BlockPos p) {
+        chezLui = p.immutable();
+        wanderer = false;
+    }
+
+    /** At peace: a few steps around his place, back to it if he has gone too far; and an eye on what comes near. */
+    private void garderSaPlace() {
+        if (getTarget() == null) {
+            LivingEntity e = null;
+            double best = 18 * 18;
+            for (LivingEntity l : level().getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(18, 8, 18), dev.behemothmoon.batir.Gardes::ennemi)) {
+                double d = l.distanceToSqr(this);
+                if (d < best && hasLineOfSight(l)) {
+                    best = d;
+                    e = l;
+                }
+            }
+            if (e != null && canAttack(e)) {
+                setTarget(e);
+                return;
+            }
+            double d = distanceToSqr(Vec3.atBottomCenterOf(chezLui));
+            if (d > 9 * 9 || getNavigation().isDone() && random.nextInt(9) == 0) {
+                Vec3 to = d > 9 * 9 ? Vec3.atBottomCenterOf(chezLui) : DefaultRandomPos.getPosTowards(this, 6, 3, Vec3.atBottomCenterOf(chezLui), Math.PI);
+                if (to != null && to.distanceToSqr(Vec3.atBottomCenterOf(chezLui)) < 9 * 9) {
+                    getNavigation().moveTo(to.x, to.y, to.z, d > 9 * 9 ? 0.8 : 0.5);
+                }
+            }
+        } else if (getTarget().distanceToSqr(Vec3.atBottomCenterOf(chezLui)) > 40 * 40) {
+            setTarget(null); // (he does not leave his people to hunt)
+        }
+    }
+
     protected TravellerMob(EntityType<? extends TravellerMob> type, Level level) {
         super(type, level);
         setPersistenceRequired();
@@ -140,6 +182,9 @@ public abstract class TravellerMob extends PathfinderMob {
         if (tickCount % 20 == 0) {
             if (getTarget() == null && getHealth() < getMaxHealth()) {
                 heal(4.0F); // they patch themselves up between fights
+            }
+            if (chezLui != null) {
+                garderSaPlace();
             }
             if (wanderer && level() instanceof ServerLevel server && server.getGameTime() > expires && getTarget() == null
                     && server.getNearestPlayer(this, 40.0) == null) {
@@ -255,7 +300,7 @@ public abstract class TravellerMob extends PathfinderMob {
 
         @Override
         public boolean canUse() {
-            if (getTarget() != null || isListening() || isVehicle() || random.nextInt(30) != 0) {
+            if (chezLui != null || getTarget() != null || isListening() || isVehicle() || random.nextInt(30) != 0) {
                 return false;
             }
             if (random.nextInt(6) == 0) {
@@ -319,6 +364,9 @@ public abstract class TravellerMob extends PathfinderMob {
         if (partnerId != null) {
             tag.putUUID("Partner", partnerId);
         }
+        if (chezLui != null) {
+            tag.putLong("ChezLui", chezLui.asLong());
+        }
         tag.putBoolean("Wanderer", wanderer);
         tag.putLong("Expires", expires);
         tag.putFloat("Heading", heading);
@@ -328,6 +376,7 @@ public abstract class TravellerMob extends PathfinderMob {
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
         partnerId = tag.hasUUID("Partner") ? tag.getUUID("Partner") : null;
+        chezLui = tag.contains("ChezLui") ? net.minecraft.core.BlockPos.of(tag.getLong("ChezLui")) : null;
         wanderer = tag.getBoolean("Wanderer");
         expires = tag.getLong("Expires");
         heading = tag.getFloat("Heading");

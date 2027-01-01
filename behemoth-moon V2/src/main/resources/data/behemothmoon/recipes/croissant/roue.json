@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "SBS",
+  "BAB",
+  "SBS"
+ ],
+ "key": {
+  "A": {
+   "item": "behemothmoon:lunar_silver_ingot"
+  },
+  "B": {
+   "item": "behemothmoon:crescent_log"
+  },
+  "S": {
+   "item": "minecraft:stick"
+  }
+ },
+ "result": {
+  "item": "behemothmoon:croissant_roue",
+  "count": 1
+ }
+}

@@ -45,9 +45,18 @@ public final class ArchitectureCroissant {
     }
 
     private static void definir(String id, Supplier<Block> fabrique) {
+        definir(id, fabrique, b -> new BlockItem(b, new Item.Properties()));
+    }
+
+    private static void definir(String id, Supplier<Block> fabrique, java.util.function.Function<Block, Item> objet) {
         RegistryObject<Block> bloc = BLOCS.register("croissant_" + id, fabrique);
         CATALOGUE.put(id, bloc);
-        OBJETS.register("croissant_" + id, () -> new BlockItem(bloc.get(), new Item.Properties()));
+        OBJETS.register("croissant_" + id, () -> objet.apply(bloc.get()));
+    }
+
+    /** v2.51.0 - a box against the side the block looks at. */
+    private static Map<Direction, VoxelShape> contre(double x, double y, double X, double Y, double epais) {
+        return dev.behemothmoon.batir.Tissus.partout(d -> dev.behemothmoon.batir.Tissus.boite(d.getOpposite(), x, y, 0, X, Y, epais));
     }
 
     // Distinguer une découpe à la main des faces couvrant la cellule entière.
@@ -72,6 +81,18 @@ public final class ArchitectureCroissant {
     }
 
     static {
+        // v2.51.0 : les campements et les refuges (batir/)
+        definir("matelas", () -> new dev.behemothmoon.batir.Lit(materiau("cloth",0,false,false).pushReaction(PushReaction.DESTROY)), b -> new net.minecraft.world.item.BedItem(b, new Item.Properties()));
+        definir("roue", () -> new dev.behemothmoon.batir.Caleche.Roue(materiau("wood",0,false,true)));
+        definir("ridelle", () -> new dev.behemothmoon.batir.Caleche.Bord(materiau("wood",0,false,false),false,contre(0,0,16,12,3)));
+        definir("bache_flanc", () -> new dev.behemothmoon.batir.Caleche.Bord(materiau("cloth",0,false,false),true,contre(0,0,16,16,2)));
+        definir("bache_courbe", () -> new dev.behemothmoon.batir.Caleche.Bord(materiau("cloth",0,false,false),true,dev.behemothmoon.batir.Tissus.partout(d -> Shapes.or(Block.box(0,12,0,16,16,16),dev.behemothmoon.batir.Tissus.boite(d.getOpposite(),0,0,0,16,12,2)))));
+        definir("bache_dessus", () -> new dev.behemothmoon.batir.Caleche.Bord(materiau("cloth",0,false,false),true,dev.behemothmoon.batir.Tissus.partout(d -> Block.box(0,14,0,16,16,16))));
+        definir("brancard", () -> new dev.behemothmoon.batir.Caleche.Brancard(materiau("wood",0,false,false),dev.behemothmoon.batir.Tissus.partout(d -> dev.behemothmoon.batir.Tissus.boite(d,6,8,0,10,13,16))));
+        definir("geode_fendue", () -> new dev.behemothmoon.batir.Caleche.Geode(materiau("glass",0,false,true).strength(3F,1200F).sound(SoundType.AMETHYST).lightLevel(s -> s.getValue(dev.behemothmoon.batir.Caleche.Geode.EVEILLEE) ? 10 : 0)));
+        definir("pierre_garde", () -> new dev.behemothmoon.batir.Gardes.Pierre(materiau("stone",0,false,true).lightLevel(s -> s.getValue(dev.behemothmoon.batir.Gardes.Pierre.CHARGEE) ? 12 : 0)));
+        definir("carillon", () -> new dev.behemothmoon.batir.Gardes.Carillon(materiau("glass",0,false,false).sound(SoundType.AMETHYST)));
+        definir("cercle", () -> new dev.behemothmoon.batir.Gardes.Cercle(materiau("stone",0,false,true).lightLevel(s -> 7)));
         definir("gres", () -> new Block(materiau("stone",0,true,false)));
         definir("gres_dalle", () -> new SlabBlock(materiau("stone",0,false,false)));
         definir("ruines", () -> new Block(materiau("stone",0,true,false)));

@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "PPP",
+  "F F",
+  "XXX"
+ ],
+ "key": {
+  "F": {
+   "item": "minecraft:string"
+  },
+  "P": {
+   "item": "behemothmoon:crescent_planks"
+  },
+  "X": {
+   "item": "behemothmoon:crescent_crystal"
+  }
+ },
+ "result": {
+  "item": "behemothmoon:croissant_carillon",
+  "count": 1
+ }
+}

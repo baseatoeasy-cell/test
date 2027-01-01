@@ -38,5 +38,15 @@ LIEUX = dict(arrivee=("Village d'arrivée","Village of arrival"), village=("Vill
   fuseau=("Fuseau d'Ysmera","Ysmera's Spindle"), fosse=("Grande Fosse","The Great Pit"), port=("Port de la Légion","Legion port"), camp=("Camp d'armée","Army camp"), mine=("Mine de la Légion","Legion mine"), mine_du_croissant=("Mine de la Légion, chez le Croissant","Legion mine, in the Crescent's lands"),
   avant_poste=("Avant-poste du col","Pass outpost"), puits=("Puits","Well"), puits_abandonne=("Puits de mine abandonné","Abandoned mine shaft"), tour=("Tour de garde de la côte","Coast watchtower"), navire=("Navire de guerre","Warship"),
   abri_voyageur=("Abri de voyageur","Traveller's shelter"), oratoire=("Oratoire de la lune","Moon shrine"), champ_abandonne=("Champ abandonné","Abandoned field"), bucheron=("Camp de bûcheron","Woodcutter's camp"), ferme_isolee=("Ferme isolée","Lonely farm"), estive=("Bergerie d'alpage","Summer pasture"),
-  cabane_arbre=("Cabane de l'éclaireuse","Scout's treehouse"), moulin=("Moulin d'Ilun","Ilun mill"), cercle_pierres=("Cercle des pierres chantantes","Circle of singing stones"), tour_ruine=("Tour en ruine","Ruined tower"), ponton=("Ponton de pêche","Fishing pontoon"), ferme_brulee=("Ferme brûlée","Burnt farm"))
+  cabane_arbre=("Cabane de l'éclaireuse","Scout's treehouse"), moulin=("Moulin d'Ilun","Ilun mill"), cercle_pierres=("Cercle des pierres chantantes","Circle of singing stones"), tour_ruine=("Tour en ruine","Ruined tower"), ponton_de_peche=("Ponton de pêche du Val","Vale fishing pontoon"), ponton=("Ponton du Croissant","Crescent pontoon"), ferme_brulee=("Ferme brûlée","Burnt farm"))
 for k, v in LIEUX.items(): TEXTES['behemothmoon.lieu.'+k] = v
+_c = lis(M+'/croissant/nouveaux/textes.json')
+for k in _c['fr_fr']: TEXTES[k] = (_c['fr_fr'][k], _c['en_us'][k], _c['fr_ca'][k])
+for k, v in dict(thalven=("Grotte de Thalven","Thalven's cave"), refuge=("Refuge du Croissant","Crescent refuge"), grand_cercle=("Grand cercle du Croissant","Great circle of the Crescent"), campement=("Campement du Croissant","Crescent camp"), chantier=("Chantier du radeau","Raft yard"),
+  caleche_brisee=("Calèche brisée","Broken cart"), halte=("Halte du Croissant","Crescent halt"), cercle_de_veille=("Cercle de veille","Watch circle"), lanternes=("Les lanternes","The lanterns"), champ_perdu=("Champ perdu","Lost field"),
+  radeau_habite=("Radeau habité","Lived-in raft"), radeau_du_pecheur=("Radeau du pêcheur","Fisherman's raft"), radeau_double=("Les deux radeaux","The twin rafts"), radeau_epave=("Épave de radeau","Raft wreck")).items(): TEXTES['behemothmoon.lieu.'+k] = v
+TEXTES.update({
+ 'behemothmoon.cercle.premier': ("Ce cercle est gravé dans la gemme. Touche l'autre avec elle.", "The gem remembers this circle. Touch the other one with it."),
+ 'behemothmoon.cercle.loin': ("Ces deux cercles sont trop loin l'un de l'autre (128 blocs au plus).", "These two circles are too far apart (128 blocks at most)."),
+ 'behemothmoon.cercle.lies': ("Les deux cercles se répondent. Reste immobile au milieu de l'un pour aller dans l'autre.", "The two circles answer each other. Stand still in the middle of one to reach the other."),
+})

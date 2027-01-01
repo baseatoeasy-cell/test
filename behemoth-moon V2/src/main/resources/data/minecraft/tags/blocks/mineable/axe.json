@@ -128,6 +128,11 @@
     "behemothmoon:val_caisse",
     "behemothmoon:val_etagere",
     "behemothmoon:legion_mannequin",
-    "behemothmoon:legion_poudre"
+    "behemothmoon:legion_poudre",
+    "behemothmoon:croissant_matelas",
+    "behemothmoon:croissant_roue",
+    "behemothmoon:croissant_ridelle",
+    "behemothmoon:croissant_brancard",
+    "behemothmoon:croissant_carillon"
   ]
 }

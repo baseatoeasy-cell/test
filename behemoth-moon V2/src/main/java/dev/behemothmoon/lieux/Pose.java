@@ -264,6 +264,13 @@ public final class Pose extends Feature<NoneFeatureConfiguration> {
 
         /** A soldier gets his unseen post; false: this one is no soldier. */
         boolean poster(boolean legion, boolean haut, int x, int y, int z, String qui, String geste, int yaw) {
+            if (qui.equals("crescent_cart")) {
+                BlockPos p = new BlockPos(x, y, z);
+                if (l.getBlockState(p).canBeReplaced()) {
+                    l.setBlock(p, b("croissant_brouette").setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.fromYRot(yaw)), 2);
+                }
+                return true;
+            }
             String[] s = Peuplement.soldat(legion, qui);
             if (s == null) {
                 return Peuplement.personne(qui);

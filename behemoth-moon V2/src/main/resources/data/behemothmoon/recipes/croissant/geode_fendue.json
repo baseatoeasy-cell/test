@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "XDX",
+  "DGD",
+  "XDX"
+ ],
+ "key": {
+  "D": {
+   "item": "behemothmoon:deep_lunar_stone"
+  },
+  "G": {
+   "item": "behemothmoon:crescent_geode"
+  },
+  "X": {
+   "item": "behemothmoon:crescent_crystal"
+  }
+ },
+ "result": {
+  "item": "behemothmoon:croissant_geode_fendue",
+  "count": 1
+ }
+}

@@ -191,6 +191,10 @@ public final class Lieux {
         return l.getBlockState(p).is(dev.behemothmoon.registry.ModBlocks.SELENIAN_ALTAR.get()) ? p : null;
     }
 
+    private static String court(String plan) {
+        return plan.equals("val/ponton") ? "ponton_de_peche" : plan.substring(plan.indexOf('/') + 1); // (the Crescent has its own)
+    }
+
     /** What one may ask for by name (/behemothmoon lieu ...): the kinds, and each small building by its own name. */
     public static List<String> noms() {
         List<String> l = new ArrayList<>(List.of("arrivee", "village", "bourg", "hameau"));
@@ -200,7 +204,7 @@ public final class Lieux {
                     l.add(g.cle());
                 } else {
                     for (String p : g.plans) {
-                        l.add(p.substring(p.indexOf('/') + 1));
+                        l.add(court(p));
                     }
                 }
             }
@@ -221,7 +225,7 @@ public final class Lieux {
                 return pres(l, g, null, from, r);
             }
             for (String p : g.plans) {
-                if (p.substring(p.indexOf('/') + 1).equals(nom)) {
+                if (court(p).equals(nom)) {
                     return pres(l, g, p, from, r);
                 }
             }
