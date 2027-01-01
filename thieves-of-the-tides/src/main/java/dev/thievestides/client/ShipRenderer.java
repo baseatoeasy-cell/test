@@ -152,9 +152,9 @@ public class ShipRenderer extends EntityRenderer<ShipEntity> {
 
         VertexConsumer vc = buffers.getBuffer(Sheets.cutoutBlockSheet());
         PoseStack.Pose last = pose.last();
-        if (ShipBuffers.usable(design) && !ship.crescentSails()) {
+        if (ShipBuffers.usable(design)) {
             // the biggest ships: from buffers on the graphics card, one draw per part
-            for (Map.Entry<Integer, com.mojang.blaze3d.vertex.VertexBuffer> part : ShipBuffers.parts(design).entrySet()) {
+            for (Map.Entry<Integer, com.mojang.blaze3d.vertex.VertexBuffer> part : ShipBuffers.parts(design, ship.crescentSails()).entrySet()) {
                 int g = part.getKey();
                 if (g >= 100 && ship.cannonMissing(g - 100)) continue;
                 if (g >= 1 && g < 100) {

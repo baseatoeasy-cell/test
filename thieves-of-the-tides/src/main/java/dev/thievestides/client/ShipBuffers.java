@@ -44,6 +44,8 @@ final class ShipBuffers {
     /** Designs with more blocks than this use buffers. */
     static final int BIG = 6000;
     private static final Map<ShipClass, Map<Integer, VertexBuffer>> CACHE = new EnumMap<>(ShipClass.class);
+    /** The same, for a ship wearing Crescent Sails. */
+    private static final Map<ShipClass, Map<Integer, VertexBuffer>> CRESCENT = new EnumMap<>(ShipClass.class);
 
     private ShipBuffers() {
     }
@@ -54,14 +56,17 @@ final class ShipBuffers {
 
     static synchronized void clear() {
         for (Map<Integer, VertexBuffer> parts : CACHE.values()) for (VertexBuffer v : parts.values()) v.close();
+        for (Map<Integer, VertexBuffer> parts : CRESCENT.values()) for (VertexBuffer v : parts.values()) v.close();
         CACHE.clear();
+        CRESCENT.clear();
     }
 
-    static synchronized Map<Integer, VertexBuffer> parts(ShipDesign design) {
-        return CACHE.computeIfAbsent(design.cls, c -> bake(design));
+    static synchronized Map<Integer, VertexBuffer> parts(ShipDesign design, boolean crescent) {
+        if (crescent) return CRESCENT.computeIfAbsent(design.cls, c -> bake(design, design.crescent()));
+        return CACHE.computeIfAbsent(design.cls, c -> bake(design, design.states));
     }
 
-    private static Map<Integer, VertexBuffer> bake(ShipDesign design) {
+    private static Map<Integer, VertexBuffer> bake(ShipDesign design, BlockState[] states) {
         BlockRenderDispatcher dispatcher = Minecraft.getInstance().getBlockRenderer();
         RandomSource random = RandomSource.create(42L);
         Map<Integer, BufferBuilder> builders = new HashMap<>();
@@ -69,7 +74,7 @@ final class ShipBuffers {
         boolean lords = design.cls.isLords();
         int day = LightTexture.pack(0, 15), lit = LightTexture.FULL_BRIGHT;
         for (int i = 0; i < design.positions.length; i++) {
-            BlockState state = design.states[i];
+            BlockState state = states[i];
             int mask = design.masks[i];
             if (mask == 0 || state.getRenderShape() != RenderShape.MODEL || state.getBlock() instanceof ShipWheelBlock) continue;
             BlockPos pos = design.positions[i];

@@ -217,8 +217,6 @@ public final class ShipDesign {
 
     // ------------------------------------------------------------------ Crescent Sails (Behemoth Moon)
 
-    /** Flags are never bigger than this: what is bigger, in wool, is a sail. */
-    private static final int FLAG = 12;
     @Nullable private BlockState[] crescent;
 
     /** Her blocks with Crescent Sails: every sail white, a pale blue crescent moon on the biggest of each mast, her flags unchanged. */
@@ -229,9 +227,11 @@ public final class ShipDesign {
         for (int i = 0; i < positions.length; i++) {
             if (BuiltInRegistries.BLOCK.getKey(states[i].getBlock()).getPath().endsWith("_wool")) wool.put(positions[i], i);
         }
+        // flags are never bigger than this, and a rug is flat: the rest, in wool, is a sail
+        int flag = cls.isLords() ? 40 : 12;
         BlockState white = Blocks.WHITE_WOOL.defaultBlockState(), moon = Blocks.LIGHT_BLUE_WOOL.defaultBlockState();
         for (List<BlockPos> cloth : pieces(wool.keySet())) {
-            if (cloth.size() <= FLAG) continue;
+            if (cloth.size() <= flag || cloth.stream().mapToInt(BlockPos::getY).distinct().count() < 2) continue;
             Map<Integer, java.util.Set<BlockPos>> masts = new java.util.TreeMap<>();
             for (BlockPos c : cloth) {
                 out[wool.get(c)] = white;
@@ -285,11 +285,20 @@ public final class ShipDesign {
         }
         boolean square = x1 > x0;             // a square sail across the ship, or one along her (the sloop's)
         int u0 = square ? x0 : z0, width = (square ? x1 - x0 : z1 - z0) + 1, tall = y1 - y0 + 1;
+        List<BlockPos> out = new ArrayList<>();
+        if (tall >= 10 && width >= 15) {
+            // the giant's sails: a real disc with another bitten out of it
+            double r = Math.min(tall - 3, width - 6) / 2.0, cu = u0 + (width - 1) / 2.0, cy = y0 + (tall - 1) / 2.0;
+            for (BlockPos c : sail) {
+                double u = (square ? c.getX() : c.getZ()) - cu, v = c.getY() - cy;
+                if (u * u + v * v <= r * r && (u - 0.5 * r) * (u - 0.5 * r) + v * v > 0.64 * r * r) out.add(c);
+            }
+            return out;
+        }
         int h = Math.min(tall, width >= 9 ? 6 : 4);
         if (h < 4 || width < 5) return List.of();
         int[] in = h == 6 ? new int[]{2, 1, 0, 0, 1, 2} : h == 5 ? new int[]{1, 0, 0, 0, 1} : new int[]{1, 0, 0, 1};
         int left = u0 + (width - in[0] - 2) / 2, low = y0 + (tall - h) / 2;
-        List<BlockPos> out = new ArrayList<>();
         for (BlockPos c : sail) {
             int row = c.getY() - low, u = (square ? c.getX() : c.getZ()) - left;
             if (row >= 0 && row < h && (u == in[row] || u == in[row] + 1)) out.add(c);

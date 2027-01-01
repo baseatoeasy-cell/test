@@ -860,7 +860,6 @@ public class TidesGameTests {
     @GameTest(template = "test_basin", timeoutTicks = 20, batch = "zz_behemoon_items")
     public static void crescentSails(GameTestHelper h) {
         for (dev.thievestides.ship.ShipClass cls : dev.thievestides.ship.ShipClass.values()) {
-            if (cls.isLords()) continue;
             dev.thievestides.ship.ShipDesign d = dev.thievestides.ship.ShipDesign.get(cls);
             var pale = d.crescent();
             int white = 0, moon = 0, flags = 0, other = 0;
