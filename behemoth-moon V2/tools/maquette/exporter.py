@@ -1,0 +1,62 @@
+"""python3 exporter.py [nom…] : écrit chaque bâtiment validé dans le mod, data/behemothmoon/lieux/<nom>.plan (gzip), lu par lieux/Plan.java.
+Format : en-tête, palette d'états, colonnes de tronçons verticaux (un trou = on laisse le terrain, 'air' = on creuse), puis butins, levées, habitants."""
+import sys, os, gzip, struct, io, re
+sys.path[:0] = [os.path.dirname(os.path.realpath(__file__))]
+import construire, blocs
+ICI = os.path.dirname(os.path.realpath(__file__)); SORTIE = os.path.join(ICI, '../../src/main/resources/data/behemothmoon/lieux')
+HORS = {'__init__','style','petites','places','champs'}
+def liste():
+    L = ['val/'+f[:-3] for f in sorted(os.listdir(ICI+'/val')) if f.endswith('.py') and f[:-3] not in HORS]
+    L += ['legion/'+n for n in ('avant_poste','camp_armee','chateau','fuseau_d_ysmera','grande_fosse','mine','mine_du_croissant','navire_de_guerre','port','prison','puits_abandonne','tour_de_garde','tribunal_de_korvath')]
+    c = ICI+'/croissant/LIEUX'
+    return L+(['croissant/'+n for n in open(c).read().split()] if os.path.exists(c) else [])
+def var(n):
+    o = bytearray()
+    while n > 127: o.append(n&127|128); n >>= 7
+    o.append(n); return bytes(o)
+def utf(s): b = s.encode(); return struct.pack('>H', len(b))+b
+def etat(e):
+    if e == 'eau': return 'minecraft:water'
+    return e if ':' in e.split('[')[0] else 'minecraft:'+e if e.split('[')[0] in ('air','water','lava') else 'behemothmoon:'+e
+def boites(bat, depart, limites=None):
+    """emprise au sol et corps, comme village.piece"""
+    K = [q for q in bat if q[1] >= -1]; x0,x1 = min(q[0] for q in K), max(q[0] for q in K); z0,z1 = min(q[2] for q in K), max(q[2] for q in K)
+    c = (x0,z0,x1,z1)
+    if limites: x0, z0, x1 = limites[0], limites[1], limites[2]
+    return (x0,z0,x1,z1), c, (depart[0], z1+1)
+def ecrire(nom, bat, f, parcelle, depart, butin=(), levees=(), invisibles=None, limites=None):
+    B = {}; P = []
+    for q, v in bat.items():
+        e = v[0]
+        if e.startswith('pnj:'):
+            n, p = blocs.lire(e); P.append((q, n[4:], p.get('geste','repos'), int(round(float(p.get('yaw',0))))%360))
+        else: B[q] = etat(e)
+    for q, e in (invisibles or {}).items(): B[q] = etat(e if isinstance(e, str) else e[0])
+    K = list(B)+[q for q, *_ in P]; lo = [min(q[i] for q in K) for i in range(3)]; hi = [max(q[i] for q in K) for i in range(3)]
+    pal = {}; cols = {}
+    for (x,y,z), e in B.items(): cols.setdefault((x,z), []).append((y, pal.setdefault(e, len(pal))))
+    o = io.BytesIO(); w = o.write
+    w(struct.pack('>i', 1)); w(struct.pack('>6h', *lo, *[b-a+1 for a, b in zip(lo, hi)])); w(struct.pack('>4h', *parcelle)); w(struct.pack('>3h', *depart)); bo, co, po = boites(bat, depart, limites); w(struct.pack('>10h', *bo, *co, *po))
+    w(struct.pack('>H', len(pal))); [w(utf(e)) for e in pal]
+    for z in range(lo[2], hi[2]+1):
+        for x in range(lo[0], hi[0]+1):
+            c = sorted(cols.get((x,z), ())); R = []
+            for y, i in c:
+                if R and R[-1][0]+R[-1][1] == y and R[-1][2] == i: R[-1][1] += 1
+                else: R.append([y, 1, i])
+            w(var(len(R))); fin = lo[1]
+            for y, n, i in R: w(var(y-fin)+var(n)+var(i)); fin = y+n
+    w(struct.pack('>H', len(butin)))
+    for q, t in dict(butin).items(): w(struct.pack('>3h', *q)+utf(t))
+    w(struct.pack('>H', len(levees)))
+    for q, t in dict(levees).items(): w(struct.pack('>3h', *q)+utf(t))
+    w(struct.pack('>H', len(P)))
+    for q, n, g, y in P: w(struct.pack('>3h', *q)+utf(n)+utf(g)+struct.pack('>h', y))
+    os.makedirs(os.path.dirname(f), exist_ok=True); d = gzip.compress(o.getvalue(), 9, mtime=0); open(f, 'wb').write(d); return len(B), len(pal), len(P), len(d)
+if __name__ == '__main__':
+    tot = 0
+    for n in sys.argv[1:] or liste():
+        m = construire.module(n); s = getattr(m, 's', None); r = ecrire(n, m.BAT, f'{SORTIE}/{n}.plan', m.PARCELLE, m.DEPART, getattr(s,'butin',None) or {}, getattr(s,'LEVEES',None) or {}, getattr(m,'INVISIBLES',None), getattr(m,'LIMITES',None)); tot += r[3]
+        print(n, *r)
+        if n == 'val/intendant': r = ecrire(n, m.MEMOIRES, f'{SORTIE}/{n}_memoires.plan', m.PARCELLE, m.DEPART); print('  memoires', *r)
+    print('total', tot)
