@@ -65,10 +65,11 @@ jobs:
           sudo apt-get install -y -q xvfb mesa-utils libgl1-mesa-dri libglx-mesa0 > /dev/null
           pip install -q portablemc pillow
           xvfb-run -a env LIBGL_ALWAYS_SOFTWARE=1 glxinfo -B | grep -E "renderer|version" || true
-      - name: Install Minecraft 1.20.1 + Forge 47.4.0
+      - name: Install Minecraft 1.20.1 + Forge (47.4.0, or the one asked for with "forge=" among the extra mods)
         run: |
+          F=47.4.0; for m in ${{ inputs.extra }}; do case "$m" in forge=*) F="${m#forge=}";; esac; done; echo "FORGE=$F" >> "$GITHUB_ENV"
           mkdir -p "$HOME/game" "$HOME/mc"
-          portablemc --main-dir "$HOME/mc" start forge::1.20.1-47.4.0 --mc-dir "$HOME/game" --dry 2>&1 | grep -vE "Downloading --" | tail -40
+          portablemc --main-dir "$HOME/mc" start forge::1.20.1-$F --mc-dir "$HOME/game" --dry 2>&1 | grep -vE "Downloading --" | tail -40
       - name: Mods and options
         run: |
           G="$HOME/game"
@@ -83,7 +84,7 @@ jobs:
           if [ "${{ inputs.epicfight }}" = "true" ]; then python3 "$T/modrinth_get.py" epic-fight "$G/mods" 20.14.17 || true; fi # (the modpack's own version: 20.15 hides errors that stop 20.14)
           if [ "${{ inputs.paliers }}" = "true" ]; then cp ci-extra/paliers-*.jar "$G/mods/"; fi
           case "${{ inputs.only }}" in q244*) cp ci-extra/renforceur-*.jar "$G/mods/";; esac
-          for m in ${{ inputs.extra }}; do case "$m" in https://*) curl -fsSL -o "$G/mods/$(basename "$m")" "$m" && echo "$(basename "$m")" || echo "MISSING $m"; continue;; esac; python3 "$T/modrinth_get.py" "${m%%=*}" "$G/mods" "$(echo "$m" | grep -o '=.*' | cut -c2-)" || true; done
+          for m in ${{ inputs.extra }}; do case "$m" in forge=*) continue;; https://*) curl -fsSL -o "$G/mods/$(basename "$m")" "$m" && echo "$(basename "$m")" || echo "MISSING $m"; continue;; esac; python3 "$T/modrinth_get.py" "${m%%=*}" "$G/mods" "$(echo "$m" | grep -o '=.*' | cut -c2-)" || true; done
           if [ "${{ inputs.jei }}" = "true" ]; then python3 "$T/modrinth_get.py" jei "$G/mods" 15.56.0 || python3 "$T/modrinth_get.py" jei "$G/mods" || true; fi
           cat > "$G/options.txt" <<'OPT'
           version:3465

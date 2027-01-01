@@ -510,6 +510,10 @@ final class Essais253Voisins {
 
     // ------------------------------------------------------------------ Goety
 
+    static void goety(MinecraftServer server) {
+        Goety.lancer(server);
+    }
+
     static final class Goety {
         static void lancer(MinecraftServer server) {
             List<BehemoonCreature> m = new ArrayList<>();

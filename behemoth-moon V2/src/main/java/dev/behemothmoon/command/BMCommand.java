@@ -54,6 +54,8 @@ public final class BMCommand {
                 .requires(source -> source.hasPermission(2))
                 .executes(ctx -> help(ctx.getSource()))
                 .then(Commands.literal("status").executes(ctx -> status(ctx.getSource())))
+                // v2.50.0: every ore the Create robot mines, every rock it digs, with the mods there are
+                .then(Commands.literal("minerais").executes(ctx -> minerais(ctx.getSource())))
                 // v2.15.0: find the nearest heliorite (to check that it generates)
                 .then(Commands.literal("heliorite").executes(ctx -> heliorite(ctx.getSource(), 8))
                         .then(Commands.argument("radius", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 32))
@@ -132,6 +134,19 @@ public final class BMCommand {
                 .then(Commands.literal("happyday")
                         .then(Commands.literal("start").executes(ctx -> happyStart(ctx.getSource())))
                         .then(Commands.literal("stop").executes(ctx -> happyStop(ctx.getSource())))));
+    }
+
+    private static int minerais(CommandSourceStack source) {
+        java.util.List<String> l = dev.behemothmoon.robot.Minerais.rapport(source.getServer());
+        java.nio.file.Path f = net.minecraftforge.fml.loading.FMLPaths.GAMEDIR.get().resolve("behemothmoon-robot-ores.txt");
+        try {
+            java.nio.file.Files.write(f, l);
+        } catch (java.io.IOException e) {
+            source.sendFailure(Component.literal(String.valueOf(e)));
+            return 0;
+        }
+        source.sendSuccess(() -> Component.literal(l.get(0) + "; " + l.stream().filter(x -> x.startsWith("ROCKS")).findFirst().orElse("") + ". The whole list: " + f.getFileName()), false);
+        return 1;
     }
 
     private static int help(CommandSourceStack source) {
