@@ -143,8 +143,9 @@ public final class Glyphes {
                     e.removeEffect(x);
                 }
                 e.clearFire();
-                poudre(w, e.position().add(0, e.getBbHeight() * 0.6, 0), 0.35F, 0.95F, 0.72F, 24, 0.4);
-                w.sendParticles(ParticleTypes.HAPPY_VILLAGER, e.getX(), e.getY(0.6), e.getZ(), 10, 0.4, 0.5, 0.4, 0);
+                boolean lui = e == who; // (on the caster, at his feet: not in his eyes)
+                poudre(w, e.position().add(0, lui ? 0.15 : e.getBbHeight() * 0.6, 0), 0.35F, 0.95F, 0.72F, lui ? 12 : 24, lui ? 0.15 : 0.4);
+                w.sendParticles(ParticleTypes.HAPPY_VILLAGER, e.getX(), lui ? e.getY() + 0.1 : e.getY(0.6), e.getZ(), lui ? 5 : 10, 0.4, lui ? 0.1 : 0.5, 0.4, 0);
             }
             w.playSound(null, BlockPos.containing(at), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 1.4F, 0.8F);
             lance(who);

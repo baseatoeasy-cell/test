@@ -55,11 +55,22 @@ public class FallingStarRenderer extends EntityRenderer<MeteorEntity> {
         poseStack.mulPose(Axis.ZP.rotationDegrees(time * 9.0F));
         float twinkle = 1.35F + 0.2F * (float) Math.sin(time * 1.3F);
         poseStack.scale(twinkle, twinkle, twinkle);
-        quad(buffers.getBuffer(STAR_TYPE), poseStack.last(), 255);
+        if (entity.verre()) {
+            clair(buffers.getBuffer(STAR_TYPE), poseStack.last().pose());
+        } else {
+            quad(buffers.getBuffer(STAR_TYPE), poseStack.last(), 255);
+        }
         poseStack.popPose();
 
         poseStack.popPose();
         super.render(entity, yaw, partialTick, poseStack, buffers, light);
+    }
+
+    /** (Its light does not turn with it: as big as it is, it would be seen going dark.) */
+    private static void clair(VertexConsumer c, Matrix4f m) {
+        for (float[] v : new float[][]{{-0.5F, -0.5F, 0, 1}, {0.5F, -0.5F, 1, 1}, {0.5F, 0.5F, 1, 0}, {-0.5F, 0.5F, 0, 0}}) {
+            c.vertex(m, v[0], v[1], 0.0F).color(255, 255, 255, 255).uv(v[2], v[3]).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(LightTexture.FULL_BRIGHT).normal(0.0F, 1.0F, 0.0F).endVertex();
+        }
     }
 
     private static void quad(VertexConsumer consumer, PoseStack.Pose pose, int alpha) {

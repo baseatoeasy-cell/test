@@ -144,6 +144,10 @@ final class Essais253 {
         if (part.contains("jei")) {
             List<String> l = new ArrayList<>(List.of("behemothmoon:tete_selenienne", "behemothmoon:black_nickel_ore", "behemothmoon:black_nickel_ingot", "behemothmoon:verre_d_etoile", "behemothmoon:serment_legionnaire", "behemothmoon:sifflet_picore_lune",
                     "behemothmoon:sang_ysmera", "behemothmoon:soif_ysmera", "behemothmoon:quille_selenite"));
+            if (ModList.get().isLoaded("thieves_tides")) {
+                l.add("thieves_tides:basalt_cannonball");
+                l.add("thieves_tides:crescent_sails");
+            }
             for (String s : new String[]{"bruleur_de_vesh", "module_lunaire", "cellule_heliorite", "disque_heliorite", "glyph_sceau_de_sang", "focus_ecarlate"}) {
                 if (ForgeRegistries.ITEMS.containsKey(BehemothMoon.id(s))) {
                     l.add("behemothmoon:" + s);
