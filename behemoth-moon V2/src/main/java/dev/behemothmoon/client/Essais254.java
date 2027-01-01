@@ -96,10 +96,6 @@ final class Essais254 {
             return 6;
         });
         photo(n);
-        SkyShots.STEPS.add(mc -> {
-            SkyShots.keepScreen = false;
-            return 1;
-        });
     }
 
     static BlockState b(String id, String... p) {
@@ -588,7 +584,7 @@ final class Essais254 {
             c.clearContent();
             int k = 0;
             for (var it : ForgeRegistries.ITEMS) {
-                if (k < 290 && it != Items.AIR && !it.toString().contains("spawn_egg")) {
+                if (k < 290 && it != Items.AIR && !it.toString().contains("_egg")) {
                     c.setItem((k * 7) % 324, new ItemStack(it, 1 + k % Math.max(1, it.getMaxStackSize())));
                     k++;
                 }
@@ -641,11 +637,11 @@ final class Essais254 {
             }
             ok(trou == plein, "sorted: " + plein + " stacks, the first hole at " + trou);
             q.closeContainer();
-            ItemEntity x = new ItemEntity(Essais253.w, at.getX() + 2.5, at.getY() + 0.2, at.getZ() + 2.5, new ItemStack(Items.BEDROCK, 3));
+            ItemEntity x = new ItemEntity(Essais253.w, at.getX() + 2.5, at.getY() + 0.2, at.getZ() + 2.5, new ItemStack(Items.DRAGON_EGG, 3));
             x.setNoPickUpDelay();
             Essais253.w.addFreshEntity(x);
         }, 30);
-        dis(server, q -> ok(compte((Container) Essais253.w.getBlockEntity(at), Items.BEDROCK) == 0, "off, the magnet takes nothing"), 4);
+        dis(server, q -> ok(compte((Container) Essais253.w.getBlockEntity(at), Items.DRAGON_EGG) == 0, "off, the magnet takes nothing"), 4);
         for (int k : new int[]{0, 2}) {
             final int n = k;
             dis(server, q -> {

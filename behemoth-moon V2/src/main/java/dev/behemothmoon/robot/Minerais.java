@@ -6,11 +6,15 @@ import com.google.gson.JsonObject;
 import com.mojang.logging.LogUtils;
 import com.mojang.serialization.JsonOps;
 import dev.behemothmoon.BehemothMoon;
+import dev.behemothmoon.alliances.Alliances;
+import dev.behemothmoon.alliances.NickelNoir;
 import dev.behemothmoon.network.BMNetwork;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtUtils;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.RegistryOps;
 import net.minecraft.resources.ResourceLocation;
@@ -21,9 +25,12 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.SimpleContainer;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.TieredItem;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.EmptyBlockGetter;
 import net.minecraft.world.level.block.Block;
@@ -37,14 +44,20 @@ import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.feature.configurations.OreConfiguration;
 import net.minecraft.world.level.levelgen.structure.templatesystem.RuleTest;
 import net.minecraftforge.common.Tags;
+import net.minecraftforge.common.TierSortingRegistry;
+import net.minecraftforge.common.ToolActions;
 import net.minecraftforge.event.OnDatapackSyncEvent;
+import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 import net.minecraftforge.event.server.ServerStartedEvent;
 import net.minecraftforge.event.server.ServerStoppedEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.network.NetworkEvent;
 import net.minecraftforge.network.PacketDistributor;
+import net.minecraftforge.registries.ForgeRegistries;
+import org.jetbrains.annotations.Nullable;
 import org.slf4j.Logger;
 
 import java.util.Collection;
@@ -98,6 +111,65 @@ public final class Minerais {
     /** The ores that give this item (or that are it). */
     public static Set<Block> donnent(ItemStack s) {
         return s.isEmpty() ? Set.of() : sources.getOrDefault(s.getItem(), Set.of());
+    }
+
+    private static final int PIOCHE = 27, MODELE = 29;
+
+    /** What a robot carries: its bag is 0 to 26, its pickaxe 27, its sample 29. */
+    @Nullable
+    private static IItemHandler sac(Entity robot) {
+        try {
+            return robot.getClass().getField("inventory").get(robot) instanceof IItemHandler h && h.getSlots() > MODELE ? h : null;
+        } catch (ReflectiveOperationException e) {
+            return null;
+        }
+    }
+
+    /** How fast the robot digs this block (0: not with this pickaxe). */
+    public static float vitesse(Mob robot, BlockPos at, float v) {
+        IItemHandler sac = sac(robot);
+        if (sac == null) {
+            return v;
+        }
+        BlockState s = robot.level().getBlockState(at);
+        ItemStack pioche = sac.getStackInSlot(PIOCHE);
+        if (s.is(Alliances.MINERAI.get())) {
+            return NickelNoir.assez(pioche) ? v : 0.0F;
+        }
+        if (v <= 0.0F && minerai(s) && !s.is(BlockTags.MINEABLE_WITH_PICKAXE) && pioche.canPerformAction(ToolActions.PICKAXE_DIG) && pioche.getItem() instanceof TieredItem t
+                && TierSortingRegistry.isCorrectTierForDrops(t.getTier(), s)) {
+            return pioche.getDestroySpeed(Blocks.STONE.defaultBlockState()) / Math.max(0.1F, s.getDestroySpeed(robot.level(), at)) / 30.0F;
+        }
+        return v;
+    }
+
+    /** The Aether's gravitite flies away as soon as nothing is above it: the robot that is digging it out catches it. */
+    @SubscribeEvent
+    public static void envol(EntityJoinLevelEvent e) {
+        if (!(e.getLevel() instanceof ServerLevel w) || minerais.isEmpty() || !"aether:floating_block".equals(String.valueOf(ForgeRegistries.ENTITY_TYPES.getKey(e.getEntity().getType())))) {
+            return;
+        }
+        BlockState s = NbtUtils.readBlockState(w.holderLookup(Registries.BLOCK), e.getEntity().saveWithoutId(new CompoundTag()).getCompound("BlockState"));
+        if (!minerai(s)) {
+            return;
+        }
+        for (Mob robot : w.getEntitiesOfClass(Mob.class, e.getEntity().getBoundingBox().inflate(6.0D), m -> "behemoon_robotics:create_robot".equals(String.valueOf(ForgeRegistries.ENTITY_TYPES.getKey(m.getType()))))) {
+            IItemHandler sac = sac(robot);
+            if (sac == null || !donnent(sac.getStackInSlot(MODELE)).contains(s.getBlock()) || sac.getStackInSlot(PIOCHE).isEmpty()) {
+                continue;
+            }
+            for (ItemStack x : Block.getDrops(s, w, e.getEntity().blockPosition(), null, robot, sac.getStackInSlot(PIOCHE))) {
+                ItemStack reste = x;
+                for (int k = 0; k < PIOCHE && !reste.isEmpty(); k++) {
+                    reste = sac.insertItem(k, reste, false);
+                }
+                if (!reste.isEmpty()) {
+                    robot.spawnAtLocation(reste);
+                }
+            }
+            e.setCanceled(true);
+            return;
+        }
     }
 
     public static Set<Block> minerais() {

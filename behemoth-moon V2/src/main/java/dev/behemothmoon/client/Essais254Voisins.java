@@ -142,6 +142,10 @@ final class Essais254Voisins {
                 log("the terminal's screen: " + q.containerMenu.getClass().getSimpleName());
             }, 10); // (it has to see the network first)
             dis(server, q -> {
+                log("ten ticks later: " + q.containerMenu.getClass().getSimpleName() + ", slots of the bag " + q.containerMenu.slots.stream().filter(t -> t.container == q.getInventory() && !t.getItem().isEmpty()).map(t -> t.index + " " + t.getItem()).toList());
+                var n = ((appeng.api.networking.IInWorldGridNodeHost) Essais253.w.getBlockEntity(at)).getGridNode(Direction.UP);
+                long plus = n.getGrid().getStorageService().getInventory().insert(appeng.api.stacks.AEItemKey.of(Items.GOLD_INGOT), 1000, appeng.api.config.Actionable.MODULATE, appeng.api.networking.security.IActionSource.ofPlayer(q));
+                ok(plus == 1000, "a second kind of thing in the same cell: " + plus);
                 for (var t : q.containerMenu.slots) {
                     if (t.container == q.getInventory() && (t.getContainerSlot() == 9 || t.getContainerSlot() == 10)) {
                         q.containerMenu.quickMoveStack(q, t.index);
