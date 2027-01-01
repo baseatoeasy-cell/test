@@ -64,12 +64,12 @@ final class Essais253Voisins {
 
     private static Object appel(Object de, String m, Object... a) {
         for (Class<?> c = de.getClass(); c != null; c = c.getSuperclass()) {
-            Object r = appel(c, de, m, a);
+            Object r = tente(c, de, m, a);
             if (r != RIEN) {
                 return r;
             }
             for (Class<?> j : c.getInterfaces()) {
-                r = appel(j, de, m, a);
+                r = tente(j, de, m, a);
                 if (r != RIEN) {
                     return r;
                 }
@@ -80,7 +80,7 @@ final class Essais253Voisins {
 
     private static final Object RIEN = new Object();
 
-    private static Object appel(Class<?> c, Object de, String m, Object... a) {
+    private static Object tente(Class<?> c, Object de, String m, Object... a) {
         for (var x : c.getDeclaredMethods()) {
             if (x.getName().equals(m) && x.getParameterCount() == a.length) {
                 boolean va = true;
@@ -206,7 +206,7 @@ final class Essais253Voisins {
                 Object h = champ(classe("com.simibubi.create.content.processing.recipe.HeatCondition"), null, "SUPERHEATED");
                 Object n = champ(classe("com.simibubi.create.content.processing.burner.BlazeBurnerBlock$HeatLevel"), null, "SEETHING");
                 Object r = appel(h, "testBlazeBurner", n);
-                Object vu = appel(classe("com.simibubi.create.content.processing.basin.BasinBlockEntity"), null, "getHeatLevelOf", Essais253.w.getBlockState(at));
+                Object vu = tente(classe("com.simibubi.create.content.processing.basin.BasinBlockEntity"), null, "getHeatLevelOf", Essais253.w.getBlockState(at));
                 ok(Boolean.TRUE.equals(r) && vu == n, "the basin reads " + vu + ", a superheated recipe takes it: " + r);
                 Essais253.w.destroyBlock(at, true, Essais253.p);
             }, 6);
@@ -273,7 +273,7 @@ final class Essais253Voisins {
                 ItemStack a = i("mekanism:mekasuit_bodyarmor"), m = i("module_lunaire");
                 log("the module says " + Essais250.bulle(m));
                 Object donnee = appel(m.getItem(), "getModuleData");
-                Object va = appel(appel(classe("mekanism.api.gear.IModuleHelper"), null, "get") == RIEN ? champ(classe("mekanism.api.gear.IModuleHelper"), null, "INSTANCE") : champ(classe("mekanism.api.gear.IModuleHelper"), null, "INSTANCE"), "getSupported", m);
+                Object va = appel(champ(classe("mekanism.api.gear.IModuleHelper"), null, "INSTANCE"), "getSupported", donnee);
                 log("fits on " + va);
                 q.setItemSlot(EquipmentSlot.CHEST, a.copy());
                 V[0] = souffre(q);
