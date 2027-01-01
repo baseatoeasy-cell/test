@@ -105,6 +105,7 @@ final class Essais254Voisins {
                 var w = Essais253.w;
                 w.setBlock(at, Essais.bloc("ae2:drive", "facing", "north"), 3);
                 w.setBlock(at.east(), Essais.bloc("ae2:creative_energy_cell"), 3);
+                w.setBlock(at.east().above(), Essais.bloc("ae2:controller"), 3);
                 // the cell goes in by a click, as a player does
                 main(i("cellule_heliorite"));
                 sur(at, Direction.NORTH);
@@ -146,6 +147,12 @@ final class Essais254Voisins {
                 var n = ((appeng.api.networking.IInWorldGridNodeHost) Essais253.w.getBlockEntity(at)).getGridNode(Direction.UP);
                 long plus = n.getGrid().getStorageService().getInventory().insert(appeng.api.stacks.AEItemKey.of(Items.GOLD_INGOT), 1000, appeng.api.config.Actionable.MODULATE, appeng.api.networking.security.IActionSource.ofPlayer(q));
                 ok(plus == 1000, "a second kind of thing in the same cell: " + plus);
+                var hote = (appeng.api.parts.IPartHost) Essais253.w.getBlockEntity(cable);
+                for (Direction d : new Direction[]{null, Direction.NORTH}) {
+                    var part = hote.getPart(d);
+                    var g = part == null ? null : part.getGridNode();
+                    log((d == null ? "cable " : "terminal ") + part + ", node " + (g == null ? "none" : "powered " + g.isPowered() + ", active " + g.isActive() + ", links " + g.getConnections().size()));
+                }
                 log("with the network: " + Essais.faire(q.containerMenu, "canInteractWithGrid") + ", power " + Essais.faire(q.containerMenu, "isPowered"));
             }, 4);
             SkyShots.STEPS.add(mc -> { // by real shift clicks

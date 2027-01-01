@@ -514,7 +514,7 @@ final class Essais249 {
 
     // ------------------------------------------------------------------ JEI
 
-    private static void jei(MinecraftServer server) {
+    static void jei(MinecraftServer server) {
         SkyShots.STEPS.add(mc -> {
             int trop = 0;
             for (var g : dev.behemothmoon.compat.PasAPas.pages()) {

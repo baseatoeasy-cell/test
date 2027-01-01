@@ -82,7 +82,9 @@ final class Essais254 {
         if (part.contains("robot")) {
             Essais254Robot.lancer(server, part);
         }
-        if (part.contains("jei")) {
+        if (part.contains("jeipas")) {
+            Essais249.jei(server);
+        } else if (part.contains("jei")) {
             List<String> l = new ArrayList<>();
             for (String t : T) {
                 l.add(IW + t + "_furnace");
