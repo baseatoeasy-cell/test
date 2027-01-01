@@ -34,7 +34,13 @@ public class FurnaceUpgrade extends ItemUpgrade {
 
     @Override
     public InteractionResult onItemUseFirst(ItemStack stack, UseOnContext context) {
-        return context.getLevel().getBlockState(context.getClickedPos()).is(from) ? useOn(context) : InteractionResult.PASS;
+        Level level = context.getLevel();
+        if (!level.getBlockState(context.getClickedPos()).is(from)) {
+            return InteractionResult.PASS;
+        }
+        useOn(context);
+        // done: the screen of the furnace must not open on top of it
+        return InteractionResult.sidedSuccess(level.isClientSide);
     }
 
     @Override
