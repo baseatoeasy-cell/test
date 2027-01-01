@@ -28,13 +28,10 @@ public final class Lieux {
     /** Top block of every water of Béhémoon. */
     public static final int EAU = 62;
 
-    /** The ground stands a little above the relief's curve (the rock's own noise only ever adds to the top): measured on a server, in the four biomes. */
-    private static final double HAUSSE = 3.5;
-
     /** What the land is worked out from; plus: how far above the curve the ground is around here. */
     public record Monde(ChunkGenerator gen, RandomState etat, long graine, LevelHeightAccessor h, double plus) {
         public Monde(ChunkGenerator gen, RandomState etat, long graine, LevelHeightAccessor h) {
-            this(gen, etat, graine, h, HAUSSE);
+            this(gen, etat, graine, h, 0);
         }
 
         public static Monde de(ServerLevel l) {
@@ -308,21 +305,15 @@ public final class Lieux {
                     continue;
                 }
                 Lieu l = new Lieu(g, plan, (int) e[2], (int) e[0], (int) e[3], k0 + j & 3);
-                if (g.sol == Genre.Sol.PLAT || g.sol == Genre.Sol.COLLINE || g.sol == Genre.Sol.SOUS_ILE) { // (its true ground: the curve does not know everything)
-                    int[] q = plan.parcelle;
-                    int[] v = new int[49];
-                    for (int a = 0; a < 49; a++) {
-                        int u = q[0] + (q[2] - q[0]) * (a % 7) / 6, c = q[1] + (q[3] - q[1]) * (a / 7) / 6;
-                        v[a] = w.vrai(l.x + Plan.tx(u, c, l.k), l.z + Plan.tz(u, c, l.k));
-                    }
-                    Arrays.sort(v);
-                    if (v[43] - v[5] > g.pente * 1.5 + 2 || v[24] + plan.y0 < w.h.getMinBuildHeight() + 2) {
-                        continue;
-                    }
-                    l = new Lieu(g, plan, l.x, v[24], l.z, l.k);
-                }
                 if (Math.floorDiv(l.x, p) != cx || Math.floorDiv(l.z, p) != cz || occupe(w, l)) {
                     continue;
+                }
+                if (!plan.nom.equals("val/ponton") && (g.sol == Genre.Sol.PLAT || g.sol == Genre.Sol.COLLINE || g.sol == Genre.Sol.SOUS_ILE)) {
+                    int y = vrai(w, g, plan, l); // (its true ground: the curve does not know everything)
+                    if (y == Integer.MIN_VALUE) {
+                        continue;
+                    }
+                    l = new Lieu(g, plan, l.x, y, l.z, l.k);
                 }
                 note = e[1];
                 best = l;
@@ -332,6 +323,28 @@ public final class Lieux {
             }
         }
         return best;
+    }
+
+    /** The true height of the ground under this building, or MIN_VALUE if it is too broken, or under water. */
+    private static int vrai(Monde w, Genre g, Plan plan, Lieu l) {
+        int[] q = plan.parcelle, v = new int[25];
+        double trop = g.pente * 1.5 + 2;
+        int[] ordre = {12, 0, 24, 4, 20, 2, 10, 14, 22, 6, 8, 16, 18, 1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23}; // (the middle and the corners first)
+        int bas = Integer.MAX_VALUE, haut = Integer.MIN_VALUE, hors = 0;
+        for (int i = 0; i < 25; i++) {
+            int a = ordre[i], u = q[0] + (q[2] - q[0]) * (a % 5) / 4, c = q[1] + (q[3] - q[1]) * (a / 5) / 4, y = w.vrai(l.x + Plan.tx(u, c, l.k), l.z + Plan.tz(u, c, l.k));
+            v[i] = y;
+            if (y < EAU || Math.max(haut, y) - Math.min(bas, y) > trop) { // (one hole or one rock does not matter)
+                if (++hors > 2) {
+                    return Integer.MIN_VALUE;
+                }
+                continue;
+            }
+            bas = Math.min(bas, y);
+            haut = Math.max(haut, y);
+        }
+        Arrays.sort(v);
+        return v[12] < EAU || v[12] + plan.y0 < w.h.getMinBuildHeight() + 2 ? Integer.MIN_VALUE : v[12];
     }
 
     /** Is there a more important place, or a dragon's den in the way? */
