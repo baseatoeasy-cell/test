@@ -226,8 +226,8 @@ public final class Pose extends Feature<NoneFeatureConfiguration> {
             boolean flotte = q.genre == Genre.RADEAU;
             for (int x = x0; x < x0 + 16; x++) {
                 for (int z = z0; z < z0 + 16; z++) {
-                    int X = x, Z = z;
-                    c.plan().colonne(Plan.tx(x - c.x(), z - c.z(), 4 - c.k()), Plan.tz(x - c.x(), z - c.z(), 4 - c.k()), (y, n, i) -> {
+                    int X = x, Z = z, u = Plan.tx(x - c.x(), z - c.z(), 4 - c.k()), v = Plan.tz(x - c.x(), z - c.z(), 4 - c.k());
+                    c.plan().colonne(u, v, (y, n, i) -> {
                         BlockState s = e[i];
                         if (s == null) {
                             return;
@@ -240,11 +240,16 @@ public final class Pose extends Feature<NoneFeatureConfiguration> {
                         }
                         for (int k = 0; k < n; k++) {
                             int Y = c.y() + y + k;
-                            met(X, Y, Z, mouille && Y <= Lieux.EAU && l.getFluidState(m.set(X, Y, Z)).is(Fluids.WATER) ? s.setValue(BlockStateProperties.WATERLOGGED, true) : s);
+                            met(X, Y, Z, mouille && Y <= Lieux.EAU && l.getFluidState(m.set(X, Y, Z)).is(Fluids.WATER) && !cale(c.plan(), u, y + k, v) ? s.setValue(BlockStateProperties.WATERLOGGED, true) : s);
                         }
                     });
                 }
             }
+        }
+
+        /** In a hold, below the water but dry: what stands there brings no water in. */
+        private boolean cale(Plan p, int u, int y, int v) {
+            return p.creux(u + 1, y, v) || p.creux(u - 1, y, v) || p.creux(u, y, v + 1) || p.creux(u, y, v - 1) || p.creux(u, y + 1, v);
         }
 
         /** The loot of its chests, the troops of its braziers, the posts of its soldiers; is there someone else to bring here? */

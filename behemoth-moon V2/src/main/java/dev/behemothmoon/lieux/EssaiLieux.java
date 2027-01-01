@@ -120,7 +120,7 @@ public final class EssaiLieux {
                     continue;
                 }
                 BlockPos at = c.getFirst();
-                double err = 0, max = 0;
+                double err = 0, max = 0, biais = 0, sur = 0;
                 int n = 0;
                 TreeMap<Integer, Integer> h = new TreeMap<>();
                 for (int x = -160; x <= 160; x += 32) {
@@ -130,14 +130,17 @@ public final class EssaiLieux {
                         h.merge((int) Math.floor(v / 10) * 10, 1, Integer::sum);
                         if (Math.abs(x) <= 64 && Math.abs(z) <= 64) {
                             l.getChunk(X >> 4, Z >> 4);
-                            double d = Math.abs(l.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, X, Z) - 1 - v);
+                            int reel = l.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, X, Z) - 1;
+                            double d = Math.abs(reel - v);
+                            biais += reel - v;
+                            sur += Math.abs(reel - w.vrai(X, Z));
                             err += d;
                             max = Math.max(max, d);
                             n++;
                         }
                     }
                 }
-                dire("biome %s en %s : courbe a %.1f bloc pres (au pire %.1f) ; hauteurs %s", b, at.toShortString(), err / n, max, h);
+                dire("biome %s en %s : courbe a %.1f bloc pres (au pire %.1f), biais %+.1f, hauteur vraie a %.1f pres ; hauteurs %s", b, at.toShortString(), err / n, max, biais / n, sur / n, h);
             }
         }
         for (Genre g : Genre.values()) {

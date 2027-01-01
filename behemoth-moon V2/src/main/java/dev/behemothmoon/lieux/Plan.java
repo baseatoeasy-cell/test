@@ -185,6 +185,13 @@ public final class Plan {
         return r[0];
     }
 
+    /** Does the building hollow this very spot out? */
+    public boolean creux(int x, int y, int z) {
+        boolean[] r = new boolean[1];
+        colonne(x, z, (b, n, e) -> r[0] |= y >= b && y < b + n && palette[e].equals("minecraft:air"));
+        return r[0];
+    }
+
     /** k quarter turns, as the game turns a structure (south goes west). */
     public static int tx(int x, int z, int k) {
         return switch (k & 3) {

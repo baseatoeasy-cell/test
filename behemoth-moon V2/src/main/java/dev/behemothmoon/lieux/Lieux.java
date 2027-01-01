@@ -28,15 +28,40 @@ public final class Lieux {
     /** Top block of every water of Béhémoon. */
     public static final int EAU = 62;
 
-    /** What the land is worked out from. */
-    public record Monde(ChunkGenerator gen, RandomState etat, long graine, LevelHeightAccessor h) {
+    /** The ground stands a little above the relief's curve (the rock's own noise only ever adds to the top): measured on a server, in the four biomes. */
+    private static final double HAUSSE = 3.5;
+
+    /** What the land is worked out from; plus: how far above the curve the ground is around here. */
+    public record Monde(ChunkGenerator gen, RandomState etat, long graine, LevelHeightAccessor h, double plus) {
+        public Monde(ChunkGenerator gen, RandomState etat, long graine, LevelHeightAccessor h) {
+            this(gen, etat, graine, h, HAUSSE);
+        }
+
         public static Monde de(ServerLevel l) {
             return new Monde(l.getChunkSource().getGenerator(), l.getChunkSource().randomState(), l.getSeed(), l);
         }
 
         /** Height of the ground's top block, by the relief's curve. */
         public double haut(int x, int z) {
-            return 63 + 128 * etat.router().depth().compute(new DensityFunction.SinglePointContext(x, 64, z));
+            return 63 + plus + 128 * etat.router().depth().compute(new DensityFunction.SinglePointContext(x, 64, z));
+        }
+
+        /** The true height of the ground's top block (a hundred times slower). */
+        public int vrai(int x, int z) {
+            return gen.getBaseHeight(x, z, net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR_WG, h, etat) - 1;
+        }
+
+        /** This land, its curve set right around here. */
+        Monde juste(int x, int z, int r) {
+            List<Double> e = new ArrayList<>();
+            for (int a = -3; a <= 3; a++) {
+                for (int b = -3; b <= 3; b++) {
+                    int X = x + a * r / 3, Z = z + b * r / 3;
+                    e.add(vrai(X, Z) - haut(X, Z));
+                }
+            }
+            e.sort(null);
+            return new Monde(gen, etat, graine, h, plus + e.get(e.size() / 2));
         }
 
         public boolean biome(int x, int z, List<String> l) {
@@ -249,7 +274,7 @@ public final class Lieux {
         boolean grand = g.rayon > 50;
         Lieu best = null;
         double note = Double.MAX_VALUE;
-        for (int i = 0; i < (grand ? 160 : 48); i++) {
+        for (int i = 0; i < (grand || g.pays == Genre.Pays.CROISSANT ? 160 : 48); i++) {
             int x = cx * p + m + r.nextInt(Math.max(1, p - 2 * m)), z = cz * p + m + r.nextInt(Math.max(1, p - 2 * m));
             if (!w.biome(x, z, g.pays.biomes)) {
                 continue;
@@ -283,6 +308,19 @@ public final class Lieux {
                     continue;
                 }
                 Lieu l = new Lieu(g, plan, (int) e[2], (int) e[0], (int) e[3], k0 + j & 3);
+                if (g.sol == Genre.Sol.PLAT || g.sol == Genre.Sol.COLLINE || g.sol == Genre.Sol.SOUS_ILE) { // (its true ground: the curve does not know everything)
+                    int[] q = plan.parcelle;
+                    int[] v = new int[49];
+                    for (int a = 0; a < 49; a++) {
+                        int u = q[0] + (q[2] - q[0]) * (a % 7) / 6, c = q[1] + (q[3] - q[1]) * (a / 7) / 6;
+                        v[a] = w.vrai(l.x + Plan.tx(u, c, l.k), l.z + Plan.tz(u, c, l.k));
+                    }
+                    Arrays.sort(v);
+                    if (v[43] - v[5] > g.pente * 1.5 + 2 || v[24] + plan.y0 < w.h.getMinBuildHeight() + 2) {
+                        continue;
+                    }
+                    l = new Lieu(g, plan, l.x, v[24], l.z, l.k);
+                }
                 if (Math.floorDiv(l.x, p) != cx || Math.floorDiv(l.z, p) != cz || occupe(w, l)) {
                     continue;
                 }
@@ -407,7 +445,7 @@ public final class Lieux {
             return null;
         }
         int y = rive ? EAU : pont ? EAU + 1 : g.sol == Genre.Sol.COTE || g.sol == Genre.Sol.PORT ? EAU + 2 : (int) Math.round(med);
-        if (g.sol == Genre.Sol.COTE && hi > EAU + 12 || (g.sol == Genre.Sol.PORT || rive) && hi > EAU + (rive ? 8 : 16) || y + p.y0 < w.h.getMinBuildHeight() + 2) {
+        if (g.sol == Genre.Sol.COTE && hi > EAU + 12 || (g.sol == Genre.Sol.PORT || rive) && hi > EAU + (rive ? 11 : 16) || y + p.y0 < w.h.getMinBuildHeight() + 2) {
             return null;
         }
         double note = hi - lo;
@@ -524,6 +562,11 @@ public final class Lieux {
         if (Double.isNaN(m)) {
             return null;
         }
+        w = w.juste(x, z, t);
+        m = plaine(w, x, z, t, g.pente, .22);
+        if (Double.isNaN(m)) {
+            return null;
+        }
         int y = base(w, x, z);
         for (int i = 0; i < 4; i++) {
             Village v = new Village(genre, Village.FORMES.get(r.nextInt(Village.FORMES.size())), r.nextLong() >>> 20, new Sol(w, x, y, z));
@@ -547,7 +590,7 @@ public final class Lieux {
     }
 
     /** The one village where every traveller arrives: in the Vale nearest to the middle of the world, with the Temple and every trade. */
-    private static Lieu arrivee(Monde w) {
+    private static Lieu arrivee(Monde terre) {
         Set<String> tout = new java.util.HashSet<>(Village.METIERS);
         tout.addAll(List.of("auberge", "mine", "magie"));
         long t = System.nanoTime();
@@ -559,7 +602,11 @@ public final class Lieux {
                 for (int i = 0; i < Math.max(1, r / 48 * 6); i++) {
                     double a = Math.PI * 2 * i / Math.max(1, r / 48 * 6);
                     int x = (int) Math.round(Math.cos(a) * r), z = (int) Math.round(Math.sin(a) * r);
-                    if (!w.biome(x, z, Genre.Pays.VAL.biomes) || Double.isNaN(plaine(w, x, z, 112, pente, .10))) {
+                    if (!terre.biome(x, z, Genre.Pays.VAL.biomes) || Double.isNaN(plaine(terre, x, z, 112, pente, .10))) {
+                        continue;
+                    }
+                    Monde w = terre.juste(x, z, 90);
+                    if (Double.isNaN(plaine(w, x, z, 112, pente, .10))) {
                         continue;
                     }
                     int y = base(w, x, z);
