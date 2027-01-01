@@ -4,10 +4,10 @@ from legion.style import *
 from legion.pieces import *
 import legion.caverne as antre
 TITRE, SOUS, METIER = 'Le château du Chef des Légions', 'Légion écarlate', None
-FICHE = fiche("Le Chef des Légions, debout sur sa pierre devant un trône où il ne s’assied pas. Autour de lui, toute une garnison, et des brasiers de levée à chaque passage : tant qu’ils brûlent, il en sort d’autres.",
-  "le tabouret, au fond du puits. Le Chef y descend seul. Il y a là une lanterne, une pile de lettres jamais envoyées, et la même paroi sombre que dans la Grande Fosse.",
-  "il a écrit une lettre de plus. Comme les autres, elle n’a pas de nom.",
-  "Il fait creuser partout, et d’abord sous son propre trône. À ajouter : le château dans la page du Chef. On ne dit pas à qui il écrit, ni ce qu’il écoute.")
+FICHE = fiche("Le Chef des Légions, debout sur sa pierre devant un trône où il ne s’assied pas. Autour de lui, toute une garnison, des mages sur chaque tour et des brasiers de levée à chaque passage. Sous la salle, une prison pleine. Et tout en bas, Varkhûn, qui dort.",
+  "les trois colliers, au bord de l’île de Varkhûn. Chacun est plus grand que le précédent. Les trois sont brisés.",
+  "les dresseurs ont posé une carcasse devant lui et sont repartis sans bruit. Ils veulent l’apprivoiser. Il ne s’est même pas réveillé.",
+  "À ajouter : le château dans la page du Chef ; Varkhûn gardé sous le château, surveillé jour et nuit, trop fort pour être dressé. Il dort tant que personne ne le frappe. On ne dit pas à qui le Chef écrit, ni ce qu’il écoute au fond du puits.")
 s = Fort(101); s.MINERAI = 0; INVISIBLES = {}; S = s.pierre
 T, F0 = 12, -20                                                # sol de la terrasse ; fond du puits
 TX, TZ0, TZ1 = 50, -106, 26
@@ -214,6 +214,15 @@ for z0,z1,f,zb in ((2,5,'north',1),(-11,-8,'south',-7)):
         s.o(x+2 if f == 'north' else x-1,1,5 if f == 'north' else -11,'paillasse',f); s.o(x,1,5 if f == 'north' else -11,['gamelle','baril','anneaux','gamelle'][i%4] if i%4 != 2 else 'gamelle',f); s.o(x,5,3 if f == 'north' else -9,'lanterne_haute')
         if i%3 == 1: s.o(x+(0 if f == 'north' else 1),3,5 if f == 'north' else -11,'anneaux',f)
     for x in range(-27,29,5): s.o(x,4,zb+DV[f][2],'console',f); s.o(x,5,zb+DV[f][2],'lanterne')
+# les prisonniers : vingt-deux cellules, tous les peuples mêlés, aucun voisin du même
+CAPTIFS = ['val_forgeron_jade','croissant_voyageur_1','archer_nu','val_soigneur_ivoire_echarpe','croissant_cartographe_3',None,'rempart_ivoire_nu','val_musicien_lyre_rives','croissant_voyageur_2','prismiste_jade_nu','val_astronome_turquoise_apparat',
+           'croissant_intendante_2','lancier_nu','val_aubergiste_ivoire','croissant_voilier_3','soigneuse','val_passeur_jade','eclaireuse_ivoire_nu','croissant_voyageur_3','val_veilleur_turquoise',None,'val_intendant_jade_apparat']
+for i,q in enumerate(CAPTIFS):
+    k = i//11; x = -25+5*(i%11); z = (-9,-10,-8)[i%3] if k else (3,4,2)[i%3]; u = x+(-1,1,0,1,-1)[i%5]
+    if not q: s.p(x+1,1,-10 if k else 4,'squelette_humain',facing='south' if k else 'north'); continue
+    if (u,1,z) in s.b and s.b[u,1,z][0] != 'air': u = x
+    s.pnj(u,1,z,q,(0 if k else 180)+(20,-25,0,35)[i%4],'repos',round(.37*i%2,2))
+for x,z,n in ((-24,4,'laize'),(-9,4,'caisse'),(6,-10,'caisse'),(21,-10,'laize'),(16,4,'baril')): s.o(x,1,z,n,'north' if z > 0 else 'south') if s.b.get((x,1,z),('air',))[0] == 'air' else None
 for x in (-18,-3,12): s.boite(x,6,-6,x,6,0,'charred_log',axis='z')
 s.p(-20,1,-10,'croissant_lanterne')
 s.p(25,1,-6,'legion_registre',facing='south',lit=True); s.o(26,1,-6,'paillasse','south'); s.o(28,1,-3,'rayonnage','west'); s.coffre(28,1,-4,'west','chateau'); s.o(28,1,-5,'baril'); s.haut2(28,1,-6,'legion_arsenal','west'); s.pnj(24,1,-3,'briseur_ecarlate',-90,'garde'); s.pnj(-12,1,-2,'legionnaire_de_ligne',90,'marche',.3)
@@ -301,7 +310,7 @@ for z in range(-16,-2):                                         # le pont sur le
     for x in range(-11,-4): s.p(x,AY-1,z,PV if x not in (-11,-5) else 'legion_frise'); s.p(x,AY-2,z,R4); s.vide(x,AY,z,x,AY+5,z)
     for x in (-11,-5): s.p(x,AY,z,R4+'_dalle',type='bottom') if (z*7+x)%5 else s.p(x,AY,z,R4)
 for z,x in ((-16,-11),(-16,-5),(-3,-11),(-3,-5)): s.boite(x,AY,z,x,AY+2,z,R4); s.p(x,AY+3,z,'feu_legion',facing='south',lit=True)
-# l'île : il dort au milieu, les chaînes sont rompues depuis longtemps
+# l'île : il dort au milieu ; on essaie de le dresser, rien n'a tenu (Alexandre, 30/12)
 s.pnj(-8,AY,-44,'varkhun',180,'sleep')
 for a in (25,155,215,325):
     x,z = round(-8+26*math.cos(math.radians(a))),round(-44+26*math.sin(math.radians(a)))
@@ -314,6 +323,28 @@ def seme(L):
     for x,z,n,kw in L:
         if (x,z) in SOLA and s.b.get((x,SOLA[x,z],z),('',))[0] == 'air' and s.b.get((x,SOLA[x,z]-1,z),('',))[0] in ('scorched_rock','scarlet_ash',PV): s.p(x,SOLA[x,z],z,n,**kw)
 [s.p(x,SOLA[x,z],z,'feu_legion',facing='south',lit=True) for x,z in ((-41,-103),(24,-100),(40,-60),(-60,-40),(30,-16),(38,-20),(41,-16),(34,-28)) if (x,z) in SOLA and s.b.get((x,SOLA[x,z],z),('',))[0] == 'air']
+def collier(x0,z0,r,axe,trou):
+    """collier forgé pour la bête, debout dans la cendre, brisé"""
+    for a in range(0,360,3):
+        if trou[0] <= a <= trou[1]: continue
+        c = round(r*math.cos(math.radians(a))); h = round(r*math.sin(math.radians(a))); q = (x0+c,AY+r-2+h,z0) if axe == 'x' else (x0,AY+r-2+h,z0+c)
+        if q[1] < AY-1: continue
+        for e in (0,1): p = (q[0],q[1],q[2]+e) if axe == 'x' else (q[0]+e,q[1],q[2]); s.p(*p,'legion_plaque' if min((a-trou[1])%360,(trou[0]-a)%360) < 260//(r*2) else R4)
+    for k_ in (-1,1):                                           # la pointe du fermoir, à terre
+        x,z = (x0+k_*(r+2),z0) if axe == 'x' else (x0,z0+k_*(r+2)); s.p(x,AY,z,'legion_plaque') if s.b.get((x,AY,z),('',))[0] == 'air' and s.b.get((x,AY-1,z),('air',))[0] != 'air' else None
+collier(-35,-45,3,'z',(60,120)); collier(18,-45,5,'z',(50,115)); collier(-3,-69,7,'x',(75,130))
+for x,z in ((-10,-24),(-6,-23),(-12,-22),(-3,-25)): s.p(x,AY,z,'carcasse_de_bete',facing='south') if s.b.get((x,AY,z),('',))[0] == 'air' else None
+for x,z in ((-14,-21),(-1,-22),(-17,-25),(3,-27)): s.p(x,AY,z,'ossements',facing='east') if s.b.get((x,AY,z),('',))[0] == 'air' else None
+# le poste des dresseurs, au pied de l'escalier : ils le surveillent jour et nuit
+plat(-47,-5,-35,5,lambda: s.R.choices([PV,'scorched_rock','scarlet_ash'],[3,2,2])[0])
+s.g = JARDIN; s.tente(-46,-4,5,y=AY,garnie=1); s.g = BAS
+for x in (-38,-37,-36): s.p(x,AY,4,BO+'_dalle',type='top'); s.o(x,AY,5,'tabouret','north')
+s.p(-37,AY+1,4,'legion_codex',facing='north',lit=True); s.o(-38,AY+1,4,'gamelle'); s.haut2(-39,AY,-5,'legion_arsenal','south'); s.haut2(-38,AY,-5,'legion_arsenal','south')
+for x,z,n in ((-36,-5,'caisse'),(-35,-5,'caisse'),(-35,-4,'baril'),(-41,5,'baril'),(-42,5,'caisse')): s.o(x,AY,z,n)
+s.o(-36,AY+1,-5,'caisse'); s.p(-38,AY,0,'legion_brasero',facing='south',lit=True); s.boite(-40,AY,3,-40,AY+2,3,'legion_plaque')
+for x,z in ((-43,4),(-44,4)): s.p(x,AY,z,'carcasse_de_bete',facing='east')
+for x,z,w,q,g in ((-20,-3,180,'aiguilleur_de_sang','aiguilleur.attente'),(-15,-1,180,'aiguilleur_de_sang','aiguilleur.attente'),(-13,0,180,'briseur_ecarlate','garde'),(-35,2,-90,'graveur_des_sceaux','graveur.attente'),(-37,-2,-110,'legionnaire_de_ligne','garde'),(-26,0,160,'legionnaire_de_ligne','garde')): poste(s,x,AY,z,w,q,g)
+leve_ici(s,-30,AY,-1,'mage'); leve_ici(s,-20,AY,0,'ligne')
 s.coffre(-32,AY,8,'north','caverne'); s.coffre(-31,AY,-3 if 0 else 9,'north','caverne'); s.o(-33,AY,9,'caisse'); s.o(-33,AY,8,'baril')
 for x,z in ((-33,2),(-16,-2),(3 if 0 else -7,2)): braise(s,x,AY,z,2)
 # ================================================================ le donjon

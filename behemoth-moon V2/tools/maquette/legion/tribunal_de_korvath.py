@@ -1,11 +1,11 @@
-"""Le Tribunal de Korvath : une grande arène ronde sous des gradins raides, l'anneau des chenils et des geôles, le mur du marteau au nord. On entre par le sud, entre deux pylônes."""
+"""Le Bastion de Korvath : une grande arène ronde sous des gradins raides, l'anneau des chenils et des geôles, le mur du marteau au nord. On entre par le sud, entre deux pylônes."""
 from legion.style import *
 from legion.pieces import *
-TITRE, SOUS, METIER = 'Le Tribunal de Korvath', 'Korvath, le Bourreau Écarlate', None
-FICHE = fiche("Korvath, seul au milieu, un genou à terre. Tout le reste est là pour t’empêcher d’arriver jusqu’à lui : des levées de soldats devant la porte, dans l’anneau et sur les gradins, et les Molosses derrière les herses.",
-  "le siège du juge, tout en haut, face à l’arène. Il est neuf. Korvath ne s’y est jamais assis.",
-  "le greffier a rouvert le registre à la même page. Le dernier nom inscrit est celui de Korvath, et la peine est écrite de sa main : « à genoux, jusqu’à ce qu’il appelle ».",
-  "Les Chroniques disent qu’il attend sur sa pierre, un genou à terre : voici où, et pourquoi. À ajouter si tu valides : il s’est jugé lui-même.")
+TITRE, SOUS, METIER = 'Le Bastion de Korvath', 'Korvath, le Bourreau Écarlate', None
+FICHE = fiche("Korvath, seul au milieu, un genou à terre : c’est ici qu’il attend les ordres du Chef. Tout le reste est là pour t’empêcher d’arriver jusqu’à lui : des levées de soldats devant la porte, dans l’anneau et sur les gradins, et les Molosses derrière les herses.",
+  "son siège, tout en haut, face à l’arène. Il est neuf : Korvath attend debout ou un genou à terre, jamais assis.",
+  "le scribe a relu le dernier ordre reçu du château. Il tient en un mot : « attends ».",
+  "Les Chroniques disent qu’il attend sur sa pierre, un genou à terre : voici où. C’est sa base. Il y garde ses troupes et ses Molosses jusqu’au prochain ordre.")
 s = Fort(17); INVISIBLES = {}; d_ = lambda x,z: math.hypot(x,z)
 def S(x=0,y=9,z=0): return s.R.choices([R4,PV],[9,1.4 if y < 3 else .5])[0]
 RA, RM, RG, RE = 26, 28, 39, 43                                 # arène ; mur de l'arène ; gradins jusque-là ; mur du dehors
@@ -129,7 +129,7 @@ for x in (-12,-6,6,12):
     if abs(x) == 6: s.boite(x,1,-42,x,33,-42,R4)
 for x in (-9,9): etendard(s,x,20,-42,'south'); etendard(s,x,15,-42,'south')
 for x in (-15,15): etendard(s,x-(1 if x > 0 else -1)*0,24,-42,'south') if 0 else None
-# le siège du juge, neuf, sur sept marches
+# son siège, neuf, sur sept marches
 s.g = BAS
 for j in range(4):
     for x in range(-6+j,7-j):
@@ -188,7 +188,7 @@ for cx,cz in ((-30,-19),(-25,-25)):
                 elif x == cx+2 and z == cz and y < 3: s.p(x,y,z,'legion_cachot',facing='east',part=y-1,open=False,mouvement=False)
                 elif y < 6: s.o(x,y,z,'barreaux',vers(x-cx,z-cz),raccord=0)
                 elif y == 6: s.p(x,y,z,R4)
-    s.o(cx-1,1,cz-1,'paillasse','south'); s.o(cx,1,cz+1,'gamelle'); s.o(cx,5,cz,'lanterne_haute') if 0 else None
+    s.o(cx-1,1,cz-1,'paillasse','south'); s.o(cx,1,cz+1,'gamelle'); s.pnj(cx,1,cz,'croissant_voyageur_2' if cx == -30 else 'lancier_jade_nu',-90,'repos',.3); s.o(cx,5,cz,'lanterne_haute') if 0 else None
 levee(s,*(lambda q: (q[0],1,q[1]))(A(33,214)),'ligne'); pose(37.5,216,'tabouret'); pose(37.5,232,'caisse'); pose(37.5,235,'baril')
 x,z = A(37.6,240); s.coffre(x,1,z,'south','korvath')
 # forge au nord-est
@@ -230,7 +230,7 @@ for i,(a,h) in enumerate(((45,7),(135,4),(225,8),(315,3))):     # quatre piles b
         for w in range(-2,3):
             if max(abs(u),abs(w)) == 2 and abs(u) != abs(w): s.marche(x+u,1,z+w,R4,OPP[vers(u,w)])
     s.p(x+3,1,z+1,R4+'_dalle',type='bottom'); s.p(x-3,1,z-1,PV+'_dalle',type='bottom')
-# ---------------------------------------------------------------- l'avenue des condamnés
+# ---------------------------------------------------------------- l'avenue
 s.g = JARDIN
 for z in range(52,78):
     for k in (-1,1):

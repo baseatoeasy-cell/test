@@ -2,10 +2,10 @@
 from legion.style import *
 from legion.pieces import *
 TITRE, SOUS, METIER = 'Le Fuseau d’Ysmera', 'Ysmera, la Tisseuse de Sang', None
-FICHE = fiche("Ysmera, tout en haut, endormie sous la toile. Il faut monter jusqu’à elle : à chaque étage, des brasiers lèvent ses mages et leurs gardes, et des fils tendus en travers donnent l’alerte.",
-  "le grand métier, sous l’arène. Elle y tisse l’étendard de la victoire. Il en est toujours au même rang.",
-  "les fils défaits de cette nuit sont encore au pied du métier, bien roulés. Elle tisse le jour et défait la nuit, pour que la victoire ne soit jamais en retard.",
-  "Les Chroniques disent qu’elle dort dans un cocon de sang : voici où. À ajouter si tu valides : l’étendard qu’elle défait chaque nuit, parce que la guerre s’enlise et que personne n’ose le dire.")
+FICHE = fiche("Ysmera, tout en haut, endormie sous la toile en attendant les ordres du Chef. Il faut monter jusqu’à elle : à chaque étage, des brasiers lèvent ses mages et leurs gardes, et des fils tendus en travers donnent l’alerte.",
+  "le grand métier, sous l’arène. C’est là que se tissent les étendards de toutes les légions. Un grand, rouge et noir, est encore dessus.",
+  "les mages ont roulé du fil neuf au pied du métier, prêt pour le prochain étendard.",
+  "Les Chroniques disent qu’elle dort dans un cocon de sang : voici où. C’est sa base, et celle de ses mages.")
 s = Fort(29); d_ = lambda x,z: math.hypot(x,z)
 E1,E2,E3,AR = 14,28,42,58
 def ray(y):
@@ -177,9 +177,9 @@ for x in range(-12,13):
     for j in range(1,12):
         if j <= 6: s.p(x,y+j,zt,'legion_soie')
         else: s.p(x,y+j,zt,'legion_fil',forme='y')
-for cx in (-6,0,6): etendard(s,cx,y+1,zt+1,'south'); etendard(s,cx,y+4,zt+1,'south')          # l'étendard, arrêté au même rang
+for cx in (-6,0,6): etendard(s,cx,y+1,zt+1,'south'); etendard(s,cx,y+4,zt+1,'south')          # l'étendard en cours
 for x in (-9,-3,3,9): s.o(x,y,zt+3,'tabouret')
-for x in (-10,-7,7,10): bobine(s,x,y,zt+4,0)                    # les fils défaits, roulés au pied du métier
+for x in (-10,-7,7,10): bobine(s,x,y,zt+4,0)                    # le fil neuf, roulé au pied du métier
 for x,z,h in ((-16,3,5),(-15,8,4),(-11,13,6),(-6,16,3),(4,16,5),(9,14,2),(-17,-4,3)): bobine(s,x,y,z,h)
 s.haut2(0,y,2,'legion_siege','north'); s.p(-3,y,2,'legion_codex',facing='east',lit=False); s.coffre(12,y,12,'west','ysmera'); s.coffre(-14,y,-6,'east','ysmera'); s.tonneau(12,y,11,'ysmera'); s.o(13,y,-6,'caisse')
 levee(s,-8,y,4,'mage'); levee(s,8,y,4,'mage'); levee(s,0,y,12,'ligne'); levee(s,-12,y,-2,'briseur')
