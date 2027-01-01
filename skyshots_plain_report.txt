@@ -1,0 +1,31 @@
+land vale: closest at 672, 100, 640, heart at 763, 100, 731 (reach 128)
+land vale at 763, 78, 731, camera at y=86
+land regolith: closest at 0, 100, 0, heart at 0, 100, 0 (reach 192)
+land regolith at 0, 100, 0, camera at y=69
+land wastes: closest at -832, 100, -768, heart at -923, 100, -859 (reach 128)
+land wastes at -923, 102, -859, camera at y=114
+land sea: closest at -896, 100, -672, heart at -1117, 100, -487 (reach 128)
+land sea at -1117, 63, -487, camera at y=69
+shaders in use: false, dome: color
+scarlet site -922 102 -858, cave BlockPos{x=-915, y=17, z=-854}, sea BlockPos{x=-921, y=63, z=-609}
+scarlet plan: 8 steps
+teleported to -921 103 -845 ok=true
+q235 advancements loaded: 271, recipes 541
+q235 169 wound: axolotl -1.0 by fall
+q253 recipes read: {black_nickel_blasting_black_nickel_ore=ok, black_nickel_blasting_raw_black_nickel=ok, black_nickel_block=ok, black_nickel_ingot_from_block=ok, black_nickel_smelting_black_nickel_ore=ok, black_nickel_smelting_raw_black_nickel=ok}
+q253 PASS 6 recipes of the lot
+q253 val: Flawed Gem of the Vale 0; Flawed Gem of the Vale 1; Flawed Gem of the Vale 2; Gem of the Vale 3; Flawless Gem of the Vale 4; Perfect Gem of the Vale 5; then: These two items do not go together cost in all 200
+q253   at the end: [Perfect Gem of the Vale, Unique, , Fits In:, • Chestplates, Helmets, Pickaxes, • Shields, Shovels, Swords, • Tridents, , When Socketed in:, • Chestplates: +30% Healing Received, • Helmets: +10 Max Health, • Mining Tools: +50% Mining Speed, • Shields: Upon blocking, gain Regeneration II (00:08) [⌛ 00:20], • Light Weapons: +12% Life Steal]
+q253 PASS val raised to ancient
+q253 croissant: Flawed Gem of the Crescent 0; Flawed Gem of the Crescent 1; Flawed Gem of the Crescent 2; Gem of the Crescent 3; Flawless Gem of the Crescent 4; Perfect Gem of the Crescent 5; then: These two items do not go together cost in all 200
+q253   at the end: [Perfect Gem of the Crescent, Unique, , Fits In:, • Boots, Bows, Crossbows, • Helmets, Leggings, Swords, • Tridents, , When Socketed in:, • Light Weapons: +11 Cold Damage, • Ranged Weapons: +30% Arrow Velocity, • Boots: +18% Speed, • Leggings: +80% Swim Speed, • Helmets: +30% Experience Gained]
+q253 PASS croissant raised to ancient
+q253 legion: Flawed Gem of the Legion 0; Flawed Gem of the Legion 1; Flawed Gem of the Legion 2; Gem of the Legion 3; Flawless Gem of the Legion 4; Perfect Gem of the Legion 5; then: These two items do not go together cost in all 200
+q253   at the end: [Perfect Gem of the Legion, Unique, , Fits In:, • Chestplates, Heavy Weapons, Leggings, • Shields, Swords, Tridents, , When Socketed in:, • Heavy Weapons: +12 Armor Pierce, • Light Weapons: +45% Crit Damage, • Chestplates: +9 Armor, • Shields: +6 Armor Toughness, • Leggings: +30% Knockback Resistance]
+q253 PASS legion raised to ancient
+q253 vesh: Gem of Vesh 0; Gem of Vesh 1; Gem of Vesh 2; Gem of Vesh 3; Flawless Gem of Vesh 4; Perfect Gem of Vesh 5; then: These two items do not go together cost in all 200
+q253   at the end: [Perfect Gem of Vesh, Unique, , Fits In:, • Boots, Bows, Chestplates, • Crossbows, Heavy Weapons, Swords, • Tridents, , When Socketed in:, • Heavy Weapons: +14 Fire Damage, • Light Weapons: +7% Current HP Damage, • Ranged Weapons: +22% Crit Chance, • Chestplates: +10 Ghost Health, • Boots: When attacked, gain Fire Resistance (00:15) [⌛ 00:20]]
+q253 PASS vesh raised to ancient
+q253 PASS a gem of Apotheosis itself: refused
+q235 done
+done
