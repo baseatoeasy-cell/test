@@ -804,7 +804,7 @@ final class Essais253Voisins {
         private static Entity navire;
 
         static void lancer(MinecraftServer server) {
-            var w0 = server.overworld();
+            var w0 = server.getLevel(dev.behemothmoon.world.Behemoon.LEVEL); // (a sea of water made there: the tester is at home on it)
             dis(server, q -> {
                 for (String id : new String[]{"thieves_tides:basalt_cannonball", "thieves_tides:crescent_sails"}) {
                     log(id + ": " + Essais250.bulle(i(id)));
@@ -812,7 +812,7 @@ final class Essais253Voisins {
                 ItemStack b = i("thieves_tides:cannonball"), f = i("fragment_de_basalte"), t = i("toile_du_croissant"), c = i("cordage_du_croissant"), n = i("black_nickel_ingot");
                 ItemStack r = Essais.craft(b, b, b, b, f, b, b, b, b), v = Essais.craft(t, t, t, c, n, c, t, t, t);
                 ok(r.is(i("thieves_tides:basalt_cannonball").getItem()) && r.getCount() == 8 && v.is(i("thieves_tides:crescent_sails").getItem()), "crafted: " + r + ", " + v);
-                // a sea of our own, in the air of the Overworld's sea level
+                // a sea of our own, at the land's sea level
                 int y = w0.getSeaLevel();
                 var c0 = new BlockPos(20_000, y, 20_000);
                 for (int x = -48; x <= 48; x += 16) {

@@ -215,7 +215,7 @@ public final class PasAPas {
         page(l, "anneau", "enigmaticlegacy", "anneau_coeur_noir", rang(it("anneau_coeur_noir")), rang(new ItemStack(Items.GLISTERING_MELON_SLICE), new ItemStack(Items.GOLDEN_APPLE)), donne(un(it("anneau_coeur_noir")), un(it("braise_de_vesh")), un(it("anneau_coeur_noir"))));
         page(l, "marteau", "goldenwarden", "marteau_dore", donne(un(it("goldenwarden:ancient_golden_pickaxe")), List.of(it("goldenwarden:ancient_gold_block", 4), it("coeur_de_lava_golem"), it("heliorite_block")), un(it("marteau_dore"))), photo("marteau_cadre"), rang(new ItemStack(Items.STONE)));
         page(l, "festin", "farmersdelight", "festin_des_trois_peuples plat_val plat_croissant plat_legion", rang(it("plat_val"), it("plat_croissant"), it("plat_legion"), it("farmersdelight:cooking_pot")), photo("festin_table"), photo("festin_table2"));
-        page(l, "automate", "behemoon_robotics", "tete_selenienne", rang(it("tete_selenienne"), it("selenite_block"), it("selenite_block")), photo("automate_gemmes"), photo("automate_rayon"));
+        page(l, "automate", "", "tete_selenienne", rang(it("tete_selenienne"), it("selenite_block"), it("selenite_block")), photo("automate_gemmes"), photo("automate_rayon"));
         // v2.49.0 - lot 7
         page(l, "nickel", "", "black_nickel_ore raw_black_nickel black_nickel_ingot black_nickel_block", photo("nickel_noir"), rang(dev.behemothmoon.camp.Tempering.temper(it("heliorite_pickaxe"), 3)),
                 rang(tous("bruleur_de_vesh module_lunaire cellule_heliorite disque_heliorite quille_selenite soif_ysmera").toArray(new ItemStack[0])));
@@ -237,6 +237,7 @@ public final class PasAPas {
         page(l, "glyphes", "ars_nouveau", "glyph_sceau_de_sang glyph_lumiere_de_jade glyph_maree_lunaire", photo("glyphe_sang"), photo("glyphe_jade"), photo("glyphe_maree"));
         page(l, "serment", "occultism", "serment_legionnaire", rang(it("occultism:golden_sacrificial_bowl"), it("occultism:book_of_binding_bound_afrit"), it("serment_legionnaire")), photo("serment"), photo("serviteur"));
         page(l, "picore", "occultism", "sifflet_picore_lune", rang(it("occultism:golden_sacrificial_bowl"), it("occultism:book_of_binding_bound_foliot"), it("sifflet_picore_lune")), photo("picore_epaule"), photo("picore_minerai"));
+        page(l, "pirates", "thieves_tides", "thieves_tides:basalt_cannonball thieves_tides:crescent_sails", donne(un(it("thieves_tides:cannonball", 8)), un(it("fragment_de_basalte")), un(it("thieves_tides:basalt_cannonball", 8))), photo("boulet_basalte"), photo("voiles_croissant"));
         page(l, "focus", "goety", "focus_ecarlate", rang(it("legionnaire_de_ligne_spawn_egg"), it("focus_ecarlate"), it("briseur_ecarlate_spawn_egg")), donne(un(it("focus_ecarlate")), un(it("goety:dark_wand")), un(it("legionnaire_de_ligne_spawn_egg"))), photo("releves"));
         page(l, "sang", "evilcraft", "sang_ysmera soif_ysmera", donne(un(it("sang_ysmera")), un(it("evilcraft:dark_tank")), un(it("evilcraft:bucket_blood"))), rang(it("soif_ysmera")), photo("soif_nova"));
         // the crest of the five

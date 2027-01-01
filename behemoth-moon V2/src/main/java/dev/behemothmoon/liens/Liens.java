@@ -189,7 +189,7 @@ public final class Liens {
             new Page("module", "mekanism", "module_lunaire"), new Page("cellules", "ae2", "composant_heliorite cellule_heliorite cellule_heliorite_fluide"), new Page("cellules", "refinedstorage", "disque_heliorite disque_heliorite_fluide"),
             new Page("glyphes", "ars_nouveau", "glyph_sceau_de_sang glyph_lumiere_de_jade glyph_maree_lunaire"), new Page("serment", "occultism", "serment_legionnaire"), new Page("picore", "occultism", "sifflet_picore_lune"),
             new Page("focus", "goety", "focus_ecarlate"), new Page("sang", "evilcraft", "sang_ysmera soif_ysmera"), new Page("aura", "naturesaura", "jade_sapling jade_leaves jade_blossom_leaves"),
-            new Page("quille", "immersive_aircraft", "quille_selenite"),
+            new Page("quille", "immersive_aircraft", "quille_selenite"), new Page("pirates", "thieves_tides", "fragment_de_basalte toile_du_croissant thieves_tides:basalt_cannonball thieves_tides:crescent_sails"),
             new Page("tourelles", "sentinelles", TOURELLES), new Page("tourelles2", "sentinelles", TOURELLES), // v2.47.0
             new Page("sorts", "irons_spellbooks", "thalven_geode korvath_ingot ysmera_sun legion_scale khar_zuul_meteor"),
             new Page("foyer", "", "foyer_de_vesh"), new Page("failles", "", "eclat_de_faille cle_des_mondes"), // v2.45.0
