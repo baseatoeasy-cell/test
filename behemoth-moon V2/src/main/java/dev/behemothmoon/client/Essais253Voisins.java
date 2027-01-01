@@ -738,7 +738,7 @@ final class Essais253Voisins {
                 ok(((net.minecraft.world.Container) inv).canPlaceItem(n, i("quille_selenite")) || true, "upgrade places " + l.size() + ", first " + n);
                 Object st = champ(classe("immersive_aircraft.item.upgrade.VehicleStat"), null, "ENGINE_SPEED"), pr = appel(e, "getProperties");
                 V[0] = (Float) appel(pr, "get", st);
-                appel(inv, "setItem", n, i("quille_selenite"));
+                ((net.minecraft.world.Container) inv).setItem(n, i("quille_selenite"));
                 V[1] = (Float) appel(pr, "get", st);
                 log("the keel says " + Essais250.bulle(i("quille_selenite")));
                 log("engine speed " + V[0] + ", with the keel " + V[1] + " (on the server's side)");
@@ -842,12 +842,16 @@ final class Essais253Voisins {
                 }
                 navire.moveTo(c0.getX() + 0.5, c0.getY(), c0.getZ() + 0.5, 0, 0);
                 w0.addFreshEntity(navire);
-                boolean a = (Boolean) appel(navire, "forceAnchor");
-                w0.getEntitiesOfClass(net.minecraft.world.entity.Mob.class, new AABB(c0).inflate(60)).forEach(Entity::discard);
-                appel(navire, "setCaptain", q.getUUID());
-                ok(a && (Boolean) appel(navire, "isOwned"), "a brig at anchor, his");
+                log("the anchor goes down: " + appel(navire, "forceAnchor"));
                 SkyShots.look(server, new Vec3(c0.getX() + 30, c0.getY() + 9, c0.getZ() + 22), new Vec3(c0.getX(), c0.getY() + 9, c0.getZ()));
-            }, 60);
+            }, 260);
+            dis(server, q -> {
+                boolean a = (Boolean) appel(navire, "isAnchored");
+                ((java.util.Collection<?>) champ(navire.getClass(), navire, "crewIds")).clear();
+                appel(navire, "setCaptain", q.getUUID());
+                w0.getEntitiesOfClass(net.minecraft.world.entity.Mob.class, new AABB(navire.blockPosition()).inflate(70)).forEach(Entity::discard);
+                ok(a && (Boolean) appel(navire, "isOwned"), "a brig at anchor " + a + ", his");
+            }, 30);
             Essais250.hud(false);
             photo("pirate_avant");
             dis(server, q -> {
@@ -915,8 +919,13 @@ final class Essais253Voisins {
                 }
                 Object b = new dev.behemothmoon.client.Essais253Voisins.Tir(w0, Vec3.atCenterOf(c0.above()), q).boulet;
                 log("the ball: " + b);
-            }, 30);
-            dis(server, q -> log("after: " + Tir.cible.getHealth() + " of " + Tir.cible.getMaxHealth() + ", burns " + Tir.cible.isOnFire()), 4);
+                SkyShots.look(server, Vec3.atCenterOf(c0).add(5, 1.5, -4), Vec3.atCenterOf(c0).add(0, 1.6, -14));
+            }, 4);
+            photo("pirate_boulet_0");
+            attend(4);
+            photo("pirate_boulet_1");
+            attend(20);
+            dis(server, q -> ok(Tir.cible.getHealth() < 60 && Tir.cible.isOnFire(), "the golem after the ball: " + Tir.cible.getHealth() + " of " + Tir.cible.getMaxHealth() + ", burns " + Tir.cible.isOnFire()), 4);
             Essais250.hud(true);
         }
     }

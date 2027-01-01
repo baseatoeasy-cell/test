@@ -5,7 +5,6 @@ import dev.behemothmoon.camp.Tempering;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
-import net.minecraft.tags.ItemTags;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -14,6 +13,7 @@ import net.minecraft.world.level.block.DropExperienceBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+import net.minecraftforge.common.ToolActions;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -30,7 +30,7 @@ public final class NickelNoir {
     }
 
     public static boolean assez(ItemStack s) {
-        return s != null && s.is(ItemTags.PICKAXES) && Tempering.rank(s) >= RANG;
+        return s != null && s.canPerformAction(ToolActions.PICKAXE_DIG) && Tempering.rank(s) >= RANG;
     }
 
     public static final class Minerai extends DropExperienceBlock {

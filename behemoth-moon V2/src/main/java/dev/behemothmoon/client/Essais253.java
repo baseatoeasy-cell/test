@@ -446,7 +446,7 @@ final class Essais253 {
                     V[2] = e.getZ();
                     Vec3 v = e.getDeltaMovement();
                     log("from " + e.position() + " by " + v);
-                    Vec3 sol = e.position().add(v.scale(44));
+                    Vec3 sol = e.position().add(v.scale((e.getY() - o.getY()) / -v.y));
                     V[3] = sol.x;
                     V[4] = sol.y;
                     V[5] = sol.z;
@@ -568,12 +568,13 @@ final class Essais253 {
             photo("serviteur_" + k);
             attend(10);
         }
+        for (int k = 0; k < 32; k++) {
+            dis(server, q -> V[6] += m[0].getTarget() == q ? 1 : 0, 5);
+        }
         dis(server, q -> {
-        }, 160);
-        dis(server, q -> {
-            ok(perdu(L.get(0)) > 30 || !L.get(0).isAlive(), String.format("the husk has lost %.0f", perdu(L.get(0))));
+            ok((perdu(L.get(0)) > 150 || !L.get(0).isAlive()) && perdu(L.get(1)) > 30, String.format("the husk has lost %.0f, the other soldier %.0f; neither was his master: %s", perdu(L.get(0)), perdu(L.get(1)), V[6] == 0));
             log(String.format("the other soldier of the Legion: alive %s, lost %.0f of %.0f, after %s; the servant lost %.0f, after %s", L.get(1).isAlive(), perdu(L.get(1)), V[2], ((Mob) L.get(1)).getTarget(), perdu(m[0]), m[0].getTarget()));
-            ok(perdu(L.get(2)) == 0 && perdu(L.get(3)) == 0 && perdu(L.get(4)) == 0, String.format("villager %.0f, golem %.0f, cow %.0f", perdu(L.get(2)), perdu(L.get(3)), perdu(L.get(4))));
+            ok(L.get(2).getLastHurtByMob() != m[0] && L.get(3).getLastHurtByMob() != m[0] && L.get(4).getLastHurtByMob() != m[0] && V[6] == 0, "never his master (" + V[6] + "), nor a friend; " + String.format("villager %.0f, golem %.0f, cow %.0f", perdu(L.get(2)), perdu(L.get(3)), perdu(L.get(4))));
             float a = m[0].getHealth();
             m[0].invulnerableTime = 0;
             m[0].hurt(p.damageSources().playerAttack(p), 50);

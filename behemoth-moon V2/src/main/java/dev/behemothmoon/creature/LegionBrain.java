@@ -372,7 +372,7 @@ public final class LegionBrain {
                 return false;
             }
             float range = f(m.baseSpecies().behavior, "detect", 16.0F);
-            LivingEntity p = legion(m) ? Menace.nearest(m, range, e -> foe(m, e)) : seen(m, range);
+            LivingEntity p = legion(m) || dev.behemothmoon.alliances.Serviteurs.est(m) ? Menace.nearest(m, range, e -> foe(m, e)) : seen(m, range);
             if (TRACE && m.swimmer() && Math.floorMod(m.level().getGameTime() - m.getId(), 40L) < 2) {
                 trace(m.baseSpecies().id + " looks: " + (p == null ? "nobody in sight" : p.getName().getString() + " in water " + p.isInWater()));
             }

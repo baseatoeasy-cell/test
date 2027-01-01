@@ -131,7 +131,7 @@ public final class Serviteurs {
     public static int combien(ServerPlayer p, boolean releves) {
         int n = 0;
         for (Entity e : p.serverLevel().getAllEntities()) {
-            n += est(e) && p.getUUID().equals(((BehemoonCreature) e).owner) && ((BehemoonCreature) e).releve == releves ? 1 : 0;
+            n += est(e) && e.isAlive() && p.getUUID().equals(((BehemoonCreature) e).owner) && ((BehemoonCreature) e).releve == releves ? 1 : 0;
         }
         return n;
     }
