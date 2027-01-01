@@ -1,0 +1,200 @@
+[19:43:35] [Server thread] [WARN] Behemoth Moon: mob 'twilightforest:lower_goblin_knight' not found (mod not installed or wrong id) - skipped.
+[19:43:35] [Server thread] [WARN] Behemoth Moon: mob 'iceandfire:myrmex_soldier' not found (mod not installed or wrong id) - skipped.
+[19:43:35] [Server thread] [WARN] Behemoth Moon: mob 'iceandfire:myrmex_sentinel' not found (mod not installed or wrong id) - skipped.
+[19:43:35] [Server thread] [WARN] Behemoth Moon: mob 'iceandfire:dread_ghoul' not found (mod not installed or wrong id) - skipped.
+[19:43:35] [Server thread] [WARN] Behemoth Moon: mob 'iceandfire:dread_thrall' not found (mod not installed or wrong id) - skipped.
+[19:43:35] [Server thread] [WARN] Behemoth Moon: mob 'iceandfire:dread_knight' not found (mod not installed or wrong id) - skipped.
+[19:43:35] [Server thread] [WARN] Behemoth Moon: mob 'iceandfire:dread_scuttler' not found (mod not installed or wrong id) - skipped.
+[19:43:35] [Server thread] [WARN] Behemoth Moon: mob 'cataclysm:amethyst_crab' not found (mod not installed or wrong id) - skipped.
+[19:43:35] [Server thread] [WARN] Behemoth Moon: mob 'cataclysm:koboleton' not found (mod not installed or wrong id) - skipped.
+[19:43:35] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'alexscaves' (is the mod installed? is its id different?).
+[19:43:35] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'aquamirae' (is the mod installed? is its id different?).
+[19:43:35] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'born_in_chaos_v1' (is the mod installed? is its id different?).
+[19:43:35] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'cataclysm' (is the mod installed? is its id different?).
+[19:43:35] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'iceandfire' (is the mod installed? is its id different?).
+[19:43:35] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'mowziesmobs' (is the mod installed? is its id different?).
+[19:43:35] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'mutantmonsters' (is the mod installed? is its id different?).
+[19:43:35] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'saintsdragons' (is the mod installed? is its id different?).
+[19:43:35] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'twilightforest' (is the mod installed? is its id different?).
+[19:43:35] [Server thread] [WARN] Behemoth Moon: no mob at all with the namespace 'upgrade_aquatic' (is the mod installed? is its id different?).
+[19:43:35] [Server thread] [INFO] Behemoth Moon: namespaces that have mobs: aether, behemoon_robotics, behemothmoon, biomesoplenty, create, deeperdarker, eternal_starlight, evilcraft, mekanism, minecraft, occultism, powah, undergarden
+[19:43:35] [Server thread] [INFO] Behemoth Moon: fix the list in config/behemothmoon-common.toml, then restart the world.
+[19:43:35] [Server thread] [INFO] [Behemoth Moon] robot: 120 ores, 133 rocks it may dig, 180 items that show an ore (171 ms)
+[19:43:35] [Server thread] [INFO] Possible lunar events for dimension "minecraft:overworld" are [behemothmoon:behemoth_moon, enhancedcelestials:super_blood_moon, enhancedcelestials:blue_moon, enhancedcelestials:blood_moon, enhancedcelestials:super_moon, enhancedcelestials:harvest_moon, enhancedcelestials:super_harvest_moon, enhancedcelestials:super_blue_moon].
+[19:43:35] [Server thread] [INFO] Changing view distance to 8, from 10
+[19:43:35] [Server thread] [INFO] Changing simulation distance to 6, from 0
+[19:43:35] [Render thread] [WARN] Unable to parse the boolean system property 'java.net.preferIPv6Addresses':system - using the default value: false
+[19:43:36] [Netty Local Client IO #0] [INFO] Connected to a modded server.
+[19:43:36] [Server thread] [INFO] SkyTester[local:E:a97364b2] logged in with entity id 273 at (7.5, 103.0, -1.5)
+[19:43:36] [Server thread] [INFO] Building books ...
+[19:43:36] [Server thread] [INFO] Books built.
+[19:43:36] [Server thread] [INFO] SkyTester joined the game
+[19:43:36] [Render thread] [INFO] Started 1 worker threads
+[19:43:37] [Render thread] [INFO] Started wikis recipes collecting...
+[19:43:38] [Render thread] [INFO] Wiki recipes collecting completed in : 90 ms
+[19:43:38] [Render thread] [INFO] Building books ...
+[19:43:38] [Render thread] [INFO] Books built.
+[19:43:38] [Render thread] [INFO] Pre-rendering markdown ...
+[19:43:38] [Render thread] [INFO] Finished pre-rendering markdown.
+[19:43:38] [Render thread] [INFO] Loading infobook /data/cyclopscore/info/test.xml
+[19:43:38] [Render thread] [INFO] Loading infobook /data/evilcraft/info/book.xml
+[19:43:38] [Render thread] [WARN] Invalid appendix info_book.evilcraft.second_age.tools.broom from mod evilcraft in an infobook: The broom modifier evilcraft:witherer has no valid items
+[19:43:38] [Render thread] [WARN] Invalid appendix info_book.evilcraft.second_age.tools.broom from mod evilcraft in an infobook: The broom modifier evilcraft:hungerer has no valid items
+[19:43:38] [Render thread] [WARN] Invalid appendix info_book.evilcraft.second_age.tools.broom from mod evilcraft in an infobook: The broom modifier evilcraft:kamikaze has no valid items
+[19:43:38] [Render thread] [WARN] Invalid appendix info_book.evilcraft.second_age.tools.broom from mod evilcraft in an infobook: The broom modifier evilcraft:withershield has no valid items
+[19:43:38] [Render thread] [INFO] Skipped section info_book.evilcraftcompat.mod_integrations.blood_magic due to unsatisfied mod condition.
+[19:43:38] [Render thread] [INFO] Skipped section info_book.evilcraftcompat.mod_integrations.jei due to unsatisfied mod condition.
+[19:43:38] [Render thread] [INFO] 19 Broom modifiers can be applied!
+[19:43:38] [Render thread] [INFO] Possible lunar events for dimension "minecraft:overworld" are [behemothmoon:behemoth_moon, enhancedcelestials:super_blood_moon, enhancedcelestials:blue_moon, enhancedcelestials:blood_moon, enhancedcelestials:super_moon, enhancedcelestials:harvest_moon, enhancedcelestials:super_harvest_moon, enhancedcelestials:super_blue_moon].
+[19:43:38] [Render thread] [INFO] [System] [CHAT] §f-§e-§f-§e-§f-§e-§f-§e-§f-§e-§f-§e-§f-[Mekanism]§f-§e-§f-§e-§f-§e-§f-§e-§f-§e-§f-§e-§f-
+[19:43:38] [Render thread] [INFO] [System] [CHAT] Happy New Year, SkyTester!
+[19:43:38] [Render thread] [INFO] [System] [CHAT] Best wishes to you as we enter this
+[19:43:38] [Render thread] [INFO] [System] [CHAT] new and exciting year of 2027! :)
+[19:43:38] [Render thread] [INFO] [System] [CHAT] -aidancbrady
+[19:43:38] [Render thread] [INFO] [System] [CHAT] §f-§e-§f-§e-§f-§e-§f-§e-§f-§e-§f-§e-§f-[=======]§f-§e-§f-§e-§f-§e-§f-§e-§f-§e-§f-§e-§f-
+[19:43:39] [Render thread] [INFO] Loaded 21 advancements
+[19:43:40] [Server thread] [INFO] SkyTester has made the advancement [Castle of Glass]
+[19:43:40] [Server thread] [INFO] SkyTester has made the advancement [Smells Like Hydrogen Ions]
+[19:43:40] [Server thread] [INFO] SkyTester has made the advancement [Cradle of Legion]
+[19:43:40] [Server thread] [INFO] SkyTester has made the advancement [The Mariana Trench]
+[19:43:40] [Server thread] [INFO] SkyTester has completed the challenge [Starlight Explorer]
+[19:43:40] [Render thread] [INFO] [System] [CHAT] SkyTester has made the advancement [Castle of Glass]
+[19:43:40] [Render thread] [INFO] [System] [CHAT] SkyTester has made the advancement [Smells Like Hydrogen Ions]
+[19:43:40] [Render thread] [INFO] [System] [CHAT] SkyTester has made the advancement [Cradle of Legion]
+[19:43:40] [Render thread] [INFO] [System] [CHAT] SkyTester has made the advancement [The Mariana Trench]
+[19:43:40] [Render thread] [INFO] [System] [CHAT] SkyTester has completed the challenge [Starlight Explorer]
+[19:43:40] [Render thread] [INFO] Loaded 48 advancements
+[19:43:43] [Server thread] [INFO] [SkyShots] land vale: closest at 672, 100, 640, heart at 763, 100, 731 (reach 128)
+[19:43:45] [Server thread] [INFO] [SkyShots] land vale at 763, 78, 731, camera at y=86
+[19:43:46] [Server thread] [INFO] [SkyShots] land regolith: closest at 0, 100, 0, heart at 0, 100, 0 (reach 192)
+[19:44:16] [Server thread] [INFO] [SkyShots] land regolith at 0, 100, 0, camera at y=69
+[19:44:16] [Server thread] [INFO] [SkyShots] land wastes: closest at -832, 100, -768, heart at -923, 100, -859 (reach 128)
+[19:44:17] [Server thread] [INFO] [SkyShots] land wastes at -923, 102, -859, camera at y=114
+[19:44:17] [Server thread] [INFO] [SkyShots] land sea: closest at -896, 100, -672, heart at -1117, 100, -487 (reach 128)
+[19:44:18] [Server thread] [INFO] [SkyShots] land sea at -1117, 63, -487, camera at y=69
+[19:44:18] [Server thread] [WARN] Can't keep up! Is the server overloaded? Running 35014ms or 700 ticks behind
+[19:44:18] [Render thread] [INFO] [SkyShots] shaders in use: false, dome: color
+[19:44:21] [Server thread] [INFO] [SkyShots] scarlet site -922 102 -858, cave BlockPos{x=-915, y=17, z=-854}, sea BlockPos{x=-921, y=63, z=-609}
+[19:44:21] [Render thread] [INFO] [SkyShots] scarlet plan: 26 steps
+[19:44:24] [Render thread] [INFO] [SkyShots] teleported to -921 103 -845 ok=true
+[19:44:24] [Server thread] [INFO] Saving and pausing game...
+[19:44:24] [Render thread] [INFO] Loaded 178 advancements
+[19:44:24] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:overworld
+[19:44:25] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/aether:the_aether
+[19:44:25] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:the_nether
+[19:44:25] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:the_end
+[19:44:25] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/behemothmoon:memoire
+[19:44:25] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/deeperdarker:otherside
+[19:44:25] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/eternal_starlight:starlight
+[19:44:25] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/undergarden:undergarden
+[19:44:25] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/behemothmoon:behemoon
+[19:44:26] [Render thread] [INFO] Loaded 178 advancements
+[19:44:30] [Server thread] [INFO] [SkyShots] q235 advancements loaded: 293, recipes 615
+[19:44:33] [Server thread] [INFO] [SkyShots] q253 ORES the robot mines: 120
+[19:44:33] [Server thread] [INFO] [SkyShots] q253   aether (3): ambrosium_ore, gravitite_ore, zanite_ore
+[19:44:33] [Server thread] [INFO] [SkyShots] q253   behemothmoon (12): behemoth_ore, black_nickel_ore, deep_behemoth_ore, deep_heliorite_ore, deep_lunar_coal_ore, deep_lunar_silver_ore, deep_sanguinite_ore, deep_selenite_ore, lunar_coal_ore, lunar_silver_ore, sanguinite_ore, selenite_ore
+[19:44:33] [Server thread] [INFO] [SkyShots] q253   create (2): deepslate_zinc_ore, zinc_ore
+[19:44:33] [Server thread] [INFO] [SkyShots] q253   deeperdarker (16): gloomslate_coal_ore, gloomslate_copper_ore, gloomslate_diamond_ore, gloomslate_emerald_ore, gloomslate_gold_ore, gloomslate_iron_ore, gloomslate_lapis_ore, gloomslate_redstone_ore, sculk_stone_coal_ore, sculk_stone_copper_ore, sculk_stone_diamond_ore, sculk_stone_emerald_ore, sculk_stone_gold_ore, sculk_stone_iron_ore, sculk_stone_lapis_ore, sculk_stone_redstone_ore
+[19:44:33] [Server thread] [INFO] [SkyShots] q253   eternal_starlight (26): eternal_ice_deepsilver_ore, eternal_ice_redstone_ore, eternal_ice_saltpeter_ore, eternal_ice_starcore_ore, eternal_ice_starlit_diamond_ore, grimstone_deepsilver_ore, grimstone_malarite_ore, grimstone_redstone_ore, grimstone_saltpeter_ore, grimstone_starcore_ore, grimstone_starlit_diamond_ore, haze_ice_deepsilver_ore, haze_ice_redstone_ore, haze_ice_saltpeter_ore, haze_ice_starcore_ore, haze_ice_starlit_diamond_ore, nightfall_mud_deepsilver_ore, nightfall_mud_malarite_ore, packed_nightfall_mud_deepsilver_ore, packed_nightfall_mud_malarite_ore, voidstone_deepsilver_ore, voidstone_malarite_ore, voidstone_redstone_ore, voidstone_saltpeter_ore, voidstone_starcore_ore, voidstone_starlit_diamond_ore
+[19:44:33] [Server thread] [INFO] [SkyShots] q253   evilcraft (2): dark_ore, dark_ore_deepslate
+[19:44:33] [Server thread] [INFO] [SkyShots] q253   mekanism (10): deepslate_fluorite_ore, deepslate_lead_ore, deepslate_osmium_ore, deepslate_tin_ore, deepslate_uranium_ore, fluorite_ore, lead_ore, osmium_ore, tin_ore, uranium_ore
+[19:44:33] [Server thread] [INFO] [SkyShots] q253   minecraft (19): ancient_debris, coal_ore, copper_ore, deepslate_coal_ore, deepslate_copper_ore, deepslate_diamond_ore, deepslate_emerald_ore, deepslate_gold_ore, deepslate_iron_ore, deepslate_lapis_ore, deepslate_redstone_ore, diamond_ore, emerald_ore, gold_ore, iron_ore, lapis_ore, nether_gold_ore, nether_quartz_ore, redstone_ore
+[19:44:33] [Server thread] [INFO] [SkyShots] q253   mysticalagriculture (5): deepslate_inferium_ore, deepslate_prosperity_ore, inferium_ore, prosperity_ore, soulium_ore
+[19:44:33] [Server thread] [INFO] [SkyShots] q253   occultism (4): iesnium_ore, iesnium_ore_natural, silver_ore, silver_ore_deepslate
+[19:44:33] [Server thread] [INFO] [SkyShots] q253   powah (6): deepslate_uraninite_ore, deepslate_uraninite_ore_dense, deepslate_uraninite_ore_poor, uraninite_ore, uraninite_ore_dense, uraninite_ore_poor
+[19:44:33] [Server thread] [INFO] [SkyShots] q253   undergarden (15): depthrock_cloggrum_ore, depthrock_coal_ore, depthrock_diamond_ore, depthrock_gold_ore, depthrock_iron_ore, depthrock_regalium_ore, depthrock_utherium_ore, shiverstone_cloggrum_ore, shiverstone_coal_ore, shiverstone_diamond_ore, shiverstone_froststeel_ore, shiverstone_iron_ore, shiverstone_regalium_ore, shiverstone_utherium_ore, tremblecrust_utherium_ore
+[19:44:33] [Server thread] [INFO] [SkyShots] q253 ROCKS it digs to reach them: 133
+[19:44:33] [Server thread] [INFO] [SkyShots] q253   aether (5): aether_dirt, aether_grass_block, enchanted_aether_grass_block, holystone, mossy_holystone
+[19:44:33] [Server thread] [INFO] [SkyShots] q253   behemothmoon (15): crescent_crystal, crescent_moss, deep_lunar_stone, ember_vein, jade_moss, lumen_crystal, lunar_stone, pale_sand, regolith, roche_de_braise, scarlet_ash, scorched_rock, selenian_grass_block, selenian_soil, selenite
+[19:44:33] [Server thread] [INFO] [SkyShots] q253   biomesoplenty (12): black_sand, black_sandstone, brimstone, dried_salt, flesh, glowing_moss_block, mossy_black_sand, orange_sand, orange_sandstone, origin_grass_block, porous_flesh, white_sand
+[19:44:33] [Server thread] [INFO] [SkyShots] q253   create (7): asurine, crimsite, limestone, ochrum, scorchia, scoria, veridium
+[19:44:33] [Server thread] [INFO] [SkyShots] q253   deeperdarker (7): blooming_moss_block, blooming_sculk_stone, echo_soil, gloomslate, gloomy_sculk, infested_sculk, sculk_stone
+[19:44:33] [Server thread] [INFO] [SkyShots] q253   eternal_starlight (27): abysslate, blue_crystal_moss_block, cave_moss_block, cryobysslate, dimslag, dusted_gravel, eternal_ice, fantasy_grass_block, glowing_grimstone, glowing_mossy_dusted_gravel, glowing_voidstone, golden_grass_block, grimstone, haze_ice, mossy_dusted_gravel, muddy_banyin_roots, nightfall_dirt, nightfall_grass_block, nightfall_podzol, packed_nightfall_mud, radianite, red_crystal_moss_block, tenacious_nightfall_grass_block, thermabysslate, twilight_sand, twilight_sandstone, voidstone
+[19:44:33] [Server thread] [INFO] [SkyShots] q253   evilcraft (2): infested_nether_netherrack, infested_nether_soul_sand
+[19:44:33] [Server thread] [INFO] [SkyShots] q253   minecraft (45): andesite, basalt, blackstone, calcite, clay, coarse_dirt, crimson_nylium, cyan_terracotta, deepslate, diorite, dirt, dripstone_block, end_stone, granite, grass_block, gravel, ice, light_blue_terracotta, light_gray_terracotta, magma_block, moss_block, muddy_mangrove_roots, mycelium, nether_wart_block, netherrack, obsidian, orange_terracotta, packed_ice, podzol, red_sand, red_sandstone, rooted_dirt, sand, sandstone, sculk, smooth_basalt, snow_block, soul_sand, soul_soil, stone, terracotta, tuff, warped_nylium, warped_wart_block, white_terracotta
+[19:44:33] [Server thread] [INFO] [SkyShots] q253   mysticalagriculture (1): soulstone
+[19:44:33] [Server thread] [INFO] [SkyShots] q253   powah (1): dry_ice
+[19:44:33] [Server thread] [INFO] [SkyShots] q253   undergarden (11): ashen_deepturf_block, coarse_deepsoil, deepsoil, deepturf, deepturf_block, depthrock, frozen_deepturf_block, loose_tremblecrust, sediment, shiverstone, tremblecrust
+[19:44:33] [Server thread] [INFO] [SkyShots] q253 PASS the game was read
+[19:44:34] [Server thread] [INFO] [SkyShots] q253 PASS the robot knows them all, and takes each as a sample; not: []
+[19:44:34] [Server thread] [INFO] [SkyShots] q253 PASS it still touches nothing built; it would dig []
+[19:44:39] [Server thread] [INFO] [SkyShots] q253 minecraft:overworld: ground of 1729856 blocks, the robot digs 99.19%; not: [biomesoplenty:red_maple_leaves 6716, biomesoplenty:maple_log 1695, minecraft:amethyst_block 1108, minecraft:spruce_leaves 1076, biomesoplenty:red_maple_leaf_pile 668, minecraft:grass 597, minecraft:fern 546, minecraft:spruce_log 388, minecraft:infested_deepslate 261, minecraft:infested_stone 228, minecraft:glow_lichen 128, minecraft:cobblestone 124, minecraft:budding_amethyst 102, biomesoplenty:glowing_moss_carpet 53]
+[19:44:39] [Server thread] [INFO] [SkyShots] q253 minecraft:overworld: ores [minecraft:coal_ore 7646, minecraft:copper_ore 4593, mekanism:tin_ore 3363, minecraft:iron_ore 2735, minecraft:deepslate_iron_ore 2673, occultism:silver_ore_deepslate 2585, mysticalagriculture:inferium_ore 2293, mysticalagriculture:deepslate_prosperity_ore 2260, mekanism:deepslate_fluorite_ore 2208, create:deepslate_zinc_ore 1927, mekanism:deepslate_uranium_ore 1861, create:zinc_ore 1798, minecraft:deepslate_redstone_ore 1708, mekanism:osmium_ore 1558, mysticalagriculture:deepslate_inferium_ore 1475, mekanism:deepslate_lead_ore 1437, minecraft:deepslate_gold_ore 1113, mekanism:deepslate_tin_ore 1055, mekanism:deepslate_osmium_ore 1034, minecraft:deepslate_diamond_ore 772, mysticalagriculture:prosperity_ore 770, evilcraft:dark_ore_deepslate 764, mekanism:lead_ore 740, minecraft:deepslate_lapis_ore 737, powah:deepslate_uraninite_ore_poor 547, minecraft:lapis_ore 538, powah:uraninite_ore_poor 524, minecraft:deepslate_copper_ore 452, evilcraft:dark_ore 434, powah:deepslate_uraninite_ore 417, minecraft:gold_ore 161, mekanism:fluorite_ore 147, minecraft:redstone_ore 144, occultism:silver_ore 125, powah:uraninite_ore 98, minecraft:deepslate_coal_ore 69, powah:deepslate_uraninite_ore_dense 66, minecraft:diamond_ore 19, mekanism:uranium_ore 2]
+[19:44:41] [Server thread] [WARN] Can't keep up! Is the server overloaded? Running 7723ms or 154 ticks behind
+[19:44:42] [Server thread] [INFO] SkyTester has reached the goal [A Vein to Follow]
+[19:44:42] [Render thread] [INFO] [System] [CHAT] SkyTester has reached the goal [A Vein to Follow]
+[19:44:43] [Render thread] [INFO] Loaded 178 advancements
+[19:45:29] [Server thread] [INFO] [SkyShots] q253 PASS minecraft:overworld: robots that bring back ore where the world put it: 4 of 4: minecraft:diamond_ore: 7 diamond brought (status.behemoon_robotics.searching_ore); powah:deepslate_uraninite_ore_dense: 16 uraninite_raw brought (status.behemoon_robotics.moving); minecraft:deepslate_coal_ore: 32 coal brought (status.behemoon_robotics.moving); powah:uraninite_ore: 18 uraninite_raw brought (status.behemoon_robotics.moving);
+[19:45:30] [Server thread] [INFO] [SkyShots] q253 aether:the_aether: ground of 220248 blocks, the robot digs 96.59%; not: [aether:icestone 6356, aether:skyroot_leaves 356, aether:skyroot_log 199, aether:golden_oak_leaves 165, aether:quicksoil 150, minecraft:grass 116, aether:holiday_leaves 69, aether:cold_aercloud 31, aether:golden_oak_log 22, aether:decorated_holiday_leaves 19, aether:blue_aercloud 15, minecraft:tall_grass 6, minecraft:snow 5, aether:white_flower 3]
+[19:45:30] [Server thread] [INFO] [SkyShots] q253 aether:the_aether: ores [aether:ambrosium_ore 2262, aether:zanite_ore 393, aether:gravitite_ore 78]
+[19:45:32] [Server thread] [INFO] [SkyShots] q235 1436 wound: bat -4.0 by lava
+[19:45:33] [Server thread] [INFO] [SkyShots] q235 1446 wound: bat -4.0 by lava
+[19:45:39] [Server thread] [INFO] [SkyShots] q235 1565 wound: bat -4.0 by lava
+[19:45:40] [Server thread] [INFO] [SkyShots] q235 1590 wound: bat -4.0 by lava
+[19:46:01] [Server thread] [INFO] [SkyShots] q235 2016 wound: bat -4.0 by lava
+[19:46:02] [Server thread] [INFO] [SkyShots] q235 2026 wound: bat -4.0 by lava
+[19:46:20] [Server thread] [INFO] [SkyShots] q253 PASS aether:the_aether: robots that bring back ore where the world put it: 3 of 3: aether:gravitite_ore: 1 gravitite_ore brought (status.behemoon_robotics.mining); aether:zanite_ore: 2 zanite_gemstone brought (status.behemoon_robotics.mining); aether:ambrosium_ore: 8 ambrosium_shard brought (status.behemoon_robotics.mining);
+[19:46:23] [Server thread] [INFO] [SkyShots] q253 minecraft:the_nether: ground of 896149 blocks, the robot digs 98.16%; not: [biomesoplenty:rose_quartz_block 6083, biomesoplenty:large_rose_quartz_bud 4296, biomesoplenty:rose_quartz_cluster 1449, biomesoplenty:medium_rose_quartz_bud 1397, biomesoplenty:small_rose_quartz_bud 1352, biomesoplenty:bramble 522, biomesoplenty:willow_vine 517, minecraft:glowstone 294, biomesoplenty:sprout 228, biomesoplenty:bramble_leaves 161, biomesoplenty:dead_grass 76, biomesoplenty:hellbark_leaves 45, minecraft:red_mushroom 36, biomesoplenty:hellbark_log 24]
+[19:46:23] [Server thread] [INFO] [SkyShots] q253 minecraft:the_nether: ores [minecraft:nether_quartz_ore 5607, mysticalagriculture:soulium_ore 3666, minecraft:nether_gold_ore 1971, minecraft:ancient_debris 75, occultism:iesnium_ore_natural 23]
+[19:46:23] [Server thread] [WARN] Can't keep up! Is the server overloaded? Running 2533ms or 50 ticks behind
+[19:46:44] [Server thread] [INFO] [SkyShots] q235 2815 wound: bat -4.0 by lava
+[19:46:44] [Server thread] [INFO] [SkyShots] q235 2825 wound: bat -4.0 by lava
+[19:47:05] [Server thread] [INFO] [SkyShots] q235 3244 wound: bat -4.0 by lava
+[19:47:06] [Server thread] [INFO] [SkyShots] q235 3254 wound: bat -4.0 by lava
+[19:47:11] [Server thread] [INFO] [SkyShots] q235 3370 wound: bat -4.0 by lava
+[19:47:12] [Server thread] [INFO] [SkyShots] q235 3380 wound: bat -4.0 by lava
+[19:47:13] [Server thread] [INFO] [SkyShots] q253 PASS minecraft:the_nether: robots that bring back ore where the world put it: 4 of 4: minecraft:ancient_debris: 2 netherite_scrap brought (status.behemoon_robotics.moving); minecraft:nether_gold_ore: 93 gold_nugget brought (status.behemoon_robotics.mining); mysticalagriculture:soulium_ore: 51 soulium_dust brought (status.behemoon_robotics.moving); minecraft:nether_quartz_ore: 52 quartz brought (status.behemoon_robotics.moving);
+[19:47:14] [Server thread] [INFO] [SkyShots] q253 minecraft:the_end: ground of 266763 blocks, the robot digs 99.82%; not: [minecraft:chorus_plant 481, minecraft:chorus_flower 4]
+[19:47:14] [Server thread] [INFO] [SkyShots] q253 minecraft:the_end: ores []
+[19:48:04] [Server thread] [INFO] [SkyShots] q253 minecraft:the_end: no dry ore in these 9 chunks for a robot
+[19:48:04] [Server thread] [INFO] [SkyShots] q253 behemothmoon:memoire: ground of 0 blocks, the robot digs 0.00%; not: []
+[19:48:04] [Server thread] [INFO] [SkyShots] q253 behemothmoon:memoire: ores []
+[19:48:54] [Server thread] [INFO] [SkyShots] q253 behemothmoon:memoire: no dry ore in these 9 chunks for a robot
+[19:48:56] [Worker-Main-1] [WARN] Empty height range: [0 above bottom--8 absolute]
+[19:48:59] [Server thread] [INFO] [SkyShots] q253 deeperdarker:otherside: ground of 1404751 blocks, the robot digs 99.80%; not: [deeperdarker:gloomy_grass 1662, deeperdarker:sculk_grime 420, deeperdarker:gloomy_cactus 192, deeperdarker:sculk_jaw 138, minecraft:bone_block 134, deeperdarker:gloomy_geyser 104, deeperdarker:sculk_vines_plant 82, deeperdarker:sculk_vines 30, minecraft:sculk_vein 9, minecraft:sculk_sensor 2, minecraft:sculk_catalyst 1]
+[19:48:59] [Server thread] [INFO] [SkyShots] q253 deeperdarker:otherside: ores [deeperdarker:gloomslate_coal_ore 3666, deeperdarker:gloomslate_iron_ore 2802, deeperdarker:gloomslate_copper_ore 1134, deeperdarker:gloomslate_lapis_ore 1132, deeperdarker:gloomslate_gold_ore 1107, deeperdarker:sculk_stone_coal_ore 857, deeperdarker:sculk_stone_iron_ore 682, deeperdarker:gloomslate_redstone_ore 650, deeperdarker:gloomslate_diamond_ore 289, deeperdarker:sculk_stone_lapis_ore 274, deeperdarker:sculk_stone_gold_ore 186, deeperdarker:sculk_stone_copper_ore 177, deeperdarker:sculk_stone_redstone_ore 161, deeperdarker:sculk_stone_diamond_ore 57, deeperdarker:gloomslate_emerald_ore 44, deeperdarker:sculk_stone_emerald_ore 10, minecraft:coal_ore 8, minecraft:deepslate_diamond_ore 4]
+[19:48:59] [Server thread] [WARN] Can't keep up! Is the server overloaded? Running 4408ms or 88 ticks behind
+[19:49:38] [Server thread] [INFO] [SkyShots] q235 6207 wound: cow -2.0 by goat
+[19:49:49] [Server thread] [INFO] [SkyShots] q253 PASS deeperdarker:otherside: robots that bring back ore where the world put it: 4 of 4: deeperdarker:gloomslate_emerald_ore: 5 emerald brought (status.behemoon_robotics.planning_route); deeperdarker:gloomslate_diamond_ore: 8 diamond brought (status.behemoon_robotics.mining); deeperdarker:gloomslate_redstone_ore: 32 redstone brought (status.behemoon_robotics.searching_ore); deeperdarker:gloomslate_gold_ore: 16 raw_gold brought (status.behemoon_robotics.moving);
+[19:49:53] [Server thread] [INFO] [SkyShots] q253 eternal_starlight:starlight: ground of 1255465 blocks, the robot digs 98.54%; not: [eternal_starlight:northland_leaves 11971, eternal_starlight:northland_log 3686, minecraft:grass 1135, eternal_starlight:cave_moss_plant 439, eternal_starlight:berries_vines_plant 242, eternal_starlight:voidstone_spike 141, eternal_starlight:bouldershroom_block 108, eternal_starlight:molten_stellagmite 107, eternal_starlight:cave_moss 101, eternal_starlight:berries_vines 96, eternal_starlight:stellagmite 88, eternal_starlight:cave_moss_vein 61, eternal_starlight:bouldershroom_roots_plant 42, minecraft:tall_grass 32]
+[19:49:53] [Server thread] [INFO] [SkyShots] q253 eternal_starlight:starlight: ores [eternal_starlight:voidstone_saltpeter_ore 7127, eternal_starlight:grimstone_saltpeter_ore 4080, eternal_starlight:voidstone_deepsilver_ore 3774, eternal_starlight:voidstone_redstone_ore 1502, eternal_starlight:voidstone_starcore_ore 913, eternal_starlight:voidstone_starlit_diamond_ore 838, eternal_starlight:grimstone_deepsilver_ore 728, eternal_starlight:grimstone_redstone_ore 545, eternal_starlight:grimstone_starcore_ore 175, eternal_starlight:grimstone_starlit_diamond_ore 149]
+[19:49:53] [Server thread] [WARN] Can't keep up! Is the server overloaded? Running 3416ms or 68 ticks behind
+[19:50:43] [Server thread] [INFO] [SkyShots] q235 7438 wound: cow -2.0 by goat
+[19:50:43] [Server thread] [INFO] [SkyShots] q253 PASS eternal_starlight:starlight: robots that bring back ore where the world put it: 4 of 4: eternal_starlight:grimstone_starlit_diamond_ore: 2 starlit_diamond brought (status.behemoon_robotics.mining); eternal_starlight:grimstone_starcore_ore: 7 starcore brought (status.behemoon_robotics.planning_route); eternal_starlight:grimstone_redstone_ore: 34 redstone brought (status.behemoon_robotics.moving); eternal_starlight:grimstone_deepsilver_ore: 16 raw_deepsilver brought (status.behemoon_robotics.mining);
+[19:50:46] [Server thread] [INFO] [SkyShots] q253 undergarden:undergarden: ground of 1015516 blocks, the robot digs 99.54%; not: [undergarden:droopvine_plant 2769, undergarden:droopvine 763, undergarden:depthrock_pebbles 325, undergarden:tall_shimmerweed 275, undergarden:shimmerweed 236, undergarden:underbean_bush 161, undergarden:gloomgourd 43, undergarden:veil_mushroom 36, undergarden:indigo_mushroom 30, undergarden:blood_mushroom 29, undergarden:ink_mushroom 24, undergarden:ditchbulb_plant 2]
+[19:50:46] [Server thread] [INFO] [SkyShots] q253 undergarden:undergarden: ores [undergarden:depthrock_coal_ore 18162, undergarden:depthrock_cloggrum_ore 1683, undergarden:depthrock_iron_ore 877, undergarden:shiverstone_coal_ore 615, undergarden:depthrock_utherium_ore 419, undergarden:depthrock_gold_ore 196, undergarden:depthrock_regalium_ore 139, undergarden:shiverstone_cloggrum_ore 76, undergarden:depthrock_diamond_ore 68, undergarden:shiverstone_iron_ore 32, undergarden:shiverstone_utherium_ore 20, undergarden:shiverstone_diamond_ore 4, undergarden:shiverstone_regalium_ore 2]
+[19:50:46] [Server thread] [WARN] Can't keep up! Is the server overloaded? Running 2342ms or 46 ticks behind
+[19:51:35] [Server thread] [INFO] [SkyShots] q253 PASS undergarden:undergarden: robots that bring back ore where the world put it: 4 of 4: undergarden:shiverstone_diamond_ore: 4 diamond brought (status.behemoon_robotics.mining); undergarden:shiverstone_utherium_ore: 4 utherium_crystal brought (status.behemoon_robotics.moving); undergarden:shiverstone_iron_ore: 8 iron_nugget brought (status.behemoon_robotics.moving); undergarden:depthrock_diamond_ore: 8 diamond brought (status.behemoon_robotics.mining);
+[19:51:39] [Server thread] [INFO] [SkyShots] q253 behemothmoon:behemoon: ground of 1374002 blocks, the robot digs 97.45%; not: [behemothmoon:jade_vines 11047, behemothmoon:jade_leaves 6204, behemothmoon:jade_log 6046, behemothmoon:selenian_grass 5160, behemothmoon:jade_fern 2488, behemothmoon:moonbloom 1253, behemothmoon:jade_blossom_leaves 1037, behemothmoon:starpetal 857, behemothmoon:jade_spike 497, behemothmoon:selenite_lichen 272, behemothmoon:tall_selenian_grass 105, behemothmoon:jade_bell 21, behemothmoon:starlace 17, behemothmoon:lunar_lily 14]
+[19:51:39] [Server thread] [INFO] [SkyShots] q253 behemothmoon:behemoon: ores [behemothmoon:lunar_coal_ore 7773, behemothmoon:deep_lunar_coal_ore 3030, behemothmoon:selenite_ore 2444, behemothmoon:deep_behemoth_ore 797, behemothmoon:behemoth_ore 743, behemothmoon:deep_selenite_ore 600, minecraft:ancient_debris 35, behemothmoon:deep_heliorite_ore 9]
+[19:51:39] [Server thread] [WARN] Can't keep up! Is the server overloaded? Running 2946ms or 58 ticks behind
+[19:52:20] [Server thread] [INFO] [SkyShots] q235 9280 wound: cow -2.0 by goat
+[19:52:28] [Server thread] [INFO] [SkyShots] q253 PASS behemothmoon:behemoon: robots that bring back ore where the world put it: 4 of 4: behemothmoon:deep_heliorite_ore: 1 heliorite brought (status.behemoon_robotics.mine_done); minecraft:ancient_debris: 1 netherite_scrap brought (status.behemoon_robotics.moving); behemothmoon:deep_selenite_ore: 12 selenite_gem brought (status.behemoon_robotics.mining); behemothmoon:behemoth_ore: 5 behemoth_shard brought (status.behemoon_robotics.mining);
+[19:52:29] [Render thread] [INFO] [SkyShots] q235 done
+[19:52:34] [Render thread] [INFO] [SkyShots] done
+[19:52:34] [Render thread] [INFO] Stopping!
+[19:52:34] [Server thread] [INFO] SkyTester lost connection: Disconnected
+[19:52:34] [Server thread] [INFO] SkyTester left the game
+[19:52:34] [Server thread] [INFO] Stopping singleplayer server as player logged out
+[19:52:34] [Server thread] [INFO] Stopping server
+[19:52:34] [Server thread] [INFO] Saving players
+[19:52:34] [Server thread] [INFO] Saving worlds
+[19:52:36] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:overworld
+[19:52:36] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/aether:the_aether
+[19:52:36] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:the_nether
+[19:52:36] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/minecraft:the_end
+[19:52:36] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/behemothmoon:memoire
+[19:52:36] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/deeperdarker:otherside
+[19:52:36] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/eternal_starlight:starlight
+[19:52:36] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/undergarden:undergarden
+[19:52:36] [Server thread] [INFO] Saving chunks for level 'ServerLevel[skyshots_plain]'/behemothmoon:behemoon
+[19:52:36] [Server thread] [INFO] ThreadedAnvilChunkStorage (skyshots_plain): All chunks are saved
+[19:52:36] [Server thread] [INFO] ThreadedAnvilChunkStorage (the_aether): All chunks are saved
+[19:52:36] [Server thread] [INFO] ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[19:52:36] [Server thread] [INFO] ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[19:52:36] [Server thread] [INFO] ThreadedAnvilChunkStorage (memoire): All chunks are saved
+[19:52:36] [Server thread] [INFO] ThreadedAnvilChunkStorage (otherside): All chunks are saved
+[19:52:36] [Server thread] [INFO] ThreadedAnvilChunkStorage (starlight): All chunks are saved
+[19:52:36] [Server thread] [INFO] ThreadedAnvilChunkStorage (undergarden): All chunks are saved
+[19:52:36] [Server thread] [INFO] ThreadedAnvilChunkStorage (behemoon): All chunks are saved
+[19:52:36] [Server thread] [INFO] ThreadedAnvilChunkStorage: All dimensions are saved
