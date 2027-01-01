@@ -1,0 +1,17 @@
+land vale: closest at 672, 100, 640, heart at 763, 100, 731 (reach 128)
+land vale at 763, 78, 731, camera at y=86
+land regolith: closest at 0, 100, 0, heart at 0, 100, 0 (reach 192)
+land regolith at 0, 100, 0, camera at y=69
+land wastes: closest at -832, 100, -768, heart at -923, 100, -859 (reach 128)
+land wastes at -923, 102, -859, camera at y=114
+land sea: closest at -896, 100, -672, heart at -1117, 100, -487 (reach 128)
+land sea at -1117, 63, -487, camera at y=69
+shaders in use: false, dome: color
+scarlet site -922 102 -858, cave BlockPos{x=-915, y=17, z=-854}, sea BlockPos{x=-921, y=63, z=-609}
+scarlet plan: 25 steps
+teleported to -921 103 -845 ok=true
+q235 advancements loaded: 307, recipes 653
+q249 advancements: 106 of 146 are there; left out (absent mods): [sort_de_boss, sort_thalven, sort_korvath, sort_ysmera, sort_legion, sort_khar_zuul, cinq_sorts, lame_des_dragons, tueur_de_dragons, katana_khar_zuul, cinq_soleils, alliages_cataclysme, arme_plaquee, sceau_eternel, piece_eternelle, relique_val, relique_val_max, relique_croissant, relique_croissant_max, relique_legion, relique_legion_max, anneau_coeur_noir, anneau_porte, marteau_dore, cinq_par_cinq, trois_plats, festin, festin_partage, tete_selenienne, automate, golem_repare, serment_legionnaire, serment, sifflet_picore_lune, picore_familier, sang_ysmera, soif_ysmera, soif_etanchee, aura_de_jade, quille_selenite]
+q249 advancements given by their own objects: 94; not (12): [carte_dimension, blason_change, cinq_tenues, foyer_allume, faille, faille_trois, faille_cinq, trois_formes, bruleur_allume, module_lunaire_porte, glyphe_de_behemoon, releve]
+q235 done
+done
