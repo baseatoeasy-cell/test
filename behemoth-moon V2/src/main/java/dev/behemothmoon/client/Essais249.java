@@ -532,7 +532,7 @@ final class Essais249 {
             dev.behemothmoon.compat.BehemoonJei.montrerPas(false);
             return 14;
         });
-        for (int i = 0; i < 15; i++) {
+        for (int i = 0; i < 24; i++) {
             photo("jei_" + i);
             SkyShots.STEPS.add(mc -> {
                 String s = dev.behemothmoon.compat.BehemoonJei.montrerPas(true);
