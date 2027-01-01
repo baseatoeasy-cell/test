@@ -83,7 +83,7 @@ public final class Etoiles {
             }
             Vec3 but = Vec3.atBottomCenterOf(at), de = but.add(w.random.nextGaussian() * 24, 58, w.random.nextGaussian() * 24);
             MeteorEntity m = MeteorEntity.shower(w, de, but.subtract(de).scale(1.0 / CHUTE), false);
-            m.verre = true;
+            m.verre(true);
             w.addFreshEntity(m);
             w.playSound(null, p.blockPosition(), SoundEvents.FIREWORK_ROCKET_LAUNCH, SoundSource.AMBIENT, 1.2F, 0.5F);
             String[] vents = {"s", "so", "o", "no", "n", "ne", "e", "se"};

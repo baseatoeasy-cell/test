@@ -450,7 +450,8 @@ final class Essais253 {
                     V[3] = sol.x;
                     V[4] = sol.y;
                     V[5] = sol.z;
-                    regarde(server, p.position(), e.position().add(v.scale(26)));
+                    Vec3 dos = new Vec3(p.getX() - sol.x, 0, p.getZ() - sol.z).normalize();
+                    regarde(server, sol.add(dos.scale(20)), sol.add(0, 8, 0));
                 }
             }
         }, 8);

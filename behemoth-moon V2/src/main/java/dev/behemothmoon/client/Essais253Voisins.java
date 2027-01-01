@@ -870,6 +870,16 @@ final class Essais253Voisins {
             }, 40);
             photo("pirate_ancre");
             dis(server, q -> {
+                var c0 = navire.position();
+                SkyShots.look(server, c0.add(-9, 12, -34), c0.add(0, 13, 0));
+            }, 30);
+            photo("pirate_voiles_0");
+            dis(server, q -> {
+                var c0 = navire.position();
+                SkyShots.look(server, c0.add(9, 12, 34), c0.add(0, 13, 0));
+            }, 30);
+            photo("pirate_voiles_1");
+            dis(server, q -> {
                 var t = new net.minecraft.nbt.CompoundTag();
                 navire.saveWithoutId(t);
                 ok(t.getBoolean("CrescentSails"), "kept in the save");

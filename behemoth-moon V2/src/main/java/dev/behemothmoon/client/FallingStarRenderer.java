@@ -39,6 +39,10 @@ public class FallingStarRenderer extends EntityRenderer<MeteorEntity> {
         poseStack.mulPose(entityRenderDispatcher.cameraOrientation());
         poseStack.mulPose(Axis.YP.rotationDegrees(180.0F));
 
+        if (entity.verre()) {
+            poseStack.scale(4.0F, 4.0F, 4.0F); // v2.49.0 - a star of Behemoon, to be seen from forty blocks away
+        }
+
         // Halo: big, slowly pulsing.
         poseStack.pushPose();
         float pulse = 2.6F + 0.25F * (float) Math.sin(time * 0.35F);

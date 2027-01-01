@@ -45,8 +45,27 @@ public class MeteorEntity extends ThrowableItemProjectile {
     /** A harmless shooting star of the Moon Merchant's shower: touches nothing alive, may leave a shard. */
     private boolean shower = false;
     private boolean dropShard = false;
-    /** v2.49.0 - a star of Behemoon: it leaves star glass where it lands. */
-    public boolean verre;
+    /** v2.49.0 - a star of Behemoon: it leaves star glass where it lands; four times as big as the others, and seen from afar. */
+    private static final net.minecraft.network.syncher.EntityDataAccessor<Boolean> VERRE = net.minecraft.network.syncher.SynchedEntityData.defineId(MeteorEntity.class, net.minecraft.network.syncher.EntityDataSerializers.BOOLEAN);
+
+    @Override
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        entityData.define(VERRE, false);
+    }
+
+    public boolean verre() {
+        return entityData.get(VERRE);
+    }
+
+    public void verre(boolean v) {
+        entityData.set(VERRE, v);
+    }
+
+    @Override
+    public boolean shouldRenderAtSqrDistance(double d) {
+        return verre() ? d < 200 * 200 : super.shouldRenderAtSqrDistance(d);
+    }
 
     public MeteorEntity(EntityType<? extends MeteorEntity> type, Level level) {
         super(type, level);
@@ -140,6 +159,12 @@ public class MeteorEntity extends ThrowableItemProjectile {
                 level.addParticle(ParticleTypes.END_ROD, getX(), getY(), getZ(),
                         (random.nextDouble() - 0.5) * 0.05, (random.nextDouble() - 0.5) * 0.05, (random.nextDouble() - 0.5) * 0.05);
             }
+            if (verre()) {
+                for (int i = 0; i < 4; i++) {
+                    double f = random.nextDouble();
+                    level.addAlwaysVisibleParticle(ParticleTypes.END_ROD, true, getX() - v.x * f, getY() - v.y * f, getZ() - v.z * f, random.nextGaussian() * 0.015, 0.01, random.nextGaussian() * 0.015);
+                }
+            }
             if (random.nextInt(4) == 0) {
                 level.addParticle(ParticleTypes.FIREWORK, getX(), getY(), getZ(), 0, 0, 0);
             }
@@ -175,7 +200,7 @@ public class MeteorEntity extends ThrowableItemProjectile {
             level.sendParticles(ParticleTypes.END_ROD, at.x, at.y + 0.2, at.z, 18, 0.25, 0.25, 0.25, 0.12);
             level.sendParticles(ParticleTypes.FIREWORK, at.x, at.y + 0.2, at.z, 6, 0.2, 0.2, 0.2, 0.05);
             level.playSound(null, at.x, at.y, at.z, ModSounds.STAR_IMPACT.get(), SoundSource.AMBIENT, 0.45F, 1.2F + random.nextFloat() * 0.3F);
-            if (verre) {
+            if (verre()) {
                 dev.behemothmoon.alliances.Etoiles.touche(level, at);
             }
             if (dropShard) {
@@ -212,7 +237,7 @@ public class MeteorEntity extends ThrowableItemProjectile {
         tag.putFloat("MeteorDamage", damage);
         tag.putBoolean("Shower", shower);
         tag.putBoolean("DropShard", dropShard);
-        tag.putBoolean("StarGlass", verre);
+        tag.putBoolean("StarGlass", verre());
     }
 
     @Override
@@ -221,6 +246,6 @@ public class MeteorEntity extends ThrowableItemProjectile {
         damage = tag.getFloat("MeteorDamage");
         shower = tag.getBoolean("Shower");
         dropShard = tag.getBoolean("DropShard");
-        verre = tag.getBoolean("StarGlass");
+        verre(tag.getBoolean("StarGlass"));
     }
 }
