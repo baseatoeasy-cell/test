@@ -1,0 +1,59 @@
+land vale: closest at 672, 100, 640, heart at 763, 100, 731 (reach 128)
+land vale at 763, 78, 731, camera at y=86
+land regolith: closest at 0, 100, 0, heart at 0, 100, 0 (reach 192)
+land regolith at 0, 100, 0, camera at y=69
+land wastes: closest at -832, 100, -768, heart at -923, 100, -859 (reach 128)
+land wastes at -923, 102, -859, camera at y=114
+land sea: closest at -896, 100, -672, heart at -1117, 100, -487 (reach 128)
+land sea at -1117, 63, -487, camera at y=69
+shaders in use: false, dome: color
+scarlet site -922 102 -858, cave BlockPos{x=-915, y=17, z=-854}, sea BlockPos{x=-921, y=63, z=-609}
+scarlet plan: 254 steps
+teleported to -921 103 -845 ok=true
+q235 advancements loaded: 278, recipes 572
+q253 ORES the robot mines: 55
+q253   aether (3): ambrosium_ore, gravitite_ore, zanite_ore
+q253   aether_redux (1): veridium_ore
+q253   alexscaves (4): coprolith_coal_ore, galena_iron_ore, guanostone_redstone_ore, radrock_uranium_ore
+q253   behemothmoon (12): behemoth_ore, black_nickel_ore, deep_behemoth_ore, deep_heliorite_ore, deep_lunar_coal_ore, deep_lunar_silver_ore, deep_sanguinite_ore, deep_selenite_ore, lunar_coal_ore, lunar_silver_ore, sanguinite_ore, selenite_ore
+q253   create (2): deepslate_zinc_ore, zinc_ore
+q253   deep_aether (1): skyjade_ore
+q253   draconicevolution (4): deepslate_draconium_ore, end_draconium_ore, nether_draconium_ore, overworld_draconium_ore
+q253   enderite (1): enderite_ore
+q253   forbidden_arcanus (4): arcane_crystal_ore, deepslate_arcane_crystal_ore, stella_arcanum, xpetrified_ore
+q253   iceandfire (3): deepslate_silver_ore, sapphire_ore, silver_ore
+q253   minecraft (19): ancient_debris, coal_ore, copper_ore, deepslate_coal_ore, deepslate_copper_ore, deepslate_diamond_ore, deepslate_emerald_ore, deepslate_gold_ore, deepslate_iron_ore, deepslate_lapis_ore, deepslate_redstone_ore, diamond_ore, emerald_ore, gold_ore, iron_ore, lapis_ore, nether_gold_ore, nether_quartz_ore, redstone_ore
+q253   regions_unexplored (1): raw_redstone_block
+q253 ROCKS it digs to reach them: 141
+q253   aether (7): aerogel, aether_dirt, aether_grass_block, enchanted_aether_grass_block, holystone, mossy_holystone, quicksoil
+q253   aether_redux (9): avelium, blighted_aether_grass_block, blightmoss_block, blightmoss_holystone, coarse_aether_dirt, divinite, fungal_growth, gilded_holystone, sentrite
+q253   alexscaves (13): abyssmarine, block_of_chocolate, block_of_frosted_chocolate, cake_layer, coprolith, energized_galena_azure, energized_galena_neutral, energized_galena_scarlet, galena, guanostone, limestone, metal_swarf, radrock
+q253   behemothmoon (15): crescent_crystal, crescent_moss, deep_lunar_stone, ember_vein, jade_moss, lumen_crystal, lunar_stone, pale_sand, regolith, roche_de_braise, scarlet_ash, scorched_rock, selenian_grass_block, selenian_soil, selenite
+q253   create (7): asurine, crimsite, limestone, ochrum, scorchia, scoria, veridium
+q253   deep_aether (5): aether_coarse_dirt, aether_moss_block, aseterite, golden_heights_grass_block, raw_clorite
+q253   enderite (1): hardened_end_stone
+q253   forbidden_arcanus (5): darkstone, gilded_darkstone, runic_darkstone, runic_deepslate, runic_stone
+q253   minecraft (41): andesite, basalt, blackstone, calcite, clay, coarse_dirt, crimson_nylium, deepslate, diorite, dirt, dripstone_block, end_stone, granite, grass_block, gravel, ice, magma_block, moss_block, muddy_mangrove_roots, mycelium, nether_wart_block, netherrack, orange_terracotta, packed_ice, packed_mud, podzol, red_sand, red_sandstone, rooted_dirt, sand, sandstone, smooth_basalt, snow_block, soul_sand, soul_soil, stone, terracotta, tuff, warped_nylium, warped_wart_block, white_terracotta
+q253   regions_unexplored (38): alpha_grass_block, argillite, argillite_grass_block, ash, ash_vent, ashen_dirt, blue_bioshroom_block, brimsprout_nylium, chalk, chalk_grass_block, cobalt_nylium, deepslate_grass_block, deepslate_prismoss, deepslate_viridescent_nylium, glistering_nylium, glistering_wart, glowing_blue_bioshroom_block, glowing_green_bioshroom_block, glowing_pink_bioshroom_block, glowing_yellow_bioshroom_block, green_bioshroom_block, mossy_stone, mycotoxic_moss, overgrown_bone_block, peat_coarse_dirt, peat_dirt, peat_grass_block, peat_podzol, pink_bioshroom_block, prismoss, silt_coarse_dirt, silt_dirt, silt_grass_block, silt_podzol, stone_grass_block, viridescent_nylium, volcanic_ash, yellow_bioshroom_block
+q253 PASS the game was read
+q253 PASS the robot knows them all, and takes each as a sample; not: []
+q253 PASS it still touches nothing built; it would dig []
+q253 trials: 141 (55 ores, 141 rocks)
+q253 PASS round 1: 16 of 16 mined
+q253 PASS round 2: 16 of 16 mined
+q253 PASS round 3: 16 of 16 mined
+q253 why not aether:ambrosium_ore (com.aetherteam.aether.block.natural.AetherDoubleDropsOreBlock): there Block{minecraft:air}, holds something false, hardness 3.0, pickaxe 1 netherite_pickaxe right true, speed Infinity, allowed false, terrain true, reachable false, breaking it gives 0 xp, drops [1 ambrosium_shard]
+q253 FAIL round 4: 15 of 16 mined; NOT: aether:ambrosium_ore in deep_aether:raw_clorite shown ambrosium_shard (status.behemoon_robotics.mining, at 1, 0, 0); 
+q253 PASS round 5: 16 of 16 mined
+q253 why not minecraft:deepslate_copper_ore (net.minecraft.world.level.block.DropExperienceBlock): there Block{minecraft:deepslate_copper_ore}, holds something false, hardness 4.5, pickaxe 1 netherite_pickaxe right true, speed 0.25925925, allowed true, terrain true, reachable false, breaking it gives 0 xp, drops [2 raw_copper]
+q253 why not minecraft:deepslate_diamond_ore (net.minecraft.world.level.block.DropExperienceBlock): there Block{minecraft:deepslate_diamond_ore}, holds something false, hardness 4.5, pickaxe 1 netherite_pickaxe right true, speed 0.25925925, allowed true, terrain true, reachable false, breaking it gives 3 xp, drops [1 diamond]
+q253 FAIL round 6: 14 of 16 mined; NOT: minecraft:deepslate_copper_ore in minecraft:snow_block shown raw_copper (status.behemoon_robotics.mine_done, at 1, 0, 0); minecraft:deepslate_diamond_ore in minecraft:soul_sand shown diamond (status.behemoon_robotics.mining, at 1, 0, 0); 
+q253 PASS round 7: 16 of 16 mined
+q253 PASS round 8: 16 of 16 mined
+q253 PASS round 9: 13 of 13 mined
+q253 PASS a pickaxe without tempering leaves the black nickel where it is; the robot says status.behemoon_robotics.need_pickaxe
+q253 PASS ALL: ores mined by the true robot 55, never mined []
+q253 FAIL rocks dug by the true robot 138, never dug [minecraft:snow_block, deep_aether:raw_clorite, minecraft:soul_sand]
+q253 slowest: [aether:ambrosium_ore in aether:aerogel, behemothmoon:lunar_silver_ore in alexscaves:block_of_chocolate, behemothmoon:sanguinite_ore in alexscaves:block_of_frosted_chocolate, behemothmoon:selenite_ore in alexscaves:cake_layer, enderite:enderite_ore in alexscaves:metal_swarf, minecraft:redstone_ore in deep_aether:aseterite, create:zinc_ore in minecraft:gravel, enderite:enderite_ore in minecraft:nether_wart_block, minecraft:diamond_ore in minecraft:warped_wart_block]
+q235 done
+done
