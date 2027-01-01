@@ -1,0 +1,3 @@
+from croissant import commun, radeau_plan as R, radeaux_plan as Q
+commun.module(globals(), 'Les deux radeaux', 'Un cartographe et un voyageur', '<p>La table des cartes d’un côté, les lits et le feu de l’autre, une passerelle basse entre les deux.</p><p>Le détail à retenir : la rose des vents dans le plancher et la longue-vue, toujours tournée vers le même point.</p>', *Q.double(), (7,1,3),
+    {'lits': (12,2,4)}, {'table des cartes': (3,2,2), 'étal': (3,2,4), 'longue-vue': (1,2,5), 'feu': (10,2,6), 'coffre': (12,2,7), 'mât': (11,2,3)}, [(12,2,3,13,3,6),(12,4,3,12,4,6)], 'cartographe', y0=R.EAU, lieu='radeau')

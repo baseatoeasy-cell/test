@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "AXA",
+  " O ",
+  "D D"
+ ],
+ "key": {
+  "A": {
+   "item": "behemothmoon:lunar_silver_ingot"
+  },
+  "D": {
+   "item": "behemothmoon:deep_lunar_stone"
+  },
+  "O": {
+   "item": "behemothmoon:croissant_colonne"
+  },
+  "X": {
+   "item": "behemothmoon:crescent_crystal"
+  }
+ },
+ "result": {
+  "item": "behemothmoon:croissant_pierre_garde",
+  "count": 1
+ }
+}

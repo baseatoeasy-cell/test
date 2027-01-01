@@ -1,0 +1,305 @@
+{
+ "lieu": "ponton",
+ "titre": "Le ponton",
+ "module": "croissant/ponton",
+ "terrain": "rive",
+ "pose": "y = 0 du plan : le bloc du sol et la surface de l’eau. La mer est au sud (+z) ; tourner la structure selon la côte.",
+ "taille": [
+  14,
+  11,
+  21
+ ],
+ "ancre": [
+  3,
+  5,
+  4
+ ],
+ "note_ancre": "position, dans la structure, de la case (0, 0, 0) du plan",
+ "coffres": 0,
+ "blocs": 201,
+ "chemins": [
+  {
+   "x": -1,
+   "z": -5,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 0,
+   "z": -6,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 0,
+   "z": -5,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 0,
+   "z": -4,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 0,
+   "z": -3,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 1,
+   "z": -4,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 1,
+   "z": -3,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 1,
+   "z": -2,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 1,
+   "z": -1,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 2,
+   "z": -4,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 2,
+   "z": -3,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 2,
+   "z": -2,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 2,
+   "z": -1,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 2,
+   "z": 0,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 2,
+   "z": 1,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 2,
+   "z": 2,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 2,
+   "z": 3,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 3,
+   "z": -2,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 3,
+   "z": -1,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 3,
+   "z": 0,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 3,
+   "z": 1,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 3,
+   "z": 2,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 4,
+   "z": 0,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 4,
+   "z": 1,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 4,
+   "z": 2,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 4,
+   "z": 3,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 4,
+   "z": 4,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 4,
+   "z": 5,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 4,
+   "z": 6,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 5,
+   "z": -1,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 5,
+   "z": 0,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 5,
+   "z": 1,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 5,
+   "z": 2,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 5,
+   "z": 3,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 5,
+   "z": 4,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 5,
+   "z": 5,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 5,
+   "z": 6,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 5,
+   "z": 7,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 6,
+   "z": 1,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 6,
+   "z": 2,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 6,
+   "z": 3,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 6,
+   "z": 4,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 6,
+   "z": 5,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 6,
+   "z": 6,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 7,
+   "z": 1,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 7,
+   "z": 2,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 7,
+   "z": 3,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 8,
+   "z": 2,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 8,
+   "z": 3,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 9,
+   "z": 2,
+   "bloc": "behemothmoon:croissant_gres"
+  }
+ ],
+ "note_chemins": "remplace le bloc du sol ; peut sortir un peu de la structure",
+ "habitants": [
+  {
+   "pos": [
+    6,
+    7,
+    17
+   ],
+   "regard": 0,
+   "geste": "repos",
+   "entite": "behemothmoon:pnj:crescent_mage"
+  },
+  {
+   "pos": [
+    2,
+    6,
+    3
+   ],
+   "regard": 300,
+   "geste": "repos",
+   "entite": "behemothmoon:pnj:croissant_voyageur_3"
+  },
+  {
+   "pos": [
+    9,
+    6,
+    5
+   ],
+   "regard": 200,
+   "geste": "picore",
+   "entite": "behemothmoon:pnj:picore_lune"
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "lieu": "radeau_du_pecheur",
+ "titre": "Le pêcheur de nuit",
+ "module": "croissant/pecheur",
+ "terrain": "mer",
+ "pose": "y = 0 du plan : la couche de la surface de l’eau. Au large, fond à 5 blocs ou plus ; prolonger la perche jusqu’au fond.",
+ "taille": [
+  6,
+  10,
+  12
+ ],
+ "ancre": [
+  0,
+  5,
+  1
+ ],
+ "note_ancre": "position, dans la structure, de la case (0, 0, 0) du plan",
+ "coffres": 1,
+ "blocs": 113,
+ "chemins": [],
+ "note_chemins": "remplace le bloc du sol ; peut sortir un peu de la structure",
+ "habitants": [
+  {
+   "pos": [
+    1,
+    6,
+    7
+   ],
+   "regard": 270,
+   "geste": "repos",
+   "entite": "behemothmoon:pnj:croissant_voyageur_2"
+  }
+ ]
+}

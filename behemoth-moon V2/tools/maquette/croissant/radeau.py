@@ -1,0 +1,3 @@
+from croissant import commun, radeau_plan as R, radeaux_plan as Q
+commun.module(globals(), 'Le radeau habité', 'Un voilier et une intendante', '<p>Un couple. Lui recoud la voile, elle surveille la marmite. Leur enfant est parti en éclaireur dans les autres mondes.</p><p>Le détail à retenir : la petite paillasse toujours faite, sa lampe allumée et sa barque de bois. Personne n’y dort.</p>', R.radeau(), R.habitants(), (2,1,9),
+    {'tapis des lits': (3,2,2)}, {'coin du feu': (2,2,7), 'marmite': (1,2,6), 'table du voilier': (5,2,5), 'coffre': (6,2,2), 'paillasse': (5,2,3)}, [(0,2,1,5,3,1),(0,2,2,5,4,2)], commun.Metiers('voilier','intendante'), y0=R.EAU, lieu='radeau')

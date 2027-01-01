@@ -1,0 +1,172 @@
+{
+ "variants": {
+  "facing=west,part=0,pose=montee": {
+   "model": "behemothmoon:block/croissant/roue_0"
+  },
+  "facing=west,part=0,pose=seule": {
+   "model": "behemothmoon:block/croissant/roue_seule_0"
+  },
+  "facing=west,part=0,pose=couchee": {
+   "model": "behemothmoon:block/croissant/roue_couchee_0"
+  },
+  "facing=west,part=1,pose=montee": {
+   "model": "behemothmoon:block/croissant/roue_1"
+  },
+  "facing=west,part=1,pose=seule": {
+   "model": "behemothmoon:block/croissant/roue_seule_1"
+  },
+  "facing=west,part=1,pose=couchee": {
+   "model": "behemothmoon:block/croissant/roue_couchee_1"
+  },
+  "facing=west,part=2,pose=montee": {
+   "model": "behemothmoon:block/croissant/roue_2"
+  },
+  "facing=west,part=2,pose=seule": {
+   "model": "behemothmoon:block/croissant/roue_seule_2"
+  },
+  "facing=west,part=2,pose=couchee": {
+   "model": "behemothmoon:block/croissant/roue_couchee_2"
+  },
+  "facing=west,part=3,pose=montee": {
+   "model": "behemothmoon:block/croissant/roue_3"
+  },
+  "facing=west,part=3,pose=seule": {
+   "model": "behemothmoon:block/croissant/roue_seule_3"
+  },
+  "facing=west,part=3,pose=couchee": {
+   "model": "behemothmoon:block/croissant/roue_couchee_3"
+  },
+  "facing=north,part=0,pose=montee": {
+   "model": "behemothmoon:block/croissant/roue_0",
+   "y": 90
+  },
+  "facing=north,part=0,pose=seule": {
+   "model": "behemothmoon:block/croissant/roue_seule_0",
+   "y": 90
+  },
+  "facing=north,part=0,pose=couchee": {
+   "model": "behemothmoon:block/croissant/roue_couchee_0"
+  },
+  "facing=north,part=1,pose=montee": {
+   "model": "behemothmoon:block/croissant/roue_1",
+   "y": 90
+  },
+  "facing=north,part=1,pose=seule": {
+   "model": "behemothmoon:block/croissant/roue_seule_1",
+   "y": 90
+  },
+  "facing=north,part=1,pose=couchee": {
+   "model": "behemothmoon:block/croissant/roue_couchee_1"
+  },
+  "facing=north,part=2,pose=montee": {
+   "model": "behemothmoon:block/croissant/roue_2",
+   "y": 90
+  },
+  "facing=north,part=2,pose=seule": {
+   "model": "behemothmoon:block/croissant/roue_seule_2",
+   "y": 90
+  },
+  "facing=north,part=2,pose=couchee": {
+   "model": "behemothmoon:block/croissant/roue_couchee_2"
+  },
+  "facing=north,part=3,pose=montee": {
+   "model": "behemothmoon:block/croissant/roue_3",
+   "y": 90
+  },
+  "facing=north,part=3,pose=seule": {
+   "model": "behemothmoon:block/croissant/roue_seule_3",
+   "y": 90
+  },
+  "facing=north,part=3,pose=couchee": {
+   "model": "behemothmoon:block/croissant/roue_couchee_3"
+  },
+  "facing=east,part=0,pose=montee": {
+   "model": "behemothmoon:block/croissant/roue_0",
+   "y": 180
+  },
+  "facing=east,part=0,pose=seule": {
+   "model": "behemothmoon:block/croissant/roue_seule_0",
+   "y": 180
+  },
+  "facing=east,part=0,pose=couchee": {
+   "model": "behemothmoon:block/croissant/roue_couchee_0"
+  },
+  "facing=east,part=1,pose=montee": {
+   "model": "behemothmoon:block/croissant/roue_1",
+   "y": 180
+  },
+  "facing=east,part=1,pose=seule": {
+   "model": "behemothmoon:block/croissant/roue_seule_1",
+   "y": 180
+  },
+  "facing=east,part=1,pose=couchee": {
+   "model": "behemothmoon:block/croissant/roue_couchee_1"
+  },
+  "facing=east,part=2,pose=montee": {
+   "model": "behemothmoon:block/croissant/roue_2",
+   "y": 180
+  },
+  "facing=east,part=2,pose=seule": {
+   "model": "behemothmoon:block/croissant/roue_seule_2",
+   "y": 180
+  },
+  "facing=east,part=2,pose=couchee": {
+   "model": "behemothmoon:block/croissant/roue_couchee_2"
+  },
+  "facing=east,part=3,pose=montee": {
+   "model": "behemothmoon:block/croissant/roue_3",
+   "y": 180
+  },
+  "facing=east,part=3,pose=seule": {
+   "model": "behemothmoon:block/croissant/roue_seule_3",
+   "y": 180
+  },
+  "facing=east,part=3,pose=couchee": {
+   "model": "behemothmoon:block/croissant/roue_couchee_3"
+  },
+  "facing=south,part=0,pose=montee": {
+   "model": "behemothmoon:block/croissant/roue_0",
+   "y": 270
+  },
+  "facing=south,part=0,pose=seule": {
+   "model": "behemothmoon:block/croissant/roue_seule_0",
+   "y": 270
+  },
+  "facing=south,part=0,pose=couchee": {
+   "model": "behemothmoon:block/croissant/roue_couchee_0"
+  },
+  "facing=south,part=1,pose=montee": {
+   "model": "behemothmoon:block/croissant/roue_1",
+   "y": 270
+  },
+  "facing=south,part=1,pose=seule": {
+   "model": "behemothmoon:block/croissant/roue_seule_1",
+   "y": 270
+  },
+  "facing=south,part=1,pose=couchee": {
+   "model": "behemothmoon:block/croissant/roue_couchee_1"
+  },
+  "facing=south,part=2,pose=montee": {
+   "model": "behemothmoon:block/croissant/roue_2",
+   "y": 270
+  },
+  "facing=south,part=2,pose=seule": {
+   "model": "behemothmoon:block/croissant/roue_seule_2",
+   "y": 270
+  },
+  "facing=south,part=2,pose=couchee": {
+   "model": "behemothmoon:block/croissant/roue_couchee_2"
+  },
+  "facing=south,part=3,pose=montee": {
+   "model": "behemothmoon:block/croissant/roue_3",
+   "y": 270
+  },
+  "facing=south,part=3,pose=seule": {
+   "model": "behemothmoon:block/croissant/roue_seule_3",
+   "y": 270
+  },
+  "facing=south,part=3,pose=couchee": {
+   "model": "behemothmoon:block/croissant/roue_couchee_3"
+  }
+ }
+}

@@ -1,0 +1,170 @@
+{
+ "lieu": "lanternes",
+ "titre": "Les lanternes",
+ "module": "croissant/lanternes",
+ "terrain": "ile",
+ "pose": "y = 0 du plan : le bloc du sol. Suivre le relief comme dans la maquette (plan.terrain), jamais dans l’eau.",
+ "taille": [
+  21,
+  5,
+  17
+ ],
+ "ancre": [
+  11,
+  0,
+  8
+ ],
+ "note_ancre": "position, dans la structure, de la case (0, 0, 0) du plan",
+ "coffres": 0,
+ "blocs": 288,
+ "chemins": [
+  {
+   "x": 19,
+   "z": 12,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 20,
+   "z": 11,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 20,
+   "z": 12,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 20,
+   "z": 13,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 21,
+   "z": 11,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 21,
+   "z": 12,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 21,
+   "z": 13,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 21,
+   "z": 14,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 22,
+   "z": 12,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 22,
+   "z": 13,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 22,
+   "z": 14,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 22,
+   "z": 15,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 23,
+   "z": 14,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 23,
+   "z": 15,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 23,
+   "z": 16,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 24,
+   "z": 15,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 24,
+   "z": 16,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 24,
+   "z": 17,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 25,
+   "z": 15,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 25,
+   "z": 16,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 25,
+   "z": 17,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 25,
+   "z": 18,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 26,
+   "z": 16,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 26,
+   "z": 17,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 26,
+   "z": 18,
+   "bloc": "behemothmoon:croissant_gres"
+  }
+ ],
+ "note_chemins": "remplace le bloc du sol ; peut sortir un peu de la structure",
+ "habitants": [
+  {
+   "pos": [
+    13,
+    1,
+    6
+   ],
+   "regard": 290,
+   "geste": "saluer",
+   "entite": "behemothmoon:pnj:crescent_mage"
+  },
+  {
+   "pos": [
+    1,
+    1,
+    13
+   ],
+   "regard": 30,
+   "geste": "picore",
+   "entite": "behemothmoon:pnj:picore_lune"
+  }
+ ]
+}

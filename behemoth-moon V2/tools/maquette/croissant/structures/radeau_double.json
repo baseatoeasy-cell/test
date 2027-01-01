@@ -1,0 +1,54 @@
+{
+ "lieu": "radeau_double",
+ "titre": "Les deux radeaux",
+ "module": "croissant/double",
+ "terrain": "mer",
+ "pose": "y = 0 du plan : la couche de la surface de l’eau. Au large, fond à 5 blocs ou plus ; prolonger la perche jusqu’au fond.",
+ "taille": [
+  17,
+  16,
+  8
+ ],
+ "ancre": [
+  1,
+  5,
+  0
+ ],
+ "note_ancre": "position, dans la structure, de la case (0, 0, 0) du plan",
+ "coffres": 1,
+ "blocs": 265,
+ "chemins": [],
+ "note_chemins": "remplace le bloc du sol ; peut sortir un peu de la structure",
+ "habitants": [
+  {
+   "pos": [
+    4,
+    7,
+    2
+   ],
+   "regard": 180,
+   "geste": "repos",
+   "entite": "behemothmoon:pnj:croissant_cartographe_3"
+  },
+  {
+   "pos": [
+    10,
+    7,
+    4
+   ],
+   "regard": 300,
+   "geste": "repos",
+   "entite": "behemothmoon:pnj:croissant_voyageur_1"
+  },
+  {
+   "pos": [
+    12,
+    7,
+    6
+   ],
+   "regard": 20,
+   "geste": "repos",
+   "entite": "behemothmoon:pnj:crescent_mage"
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "lieu": "radeau_epave",
+ "titre": "L’épave",
+ "module": "croissant/epave",
+ "terrain": "mer",
+ "pose": "y = 0 du plan : la couche de la surface de l’eau. Au large, fond à 5 blocs ou plus ; prolonger la perche jusqu’au fond.",
+ "taille": [
+  10,
+  11,
+  11
+ ],
+ "ancre": [
+  1,
+  5,
+  1
+ ],
+ "note_ancre": "position, dans la structure, de la case (0, 0, 0) du plan",
+ "coffres": 1,
+ "blocs": 107,
+ "chemins": [],
+ "note_chemins": "remplace le bloc du sol ; peut sortir un peu de la structure",
+ "habitants": []
+}

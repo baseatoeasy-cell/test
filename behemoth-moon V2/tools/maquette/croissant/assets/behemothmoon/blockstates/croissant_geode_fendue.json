@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "eveillee=true": {
+   "model": "behemothmoon:block/croissant/geode_fendue"
+  },
+  "eveillee=false": {
+   "model": "behemothmoon:block/croissant/geode_fendue_eteinte"
+  }
+ }
+}

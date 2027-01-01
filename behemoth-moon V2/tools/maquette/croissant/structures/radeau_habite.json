@@ -1,0 +1,44 @@
+{
+ "lieu": "radeau_habite",
+ "titre": "Le radeau habité",
+ "module": "croissant/radeau",
+ "terrain": "mer",
+ "pose": "y = 0 du plan : la couche de la surface de l’eau. Au large, fond à 5 blocs ou plus ; prolonger la perche jusqu’au fond.",
+ "taille": [
+  8,
+  16,
+  11
+ ],
+ "ancre": [
+  0,
+  5,
+  1
+ ],
+ "note_ancre": "position, dans la structure, de la case (0, 0, 0) du plan",
+ "coffres": 1,
+ "blocs": 215,
+ "chemins": [],
+ "note_chemins": "remplace le bloc du sol ; peut sortir un peu de la structure",
+ "habitants": [
+  {
+   "pos": [
+    1,
+    7,
+    7
+   ],
+   "regard": 90,
+   "geste": "mijoter",
+   "entite": "behemothmoon:pnj:croissant_intendante_1"
+  },
+  {
+   "pos": [
+    5,
+    7,
+    6
+   ],
+   "regard": 270,
+   "geste": "coudre",
+   "entite": "behemothmoon:pnj:croissant_voilier_1"
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "behemothmoon:croissant_pierre_garde"
+    }
+   ],
+   "conditions": [
+    {
+     "condition": "minecraft:survives_explosion"
+    },
+    {
+     "condition": "minecraft:block_state_property",
+     "block": "behemothmoon:croissant_pierre_garde",
+     "properties": {
+      "part": "0"
+     }
+    }
+   ]
+  }
+ ]
+}

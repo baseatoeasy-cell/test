@@ -1,0 +1,34 @@
+{
+ "variants": {
+  "bout=true,facing=north": {
+   "model": "behemothmoon:block/croissant/brancard_bout"
+  },
+  "bout=false,facing=north": {
+   "model": "behemothmoon:block/croissant/brancard"
+  },
+  "bout=true,facing=east": {
+   "model": "behemothmoon:block/croissant/brancard_bout",
+   "y": 90
+  },
+  "bout=false,facing=east": {
+   "model": "behemothmoon:block/croissant/brancard",
+   "y": 90
+  },
+  "bout=true,facing=south": {
+   "model": "behemothmoon:block/croissant/brancard_bout",
+   "y": 180
+  },
+  "bout=false,facing=south": {
+   "model": "behemothmoon:block/croissant/brancard",
+   "y": 180
+  },
+  "bout=true,facing=west": {
+   "model": "behemothmoon:block/croissant/brancard_bout",
+   "y": 270
+  },
+  "bout=false,facing=west": {
+   "model": "behemothmoon:block/croissant/brancard",
+   "y": 270
+  }
+ }
+}

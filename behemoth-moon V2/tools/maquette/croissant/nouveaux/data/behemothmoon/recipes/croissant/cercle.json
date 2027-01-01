@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "AXA",
+  "XRX",
+  "AXA"
+ ],
+ "key": {
+  "A": {
+   "item": "behemothmoon:lunar_silver_ingot"
+  },
+  "R": {
+   "item": "behemothmoon:croissant_rose_vents"
+  },
+  "X": {
+   "item": "behemothmoon:crescent_crystal"
+  }
+ },
+ "result": {
+  "item": "behemothmoon:croissant_cercle",
+  "count": 1
+ }
+}
