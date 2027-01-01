@@ -33,9 +33,10 @@ public final class SalleDeThalven {
     private SalleDeThalven() {
     }
 
-    /** The hall (its radius is 15), and the stair that goes up from its south door. */
+    /** The hall, and the threshold before its south door. */
     private static AABB[] lieux(BlockPos p) {
-        return new AABB[]{new AABB(p.offset(-19, -3, -19), p.offset(20, 17, 20)), new AABB(p.offset(-4, -1, 14), p.offset(5, 40, 24))};
+        // v2.51.0: his new hall (its radius is 25) and its threshold; the street above it has its geodes
+        return new AABB[]{new AABB(p.offset(-26, -3, -26), p.offset(27, 25, 27)), new AABB(p.offset(-7, -1, 24), p.offset(8, 12, 33))};
     }
 
     private static boolean dedans(BlockPos p, Entity e) {

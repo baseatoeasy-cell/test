@@ -5544,5 +5544,10 @@
   "behemothmoon.cercle.premier": "The gem remembers this circle. Touch the other one with it.",
   "behemothmoon.cercle.loin": "These two circles are too far apart (128 blocks at most).",
   "behemothmoon.cercle.lies": "The two circles answer each other. Stand still in the middle of one to reach the other.",
-  "behemothmoon.lieu.ponton_de_peche": "Vale fishing pontoon"
+  "behemothmoon.lieu.ponton_de_peche": "Vale fishing pontoon",
+  "dialogue.behemothmoon.thalven.refuge0": "They laid lamps before my door. All that time. I counted them on my way out.",
+  "dialogue.behemothmoon.thalven.refuge1": "Here, everyone leaves their violet lamp up above. Down below, we may have fire. I had forgotten the colour of fire.",
+  "dialogue.behemothmoon.thalven.refuge2": "The tree bears a lantern for each of those no one waits for any more. There was one for me. I took it down myself.",
+  "dialogue.behemothmoon.thalven.refuge3": "The children ask me whether I am afraid to go back down. I am. I go all the same, for the others who still sleep.",
+  "dialogue.behemothmoon.thalven.cap": "Leaving again? Then look that way: %s, %s paces off. Tell them I am well."
 }

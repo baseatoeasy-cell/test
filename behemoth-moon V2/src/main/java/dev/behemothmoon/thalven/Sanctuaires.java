@@ -20,43 +20,17 @@ import java.util.concurrent.ConcurrentHashMap;
 @net.minecraftforge.fml.common.Mod.EventBusSubscriber(modid = BehemothMoon.MOD_ID)
 public final class Sanctuaires {
     private static final int PAS = 48;
-    private static final Map<Long, BlockPos> CONNUS = new ConcurrentHashMap<>();
-    private static final BlockPos AUCUN = new BlockPos(0, -999, 0);
-    private static long graine;
 
     private Sanctuaires() {
     }
 
-    /** The surface over the sanctuary of this square (y of the first free block, by the relief's curve), or null. */
+    /** The surface over the sanctuary of this square (y of the first free block), or null. v2.51.0: his new cave, one of the places of Béhémoon (lieux/Lieux). */
     public static BlockPos dans(ChunkGenerator gen, RandomState state, long seed, int gx, int gz) {
-        if (seed != graine) {
-            CONNUS.clear();
-            graine = seed;
-        }
-        BlockPos p = CONNUS.computeIfAbsent((long) gx << 32 ^ gz & 0xFFFFFFFFL, k -> chercher(gen, state, seed, gx, gz));
-        return p == AUCUN ? null : p;
+        var l = dev.behemothmoon.lieux.Lieux.dans(new dev.behemothmoon.lieux.Lieux.Monde(gen, state, seed, MONDE), dev.behemothmoon.lieux.Genre.THALVEN, gx, gz);
+        return l == null ? null : new BlockPos(l.x, l.y + 1, l.z);
     }
 
-    private static BlockPos chercher(ChunkGenerator gen, RandomState state, long seed, int gx, int gz) {
-        RandomSource r = RandomSource.create(seed ^ gx * 341873128712L ^ gz * 132897987541L ^ 0x7A1FE2L);
-        PontDuVal.Ground g = PontDuVal.curve(state);
-        for (int i = 0; i < 40; i++) {
-            int x = ((gx * PAS + 3 + r.nextInt(PAS - 6)) << 4) + 8, z = ((gz * PAS + 3 + r.nextInt(PAS - 6)) << 4) + 8;
-            int h = g.at(x, z);
-            // (firm ground for the way down, and an isle's thickness around)
-            if (h < 67 || h > 96 || g.at(x + 14, z) < 60 || g.at(x - 14, z) < 60 || g.at(x, z + 14) < 60 || g.at(x, z - 14) < 60) {
-                continue;
-            }
-            boolean ok = true;
-            for (int[] d : new int[][]{{0, 0}, {28, 0}, {-28, 0}, {0, 28}, {0, -28}}) {
-                ok &= gen.getBiomeSource().getNoiseBiome(x + d[0] >> 2, 16, z + d[1] >> 2, state.sampler()).is(BehemothMoon.id("regolith_seas"));
-            }
-            if (ok) {
-                return new BlockPos(x, h, z);
-            }
-        }
-        return AUCUN;
-    }
+    private static final net.minecraft.world.level.LevelHeightAccessor MONDE = net.minecraft.world.level.LevelHeightAccessor.create(-64, 384);
 
     public static BlockPos pres(ServerLevel l, BlockPos from, int r) {
         var gen = l.getChunkSource().getGenerator();
@@ -91,14 +65,14 @@ public final class Sanctuaires {
         return p != null && p.getX() >> 4 == cx && p.getZ() >> 4 == cz ? p : null;
     }
 
-    /** The stone he sleeps on, thirty blocks under the isle. */
+    /** The stone he sleeps on, thirty-eight blocks under the isle. */
     public static BlockPos pied(BlockPos surface) {
-        return new BlockPos(surface.getX(), net.minecraft.util.Mth.clamp(surface.getY() - 30, 0, 36), surface.getZ());
+        return surface.below(39);
     }
 
     /** Where the stair opens, among four broken pillars. */
     public static BlockPos entree(BlockPos surface) {
-        return surface.offset(0, 0, 19);
+        return surface.offset(12, 0, 45);
     }
 
     /** Those that stand (or were left aside), so that nothing is ever dug twice. */
@@ -146,30 +120,32 @@ public final class Sanctuaires {
 
     /** Digs it if it is not there; true when it did. */
     private static boolean creuser(ServerLevel l, BlockPos at) {
-        int cx = at.getX() >> 4, cz = at.getZ() >> 4;
-        for (int i = -1; i <= 1; i++) {
-            for (int k = -1; k <= 1; k++) {
-                if (!l.hasChunk(cx + i, cz + k)) {
-                    return false;
-                }
-            }
-        }
         BlockPos f = pied(at);
+        if (!l.hasChunkAt(f)) {
+            return false;
+        }
         if (l.getBlockState(f).is(dev.behemothmoon.registry.ModBlocks.VEILLE_THALVEN.get())) {
             Faits.of(l).vu(at);
             return false;
         }
-        var hall = new net.minecraft.world.phys.AABB(f.offset(-20, -3, -20), f.offset(20, 60, 26));
+        var q = dev.behemothmoon.lieux.Lieux.dans(dev.behemothmoon.lieux.Lieux.Monde.de(l), dev.behemothmoon.lieux.Genre.THALVEN, Math.floorDiv(at.getX() >> 4, PAS), Math.floorDiv(at.getZ() >> 4, PAS));
+        if (q == null) {
+            return false;
+        }
+        var hall = new net.minecraft.world.phys.AABB(q.zone[0], f.getY() - 3, q.zone[1], q.zone[2], at.getY() + 12, q.zone[3]);
         for (var p : l.players()) {
             if (!p.isSpectator() && hall.contains(p.position())) {
                 return false; // (he would be walled in: later, once he has moved)
             }
         }
-        for (int i = -1; i <= 1; i++) {
-            for (int k = -1; k <= 1; k++) {
-                for (var q : l.getChunk(cx + i, cz + k).getBlockEntities().values()) {
-                    if (hall.contains(net.minecraft.world.phys.Vec3.atCenterOf(q.getBlockPos()))) {
-                        BehemothMoon.LOGGER.info("[Behemoon] no sanctuary at {}: someone has built there ({})", at, q.getBlockState());
+        for (int cx = q.zone[0] >> 4; cx <= q.zone[2] >> 4; cx++) {
+            for (int cz = q.zone[1] >> 4; cz <= q.zone[3] >> 4; cz++) {
+                if (!l.hasChunk(cx, cz)) {
+                    return false;
+                }
+                for (var b : l.getChunk(cx, cz).getBlockEntities().values()) {
+                    if (hall.contains(net.minecraft.world.phys.Vec3.atCenterOf(b.getBlockPos()))) {
+                        BehemothMoon.LOGGER.info("[Behemoon] no sanctuary at {}: someone has built there ({})", at, b.getBlockState());
                         Faits.of(l).vu(at);
                         return false;
                     }
@@ -177,7 +153,7 @@ public final class Sanctuaires {
             }
         }
         long t0 = System.nanoTime();
-        dev.behemothmoon.worldgen.SanctuaireTrait.batir(l, f, RandomSource.create(at.asLong()));
+        dev.behemothmoon.lieux.Pose.tard(l, q);
         Faits.of(l).vu(at);
         BehemothMoon.LOGGER.info("[Behemoon] Thalven's sanctuary dug at {} in a land already made, {} ms", at, (System.nanoTime() - t0) / 1000000);
         return true;

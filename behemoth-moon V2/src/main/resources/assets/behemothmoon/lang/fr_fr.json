@@ -5544,5 +5544,10 @@
   "behemothmoon.cercle.premier": "Ce cercle est gravé dans la gemme. Touche l'autre avec elle.",
   "behemothmoon.cercle.loin": "Ces deux cercles sont trop loin l'un de l'autre (128 blocs au plus).",
   "behemothmoon.cercle.lies": "Les deux cercles se répondent. Reste immobile au milieu de l'un pour aller dans l'autre.",
-  "behemothmoon.lieu.ponton_de_peche": "Ponton de pêche du Val"
+  "behemothmoon.lieu.ponton_de_peche": "Ponton de pêche du Val",
+  "dialogue.behemothmoon.thalven.refuge0": "Ils ont posé des lampes devant ma porte. Tout ce temps. Je les ai comptées en sortant.",
+  "dialogue.behemothmoon.thalven.refuge1": "Ici, chacun laisse sa lampe violette en haut. En bas, on a droit au feu. J'avais oublié la couleur du feu.",
+  "dialogue.behemothmoon.thalven.refuge2": "L'arbre porte une lanterne pour chacun de ceux qu'on n'attend plus. Il y en avait une pour moi. Je l'ai décrochée moi-même.",
+  "dialogue.behemothmoon.thalven.refuge3": "Les enfants me demandent si j'ai peur de redescendre. Oui. J'y retourne quand même, pour les autres qui dorment encore.",
+  "dialogue.behemothmoon.thalven.cap": "Tu repars ? Alors regarde par là : %s, à %s pas. Dis-leur que je vais bien."
 }

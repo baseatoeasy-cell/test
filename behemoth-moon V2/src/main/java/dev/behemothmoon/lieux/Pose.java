@@ -55,6 +55,15 @@ public final class Pose extends Feature<NoneFeatureConfiguration> {
         return !ici.isEmpty();
     }
 
+    /** In a land already made (all of its chunks awake): the whole place at once. */
+    public static void tard(net.minecraft.server.level.ServerLevel l, Lieu q) {
+        for (int cx = q.zone[0] >> 4; cx <= q.zone[2] >> 4; cx++) {
+            for (int cz = q.zone[1] >> 4; cz <= q.zone[3] >> 4; cz++) {
+                new Coup(l, q, cx << 4, cz << 4).tout();
+            }
+        }
+    }
+
     // ------------------------------------------------------------------ states
 
     private static final Map<String, BlockState[]> ETATS = new ConcurrentHashMap<>();

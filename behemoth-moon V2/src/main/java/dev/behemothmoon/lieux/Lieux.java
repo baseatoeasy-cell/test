@@ -191,7 +191,7 @@ public final class Lieux {
         return l.getBlockState(p).is(dev.behemothmoon.registry.ModBlocks.SELENIAN_ALTAR.get()) ? p : null;
     }
 
-    private static String court(String plan) {
+    public static String court(String plan) {
         return plan.equals("val/ponton") ? "ponton_de_peche" : plan.substring(plan.indexOf('/') + 1); // (the Crescent has its own)
     }
 

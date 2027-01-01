@@ -50,3 +50,10 @@ TEXTES.update({
  'behemothmoon.cercle.loin': ("Ces deux cercles sont trop loin l'un de l'autre (128 blocs au plus).", "These two circles are too far apart (128 blocks at most)."),
  'behemothmoon.cercle.lies': ("Les deux cercles se répondent. Reste immobile au milieu de l'un pour aller dans l'autre.", "The two circles answer each other. Stand still in the middle of one to reach the other."),
 })
+TEXTES.update({
+ 'dialogue.behemothmoon.thalven.refuge0': ("Ils ont posé des lampes devant ma porte. Tout ce temps. Je les ai comptées en sortant.", "They laid lamps before my door. All that time. I counted them on my way out."),
+ 'dialogue.behemothmoon.thalven.refuge1': ("Ici, chacun laisse sa lampe violette en haut. En bas, on a droit au feu. J'avais oublié la couleur du feu.", "Here, everyone leaves their violet lamp up above. Down below, we may have fire. I had forgotten the colour of fire."),
+ 'dialogue.behemothmoon.thalven.refuge2': ("L'arbre porte une lanterne pour chacun de ceux qu'on n'attend plus. Il y en avait une pour moi. Je l'ai décrochée moi-même.", "The tree bears a lantern for each of those no one waits for any more. There was one for me. I took it down myself."),
+ 'dialogue.behemothmoon.thalven.refuge3': ("Les enfants me demandent si j'ai peur de redescendre. Oui. J'y retourne quand même, pour les autres qui dorment encore.", "The children ask me whether I am afraid to go back down. I am. I go all the same, for the others who still sleep."),
+ 'dialogue.behemothmoon.thalven.cap': ("Tu repars ? Alors regarde par là : %s, à %s pas. Dis-leur que je vais bien.", "Leaving again? Then look that way: %s, %s paces off. Tell them I am well."),
+})
