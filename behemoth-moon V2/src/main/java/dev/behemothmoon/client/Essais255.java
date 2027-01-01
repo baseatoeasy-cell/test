@@ -257,6 +257,9 @@ final class Essais255 {
         if (part.contains("lootr")) {
             lootr(server);
         }
+        if (part.contains("usages")) {
+            usages(server, new BlockPos(x, y, z));
+        }
         if (part.contains("blocs")) {
             blocs(server, new BlockPos(x, y, z));
         }
@@ -662,6 +665,207 @@ final class Essais255 {
             }, 20);
         }
         dis(server, q -> q.server.getPlayerList().remove((ServerPlayer) M.get("deux")), 4);
+    }
+
+    private static void mettre(String n, BlockPos at, int k) {
+        BlockState b = bloc(n).defaultBlockState();
+        w.setBlock(at, b, 3);
+        b.getBlock().setPlacedBy(w, at, b, p, net.minecraft.world.item.ItemStack.EMPTY);
+    }
+
+    private static net.minecraft.world.InteractionResult clic(ServerPlayer q, BlockPos at, String objet) {
+        q.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, objet == null ? net.minecraft.world.item.ItemStack.EMPTY : new net.minecraft.world.item.ItemStack(ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation(objet)), 4));
+        return q.gameMode.useItemOn(q, w, q.getMainHandItem(), net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.phys.BlockHitResult(Vec3.atCenterOf(at).add(0, .5, 0), net.minecraft.core.Direction.UP, at, false));
+    }
+
+    private static LivingEntity husk(Vec3 at, double vie) {
+        Mob m = net.minecraft.world.entity.EntityType.HUSK.create(w);
+        m.moveTo(at.x, at.y, at.z, 0, 0);
+        m.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(vie);
+        m.setHealth((float) vie);
+        w.addFreshEntity(m);
+        return m;
+    }
+
+    /** What each block is for. */
+    private static void usages(MinecraftServer server, BlockPos o) {
+        dis(server, q -> {
+            for (BlockPos b : BlockPos.betweenClosed(o.offset(-46, -4, -46), o.offset(46, 24, 46))) {
+                w.setBlock(b, b.getY() < o.getY() ? net.minecraft.world.level.block.Blocks.SMOOTH_STONE.defaultBlockState() : net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2);
+            }
+            w.getEntitiesOfClass(Mob.class, new AABB(o).inflate(120)).forEach(Entity::discard);
+            survie(q);
+            poser(q, Vec3.atBottomCenterOf(o));
+            // the cart on its rails
+            for (int i = 0; i < 16; i++) {
+                w.setBlock(o.offset(-8 + i, 0, -6), bloc("legion_rail").defaultBlockState().setValue(net.minecraft.world.level.block.RailBlock.SHAPE, net.minecraft.world.level.block.state.properties.RailShape.EAST_WEST), 2);
+            }
+            q.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.item.ItemStack(ForgeRegistries.ITEMS.getValue(BehemothMoon.id("legion_wagonnet"))));
+            BlockPos r = o.offset(-7, 0, -6);
+            log("cart: " + q.gameMode.useItemOn(q, w, q.getMainHandItem(), net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.phys.BlockHitResult(Vec3.atCenterOf(r), net.minecraft.core.Direction.UP, r, false)));
+        }, 10);
+        dis(server, q -> {
+            var c = w.getEntitiesOfClass(net.minecraft.world.entity.vehicle.AbstractMinecart.class, new AABB(o).inflate(20));
+            ok(c.size() == 1, "a cart stands on the rails: " + c);
+            if (!c.isEmpty()) {
+                M.put("x", c.get(0).getX());
+                M.put("cart", c.get(0));
+                c.get(0).setDeltaMovement(.4, 0, 0);
+                ((net.minecraft.world.Container) c.get(0)).setItem(5, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIAMOND, 3));
+                ok(((net.minecraft.world.Container) c.get(0)).getContainerSize() == 27, "27 slots");
+            }
+        }, 50);
+        dis(server, q -> {
+            Entity c = (Entity) M.get("cart");
+            ok(c != null && c.getX() - (double) M.get("x") > 2, "pushed, it rolls: " + (c == null ? "" : String.format("%.1f blocks", c.getX() - (double) M.get("x"))));
+            if (c != null) {
+                BlockPos h = BlockPos.containing(c.position()).below();
+                w.setBlock(h, net.minecraft.world.level.block.Blocks.HOPPER.defaultBlockState(), 3);
+                c.setDeltaMovement(Vec3.ZERO);
+                M.put("hopper", h);
+            }
+        }, 60);
+        dis(server, q -> {
+            var h = w.getBlockEntity((BlockPos) M.get("hopper"));
+            ok(h instanceof net.minecraft.world.Container c && c.countItem(net.minecraft.world.item.Items.DIAMOND) > 0, "a hopper empties it");
+            ((Entity) M.get("cart")).discard();
+            // powder
+            BlockPos a = o.offset(20, 0, 20);
+            mettre("legion_poudre", a, 0);
+            w.setBlock(a.east(), net.minecraft.world.level.block.Blocks.REDSTONE_BLOCK.defaultBlockState(), 3);
+        }, 120);
+        dis(server, q -> {
+            BlockPos a = o.offset(20, 0, 20);
+            int t = 0;
+            for (BlockPos b : BlockPos.betweenClosed(a.offset(-6, -4, -6), a.offset(6, -1, 6))) {
+                t += w.getBlockState(b).isAir() ? 1 : 0;
+            }
+            int d = w.getEntitiesOfClass(ItemEntity.class, new AABB(a).inflate(16)).stream().mapToInt(e -> e.getItem().getCount()).sum();
+            ok(t > 20 && d > t * .8, "powder: " + t + " blocks dug, " + d + " of them dropped");
+            // thread, silk
+            q.setInvulnerable(false);
+            q.setHealth(20);
+            q.getFoodData().setFoodLevel(10);
+            for (int i = -1; i <= 1; i++) {
+                for (int j = -1; j <= 1; j++) {
+                    w.setBlock(o.offset(i - 20, 0, j), bloc("legion_fil").defaultBlockState(), 3);
+                }
+            }
+            poser(q, Vec3.atBottomCenterOf(o.offset(-20, 0, 0)));
+        }, 40);
+        dis(server, q -> {
+            ok(q.getHealth() < 20, "the thread cuts: " + q.getHealth());
+            LivingEntity l = (LivingEntity) ForgeRegistries.ENTITY_TYPES.getValue(BehemothMoon.id("legionnaire_de_ligne")).create(w);
+            l.moveTo(o.getX() - 19.5, o.getY(), o.getZ() + .5, 0, 0);
+            ((Mob) l).setNoAi(true);
+            w.addFreshEntity(l);
+            M.put("l", l);
+            q.setHealth(20);
+            w.setBlock(o.offset(0, 0, 10), bloc("legion_soie").defaultBlockState(), 3);
+            poser(q, Vec3.atBottomCenterOf(o.offset(0, 20, 10)));
+            q.getAbilities().flying = false;
+            q.onUpdateAbilities();
+        }, 60);
+        dis(server, q -> {
+            LivingEntity l = (LivingEntity) M.get("l");
+            ok(l.getHealth() == l.getMaxHealth(), "not the Legion's own");
+            l.discard();
+            ok(q.getHealth() > 16 && q.getY() < o.getY() + 3, "silk breaks a fall of 20 blocks: " + q.getHealth() + " at y +" + String.format("%.1f", q.getY() - o.getY()));
+            q.setInvulnerable(true);
+            q.setHealth(20);
+            // target
+            BlockPos a = o.offset(-20, 1, 20);
+            w.setBlock(a, bloc("legion_cible").defaultBlockState(), 3);
+            var f = new net.minecraft.world.entity.projectile.Arrow(w, a.getX() + .5, a.getY() + .5, a.getZ() + 6.5);
+            f.shoot(0, 0.02, -1, 2.5F, 0);
+            w.addFreshEntity(f);
+        }, 8);
+        dis(server, q -> {
+            BlockState s = w.getBlockState(o.offset(-20, 1, 20));
+            ok(s.getValue(BlockStateProperties.POWER) > 0, "an arrow in the target gives a signal: " + s.getValue(BlockStateProperties.POWER));
+            // mannequin
+            BlockPos a = o.offset(-10, 0, 25);
+            mettre("legion_mannequin", a, 0);
+            poser(q, Vec3.atBottomCenterOf(a.offset(0, 0, 2)));
+        }, 20);
+        dis(server, q -> {
+            BlockPos a = o.offset(-10, 0, 25);
+            var l = w.getEntitiesOfClass(LivingEntity.class, new AABB(a).inflate(1.5), e -> e != q);
+            log("mannequin: " + l);
+            l.forEach(e -> log("   struck: " + e.hurt(q.damageSources().playerAttack(q), 12)));
+        }, 10);
+        dis(server, q -> {
+            BlockPos a = o.offset(-10, 0, 25);
+            ok(w.getBlockState(a).is(bloc("legion_mannequin")), "the mannequin stands");
+            // the guard stone and the chime, a foe
+            BlockPos g = o.offset(25, 0, -20);
+            mettre("croissant_pierre_garde", g, 0);
+            w.setBlock(g.offset(0, 2, -2), net.minecraft.world.level.block.Blocks.OAK_PLANKS.defaultBlockState(), 3);
+            w.setBlock(g.offset(0, 2, -1), bloc("croissant_carillon").defaultBlockState(), 3);
+            M.put("husk", husk(Vec3.atBottomCenterOf(g.offset(8, 0, 4)), 400));
+            q.setGameMode(GameType.CREATIVE);
+        }, 160);
+        dis(server, q -> {
+            LivingEntity h = (LivingEntity) M.get("husk");
+            BlockPos g = o.offset(25, 0, -20);
+            ok(h.getHealth() < 400, "the guard stone strikes: " + (400 - h.getHealth()) + " in 8 s");
+            ok(w.getBlockState(g.offset(0, 2, -1)).getValue(BlockStateProperties.POWERED), "the chime rings");
+            h.discard();
+            // two circles
+            mettre("croissant_cercle", o.offset(-30, 0, -30), 0);
+            mettre("croissant_cercle", o.offset(30, 0, 30), 0);
+            survie(q);
+            poser(q, Vec3.atBottomCenterOf(o.offset(-30, 0, -33)));
+            log("circles: " + clic(q, o.offset(-30, 0, -30), "behemothmoon:selenite_gem") + " " + clic(q, o.offset(30, 0, 30), "behemothmoon:selenite_gem"));
+            for (int i = 0; i < 9; i++) {
+                BlockState s = w.getBlockState(o.offset(-31 + i % 3, 0, -31 + i / 3));
+                if (!s.is(bloc("croissant_cercle"))) {
+                    log("   part " + i + " is " + s);
+                }
+            }
+            poser(q, Vec3.atBottomCenterOf(o.offset(-30, 0, -30)));
+        }, 100);
+        dis(server, q -> {
+            ok(q.position().distanceTo(Vec3.atBottomCenterOf(o.offset(30, 0, 30))) < 6, "two circles, one goes from one to the other: at " + q.blockPosition().subtract(o));
+            // the brazier and the geode, lit again
+            BlockPos a = o.offset(0, 0, -20);
+            w.setBlock(a, bloc("legion_levee").defaultBlockState(), 3);
+            log("brazier: " + clic(q, a, "behemothmoon:raw_sanguinite_block") + " " + w.getBlockState(a));
+            BlockPos b = o.offset(6, 0, -20);
+            w.setBlock(b, bloc("croissant_geode_fendue").defaultBlockState(), 3);
+            log("geode: " + clic(q, b, "behemothmoon:selenite_gem") + " " + w.getBlockState(b));
+            w.removeBlock(a, false);
+            w.removeBlock(b, false);
+            w.getEntitiesOfClass(Mob.class, new AABB(o).inflate(60)).forEach(Entity::discard);
+            // bed, bell
+            w.setDayTime(18000);
+            q.server.overworld().setDayTime(18000);
+            BlockPos c = o.offset(10, 4, 10);
+            w.setBlock(c.above(), net.minecraft.world.level.block.Blocks.OAK_PLANKS.defaultBlockState(), 3);
+            w.setBlock(c, bloc("val_cloche").defaultBlockState(), 3);
+            poser(q, Vec3.atBottomCenterOf(o.offset(10, 1, 10)));
+            log("bell: " + clic(q, c, null) + " " + w.getBlockState(c));
+            BlockPos d = o.offset(-5, 0, 5);
+            mettre("val_lit", d, 0);
+            poser(q, Vec3.atBottomCenterOf(d.offset(1, 0, 0)));
+        }, 10);
+        dis(server, q -> {
+            BlockPos d = o.offset(-5, 0, 5);
+            log("bed: " + clic(q, d, null) + ", asleep " + q.isSleeping());
+            ok(q.isSleeping(), "one sleeps in the bed of the Vale");
+            q.stopSleepInBed(true, true);
+            // barrels hold things
+            BlockPos b = o.offset(-8, 0, 8);
+            for (String n : new String[]{"val_tonneau", "val_caisse", "val_etagere", "legion_baril"}) {
+                w.setBlock(b, bloc(n).defaultBlockState(), 3);
+                var l = prendre(q, b, false);
+                ok(q.containerMenu == q.inventoryMenu && w.getBlockEntity(b) instanceof net.minecraft.world.Container, n + " opens, " + ((net.minecraft.world.Container) w.getBlockEntity(b)).getContainerSize() + " slots");
+            }
+            q.setGameMode(GameType.CREATIVE);
+            w.setDayTime(2500);
+            q.server.overworld().setDayTime(2500);
+            log("the uses are done");
+        }, 4);
     }
 
     /** Every new block, set down by hand as a player would, then taken back. */
