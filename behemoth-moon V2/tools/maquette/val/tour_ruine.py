@@ -39,8 +39,8 @@ elaguer(s)
 # pierres tombées
 for x,z,h in ((12,9,1),(13,8,1),(11,11,2),(12,11,1),(14,10,1),(9,12,1),(12,5,1)): s.boite(x,1,z,x,h,z,mur)
 s.p(11,3,11,'bloc_mousse_douce'); s.p(13,1,9,'jade_fern'); s.p(12,2,9,'tapis_mousse_douce')
-# le coffre, sous le palier ; une veine de sélénite dans le mur
-s.g = BAS; s.vide(2,1,3,2,2,3) if 0 else None; s.coffre(3,1,3,'south','ruine'); s.p(1,2,2,'selenite_ore') if (1,2,2) in s.b else None; s.p(8,2,2,'selenite_ore') if (8,2,2) in s.b else None; s.p(7,0,7,'jade_moss'); s.p(3,0,7,'jade_moss')
+# le coffre, sous le palier
+s.g = BAS; s.vide(2,1,3,2,2,3) if 0 else None; s.coffre(3,1,3,'south','ruine'); s.p(7,0,7,'jade_moss'); s.p(3,0,7,'jade_moss')
 s.g = JARDIN
 for x,z,f in ((3,7,'jade_fern'),(7,7,'moonbloom'),(4,3,'jade_fern'),(7,4,'starlace')):
     if (x,1,z) not in s.b: s.p(x,0,z,'jade_moss'); s.p(x,1,z,f)

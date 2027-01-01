@@ -26,7 +26,7 @@ for y in (6,10): s.fenetre(3,y,T,'south',volets=y==6,bac='dawn_tulip' if y == 6 
 # escaliers en quinconce
 s.g = BAS; s.escalier_L(1,1,'north','east',1); s.g = ETAGE; s.escalier_L(5,5,'south','west',5); s.escalier_L(1,1,'north','east',9)
 # bas : corps de garde
-s.g = BAS; s.p(5,1,5,'val_tonneau'); s.p(5,1,4,'val_caisse'); s.p(5,2,5,'val_lampe_miel'); s.p(4,1,1,'val_caisse') if 0 else None; s.p(1,1,5,'val_tonneau'); s.lampe(3,3,4); s.meuble(3,1,4,'val_tapis_jardin','south'); s.p(5,1,2,'lunar_silver_block')
+s.g = BAS; s.p(5,1,5,'val_tonneau'); s.p(5,1,4,'val_caisse'); s.p(5,2,5,'val_lampe_miel'); s.p(4,1,1,'val_caisse') if 0 else None; s.p(1,1,5,'val_tonneau'); s.lampe(3,3,4); s.meuble(3,1,4,'val_tapis_jardin','south'); s.p(5,1,2,'val_caisse')
 # logis : chambre et cuisine
 s.lit(-6,1,3,'north') if 0 else s.lit(-6,1,2,'west') if 0 else s.lit(-6,1,3,'north'); s.meuble(-6,1,5,'val_buffet','east'); s.p(-6,2,5,'val_lampe_miel'); s.meuble(-2,1,2,'fourneau_auberge','south'); s.meuble(-3,1,2,'billot_auberge','south'); s.tablee(-3,1,5,'south',('west',)) ; s.meuble(-5,1,3,'val_tapis_ilun','south'); s.meuble(-5,1,4,'val_tapis_ilun','south'); s.lampe(-4,3,4) if 0 else None; s.log(-4,4,2,-4,4,5,'z'); s.lampe(-4,3,4); s.p(-5,1,2,'val_tonneau')
 # 1er : salle des relevés ; 2e : réserve de guet ; sommet : le feu

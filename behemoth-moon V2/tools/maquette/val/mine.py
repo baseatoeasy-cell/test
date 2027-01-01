@@ -55,13 +55,13 @@ for x in (-3,-7): s.log(x,-7,-8,x,-5,-8); s.log(x,-7,-4,x,-5,-4); s.log(x,-4,-8,
 for x in (11,15): s.log(x,-7,-8,x,-5,-8); s.log(x,-7,-4,x,-5,-4); s.log(x,-4,-8,x,-4,-4,'z'); s.lampe(x,-5,-6)
 # fronts de taille : un minerai par galerie
 for x in (3,4,5):
-    for y in (-7,-6,-5): s.p(x,y,-21,'selenite' if (x+y)%3 else 'selenite_ore')
+    for y in (-7,-6,-5): s.p(x,y,-21,'selenite')
 s.pose((3,-7,-20,'selenite'),(5,-7,-20,'selenite'),(5,-6,-20,'selenite'))
 for z in (-7,-6,-5):
     for y in (-7,-6,-5): s.p(-11,y,z,'lunar_silver_ore' if (z+y)%2 else 'lunar_stone'); s.p(18,y,z,'lunar_coal_ore' if (z+y)%2 else 'cobbled_lunar_stone')
-s.pose((-10,-7,-7,'raw_lunar_silver_block'),(17,-7,-5,'lunar_coal_block'),(17,-7,-7,'cobbled_lunar_stone'))
+s.pose((-10,-7,-7,'cobbled_lunar_stone'),(17,-7,-5,'lunar_coal_block'),(17,-7,-7,'cobbled_lunar_stone'))
 # matériel
-s.pose((0,-7,-9,'val_caisse'),(1,-7,-9,'val_caisse'),(0,-6,-9,'val_caisse'),(0,-7,-3,'val_tonneau'),(8,-7,-9,'val_tonneau'),(8,-7,-8,'raw_lunar_silver_block'),(8,-7,-3,'val_caisse'),(7,-7,-3,'lunar_coal_block'))
+s.pose((0,-7,-9,'val_caisse'),(1,-7,-9,'val_caisse'),(0,-6,-9,'val_caisse'),(0,-7,-3,'val_tonneau'),(8,-7,-9,'val_tonneau'),(8,-7,-8,'val_caisse'),(8,-7,-3,'val_caisse'),(7,-7,-3,'lunar_coal_block'))
 s.meuble(0,-7,-7,'val_banc','east') if 0 else None; s.meuble(1,-7,-3,'val_banc','north') 
 s.coffre(-10,-7,-5,'east','mine'); s.coffre(3,-7,-19,'east','mine') if 0 else s.coffre(5,-7,-19,'west','mine')
 s.pnj(15,-7,-6,'val_habitant_jade',-90); s.pnj(4,-7,-7,'val_habitant_turquoise_echarpe',20)
@@ -75,9 +75,17 @@ s.p(-9,-7,-7,'jade_fern'); s.pnj(-8,-7,-7,'mousselet_des_corniches',60,'moussele
 s.g = BAS; s.pose((1,1,1,'val_caisse'),(1,1,2,'val_tonneau'),(7,1,1,'val_caisse'),(7,2,1,'val_caisse'),(1,1,7,'val_tonneau'),(7,1,7,'val_caisse')); s.lampe(2,3,4); s.lampe(6,3,4)
 s.g = ETAGE; s.boite(4,3,4,4,3,4,'jade_fence'); s.p(4,2,4,'val_caisse') if 0 else s.lampe(4,2,4) if 0 else None; s.b.pop((4,3,4),None)
 # carreau de la mine
-s.g = JARDIN; s.pose((-2,1,2,'cobbled_lunar_stone'),(-2,1,3,'cobbled_lunar_stone'),(-3,1,3,'lunar_stone'),(-2,2,3,'cobbled_lunar_stone'),(-3,1,4,'cobbled_lunar_stone'),(-2,1,4,'lunar_stone'),(10,1,3,'raw_lunar_silver_block'),(10,1,4,'val_caisse'),(10,1,5,'lunar_coal_block'),(11,1,4,'val_caisse'),(10,2,4,'val_tonneau'))
+s.g = JARDIN; s.pose((-2,1,2,'cobbled_lunar_stone'),(-2,1,3,'cobbled_lunar_stone'),(-3,1,3,'lunar_stone'),(-2,2,3,'cobbled_lunar_stone'),(-3,1,4,'cobbled_lunar_stone'),(-2,1,4,'lunar_stone'),(10,1,3,'val_caisse'),(10,1,4,'val_caisse'),(10,1,5,'lunar_coal_block'),(11,1,4,'val_caisse'),(10,2,4,'val_tonneau'))
 s.potence(1,11,'east'); s.potence(7,11,'west'); s.meuble(10,1,8,'val_banc','south'); s.fleurs([(-1,8,'jade_fern'),(9,8,'starpetal'),(-1,-2,'jade_fern'),(9,-2,'moonbloom')])
 for x in range(2,7): s.p(x,0,9,'cobbled_lunar_stone')
+MINERAIS = True
+# les minerais restent rares (Alexandre : le joueur doit miner, pas tout trouver dans les murs ; jamais de minerai en décor) : un sur quatre
+_r = random.Random(7); _n = {}
+for _q in sorted(s.b):
+    _e = s.b[_q][0].split('[')[0]
+    if _e.endswith('_ore'):
+        _n[_e] = _n.get(_e, _r.randrange(4))+1
+        if _n[_e] % 4: s.b[_q] = ('lunar_stone', s.b[_q][1])
 BAT = s.fini(); PARCELLE = (-6,-4,14,12); LIMITES = (-12,-22,19,14); DEPART = (4,1,14); CENTRE = (4,-4); RECUL = 40
 rue = rue([(4,10)], PARCELLE)
 SITES = [dict(nom='Flanc de colline', naturel=lambda p: lambda x,z: max(0,-.45*(z+4))+.7*math.sin(x*.2), arbres=lambda p: ((p[2]+7,p[1]+6,6),(p[0]-7,p[1]+1,7))), plan_plat := dict(nom='Plat', naturel=lambda p: lambda x,z: .8*math.sin(x*.16+1), arbres=lambda p: ())]

@@ -52,3 +52,5 @@ Un passage où il faut sauter, un linteau trop bas au-dessus d'une marche, un ta
 - Ordre : place (et Temple), rues, maisons de l'eau, grands bâtiments, métiers, maisons dans les trous, champs, étals, chemins de porte, lampadaires, relief.
 - Les rues sont réglées en demi-blocs : jamais plus d'un demi-bloc entre deux cases, donc on ne saute pas. Un village incomplet ou trop raide est retiré au sort (huit essais au plus).
 - Un autre peuple peut reprendre la classe avec son catalogue (`METIERS`, `MAISONS`, `LOIN`, `TYPES`).
+
+Pas de minerai ni de bloc précieux en décor (le robot le signale). Dans une mine seulement : `MINERAIS = True`, et peu de minerais.

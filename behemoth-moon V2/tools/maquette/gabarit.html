@@ -93,7 +93,7 @@ const li=(T,x,y,z)=>dans(x,y,z)?T[idx(x,y,z)]:T===LS?15:0,plein=(x,y,z)=>{const 
 let bufs=[];
 // 16 octets par sommet : position en 1/64 de bloc (3 x 16 bits), image (2 x 16 bits), lumières (3 x 8 bits) ; 4 sommets par face
 const amas=()=>{let b=new ArrayBuffer(1<<20),s=new Int16Array(b),u=new Uint16Array(b),o=new Uint8Array(b),n=0;return{met(v){if((n+1)*16>b.byteLength){const c=new ArrayBuffer(b.byteLength*2);new Uint8Array(c).set(o);b=c;s=new Int16Array(b);u=new Uint16Array(b);o=new Uint8Array(b)}
-  const i=n*8;s[i]=Math.round(v[0]*64);s[i+1]=Math.round(v[1]*64);s[i+2]=Math.round(v[2]*64);u[i+4]=Math.round(v[3]*65535);u[i+5]=Math.round(v[4]*65535);const j=n*16+12;o[j]=Math.round(v[5]*255);o[j+1]=Math.round(v[6]*255);o[j+2]=Math.min(255,Math.round(v[7]*255));n++},get n(){return n},get o(){return new Uint8Array(b,0,n*16)}}};
+  const i=n*8;const A=Math.round(v[0]*2048),B2=Math.round(v[1]*2048),C2=Math.round(v[2]*2048);s[i]=A>>5;s[i+1]=B2>>5;s[i+2]=C2>>5;u[i+3]=(A&31)|((B2&31)<<5)|((C2&31)<<10);u[i+4]=Math.round(v[3]*65535);u[i+5]=Math.round(v[4]*65535);const j=n*16+12;o[j]=Math.round(v[5]*255);o[j+1]=Math.round(v[6]*255);o[j+2]=Math.min(255,Math.round(v[7]*255));n++},get n(){return n},get o(){return new Uint8Array(b,0,n*16)}}};
 function mailler(){
   lumiere();const O=amas(),T=amas();
   for(let y=0;y<Math.min(H,coupe);y++)for(let z=0;z<L;z++)for(let x=0;x<W;x++){const k=vis(x,y,z);if(!k)continue;const m=M[k];
@@ -116,11 +116,11 @@ function mailler(){
       const fl=vs[0][7]+vs[2][7]<vs[1][7]+vs[3][7];for(let i=0;i<4;i++)out.met(vs[fl?(i+1)&3:i])}}
   bufs.forEach(b=>{gl.deleteBuffer(b.b);gl.deleteBuffer(b.e);gl.deleteVertexArray(b.v)});
   bufs=[O,T].map(a=>{const v=gl.createVertexArray(),b=gl.createBuffer();gl.bindVertexArray(v);gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,a.o,gl.STATIC_DRAW);
-    [[0,3,gl.SHORT,false,0],[1,2,gl.UNSIGNED_SHORT,true,8],[2,3,gl.UNSIGNED_BYTE,true,12]].forEach(([l,n,ty,no,o])=>{gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,n,ty,no,16,o)});
+    [[0,3,gl.SHORT,false,0],[3,1,gl.UNSIGNED_SHORT,false,6],[1,2,gl.UNSIGNED_SHORT,true,8],[2,3,gl.UNSIGNED_BYTE,true,12]].forEach(([l,n,ty,no,o])=>{gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,n,ty,no,16,o)});
     const f=a.n/4,ix=new Uint32Array(f*6),e=gl.createBuffer();for(let i=0,j=0,s=0;i<f;i++,s+=4){ix[j++]=s;ix[j++]=s+1;ix[j++]=s+2;ix[j++]=s;ix[j++]=s+2;ix[j++]=s+3}gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,e);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,ix,gl.STATIC_DRAW);gl.bindVertexArray(null);return{v,b,e,n:f*6}});sale=true}
 // ---------- dessin
 const prog=(v,f)=>{const p=gl.createProgram();[[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]].forEach(([t,s])=>{const o=gl.createShader(t);gl.shaderSource(o,'#version 300 es\nprecision highp float;\n'+s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);gl.attachShader(p,o)});gl.linkProgram(p);return p};
-const P=prog(`layout(location=0)in vec3 p;layout(location=1)in vec2 t;layout(location=2)in vec3 l;uniform mat4 m;uniform vec3 o;out vec2 u;out vec3 k;out float d;void main(){vec3 q=p/64.;u=t;k=l;d=length(q-o);gl_Position=m*vec4(q,1);}`,
+const P=prog(`layout(location=0)in vec3 p;layout(location=1)in vec2 t;layout(location=2)in vec3 l;layout(location=3)in float f;uniform mat4 m;uniform vec3 o;out vec2 u;out vec3 k;out float d;void main(){vec3 q=(p+vec3(mod(f,32.),mod(floor(f/32.),32.),floor(f/1024.))/32.)/64.;u=t;k=l;d=length(q-o);gl_Position=m*vec4(q,1);}`,
 `in vec2 u;in vec3 k;in float d;uniform sampler2D a;uniform vec3 ciel,brume;uniform float seuil,loin;out vec4 c;
 float f(float l){return l/(4.-3.*l);}
 void main(){vec4 t=texture(a,u);if(t.a<seuil)discard;float b=f(k.x),s=f(k.y);vec3 l=ciel*s+vec3(1.,.86,.66)*b*1.15+.045;l=min(l,vec3(1.));l=mix(l,1.-pow(1.-l,vec3(4.)),.5);

@@ -44,7 +44,7 @@ for x in (13,15): s.console(x,3,6,'north')
 s.g = ETAGE; s.fenetre(14,6,5,'south',bac=None); s.fenetre(16,6,5,'south'); s.fenetre(18,6,-1,'east'); s.fenetre(18,6,3,'east'); s.fenetre(14,6,-3,'north'); s.p(18,10,1,'val_ogive',facing='east')
 # ---- halle meublée
 s.g = BAS; s.p(5,1,6,'enclume_selenite',facing='east',usure=0); s.pnj(5,1,7,'val_forgeron_turquoise',180,'travail',.5)
-s.pose((9,1,1,'val_caisse'),(9,1,2,'air'),(8,1,1,'lunar_coal_block'),(9,2,1,'lunar_coal_block'),(1,1,1,'val_tonneau'),(9,1,7,'val_tonneau'),(9,1,6,'lunar_silver_block')); s.vide(9,1,2)
+s.pose((9,1,1,'val_caisse'),(9,1,2,'air'),(8,1,1,'lunar_coal_block'),(9,2,1,'lunar_coal_block'),(1,1,1,'val_tonneau'),(9,1,7,'val_tonneau'),(9,1,6,'val_caisse')); s.vide(9,1,2)
 s.p(1,1,4,'presse_trempe',facing='east'); s.p(1,1,3,'val_caisse'); s.meuble(8,1,4,'val_buffet','south') if 0 else None
 s.etagere(1,2,1,'east','bocaux') if 0 else None; s.lampe(2,3,7); s.lampe(8,3,7); s.lampe(2,3,2); s.lampe(8,3,3)
 s.log(1,4,7,9,4,7,'x'); s.log(1,4,2,2,4,2,'x'); s.log(8,4,3,9,4,3,'x')

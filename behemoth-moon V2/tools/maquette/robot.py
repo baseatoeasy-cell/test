@@ -98,6 +98,11 @@ def habitant(monde, o, m, ko):
         for n, c in m.ENCLOS.items():
             if any(x == c[0]+o[0] and z == c[2]+o[2] for x, z, y in vu): ko.append(f'clôture ouverte : {n}, on entre et on sort portillons fermés')
 
+def precieux(m):
+    """Alexandre (30/12 et 1/1) : pas de minerai ni de bloc précieux en décor, le joueur doit miner. Dans une mine, `MINERAIS = True` accepte quelques minerais"""
+    for q, (e, _) in m.BAT.items():
+        n = e.split('[')[0]
+        if n.endswith('_ore') and not getattr(m, 'MINERAIS', False) or n.startswith('raw_') or n in ('selenite_block','lunar_silver_block','lunar_steel_block','sanguinite_block','heliorite_block'): yield q, n
 def controle(monde, dim, o, m):
     porte, buts = m.DEPART, {**m.PIECES, **m.BUTS}
     monde = {q: (('eau', 0) if v[0].startswith(('lumen_frond','selenian_seagrass')) else v) for q, v in monde.items()}
@@ -309,6 +314,7 @@ def lancer(m, sites=None):
         if not i_fait: i_fait = True; habitant(s['monde'], s['o'], m, ko)          # une fois, sur le premier terrain : la parcelle y est la même partout
         for k in ko:
             if k not in vus: vus.add(k); r.append(f"[{s['nom']}] {k}")
+    r += [f'bloc précieux en décor en {q} : {n}' for q, n in precieux(m)]
     return r, i
 if __name__ == '__main__':
     import construire; total = 0

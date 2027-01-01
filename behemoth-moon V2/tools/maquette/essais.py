@@ -31,6 +31,7 @@ essai('coffre sans butin', met({(4,1,6):'jade_chest[facing=south]'}))
 essai('coffre coincé', lambda b: b.update({(q[0],q[1]+1,q[2]):P('val_brique') for q,v in list(b.items()) if v[0].startswith('jade_chest')}))
 essai('nénuphar noyé', met({(-1,0,-2):'eau',(-1,-1,-2):'eau',(0,0,-2):'val_nenuphar',(0,-1,-2):'eau',(1,0,-2):'eau'}))
 essai('clôture trouée', lambda b: [b.pop(q) for q in [q for q in b if b[q][0].startswith('jade_fence[') and q[1] == 1 and q[2] == -11][3:5]])
+essai('minerai en décor', met({(-2,1,2):'selenite_ore',(-2,0,2):'val_brique'}))
 M = construire.module('val/musicien'); B0 = dict(M.BAT); assert not robot.lancer(M, construire.SITES(M)[:1])[0]
 essai('marche d’un bloc entier : il faudrait sauter', lambda b: b.update({q: P('val_boiserie') for q,v in b.items() if v[0].startswith('val_boiserie_escalier') and 'half=bottom' in v[0] and q[1] == 1}))
 M = construire.module('val/intendant'); B0 = dict(M.BAT)
