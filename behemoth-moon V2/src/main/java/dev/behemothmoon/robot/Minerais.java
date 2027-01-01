@@ -157,6 +157,35 @@ public final class Minerais {
         return v;
     }
 
+    /** A block the robot's path refuses only because it is for a shovel, and that it digs all the same. */
+    public static boolean alaPelle(Object chemin, BlockPos at) {
+        try {
+            if (robotDuChemin == null) {
+                robotDuChemin = chemin.getClass().getDeclaredField("robot");
+                robotDuChemin.setAccessible(true);
+            }
+            if (!(robotDuChemin.get(chemin) instanceof Mob robot) || !robot.level().isLoaded(at)) {
+                return false;
+            }
+            Level w = robot.level();
+            BlockState s = w.getBlockState(at);
+            if (!(minerai(s) || roche(s)) || !s.requiresCorrectToolForDrops() || s.hasBlockEntity() || s.is(BlockTags.MINEABLE_WITH_PICKAXE) || !w.getFluidState(at).isEmpty()) {
+                return false;
+            }
+            for (Direction d : Direction.values()) {
+                if (!w.isLoaded(at.relative(d)) || !w.getFluidState(at.relative(d)).isEmpty()) {
+                    return false;
+                }
+            }
+            return vitesse(robot, at, 0.0F) > 0.0F;
+        } catch (ReflectiveOperationException e) {
+            return false;
+        }
+    }
+
+    @Nullable
+    private static java.lang.reflect.Field robotDuChemin;
+
     @Nullable
     private static BooleanProperty cache(BlockState s) {
         return minerai(s) && "occultism".equals(BuiltInRegistries.BLOCK.getKey(s.getBlock()).getNamespace()) && s.getBlock().getStateDefinition().getProperty("uncovered") instanceof BooleanProperty b ? b : null;
@@ -316,7 +345,7 @@ public final class Minerais {
             }
         }
         tag(CREUSE, creuse);
-        creuse.removeIf(b -> b.defaultBlockState().is(INTERDIT));
+        creuse.removeIf(b -> b.defaultBlockState().is(INTERDIT) || b.defaultBlockState().hasBlockEntity());
         // 5. what shows the robot which ore to look for
         Map<Item, Set<Block>> de = new HashMap<>();
         for (Block b : trouves) {

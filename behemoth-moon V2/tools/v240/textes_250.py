@@ -1,16 +1,16 @@
 # v2.50.0 - the Lunar Module step by step; Behemoon Ironworks; AutonomRobotic's Create robot before every ore of every mod
 _P, _J = "behemothmoon.pas.", "jei.behemothmoon.liens."
 for _k, _v in {
-    "module": (("Poser le module lunaire", "Fitting the Lunar Module"), ("Ouvre la station de modification de Mekanism : plastron de MekaSuit d'un côté, module lunaire de l'autre.", "Open Mekanism's Modification Station: the MekaSuit Bodyarmor on one side, the Lunar Module on the other."),
-               ("Donne-lui de l'énergie. En deux secondes, le module entre dans l'armure.", "Give it power. Two seconds later the module is in the suit."), ("Porte-la : plus de lave, de feu ni de feu de dragon.", "Wear it: no more lava, fire or dragon fire.")),
-    "fours": (("Fours d'Enderite et de Béhémoon", "Furnaces of Enderite and Behemoon"), ("Chacun cuit deux fois plus vite que celui d'avant : de 20 à 320 objets par seconde.", "Each cooks twice as fast as the one before: from 20 to 320 items a second."),
-              ("Amélioration : clic droit sur un four posé, tout reste dedans.", "Upgrade: right click a placed furnace, everything stays inside."), ("Sanguinite : +50 % de minerai. Sélénite : XP x3. Héliorite : sans carburant, minerai x2.", "Sanguinite: 50% more ore. Selenite: XP x3. Heliorite: no fuel, ore x2.")),
+    "module": (("Poser le module lunaire", "Fitting the Lunar Module"), ("Ouvre la station de modification : plastron de MekaSuit et module dedans.", "Open the Modification Station: MekaSuit Bodyarmor and module inside."),
+               ("Avec de l'énergie, le module entre dans l'armure en 2 secondes.", "With power, the module enters the suit in 2 seconds."), ("Porte-la : plus de lave, de feu ni de feu de dragon.", "Wear it: no more lava, fire or dragon fire.")),
+    "fours": (("Fours d'Enderite et de Béhémoon", "Furnaces of Enderite and Behemoon"), ("Chacun va deux fois plus vite : de 20 à 320 objets par seconde.", "Each is twice as fast: from 20 to 320 items a second."),
+              ("Amélioration : clic droit sur un four posé. Tout est gardé.", "Upgrade: right click a placed furnace, everything stays inside."), ("Sanguinite : minerai x1,5. Sélénite : XP x3. Héliorite : x2, sans feu.", "Sanguinite: ore x1.5. Selenite: XP x3. Heliorite: ore x2, no fuel.")),
     "lien": (("Le Lien de l'Ender", "The Ender Link"), ("Clic droit sur un coffre : le lien le retient.", "Right click a chest: the link remembers it."),
-             ("Clic droit sur un four en Enderite ou mieux : ce qu'il cuit part dans ce coffre.", "Right click an Enderite Furnace or better: what it cooks goes to that chest."), ("Coffre en héliorite retenu : clic droit dans le vide, il s'ouvre de n'importe où.", "A remembered Heliorite Chest: right click in the air, it opens from anywhere.")),
+             ("Clic droit sur un four en Enderite ou mieux : il vide tout dans ce coffre.", "Right click an Enderite Furnace or better: it sends all there."), ("Un coffre en héliorite s'ouvre de partout : clic droit dans le vide.", "A Heliorite Chest opens from anywhere: right click in the air.")),
     "coffres": (("Coffres d'Enderite et de Béhémoon", "Chests of Enderite and Behemoon"), ("De 144 à 324 emplacements. Cassés, ils gardent tout.", "From 144 to 324 slots. Broken, they keep everything."),
-                ("Molette pour défiler, recherche en haut. À gauche : aimant, réserve, rangement.", "Mouse wheel to scroll, search at the top. On the left: magnet, refill, sort."), ("Argent : aimant. Sanguinite : remplit ta barre. Sélénite : répare. Héliorite : s'ouvre de loin.", "Silver: magnet. Sanguinite: fills your hotbar. Selenite: repairs. Heliorite: opens from afar.")),
+                ("Molette : défiler. À gauche : aimant, réserve, rangement.", "Mouse wheel: scroll. On the left: magnet, refill, sort."), ("Puis, un par un : aimant, barre remplie, réparation, ouverture de loin.", "Then, one by one: magnet, full hotbar, repair, opening from afar.")),
     "robot": (("L'automate de Create à la mine", "The Create robot in the mine"), ("Donne-lui une pioche, un échantillon de minerai et un coffre.", "Give it a pickaxe, an ore sample and a chest."),
-              ("L'échantillon : le minerai, ce qu'il donne, ou son lingot. Tous les mods.", "The sample: the ore, what it drops, or its ingot. Every mod."), ("Il creuse la roche de toutes les dimensions.", "It digs through the rock of every dimension.")),
+              ("L'échantillon : le minerai, ce qu'il donne ou son lingot. Tous les mods.", "The sample: the ore, what it drops, or its ingot. Every mod."), ("Il creuse la roche de toutes les dimensions.", "It digs through the rock of every dimension.")),
 }.items():
     NAMES[_P + _k] = _v[0]
     for _n in (1, 2, 3):

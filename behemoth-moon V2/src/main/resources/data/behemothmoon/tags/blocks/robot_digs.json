@@ -1,7 +1,6 @@
 {
   "replace": false,
   "values": [
-    "minecraft:soul_sand",
     "minecraft:smooth_basalt",
     {
       "id": "create:limestone",
@@ -32,15 +31,7 @@
       "required": false
     },
     {
-      "id": "powah:dry_ice",
-      "required": false
-    },
-    {
       "id": "eternal_starlight:cave_moss_block",
-      "required": false
-    },
-    {
-      "id": "undergarden:deepturf",
       "required": false
     }
   ]
