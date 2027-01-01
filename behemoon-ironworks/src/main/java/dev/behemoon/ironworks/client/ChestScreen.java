@@ -64,7 +64,7 @@ public class ChestScreen extends AbstractContainerScreen<ChestMenu> {
         search.setBordered(true);
         search.setMaxLength(50);
         search.setValue(searched);
-        search.setHint(Component.translatable("gui.behemoon_ironworks.search").withStyle(ChatFormatting.DARK_GRAY));
+        search.setHint(Component.translatable("gui.behemoon_ironworks.search").withStyle(ChatFormatting.GRAY));
         search.setResponder(text -> {
             searched = text;
             scroll = 0;
