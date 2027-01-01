@@ -167,5 +167,5 @@ jobs:
           touch README.txt
           git add -A
           git commit -q -m "Sky captures of ${GITHUB_SHA}"
-          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" skyshots
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" skyshots || true # (two trials may end at the same moment; each has its own branch below)
           git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" skyshots:skyshots-${{ inputs.plan }}${{ inputs.only && format('-{0}', inputs.only) || '' }}
