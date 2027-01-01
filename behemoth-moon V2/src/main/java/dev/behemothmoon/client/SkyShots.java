@@ -3900,7 +3900,7 @@ public final class SkyShots {
     }
 
     /** Another player, without a screen: put in the world as the game's own tests do. */
-    private static ServerPlayer second245(MinecraftServer server, net.minecraft.server.level.ServerLevel w, Vec3 at, String name) {
+    static ServerPlayer second245(MinecraftServer server, net.minecraft.server.level.ServerLevel w, Vec3 at, String name) {
         ServerPlayer q = new ServerPlayer(server, w, new com.mojang.authlib.GameProfile(java.util.UUID.nameUUIDFromBytes(name.getBytes()), name));
         var c = new net.minecraft.network.Connection(net.minecraft.network.protocol.PacketFlow.SERVERBOUND);
         var ch = new io.netty.channel.embedded.EmbeddedChannel(c);

@@ -250,6 +250,13 @@ final class Essais255 {
         if (part.contains("jeu")) {
             jeu(server);
         }
+        if (part.contains("vitrine")) {
+            horizon(12);
+            vitrine(server);
+        }
+        if (part.contains("lootr")) {
+            lootr(server);
+        }
         if (part.contains("blocs")) {
             blocs(server, new BlockPos(x, y, z));
         }
@@ -562,6 +569,98 @@ final class Essais255 {
             q.setGameMode(GameType.CREATIVE);
             log("the trial is over");
         }, 2);
+    }
+
+    private static void oeil(MinecraftServer server, String nom, double a, double b, double c, double va, double vb, double vc, int patience, String photo) {
+        dis(server, q -> {
+            if (la == null || !nom.equals(M.get("ici"))) {
+                la = Lieux.parNom(w, nom, BlockPos.ZERO, 9000);
+                M.put("ici", nom);
+            }
+            q.setGameMode(GameType.CREATIVE);
+            SkyShots.look(q.server, en(a, b, c), en(va, vb, vc));
+        }, patience);
+        photo(photo);
+    }
+
+    private static void vitrine(MinecraftServer server) {
+        aller(server, "arrivee", .55, .3, 260);
+        photo("vitrine_arrivee");
+        dis(server, q -> {
+            BlockPos d = la.devant();
+            SkyShots.look(q.server, Vec3.atBottomCenterOf(d.offset(5, 3, 24)), Vec3.atCenterOf(d.offset(0, 18, -40)));
+            M.put("ici", "arrivee");
+        }, 160);
+        photo("vitrine_place");
+        oeil(server, "chateau", 40, 40, 150, 0, 30, 0, 320, "vitrine_chateau");
+        oeil(server, "chateau", 0, 14, 12, 0, 20, -40, 200, "vitrine_trone");
+        oeil(server, "chateau", -2, -88, 12, -28, -90, 0, 200, "vitrine_antre");
+        oeil(server, "fuseau", 30, 40, 100, 0, 50, 0, 260, "vitrine_fuseau");
+        oeil(server, "bastion", 20, 30, 100, 0, 20, 0, 260, "vitrine_bastion");
+        aller(server, "bagne", .8, .45, 300);
+        photo("vitrine_bagne");
+        aller(server, "port", .9, .5, 220);
+        photo("vitrine_port");
+        oeil(server, "refuge", 0, -14, 14, 0, -24, -10, 220, "vitrine_refuge");
+        heure(server, 17000);
+        aller(server, "campement", .55, .25, 220);
+        photo("vitrine_campement_nuit");
+        aller(server, "radeau_habite", .9, .35, 160);
+        photo("vitrine_radeau_nuit");
+        heure(server, 2500);
+    }
+
+    private static java.util.List<String> prendre(ServerPlayer q, BlockPos at, boolean vider) {
+        q.getInventory().clearContent();
+        BlockState s = w.getBlockState(at);
+        q.connection.teleport(at.getX() + 0.5, at.getY() + 1, at.getZ() + 0.5, 0, 90);
+        var r = s.use(w, q, net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.phys.BlockHitResult(Vec3.atCenterOf(at), net.minecraft.core.Direction.UP, at, false));
+        java.util.List<String> l = new java.util.ArrayList<>();
+        int n = q.containerMenu.slots.size() - 36;
+        for (int i = 0; i < n; i++) {
+            var slot = q.containerMenu.slots.get(i);
+            if (slot.hasItem()) {
+                l.add(slot.getItem().toString());
+                if (vider) {
+                    slot.set(net.minecraft.world.item.ItemStack.EMPTY);
+                }
+            }
+        }
+        log("   " + q.getGameProfile().getName() + ": " + r + ", " + q.containerMenu.getClass().getSimpleName() + " of " + n + " slots, " + l);
+        q.closeContainer();
+        return l;
+    }
+
+    private static void lootr(MinecraftServer server) {
+        ok(net.minecraftforge.fml.ModList.get().isLoaded("lootr"), "Lootr is here");
+        for (String n : new String[]{"avant_poste", "village", "campement"}) {
+            aller(server, n, .3, .3, 120);
+            dis(server, q -> {
+                ServerPlayer deux = (ServerPlayer) M.get("deux");
+                if (deux == null) {
+                    M.put("deux", deux = SkyShots.second245(q.server, w, q.position(), "Ami"));
+                }
+                int vus = 0;
+                java.util.Set<String> sortes = new java.util.HashSet<>();
+                for (Lieu.Corps c : la.corps()) {
+                    for (Plan.Marque m : c.plan().butins) {
+                        BlockPos at = new BlockPos(c.wx(m.x(), m.z()), c.y() + m.y(), c.wz(m.x(), m.z()));
+                        String b = String.valueOf(ForgeRegistries.BLOCKS.getKey(w.getBlockState(at).getBlock()));
+                        if (vus >= 4 || !sortes.add(b)) {
+                            continue;
+                        }
+                        vus++;
+                        log(n + ", " + b + ", " + w.getBlockEntity(at).getClass().getSimpleName() + ", table " + m.quoi());
+                        var un = prendre(q, at, true);
+                        var de = prendre(deux, at, false);
+                        var encore = prendre(q, at, false);
+                        ok(!un.isEmpty() && !de.isEmpty() && encore.isEmpty(), "each his own share, and only once");
+                    }
+                }
+                ok(vus > 0, n + ": " + vus + " sorts of chests tried");
+            }, 20);
+        }
+        dis(server, q -> q.server.getPlayerList().remove((ServerPlayer) M.get("deux")), 4);
     }
 
     /** Every new block, set down by hand as a player would, then taken back. */
