@@ -473,9 +473,10 @@ final class Essais253Voisins {
                 q.removeAllEffects();
                 husk(0, 5, 5000);
                 for (double[] d : new double[][]{{4, 6}, {-4, 7}, {1.5, 9.5}, {0, 16}}) {
-                    LivingEntity e = SkyShots.foe(Essais253.w, net.minecraft.world.entity.EntityType.HUSK, Essais253.o.getX() + 0.5 + d[0], Essais253.o.getY(), Essais253.o.getZ() + 0.5 + d[1], 5000, true);
+                    LivingEntity e = SkyShots.foe(Essais253.w, net.minecraft.world.entity.EntityType.HUSK, Essais253.o.getX() + 0.5 + d[0], Essais253.o.getY(), Essais253.o.getZ() + 0.5 + d[1], 150, true);
                     e.getAttribute(Attributes.ARMOR).setBaseValue(0);
                     e.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0);
+                    e.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(0);
                     L.add(e);
                 }
                 LivingEntity v = SkyShots.foe(Essais253.w, net.minecraft.world.entity.EntityType.VILLAGER, Essais253.o.getX() + 2.5, Essais253.o.getY(), Essais253.o.getZ() + 4.5, 100, true);
@@ -541,7 +542,7 @@ final class Essais253Voisins {
             }, 20);
             for (int n = 1; n <= 4; n++) {
                 final int k = n;
-                dis(server, q -> q.getCooldowns().removeCooldown(i("focus_ecarlate").getItem()), 2);
+                attend(210); // (ten seconds between two casts)
                 SkyShots.STEPS.add(mc -> {
                     mc.options.keyUse.setDown(true);
                     return 20;
@@ -574,8 +575,7 @@ final class Essais253Voisins {
                     c.moveTo(Essais253.o.getX() + 18.5, Essais253.o.getY(), Essais253.o.getZ() + 14.5, 0, 0);
                 });
                 regarde(server, ici(0, 0, 0), ici(0, 1.2, 6));
-                q.getCooldowns().removeCooldown(i("focus_ecarlate").getItem());
-            }, 10);
+            }, 220);
             SkyShots.STEPS.add(mc -> {
                 mc.options.keyShift.setDown(true);
                 return 6;
