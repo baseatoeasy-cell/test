@@ -1,0 +1,36 @@
+land vale: closest at 672, 100, 640, heart at 763, 100, 731 (reach 128)
+land vale at 763, 78, 731, camera at y=86
+land regolith: closest at 0, 100, 0, heart at 0, 100, 0 (reach 192)
+land regolith at 0, 100, 0, camera at y=69
+land wastes: closest at -832, 100, -768, heart at -923, 100, -859 (reach 128)
+land wastes at -923, 102, -859, camera at y=114
+land sea: closest at -896, 100, -672, heart at -1117, 100, -487 (reach 128)
+land sea at -1117, 63, -487, camera at y=69
+shaders in use: false, dome: color
+scarlet site -922 102 -858, cave BlockPos{x=-915, y=17, z=-854}, sea BlockPos{x=-921, y=63, z=-609}
+scarlet plan: 26 steps
+teleported to -921 103 -845 ok=true
+q235 advancements loaded: 271, recipes 566
+q253 recipes read: {black_nickel_blasting_black_nickel_ore=ok, black_nickel_blasting_raw_black_nickel=ok, black_nickel_block=ok, black_nickel_ingot_from_block=ok, black_nickel_smelting_black_nickel_ore=ok, black_nickel_smelting_raw_black_nickel=ok, bruleur_de_vesh=ok, create/black_nickel_ore=ok, feu/black_nickel=ok, feu/lunar_silver=ok, feu/sanguinite=ok}
+q253 PASS 11 recipes of the lot
+q253 PASS create: its recipes are all there
+q253 PASS set down: Block{behemothmoon:bruleur_de_vesh}[blaze=none]
+shot plain_scarlet_q253_bruleur_eteint.png  sky=3.449 ms/frame over 134 frames  fps=8  land=scarlet_wastes  dome=color
+q253 PASS an ember: 72000 ticks, heat SEETHING, under a boiler 4.0, Block{behemothmoon:bruleur_de_vesh}[blaze=seething]
+q253 PASS eight hours at the most: 8.0 h, embers left 1
+shot plain_scarlet_q253_bruleur_message.png  sky=0.986 ms/frame over 9 frames  fps=8  land=scarlet_wastes  dome=color
+shot plain_scarlet_q253_bruleur.png  sky=1.157 ms/frame over 8 frames  fps=5  land=scarlet_wastes  dome=color
+q253 in the basin: [0: 5 raw_black_nickel, 1: 2 lunar_coal]
+shot plain_scarlet_q253_bruleur_bassine.png  sky=1.683 ms/frame over 56 frames  fps=6  land=scarlet_wastes  dome=color
+q253 PASS half way: 130 of 200
+q253 PASS after ten seconds: [0: 3 raw_black_nickel, 1: 1 lunar_coal, 9: 5 black_nickel_ingot]
+q253 PASS after twenty: [0: 1 raw_black_nickel, 9: 10 black_nickel_ingot]
+q253 PASS a basin with no fire does nothing: [0: 2 raw_black_nickel, 1: 1 lunar_coal]
+q253 melting of raw_lunar_silver: [[Part[quoi=net.minecraft.world.item.crafting.Ingredient@67d9ac4b, combien=4], Part[quoi=net.minecraft.world.item.crafting.Ingredient@e7a51ea, combien=1]] gives 14 lunar_silver_ingot in 200]
+q253 melting of raw_sanguinite: [[Part[quoi=net.minecraft.world.item.crafting.Ingredient@66806209, combien=4], Part[quoi=net.minecraft.world.item.crafting.Ingredient@3f5df978, combien=1]] gives 14 sanguinite_ingot in 200]
+q253 PASS by a hopper: 12939 ticks, left in it 0 air 3 coal
+q253 PASS burnt out: heat NONE, under a boiler -1.0
+q253 superheated recipes: [mixing/lava_from_cobble]
+q253 PASS the basin reads SEETHING, a superheated recipe takes it: true
+q235 done
+done
