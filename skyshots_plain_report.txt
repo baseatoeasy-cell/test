@@ -1,0 +1,119 @@
+land vale: closest at 672, 100, 640, heart at 763, 100, 731 (reach 128)
+land vale at 763, 80, 731, camera at y=96
+land regolith: closest at 0, 100, 0, heart at 0, 100, 0 (reach 192)
+land regolith at 76, 73, 24, camera at y=79
+land wastes: closest at -832, 100, -768, heart at -923, 100, -859 (reach 128)
+land wastes at -923, 102, -859, camera at y=114
+land sea: closest at -896, 100, -672, heart at -1117, 100, -487 (reach 128)
+land sea at -1117, 63, -487, camera at y=69
+shaders in use: false, dome: color
+scarlet site -922 102 -858, cave BlockPos{x=-915, y=17, z=-854}, sea BlockPos{x=-921, y=63, z=-609}
+scarlet plan: 148 steps
+teleported to -921 103 -845 ok=true
+q235 advancements loaded: 277, recipes 577
+q255 PASS val_lit: CONSUME, 2 parts, last Block{behemothmoon:val_lit}[facing=north,occupied=false,part=foot]
+shot plain_scarlet_q255_bloc_val_lit.png  sky=1.983 ms/frame over 140 frames  fps=11  land=scarlet_wastes  dome=color
+q255 PASS val_tonneau: CONSUME, 1 parts, last Block{behemothmoon:val_tonneau}
+shot plain_scarlet_q255_bloc_val_tonneau.png  sky=1.950 ms/frame over 23 frames  fps=15  land=scarlet_wastes  dome=color
+q255 PASS val_caisse: CONSUME, 1 parts, last Block{behemothmoon:val_caisse}
+shot plain_scarlet_q255_bloc_val_caisse.png  sky=1.613 ms/frame over 24 frames  fps=14  land=scarlet_wastes  dome=color
+q255 PASS val_etagere: CONSUME, 1 parts, last Block{behemothmoon:val_etagere}[facing=south,garni=pots]
+shot plain_scarlet_q255_bloc_val_etagere.png  sky=1.090 ms/frame over 23 frames  fps=11  land=scarlet_wastes  dome=color
+q255 PASS val_auvent: CONSUME, 1 parts, last Block{behemothmoon:val_auvent}[couleur=ilun,facing=south]
+shot plain_scarlet_q255_bloc_val_auvent.png  sky=1.333 ms/frame over 29 frames  fps=15  land=scarlet_wastes  dome=color
+q255 PASS val_etoffe: CONSUME, 1 parts, last Block{behemothmoon:val_etoffe}[couleur=ilun,facing=south,partie=haut]
+shot plain_scarlet_q255_bloc_val_etoffe.png  sky=1.197 ms/frame over 25 frames  fps=13  land=scarlet_wastes  dome=color
+q255 PASS val_boiserie: CONSUME, 1 parts, last Block{behemothmoon:val_boiserie}
+shot plain_scarlet_q255_bloc_val_boiserie.png  sky=0.934 ms/frame over 20 frames  fps=10  land=scarlet_wastes  dome=color
+q255 PASS val_boiserie_dalle: CONSUME, 1 parts, last Block{behemothmoon:val_boiserie_dalle}[type=bottom,waterlogged=false]
+shot plain_scarlet_q255_bloc_val_boiserie_dalle.png  sky=1.103 ms/frame over 20 frames  fps=11  land=scarlet_wastes  dome=color
+q255 PASS val_boiserie_escalier: CONSUME, 1 parts, last Block{behemothmoon:val_boiserie_escalier}[facing=north,half=bottom,shape=straight,waterlogged=false]
+shot plain_scarlet_q255_bloc_val_boiserie_escalier.png  sky=0.954 ms/frame over 21 frames  fps=11  land=scarlet_wastes  dome=color
+q255 PASS val_vitrail: CONSUME, 10 parts, last Block{behemothmoon:val_vitrail}[facing=south,part=9,sujet=arbre]
+shot plain_scarlet_q255_bloc_val_vitrail.png  sky=0.769 ms/frame over 23 frames  fps=12  land=scarlet_wastes  dome=color
+q255 PASS val_rose: CONSUME, 40 parts, last Block{behemothmoon:val_rose}[facing=south,part=60]
+shot plain_scarlet_q255_bloc_val_rose.png  sky=0.919 ms/frame over 19 frames  fps=10  land=scarlet_wastes  dome=color
+q255 PASS val_cloche: CONSUME, 1 parts, last Block{behemothmoon:val_cloche}[powered=false]
+shot plain_scarlet_q255_bloc_val_cloche.png  sky=1.014 ms/frame over 24 frames  fps=12  land=scarlet_wastes  dome=color
+q255 PASS legion_email: CONSUME, 1 parts, last Block{behemothmoon:legion_email}
+shot plain_scarlet_q255_bloc_legion_email.png  sky=1.009 ms/frame over 18 frames  fps=9  land=scarlet_wastes  dome=color
+q255 PASS legion_levee: CONSUME, 1 parts, last Block{behemothmoon:legion_levee}[lit=false]
+shot plain_scarlet_q255_bloc_legion_levee.png  sky=0.766 ms/frame over 23 frames  fps=8  land=scarlet_wastes  dome=color
+q255 PASS legion_pente: CONSUME, 1 parts, last Block{behemothmoon:legion_pente}[facing=south,pignon=false]
+shot plain_scarlet_q255_bloc_legion_pente.png  sky=0.664 ms/frame over 28 frames  fps=14  land=scarlet_wastes  dome=color
+q255 PASS legion_cible: CONSUME, 1 parts, last Block{behemothmoon:legion_cible}[facing=south,power=0]
+shot plain_scarlet_q255_bloc_legion_cible.png  sky=0.558 ms/frame over 32 frames  fps=18  land=scarlet_wastes  dome=color
+q255 PASS legion_mannequin: CONSUME, 2 parts, last Block{behemothmoon:legion_mannequin}[facing=south,part=1,tenue=paille]
+shot plain_scarlet_q255_bloc_legion_mannequin.png  sky=0.674 ms/frame over 33 frames  fps=18  land=scarlet_wastes  dome=color
+q255 PASS legion_rail: CONSUME, 1 parts, last Block{behemothmoon:legion_rail}[shape=north_south,waterlogged=false]
+shot plain_scarlet_q255_bloc_legion_rail.png  sky=0.708 ms/frame over 30 frames  fps=18  land=scarlet_wastes  dome=color
+q255 PASS legion_wagonnet: CONSUME, 1 parts, last Block{behemothmoon:legion_wagonnet}[charge=vide,facing=south]
+shot plain_scarlet_q255_bloc_legion_wagonnet.png  sky=0.673 ms/frame over 19 frames  fps=13  land=scarlet_wastes  dome=color
+q255 PASS legion_poudre: CONSUME, 1 parts, last Block{behemothmoon:legion_poudre}[unstable=false]
+shot plain_scarlet_q255_bloc_legion_poudre.png  sky=0.676 ms/frame over 26 frames  fps=13  land=scarlet_wastes  dome=color
+q255 PASS legion_fil: CONSUME, 1 parts, last Block{behemothmoon:legion_fil}[bas=false,forme=z,haut=false,powered=false]
+shot plain_scarlet_q255_bloc_legion_fil.png  sky=0.566 ms/frame over 27 frames  fps=16  land=scarlet_wastes  dome=color
+q255 PASS legion_soie: CONSUME, 1 parts, last Block{behemothmoon:legion_soie}
+shot plain_scarlet_q255_bloc_legion_soie.png  sky=0.688 ms/frame over 30 frames  fps=17  land=scarlet_wastes  dome=color
+q255 PASS legion_longue_vue: CONSUME, 2 parts, last Block{behemothmoon:legion_longue_vue}[facing=south,part=1]
+shot plain_scarlet_q255_bloc_legion_longue_vue.png  sky=0.634 ms/frame over 31 frames  fps=16  land=scarlet_wastes  dome=color
+q255 PASS croissant_matelas: CONSUME, 2 parts, last Block{behemothmoon:croissant_matelas}[facing=north,occupied=false,part=foot]
+shot plain_scarlet_q255_bloc_croissant_matelas.png  sky=0.699 ms/frame over 31 frames  fps=16  land=scarlet_wastes  dome=color
+q255 PASS croissant_roue: CONSUME, 4 parts, last Block{behemothmoon:croissant_roue}[facing=south,part=3,pose=seule]
+shot plain_scarlet_q255_bloc_croissant_roue.png  sky=0.668 ms/frame over 25 frames  fps=12  land=scarlet_wastes  dome=color
+q255 PASS croissant_ridelle: CONSUME, 1 parts, last Block{behemothmoon:croissant_ridelle}[facing=north]
+shot plain_scarlet_q255_bloc_croissant_ridelle.png  sky=0.648 ms/frame over 29 frames  fps=16  land=scarlet_wastes  dome=color
+q255 PASS croissant_bache_flanc: CONSUME, 1 parts, last Block{behemothmoon:croissant_bache_flanc}[facing=north]
+shot plain_scarlet_q255_bloc_croissant_bache_flanc.png  sky=0.727 ms/frame over 23 frames  fps=13  land=scarlet_wastes  dome=color
+q255 PASS croissant_bache_courbe: CONSUME, 1 parts, last Block{behemothmoon:croissant_bache_courbe}[facing=north]
+shot plain_scarlet_q255_bloc_croissant_bache_courbe.png  sky=0.598 ms/frame over 22 frames  fps=12  land=scarlet_wastes  dome=color
+q255 PASS croissant_bache_dessus: CONSUME, 1 parts, last Block{behemothmoon:croissant_bache_dessus}[facing=north]
+shot plain_scarlet_q255_bloc_croissant_bache_dessus.png  sky=0.600 ms/frame over 30 frames  fps=16  land=scarlet_wastes  dome=color
+q255 PASS croissant_brancard: CONSUME, 1 parts, last Block{behemothmoon:croissant_brancard}[bout=true,facing=north]
+shot plain_scarlet_q255_bloc_croissant_brancard.png  sky=0.651 ms/frame over 31 frames  fps=18  land=scarlet_wastes  dome=color
+q255 PASS croissant_geode_fendue: CONSUME, 1 parts, last Block{behemothmoon:croissant_geode_fendue}[eveillee=false]
+shot plain_scarlet_q255_bloc_croissant_geode_fendue.png  sky=0.643 ms/frame over 24 frames  fps=12  land=scarlet_wastes  dome=color
+q255 PASS croissant_pierre_garde: CONSUME, 2 parts, last Block{behemothmoon:croissant_pierre_garde}[chargee=true,facing=south,part=1]
+shot plain_scarlet_q255_bloc_croissant_pierre_garde.png  sky=0.639 ms/frame over 24 frames  fps=13  land=scarlet_wastes  dome=color
+q255 PASS croissant_carillon: CONSUME, 1 parts, last Block{behemothmoon:croissant_carillon}[facing=south,powered=false]
+shot plain_scarlet_q255_bloc_croissant_carillon.png  sky=0.722 ms/frame over 24 frames  fps=12  land=scarlet_wastes  dome=color
+q255 PASS croissant_cercle: CONSUME, 9 parts, last Block{behemothmoon:croissant_cercle}[part=8]
+shot plain_scarlet_q255_bloc_croissant_cercle.png  sky=0.590 ms/frame over 23 frames  fps=14  land=scarlet_wastes  dome=color
+shot plain_scarlet_q255_blocs_objets.png  sky=0.637 ms/frame over 20 frames  fps=10  land=scarlet_wastes  dome=color
+q255 PASS val_lit broken: 0 parts left, drops [1 val_lit]
+q255 PASS val_tonneau broken: 0 parts left, drops [1 val_tonneau]
+q255 PASS val_caisse broken: 0 parts left, drops [1 val_caisse]
+q255 PASS val_etagere broken: 0 parts left, drops [1 val_etagere]
+q255 PASS val_auvent broken: 0 parts left, drops [1 val_auvent]
+q255 PASS val_etoffe broken: 0 parts left, drops [1 val_etoffe]
+q255 PASS val_boiserie broken: 0 parts left, drops [1 val_boiserie]
+q255 PASS val_boiserie_dalle broken: 0 parts left, drops [1 val_boiserie_dalle]
+q255 PASS val_boiserie_escalier broken: 0 parts left, drops [1 val_boiserie_escalier]
+q255 PASS val_vitrail broken: 0 parts left, drops [1 val_vitrail]
+q255 PASS val_rose broken: 0 parts left, drops [1 val_rose]
+q255 PASS val_cloche broken: 0 parts left, drops [1 val_cloche]
+q255 PASS legion_email broken: 0 parts left, drops [1 legion_email]
+q255 PASS legion_levee broken: 0 parts left, drops [4 iron_bars]
+q255 PASS legion_pente broken: 0 parts left, drops [1 legion_pente]
+q255 PASS legion_cible broken: 0 parts left, drops [1 legion_cible]
+q255 PASS legion_mannequin broken: 0 parts left, drops [1 legion_mannequin]
+q255 PASS legion_rail broken: 0 parts left, drops [1 legion_rail]
+q255 PASS legion_wagonnet broken: 0 parts left, drops [1 legion_wagonnet]
+q255 PASS legion_poudre broken: 0 parts left, drops [1 legion_poudre]
+q255 PASS legion_fil broken: 0 parts left, drops [1 legion_fil]
+q255 PASS legion_soie broken: 0 parts left, drops [1 legion_soie]
+q255 PASS legion_longue_vue broken: 0 parts left, drops [1 legion_longue_vue]
+q255 PASS croissant_matelas broken: 0 parts left, drops [1 croissant_matelas]
+q255 PASS croissant_roue broken: 0 parts left, drops [1 croissant_roue]
+q255 PASS croissant_ridelle broken: 0 parts left, drops [1 croissant_ridelle]
+q255 PASS croissant_bache_flanc broken: 0 parts left, drops [1 croissant_bache_flanc]
+q255 PASS croissant_bache_courbe broken: 0 parts left, drops [1 croissant_bache_courbe]
+q255 PASS croissant_bache_dessus broken: 0 parts left, drops [1 croissant_bache_dessus]
+q255 PASS croissant_brancard broken: 0 parts left, drops [1 croissant_brancard]
+q255 PASS croissant_geode_fendue broken: 0 parts left, drops [2 crescent_crystal]
+q255 PASS croissant_pierre_garde broken: 0 parts left, drops [1 croissant_pierre_garde]
+q255 PASS croissant_carillon broken: 0 parts left, drops [1 croissant_carillon]
+q255 PASS croissant_cercle broken: 0 parts left, drops [1 croissant_cercle]
+q255 the blocks are done
+q235 done
+done
