@@ -1,0 +1,415 @@
+[19:37:06] [main/WARN]: Error loading class: fr/behemoon/robotics/behavior/mechanical/MechanicalExcavation (java.lang.ClassNotFoundException: fr.behemoon.robotics.behavior.mechanical.MechanicalExcavation)
+[19:37:06] [main/WARN]: Error loading class: fr/behemoon/robotics/behavior/mechanical/OreFilter (java.lang.ClassNotFoundException: fr.behemoon.robotics.behavior.mechanical.OreFilter)
+[19:37:06] [main/WARN]: Error loading class: fr/behemoon/robotics/behavior/RobotWork (java.lang.ClassNotFoundException: fr.behemoon.robotics.behavior.RobotWork)
+[19:37:11] [Render thread/ERROR]: Failed to verify authentication
+com.mojang.authlib.exceptions.InvalidCredentialsException: Status: 401
+	at com.mojang.authlib.exceptions.MinecraftClientHttpException.toAuthenticationException(MinecraftClientHttpException.java:56) ~[authlib-4.0.43.jar%2399!/:?]
+Caused by: com.mojang.authlib.exceptions.MinecraftClientHttpException: Status: 401
+[19:37:13] [Render thread/ERROR]: Error while loading the narrator
+com.mojang.text2speech.Narrator$InitializeException: Failed to load library flite
+	Suppressed: java.io.IOException: Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/mc/libraries/cpw/mods/securejarhandler/2.1.10/securejarhandler-2.1.10.jar:/home/runner/mc/libraries/org/ow2/asm/asm/9.7.1/asm-9.7.1.jar:/home/runner/mc/libraries/org/ow2/asm/asm-commons/9.7.1/asm-commons-9.7.1.jar:/home/runner/mc/libraries/org/ow2/asm/asm-tree/9.7.1/asm-tree-9.7.1.jar:/home/runner/mc/libraries/org/ow2/asm/asm-util/9.7.1/asm-util-9.7.1.jar:/home/runner/mc/libraries/org/ow2/asm/asm-analysis/9.7.1/asm-analysis-9.7.1.jar:/home/runner/mc/libraries/net/minecraftforge/accesstransformers/8.0.4/accesstransformers-8.0.4.jar:/home/runner/mc/libraries/org/antlr/antlr4-runtime/4.9.1/antlr4-runtime-4.9.1.jar:/home/runner/mc/libraries/net/minecraftforge/eventbus/6.0.5/eventbus-6.0.5.jar:/home/runner/mc/libraries/net/minecraftforge/forgespi/7.0.1/forgespi-7.0.1.jar:/home/runner/mc/libraries/net/minecraftforge/coremods/5.2.4/coremods-5.2.4.jar:/home/runner/mc/libraries/cpw/mods/modlauncher/10.0.9/modlauncher-10.0.9.jar:/home/runner/mc/libraries/net/minecraftforge/unsafe/0.2.0/unsafe-0.2.0.jar:/home/runner/mc/libraries/net/minecraftforge/mergetool/1.1.5/mergetool-1.1.5-api.jar:/home/runner/mc/libraries/com/electronwill/night-config/core/3.6.4/core-3.6.4.jar:/home/runner/mc/libraries/com/electronwill/night-config/toml/3.6.4/toml-3.6.4.jar:/home/runner/mc/libraries/org/apache/maven/maven-artifact/3.8.5/maven-artifact-3.8.5.jar:/home/runner/mc/libraries/net/jodah/typetools/0.6.3/typetools-0.6.3.jar:/home/runner/mc/libraries/net/minecrell/terminalconsoleappender/1.2.0/terminalconsoleappender-1.2.0.jar:/home/runner/mc/libraries/org/jline/jline-reader/3.12.1/jline-reader-3.12.1.jar:/home/runner/mc/libraries/org/jline/jline-terminal/3.12.1/jline-terminal-3.12.1.jar:/home/runner/mc/libraries/org/spongepowered/mixin/0.8.5/mixin-0.8.5.jar:/home/runner/mc/libraries/org/openjdk/nashorn/nashorn-core/15.4/nashorn-core-15.4.jar:/home/runner/mc/libraries/net/minecraftforge/JarJarSelector/0.3.19/JarJarSelector-0.3.19.jar:/home/runner/mc/libraries/net/minecraftforge/JarJarMetadata/0.3.19/JarJarMetadata-0.3.19.jar:/home/runner/mc/libraries/cpw/mods/bootstraplauncher/1.1.2/bootstraplauncher-1.1.2.jar:/home/runner/mc/libraries/net/minecraftforge/JarJarFileSystems/0.3.19/JarJarFileSystems-0.3.19.jar:/home/runner/mc/libraries/net/minecraftforge/fmlloader/1.20.1-47.4.0/fmlloader-1.20.1-47.4.0.jar:/home/runner/mc/libraries/net/minecraftforge/fmlearlydisplay/1.20.1-47.4.0/fmlearlydisplay-1.20.1-47.4.0.jar:/home/runner/mc/libraries/com/github/oshi/oshi-core/6.2.2/oshi-core-6.2.2.jar:/home/runner/mc/libraries/com/google/code/gson/gson/2.10/gson-2.10.jar:/home/runner/mc/libraries/com/google/guava/failureaccess/1.0.1/failureaccess-1.0.1.jar:/home/runner/mc/libraries/com/google/guava/guava/31.1-jre/guava-31.1-jre.jar:/home/runner/mc/libraries/com/ibm/icu/icu4j/71.1/icu4j-71.1.jar:/home/runner/mc/libraries/com/mojang/authlib/4.0.43/authlib-4.0.43.jar:/home/runner/mc/libraries/com/mojang/blocklist/1.0.10/blocklist-1.0.10.jar:/home/runner/mc/libraries/com/mojang/brigadier/1.1.8/brigadier-1.1.8.jar:/home/runner/mc/libraries/com/mojang/datafixerupper/6.0.8/datafixerupper-6.0.8.jar:/home/runner/mc/libraries/com/mojang/logging/1.1.1/logging-1.1.1.jar:/home/runner/mc/libraries/com/mojang/patchy/2.2.10/patchy-2.2.10.jar:/home/runner/mc/libraries/com/mojang/text2speech/1.17.9/text2speech-1.17.9.jar:/home/runner/mc/libraries/commons-codec/commons-codec/1.15/commons-codec-1.15.jar:/home/runner/mc/libraries/commons-io/commons-io/2.11.0/commons-io-2.11.0.jar:/home/runner/mc/libraries/commons-logging/commons-logging/1.2/commons-logging-1.2.jar:/home/runner/mc/libraries/io/netty/netty-buffer/4.1.82.Final/netty-buffer-4.1.82.Final.jar:/home/runner/mc/libraries/io/netty/netty-codec/4.1.82.Final/netty-codec-4.1.82.Final.jar:/home/runner/mc/libraries/io/netty/netty-common/4.1.82.Final/netty-common-4.1.82.Final.jar:/home/runner/mc/libraries/io/netty/netty-handler/4.1.82.Final/netty-handler-4.1.82.Final.jar:/home/runner/mc/libraries/io/netty/netty-resolver/4.1.82.Final/netty-resolver-4.1.82.Final.jar:/home/runner/mc/libraries/io/netty/netty-transport-classes-epoll/4.1.82.Final/netty-transport-classes-epoll-4.1.82.Final.jar:/home/runner/mc/libraries/io/netty/netty-transport-native-epoll/4.1.82.Final/netty-transport-native-epoll-4.1.82.Final-linux-aarch_64.jar:/home/runner/mc/libraries/io/netty/netty-transport-native-epoll/4.1.82.Final/netty-transport-native-epoll-4.1.82.Final-linux-x86_64.jar:/home/runner/mc/libraries/io/netty/netty-transport-native-unix-common/4.1.82.Final/netty-transport-native-unix-common-4.1.82.Final.jar:/home/runner/mc/libraries/io/netty/netty-transport/4.1.82.Final/netty-transport-4.1.82.Final.jar:/home/runner/mc/libraries/it/unimi/dsi/fastutil/8.5.9/fastutil-8.5.9.jar:/home/runner/mc/libraries/net/java/dev/jna/jna-platform/5.12.1/jna-platform-5.12.1.jar:/home/runner/mc/libraries/net/java/dev/jna/jna/5.12.1/jna-5.12.1.jar:/home/runner/mc/libraries/net/sf/jopt-simple/jopt-simple/5.0.4/jopt-simple-5.0.4.jar:/home/runner/mc/libraries/org/apache/commons/commons-compress/1.21/commons-compress-1.21.jar:/home/runner/mc/libraries/org/apache/commons/commons-lang3/3.12.0/commons-lang3-3.12.0.jar:/home/runner/mc/libraries/org/apache/httpcomponents/httpclient/4.5.13/httpclient-4.5.13.jar:/home/runner/mc/libraries/org/apache/httpcomponents/httpcore/4.4.15/httpcore-4.4.15.jar:/home/runner/mc/libraries/org/apache/logging/log4j/log4j-api/2.19.0/log4j-api-2.19.0.jar:/home/runner/mc/libraries/org/apache/logging/log4j/log4j-core/2.19.0/log4j-core-2.19.0.jar:/home/runner/mc/libraries/org/apache/logging/log4j/log4j-slf4j2-impl/2.19.0/log4j-slf4j2-impl-2.19.0.jar:/home/runner/mc/libraries/org/joml/joml/1.10.5/joml-1.10.5.jar:/home/runner/mc/libraries/org/lwjgl/lwjgl-glfw/3.3.1/lwjgl-glfw-3.3.1.jar:/home/runner/mc/libraries/org/lwjgl/lwjgl-glfw/3.3.1/lwjgl-glfw-3.3.1-natives-linux.jar:/home/runner/mc/libraries/org/lwjgl/lwjgl-jemalloc/3.3.1/lwjgl-jemalloc-3.3.1.jar:/home/runner/mc/libraries/org/lwjgl/lwjgl-jemalloc/3.3.1/lwjgl-jemalloc-3.3.1-natives-linux.jar:/home/runner/mc/libraries/org/lwjgl/lwjgl-openal/3.3.1/lwjgl-openal-3.3.1.jar:/home/runner/mc/libraries/org/lwjgl/lwjgl-openal/3.3.1/lwjgl-openal-3.3.1-natives-linux.jar:/home/runner/mc/libraries/org/lwjgl/lwjgl-opengl/3.3.1/lwjgl-opengl-3.3.1.jar:/home/runner/mc/libraries/org/lwjgl/lwjgl-opengl/3.3.1/lwjgl-opengl-3.3.1-natives-linux.jar:/home/runner/mc/libraries/org/lwjgl/lwjgl-stb/3.3.1/lwjgl-stb-3.3.1.jar:/home/runner/mc/libraries/org/lwjgl/lwjgl-stb/3.3.1/lwjgl-stb-3.3.1-natives-linux.jar:/home/runner/mc/libraries/org/lwjgl/lwjgl-tinyfd/3.3.1/lwjgl-tinyfd-3.3.1.jar:/home/runner/mc/libraries/org/lwjgl/lwjgl-tinyfd/3.3.1/lwjgl-tinyfd-3.3.1-natives-linux.jar:/home/runner/mc/libraries/org/lwjgl/lwjgl/3.3.1/lwjgl-3.3.1.jar:/home/runner/mc/libraries/org/lwjgl/lwjgl/3.3.1/lwjgl-3.3.1-natives-linux.jar:/home/runner/mc/libraries/org/slf4j/slf4j-api/2.0.1/slf4j-api-2.0.1.jar:/home/runner/mc/versions/forge-1.20.1-47.4.0/forge-1.20.1-47.4.0.jar)
+[19:37:13] [modloading-worker-0/WARN]: Configuration file /home/runner/game/config/behemothmoon-common.toml is not correct. Correcting
+[19:37:13] [modloading-worker-0/WARN]: Incorrect key behemoth_moon was corrected from null to its default, SimpleCommentedConfig:{}. 
+[19:37:13] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.frequency was corrected from null to its default, SimpleCommentedConfig:{}. 
+[19:37:13] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.frequency.chance was corrected from null to its default, 0.06. 
+[19:37:13] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.frequency.min_nights_between was corrected from null to its default, 12. 
+[19:37:13] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.frequency.valid_moon_phases was corrected from null to its default, [0, 1, 2, 3, 4, 5, 6, 7]. 
+[19:37:13] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.frequency.block_sleeping was corrected from null to its default, true. 
+[19:37:13] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns was corrected from null to its default, SimpleCommentedConfig:{}. 
+[19:37:13] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.ground_mobs was corrected from null to its default, [mutantmonsters:mutant_zombie, 12, 1, 1, mutantmonsters:mutant_skeleton, 12, 1, 1, mutantmonsters:mutant_creeper, 9, 1, 1, mutantmonsters:mutant_enderman, 7, 1, 1, born_in_chaos_v1:nightmare_stalker, 9, 1, 1, born_in_chaos_v1:lifestealer, 9, 1, 1, born_in_chaos_v1:scarlet_persecutor, 9, 1, 1, born_in_chaos_v1:skeleton_thrasher, 10, 1, 2, born_in_chaos_v1:zombie_bruiser, 10, 1, 2, mowziesmobs:umvuthana_raptor, 5, 1, 1, mowziesmobs:frostmaw, 2, 1, 1]. 
+[19:37:13] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.flying_mobs was corrected from null to its default, [iceandfire:stymphalian_bird, 6, 1, 2, saintsdragons:latcher, 8, 1, 2, saintsdragons:whettled, 8, 1, 2, mowziesmobs:naga, 6, 1, 1, alexscaves:vesper, 6, 1, 2, aether:zephyr, 5, 1, 1, twilightforest:wraith, 5, 1, 2, twilightforest:carminite_ghastguard, 3, 1, 1, minecraft:phantom, 6, 2, 3, minecraft:blaze, 4, 1, 2]. 
+[19:37:13] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.sea_mobs was corrected from null to its default, [cataclysm:deepling_brute, 10, 1, 2, cataclysm:deepling_angler, 8, 1, 2, cataclysm:deepling_warlock, 5, 1, 1, cataclysm:deepling_priest, 5, 1, 1, cataclysm:lionfish, 6, 1, 3, cataclysm:coralssus, 2, 1, 1, upgrade_aquatic:great_thrasher, 5, 1, 1, upgrade_aquatic:thrasher, 9, 1, 2, alexscaves:deep_one_knight, 7, 1, 2, alexscaves:deep_one_mage, 4, 1, 1, alexscaves:deep_one, 6, 1, 2, aquamirae:maw, 7, 1, 2, aquamirae:anglerfish, 7, 1, 2, aquamirae:eel, 4, 1, 1, undergarden:gwib, 5, 1, 2, deeperdarker:angler_fish, 4, 1, 2, minecraft:drowned, 5, 2, 3, minecraft:guardian, 4, 1, 2, iceandfire:siren, 3, 1, 1, iceandfire:sea_serpent, 2, 1, 1]. 
+[19:37:13] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.cave_mobs was corrected from null to its default, [alexscaves:vallumraptor, 5, 2, 3, alexscaves:tremorsaurus, 3, 1, 1, alexscaves:underzealot, 5, 1, 2, alexscaves:watcher, 3, 1, 1, alexscaves:corrodent, 5, 1, 2, alexscaves:magnetron, 3, 1, 1, alexscaves:teletor, 3, 1, 1, alexscaves:boundroid, 2, 1, 1, alexscaves:brainiac, 3, 1, 1, alexscaves:caniac, 3, 1, 2, alexscaves:licowitch, 2, 1, 1, alexscaves:forsaken, 1, 1, 1, deeperdarker:shattered, 5, 1, 2, deeperdarker:sculk_centipede, 4, 1, 2, deeperdarker:sludge, 3, 1, 1, deeperdarker:stalker, 2, 1, 1, undergarden:rotling, 4, 2, 3, undergarden:rotwalker, 5, 1, 2, undergarden:rotbeast, 2, 1, 1, undergarden:nargoyle, 3, 1, 1, undergarden:muncher, 3, 1, 2, undergarden:sploogie, 3, 1, 2, undergarden:forgotten, 4, 1, 2, twilightforest:troll, 4, 1, 2, twilightforest:minotaur, 4, 1, 2, twilightforest:king_spider, 3, 1, 1, twilightforest:fire_beetle, 3, 1, 2, twilightforest:pinch_beetle, 3, 1, 2, twilightforest:redcap, 3, 2, 3, twilightforest:blockchain_goblin, 3, 1, 1, twilightforest:lower_goblin_knight, 2, 1, 1, iceandfire:myrmex_soldier, 3, 1, 2, iceandfire:myrmex_sentinel, 2, 1, 1, iceandfire:dread_ghoul, 4, 1, 2, iceandfire:dread_thrall, 4, 2, 3, iceandfire:dread_knight, 2, 1, 1, iceandfire:dread_scuttler, 2, 1, 1, cataclysm:amethyst_crab, 2, 1, 1, cataclysm:koboleton, 4, 1, 2]. 
+[19:37:13] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.burrower_weight was corrected from null to its default, 10. 
+[19:37:13] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.deep_burrower_weight was corrected from null to its default, 4. 
+[19:37:13] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.deep_burrower_digs was corrected from null to its default, true. 
+[19:37:13] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.endgels_enabled was corrected from null to its default, true. 
+[19:37:13] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.endgels_min was corrected from null to its default, 1. 
+[19:37:13] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.endgels_max was corrected from null to its default, 2. 
+[19:37:13] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.deep_burrower_natural_spawns was corrected from null to its default, true. 
+[19:37:13] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.deep_burrower_max_y was corrected from null to its default, 0. 
+[19:37:13] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.deep_burrower_natural_chance was corrected from null to its default, 1.0. 
+[19:37:13] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.deep_burrower_biome_blacklist was corrected from null to its default, [alexscaves:*, minecraft:deep_dark, biomesoplenty:glowing_grotto, biomesoplenty:spider_nest, regions_unexplored:ancient_delta, regions_unexplored:bioshroom_caves, regions_unexplored:prismachasm, regions_unexplored:redstone_caves, deeperdarker:*, undergarden:*]. 
+[19:37:13] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.wave_ravagers was corrected from null to its default, 1. 
+[19:37:13] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.wave_stalkers was corrected from null to its default, 4. 
+[19:37:13] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.max_mobs_per_player was corrected from null to its default, 10. 
+[19:37:13] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.flying_share was corrected from null to its default, 0.25. 
+[19:37:13] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.spawn_interval_seconds was corrected from null to its default, 4. 
+[19:37:13] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.spawn_distance_min was corrected from null to its default, 24. 
+[19:37:13] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.spawn_distance_max was corrected from null to its default, 48. 
+[19:37:13] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.xp_multiplier was corrected from null to its default, 2.0. 
+[19:37:13] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.despawn_when_moon_ends was corrected from null to its default, true. 
+[19:37:13] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.waves_enabled was corrected from null to its default, true. 
+[19:37:13] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.wave_count was corrected from null to its default, 5. 
+[19:37:13] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.wave_seconds was corrected from null to its default, 120. 
+[19:37:13] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.wave_stat_bonus was corrected from null to its default, 0.15. 
+[19:37:13] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.wave_spawn_boost was corrected from null to its default, 0.5. 
+[19:37:13] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.wave_interval_cut was corrected from null to its default, 0.15. 
+[19:37:13] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.hunt_range was corrected from null to its default, 64.0. 
+[19:37:13] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.spawns.clear_skies was corrected from null to its default, true. 
+[19:37:13] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.messages was corrected from null to its default, SimpleCommentedConfig:{}. 
+[19:37:13] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.messages.name was corrected from null to its default, Behemoth Moon. 
+[19:37:13] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.messages.rise_message was corrected from null to its default, The Heavy Hitters Are Out.... 
+[19:37:13] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.messages.set_message was corrected from null to its default, The Behemoth Moon fades. The heavy hitters retreat into the dark.. 
+[19:37:13] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.messages.color was corrected from null to its default, c2185b. 
+[19:37:13] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.visuals_and_sounds was corrected from null to its default, SimpleCommentedConfig:{}. 
+[19:37:13] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.visuals_and_sounds.heritage_auras was corrected from null to its default, true. 
+[19:37:13] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.visuals_and_sounds.moon_color was corrected from null to its default, d81b72. 
+[19:37:13] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.visuals_and_sounds.sky_light_color was corrected from null to its default, 7a1060. 
+[19:37:13] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.visuals_and_sounds.moon_size was corrected from null to its default, 34.0. 
+[19:37:13] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.visuals_and_sounds.custom_moon_texture was corrected from null to its default, true. 
+[19:37:13] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.visuals_and_sounds.rise_sound was corrected from null to its default, true. 
+[19:37:13] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.visuals_and_sounds.rise_sound_volume was corrected from null to its default, 1.0. 
+[19:37:13] [modloading-worker-0/WARN]: Incorrect key behemoth_moon.visuals_and_sounds.ambient_music was corrected from null to its default, true. 
+[19:37:13] [modloading-worker-0/WARN]: Incorrect key moon_cycle.moon_weights was corrected from null to its default, [behemothmoon:behemoth_moon, 21, enhancedcelestials:super_blood_moon, 15, enhancedcelestials:super_blue_moon, 15, enhancedcelestials:super_harvest_moon, 15, enhancedcelestials:super_moon, 15, enhancedcelestials:blood_moon, 40, enhancedcelestials:blue_moon, 40, enhancedcelestials:harvest_moon, 40, behemothmoon:ordinary_night, 99]. 
+[19:37:13] [modloading-worker-0/WARN]: Incorrect key happy_day.moon_merchant.offers was corrected from null to its default, [behemothmoon:behemoth_shard, 3, minecraft:emerald, 8, 10, behemothmoon:behemoth_ingot, 1, minecraft:emerald_block, 3, 3, behemothmoon:behemoth_block, 8, minecraft:emerald, 10, 4, behemothmoon:blank_lunar_seal, 2, behemothmoon:behemoth_shard, 4, 4, behemothmoon:seal_super_moon, 1, behemothmoon:behemoth_shard, 8, 2, behemothmoon:seal_harvest_moon, 1, behemothmoon:behemoth_shard, 8, 2, behemothmoon:seal_blue_moon, 1, behemothmoon:behemoth_shard, 8, 2, behemothmoon:seal_blood_moon, 1, behemothmoon:behemoth_shard, 8, 2, behemothmoon:seal_super_harvest_moon, 1, behemothmoon:behemoth_shard, 14, 1, behemothmoon:seal_super_blue_moon, 1, behemothmoon:behemoth_shard, 14, 1, behemothmoon:seal_super_blood_moon, 1, behemothmoon:behemoth_shard, 14, 1, behemothmoon:seal_behemoth_moon, 1, behemothmoon:behemoth_shard, 24, 1]. 
+[19:37:15] [Worker-Main-1/WARN]: Texture behemothmoon:item/encensoir_frondes with size 24x24 limits mip level from 4 to 3
+[19:37:15] [Render thread/INFO]: [Behemoon] beds of Béhémoon as homes: true (16 states, 1 maps)
+[19:37:15] [Render thread/INFO]: [Behemoon] health limit raised to 1000000.0
+[19:37:15] [Render thread/INFO]: [Behemoon] armour limit raised to 1000.0
+[19:37:15] [Render thread/INFO]: [Behemoon] toughness limit raised to 1000.0
+[19:37:15] [Worker-Main-2/ERROR]: Failed to load model behemothmoon:models/block/val_neuf/cloche.json
+com.google.gson.JsonParseException: 'from' specifier exceeds the allowed boundaries: (-8.000E+0 -1.621E+1  0.000E+0)
+[19:37:16] [Worker-Main-3/WARN]: Unable to load model: 'behemothmoon:block/val_neuf/cloche' referenced from: behemothmoon:val_cloche#powered=true: java.io.FileNotFoundException: behemothmoon:models/block/val_neuf/cloche.json
+[19:37:18] [Render thread/ERROR]: Error starting SoundSystem. Turning off sounds & music
+java.lang.IllegalStateException: Failed to open OpenAL device
+[19:37:19] [Render thread/INFO]: [SkyShots] creating the test world
+[19:37:19] [Worker-Main-1/ERROR]: GET request failed. Response Code: 301
+[19:37:19] [Realms Notification Availability checker #1/INFO]: Could not authorize you against Realms server: javax.ws.rs.BadRequestException: Invalid session
+[19:37:19] [Render thread/WARN]: Creating a MAX function between two non-overlapping inputs: HolderHolder[function=Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/factor]=Marker[type=FlatCache, wrapped=HolderHolder[function=Direct{Marker[type=Cache2D, wrapped=HolderHolder[function=Direct{Ap2[type=ADD, argument1=HolderHolder[function=Direct{Constant[value=10.0]}], argument2=HolderHolder[function=Direct{Ap2[type=MUL, argument1=HolderHolder[function=Direct{INSTANCE}], argument2=HolderHolder[function=Direct{Ap2[type=ADD, argument1=HolderHolder[function=Direct{Constant[value=-10.0]}], argument2=HolderHolder[function=Direct{Spline[spline=Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/continents]=Marker[type=FlatCache, wrapped=HolderHolder[function=Direct{Spline[spline=Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/temperature]=null}], locations=[F@67e7fe73, values=[Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_continents]=null}], locations=[F@2daf650b, values=[Constant[value=-0.32], Constant[value=0.78]], derivatives=[F@4d7a4317, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_continents]=null}], locations=[F@5f1d270a, values=[Constant[value=-0.62], Constant[value=-0.35], Constant[value=-0.12], Constant[value=0.12], Constant[value=0.45]], derivatives=[F@7d14efc, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_continents]=null}], locations=[F@5180f430, values=[Constant[value=-0.62], Constant[value=-0.35], Constant[value=-0.12], Constant[value=0.12], Constant[value=0.45]], derivatives=[F@4e7d77ec, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_continents]=null}], locations=[F@786e2c5e, values=[Constant[value=-0.71], Constant[value=1.05]], derivatives=[F@75452b01, minValue=-Infinity, maxValue=Infinity]], derivatives=[F@23b260ed, minValue=-Infinity, maxValue=Infinity]]}]]}], locations=[F@6d5b160, values=[Constant[value=3.95], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/erosion]=Marker[type=FlatCache, wrapped=HolderHolder[function=Direct{Spline[spline=Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/temperature]=null}], locations=[F@fd07138, values=[Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@53115ee0, values=[Constant[value=-0.07], Constant[value=0.43]], derivatives=[F@6314e967, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@48611ad4, values=[Constant[value=-0.88], Constant[value=-0.12]], derivatives=[F@4434eb51, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@1d0b4b69, values=[Constant[value=-0.88], Constant[value=-0.12]], derivatives=[F@5910c67e, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@1967c032, values=[Constant[value=-1.05], Constant[value=-0.05]], derivatives=[F@7a6ade2c, minValue=-Infinity, maxValue=Infinity]], derivatives=[F@3d7d920b, minValue=-Infinity, maxValue=Infinity]]}]]}], locations=[F@628190ec, values=[Multipoint[coordinate=weirdness, locations=[F@4540aade, values=[Constant[value=6.3], Constant[value=6.25]], derivatives=[F@697797e4, minValue=6.25, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@38cbbd0b, values=[Constant[value=6.3], Constant[value=2.67]], derivatives=[F@56a34c0e, minValue=2.67, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@16750a5e, values=[Constant[value=6.3], Constant[value=6.25]], derivatives=[F@436867c3, minValue=6.25, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@262ea940, values=[Constant[value=6.3], Constant[value=6.25]], derivatives=[F@6aa152b7, minValue=6.25, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@54b88247, values=[Constant[value=2.67], Constant[value=6.3]], derivatives=[F@54eea16c, minValue=2.67, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@7d96618, values=[Constant[value=6.3], Constant[value=6.25]], derivatives=[F@678db8be, minValue=6.25, maxValue=6.3], Constant[value=6.25], Multipoint[coordinate=ridges, locations=[F@77b7a4b2, values=[Constant[value=6.25], Multipoint[coordinate=weirdness, locations=[F@56739ee9, values=[Constant[value=6.25], Constant[value=0.625]], derivatives=[F@1a56cb99, minValue=0.625, maxValue=6.25]], derivatives=[F@1014c825, minValue=0.625, maxValue=6.25], Multipoint[coordinate=ridges, locations=[F@5acc6ca1, values=[Constant[value=6.25], Multipoint[coordinate=weirdness, locations=[F@100235c7, values=[Constant[value=6.25], Constant[value=0.625]], derivatives=[F@3ca43e5d, minValue=0.625, maxValue=6.25]], derivatives=[F@a479c0c, minValue=0.625, maxValue=6.25], Constant[value=6.25]], derivatives=[F@33d75081, minValue=0.625, maxValue=6.3], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/erosion]=Marker[type=FlatCache, wrapped=HolderHolder[function=Direct{Spline[spline=Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/temperature]=null}], locations=[F@fd07138, values=[Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@53115ee0, values=[Constant[value=-0.07], Constant[value=0.43]], derivatives=[F@6314e967, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@48611ad4, values=[Constant[value=-0.88], Constant[value=-0.12]], derivatives=[F@4434eb51, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@1d0b4b69, values=[Constant[value=-0.88], Constant[value=-0.12]], derivatives=[F@5910c67e, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@1967c032, values=[Constant[value=-1.05], Constant[value=-0.05]], derivatives=[F@7a6ade2c, minValue=-Infinity, maxValue=Infinity]], derivatives=[F@3d7d920b, minValue=-Infinity, maxValue=Infinity]]}]]}], locations=[F@327af731, values=[Multipoint[coordinate=weirdness, locations=[F@2fb171f5, values=[Constant[value=6.3], Constant[value=5.47]], derivatives=[F@19203ff3, minValue=5.47, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@10fa270e, values=[Constant[value=6.3], Constant[value=2.67]], derivatives=[F@75dc995f, minValue=2.67, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@51c660c8, values=[Constant[value=6.3], Constant[value=5.47]], derivatives=[F@498102a4, minValue=5.47, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@8829ecd, values=[Constant[value=6.3], Constant[value=5.47]], derivatives=[F@1985f8e3, minValue=5.47, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@7ba70b3b, values=[Constant[value=2.67], Constant[value=6.3]], derivatives=[F@3a72b2c9, minValue=2.67, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@269a37bc, values=[Constant[value=6.3], Constant[value=5.47]], derivatives=[F@106e816c, minValue=5.47, maxValue=6.3], Constant[value=5.47], Multipoint[coordinate=ridges, locations=[F@53d3ae89, values=[Constant[value=5.47], Multipoint[coordinate=weirdness, locations=[F@7c98bac0, values=[Constant[value=5.47], Constant[value=0.625]], derivatives=[F@bc85538, minValue=0.625, maxValue=5.47]], derivatives=[F@6fc9c0cc, minValue=0.625, maxValue=5.47], Multipoint[coordinate=ridges, locations=[F@21a09c5a, values=[Constant[value=5.47], Multipoint[coordinate=weirdness, locations=[F@18d76c14, values=[Constant[value=5.47], Constant[value=0.625]], derivatives=[F@517f9ba3, minValue=0.625, maxValue=5.47]], derivatives=[F@7011eee0, minValue=0.625, maxValue=5.47], Constant[value=5.47]], derivatives=[F@5576eef4, minValue=0.625, maxValue=6.3], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/erosion]=Marker[type=FlatCache, wrapped=HolderHolder[function=Direct{Spline[spline=Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/temperature]=null}], locations=[F@fd07138, values=[Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@53115ee0, values=[Constant[value=-0.07], Constant[value=0.43]], derivatives=[F@6314e967, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@48611ad4, values=[Constant[value=-0.88], Constant[value=-0.12]], derivatives=[F@4434eb51, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@1d0b4b69, values=[Constant[value=-0.88], Constant[value=-0.12]], derivatives=[F@5910c67e, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@1967c032, values=[Constant[value=-1.05], Constant[value=-0.05]], derivatives=[F@7a6ade2c, minValue=-Infinity, maxValue=Infinity]], derivatives=[F@3d7d920b, minValue=-Infinity, maxValue=Infinity]]}]]}], locations=[F@76629f82, values=[Multipoint[coordinate=weirdness, locations=[F@5beda06e, values=[Constant[value=6.3], Constant[value=5.08]], derivatives=[F@2474331d, minValue=5.08, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@46977829, values=[Constant[value=6.3], Constant[value=2.67]], derivatives=[F@24eb71f6, minValue=2.67, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@12b34bd5, values=[Constant[value=6.3], Constant[value=5.08]], derivatives=[F@17da6e45, minValue=5.08, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@6af10aa7, values=[Constant[value=6.3], Constant[value=5.08]], derivatives=[F@15eaa2ce, minValue=5.08, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@1d0fae45, values=[Constant[value=2.67], Constant[value=6.3]], derivatives=[F@596343e7, minValue=2.67, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@3b25ce5e, values=[Constant[value=6.3], Constant[value=5.08]], derivatives=[F@7b99e726, minValue=5.08, maxValue=6.3], Constant[value=5.08], Multipoint[coordinate=ridges, locations=[F@1b841396, values=[Constant[value=5.08], Multipoint[coordinate=weirdness, locations=[F@583b177a, values=[Constant[value=5.08], Constant[value=0.625]], derivatives=[F@4d79651d, minValue=0.625, maxValue=5.08]], derivatives=[F@796d0b43, minValue=0.625, maxValue=5.08], Multipoint[coordinate=ridges, locations=[F@424ebf5b, values=[Constant[value=5.08], Multipoint[coordinate=weirdness, locations=[F@42cef0af, values=[Constant[value=5.08], Constant[value=0.625]], derivatives=[F@44992466, minValue=0.625, maxValue=5.08]], derivatives=[F@55bf08a5, minValue=0.625, maxValue=5.08], Constant[value=5.08]], derivatives=[F@623cd12e, minValue=0.625, maxValue=6.3], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/erosion]=Marker[type=FlatCache, wrapped=HolderHolder[function=Direct{Spline[spline=Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/temperature]=null}], locations=[F@fd07138, values=[Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@53115ee0, values=[Constant[value=-0.07], Constant[value=0.43]], derivatives=[F@6314e967, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@48611ad4, values=[Constant[value=-0.88], Constant[value=-0.12]], derivatives=[F@4434eb51, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@1d0b4b69, values=[Constant[value=-0.88], Constant[value=-0.12]], derivatives=[F@5910c67e, minValue=-Infinity, maxValue=Infinity], Multipoint[coordinate=Coordinate[Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/raw_erosion]=null}], locations=[F@1967c032, values=[Constant[value=-1.05], Constant[value=-0.05]], derivatives=[F@7a6ade2c, minValue=-Infinity, maxValue=Infinity]], derivatives=[F@3d7d920b, minValue=-Infinity, maxValue=Infinity]]}]]}], locations=[F@57421e4e, values=[Multipoint[coordinate=weirdness, locations=[F@5a75bad4, values=[Constant[value=6.3], Constant[value=4.69]], derivatives=[F@77227b1f, minValue=4.69, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@73136174, values=[Constant[value=6.3], Constant[value=2.67]], derivatives=[F@34e4a136, minValue=2.67, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@43300e64, values=[Constant[value=6.3], Constant[value=4.69]], derivatives=[F@27ae6f9e, minValue=4.69, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@4fdea2de, values=[Constant[value=6.3], Constant[value=4.69]], derivatives=[F@5ea24702, minValue=4.69, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@1da2219c, values=[Constant[value=2.67], Constant[value=6.3]], derivatives=[F@49a46f29, minValue=2.67, maxValue=6.3], Multipoint[coordinate=weirdness, locations=[F@7356ec91, values=[Constant[value=6.3], Constant[value=4.69]], derivatives=[F@3f803fae, minValue=4.69, maxValue=6.3], Multipoint[coordinate=ridges, locations=[F@33224703, values=[Multipoint[coordinate=weirdness, locations=[F@5915ab69, values=[Constant[value=6.3], Constant[value=4.69]], derivatives=[F@1d63f6be, minValue=4.69, maxValue=6.3], Constant[value=1.56]], derivatives=[F@23a0c7f3, minValue=1.56, maxValue=6.3], Multipoint[coordinate=ridges, locations=[F@21b96db, values=[Multipoint[coordinate=weirdness, locations=[F@76a13b12, values=[Constant[value=6.3], Constant[value=4.69]], derivatives=[F@7475f57e, minValue=4.69, maxValue=6.3], Constant[value=1.56]], derivatives=[F@514f2b5c, minValue=1.56, maxValue=6.3], Multipoint[coordinate=ridges, locations=[F@f3cc2e0, values=[Multipoint[coordinate=weirdness, locations=[F@70ba01be, values=[Constant[value=6.3], Constant[value=4.69]], derivatives=[F@2b3fd4d2, minValue=4.69, maxValue=6.3], Constant[value=1.37]], derivatives=[F@3020f22, minValue=1.37, maxValue=6.3], Multipoint[coordinate=ridges, locations=[F@6a40e660, values=[Multipoint[coordinate=weirdness, locations=[F@4a57ad67, values=[Constant[value=6.3], Constant[value=4.69]], derivatives=[F@1f1b69bb, minValue=4.69, maxValue=6.3], Constant[value=1.37]], derivatives=[F@c730e65, minValue=1.37, maxValue=6.3], Constant[value=4.69]], derivatives=[F@616d9a6d, minValue=1.37, maxValue=6.3]], derivatives=[F@16263fb2, minValue=0.625, maxValue=6.3]]}], minValue=-9.375, maxValue=-3.6999998092651367]}], minValue=-9.375, maxValue=-3.6999998092651367]}], minValue=0.625, maxValue=6.300000190734863]}]]}]]}] and HolderHolder[function=Direct{Constant[value=6.5]}]
+[19:37:20] [Worker-Main-3/ERROR]: Couldn't parse element loot_tables:behemothmoon:blocks/bruleur_de_vesh
+com.google.gson.JsonSyntaxException: Expected name to be an item, was unknown string 'behemothmoon:bruleur_de_vesh'
+[19:37:21] [Render thread/INFO]: [Behemoon] no shader loader (Iris API) found: the sky is drawn for the plain game
+[19:37:56] [Server thread/INFO]: [SkyShots] land vale: closest at 672, 100, 640, heart at 763, 100, 731 (reach 128)
+[19:37:58] [Worker-Main-2/INFO]: [Behemoon] the village of arrival: 1051 68 838, pass 0, missing [champ_orge], steep 0, 1897 ms
+[19:37:58] [Worker-Main-2/INFO]: [Behemoon] arrivee at 1051 68 838 (arrivee), 1953 ms
+[19:38:00] [Worker-Main-2/INFO]: [Behemoon] mine_du_croissant at 706 77 515 (legion/mine_du_croissant), 97 ms
+[19:38:00] [Worker-Main-2/INFO]: [Behemoon] village at 757 84 764 (bourg), 1480 ms
+[19:38:00] [Worker-Main-2/INFO]: [Behemoon] ponton at 662 62 569 (croissant/ponton), 96 ms
+[19:38:00] [Worker-Main-2/INFO]: [Behemoon] radeau at 651 62 640 (croissant/radeau_habite), 117 ms
+[19:38:00] [Worker-Main-2/INFO]: [Behemoon] ponton at 523 62 775 (croissant/ponton), 62 ms
+[19:38:01] [Server thread/INFO]: [SkyShots] land vale at 763, 80, 731, camera at y=96
+[19:38:04] [Worker-Main-1/INFO]: [Behemoon] village at 1354 68 312 (hameau), 959 ms
+[19:38:08] [Worker-Main-1/INFO]: [Behemoon] village at 1421 71 699 (bourg), 3775 ms
+[19:38:09] [Worker-Main-1/INFO]: [Behemoon] chateau at 1468 92 -1349 (legion/chateau), 349 ms
+[19:38:09] [Worker-Main-1/INFO]: [Behemoon] ponton at 1019 62 141 (croissant/ponton), 430 ms
+[19:38:09] [Worker-Main-1/INFO]: [Behemoon] petit_croissant at 801 64 418 (croissant/cercle_de_veille), 921 ms
+[19:38:09] [Worker-Main-1/INFO]: [Behemoon] petit_val at 954 70 599 (val/oratoire), 5733 ms
+[19:38:09] [Worker-Main-1/INFO]: [Behemoon] petit_val at 915 71 748 (val/abri_voyageur), 93 ms
+[19:38:10] [Server thread/INFO]: [SkyShots] land regolith: closest at 0, 100, 0, heart at 0, 100, 0 (reach 192)
+[19:38:11] [Worker-Main-2/INFO]: [Behemoon] chateau at -1329 71 -561 (legion/chateau), 134 ms
+[19:38:11] [Worker-Main-2/INFO]: [Behemoon] chateau at -756 93 1677 (legion/chateau), 371 ms
+[19:38:11] [Worker-Main-2/INFO]: [Behemoon] bagne at -1286 71 -1473 (legion/prison), 204 ms
+[19:38:12] [Worker-Main-2/INFO]: [Behemoon] bastion at -1216 71 -1201 (legion/tribunal_de_korvath), 463 ms
+[19:38:12] [Worker-Main-2/INFO]: [Behemoon] bastion at -1160 111 1519 (legion/tribunal_de_korvath), 376 ms
+[19:38:13] [Worker-Main-2/INFO]: [Behemoon] chateau at -1025 91 2827 (legion/chateau), 720 ms
+[19:38:14] [Worker-Main-2/INFO]: [Behemoon] bagne at -1400 90 2108 (legion/prison), 699 ms
+[19:38:14] [Worker-Main-2/INFO]: [Behemoon] thalven at -329 69 2378 (croissant/grotte_de_thalven), 82 ms
+[19:38:15] [Worker-Main-2/INFO]: [Behemoon] bastion at -1219 93 2104 (legion/tribunal_de_korvath), 2447 ms
+[19:38:15] [Worker-Main-2/INFO]: [Behemoon] fosse at -861 106 -995 (legion/grande_fosse), 61 ms
+[19:38:20] [Server thread/INFO]: [SkyShots] land regolith at 76, 73, 24, camera at y=79
+[19:38:20] [Server thread/INFO]: [SkyShots] land wastes: closest at -832, 100, -768, heart at -923, 100, -859 (reach 128)
+[19:38:21] [Worker-Main-1/INFO]: [Behemoon] port at -1309 64 -333 (legion/port), 200 ms
+[19:38:21] [Worker-Main-1/INFO]: [Behemoon] fosse at -1029 68 -1607 (legion/grande_fosse), 70 ms
+[19:38:21] [Worker-Main-1/INFO]: [Behemoon] camp at -1004 88 -878 (legion/camp_armee), 214 ms
+[19:38:21] [Worker-Main-1/INFO]: [Behemoon] mine at -1013 122 -1050 (legion/mine), 198 ms
+[19:38:21] [Worker-Main-1/INFO]: [Behemoon] camp at -1084 69 -311 (legion/camp_armee), 116 ms
+[19:38:21] [Worker-Main-1/INFO]: [Behemoon] mine_du_croissant at -735 77 -765 (legion/mine_du_croissant), 231 ms
+[19:38:22] [Worker-Main-1/INFO]: [Behemoon] camp at -1615 69 -801 (legion/camp_armee), 67 ms
+[19:38:22] [Worker-Main-1/INFO]: [Behemoon] mine at -1289 76 -956 (legion/mine), 456 ms
+[19:38:22] [Worker-Main-1/INFO]: [Behemoon] mine at -1652 65 -507 (legion/mine), 225 ms
+[19:38:22] [Worker-Main-1/INFO]: [Behemoon] avant_poste at -1260 66 -723 (legion/avant_poste), 780 ms
+[19:38:22] [Worker-Main-1/INFO]: [Behemoon] avant_poste at -902 70 -696 (legion/avant_poste), 70 ms
+[19:38:23] [Worker-Main-1/INFO]: [Behemoon] mine at -970 70 -1405 (legion/mine), 239 ms
+[19:38:23] [Worker-Main-1/INFO]: [Behemoon] avant_poste at -1220 69 -1327 (legion/avant_poste), 467 ms
+[19:38:23] [Worker-Main-1/INFO]: [Behemoon] mine_du_croissant at -177 80 -1056 (legion/mine_du_croissant), 97 ms
+[19:38:23] [Worker-Main-1/INFO]: [Behemoon] refuge at -356 87 -951 (croissant/refuge), 273 ms
+[19:38:23] [Worker-Main-1/INFO]: [Behemoon] avant_poste at -741 78 -1183 (legion/avant_poste), 526 ms
+[19:38:23] [Worker-Main-1/INFO]: [Behemoon] puits_abandonne at -967 95 -974 (legion/puits_abandonne), 1065 ms
+[19:38:23] [Worker-Main-1/INFO]: [Behemoon] puits_abandonne at -1189 63 -806 (legion/puits_abandonne), 74 ms
+[19:38:23] [Worker-Main-1/INFO]: [Behemoon] tour at -1041 64 -800 (legion/tour_de_garde), 80 ms
+[19:38:24] [Worker-Main-1/INFO]: [Behemoon] avant_poste at -1155 69 -1560 (legion/avant_poste), 84 ms
+[19:38:24] [Worker-Main-1/INFO]: [Behemoon] puits_abandonne at -1426 70 -1519 (legion/puits_abandonne), 165 ms
+[19:38:24] [Worker-Main-1/INFO]: [Behemoon] puits_abandonne at -1016 63 -1527 (legion/puits_abandonne), 121 ms
+[19:38:24] [Worker-Main-1/INFO]: [Behemoon] navire at -1180 64 -998 (legion/navire_de_guerre), 380 ms
+[19:38:24] [Worker-Main-1/INFO]: [Behemoon] avant_poste at -1386 71 -367 (legion/avant_poste), 134 ms
+[19:38:24] [Worker-Main-1/INFO]: [Behemoon] avant_poste at -1611 68 -427 (legion/avant_poste), 105 ms
+[19:38:24] [Worker-Main-1/INFO]: [Behemoon] puits_abandonne at -1484 74 -404 (legion/puits_abandonne), 206 ms
+[19:38:25] [Worker-Main-1/INFO]: [Behemoon] ponton at -908 62 -637 (croissant/ponton), 397 ms
+[19:38:25] [Worker-Main-1/INFO]: [Behemoon] navire at -1084 64 -641 (legion/navire_de_guerre), 820 ms
+[19:38:25] [Worker-Main-1/INFO]: [Behemoon] radeau at -874 62 -641 (croissant/radeau_double), 151 ms
+[19:38:26] [Server thread/INFO]: [SkyShots] land wastes at -923, 102, -859, camera at y=114
+[19:38:26] [Server thread/INFO]: [SkyShots] land sea: closest at -896, 100, -672, heart at -1117, 100, -487 (reach 128)
+[19:38:26] [Server thread/INFO]: [SkyShots] land sea at -1117, 63, -487, camera at y=69
+[19:38:26] [Render thread/INFO]: [SkyShots] shaders in use: false, dome: color
+[19:38:29] [Worker-Main-1/INFO]: [Behemoon] thalven at 90 93 -992 (croissant/grotte_de_thalven), 280 ms
+[19:38:29] [Worker-Main-1/INFO]: [Behemoon] mine_du_croissant at 45 89 -864 (legion/mine_du_croissant), 75 ms
+[19:38:30] [Worker-Main-1/INFO]: [Behemoon] fosse at 1938 78 -1001 (legion/grande_fosse), 114 ms
+[19:38:30] [Worker-Main-1/INFO]: [Behemoon] camp at 1314 80 -1098 (legion/camp_armee), 306 ms
+[19:38:30] [Worker-Main-1/INFO]: [Behemoon] mine_du_croissant at 1041 77 -1181 (legion/mine_du_croissant), 89 ms
+[19:38:30] [Worker-Main-1/INFO]: [Behemoon] refuge at 732 91 -1252 (croissant/refuge), 981 ms
+[19:38:30] [Worker-Main-1/INFO]: [Behemoon] grand_cercle at -55 90 -748 (croissant/grand_cercle), 1419 ms
+[19:38:30] [Worker-Main-1/INFO]: [Behemoon] campement at -592 70 -1112 (croissant/campement), 87 ms
+[19:38:31] [Worker-Main-1/INFO]: [Behemoon] ponton at -539 62 -815 (croissant/ponton), 2094 ms
+[19:38:31] [Worker-Main-1/INFO]: [Behemoon] radeau at -748 62 -699 (croissant/radeau_habite), 2101 ms
+[19:38:32] [Server thread/INFO]: [SkyShots] scarlet site -922 102 -858, cave BlockPos{x=-915, y=17, z=-854}, sea BlockPos{x=-921, y=63, z=-609}
+[19:38:32] [Render thread/INFO]: [SkyShots] scarlet plan: 65 steps
+[19:38:32] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:table_des_cartes}[facing=south,part=1] but failed at location BlockPos{x=-871, y=64, z=-640}
+[19:38:32] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=east,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=-909, y=72, z=-692}
+[19:38:32] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:legion_herse}[facing=west,mouvement=false,open=true,part=5,powered=false] but failed at location BlockPos{x=-912, y=72, z=-695}
+[19:38:32] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:legion_herse}[facing=west,mouvement=false,open=true,part=4,powered=false] but failed at location BlockPos{x=-912, y=72, z=-696}
+[19:38:32] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:legion_herse}[facing=east,mouvement=false,open=true,part=5,powered=false] but failed at location BlockPos{x=-902, y=72, z=-697}
+[19:38:32] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=west,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=-905, y=72, z=-692}
+[19:38:32] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:legion_herse}[facing=east,mouvement=false,open=true,part=3,powered=false] but failed at location BlockPos{x=-902, y=72, z=-695}
+[19:38:32] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:legion_herse}[facing=east,mouvement=false,open=true,part=4,powered=false] but failed at location BlockPos{x=-902, y=72, z=-696}
+[19:38:32] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:legion_herse}[facing=west,mouvement=false,open=true,part=3,powered=false] but failed at location BlockPos{x=-912, y=72, z=-697}
+[19:38:32] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:legion_herse}[facing=west,mouvement=false,open=true,part=1,powered=false] but failed at location BlockPos{x=-912, y=71, z=-696}
+[19:38:32] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:legion_herse}[facing=west,mouvement=false,open=true,part=8,powered=false] but failed at location BlockPos{x=-912, y=73, z=-695}
+[19:38:32] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:legion_herse}[facing=west,mouvement=false,open=true,part=2,powered=false] but failed at location BlockPos{x=-912, y=71, z=-695}
+[19:38:32] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:legion_herse}[facing=east,mouvement=false,open=true,part=7,powered=false] but failed at location BlockPos{x=-902, y=73, z=-696}
+[19:38:32] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:legion_herse}[facing=east,mouvement=false,open=true,part=8,powered=false] but failed at location BlockPos{x=-902, y=73, z=-697}
+[19:38:32] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:legion_herse}[facing=east,mouvement=false,open=true,part=1,powered=false] but failed at location BlockPos{x=-902, y=71, z=-696}
+[19:38:32] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:legion_herse}[facing=east,mouvement=false,open=true,part=2,powered=false] but failed at location BlockPos{x=-902, y=71, z=-697}
+[19:38:32] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:legion_herse}[facing=east,mouvement=false,open=true,part=6,powered=false] but failed at location BlockPos{x=-902, y=73, z=-695}
+[19:38:32] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:legion_herse}[facing=west,mouvement=false,open=true,part=7,powered=false] but failed at location BlockPos{x=-912, y=73, z=-696}
+[19:38:32] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:legion_herse}[facing=west,mouvement=false,open=true,part=6,powered=false] but failed at location BlockPos{x=-912, y=73, z=-697}
+[19:38:33] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:table_du_voilier}[facing=north,part=1] but failed at location BlockPos{x=74, y=64, z=28}
+[19:38:34] [Worker-Main-1/INFO]: [Behemoon] petit_croissant at -644 117 -900 (croissant/cercle_de_veille), 90 ms
+[19:38:34] [Render thread/INFO]: [SkyShots] teleported to -921 103 -845 ok=true
+[19:38:40] [Server thread/INFO]: [SkyShots] q235 advancements loaded: 277, recipes 577
+[19:38:42] [Worker-Main-3/INFO]: [Behemoon] village at 659 90 1383 (hameau), 627 ms
+[19:38:45] [Worker-Main-3/INFO]: [Behemoon] village at 1257 67 1424 (village), 3037 ms
+[19:38:45] [Worker-Main-3/INFO]: [Behemoon] petit_val at 981 71 1012 (val/oratoire), 3736 ms
+[19:38:45] [Worker-Main-3/INFO]: [Behemoon] petit_val at 1194 82 922 (val/puits), 69 ms
+[19:38:46] [Worker-Main-3/INFO]: [Behemoon] petit_val at 1188 73 843 (val/oratoire), 79 ms
+[19:38:46] [Server thread/INFO]: [SkyShots] q255 arrivee at 1051 68 838, turned 0
+[19:38:47] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:legion_herse}[facing=north,mouvement=false,open=true,part=1,powered=false] but failed at location BlockPos{x=-856, y=65, z=-795}
+[19:38:47] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:legion_herse}[facing=north,mouvement=false,open=true,part=8,powered=false] but failed at location BlockPos{x=-857, y=67, z=-795}
+[19:38:47] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:legion_herse}[facing=north,mouvement=false,open=true,part=7,powered=false] but failed at location BlockPos{x=-856, y=67, z=-795}
+[19:38:47] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:legion_herse}[facing=north,mouvement=false,open=true,part=2,powered=false] but failed at location BlockPos{x=-857, y=65, z=-795}
+[19:38:47] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:legion_herse}[facing=north,mouvement=false,open=true,part=6,powered=false] but failed at location BlockPos{x=-855, y=67, z=-795}
+[19:38:47] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:legion_herse}[facing=north,mouvement=false,open=true,part=3,powered=false] but failed at location BlockPos{x=-855, y=66, z=-795}
+[19:38:47] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:legion_herse}[facing=north,mouvement=false,open=true,part=5,powered=false] but failed at location BlockPos{x=-857, y=66, z=-795}
+[19:38:47] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:legion_herse}[facing=north,mouvement=false,open=true,part=4,powered=false] but failed at location BlockPos{x=-856, y=66, z=-795}
+[19:38:48] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:table_du_voilier}[facing=south,part=1] but failed at location BlockPos{x=-28, y=64, z=-21}
+[19:38:48] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:etendoir_du_croissant}[facing=east,part=1] but failed at location BlockPos{x=-911, y=63, z=-637}
+[19:38:50] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:legion_herse}[facing=north,mouvement=false,open=true,part=1,powered=false] but failed at location BlockPos{x=-1004, y=89, z=-905}
+[19:38:50] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:legion_herse}[facing=north,mouvement=false,open=true,part=3,powered=false] but failed at location BlockPos{x=-1003, y=90, z=-905}
+[19:38:50] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:legion_herse}[facing=north,mouvement=false,open=true,part=5,powered=false] but failed at location BlockPos{x=-1005, y=90, z=-905}
+[19:38:50] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:legion_herse}[facing=north,mouvement=false,open=true,part=7,powered=false] but failed at location BlockPos{x=-1004, y=91, z=-905}
+[19:38:50] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:legion_herse}[facing=north,mouvement=false,open=true,part=2,powered=false] but failed at location BlockPos{x=-1005, y=89, z=-905}
+[19:38:50] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:legion_herse}[facing=north,mouvement=false,open=true,part=4,powered=false] but failed at location BlockPos{x=-1004, y=90, z=-905}
+[19:38:50] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:legion_herse}[facing=north,mouvement=false,open=true,part=6,powered=false] but failed at location BlockPos{x=-1003, y=91, z=-905}
+[19:38:50] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:legion_herse}[facing=south,mouvement=false,open=true,part=6,powered=false] but failed at location BlockPos{x=-1005, y=91, z=-898}
+[19:38:50] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:legion_herse}[facing=south,mouvement=false,open=true,part=3,powered=false] but failed at location BlockPos{x=-1005, y=90, z=-898}
+[19:38:50] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:legion_herse}[facing=south,mouvement=false,open=true,part=7,powered=false] but failed at location BlockPos{x=-1004, y=91, z=-898}
+[19:38:50] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:legion_herse}[facing=south,mouvement=false,open=true,part=2,powered=false] but failed at location BlockPos{x=-1003, y=89, z=-898}
+[19:38:50] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:legion_herse}[facing=south,mouvement=false,open=true,part=4,powered=false] but failed at location BlockPos{x=-1004, y=90, z=-898}
+[19:38:50] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:legion_herse}[facing=south,mouvement=false,open=true,part=8,powered=false] but failed at location BlockPos{x=-1003, y=91, z=-898}
+[19:38:50] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:legion_herse}[facing=south,mouvement=false,open=true,part=1,powered=false] but failed at location BlockPos{x=-1004, y=89, z=-898}
+[19:38:50] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:legion_herse}[facing=south,mouvement=false,open=true,part=5,powered=false] but failed at location BlockPos{x=-1003, y=90, z=-898}
+[19:38:50] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:legion_herse}[facing=north,mouvement=false,open=true,part=8,powered=false] but failed at location BlockPos{x=-1005, y=91, z=-905}
+[19:38:52] [Worker-Main-2/INFO]: [Behemoon] petit_val at 940 69 1090 (val/oratoire), 92 ms
+[19:38:52] [Worker-Main-2/INFO]: [Behemoon] petit_val at 1166 66 1201 (val/bucheron), 151 ms
+[19:38:53] [Worker-Main-1/INFO]: [Behemoon] petit_val at 1309 73 933 (val/bucheron), 88 ms
+[19:38:54] [Render thread/INFO]: [SkyShots] shot plain_scarlet_q255_arrivee.png  sky=1.466 ms/frame over 392 frames  fps=27  land=selenian_vale  dome=color
+[19:38:57] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:val_grande_porte}[facing=south,mouvement=false,open=true,part=5,powered=false] but failed at location BlockPos{x=1051, y=73, z=809}
+[19:38:57] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:val_grande_porte}[facing=south,mouvement=false,open=true,part=15,powered=false] but failed at location BlockPos{x=1053, y=75, z=809}
+[19:38:57] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:val_grande_porte}[facing=south,mouvement=false,open=true,part=4,powered=false] but failed at location BlockPos{x=1050, y=73, z=809}
+[19:38:57] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:val_grande_porte}[facing=south,mouvement=false,open=true,part=14,powered=false] but failed at location BlockPos{x=1052, y=75, z=809}
+[19:38:57] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:val_grande_porte}[facing=south,mouvement=false,open=true,part=13,powered=false] but failed at location BlockPos{x=1051, y=75, z=809}
+[19:38:57] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:val_grande_porte}[facing=south,mouvement=false,open=true,part=12,powered=false] but failed at location BlockPos{x=1050, y=75, z=809}
+[19:38:57] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:val_grande_porte}[facing=south,mouvement=false,open=true,part=7,powered=false] but failed at location BlockPos{x=1053, y=73, z=809}
+[19:38:57] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:val_grande_porte}[facing=south,mouvement=false,open=true,part=6,powered=false] but failed at location BlockPos{x=1052, y=73, z=809}
+[19:38:57] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:val_grande_porte}[facing=south,mouvement=false,open=true,part=10,powered=false] but failed at location BlockPos{x=1052, y=74, z=809}
+[19:38:57] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:val_grande_porte}[facing=south,mouvement=false,open=true,part=9,powered=false] but failed at location BlockPos{x=1051, y=74, z=809}
+[19:38:57] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:val_grande_porte}[facing=south,mouvement=false,open=true,part=19,powered=false] but failed at location BlockPos{x=1053, y=76, z=809}
+[19:38:57] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:val_grande_porte}[facing=south,mouvement=false,open=true,part=8,powered=false] but failed at location BlockPos{x=1050, y=74, z=809}
+[19:38:57] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:val_grande_porte}[facing=south,mouvement=false,open=true,part=18,powered=false] but failed at location BlockPos{x=1052, y=76, z=809}
+[19:38:57] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:val_grande_porte}[facing=south,mouvement=false,open=true,part=17,powered=false] but failed at location BlockPos{x=1051, y=76, z=809}
+[19:38:57] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:val_grande_porte}[facing=south,mouvement=false,open=true,part=3,powered=false] but failed at location BlockPos{x=1053, y=72, z=809}
+[19:38:57] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:val_grande_porte}[facing=south,mouvement=false,open=true,part=2,powered=false] but failed at location BlockPos{x=1052, y=72, z=809}
+[19:38:57] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:val_grande_porte}[facing=south,mouvement=false,open=true,part=1,powered=false] but failed at location BlockPos{x=1051, y=72, z=809}
+[19:38:57] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:val_grande_porte}[facing=south,mouvement=false,open=true,part=11,powered=false] but failed at location BlockPos{x=1053, y=74, z=809}
+[19:38:57] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:val_grande_porte}[facing=south,mouvement=false,open=true,part=16,powered=false] but failed at location BlockPos{x=1050, y=76, z=809}
+[19:38:57] [Render thread/INFO]: [SkyShots] shot plain_scarlet_q255_arrivee_place.png  sky=0.965 ms/frame over 74 frames  fps=19  land=selenian_vale  dome=color
+[19:38:58] [Worker-Main-1/INFO]: [Behemoon] petit_val at 1169 69 656 (val/puits), 104 ms
+[19:39:02] [Render thread/INFO]: [SkyShots] shot plain_scarlet_q255_temple_nef.png  sky=0.873 ms/frame over 25 frames  fps=4  land=selenian_vale  dome=color
+[19:39:06] [Worker-Main-3/INFO]: [Behemoon] petit_val at 811 68 1021 (val/moulin), 120 ms
+[19:39:07] [Render thread/INFO]: [SkyShots] shot plain_scarlet_q255_temple_jardin.png  sky=0.760 ms/frame over 25 frames  fps=4  land=selenian_vale  dome=color
+[19:39:10] [Worker-Main-3/INFO]: [Behemoon] petit_val at 1307 85 1186 (val/moulin), 84 ms
+[19:39:11] [Worker-Main-1/INFO]: [Behemoon] petit_val at 839 64 1096 (val/cabane_arbre), 100 ms
+[19:39:12] [Render thread/INFO]: [SkyShots] shot plain_scarlet_q255_auberge.png  sky=0.933 ms/frame over 34 frames  fps=7  land=selenian_vale  dome=color
+[19:39:17] [Render thread/INFO]: [SkyShots] shot plain_scarlet_q255_tisserand.png  sky=0.683 ms/frame over 39 frames  fps=8  land=selenian_vale  dome=color
+[19:39:21] [Render thread/INFO]: [SkyShots] shot plain_scarlet_q255_mine_du_val.png  sky=0.912 ms/frame over 53 frames  fps=9  land=selenian_vale  dome=color
+[19:39:21] [Server thread/INFO]: [SkyShots] q255 arrivee: {garde_archer=2, garde_cavalier=1, garde_eclaireuse=1, garde_lancier=5, garde_prismiste=2, garde_rempart=2, garde_soigneuse=2, gardien_des_memoires=1, gardien_espadon=1, gardien_gantelets=1, golem_de_selenite=2, grand_gardien=1, lynx_du_val=1, mousselet_des_corniches=1, oriflamme_du_val=3, papillon_des_voutes=2, plieur_de_cime=2, sonde_roche=2, valcorne=8, villager=54}, 20.4 ms a tick
+[19:39:22] [Server thread/INFO]: [SkyShots] q255 arrivee at 1051 68 838, turned 0
+[19:39:27] [Render thread/INFO]: [SkyShots] shot plain_scarlet_q255_arrivee_nuit.png  sky=2.466 ms/frame over 47 frames  fps=9  land=selenian_vale  dome=color
+[19:39:30] [Server thread/INFO]: [Behemoon] village at 322 62 1477 (village), 1253 ms
+[19:39:30] [Server thread/INFO]: [SkyShots] q255 bourg at 757 84 764, turned 0
+[19:39:31] [Worker-Main-3/INFO]: [Behemoon] petit_val at 594 88 922 (val/bucheron), 145 ms
+[19:39:36] [Worker-Main-3/INFO]: [Behemoon] petit_val at 632 63 1094 (val/bucheron), 101 ms
+[19:39:38] [Render thread/INFO]: [SkyShots] shot plain_scarlet_q255_bourg.png  sky=0.900 ms/frame over 185 frames  fps=9  land=selenian_vale  dome=color
+[19:39:39] [Server thread/INFO]: [SkyShots] q255 bourg: {golem_de_selenite=2, lynx_du_val=1, mousselet_des_corniches=1, oriflamme_du_val=3, papillon_des_voutes=2, plieur_de_cime=2, sonde_roche=1, valcorne=5, villager=29}, 16.4 ms a tick
+[19:39:40] [Server thread/INFO]: [Behemoon] village at 407 78 1988 (hameau), 378 ms
+[19:39:40] [Server thread/INFO]: [Behemoon] village at 971 67 1931 (village), 330 ms
+[19:39:41] [Server thread/INFO]: [Behemoon] village at 1356 90 1871 (hameau), 1317 ms
+[19:39:42] [Server thread/INFO]: [Behemoon] village at 1921 87 374 (hameau), 448 ms
+[19:39:42] [Server thread/INFO]: [Behemoon] village at 1944 67 813 (village), 435 ms
+[19:39:43] [Server thread/INFO]: [Behemoon] village at 1949 80 1208 (hameau), 1087 ms
+[19:39:45] [Server thread/INFO]: [Behemoon] village at 1934 104 1944 (hameau), 1581 ms
+[19:39:45] [Worker-Main-1/INFO]: [Behemoon] ponton at 302 62 1805 (croissant/ponton), 58 ms
+[19:39:46] [Worker-Main-1/INFO]: [Behemoon] petit_croissant at 234 65 1686 (croissant/champ_perdu), 61 ms
+[19:39:46] [Worker-Main-1/INFO]: [Behemoon] petit_val at 452 67 1463 (val/moulin), 72 ms
+[19:39:46] [Worker-Main-1/INFO]: [Behemoon] petit_val at 244 64 1614 (val/estive), 68 ms
+[19:39:46] [Worker-Main-1/INFO]: [Behemoon] petit_val at 474 62 1693 (val/cercle_pierres), 70 ms
+[19:39:46] [Server thread/INFO]: [SkyShots] q255 village at 322 62 1477, turned 0
+[19:39:50] [Worker-Main-2/INFO]: [Behemoon] petit_val at 412 69 1323 (val/ferme_isolee), 169 ms
+[19:39:54] [Render thread/INFO]: [SkyShots] shot plain_scarlet_q255_village.png  sky=0.796 ms/frame over 240 frames  fps=10  land=selenian_vale  dome=color
+[19:39:55] [Worker-Main-2/INFO]: [Behemoon] petit_val at 569 71 1260 (val/champ_abandonne), 170 ms
+[19:39:55] [Server thread/INFO]: [SkyShots] q255 village: {golem_de_selenite=1, oriflamme_du_val=2, sonde_roche=1, valcorne=6, villager=21}, 11.7 ms a tick
+[19:39:55] [Worker-Main-1/INFO]: [Behemoon] petit_val at 635 69 1696 (val/tour_ruine), 87 ms
+[19:39:55] [Worker-Main-1/INFO]: [Behemoon] petit_val at 1260 68 292 (val/champ_abandonne), 77 ms
+[19:39:56] [Server thread/INFO]: [SkyShots] q255 hameau at 1354 68 312, turned 0
+[19:40:04] [Worker-Main-3/INFO]: [Behemoon] petit_val at 1094 71 436 (val/estive), 89 ms
+[19:40:04] [Worker-Main-2/INFO]: [Behemoon] petit_val at 1577 63 630 (val/ponton), 51 ms
+[19:40:04] [Render thread/INFO]: [SkyShots] shot plain_scarlet_q255_hameau.png  sky=0.787 ms/frame over 330 frames  fps=26  land=selenian_vale  dome=color
+[19:40:05] [Server thread/INFO]: [SkyShots] q255 hameau: {golem_de_selenite=1, lynx_du_val=1, plieur_de_cime=1, sonde_roche=1, villager=12}, 5.8 ms a tick
+[19:40:05] [Server thread/INFO]: [Behemoon] petit_val at 475 75 917 (val/puits), 64 ms
+[19:40:05] [Server thread/INFO]: [Behemoon] petit_croissant at 993 72 309 (croissant/halte), 65 ms
+[19:40:05] [Server thread/INFO]: [Behemoon] petit_val at 1024 72 312 (val/oratoire), 136 ms
+[19:40:05] [Server thread/INFO]: [Behemoon] petit_val at 1019 91 383 (val/abri_voyageur), 72 ms
+[19:40:05] [Server thread/INFO]: [Behemoon] petit_val at 474 75 1200 (val/abri_voyageur), 59 ms
+[19:40:05] [Server thread/INFO]: [Behemoon] petit_croissant at 1068 70 104 (croissant/halte), 60 ms
+[19:40:05] [Server thread/INFO]: [Behemoon] mine_du_croissant at 1095 70 -142 (legion/mine_du_croissant), 70 ms
+[19:40:05] [Server thread/INFO]: [Behemoon] grand_cercle at 1167 95 -55 (croissant/grand_cercle), 63 ms
+[19:40:06] [Server thread/INFO]: [Behemoon] ponton at 1096 62 -58 (croissant/ponton), 166 ms
+[19:40:06] [Server thread/INFO]: [Behemoon] petit_croissant at 1127 85 -83 (croissant/cercle_de_veille), 122 ms
+[19:40:06] [Server thread/INFO]: [Behemoon] radeau at 1098 62 31 (croissant/radeau_du_pecheur), 923 ms
+[19:40:06] [Server thread/INFO]: [Behemoon] petit_val at 1124 69 136 (val/estive), 1054 ms
+[19:40:06] [Server thread/INFO]: [Behemoon] petit_val at 778 70 1324 (val/cercle_pierres), 69 ms
+[19:40:07] [Server thread/INFO]: [Behemoon] petit_val at 1291 67 1312 (val/cercle_pierres), 193 ms
+[19:40:07] [Server thread/INFO]: [Behemoon] petit_val at 800 67 1472 (val/champ_abandonne), 73 ms
+[19:40:07] [Server thread/INFO]: [Behemoon] petit_val at 1174 66 1530 (val/tour_ruine), 76 ms
+[19:40:07] [Server thread/INFO]: [Behemoon] campement at 1881 69 183 (croissant/campement), 89 ms
+[19:40:07] [Server thread/INFO]: [Behemoon] ponton at 1671 62 197 (croissant/ponton), 102 ms
+[19:40:07] [Server thread/INFO]: [Behemoon] radeau at 1562 62 145 (croissant/radeau_double), 193 ms
+[19:40:07] [Server thread/INFO]: [Behemoon] petit_val at 1477 65 126 (val/abri_voyageur), 275 ms
+[19:40:07] [Server thread/INFO]: [Behemoon] petit_val at 1551 67 982 (val/ferme_brulee), 81 ms
+[19:40:07] [Server thread/INFO]: [Behemoon] petit_val at 1521 63 1165 (val/estive), 74 ms
+[19:40:08] [Server thread/INFO]: [SkyShots] q255 ferme_isolee at 412 69 1323, turned 3
+[19:40:09] [Worker-Main-3/INFO]: [Behemoon] petit_croissant at 347 72 1079 (croissant/caleche_brisee), 79 ms
+[19:40:09] [Worker-Main-3/INFO]: [Behemoon] radeau at 293 62 1161 (croissant/radeau_habite), 257 ms
+[19:40:16] [Render thread/INFO]: [SkyShots] shot plain_scarlet_q255_ferme_isolee.png  sky=0.758 ms/frame over 260 frames  fps=15  land=selenian_vale  dome=color
+[19:40:17] [Server thread/INFO]: [SkyShots] q255 moulin at 811 68 1021, turned 2
+[19:40:25] [Render thread/INFO]: [SkyShots] shot plain_scarlet_q255_moulin.png  sky=0.751 ms/frame over 123 frames  fps=8  land=selenian_vale  dome=color
+[19:40:25] [Server thread/INFO]: [SkyShots] q255 cabane_arbre at 839 64 1096, turned 2
+[19:40:34] [Render thread/INFO]: [SkyShots] shot plain_scarlet_q255_cabane_arbre.png  sky=0.683 ms/frame over 153 frames  fps=14  land=selenian_vale  dome=color
+[19:40:35] [Server thread/INFO]: [SkyShots] q255 estive at 1124 69 136, turned 1
+[19:40:37] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:croissant_pierre_garde}[chargee=true,facing=west,part=1] but failed at location BlockPos{x=1062, y=72, z=125}
+[19:40:38] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:croissant_pierre_garde}[chargee=true,facing=west,part=1] but failed at location BlockPos{x=1061, y=72, z=105}
+[19:40:39] [Worker-Main-3/INFO]: [Behemoon] petit_croissant at 1252 87 -62 (croissant/cercle_de_veille), 110 ms
+[19:40:40] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:etendoir_du_croissant}[facing=south,part=1] but failed at location BlockPos{x=1019, y=63, z=138}
+[19:40:43] [Render thread/INFO]: [SkyShots] shot plain_scarlet_q255_estive.png  sky=0.713 ms/frame over 246 frames  fps=14  land=selenian_vale  dome=color
+[19:40:44] [Server thread/INFO]: [SkyShots] q255 bucheron at 594 88 922, turned 3
+[19:40:44] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:etendoir_du_croissant}[facing=east,part=1] but failed at location BlockPos{x=1094, y=63, z=25}
+[19:40:50] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:etendoir_du_croissant}[facing=west,part=1] but failed at location BlockPos{x=526, y=63, z=775}
+[19:40:51] [Worker-Main-1/INFO]: [Behemoon] radeau at 269 62 713 (croissant/radeau_epave), 258 ms
+[19:40:52] [Render thread/INFO]: [SkyShots] shot plain_scarlet_q255_bucheron.png  sky=0.872 ms/frame over 165 frames  fps=10  land=selenian_vale  dome=color
+[19:40:54] [Server thread/INFO]: [SkyShots] q255 abri_voyageur at 1019 91 383, turned 0
+[19:40:59] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:croissant_pierre_garde}[chargee=true,facing=west,part=1] but failed at location BlockPos{x=987, y=74, z=330}
+[19:41:00] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:croissant_pierre_garde}[chargee=true,facing=west,part=1] but failed at location BlockPos{x=986, y=74, z=310}
+[19:41:02] [Render thread/INFO]: [SkyShots] shot plain_scarlet_q255_abri_voyageur.png  sky=0.708 ms/frame over 282 frames  fps=18  land=selenian_vale  dome=color
+[19:41:02] [Server thread/INFO]: [SkyShots] q255 oratoire at 1024 72 312, turned 0
+[19:41:05] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:etendoir_du_croissant}[facing=south,part=1] but failed at location BlockPos{x=897, y=63, z=437}
+[19:41:11] [Render thread/INFO]: [SkyShots] shot plain_scarlet_q255_oratoire.png  sky=0.716 ms/frame over 137 frames  fps=10  land=selenian_vale  dome=color
+[19:41:11] [Server thread/INFO]: [SkyShots] q255 puits at 475 75 917, turned 3
+[19:41:17] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:etendoir_du_croissant}[facing=south,part=1] but failed at location BlockPos{x=366, y=63, z=1031}
+[19:41:20] [Render thread/INFO]: [SkyShots] shot plain_scarlet_q255_puits.png  sky=0.849 ms/frame over 140 frames  fps=11  land=selenian_vale  dome=color
+[19:41:20] [Server thread/INFO]: [Behemoon] petit_val at 777 102 1666 (val/oratoire), 114 ms
+[19:41:20] [Server thread/INFO]: [Behemoon] petit_val at 993 67 1688 (val/abri_voyageur), 98 ms
+[19:41:20] [Server thread/INFO]: [Behemoon] petit_val at 1131 69 1670 (val/champ_abandonne), 84 ms
+[19:41:20] [Server thread/INFO]: [Behemoon] petit_val at 1542 86 1724 (val/tour_ruine), 87 ms
+[19:41:20] [Server thread/INFO]: [Behemoon] petit_val at 1639 70 238 (val/abri_voyageur), 63 ms
+[19:41:22] [Server thread/INFO]: [Behemoon] village at 2584 67 326 (village), 1187 ms
+[19:41:22] [Server thread/INFO]: [Behemoon] ponton at 2222 62 193 (croissant/ponton), 1282 ms
+[19:41:22] [Server thread/INFO]: [Behemoon] petit_val at 1659 66 402 (val/bucheron), 1567 ms
+[19:41:22] [Server thread/INFO]: [Behemoon] petit_val at 1616 76 587 (val/oratoire), 66 ms
+[19:41:22] [Server thread/INFO]: [Behemoon] petit_val at 1664 72 792 (val/oratoire), 64 ms
+[19:41:22] [Server thread/INFO]: [Behemoon] petit_val at 1654 93 931 (val/oratoire), 75 ms
+[19:41:22] [Server thread/INFO]: [Behemoon] petit_val at 1647 67 1153 (val/oratoire), 73 ms
+[19:41:22] [Server thread/INFO]: [Behemoon] petit_val at 1651 85 1366 (val/ferme_isolee), 73 ms
+[19:41:22] [Server thread/INFO]: [Behemoon] petit_val at 1634 67 1654 (val/cercle_pierres), 70 ms
+[19:41:23] [Server thread/INFO]: [SkyShots] q255 cercle_pierres at 778 70 1324, turned 1
+[19:41:27] [Server thread/INFO]: [SkyShots] q235 3289 wound: valcorne -1.0 by inWall
+[19:41:28] [Server thread/INFO]: [SkyShots] q235 3299 wound: valcorne -1.0 by inWall
+[19:41:28] [Server thread/INFO]: [SkyShots] q235 3309 wound: valcorne -1.0 by inWall
+[19:41:29] [Server thread/INFO]: [SkyShots] q235 3319 wound: valcorne -1.0 by inWall
+[19:41:29] [Server thread/INFO]: [SkyShots] q235 3329 wound: valcorne -1.0 by inWall
+[19:41:30] [Server thread/INFO]: [SkyShots] q235 3339 wound: valcorne -1.0 by inWall
+[19:41:30] [Server thread/INFO]: [SkyShots] q235 3349 wound: valcorne -1.0 by inWall
+[19:41:31] [Server thread/INFO]: [SkyShots] q235 3359 wound: valcorne -1.0 by inWall
+[19:41:31] [Render thread/INFO]: [SkyShots] shot plain_scarlet_q255_cercle_pierres.png  sky=0.764 ms/frame over 239 frames  fps=15  land=selenian_vale  dome=color
+[19:41:31] [Server thread/INFO]: [SkyShots] q235 3369 wound: valcorne -1.0 by inWall
+[19:41:32] [Server thread/INFO]: [Behemoon] radeau at 235 62 2000 (croissant/radeau_habite), 55 ms
+[19:41:32] [Server thread/INFO]: [Behemoon] petit_val at 405 70 1846 (val/cabane_arbre), 121 ms
+[19:41:32] [Server thread/INFO]: [Behemoon] petit_val at 563 68 1868 (val/champ_abandonne), 79 ms
+[19:41:32] [Server thread/INFO]: [Behemoon] petit_val at 749 81 1800 (val/oratoire), 62 ms
+[19:41:32] [Server thread/INFO]: [Behemoon] petit_val at 961 64 1827 (val/estive), 77 ms
+[19:41:32] [Server thread/INFO]: [Behemoon] petit_val at 1097 63 1804 (val/estive), 95 ms
+[19:41:32] [Server thread/INFO]: [Behemoon] petit_val at 1499 63 1801 (val/moulin), 62 ms
+[19:41:32] [Server thread/INFO]: [Behemoon] petit_val at 1731 104 1839 (val/abri_voyageur), 66 ms
+[19:41:33] [Server thread/INFO]: [Behemoon] petit_val at 1806 68 314 (val/ferme_brulee), 71 ms
+[19:41:33] [Server thread/INFO]: [Behemoon] petit_val at 1790 91 453 (val/puits), 105 ms
+[19:41:33] [Server thread/INFO]: [Behemoon] petit_val at 1795 70 613 (val/cercle_pierres), 60 ms
+[19:41:33] [Server thread/INFO]: [Behemoon] petit_val at 1839 78 935 (val/puits), 66 ms
+[19:41:33] [Server thread/INFO]: [Behemoon] petit_val at 1896 65 1365 (val/champ_abandonne), 82 ms
+[19:41:33] [Server thread/INFO]: [Behemoon] petit_val at 1822 63 1817 (val/abri_voyageur), 60 ms
+[19:41:33] [Server thread/INFO]: [SkyShots] q255 ponton_de_peche at 607 63 1516, turned 0
+[19:41:33] [Server thread/INFO]: [SkyShots] q235 3379 wound: valcorne -1.0 by inWall
+[19:41:41] [Render thread/INFO]: [SkyShots] shot plain_scarlet_q255_ponton_de_peche.png  sky=0.832 ms/frame over 187 frames  fps=10  land=selenian_vale  dome=color
+[19:41:42] [Server thread/INFO]: [SkyShots] q255 champ_abandonne at 1260 68 292, turned 2
+[19:41:50] [Render thread/INFO]: [SkyShots] shot plain_scarlet_q255_champ_abandonne.png  sky=0.765 ms/frame over 175 frames  fps=11  land=selenian_vale  dome=color
+[19:41:51] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:table_du_voilier}[facing=east,part=1] but failed at location BlockPos{x=1428, y=64, z=65}
+[19:41:52] [Server thread/INFO]: [Behemoon] village at 972 66 2321 (hameau), 658 ms
+[19:41:52] [Server thread/INFO]: [Behemoon] petit_croissant at 644 71 2343 (croissant/caleche_brisee), 62 ms
+[19:41:52] [Server thread/INFO]: [Behemoon] radeau at 535 62 2275 (croissant/radeau_du_pecheur), 304 ms
+[19:41:52] [Server thread/INFO]: [Behemoon] petit_val at 433 95 2076 (val/ferme_brulee), 1093 ms
+[19:41:52] [Server thread/INFO]: [Behemoon] petit_val at 634 78 2050 (val/puits), 62 ms
+[19:41:52] [Server thread/INFO]: [Behemoon] petit_val at 746 79 2046 (val/abri_voyageur), 201 ms
+[19:41:52] [Server thread/INFO]: [Behemoon] petit_val at 1096 74 1973 (val/oratoire), 56 ms
+[19:41:53] [Server thread/INFO]: [Behemoon] radeau at 2059 62 32 (croissant/radeau_double), 245 ms
+[19:41:53] [Server thread/INFO]: [Behemoon] petit_val at 2062 67 281 (val/oratoire), 342 ms
+[19:41:54] [Server thread/INFO]: [Behemoon] village at 2596 82 702 (village), 1739 ms
+[19:41:54] [Server thread/INFO]: [Behemoon] petit_val at 2045 66 558 (val/oratoire), 1812 ms
+[19:41:55] [Server thread/INFO]: [Behemoon] petit_val at 2056 77 753 (val/estive), 73 ms
+[19:41:55] [Server thread/INFO]: [Behemoon] village at 2463 67 1348 (village), 400 ms
+[19:41:55] [Server thread/INFO]: [Behemoon] petit_val at 2068 66 1187 (val/oratoire), 478 ms
+[19:41:55] [Server thread/INFO]: [Behemoon] petit_val at 2021 74 1338 (val/moulin), 59 ms
+[19:41:56] [Server thread/INFO]: [Behemoon] village at 2562 68 1927 (hameau), 896 ms
+[19:41:56] [Server thread/INFO]: [Behemoon] petit_val at 2079 87 1615 (val/cercle_pierres), 968 ms
+[19:41:56] [Server thread/INFO]: [Behemoon] petit_val at 2073 78 1807 (val/oratoire), 84 ms
+[19:41:57] [Server thread/INFO]: [Behemoon] mine_du_croissant at 1356 66 2931 (legion/mine_du_croissant), 92 ms
+[19:42:07] [Server thread/INFO]: [Behemoon] village at 1827 63 2297 (hameau), 10443 ms
+[19:42:07] [Server thread/INFO]: [Behemoon] petit_val at 2003 69 2059 (val/abri_voyageur), 10510 ms
+[19:42:07] [Server thread/INFO]: [SkyShots] q255 tour_ruine at 635 69 1696, turned 0
+[19:42:15] [Render thread/INFO]: [SkyShots] shot plain_scarlet_q255_tour_ruine.png  sky=0.856 ms/frame over 150 frames  fps=11  land=selenian_vale  dome=color
+[19:42:16] [Server thread/INFO]: [SkyShots] q255 ferme_brulee at 1806 68 314, turned 1
+[19:42:24] [Render thread/INFO]: [SkyShots] shot plain_scarlet_q255_ferme_brulee.png  sky=0.864 ms/frame over 295 frames  fps=24  land=selenian_vale  dome=color
+[19:42:24] [Render thread/INFO]: [SkyShots] q235 done
+[19:42:26] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:croissant_pierre_garde}[chargee=true,facing=south,part=1] but failed at location BlockPos{x=1901, y=71, z=218}
+[19:42:26] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:croissant_cercle}[part=6] but failed at location BlockPos{x=1892, y=70, z=217}
+[19:42:26] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:croissant_cercle}[part=2] but failed at location BlockPos{x=1894, y=70, z=215}
+[19:42:26] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:croissant_cercle}[part=3] but failed at location BlockPos{x=1892, y=70, z=216}
+[19:42:26] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:croissant_cercle}[part=1] but failed at location BlockPos{x=1893, y=70, z=215}
+[19:42:26] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:croissant_cercle}[part=0] but failed at location BlockPos{x=1892, y=70, z=215}
+[19:42:26] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:croissant_cercle}[part=8] but failed at location BlockPos{x=1894, y=70, z=217}
+[19:42:26] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:croissant_cercle}[part=7] but failed at location BlockPos{x=1893, y=70, z=217}
+[19:42:26] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:croissant_cercle}[part=5] but failed at location BlockPos{x=1894, y=70, z=216}
+[19:42:27] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:etendoir_du_croissant}[facing=west,part=1] but failed at location BlockPos{x=1674, y=63, z=197}
+[19:42:28] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:croissant_pierre_garde}[chargee=true,facing=south,part=1] but failed at location BlockPos{x=1882, y=71, z=204}
+[19:42:28] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:croissant_pierre_garde}[chargee=true,facing=south,part=1] but failed at location BlockPos{x=1918, y=71, z=201}
+[19:42:28] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:table_du_voilier}[facing=west,part=1] but failed at location BlockPos{x=1911, y=70, z=199}
+[19:42:28] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:table_des_ballots}[facing=east,part=1] but failed at location BlockPos{x=1904, y=70, z=209}
+[19:42:28] [Server thread/WARN]: Tried to load a block entity for block Block{behemothmoon:croissant_pierre_garde}[chargee=true,facing=south,part=1] but failed at location BlockPos{x=1910, y=71, z=218}
+[19:42:30] [Render thread/INFO]: [SkyShots] done
