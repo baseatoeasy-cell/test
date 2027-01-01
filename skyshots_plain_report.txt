@@ -1,0 +1,39 @@
+land vale: closest at 672, 100, 640, heart at 763, 100, 731 (reach 128)
+land vale at 763, 78, 731, camera at y=86
+land regolith: closest at 0, 100, 0, heart at 0, 100, 0 (reach 192)
+land regolith at 0, 100, 0, camera at y=69
+land wastes: closest at -832, 100, -768, heart at -923, 100, -859 (reach 128)
+land wastes at -923, 102, -859, camera at y=114
+land sea: closest at -896, 100, -672, heart at -1117, 100, -487 (reach 128)
+land sea at -1117, 63, -487, camera at y=69
+shaders in use: false, dome: color
+scarlet site -922 102 -858, cave BlockPos{x=-915, y=17, z=-854}, sea BlockPos{x=-921, y=63, z=-609}
+scarlet plan: 11 steps
+teleported to -921 103 -845 ok=true
+q235 advancements loaded: 273, recipes 576
+q253 recipes read: {black_nickel_blasting_black_nickel_ore=ok, black_nickel_blasting_raw_black_nickel=ok, black_nickel_block=ok, black_nickel_ingot_from_block=ok, black_nickel_smelting_black_nickel_ore=ok, black_nickel_smelting_raw_black_nickel=ok, mekanism/black_nickel_ore=ok, module_lunaire=ok}
+q253 PASS 8 recipes of the lot
+q253 PASS mekanism: its recipes are all there
+q253 the module says [Lunar Module, Shields from dragon fire, Scarlet Magma, lava and any flame. Under Behemoon's sky, the moon's light charges the suit., Stackable: 1, Hold Left Shift for supporting items and conflicting modules.]
+q253 fits on [mekasuit_bodyarmor]
+q235 225 wound: player -10.0 by lava
+q253   lava: 10.0
+q235 225 wound: player -10.0 by hotFloor
+q253   hotFloor: 10.0
+q235 225 wound: player -10.0 by inFire
+q253   inFire: 10.0
+q235 225 wound: player -10.0 by behemothmoon.dragon_fire
+q253   behemothmoon.dragon_fire: 10.0
+q253 on the suit: {mekData:{modules:{"behemothmoon:module_lunaire":{}}}}
+q253 PASS the module is on the suit
+q253   lava: 0.0
+q253   hotFloor: 0.0
+q253   inFire: 0.0
+q253   behemothmoon.dragon_fire: 0.0
+q253 PASS lava, hot floor, fire, dragon fire (40 in all): without it 40 lost, with it 0
+q235 225 wound: player -10.0 by generic
+q253 a plain blow of 10 still takes 10.0
+q253 PASS under Behemoon's sky: 185000 J in 74 ticks (2500 a tick), on fire false
+q253 PASS under a roof, nothing: 0.0
+q235 done
+done
