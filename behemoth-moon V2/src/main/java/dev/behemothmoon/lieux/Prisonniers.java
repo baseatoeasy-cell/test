@@ -155,6 +155,9 @@ public final class Prisonniers {
     private static void liberer(ServerLevel l, Mob m, ServerPlayer j) {
         CompoundTag t = m.getPersistentData().getCompound(CAPTIF);
         t.putLong("Fuite", l.getGameTime());
+        t.putDouble("X", m.getX());
+        t.putDouble("Y", m.getY());
+        t.putDouble("Z", m.getZ());
         m.getPersistentData().put(CAPTIF, t);
         m.setNoAi(false);
         l.sendParticles(ParticleTypes.HAPPY_VILLAGER, m.getX(), m.getY(1), m.getZ(), 8, 0.4, 0.4, 0.4, 0);
@@ -180,8 +183,14 @@ public final class Prisonniers {
             return;
         }
         if (m instanceof PathfinderMob p && p.getNavigation().isDone()) {
-            Vec3 de = t.contains("Porte") ? Vec3.atCenterOf(NbtUtils.readBlockPos(t.getCompound("Porte"))) : m.position();
-            Vec3 to = age < 30 && t.contains("Porte") ? de : DefaultRandomPos.getPosAway(p, 16, 7, de.add(m.getRandom().nextDouble() - 0.5, 0, m.getRandom().nextDouble() - 0.5));
+            Vec3 cellule = t.contains("X") ? new Vec3(t.getDouble("X"), t.getDouble("Y"), t.getDouble("Z")) : m.position(), to;
+            if (t.contains("Porte") && m.position().distanceTo(cellule) < 4 && age < 200) { // (out of his cell first, straight through the door)
+                Vec3 porte = Vec3.atBottomCenterOf(NbtUtils.readBlockPos(t.getCompound("Porte"))), v = porte.subtract(cellule).multiply(1, 0, 1);
+                v = Math.abs(v.x) > Math.abs(v.z) ? new Vec3(Math.signum(v.x), 0, 0) : new Vec3(0, 0, Math.signum(v.z));
+                to = porte.add(v.scale(3.5));
+            } else {
+                to = DefaultRandomPos.getPosAway(p, 16, 7, cellule.add(m.getRandom().nextDouble() - 0.5, 0, m.getRandom().nextDouble() - 0.5));
+            }
             if (to != null) {
                 p.getNavigation().moveTo(to.x, to.y, to.z, m instanceof Villager ? 0.95 : 1.3);
             }

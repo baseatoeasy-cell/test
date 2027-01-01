@@ -367,7 +367,7 @@ final class Essais255 {
                 BlockPos d = net.minecraft.nbt.NbtUtils.readBlockPos(t.getCompound("Porte"));
                 M.put("d'ou", c.position());
                 q.setGameMode(GameType.CREATIVE);
-                poser(q, c.position().add(0, 0, 0));
+                poser(q, c.position().add(0, 6, 0));
                 BlockState s = w.getBlockState(d);
                 var r = s.use(w, q, net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.phys.BlockHitResult(Vec3.atCenterOf(d), net.minecraft.core.Direction.NORTH, d, false));
                 log("the cell's door: " + r + ", open " + (w.getBlockState(d).hasProperty(BlockStateProperties.OPEN) && w.getBlockState(d).getValue(BlockStateProperties.OPEN)));
@@ -420,10 +420,11 @@ final class Essais255 {
             q.getPersistentData().put(Player.PERSISTED_NBT_TAG, d);
             q.getInventory().clearContent();
         }, 2);
-        aller(server, "village", .2, .3, 100);
+        aller(server, "campement", .2, .3, 100);
         dis(server, q -> {
             survie(q);
-            poser(q, Vec3.atBottomCenterOf(la.devant()));
+            Villager v = w.getEntitiesOfClass(Villager.class, new AABB(la.zone[0], la.y - 5, la.zone[1], la.zone[2], la.y + 20, la.zone[3])).stream().findFirst().orElse(null);
+            poser(q, v == null ? Vec3.atBottomCenterOf(la.devant()) : v.position().add(1, 0, 0));
         }, 300);
         dis(server, q -> {
             int n = w.getEntitiesOfClass(ItemEntity.class, new AABB(q.blockPosition()).inflate(12)).size() + (int) q.getInventory().items.stream().filter(s -> !s.isEmpty()).count();
@@ -700,19 +701,17 @@ final class Essais255 {
                 for (BlockPos b : BlockPos.betweenClosed(at.offset(-5, 0, -4), at.offset(4, 9, 4))) {
                     if (w.getBlockState(b).is(bloc(n))) {
                         poses++;
-                        un = un == null ? b.immutable() : un;
+                        un = b.immutable(); // (the last one: breaking any part takes it all)
                     }
                 }
-                ok(poses > 0, n + ": " + r + ", " + poses + " parts, first " + (un == null ? "none" : w.getBlockState(un)));
+                ok(poses > 0, n + ": " + r + ", " + poses + " parts, last " + (un == null ? "none" : w.getBlockState(un)));
                 M.put("un" + n, un == null ? at : un);
             }, 3);
-        }
-        for (int j = 0; j < 6; j++) {
-            int z = -30 + j * 10;
-            dis(server, q -> SkyShots.look(q.server, Vec3.atBottomCenterOf(o.offset(0, 9, z + 13)), Vec3.atBottomCenterOf(o.offset(0, 1, z))), 50);
-            photo("blocs_" + j);
+            dis(server, q -> SkyShots.look(q.server, Vec3.atBottomCenterOf(at).add(n.equals("val_rose") ? 7 : 2, n.equals("val_rose") ? 4 : 1, n.equals("val_rose") ? 9 : 3.2), Vec3.atBottomCenterOf(at).add(0, n.equals("val_rose") ? 4 : mur(n) ? 2 : n.equals("val_cloche") || n.equals("val_etoffe") ? 3 : .6, 0)), 24);
+            photo("bloc_" + n);
         }
         dis(server, q -> {
+            q.setGameMode(GameType.SURVIVAL);
             q.getInventory().clearContent();
             for (int i = 0; i < tous.length; i++) {
                 if (i < 36) {
@@ -723,8 +722,11 @@ final class Essais255 {
         SkyShots.STEPS.add(mc -> {
             SkyShots.keepScreen = true;
             mc.options.hideGui = false;
-            mc.player.getAbilities().instabuild = false;
-            mc.setScreen(new net.minecraft.client.gui.screens.inventory.InventoryScreen(mc.player));
+            mc.setScreen(new net.minecraft.client.gui.screens.inventory.InventoryScreen(mc.player) {
+                @Override
+                public void containerTick() {
+                }
+            });
             return 20;
         });
         SkyShots.STEPS.add(mc -> SkyShots.shot(mc, "scarlet_q255_blocs_objets"));
@@ -754,6 +756,10 @@ final class Essais255 {
             q.setGameMode(GameType.CREATIVE);
             log("the blocks are done");
         }, 2);
+    }
+
+    private static boolean mur(String n) {
+        return n.equals("val_etagere") || n.equals("val_auvent") || n.equals("croissant_carillon");
     }
 
     private static Block bloc(String n) {

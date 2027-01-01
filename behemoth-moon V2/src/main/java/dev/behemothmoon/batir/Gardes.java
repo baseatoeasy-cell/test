@@ -438,7 +438,7 @@ public final class Gardes {
 
         @Override
         public void playerDestroy(Level l, Player j, BlockPos p, BlockState s, @Nullable BlockEntity b, ItemStack i) {
-            super.playerDestroy(l, j, p, s.setValue(PART, 4), b, i);
+            super.playerDestroy(l, j, p, s.setValue(PART, 0), b, i); // (its table gives it for the first part)
         }
 
         @Override
