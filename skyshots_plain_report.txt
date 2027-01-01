@@ -1,0 +1,34 @@
+land vale: closest at 672, 100, 640, heart at 763, 100, 731 (reach 128)
+land vale at 763, 78, 731, camera at y=86
+land regolith: closest at 0, 100, 0, heart at 0, 100, 0 (reach 192)
+land regolith at 0, 100, 0, camera at y=69
+land wastes: closest at -832, 100, -768, heart at -923, 100, -859 (reach 128)
+land wastes at -923, 102, -859, camera at y=114
+land sea: closest at -896, 100, -672, heart at -1117, 100, -487 (reach 128)
+land sea at -1117, 63, -487, camera at y=69
+shaders in use: false, dome: color
+scarlet site -922 102 -858, cave BlockPos{x=-915, y=17, z=-854}, sea BlockPos{x=-921, y=63, z=-609}
+scarlet plan: 31 steps
+teleported to -921 103 -845 ok=true
+q235 advancements loaded: 267, recipes 541
+q253 recipes read: {black_nickel_blasting_black_nickel_ore=ok, black_nickel_blasting_raw_black_nickel=ok, black_nickel_block=ok, black_nickel_ingot_from_block=ok, black_nickel_smelting_black_nickel_ore=ok, black_nickel_smelting_raw_black_nickel=ok}
+q253 PASS 6 recipes of the lot
+q253 here behemothmoon:behemoon, every 15 minutes
+q253 PASS a star falls
+q253 from (-921.8514824432501, 160.0, -921.4471683667462) by (0.21253369189204818, -1.3181818181818181, 0.9078901901533217)
+shot plain_scarlet_q253_etoile_chute_0.png  sky=1.981 ms/frame over 196 frames  fps=9  land=scarlet_wastes  dome=color
+shot plain_scarlet_q253_etoile_chute_1.png  sky=0.755 ms/frame over 8 frames  fps=9  land=scarlet_wastes  dome=color
+shot plain_scarlet_q253_etoile_chute_2.png  sky=1.314 ms/frame over 8 frames  fps=9  land=scarlet_wastes  dome=color
+shot plain_scarlet_q253_etoile_chute_3.png  sky=1.630 ms/frame over 8 frames  fps=12  land=scarlet_wastes  dome=color
+shot plain_scarlet_q253_etoile_chute_4.png  sky=1.410 ms/frame over 8 frames  fps=11  land=scarlet_wastes  dome=color
+shot plain_scarlet_q253_etoile_chute_5.png  sky=1.243 ms/frame over 9 frames  fps=11  land=scarlet_wastes  dome=color
+q253 PASS it lies at BlockPos{x=-913, y=102, z=-882}, meant for -913 102 -882; blocks around unharmed
+q253 PASS it will go out
+shot plain_scarlet_q253_etoile_au_sol.png  sky=0.985 ms/frame over 57 frames  fps=13  land=scarlet_wastes  dome=color
+shot plain_scarlet_q253_etoile_loin.png  sky=0.999 ms/frame over 21 frames  fps=10  land=scarlet_wastes  dome=color
+q253 broken: [3 verre_d_etoile], in the bag 0
+q253 PASS star glass: 3
+q253 PASS ten minutes later: Block{minecraft:air}
+q253 PASS advancement
+q235 done
+done
