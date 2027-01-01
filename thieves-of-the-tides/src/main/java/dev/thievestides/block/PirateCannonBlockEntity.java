@@ -61,6 +61,8 @@ public class PirateCannonBlockEntity extends BlockEntity {
     private boolean tortuga;
     private boolean powder;
     private boolean ball;
+    /** The ball in the barrel is one of Behemoon's basalt. */
+    private boolean basalt;
     private float yaw;
     private float pitch;
     private int cooldown = 40;
@@ -174,6 +176,7 @@ public class PirateCannonBlockEntity extends BlockEntity {
                 say(player, "message.thieves_tides.cannon.loaded", ChatFormatting.GREEN);
             } else {
                 ball = true;
+                basalt = held.is(ThievesTides.BASALT_CANNONBALL.get());
                 if (!player.getAbilities().instabuild) held.shrink(1);
                 level.playSound(null, worldPosition, SoundEvents.ANVIL_LAND, SoundSource.BLOCKS, 0.4F, 0.6F);
                 say(player, "message.thieves_tides.cannon.loaded", ChatFormatting.GREEN);
@@ -231,16 +234,32 @@ public class PirateCannonBlockEntity extends BlockEntity {
             cannon.level.playSound(null, cannon.worldPosition, SoundEvents.SAND_PLACE, SoundSource.BLOCKS, 1.0F, 0.7F);
         }
         if (!cannon.ball) {
-            if (!free && !take(player, s -> s.is(CANNONBALLS))) {
+            ItemStack shot = free ? firstBall(player) : takeBall(player);
+            if (!free && shot.isEmpty()) {
                 say(player, "message.thieves_tides.cannon.need_ball", ChatFormatting.YELLOW);
                 cannon.sync();
                 return;
             }
             cannon.ball = true;
+            cannon.basalt = shot.is(ThievesTides.BASALT_CANNONBALL.get());
             cannon.level.playSound(null, cannon.worldPosition, SoundEvents.ANVIL_LAND, SoundSource.BLOCKS, 0.4F, 0.6F);
         }
         cannon.sync();
         say(player, "message.thieves_tides.cannon.manned_ready", ChatFormatting.GREEN);
+    }
+
+    /** The next ball this player would load: the off hand first (to pick his shot), then the first in his pack. */
+    public static ItemStack firstBall(Player player) {
+        if (player.getOffhandItem().is(CANNONBALLS)) return player.getOffhandItem();
+        var inv = player.getInventory();
+        for (int i = 0; i < inv.getContainerSize(); i++) if (inv.getItem(i).is(CANNONBALLS)) return inv.getItem(i);
+        return ItemStack.EMPTY;
+    }
+
+    /** Takes that ball out of his pack; empty when he has none. */
+    public static ItemStack takeBall(Player player) {
+        ItemStack s = firstBall(player);
+        return s.isEmpty() ? s : s.split(1);
     }
 
     public static boolean take(Player player, java.util.function.Predicate<ItemStack> what) {
@@ -338,15 +357,18 @@ public class PirateCannonBlockEntity extends BlockEntity {
         Vec3 from = pivot().add(dir.scale(MUZZLE));
         CannonballEntity shot = new CannonballEntity(level, from.x, from.y, from.z);
         shot.setDamage(20.0F);
+        if (basalt) shot.basalt();
         if (gunner != null) {
             Player owner = level.getPlayerByUUID(gunner);
             if (owner != null) shot.setOwner(owner);
+            if (basalt && owner instanceof net.minecraft.server.level.ServerPlayer sp) dev.thievestides.Grudge.award(sp, "basalt_shot");
         }
         shot.shoot(dir.x, dir.y, dir.z, 2.4F, spread);
         level.addFreshEntity(shot);
         Ballistics.blast(level, from, SoundSource.BLOCKS);
         powder = false;
         ball = false;
+        basalt = false;
         level.blockEvent(worldPosition, getBlockState().getBlock(), 1, 0);
         sync();
     }
@@ -500,6 +522,7 @@ public class PirateCannonBlockEntity extends BlockEntity {
         tag.putString("Crew", crew.name());
         tag.putBoolean("Powder", powder);
         tag.putBoolean("Ball", ball);
+        if (basalt) tag.putBoolean("Basalt", true);
         tag.putFloat("Yaw", yaw);
         if (tortuga) tag.putBoolean("Tortuga", true);
         tag.putFloat("Pitch", pitch);
@@ -522,6 +545,7 @@ public class PirateCannonBlockEntity extends BlockEntity {
         tortuga = tag.getBoolean("Tortuga");
         powder = tag.getBoolean("Powder");
         ball = tag.getBoolean("Ball");
+        basalt = tag.getBoolean("Basalt");
         if (tag.contains("Yaw")) yaw = tag.getFloat("Yaw");
         pitch = tag.getFloat("Pitch");
         fuse = tag.getInt("Fuse");

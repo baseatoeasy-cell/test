@@ -55,6 +55,8 @@ public class ShipRenderer extends EntityRenderer<ShipEntity> {
     private static final ResourceLocation WHITE = new ResourceLocation("textures/misc/white.png");
     /** Baked quads of each class, by part: 0 hull, 1+i mast i, 100+k cannon k. */
     private static final Map<ShipClass, Map<Integer, List<BakedQuad>>> CACHE = new EnumMap<>(ShipClass.class);
+    /** The same, for a ship wearing Crescent Sails. */
+    private static final Map<ShipClass, Map<Integer, List<BakedQuad>>> CRESCENT = new EnumMap<>(ShipClass.class);
     private static final int STRIDE = 8; // ints per vertex in the BLOCK vertex format
 
     public ShipRenderer(EntityRendererProvider.Context ctx) {
@@ -65,25 +67,27 @@ public class ShipRenderer extends EntityRenderer<ShipEntity> {
     public static void clearCache() {
         synchronized (CACHE) {
             CACHE.clear();
+            CRESCENT.clear();
         }
         ShipBuffers.clear();
         GhostSea.clearCache();
     }
 
-    private static Map<Integer, List<BakedQuad>> quads(ShipClass cls) {
+    private static Map<Integer, List<BakedQuad>> quads(ShipClass cls, boolean crescent) {
         synchronized (CACHE) {
-            return CACHE.computeIfAbsent(cls, ShipRenderer::bake);
+            if (crescent) return CRESCENT.computeIfAbsent(cls, c -> bake(c, ShipDesign.get(c).crescent()));
+            return CACHE.computeIfAbsent(cls, c -> bake(c, ShipDesign.get(c).states));
         }
     }
 
-    private static Map<Integer, List<BakedQuad>> bake(ShipClass cls) {
+    private static Map<Integer, List<BakedQuad>> bake(ShipClass cls, BlockState[] states) {
         ShipDesign design = ShipDesign.get(cls);
         BlockRenderDispatcher dispatcher = Minecraft.getInstance().getBlockRenderer();
         RandomSource random = RandomSource.create(42L);
         Map<Integer, List<BakedQuad>> parts = new java.util.TreeMap<>();
         for (int i = 0; i < design.positions.length; i++) {
             List<BakedQuad> out = parts.computeIfAbsent(design.groups[i], g -> new ArrayList<>());
-            BlockState state = design.states[i];
+            BlockState state = states[i];
             int mask = design.masks[i];
             if (mask == 0 || state.getRenderShape() != RenderShape.MODEL || state.getBlock() instanceof ShipWheelBlock) continue;
             BlockPos pos = design.positions[i];
@@ -148,7 +152,7 @@ public class ShipRenderer extends EntityRenderer<ShipEntity> {
 
         VertexConsumer vc = buffers.getBuffer(Sheets.cutoutBlockSheet());
         PoseStack.Pose last = pose.last();
-        if (ShipBuffers.usable(design)) {
+        if (ShipBuffers.usable(design) && !ship.crescentSails()) {
             // the biggest ships: from buffers on the graphics card, one draw per part
             for (Map.Entry<Integer, com.mojang.blaze3d.vertex.VertexBuffer> part : ShipBuffers.parts(design).entrySet()) {
                 int g = part.getKey();
@@ -166,7 +170,7 @@ public class ShipRenderer extends EntityRenderer<ShipEntity> {
                 }
                 ShipBuffers.draw(part.getValue(), last);
             }
-        } else for (Map.Entry<Integer, List<BakedQuad>> part : quads(ship.cls).entrySet()) {
+        } else for (Map.Entry<Integer, List<BakedQuad>> part : quads(ship.cls, ship.crescentSails()).entrySet()) {
             int g = part.getKey();
             if (g >= 100 && ship.cannonMissing(g - 100)) continue;
             if (g >= 1 && g < 100) {

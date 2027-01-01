@@ -91,6 +91,20 @@ L = {
     "block.thieves_tides.lord_wheel": ("Wheel of the Lord of the Seas", "Barre du Seigneur des Mers"),
     "block.thieves_tides.war_table": ("War Table", "Table de commandement"),
     "item.thieves_tides.cannonball": ("Cannonball", "Boulet de canon"),
+    "item.thieves_tides.basalt_cannonball": ("Basalt Cannonball", "Boulet de basalte"),
+    "item.thieves_tides.basalt_cannonball.tip1": ("Ammunition for every cannon, with gunpowder: twice the damage of a Cannonball, and it sets ships and crews on fire.",
+                                                  "Munition de tous les canons, avec de la poudre : deux fois les dégâts d'un boulet de canon, et il met le feu aux navires et aux équipages."),
+    "item.thieves_tides.basalt_cannonball.tip2": ("At the gun of a sailing ship, hold it in your off hand to fire it first.", "Au canon d'un navire en route, tiens-le dans la main gauche pour le tirer en premier."),
+    "item.thieves_tides.crescent_sails": ("Crescent Sails", "Voiles du Croissant"),
+    "item.thieves_tides.crescent_sails.tip1": ("Right-click the wheel of a ship you captured, at anchor, to sew them on.", "Clic droit sur la barre d'un navire que tu as capturé, à l'ancre, pour les coudre."),
+    "item.thieves_tides.crescent_sails.tip2": ("She sails 30 % faster, and a headwind no longer slows her down.", "Il file 30 % plus vite, et le vent de face ne le ralentit plus."),
+    "item.thieves_tides.crescent_sails.tip3": ("Sewn for good: if she sinks, they go down with her.", "Cousues pour de bon : s'il coule, elles coulent avec lui."),
+    "message.thieves_tides.crescent_sewn": ("☾ Crescent Sails hoisted: she sails 30 % faster, whatever the wind. Take the helm!", "☾ Voiles du Croissant hissées : il file 30 % plus vite, quel que soit le vent. Prends la barre !"),
+    "message.thieves_tides.crescent_already": ("She already wears Crescent Sails", "Il porte déjà des Voiles du Croissant"),
+    "advancements.thieves_tides.basalt_shot.title": ("Behemoon's Own Fire", "Le feu de Béhémoon"),
+    "advancements.thieves_tides.basalt_shot.description": ("Fire a Basalt Cannonball", "Tire un boulet de basalte"),
+    "advancements.thieves_tides.crescent_sails.title": ("Moonlit Canvas", "La toile au clair de lune"),
+    "advancements.thieves_tides.crescent_sails.description": ("Sew Crescent Sails on your own ship", "Couds des Voiles du Croissant sur ton propre navire"),
     "item.thieves_tides.doubloon": ("Doubloon", "Doublon"),
     "item.thieves_tides.rum": ("Rum", "Rhum"),
     "item.thieves_tides.pirate_saber": ("Pirate Saber", "Sabre de pirate"),
@@ -1011,6 +1025,10 @@ shaped("flintlock_pistol_brass", ["BBF", " PT"], {"B": "#forge:ingots/brass", "F
        M + "flintlock_pistol", cond="create")
 shaped("musket", ["IIF", "IPT", " PP"], {"I": "minecraft:iron_ingot", "F": "minecraft:flint", "P": "#minecraft:planks", "T": "minecraft:tripwire_hook"}, M + "musket")
 shaped("cannonball", ["NIN", "III", "NIN"], {"N": "minecraft:iron_nugget", "I": "minecraft:iron_ingot"}, M + "cannonball", 4)
+# with Behemoth Moon: its basalt and the cloth of its Crescent people (added next to the iron ball, which stays as it is)
+shaped("basalt_cannonball", ["CCC", "CBC", "CCC"], {"C": M + "cannonball", "B": "behemothmoon:fragment_de_basalte"}, M + "basalt_cannonball", 8, cond="behemothmoon")
+shaped("crescent_sails", ["TTT", "CNC", "TTT"], {"T": "behemothmoon:toile_du_croissant", "C": "behemothmoon:cordage_du_croissant", "N": "behemothmoon:black_nickel_ingot"},
+       M + "crescent_sails", cond="behemothmoon")
 shaped("pirate_cannon", ["III", "LGL", "S S"], {"I": "minecraft:iron_block", "L": "#minecraft:logs", "G": "minecraft:gunpowder", "S": "#minecraft:wooden_slabs"}, M + "pirate_cannon")
 shaped("pirate_cannon_steel", ["TTT", "LGL", "S S"], {"T": "#forge:storage_blocks/steel", "L": "#minecraft:logs", "G": "minecraft:gunpowder", "S": "#minecraft:wooden_slabs"},
        M + "pirate_cannon", 2, cond="mekanism")
@@ -1036,7 +1054,7 @@ w(os.path.join(R, "doubloon_to_gold.json"), {"type": "minecraft:crafting_shapele
                                              "result": {"item": "minecraft:gold_nugget", "count": 3}})
 
 # ------------------------------------------------------------------ tags and Epic Fight weapon type
-w(os.path.join(D, "tags", "items", "cannonballs.json"), {"replace": False, "values": [M + "cannonball", {"id": "smallships:cannon_ball", "required": False},
+w(os.path.join(D, "tags", "items", "cannonballs.json"), {"replace": False, "values": [M + "cannonball", M + "basalt_cannonball", {"id": "smallships:cannon_ball", "required": False},
                                                                                      {"id": "supplementaries:cannonball", "required": False}]})
 w(os.path.join(DATA, "minecraft", "tags", "blocks", "mineable", "axe.json"), {"replace": False, "values": [M + "pirate_cannon", M + "ship_wheel", M + "lord_wheel"]})
 w(os.path.join(DATA, "minecraft", "tags", "items", "swords.json"), {"replace": False, "values": [M + "pirate_saber", M + "captain_saber", M + "navy_cutlass", M + "great_saber"]})
@@ -1208,6 +1226,12 @@ def adv(name, icon, frame, parent, xp, criteria=None):
         "criteria": criteria or {"granted": {"trigger": "minecraft:impossible"}}, "parent": parent, "rewards": {"experience": xp}})
 
 
+def with_mod(name, mod):
+    """This advancement only exists with that mod (what it asks for cannot be made without it)."""
+    p = os.path.join(D, "advancements", name + ".json")
+    w(p, {"advancements": [{"conditions": [{"type": "forge:mod_loaded", "modid": mod}], "advancement": json.load(open(p, encoding="utf-8"))}]})
+
+
 adv("marked", "minecraft:skeleton_skull", "task", M + "root", 10)
 adv("most_wanted", "minecraft:wither_skeleton_skull", "challenge", M + "marked", 300)
 adv("sink_ship", M + "cannonball", "goal", M + "marked", 100)
@@ -1230,6 +1254,10 @@ adv("strongest_raid", "minecraft:totem_of_undying", "challenge", M + "weathered_
 adv("aboard", "minecraft:spyglass", "task", M + "root", 20)
 adv("at_the_helm", M + "ship_wheel", "goal", M + "capture_ship", 50)
 adv("pirate_helm", "minecraft:black_banner", "goal", M + "at_the_helm", 100)
+adv("basalt_shot", M + "basalt_cannonball", "goal", M + "first_shot", 60)
+with_mod("basalt_shot", "behemothmoon")
+adv("crescent_sails", M + "crescent_sails", "goal", M + "at_the_helm", 150)
+with_mod("crescent_sails", "behemothmoon")
 adv("gun_crew", M + "pirate_cannon", "task", M + "at_the_helm", 30)
 adv("floating_fortress", "minecraft:dispenser", "challenge", M + "at_the_helm", 200)
 adv("privateer", M + "navy_contract", "goal", M + "contract", 100)

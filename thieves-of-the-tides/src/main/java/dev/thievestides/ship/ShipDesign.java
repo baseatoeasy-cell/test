@@ -215,6 +215,88 @@ public final class ShipDesign {
         return waterline;
     }
 
+    // ------------------------------------------------------------------ Crescent Sails (Behemoth Moon)
+
+    /** Flags are never bigger than this: what is bigger, in wool, is a sail. */
+    private static final int FLAG = 12;
+    @Nullable private BlockState[] crescent;
+
+    /** Her blocks with Crescent Sails: every sail white, a pale blue crescent moon on the biggest of each mast, her flags unchanged. */
+    public synchronized BlockState[] crescent() {
+        if (crescent != null) return crescent;
+        BlockState[] out = states.clone();
+        Map<BlockPos, Integer> wool = new java.util.LinkedHashMap<>();
+        for (int i = 0; i < positions.length; i++) {
+            if (BuiltInRegistries.BLOCK.getKey(states[i].getBlock()).getPath().endsWith("_wool")) wool.put(positions[i], i);
+        }
+        BlockState white = Blocks.WHITE_WOOL.defaultBlockState(), moon = Blocks.LIGHT_BLUE_WOOL.defaultBlockState();
+        for (List<BlockPos> cloth : pieces(wool.keySet())) {
+            if (cloth.size() <= FLAG) continue;
+            Map<Integer, java.util.Set<BlockPos>> masts = new java.util.TreeMap<>();
+            for (BlockPos c : cloth) {
+                out[wool.get(c)] = white;
+                masts.computeIfAbsent(groups[wool.get(c)], g -> new java.util.LinkedHashSet<>()).add(c);
+            }
+            // (a mast's sails may touch or not: the biggest of each mast is found below)
+            masts.remove(0);
+            for (java.util.Set<BlockPos> sails : masts.values()) for (List<BlockPos> sail : pieces(sails)) candidates(sail, wool);
+        }
+        for (List<BlockPos> sail : biggest.values()) for (BlockPos c : moon(sail)) out[wool.get(c)] = moon;
+        return crescent = out;
+    }
+
+    private final Map<Integer, List<BlockPos>> biggest = new java.util.TreeMap<>();
+
+    private void candidates(List<BlockPos> sail, Map<BlockPos, Integer> wool) {
+        biggest.merge(groups[wool.get(sail.get(0))], sail, (a, b) -> b.size() > a.size() ? b : a);
+    }
+
+    /** The cells touching one another (corners included), piece by piece. */
+    private static List<List<BlockPos>> pieces(java.util.Collection<BlockPos> cells) {
+        java.util.Set<BlockPos> left = new java.util.LinkedHashSet<>(cells);
+        List<List<BlockPos>> out = new ArrayList<>();
+        while (!left.isEmpty()) {
+            List<BlockPos> piece = new ArrayList<>();
+            BlockPos first = left.iterator().next();
+            left.remove(first);
+            piece.add(first);
+            for (int i = 0; i < piece.size(); i++) {
+                BlockPos c = piece.get(i);
+                for (int dx = -1; dx <= 1; dx++) for (int dy = -1; dy <= 1; dy++) for (int dz = -1; dz <= 1; dz++) {
+                    BlockPos n = c.offset(dx, dy, dz);
+                    if (left.remove(n)) piece.add(n);
+                }
+            }
+            out.add(piece);
+        }
+        return out;
+    }
+
+    /** The cells of a sail a crescent moon is drawn on, in its middle (none if it is too small). */
+    private static List<BlockPos> moon(List<BlockPos> sail) {
+        int x0 = 99, x1 = -99, y0 = 999, y1 = -99, z0 = 99, z1 = -99;
+        for (BlockPos c : sail) {
+            x0 = Math.min(x0, c.getX());
+            x1 = Math.max(x1, c.getX());
+            y0 = Math.min(y0, c.getY());
+            y1 = Math.max(y1, c.getY());
+            z0 = Math.min(z0, c.getZ());
+            z1 = Math.max(z1, c.getZ());
+        }
+        boolean square = x1 > x0;             // a square sail across the ship, or one along her (the sloop's)
+        int u0 = square ? x0 : z0, width = (square ? x1 - x0 : z1 - z0) + 1, tall = y1 - y0 + 1;
+        int h = Math.min(tall, width >= 9 ? 6 : 4);
+        if (h < 4 || width < 5) return List.of();
+        int[] in = h == 6 ? new int[]{2, 1, 0, 0, 1, 2} : h == 5 ? new int[]{1, 0, 0, 0, 1} : new int[]{1, 0, 0, 1};
+        int left = u0 + (width - in[0] - 2) / 2, low = y0 + (tall - h) / 2;
+        List<BlockPos> out = new ArrayList<>();
+        for (BlockPos c : sail) {
+            int row = c.getY() - low, u = (square ? c.getX() : c.getZ()) - left;
+            if (row >= 0 && row < h && (u == in[row] || u == in[row] + 1)) out.add(c);
+        }
+        return out;
+    }
+
     /** The design's block at a cell (air if none). */
     public BlockState stateAt(BlockPos cell) {
         if (byPos == null) {

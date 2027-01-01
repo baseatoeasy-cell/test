@@ -1,0 +1,38 @@
+{
+  "advancements": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "behemothmoon"
+        }
+      ],
+      "advancement": {
+        "display": {
+          "icon": {
+            "item": "thieves_tides:basalt_cannonball"
+          },
+          "title": {
+            "translate": "advancements.thieves_tides.basalt_shot.title"
+          },
+          "description": {
+            "translate": "advancements.thieves_tides.basalt_shot.description"
+          },
+          "frame": "goal",
+          "show_toast": true,
+          "announce_to_chat": true,
+          "hidden": false
+        },
+        "criteria": {
+          "granted": {
+            "trigger": "minecraft:impossible"
+          }
+        },
+        "parent": "thieves_tides:first_shot",
+        "rewards": {
+          "experience": 60
+        }
+      }
+    }
+  ]
+}

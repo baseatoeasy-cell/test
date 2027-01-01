@@ -1,0 +1,34 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "behemothmoon"
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "equipment",
+        "pattern": [
+          "CCC",
+          "CBC",
+          "CCC"
+        ],
+        "key": {
+          "C": {
+            "item": "thieves_tides:cannonball"
+          },
+          "B": {
+            "item": "behemothmoon:fragment_de_basalte"
+          }
+        },
+        "result": {
+          "item": "thieves_tides:basalt_cannonball",
+          "count": 8
+        }
+      }
+    }
+  ]
+}

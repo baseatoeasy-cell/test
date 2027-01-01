@@ -41,6 +41,7 @@ public class ShipWheelBlock extends HorizontalDirectionalBlock {
         if (level.isClientSide) return dev.thievestides.ship.ShipEntity.ownedWheelHint(level, pos);
         dev.thievestides.ship.ShipEntity ship = dev.thievestides.ship.ShipEntity.owner(level, pos);
         if (ship == null || !(player instanceof net.minecraft.server.level.ServerPlayer sp)) return net.minecraft.world.InteractionResult.PASS;
+        if (sp.getItemInHand(hand).is(dev.thievestides.ThievesTides.CRESCENT_SAILS.get())) return ship.sewSails(sp, sp.getItemInHand(hand));
         return ship.takeHelm(sp);
     }
 

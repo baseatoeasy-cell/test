@@ -84,6 +84,8 @@ public class ShipEntity extends Entity {
     private static final EntityDataAccessor<Integer> MISSING_GUNS_HI = SynchedEntityData.defineId(ShipEntity.class, EntityDataSerializers.INT);
     /** Bit i: mast i has fallen (below 20 % health; it comes back when the ship has recovered). */
     private static final EntityDataAccessor<Integer> MASTS_DOWN = SynchedEntityData.defineId(ShipEntity.class, EntityDataSerializers.INT);
+    /** Crescent Sails sewn on by her captain (Behemoth Moon). */
+    private static final EntityDataAccessor<Boolean> CRESCENT = SynchedEntityData.defineId(ShipEntity.class, EntityDataSerializers.BOOLEAN);
     /** Captured ship under sail: which gun each player aboard (but her captain) stands at (player UUID -> cannon index). */
     private static final EntityDataAccessor<CompoundTag> GUNNERS = SynchedEntityData.defineId(ShipEntity.class, EntityDataSerializers.COMPOUND_TAG);
     /** Captured ship: her captain (the one who sails her), so that the clients know too. */
@@ -210,6 +212,7 @@ public class ShipEntity extends Entity {
         entityData.define(MISSING_GUNS, 0);
         entityData.define(MISSING_GUNS_HI, 0);
         entityData.define(MASTS_DOWN, 0);
+        entityData.define(CRESCENT, false);
     }
 
     @Override
@@ -374,6 +377,19 @@ public class ShipEntity extends Entity {
     /** 0 (no fire) to 100 (ablaze). */
     public int fireLevel() {
         return entityData.get(FIRE);
+    }
+
+    /** A glowing ball in her timbers: this much more fire aboard. */
+    public void kindle(int more) {
+        if (level().isClientSide || sinkingTicks() > 0) return;
+        if (!isAnchored()) {
+            setFire(fireLevel() + more);
+            return;
+        }
+        List<BlockPos> spots = design().fire;
+        if (spots.isEmpty()) return;
+        BlockPos p = world(spots.get(random.nextInt(spots.size())));
+        if (level().getBlockState(p).isAir()) level().setBlock(p, BaseFireBlock.getState(level(), p), 3);
     }
 
     private void setFire(int value) {
@@ -1262,7 +1278,7 @@ public class ShipEntity extends Entity {
         for (int i = 0; i < d.positions.length; i++) {
             if (skipped(i)) continue;
             BlockPos w = world(d.positions[i]);
-            level.setBlock(w, d.states[i].rotate(anchorRot), PLACE_FLAGS);
+            level.setBlock(w, blocks()[i].rotate(anchorRot), PLACE_FLAGS);
             put[n++] = w.asLong();
         }
         placed = java.util.Arrays.copyOf(put, n);
@@ -1783,6 +1799,56 @@ public class ShipEntity extends Entity {
         return level().isClientSide ? entityData.get(OWNED) : captain != null;
     }
 
+    // ------------------------------------------------------------------ Crescent Sails (Behemoth Moon)
+
+    /** With the sails of the Crescent she makes this much more way, and no wind slows her down. */
+    public static final double CRESCENT_SPEED = 1.3;
+
+    public boolean crescentSails() {
+        return entityData.get(CRESCENT);
+    }
+
+    /** Her blocks as she wears them: her own, or with pale sails marked with a crescent moon. */
+    public BlockState[] blocks() {
+        return crescentSails() ? design().crescent() : design().states;
+    }
+
+    /** What the wind gives her on this heading. */
+    private double wind() {
+        return crescentSails() ? CRESCENT_SPEED : Wind.factor(level(), getYRot());
+    }
+
+    /** Her captain right-clicks her wheel with Crescent Sails: they replace hers, for good (they go down with her). */
+    public InteractionResult sewSails(ServerPlayer player, net.minecraft.world.item.ItemStack sails) {
+        if (captain == null) return InteractionResult.PASS;
+        if (!player.getUUID().equals(captain)) {
+            player.displayClientMessage(Component.translatable("message.thieves_tides.not_your_ship").withStyle(ChatFormatting.GRAY), true);
+            return InteractionResult.CONSUME;
+        }
+        if (phase != Phase.ANCHORED || sinkingTicks() > 0 || anchorOrigin == null) return InteractionResult.CONSUME;
+        if (crescentSails()) {
+            player.displayClientMessage(Component.translatable("message.thieves_tides.crescent_already").withStyle(ChatFormatting.GRAY), true);
+            return InteractionResult.CONSUME;
+        }
+        ServerLevel level = (ServerLevel) level();
+        ShipDesign d = design();
+        BlockState[] old = d.states, pale = d.crescent();
+        entityData.set(CRESCENT, true);
+        for (int i = 0; i < old.length; i++) {
+            if (old[i] == pale[i]) continue;
+            BlockPos w = world(d.positions[i]);
+            if (!level.getBlockState(w).is(old[i].getBlock())) continue;       // a torn sail stays torn
+            level.setBlock(w, pale[i], PLACE_FLAGS);
+            if (random.nextInt(6) == 0) level.sendParticles(ParticleTypes.END_ROD, w.getX() + 0.5, w.getY() + 0.5, w.getZ() + 0.5, 1, 0.4, 0.4, 0.4, 0.01);
+        }
+        if (!player.getAbilities().instabuild) sails.shrink(1);
+        level.playSound(null, blockPosition(), SoundEvents.WOOL_PLACE, SoundSource.NEUTRAL, 3.0F, 0.7F);
+        level.playSound(null, blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.NEUTRAL, 3.0F, 0.8F);
+        player.displayClientMessage(Component.translatable("message.thieves_tides.crescent_sewn").withStyle(ChatFormatting.AQUA), false);
+        Grudge.award(player, "crescent_sails");
+        return InteractionResult.SUCCESS;
+    }
+
     private void setCaptain(@Nullable UUID id) {
         captain = id;
         entityData.set(OWNED, id != null);
@@ -1861,30 +1927,32 @@ public class ShipEntity extends Entity {
             player.displayClientMessage(Component.translatable("message.thieves_tides.gun_wrong_side").withStyle(ChatFormatting.GRAY), true);
             return;
         }
+        net.minecraft.world.item.ItemStack ball = PirateCannonBlockEntity.firstBall(player);
         if (!player.getAbilities().instabuild) {
-            boolean powder = false, ball = false;
+            boolean powder = false;
             var inv = player.getInventory();
             for (int i = 0; i < inv.getContainerSize(); i++) {
                 ItemStack s = inv.getItem(i);
                 if (s.is(net.minecraft.world.item.Items.GUNPOWDER)) powder = true;
-                if (s.is(PirateCannonBlockEntity.CANNONBALLS)) ball = true;
             }
-            if (!powder || !ball) {
+            if (!powder || ball.isEmpty()) {
                 player.displayClientMessage(Component.translatable("message.thieves_tides.gun_need_ammo").withStyle(ChatFormatting.GRAY), true);
                 return;
             }
             PirateCannonBlockEntity.take(player, s -> s.is(net.minecraft.world.item.Items.GUNPOWDER));
-            PirateCannonBlockEntity.take(player, s -> s.is(PirateCannonBlockEntity.CANNONBALLS));
+            ball = PirateCannonBlockEntity.takeBall(player);
         }
         lastGunShot.put(player.getUUID(), now);
         Vec3 from = toWorld(design().local(c.pos()).add(c.out().scale(1.3)).add(0, 0.6, 0));
         dev.thievestides.entity.CannonballEntity shot = new dev.thievestides.entity.CannonballEntity(level, from.x, from.y, from.z);
         shot.setDamage(14.0F);
+        if (ball.is(dev.thievestides.ThievesTides.BASALT_CANNONBALL.get())) shot.basalt();
         shot.setOwner(player);
         shot.shoot(look.x, look.y, look.z, Ballistics.SPEED, 0.6F);
         level.addFreshEntity(shot);
         Ballistics.blast(level, from, SoundSource.PLAYERS);
         Grudge.award(player, "broadside");
+        if (shot.isBasalt()) Grudge.award(player, "basalt_shot");
     }
 
     @Override
@@ -1997,7 +2065,7 @@ public class ShipEntity extends Entity {
         // she answers the wheel better with way on
         float way = (float) Mth.clamp(speed / Math.max(0.01, cls.speed), 0.0, 1.0);
         setYRot(Mth.wrapDegrees(getYRot() + turn * (0.35F + 0.65F * way)));
-        double goal = cls.speed * throttle * Wind.factor(level(), getYRot()) * (1.0 - fireLevel() / 250.0) * (entityData.get(MASTS_DOWN) != 0 ? 0.55 : 1.0);
+        double goal = cls.speed * throttle * wind() * (1.0 - fireLevel() / 250.0) * (entityData.get(MASTS_DOWN) != 0 ? 0.55 : 1.0);
         speed += Mth.clamp(goal - speed, -0.006, 0.004);
         advance();
         catchForeignShots();
@@ -2785,6 +2853,7 @@ public class ShipEntity extends Entity {
         tag.putFloat("Health", health());
         if (captain != null) {
             tag.putUUID("Captain", captain);
+            if (crescentSails()) tag.putBoolean("CrescentSails", true);
             tag.putFloat("Throttle", throttle);
             net.minecraft.nbt.ListTag hold = new net.minecraft.nbt.ListTag();
             for (Map.Entry<Integer, CompoundTag> e : cargo.entrySet()) {
@@ -2854,6 +2923,7 @@ public class ShipEntity extends Entity {
     protected void readAdditionalSaveData(CompoundTag tag) {
         if (tag.contains("Health")) entityData.set(HEALTH, tag.getFloat("Health"));
         setCaptain(tag.hasUUID("Captain") ? tag.getUUID("Captain") : null);
+        entityData.set(CRESCENT, tag.getBoolean("CrescentSails"));
         throttle = tag.getFloat("Throttle");
         cargo.clear();
         for (Tag t : tag.getList("Cargo", Tag.TAG_COMPOUND)) {

@@ -230,6 +230,11 @@ public class ThievesTides {
     public static final RegistryObject<Item> TAVERN_BENCH_ITEM = ITEMS.register("tavern_bench", () -> new BlockItem(TAVERN_BENCH.get(), new Item.Properties()));
     public static final RegistryObject<Item> PIANO_ITEM = ITEMS.register("piano", () -> new BlockItem(PIANO.get(), new Item.Properties().stacksTo(1)));
     public static final RegistryObject<Item> CANNONBALL_ITEM = ITEMS.register("cannonball", () -> new Item(new Item.Properties().stacksTo(16)));
+    /** Behemoth Moon's gifts to sailors (crafted only when that mod is there). */
+    public static final RegistryObject<Item> BASALT_CANNONBALL = ITEMS.register("basalt_cannonball",
+            () -> new dev.thievestides.item.TippedItem(new Item.Properties().stacksTo(16).fireResistant(), 2));
+    public static final RegistryObject<Item> CRESCENT_SAILS = ITEMS.register("crescent_sails",
+            () -> new dev.thievestides.item.TippedItem(new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.RARE), 3));
     public static final RegistryObject<Item> DOUBLOON = ITEMS.register("doubloon", () -> new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
     public static final RegistryObject<Item> RUM = ITEMS.register("rum", () -> new RumItem(new Item.Properties().stacksTo(16)));
     // Attack damage shown in game: pirate saber 9, navy cutlass 10, captain's saber 11, great saber 13.
@@ -332,7 +337,7 @@ public class ThievesTides {
             .icon(() -> new ItemStack(CAPTAIN_SABER.get()))
             .displayItems((params, out) -> {
                 for (RegistryObject<Item> item : new RegistryObject[]{PIRATE_SABER, NAVY_CUTLASS, CAPTAIN_SABER, GREAT_SABER, FLINTLOCK, MUSKET, CANNON_ITEM,
-                        CANNONBALL_ITEM, SHIP_WHEEL_ITEM, LORD_WHEEL_ITEM, LORD_HAT, RUM, DOUBLOON, LOGBOOK, WANTED_POSTER, MEDALLION, PIRATE_EGG, GUNNER_EGG, CAPTAIN_EGG, CORSAIR_EGG,
+                        CANNONBALL_ITEM, BASALT_CANNONBALL, CRESCENT_SAILS, SHIP_WHEEL_ITEM, LORD_WHEEL_ITEM, LORD_HAT, RUM, DOUBLOON, LOGBOOK, WANTED_POSTER, MEDALLION, PIRATE_EGG, GUNNER_EGG, CAPTAIN_EGG, CORSAIR_EGG,
                         MARINE_EGG, SWORDSMAN_EGG, OFFICER_EGG, COMMANDER_EGG, WARDEN_EGG, MERCHANT_EGG, COPIX_EGG, SEA_LORD_EGG, ADMIRAL_EGG, TRADER_EGG, DOUBLOON_PILE_ITEM, RUM_BARREL_ITEM, ROPE_COIL_ITEM, HANGING_CAGE_ITEM,
                         FISHING_NET_ITEM, BOUNTY_POSTER_ITEM, PIANO_ITEM, TAVERN_TABLE_ITEM, TAVERN_CHAIR_ITEM, BAR_STOOL_ITEM, TAVERN_BENCH_ITEM, COPIX_THRONE_ITEM, ADMIRAL_SEAT_ITEM, ADMIRAL_DESK_ITEM, HANDCUFFS}) {
                     out.accept(item.get());

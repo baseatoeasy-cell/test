@@ -27,6 +27,19 @@ public class CannonballEntity extends ThrowableItemProjectile {
         return damage;
     }
 
+    /** A ball of Behemoon's basalt, still glowing: twice the blow, and what it touches burns. */
+    public static final float BASALT = 2.0F;
+
+    /** Loads this shot with a ball of basalt (the damage must be set first). */
+    public void basalt() {
+        setItem(new net.minecraft.world.item.ItemStack(ThievesTides.BASALT_CANNONBALL.get()));
+        damage *= BASALT;
+    }
+
+    public boolean isBasalt() {
+        return getItem().is(ThievesTides.BASALT_CANNONBALL.get());
+    }
+
     /** Raid bombardment: this shot breaks blocks (never containers, nor anything as strong as obsidian). */
     private boolean bombard;
 
@@ -53,6 +66,10 @@ public class CannonballEntity extends ThrowableItemProjectile {
         super.tick();
         if (level().isClientSide) {
             level().addParticle(ParticleTypes.LARGE_SMOKE, getX(), getY(), getZ(), 0.0, 0.0, 0.0);
+            if (isBasalt()) {
+                level().addParticle(ParticleTypes.FLAME, getX(), getY(), getZ(), 0.0, 0.0, 0.0);
+                level().addParticle(ParticleTypes.LAVA, getX(), getY(), getZ(), 0.0, 0.0, 0.0);
+            }
         } else if (tickCount > 200) {
             discard();
         } else if (isAlive()) {
@@ -60,6 +77,7 @@ public class CannonballEntity extends ThrowableItemProjectile {
             for (ShipEntity ship : level().getEntitiesOfClass(ShipEntity.class, getBoundingBox().inflate(32))) {
                 if (ship == owner || ship.sinkingTicks() > 0 || !ship.contains(position())) continue;
                 ship.damage(owner, damage * 1.25F, position());
+                if (isBasalt()) ship.kindle(25);
                 splash();
                 level().explode(this, getX(), getY(), getZ(), 1.2F, Level.ExplosionInteraction.NONE);
                 discard();
@@ -83,6 +101,7 @@ public class CannonballEntity extends ThrowableItemProjectile {
         super.onHitEntity(result);
         if (result.getEntity() instanceof ShipEntity) return;
         Entity owner = getOwner();
+        if (isBasalt()) result.getEntity().setSecondsOnFire(8);
         // a direct hit by a round shot is crushing
         result.getEntity().hurt(damageSources().thrown(this, owner instanceof LivingEntity living ? living : null), damage * 1.6F);
     }
@@ -125,6 +144,7 @@ public class CannonballEntity extends ThrowableItemProjectile {
             if (d > 3.5) continue;
             float hurt = damage * (float) (1.0 - d / 4.5);
             e.hurt(damageSources().explosion(this, shooter), hurt);
+            if (isBasalt()) e.setSecondsOnFire(5);
             Vec3 push = e.position().subtract(position()).normalize().scale(0.6 * (1.0 - d / 4.5));
             e.push(push.x, 0.25, push.z);
         }

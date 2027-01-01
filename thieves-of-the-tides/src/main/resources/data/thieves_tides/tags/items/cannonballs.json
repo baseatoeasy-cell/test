@@ -2,6 +2,7 @@
   "replace": false,
   "values": [
     "thieves_tides:cannonball",
+    "thieves_tides:basalt_cannonball",
     {
       "id": "smallships:cannon_ball",
       "required": false

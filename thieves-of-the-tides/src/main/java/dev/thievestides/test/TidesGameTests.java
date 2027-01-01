@@ -831,4 +831,49 @@ public class TidesGameTests {
         helper.assertTrue(Math.abs(dev.thievestides.PaliersLink.gunScale(marine) - 1.30F) < 0.001F, "a levelled rifleman shoots harder");
         helper.succeed();
     }
+
+    /** Behemoth Moon's two gifts: the ball of basalt burns and hits twice as hard; the Crescent Sails are white, moon and all, and leave the flags alone. */
+    @GameTest(template = "test_basin", timeoutTicks = 120, batch = "zz_behemoon_items")
+    public static void basaltBall(GameTestHelper h) {
+        for (int x = 0; x < 16; x++) for (int z = 0; z < 16; z++) h.setBlock(x, 0, z, Blocks.STONE);
+        var iron = h.spawn(net.minecraft.world.entity.EntityType.IRON_GOLEM, 4.5F, 1.0F, 4.5F);
+        var burnt = h.spawn(net.minecraft.world.entity.EntityType.IRON_GOLEM, 4.5F, 1.0F, 12.5F);
+        iron.setNoAi(true);
+        burnt.setNoAi(true);
+        for (var target : new net.minecraft.world.entity.LivingEntity[]{iron, burnt}) {
+            var ball = new dev.thievestides.entity.CannonballEntity(h.getLevel(), target.getX() + 6.0, target.getY() + 1.4, target.getZ());
+            ball.setDamage(14.0F);
+            if (target == burnt) ball.basalt();
+            h.assertTrue(ball.isBasalt() == (target == burnt) && ball.getDamage() == (target == burnt ? 28.0F : 14.0F), "the ball loaded: " + ball.getDamage());
+            ball.shoot(-1.0, 0.0, 0.0, 1.2F, 0.0F);
+            h.getLevel().addFreshEntity(ball);
+        }
+        h.runAtTickTime(20, () -> {
+            float a = iron.getMaxHealth() - iron.getHealth(), b = burnt.getMaxHealth() - burnt.getHealth();
+            h.assertTrue(a > 10.0F && b > a * 1.7F, "iron ball " + a + ", basalt ball " + b);
+            h.assertTrue(burnt.isOnFire() && !iron.isOnFire(), "only the basalt ball burns");
+            h.assertTrue(new net.minecraft.world.item.ItemStack(ThievesTides.BASALT_CANNONBALL.get()).is(dev.thievestides.block.PirateCannonBlockEntity.CANNONBALLS), "cannons take it");
+            h.succeed();
+        });
+    }
+
+    @GameTest(template = "test_basin", timeoutTicks = 20, batch = "zz_behemoon_items")
+    public static void crescentSails(GameTestHelper h) {
+        for (dev.thievestides.ship.ShipClass cls : dev.thievestides.ship.ShipClass.values()) {
+            if (cls.isLords()) continue;
+            dev.thievestides.ship.ShipDesign d = dev.thievestides.ship.ShipDesign.get(cls);
+            var pale = d.crescent();
+            int white = 0, moon = 0, flags = 0, other = 0;
+            for (int i = 0; i < pale.length; i++) {
+                boolean wool = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(d.states[i].getBlock()).getPath().endsWith("_wool");
+                if (!wool && pale[i] != d.states[i]) other++;
+                else if (wool && pale[i].is(Blocks.LIGHT_BLUE_WOOL)) moon++;
+                else if (wool && pale[i].is(Blocks.WHITE_WOOL)) white++;
+                else if (wool) flags++;
+            }
+            System.out.println("[crescent] " + cls + ": white " + white + ", moon " + moon + ", flags " + flags);
+            h.assertTrue(other == 0 && white > 30 && moon >= 8 && flags >= 8 && moon < white, cls + ": " + white + " white, " + moon + " moon, " + flags + " flags, " + other + " others changed");
+        }
+        h.succeed();
+    }
 }
