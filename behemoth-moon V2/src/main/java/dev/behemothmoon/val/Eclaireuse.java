@@ -253,7 +253,31 @@ public final class Eclaireuse {
                 p.getAdvancements().award(a, c);
             }
         }
+        rallumer(p);
         tell(p);
+    }
+
+    /** v2.51.0 - on the wall of lanterns, at the end of the Temple's garden, one place was empty: hers. */
+    private static void rallumer(ServerPlayer p) {
+        net.minecraft.server.level.ServerLevel l = p.serverLevel();
+        if (!l.dimension().equals(dev.behemothmoon.world.Behemoon.LEVEL)) {
+            return;
+        }
+        var v = dev.behemothmoon.lieux.Lieux.pres(l, dev.behemothmoon.lieux.Genre.ARRIVEE, null, p.blockPosition(), 400);
+        if (v == null) {
+            return;
+        }
+        for (var c : v.corps()) {
+            if (c.plan().nom.equals("val/temple")) {
+                BlockPos at = new BlockPos(c.wx(11, -20), c.y() + 6, c.wz(11, -20)), pres = new BlockPos(c.wx(10, -20), c.y() + 6, c.wz(10, -20));
+                var s = l.getBlockState(pres);
+                if (l.isLoaded(at) && l.getBlockState(at).isAir() && net.minecraftforge.registries.ForgeRegistries.BLOCKS.getKey(s.getBlock()).getPath().equals("lanterne_de_releve")) {
+                    l.setBlock(at, s, 3);
+                    l.sendParticles(net.minecraft.core.particles.ParticleTypes.END_ROD, at.getX() + 0.5, at.getY() + 0.5, at.getZ() + 0.5, 30, 0.3, 0.3, 0.3, 0.02);
+                    l.playSound(null, at, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 2, 0.8F);
+                }
+            }
+        }
     }
 
     private static net.minecraft.world.item.Item item(String id) {

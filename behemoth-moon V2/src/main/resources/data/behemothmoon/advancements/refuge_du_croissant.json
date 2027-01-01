@@ -1,0 +1,34 @@
+{
+  "parent": "behemothmoon:campement_du_croissant",
+  "display": {
+    "icon": {
+      "item": "behemothmoon:croissant_matelas"
+    },
+    "title": {
+      "translate": "advancements.behemothmoon.refuge_du_croissant.title"
+    },
+    "description": {
+      "translate": "advancements.behemothmoon.refuge_du_croissant.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "fait": {
+      "trigger": "behemothmoon:event",
+      "conditions": {
+        "event": "refuge_du_croissant"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "fait"
+    ]
+  ],
+  "rewards": {
+    "experience": 150
+  }
+}

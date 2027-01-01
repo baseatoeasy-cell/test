@@ -231,6 +231,12 @@ public final class VeilleBlock extends BaseEntityBlock {
         }
 
         static void tick(Level l, BlockPos p, BlockState s, Entite e) {
+            if (l instanceof ServerLevel v && v.getGameTime() % 4 == 0 && s.getBlock() instanceof VeilleBlock c) { // v2.51.0
+                dev.behemothmoon.lieux.Arene.tenir(v, p, c.boss, s.getValue(FACING), e.sleeper != null && v.getEntity(e.sleeper) instanceof Mob m ? m : null);
+                if (c.boss.equals("khar_zuul") && v.getGameTime() % 20 == 0) {
+                    dev.behemothmoon.lieux.Arene.repousser(v, p);
+                }
+            }
             if (!(l instanceof ServerLevel w) || (w.getGameTime() + p.asLong()) % 20 != 0) {
                 return;
             }

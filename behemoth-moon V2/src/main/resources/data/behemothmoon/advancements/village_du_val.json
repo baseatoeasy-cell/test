@@ -1,0 +1,34 @@
+{
+  "parent": "behemothmoon:behemoon",
+  "display": {
+    "icon": {
+      "item": "behemothmoon:val_tonneau"
+    },
+    "title": {
+      "translate": "advancements.behemothmoon.village_du_val.title"
+    },
+    "description": {
+      "translate": "advancements.behemothmoon.village_du_val.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "fait": {
+      "trigger": "behemothmoon:event",
+      "conditions": {
+        "event": "village_du_val"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "fait"
+    ]
+  ],
+  "rewards": {
+    "experience": 50
+  }
+}

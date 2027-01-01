@@ -1,0 +1,34 @@
+{
+  "parent": "behemothmoon:place_forte",
+  "display": {
+    "icon": {
+      "item": "behemothmoon:legion_email"
+    },
+    "title": {
+      "translate": "advancements.behemothmoon.lieux_de_la_legion.title"
+    },
+    "description": {
+      "translate": "advancements.behemothmoon.lieux_de_la_legion.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "fait": {
+      "trigger": "behemothmoon:event",
+      "conditions": {
+        "event": "lieux_de_la_legion"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "fait"
+    ]
+  ],
+  "rewards": {
+    "experience": 600
+  }
+}

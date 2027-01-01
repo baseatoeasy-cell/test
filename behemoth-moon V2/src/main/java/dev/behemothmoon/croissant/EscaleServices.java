@@ -175,7 +175,7 @@ public final class EscaleServices {
     public static void ouvrir(ServerPlayer p, Villager v) {
         if (Escales.metier(v) != null && Escales.variante(v) > 0) {
             String m = Escales.metier(v).id();
-            envoyer(p, v, Component.translatable("behemothmoon.croissant.parole." + m.substring(10) + "." + p.getRandom().nextInt(3)), 0);
+            envoyer(p, v, Component.translatable("behemothmoon.croissant.parole." + m.substring(10) + "." + p.getRandom().nextInt(6)), 0);
         }
     }
 

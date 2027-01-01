@@ -1,0 +1,34 @@
+{
+  "parent": "behemothmoon:legion",
+  "display": {
+    "icon": {
+      "item": "behemothmoon:legion_cachot"
+    },
+    "title": {
+      "translate": "advancements.behemothmoon.liberateur.title"
+    },
+    "description": {
+      "translate": "advancements.behemothmoon.liberateur.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "fait": {
+      "trigger": "behemothmoon:event",
+      "conditions": {
+        "event": "liberateur"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "fait"
+    ]
+  ],
+  "rewards": {
+    "experience": 150
+  }
+}

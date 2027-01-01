@@ -9,7 +9,7 @@ for s, peuple in SOURCES:
     if not os.path.isdir(s+'/assets'): continue
     for d, _, F in os.walk(s+'/assets/behemothmoon'):
         for f in F:
-            if f.endswith(('.json','.png','.mcmeta')) and '/lang' not in d: o = A+d[len(s+'/assets/behemothmoon'):]+'/'+f; os.makedirs(os.path.dirname(o), exist_ok=True); shutil.copyfile(d+'/'+f, o)
+            if f.endswith(('.json','.png','.mcmeta')) and '/lang' not in d: o = A+d[len(s+'/assets/behemothmoon'):]+'/'+f; os.makedirs(os.path.dirname(o), exist_ok=True); ('/models/' in o and os.path.exists(o) and '--modeles' not in sys.argv) or shutil.copyfile(d+'/'+f, o) # (les modèles déjà là ont pu être écartés : legion/ecarte.py)
     for f in glob.glob(s+'/assets/behemothmoon/blockstates/*.json'): blocs.append(os.path.basename(f)[:-5])
     for d, _, F in os.walk(s+'/data/behemothmoon'):
         for f in F:

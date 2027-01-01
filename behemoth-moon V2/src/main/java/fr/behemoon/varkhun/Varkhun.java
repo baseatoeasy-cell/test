@@ -189,6 +189,7 @@ public final class Varkhun extends PathfinderMob implements GeoEntity {
             hurtRecent+=amount;hurtTimer=100;
             if(hit.getEntity() instanceof LivingEntity e && edible(e)){setTarget(e);provoked=180;}
             if(action()==SLEEP || action()==LIE)change(WAKE);
+            if(antre() && hit.getEntity() instanceof net.minecraft.server.level.ServerPlayer j)dev.behemothmoon.advancement.ModTriggers.award(j,"varkhun_reveille");
         }
         return ok;
     }

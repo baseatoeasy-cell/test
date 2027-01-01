@@ -1,986 +1,1151 @@
 {
- "__comment": "tools/v245/succes.py",
- "parent": "behemothmoon:batir_croissant",
- "display": {
-  "icon": {
-   "item": "behemothmoon:croissant_gres"
-  },
-  "title": {
-   "translate": "advancements.behemothmoon.batir_tout_croissant.title"
-  },
-  "description": {
-   "translate": "advancements.behemothmoon.batir_tout_croissant.description"
-  },
-  "frame": "challenge",
-  "show_toast": true,
-  "announce_to_chat": false,
-  "hidden": false
- },
- "criteria": {
-  "croissant_amarrage": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:croissant_amarrage"
-      ]
-     }
-    ]
-   }
-  },
-  "croissant_arc": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:croissant_arc"
-      ]
-     }
-    ]
-   }
-  },
-  "croissant_astrolabe": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:croissant_astrolabe"
-      ]
-     }
-    ]
-   }
-  },
-  "croissant_atlas": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:croissant_atlas"
-      ]
-     }
-    ]
-   }
-  },
-  "croissant_banc": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:croissant_banc"
-      ]
-     }
-    ]
-   }
-  },
-  "croissant_barque": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:croissant_barque"
-      ]
-     }
-    ]
-   }
-  },
-  "croissant_base": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:croissant_base"
-      ]
-     }
-    ]
-   }
-  },
-  "croissant_bris": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:croissant_bris"
-      ]
-     }
-    ]
-   }
-  },
-  "croissant_brouette": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:croissant_brouette"
-      ]
-     }
-    ]
-   }
-  },
-  "croissant_carte": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:croissant_carte"
-      ]
-     }
-    ]
-   }
-  },
-  "croissant_cle": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:croissant_cle"
-      ]
-     }
-    ]
-   }
-  },
-  "croissant_colonne": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:croissant_colonne"
-      ]
-     }
-    ]
-   }
-  },
-  "croissant_couloir": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:croissant_couloir"
-      ]
-     }
-    ]
-   }
-  },
-  "croissant_crete": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:croissant_crete"
-      ]
-     }
-    ]
-   }
-  },
-  "croissant_crochet": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:croissant_crochet"
-      ]
-     }
-    ]
-   }
-  },
-  "croissant_duvet": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:croissant_duvet"
-      ]
-     }
-    ]
-   }
-  },
-  "croissant_etal": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:croissant_etal"
-      ]
-     }
-    ]
-   }
-  },
-  "croissant_fardeaux": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:croissant_fardeaux"
-      ]
-     }
-    ]
-   }
-  },
-  "croissant_filet": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:croissant_filet"
-      ]
-     }
-    ]
-   }
-  },
-  "croissant_fissure": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:croissant_fissure"
-      ]
-     }
-    ]
-   }
-  },
-  "croissant_frange_marche": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:croissant_frange_marche"
-      ]
-     }
-    ]
-   }
-  },
-  "croissant_frange_nuit": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:croissant_frange_nuit"
-      ]
-     }
-    ]
-   }
-  },
-  "croissant_frise": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:croissant_frise"
-      ]
-     }
-    ]
-   }
-  },
-  "croissant_gres": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:croissant_gres"
-      ]
-     }
-    ]
-   }
-  },
-  "croissant_gres_dalle": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:croissant_gres_dalle"
-      ]
-     }
-    ]
-   }
-  },
-  "croissant_gres_escalier": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:croissant_gres_escalier"
-      ]
-     }
-    ]
-   }
-  },
-  "croissant_guirlande": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:croissant_guirlande"
-      ]
-     }
-    ]
-   }
-  },
-  "croissant_hauban": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:croissant_hauban"
-      ]
-     }
-    ]
-   }
-  },
-  "croissant_hublot": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:croissant_hublot"
-      ]
-     }
-    ]
-   }
-  },
-  "croissant_lanterne": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:croissant_lanterne"
-      ]
-     }
-    ]
-   }
-  },
-  "croissant_lanterne_s": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:croissant_lanterne_s"
-      ]
-     }
-    ]
-   }
-  },
-  "croissant_lunette": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:croissant_lunette"
-      ]
-     }
-    ]
-   }
-  },
-  "croissant_meduse": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:croissant_meduse"
-      ]
-     }
-    ]
-   }
-  },
-  "croissant_meduse_s": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:croissant_meduse_s"
-      ]
-     }
-    ]
-   }
-  },
-  "croissant_memoire": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:croissant_memoire"
-      ]
-     }
-    ]
-   }
-  },
-  "croissant_natte": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:croissant_natte"
-      ]
-     }
-    ]
-   }
-  },
-  "croissant_pains": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:croissant_pains"
-      ]
-     }
-    ]
-   }
-  },
-  "croissant_pente_marche": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:croissant_pente_marche"
-      ]
-     }
-    ]
-   }
-  },
-  "croissant_pente_nuit": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:croissant_pente_nuit"
-      ]
-     }
-    ]
-   }
-  },
-  "croissant_piquet": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:croissant_piquet"
-      ]
-     }
-    ]
-   }
-  },
-  "croissant_poissons": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:croissant_poissons"
-      ]
-     }
-    ]
-   }
-  },
-  "croissant_pouf": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:croissant_pouf"
-      ]
-     }
-    ]
-   }
-  },
-  "croissant_prunelles": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:croissant_prunelles"
-      ]
-     }
-    ]
-   }
-  },
-  "croissant_quai": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:croissant_quai"
-      ]
-     }
-    ]
-   }
-  },
-  "croissant_quai_dalle": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:croissant_quai_dalle"
-      ]
-     }
-    ]
-   }
-  },
-  "croissant_quai_escalier": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:croissant_quai_escalier"
-      ]
-     }
-    ]
-   }
-  },
-  "croissant_rideau": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:croissant_rideau"
-      ]
-     }
-    ]
-   }
-  },
-  "croissant_rose_vents": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:croissant_rose_vents"
-      ]
-     }
-    ]
-   }
-  },
-  "croissant_ruines": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:croissant_ruines"
-      ]
-     }
-    ]
-   }
-  },
-  "croissant_ruines_dalle": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:croissant_ruines_dalle"
-      ]
-     }
-    ]
-   }
-  },
-  "croissant_ruines_escalier": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:croissant_ruines_escalier"
-      ]
-     }
-    ]
-   }
-  },
-  "croissant_table": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:croissant_table"
-      ]
-     }
-    ]
-   }
-  },
-  "croissant_tapis": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:croissant_tapis"
-      ]
-     }
-    ]
-   }
-  },
-  "croissant_tenture_kaelun": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:croissant_tenture_kaelun"
-      ]
-     }
-    ]
-   }
-  },
-  "croissant_tenture_route": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:croissant_tenture_route"
-      ]
-     }
-    ]
-   }
-  },
-  "croissant_tenture_veille": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:croissant_tenture_veille"
-      ]
-     }
-    ]
-   }
-  },
-  "croissant_toile_marche": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:croissant_toile_marche"
-      ]
-     }
-    ]
-   }
-  },
-  "croissant_toile_nuit": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:croissant_toile_nuit"
-      ]
-     }
-    ]
-   }
-  },
-  "croissant_traversee": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:croissant_traversee"
-      ]
-     }
-    ]
-   }
-  },
-  "croissant_tuile": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:croissant_tuile"
-      ]
-     }
-    ]
-   }
-  },
-  "croissant_tuile_dalle": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:croissant_tuile_dalle"
-      ]
-     }
-    ]
-   }
-  },
-  "croissant_tuile_escalier": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:croissant_tuile_escalier"
-      ]
-     }
-    ]
-   }
-  },
-  "croissant_vergue": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:croissant_vergue"
-      ]
-     }
-    ]
-   }
-  },
-  "croissant_voiles": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:croissant_voiles"
-      ]
-     }
-    ]
-   }
+  "__comment": "tools/v245/succes.py",
+  "parent": "behemothmoon:batir_croissant",
+  "display": {
+    "icon": {
+      "item": "behemothmoon:croissant_gres"
+    },
+    "title": {
+      "translate": "advancements.behemothmoon.batir_tout_croissant.title"
+    },
+    "description": {
+      "translate": "advancements.behemothmoon.batir_tout_croissant.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "croissant_amarrage": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:croissant_amarrage"
+            ]
+          }
+        ]
+      }
+    },
+    "croissant_arc": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:croissant_arc"
+            ]
+          }
+        ]
+      }
+    },
+    "croissant_astrolabe": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:croissant_astrolabe"
+            ]
+          }
+        ]
+      }
+    },
+    "croissant_atlas": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:croissant_atlas"
+            ]
+          }
+        ]
+      }
+    },
+    "croissant_banc": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:croissant_banc"
+            ]
+          }
+        ]
+      }
+    },
+    "croissant_barque": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:croissant_barque"
+            ]
+          }
+        ]
+      }
+    },
+    "croissant_base": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:croissant_base"
+            ]
+          }
+        ]
+      }
+    },
+    "croissant_bris": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:croissant_bris"
+            ]
+          }
+        ]
+      }
+    },
+    "croissant_brouette": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:croissant_brouette"
+            ]
+          }
+        ]
+      }
+    },
+    "croissant_carte": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:croissant_carte"
+            ]
+          }
+        ]
+      }
+    },
+    "croissant_cle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:croissant_cle"
+            ]
+          }
+        ]
+      }
+    },
+    "croissant_colonne": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:croissant_colonne"
+            ]
+          }
+        ]
+      }
+    },
+    "croissant_couloir": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:croissant_couloir"
+            ]
+          }
+        ]
+      }
+    },
+    "croissant_crete": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:croissant_crete"
+            ]
+          }
+        ]
+      }
+    },
+    "croissant_crochet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:croissant_crochet"
+            ]
+          }
+        ]
+      }
+    },
+    "croissant_duvet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:croissant_duvet"
+            ]
+          }
+        ]
+      }
+    },
+    "croissant_etal": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:croissant_etal"
+            ]
+          }
+        ]
+      }
+    },
+    "croissant_fardeaux": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:croissant_fardeaux"
+            ]
+          }
+        ]
+      }
+    },
+    "croissant_filet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:croissant_filet"
+            ]
+          }
+        ]
+      }
+    },
+    "croissant_fissure": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:croissant_fissure"
+            ]
+          }
+        ]
+      }
+    },
+    "croissant_frange_marche": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:croissant_frange_marche"
+            ]
+          }
+        ]
+      }
+    },
+    "croissant_frange_nuit": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:croissant_frange_nuit"
+            ]
+          }
+        ]
+      }
+    },
+    "croissant_frise": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:croissant_frise"
+            ]
+          }
+        ]
+      }
+    },
+    "croissant_gres": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:croissant_gres"
+            ]
+          }
+        ]
+      }
+    },
+    "croissant_gres_dalle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:croissant_gres_dalle"
+            ]
+          }
+        ]
+      }
+    },
+    "croissant_gres_escalier": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:croissant_gres_escalier"
+            ]
+          }
+        ]
+      }
+    },
+    "croissant_guirlande": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:croissant_guirlande"
+            ]
+          }
+        ]
+      }
+    },
+    "croissant_hauban": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:croissant_hauban"
+            ]
+          }
+        ]
+      }
+    },
+    "croissant_hublot": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:croissant_hublot"
+            ]
+          }
+        ]
+      }
+    },
+    "croissant_lanterne": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:croissant_lanterne"
+            ]
+          }
+        ]
+      }
+    },
+    "croissant_lanterne_s": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:croissant_lanterne_s"
+            ]
+          }
+        ]
+      }
+    },
+    "croissant_lunette": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:croissant_lunette"
+            ]
+          }
+        ]
+      }
+    },
+    "croissant_meduse": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:croissant_meduse"
+            ]
+          }
+        ]
+      }
+    },
+    "croissant_meduse_s": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:croissant_meduse_s"
+            ]
+          }
+        ]
+      }
+    },
+    "croissant_memoire": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:croissant_memoire"
+            ]
+          }
+        ]
+      }
+    },
+    "croissant_natte": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:croissant_natte"
+            ]
+          }
+        ]
+      }
+    },
+    "croissant_pains": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:croissant_pains"
+            ]
+          }
+        ]
+      }
+    },
+    "croissant_pente_marche": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:croissant_pente_marche"
+            ]
+          }
+        ]
+      }
+    },
+    "croissant_pente_nuit": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:croissant_pente_nuit"
+            ]
+          }
+        ]
+      }
+    },
+    "croissant_piquet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:croissant_piquet"
+            ]
+          }
+        ]
+      }
+    },
+    "croissant_poissons": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:croissant_poissons"
+            ]
+          }
+        ]
+      }
+    },
+    "croissant_pouf": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:croissant_pouf"
+            ]
+          }
+        ]
+      }
+    },
+    "croissant_prunelles": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:croissant_prunelles"
+            ]
+          }
+        ]
+      }
+    },
+    "croissant_quai": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:croissant_quai"
+            ]
+          }
+        ]
+      }
+    },
+    "croissant_quai_dalle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:croissant_quai_dalle"
+            ]
+          }
+        ]
+      }
+    },
+    "croissant_quai_escalier": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:croissant_quai_escalier"
+            ]
+          }
+        ]
+      }
+    },
+    "croissant_rideau": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:croissant_rideau"
+            ]
+          }
+        ]
+      }
+    },
+    "croissant_rose_vents": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:croissant_rose_vents"
+            ]
+          }
+        ]
+      }
+    },
+    "croissant_ruines": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:croissant_ruines"
+            ]
+          }
+        ]
+      }
+    },
+    "croissant_ruines_dalle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:croissant_ruines_dalle"
+            ]
+          }
+        ]
+      }
+    },
+    "croissant_ruines_escalier": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:croissant_ruines_escalier"
+            ]
+          }
+        ]
+      }
+    },
+    "croissant_table": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:croissant_table"
+            ]
+          }
+        ]
+      }
+    },
+    "croissant_tapis": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:croissant_tapis"
+            ]
+          }
+        ]
+      }
+    },
+    "croissant_tenture_kaelun": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:croissant_tenture_kaelun"
+            ]
+          }
+        ]
+      }
+    },
+    "croissant_tenture_route": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:croissant_tenture_route"
+            ]
+          }
+        ]
+      }
+    },
+    "croissant_tenture_veille": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:croissant_tenture_veille"
+            ]
+          }
+        ]
+      }
+    },
+    "croissant_toile_marche": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:croissant_toile_marche"
+            ]
+          }
+        ]
+      }
+    },
+    "croissant_toile_nuit": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:croissant_toile_nuit"
+            ]
+          }
+        ]
+      }
+    },
+    "croissant_traversee": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:croissant_traversee"
+            ]
+          }
+        ]
+      }
+    },
+    "croissant_tuile": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:croissant_tuile"
+            ]
+          }
+        ]
+      }
+    },
+    "croissant_tuile_dalle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:croissant_tuile_dalle"
+            ]
+          }
+        ]
+      }
+    },
+    "croissant_tuile_escalier": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:croissant_tuile_escalier"
+            ]
+          }
+        ]
+      }
+    },
+    "croissant_vergue": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:croissant_vergue"
+            ]
+          }
+        ]
+      }
+    },
+    "croissant_voiles": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:croissant_voiles"
+            ]
+          }
+        ]
+      }
+    },
+    "croissant_bache_courbe": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:croissant_bache_courbe"
+            ]
+          }
+        ]
+      }
+    },
+    "croissant_bache_dessus": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:croissant_bache_dessus"
+            ]
+          }
+        ]
+      }
+    },
+    "croissant_bache_flanc": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:croissant_bache_flanc"
+            ]
+          }
+        ]
+      }
+    },
+    "croissant_brancard": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:croissant_brancard"
+            ]
+          }
+        ]
+      }
+    },
+    "croissant_carillon": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:croissant_carillon"
+            ]
+          }
+        ]
+      }
+    },
+    "croissant_cercle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:croissant_cercle"
+            ]
+          }
+        ]
+      }
+    },
+    "croissant_geode_fendue": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:croissant_geode_fendue"
+            ]
+          }
+        ]
+      }
+    },
+    "croissant_matelas": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:croissant_matelas"
+            ]
+          }
+        ]
+      }
+    },
+    "croissant_pierre_garde": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:croissant_pierre_garde"
+            ]
+          }
+        ]
+      }
+    },
+    "croissant_ridelle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:croissant_ridelle"
+            ]
+          }
+        ]
+      }
+    },
+    "croissant_roue": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:croissant_roue"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "croissant_amarrage"
+    ],
+    [
+      "croissant_arc"
+    ],
+    [
+      "croissant_astrolabe"
+    ],
+    [
+      "croissant_atlas"
+    ],
+    [
+      "croissant_banc"
+    ],
+    [
+      "croissant_barque"
+    ],
+    [
+      "croissant_base"
+    ],
+    [
+      "croissant_bris"
+    ],
+    [
+      "croissant_brouette"
+    ],
+    [
+      "croissant_carte"
+    ],
+    [
+      "croissant_cle"
+    ],
+    [
+      "croissant_colonne"
+    ],
+    [
+      "croissant_couloir"
+    ],
+    [
+      "croissant_crete"
+    ],
+    [
+      "croissant_crochet"
+    ],
+    [
+      "croissant_duvet"
+    ],
+    [
+      "croissant_etal"
+    ],
+    [
+      "croissant_fardeaux"
+    ],
+    [
+      "croissant_filet"
+    ],
+    [
+      "croissant_fissure"
+    ],
+    [
+      "croissant_frange_marche"
+    ],
+    [
+      "croissant_frange_nuit"
+    ],
+    [
+      "croissant_frise"
+    ],
+    [
+      "croissant_gres"
+    ],
+    [
+      "croissant_gres_dalle"
+    ],
+    [
+      "croissant_gres_escalier"
+    ],
+    [
+      "croissant_guirlande"
+    ],
+    [
+      "croissant_hauban"
+    ],
+    [
+      "croissant_hublot"
+    ],
+    [
+      "croissant_lanterne"
+    ],
+    [
+      "croissant_lanterne_s"
+    ],
+    [
+      "croissant_lunette"
+    ],
+    [
+      "croissant_meduse"
+    ],
+    [
+      "croissant_meduse_s"
+    ],
+    [
+      "croissant_memoire"
+    ],
+    [
+      "croissant_natte"
+    ],
+    [
+      "croissant_pains"
+    ],
+    [
+      "croissant_pente_marche"
+    ],
+    [
+      "croissant_pente_nuit"
+    ],
+    [
+      "croissant_piquet"
+    ],
+    [
+      "croissant_poissons"
+    ],
+    [
+      "croissant_pouf"
+    ],
+    [
+      "croissant_prunelles"
+    ],
+    [
+      "croissant_quai"
+    ],
+    [
+      "croissant_quai_dalle"
+    ],
+    [
+      "croissant_quai_escalier"
+    ],
+    [
+      "croissant_rideau"
+    ],
+    [
+      "croissant_rose_vents"
+    ],
+    [
+      "croissant_ruines"
+    ],
+    [
+      "croissant_ruines_dalle"
+    ],
+    [
+      "croissant_ruines_escalier"
+    ],
+    [
+      "croissant_table"
+    ],
+    [
+      "croissant_tapis"
+    ],
+    [
+      "croissant_tenture_kaelun"
+    ],
+    [
+      "croissant_tenture_route"
+    ],
+    [
+      "croissant_tenture_veille"
+    ],
+    [
+      "croissant_toile_marche"
+    ],
+    [
+      "croissant_toile_nuit"
+    ],
+    [
+      "croissant_traversee"
+    ],
+    [
+      "croissant_tuile"
+    ],
+    [
+      "croissant_tuile_dalle"
+    ],
+    [
+      "croissant_tuile_escalier"
+    ],
+    [
+      "croissant_vergue"
+    ],
+    [
+      "croissant_voiles"
+    ],
+    [
+      "croissant_bache_courbe"
+    ],
+    [
+      "croissant_bache_dessus"
+    ],
+    [
+      "croissant_bache_flanc"
+    ],
+    [
+      "croissant_brancard"
+    ],
+    [
+      "croissant_carillon"
+    ],
+    [
+      "croissant_cercle"
+    ],
+    [
+      "croissant_geode_fendue"
+    ],
+    [
+      "croissant_matelas"
+    ],
+    [
+      "croissant_pierre_garde"
+    ],
+    [
+      "croissant_ridelle"
+    ],
+    [
+      "croissant_roue"
+    ]
+  ],
+  "rewards": {
+    "experience": 500
   }
- },
- "requirements": [
-  [
-   "croissant_amarrage"
-  ],
-  [
-   "croissant_arc"
-  ],
-  [
-   "croissant_astrolabe"
-  ],
-  [
-   "croissant_atlas"
-  ],
-  [
-   "croissant_banc"
-  ],
-  [
-   "croissant_barque"
-  ],
-  [
-   "croissant_base"
-  ],
-  [
-   "croissant_bris"
-  ],
-  [
-   "croissant_brouette"
-  ],
-  [
-   "croissant_carte"
-  ],
-  [
-   "croissant_cle"
-  ],
-  [
-   "croissant_colonne"
-  ],
-  [
-   "croissant_couloir"
-  ],
-  [
-   "croissant_crete"
-  ],
-  [
-   "croissant_crochet"
-  ],
-  [
-   "croissant_duvet"
-  ],
-  [
-   "croissant_etal"
-  ],
-  [
-   "croissant_fardeaux"
-  ],
-  [
-   "croissant_filet"
-  ],
-  [
-   "croissant_fissure"
-  ],
-  [
-   "croissant_frange_marche"
-  ],
-  [
-   "croissant_frange_nuit"
-  ],
-  [
-   "croissant_frise"
-  ],
-  [
-   "croissant_gres"
-  ],
-  [
-   "croissant_gres_dalle"
-  ],
-  [
-   "croissant_gres_escalier"
-  ],
-  [
-   "croissant_guirlande"
-  ],
-  [
-   "croissant_hauban"
-  ],
-  [
-   "croissant_hublot"
-  ],
-  [
-   "croissant_lanterne"
-  ],
-  [
-   "croissant_lanterne_s"
-  ],
-  [
-   "croissant_lunette"
-  ],
-  [
-   "croissant_meduse"
-  ],
-  [
-   "croissant_meduse_s"
-  ],
-  [
-   "croissant_memoire"
-  ],
-  [
-   "croissant_natte"
-  ],
-  [
-   "croissant_pains"
-  ],
-  [
-   "croissant_pente_marche"
-  ],
-  [
-   "croissant_pente_nuit"
-  ],
-  [
-   "croissant_piquet"
-  ],
-  [
-   "croissant_poissons"
-  ],
-  [
-   "croissant_pouf"
-  ],
-  [
-   "croissant_prunelles"
-  ],
-  [
-   "croissant_quai"
-  ],
-  [
-   "croissant_quai_dalle"
-  ],
-  [
-   "croissant_quai_escalier"
-  ],
-  [
-   "croissant_rideau"
-  ],
-  [
-   "croissant_rose_vents"
-  ],
-  [
-   "croissant_ruines"
-  ],
-  [
-   "croissant_ruines_dalle"
-  ],
-  [
-   "croissant_ruines_escalier"
-  ],
-  [
-   "croissant_table"
-  ],
-  [
-   "croissant_tapis"
-  ],
-  [
-   "croissant_tenture_kaelun"
-  ],
-  [
-   "croissant_tenture_route"
-  ],
-  [
-   "croissant_tenture_veille"
-  ],
-  [
-   "croissant_toile_marche"
-  ],
-  [
-   "croissant_toile_nuit"
-  ],
-  [
-   "croissant_traversee"
-  ],
-  [
-   "croissant_tuile"
-  ],
-  [
-   "croissant_tuile_dalle"
-  ],
-  [
-   "croissant_tuile_escalier"
-  ],
-  [
-   "croissant_vergue"
-  ],
-  [
-   "croissant_voiles"
-  ]
- ],
- "rewards": {
-  "experience": 500
- }
 }

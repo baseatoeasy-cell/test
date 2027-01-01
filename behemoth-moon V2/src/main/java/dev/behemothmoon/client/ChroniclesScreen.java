@@ -296,10 +296,10 @@ public class ChroniclesScreen extends Screen {
             default -> {
                 int paragraphs = switch (c) {
                     case WATCHERS -> 2;
-                    case CRESCENT -> 6; // v2.36.0: the stopovers and Thalven; v2.24.0: the caves since he fell
-                    case LEGION -> 5; // v2.36.0: the vigil; v2.25.0: its army on its lands
+                    case CRESCENT -> 7; // v2.51.0: on the road, and its mages; v2.36.0: the stopovers and Thalven; v2.24.0: the caves since he fell
+                    case LEGION -> 7; // v2.51.0: it digs, its harbours and prisons; v2.36.0: the vigil; v2.25.0: its army on its lands
                     case BEHEMOON -> 5; // v2.12.0: under the lands (stones, ores, caves, woods, boats)
-                    case SELENIENS -> 8; // v2.36.0: its bridges; v2.35.0: its guard; v2.18.0: the Vale's wildlife; v2.20.0: living in the Vale; v2.33.0: its people
+                    case SELENIENS -> 9; // v2.51.0: its villages; v2.36.0: its bridges; v2.35.0: its guard; v2.18.0: the Vale's wildlife; v2.20.0: living in the Vale; v2.33.0: its people
                     default -> 3;
                 };
                 for (int i = 1; i <= paragraphs; i++) {

@@ -1,0 +1,34 @@
+{
+  "parent": "behemothmoon:chateau_du_chef",
+  "display": {
+    "icon": {
+      "item": "behemothmoon:legion_chaine"
+    },
+    "title": {
+      "translate": "advancements.behemothmoon.varkhun_reveille.title"
+    },
+    "description": {
+      "translate": "advancements.behemothmoon.varkhun_reveille.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "fait": {
+      "trigger": "behemothmoon:event",
+      "conditions": {
+        "event": "varkhun_reveille"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "fait"
+    ]
+  ],
+  "rewards": {
+    "experience": 200
+  }
+}

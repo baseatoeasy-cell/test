@@ -14,7 +14,8 @@ def forme(J, brut):
     return next((k for k in FORMES if json.dumps(J,ensure_ascii=False,**k) == brut.rstrip('\n')),FORMES[0])
 if __name__ == '__main__':
     ecrit = '--ecrit' in sys.argv; tot = mal = reste = 0
-    for f in sorted(glob.glob(RACINE+'/**/*.json',recursive=True)):
+    SEULS = [a for a in sys.argv[1:] if not a.startswith('--')]                # des noms de modèles : rien que ceux-là
+    for f in (sorted(glob.glob(RACINE+'/**/*.json',recursive=True)) if not SEULS else [RACINE+'/'+a+'.json' for a in SEULS]):
         n = 'behemothmoon:block/'+os.path.relpath(f,RACINE)[:-5]; J = json.load(open(f)); tot += 1
         if 'elements' not in J: continue
         P = paires(n)

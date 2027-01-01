@@ -1,909 +1,1052 @@
 {
- "__comment": "tools/v245/succes.py",
- "parent": "behemothmoon:legion",
- "display": {
-  "icon": {
-   "item": "behemothmoon:legion_rempart"
-  },
-  "title": {
-   "translate": "advancements.behemothmoon.batir_legion.title"
-  },
-  "description": {
-   "translate": "advancements.behemothmoon.batir_legion.description"
-  },
-  "frame": "task",
-  "show_toast": true,
-  "announce_to_chat": false,
-  "hidden": false
- },
- "criteria": {
-  "legion_amarre": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:legion_amarre"
-      ]
-     }
-    ]
-   }
-  },
-  "legion_anneaux": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:legion_anneaux"
-      ]
-     }
-    ]
-   }
-  },
-  "legion_archere": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:legion_archere"
-      ]
-     }
-    ]
-   }
-  },
-  "legion_arsenal": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:legion_arsenal"
-      ]
-     }
-    ]
-   }
-  },
-  "legion_autel": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:legion_autel"
-      ]
-     }
-    ]
-   }
-  },
-  "legion_baliste": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:legion_baliste"
-      ]
-     }
-    ]
-   }
-  },
-  "legion_banniere_chef": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:legion_banniere_chef"
-      ]
-     }
-    ]
-   }
-  },
-  "legion_banniere_korvath": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:legion_banniere_korvath"
-      ]
-     }
-    ]
-   }
-  },
-  "legion_banniere_ysmera": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:legion_banniere_ysmera"
-      ]
-     }
-    ]
-   }
-  },
-  "legion_baril": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:legion_baril"
-      ]
-     }
-    ]
-   }
-  },
-  "legion_barreaux": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:legion_barreaux"
-      ]
-     }
-    ]
-   }
-  },
-  "legion_bassin": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:legion_bassin"
-      ]
-     }
-    ]
-   }
-  },
-  "legion_bastingage": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:legion_bastingage"
-      ]
-     }
-    ]
-   }
-  },
-  "legion_boots": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:legion_boots"
-      ]
-     }
-    ]
-   }
-  },
-  "legion_bordage": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:legion_bordage"
-      ]
-     }
-    ]
-   }
-  },
-  "legion_bordage_dalle": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:legion_bordage_dalle"
-      ]
-     }
-    ]
-   }
-  },
-  "legion_bordage_escalier": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:legion_bordage_escalier"
-      ]
-     }
-    ]
-   }
-  },
-  "legion_brasero": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:legion_brasero"
-      ]
-     }
-    ]
-   }
-  },
-  "legion_cachot": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:legion_cachot"
-      ]
-     }
-    ]
-   }
-  },
-  "legion_caisse": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:legion_caisse"
-      ]
-     }
-    ]
-   }
-  },
-  "legion_carte": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:legion_carte"
-      ]
-     }
-    ]
-   }
-  },
-  "legion_chaine": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:legion_chaine"
-      ]
-     }
-    ]
-   }
-  },
-  "legion_chapiteau": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:legion_chapiteau"
-      ]
-     }
-    ]
-   }
-  },
-  "legion_chestplate": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:legion_chestplate"
-      ]
-     }
-    ]
-   }
-  },
-  "legion_codex": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:legion_codex"
-      ]
-     }
-    ]
-   }
-  },
-  "legion_conduit": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:legion_conduit"
-      ]
-     }
-    ]
-   }
-  },
-  "legion_console": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:legion_console"
-      ]
-     }
-    ]
-   }
-  },
-  "legion_fanal": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:legion_fanal"
-      ]
-     }
-    ]
-   }
-  },
-  "legion_fleche": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:legion_fleche"
-      ]
-     }
-    ]
-   }
-  },
-  "legion_frise": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:legion_frise"
-      ]
-     }
-    ]
-   }
-  },
-  "legion_gamelle": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:legion_gamelle"
-      ]
-     }
-    ]
-   }
-  },
-  "legion_gong": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:legion_gong"
-      ]
-     }
-    ]
-   }
-  },
-  "legion_helmet": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:legion_helmet"
-      ]
-     }
-    ]
-   }
-  },
-  "legion_herse": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:legion_herse"
-      ]
-     }
-    ]
-   }
-  },
-  "legion_hublot": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:legion_hublot"
-      ]
-     }
-    ]
-   }
-  },
-  "legion_laize": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:legion_laize"
-      ]
-     }
-    ]
-   }
-  },
-  "legion_lanterne": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:legion_lanterne"
-      ]
-     }
-    ]
-   }
-  },
-  "legion_lanterne_haute": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:legion_lanterne_haute"
-      ]
-     }
-    ]
-   }
-  },
-  "legion_leggings": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:legion_leggings"
-      ]
-     }
-    ]
-   }
-  },
-  "legion_mat": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:legion_mat"
-      ]
-     }
-    ]
-   }
-  },
-  "legion_merlon": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:legion_merlon"
-      ]
-     }
-    ]
-   }
-  },
-  "legion_paillasse": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:legion_paillasse"
-      ]
-     }
-    ]
-   }
-  },
-  "legion_pave": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:legion_pave"
-      ]
-     }
-    ]
-   }
-  },
-  "legion_pave_dalle": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:legion_pave_dalle"
-      ]
-     }
-    ]
-   }
-  },
-  "legion_pave_escalier": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:legion_pave_escalier"
-      ]
-     }
-    ]
-   }
-  },
-  "legion_pilier": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:legion_pilier"
-      ]
-     }
-    ]
-   }
-  },
-  "legion_plaque": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:legion_plaque"
-      ]
-     }
-    ]
-   }
-  },
-  "legion_prisme": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:legion_prisme"
-      ]
-     }
-    ]
-   }
-  },
-  "legion_proue": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:legion_proue"
-      ]
-     }
-    ]
-   }
-  },
-  "legion_rayonnage": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:legion_rayonnage"
-      ]
-     }
-    ]
-   }
-  },
-  "legion_registre": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:legion_registre"
-      ]
-     }
-    ]
-   }
-  },
-  "legion_rempart": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:legion_rempart"
-      ]
-     }
-    ]
-   }
-  },
-  "legion_rempart_dalle": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:legion_rempart_dalle"
-      ]
-     }
-    ]
-   }
-  },
-  "legion_rempart_escalier": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:legion_rempart_escalier"
-      ]
-     }
-    ]
-   }
-  },
-  "legion_rosace": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:legion_rosace"
-      ]
-     }
-    ]
-   }
-  },
-  "legion_sceau": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:legion_sceau"
-      ]
-     }
-    ]
-   }
-  },
-  "legion_sentinelle": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:legion_sentinelle"
-      ]
-     }
-    ]
-   }
-  },
-  "legion_siege": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:legion_siege"
-      ]
-     }
-    ]
-   }
-  },
-  "legion_socle": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:legion_socle"
-      ]
-     }
-    ]
-   }
-  },
-  "legion_tabouret": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:legion_tabouret"
-      ]
-     }
-    ]
-   }
-  },
-  "legion_tapis": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:legion_tapis"
-      ]
-     }
-    ]
-   }
-  },
-  "legion_treuil": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:legion_treuil"
-      ]
-     }
-    ]
-   }
-  },
-  "legion_tuile": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:legion_tuile"
-      ]
-     }
-    ]
-   }
-  },
-  "legion_tuile_dalle": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:legion_tuile_dalle"
-      ]
-     }
-    ]
-   }
-  },
-  "legion_tuile_escalier": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:legion_tuile_escalier"
-      ]
-     }
-    ]
-   }
-  },
-  "legion_tusker": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:legion_tusker"
-      ]
-     }
-    ]
-   }
-  },
-  "legion_vergue": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:legion_vergue"
-      ]
-     }
-    ]
-   }
-  },
-  "legion_voile": {
-   "trigger": "minecraft:inventory_changed",
-   "conditions": {
-    "items": [
-     {
-      "items": [
-       "behemothmoon:legion_voile"
-      ]
-     }
+  "__comment": "tools/v245/succes.py",
+  "parent": "behemothmoon:legion",
+  "display": {
+    "icon": {
+      "item": "behemothmoon:legion_rempart"
+    },
+    "title": {
+      "translate": "advancements.behemothmoon.batir_legion.title"
+    },
+    "description": {
+      "translate": "advancements.behemothmoon.batir_legion.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "legion_amarre": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:legion_amarre"
+            ]
+          }
+        ]
+      }
+    },
+    "legion_anneaux": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:legion_anneaux"
+            ]
+          }
+        ]
+      }
+    },
+    "legion_archere": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:legion_archere"
+            ]
+          }
+        ]
+      }
+    },
+    "legion_arsenal": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:legion_arsenal"
+            ]
+          }
+        ]
+      }
+    },
+    "legion_autel": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:legion_autel"
+            ]
+          }
+        ]
+      }
+    },
+    "legion_baliste": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:legion_baliste"
+            ]
+          }
+        ]
+      }
+    },
+    "legion_banniere_chef": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:legion_banniere_chef"
+            ]
+          }
+        ]
+      }
+    },
+    "legion_banniere_korvath": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:legion_banniere_korvath"
+            ]
+          }
+        ]
+      }
+    },
+    "legion_banniere_ysmera": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:legion_banniere_ysmera"
+            ]
+          }
+        ]
+      }
+    },
+    "legion_baril": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:legion_baril"
+            ]
+          }
+        ]
+      }
+    },
+    "legion_barreaux": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:legion_barreaux"
+            ]
+          }
+        ]
+      }
+    },
+    "legion_bassin": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:legion_bassin"
+            ]
+          }
+        ]
+      }
+    },
+    "legion_bastingage": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:legion_bastingage"
+            ]
+          }
+        ]
+      }
+    },
+    "legion_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:legion_boots"
+            ]
+          }
+        ]
+      }
+    },
+    "legion_bordage": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:legion_bordage"
+            ]
+          }
+        ]
+      }
+    },
+    "legion_bordage_dalle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:legion_bordage_dalle"
+            ]
+          }
+        ]
+      }
+    },
+    "legion_bordage_escalier": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:legion_bordage_escalier"
+            ]
+          }
+        ]
+      }
+    },
+    "legion_brasero": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:legion_brasero"
+            ]
+          }
+        ]
+      }
+    },
+    "legion_cachot": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:legion_cachot"
+            ]
+          }
+        ]
+      }
+    },
+    "legion_caisse": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:legion_caisse"
+            ]
+          }
+        ]
+      }
+    },
+    "legion_carte": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:legion_carte"
+            ]
+          }
+        ]
+      }
+    },
+    "legion_chaine": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:legion_chaine"
+            ]
+          }
+        ]
+      }
+    },
+    "legion_chapiteau": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:legion_chapiteau"
+            ]
+          }
+        ]
+      }
+    },
+    "legion_chestplate": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:legion_chestplate"
+            ]
+          }
+        ]
+      }
+    },
+    "legion_codex": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:legion_codex"
+            ]
+          }
+        ]
+      }
+    },
+    "legion_conduit": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:legion_conduit"
+            ]
+          }
+        ]
+      }
+    },
+    "legion_console": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:legion_console"
+            ]
+          }
+        ]
+      }
+    },
+    "legion_fanal": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:legion_fanal"
+            ]
+          }
+        ]
+      }
+    },
+    "legion_fleche": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:legion_fleche"
+            ]
+          }
+        ]
+      }
+    },
+    "legion_frise": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:legion_frise"
+            ]
+          }
+        ]
+      }
+    },
+    "legion_gamelle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:legion_gamelle"
+            ]
+          }
+        ]
+      }
+    },
+    "legion_gong": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:legion_gong"
+            ]
+          }
+        ]
+      }
+    },
+    "legion_helmet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:legion_helmet"
+            ]
+          }
+        ]
+      }
+    },
+    "legion_herse": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:legion_herse"
+            ]
+          }
+        ]
+      }
+    },
+    "legion_hublot": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:legion_hublot"
+            ]
+          }
+        ]
+      }
+    },
+    "legion_laize": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:legion_laize"
+            ]
+          }
+        ]
+      }
+    },
+    "legion_lanterne": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:legion_lanterne"
+            ]
+          }
+        ]
+      }
+    },
+    "legion_lanterne_haute": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:legion_lanterne_haute"
+            ]
+          }
+        ]
+      }
+    },
+    "legion_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:legion_leggings"
+            ]
+          }
+        ]
+      }
+    },
+    "legion_mat": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:legion_mat"
+            ]
+          }
+        ]
+      }
+    },
+    "legion_merlon": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:legion_merlon"
+            ]
+          }
+        ]
+      }
+    },
+    "legion_paillasse": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:legion_paillasse"
+            ]
+          }
+        ]
+      }
+    },
+    "legion_pave": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:legion_pave"
+            ]
+          }
+        ]
+      }
+    },
+    "legion_pave_dalle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:legion_pave_dalle"
+            ]
+          }
+        ]
+      }
+    },
+    "legion_pave_escalier": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:legion_pave_escalier"
+            ]
+          }
+        ]
+      }
+    },
+    "legion_pilier": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:legion_pilier"
+            ]
+          }
+        ]
+      }
+    },
+    "legion_plaque": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:legion_plaque"
+            ]
+          }
+        ]
+      }
+    },
+    "legion_prisme": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:legion_prisme"
+            ]
+          }
+        ]
+      }
+    },
+    "legion_proue": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:legion_proue"
+            ]
+          }
+        ]
+      }
+    },
+    "legion_rayonnage": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:legion_rayonnage"
+            ]
+          }
+        ]
+      }
+    },
+    "legion_registre": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:legion_registre"
+            ]
+          }
+        ]
+      }
+    },
+    "legion_rempart": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:legion_rempart"
+            ]
+          }
+        ]
+      }
+    },
+    "legion_rempart_dalle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:legion_rempart_dalle"
+            ]
+          }
+        ]
+      }
+    },
+    "legion_rempart_escalier": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:legion_rempart_escalier"
+            ]
+          }
+        ]
+      }
+    },
+    "legion_rosace": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:legion_rosace"
+            ]
+          }
+        ]
+      }
+    },
+    "legion_sceau": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:legion_sceau"
+            ]
+          }
+        ]
+      }
+    },
+    "legion_sentinelle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:legion_sentinelle"
+            ]
+          }
+        ]
+      }
+    },
+    "legion_siege": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:legion_siege"
+            ]
+          }
+        ]
+      }
+    },
+    "legion_socle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:legion_socle"
+            ]
+          }
+        ]
+      }
+    },
+    "legion_tabouret": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:legion_tabouret"
+            ]
+          }
+        ]
+      }
+    },
+    "legion_tapis": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:legion_tapis"
+            ]
+          }
+        ]
+      }
+    },
+    "legion_treuil": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:legion_treuil"
+            ]
+          }
+        ]
+      }
+    },
+    "legion_tuile": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:legion_tuile"
+            ]
+          }
+        ]
+      }
+    },
+    "legion_tuile_dalle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:legion_tuile_dalle"
+            ]
+          }
+        ]
+      }
+    },
+    "legion_tuile_escalier": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:legion_tuile_escalier"
+            ]
+          }
+        ]
+      }
+    },
+    "legion_tusker": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:legion_tusker"
+            ]
+          }
+        ]
+      }
+    },
+    "legion_vergue": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:legion_vergue"
+            ]
+          }
+        ]
+      }
+    },
+    "legion_voile": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:legion_voile"
+            ]
+          }
+        ]
+      }
+    },
+    "legion_cible": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:legion_cible"
+            ]
+          }
+        ]
+      }
+    },
+    "legion_email": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:legion_email"
+            ]
+          }
+        ]
+      }
+    },
+    "legion_fil": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:legion_fil"
+            ]
+          }
+        ]
+      }
+    },
+    "legion_levee": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:legion_levee"
+            ]
+          }
+        ]
+      }
+    },
+    "legion_longue_vue": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:legion_longue_vue"
+            ]
+          }
+        ]
+      }
+    },
+    "legion_mannequin": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:legion_mannequin"
+            ]
+          }
+        ]
+      }
+    },
+    "legion_pente": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:legion_pente"
+            ]
+          }
+        ]
+      }
+    },
+    "legion_poudre": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:legion_poudre"
+            ]
+          }
+        ]
+      }
+    },
+    "legion_rail": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:legion_rail"
+            ]
+          }
+        ]
+      }
+    },
+    "legion_soie": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:legion_soie"
+            ]
+          }
+        ]
+      }
+    },
+    "legion_wagonnet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemothmoon:legion_wagonnet"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "legion_amarre",
+      "legion_anneaux",
+      "legion_archere",
+      "legion_arsenal",
+      "legion_autel",
+      "legion_baliste",
+      "legion_banniere_chef",
+      "legion_banniere_korvath",
+      "legion_banniere_ysmera",
+      "legion_baril",
+      "legion_barreaux",
+      "legion_bassin",
+      "legion_bastingage",
+      "legion_boots",
+      "legion_bordage",
+      "legion_bordage_dalle",
+      "legion_bordage_escalier",
+      "legion_brasero",
+      "legion_cachot",
+      "legion_caisse",
+      "legion_carte",
+      "legion_chaine",
+      "legion_chapiteau",
+      "legion_chestplate",
+      "legion_codex",
+      "legion_conduit",
+      "legion_console",
+      "legion_fanal",
+      "legion_fleche",
+      "legion_frise",
+      "legion_gamelle",
+      "legion_gong",
+      "legion_helmet",
+      "legion_herse",
+      "legion_hublot",
+      "legion_laize",
+      "legion_lanterne",
+      "legion_lanterne_haute",
+      "legion_leggings",
+      "legion_mat",
+      "legion_merlon",
+      "legion_paillasse",
+      "legion_pave",
+      "legion_pave_dalle",
+      "legion_pave_escalier",
+      "legion_pilier",
+      "legion_plaque",
+      "legion_prisme",
+      "legion_proue",
+      "legion_rayonnage",
+      "legion_registre",
+      "legion_rempart",
+      "legion_rempart_dalle",
+      "legion_rempart_escalier",
+      "legion_rosace",
+      "legion_sceau",
+      "legion_sentinelle",
+      "legion_siege",
+      "legion_socle",
+      "legion_tabouret",
+      "legion_tapis",
+      "legion_treuil",
+      "legion_tuile",
+      "legion_tuile_dalle",
+      "legion_tuile_escalier",
+      "legion_tusker",
+      "legion_vergue",
+      "legion_voile",
+      "legion_cible",
+      "legion_email",
+      "legion_fil",
+      "legion_levee",
+      "legion_longue_vue",
+      "legion_mannequin",
+      "legion_pente",
+      "legion_poudre",
+      "legion_rail",
+      "legion_soie",
+      "legion_wagonnet"
     ]
-   }
-  }
- },
- "requirements": [
-  [
-   "legion_amarre",
-   "legion_anneaux",
-   "legion_archere",
-   "legion_arsenal",
-   "legion_autel",
-   "legion_baliste",
-   "legion_banniere_chef",
-   "legion_banniere_korvath",
-   "legion_banniere_ysmera",
-   "legion_baril",
-   "legion_barreaux",
-   "legion_bassin",
-   "legion_bastingage",
-   "legion_boots",
-   "legion_bordage",
-   "legion_bordage_dalle",
-   "legion_bordage_escalier",
-   "legion_brasero",
-   "legion_cachot",
-   "legion_caisse",
-   "legion_carte",
-   "legion_chaine",
-   "legion_chapiteau",
-   "legion_chestplate",
-   "legion_codex",
-   "legion_conduit",
-   "legion_console",
-   "legion_fanal",
-   "legion_fleche",
-   "legion_frise",
-   "legion_gamelle",
-   "legion_gong",
-   "legion_helmet",
-   "legion_herse",
-   "legion_hublot",
-   "legion_laize",
-   "legion_lanterne",
-   "legion_lanterne_haute",
-   "legion_leggings",
-   "legion_mat",
-   "legion_merlon",
-   "legion_paillasse",
-   "legion_pave",
-   "legion_pave_dalle",
-   "legion_pave_escalier",
-   "legion_pilier",
-   "legion_plaque",
-   "legion_prisme",
-   "legion_proue",
-   "legion_rayonnage",
-   "legion_registre",
-   "legion_rempart",
-   "legion_rempart_dalle",
-   "legion_rempart_escalier",
-   "legion_rosace",
-   "legion_sceau",
-   "legion_sentinelle",
-   "legion_siege",
-   "legion_socle",
-   "legion_tabouret",
-   "legion_tapis",
-   "legion_treuil",
-   "legion_tuile",
-   "legion_tuile_dalle",
-   "legion_tuile_escalier",
-   "legion_tusker",
-   "legion_vergue",
-   "legion_voile"
   ]
- ]
 }

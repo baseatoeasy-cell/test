@@ -1,0 +1,34 @@
+{
+  "parent": "behemothmoon:campement_du_croissant",
+  "display": {
+    "icon": {
+      "item": "behemothmoon:croissant_roue"
+    },
+    "title": {
+      "translate": "advancements.behemothmoon.lieux_du_croissant.title"
+    },
+    "description": {
+      "translate": "advancements.behemothmoon.lieux_du_croissant.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "fait": {
+      "trigger": "behemothmoon:event",
+      "conditions": {
+        "event": "lieux_du_croissant"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "fait"
+    ]
+  ],
+  "rewards": {
+    "experience": 400
+  }
+}

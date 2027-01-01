@@ -153,10 +153,7 @@ public final class Prisonniers {
         f.putLong("Quand", j.server.overworld().getGameTime());
         p.put(MERCI, f);
         j.getPersistentData().put(Player.PERSISTED_NBT_TAG, p);
-        var a = j.server.getAdvancements().getAdvancement(BehemothMoon.id("liberateur"));
-        if (a != null) {
-            j.getAdvancements().getOrStartProgress(a).getRemainingCriteria().forEach(c -> j.getAdvancements().award(a, c));
-        }
+        dev.behemothmoon.advancement.ModTriggers.award(j, "liberateur");
     }
 
     /** He runs for some twenty seconds; then, out of sight or not, he is gone. */
