@@ -1,0 +1,42 @@
+land vale: closest at 672, 100, 640, heart at 763, 100, 731 (reach 128)
+land vale at 763, 80, 731, camera at y=96
+land regolith: closest at 0, 100, 0, heart at 0, 100, 0 (reach 192)
+land regolith at 76, 73, 24, camera at y=79
+land wastes: closest at -832, 100, -768, heart at -923, 100, -859 (reach 128)
+land wastes at -923, 102, -859, camera at y=114
+land sea: closest at -896, 100, -672, heart at -1117, 100, -487 (reach 128)
+land sea at -1117, 63, -487, camera at y=69
+shaders in use: false, dome: color
+scarlet site -922 102 -858, cave BlockPos{x=-915, y=17, z=-854}, sea BlockPos{x=-921, y=63, z=-609}
+q255 PASS Lootr is here
+scarlet plan: 13 steps
+teleported to -921 103 -845 ok=true
+q235 advancements loaded: 277, recipes 577
+q255 avant_poste at -902 70 -696, turned 1
+q255 avant_poste, behemothmoon:charred_chest, Entity, table behemothmoon:chests/legion/avant_poste
+q255    SkyTester: CONSUME, ChestMenu of 27 slots, [3 arrow, 1 iron_nugget, 1 viande_de_tusker_rotie, 5 iron_nugget, 3 iron_ingot, 1 viande_de_tusker_fumee, 1 lunar_coal, 1 viande_de_tusker_rotie, 1 iron_nugget, 1 arrow, 1 iron_nugget, 1 paper, 1 viande_de_tusker_fumee, 1 viande_de_tusker_rotie, 1 paper, 1 arrow, 1 iron_nugget, 1 viande_de_tusker_rotie, 1 paper, 5 iron_nugget, 6 iron_nugget, 1 iron_nugget, 1 arrow, 1 lunar_coal, 1 iron_ingot, 1 iron_nugget, 1 arrow]
+q255    Ami: CONSUME, ChestMenu of 27 slots, [3 arrow, 1 gold_nugget, 1 viande_de_tusker_rotie, 1 viande_de_tusker_fumee, 1 viande_de_tusker_fumee, 1 leather, 1 iron_ingot, 1 sanguinite_nugget, 6 arrow, 2 sanguinite_nugget, 1 leather, 1 viande_de_tusker_fumee, 1 viande_de_tusker_fumee, 1 gold_nugget, 1 gold_nugget]
+q255    SkyTester: CONSUME, ChestMenu of 27 slots, []
+q255 PASS each his own share, and only once
+q255 avant_poste, behemothmoon:legion_baril, Entite, table behemothmoon:chests/legion/avant_poste
+q255    SkyTester: CONSUME, ChestMenu of 27 slots, [1 iron_nugget, 1 lunar_coal, 4 arrow, 1 arrow, 3 arrow, 3 arrow, 1 gobie_des_scories_cuit, 1 iron_nugget, 1 viande_de_tusker_rotie, 1 leather, 1 scarlet_crystal, 1 arrow, 1 arrow, 1 iron_nugget, 1 iron_nugget, 1 leather, 3 arrow, 1 arrow, 1 scarlet_crystal, 1 hareng_de_braise_cuit, 1 viande_de_tusker_rotie, 1 hareng_de_braise_cuit, 1 hareng_de_braise_cuit, 1 iron_nugget, 1 viande_de_tusker_rotie, 10 arrow, 1 lunar_coal]
+q255    Ami: CONSUME, ChestMenu of 27 slots, [1 lunar_coal, 3 iron_ingot, 1 paper, 2 string, 1 hareng_de_braise_cuit, 1 lunar_coal, 1 iron_ingot, 1 viande_de_tusker_rotie, 1 sanguinite_nugget, 1 paper, 1 hareng_de_braise_cuit, 2 sanguinite_nugget, 1 paper, 1 ration_de_siege, 1 string, 2 viande_de_tusker_rotie]
+q255    SkyTester: CONSUME, ChestMenu of 27 slots, []
+q255 PASS each his own share, and only once
+q255 PASS avant_poste: 2 sorts of chests tried
+q255 village at 322 62 1477, turned 0
+q255 village, behemothmoon:jade_chest, Entity, table behemothmoon:chests/val/auberge
+q255    SkyTester: CONSUME, ChestMenu of 27 slots, [1 selenite_gem, 1 orge_ilun, 2 orge_ilun, 1 paper, 1 pain_ilun, 1 orge_ilun, 1 selenite_gem, 1 paper, 1 pain_ilun, 2 pain_ilun, 1 orge_ilun]
+q255    Ami: CONSUME, ChestMenu of 27 slots, [1 lunar_silver_nugget, 1 lunar_silver_nugget, 1 lunar_silver_nugget, 3 lunar_silver_nugget, 1 ragout_treille, 1 orge_ilun, 1 orge_ilun, 1 lanterne_ronde, 1 lunar_silver_nugget, 1 lunar_silver_nugget]
+q255    SkyTester: CONSUME, ChestMenu of 27 slots, []
+q255 PASS each his own share, and only once
+q255 PASS village: 1 sorts of chests tried
+q255 campement at -208 71 -595, turned 3
+q255 campement, behemothmoon:crescent_chest, Entity, table behemothmoon:chests/croissant/campement
+q255    SkyTester: CONSUME, ChestMenu of 27 slots, [2 toile_du_croissant, 1 lunar_silver_ingot, 1 pain_des_embruns, 1 toile_du_croissant, 1 toile_du_croissant, 1 toile_du_croissant]
+q255    Ami: CONSUME, ChestMenu of 27 slots, [1 pain_des_embruns, 1 pain_des_embruns, 1 toile_du_croissant, 1 toile_du_croissant, 1 prunelle_du_croissant, 1 prunelle_du_croissant, 1 cordage_du_croissant, 1 toile_du_croissant, 1 poisson_seche, 2 cordage_du_croissant]
+q255    SkyTester: CONSUME, ChestMenu of 27 slots, []
+q255 PASS each his own share, and only once
+q255 PASS campement: 1 sorts of chests tried
+q235 done
+done
