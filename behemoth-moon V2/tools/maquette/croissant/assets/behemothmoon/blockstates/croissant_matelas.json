@@ -1,0 +1,34 @@
+{
+ "variants": {
+  "facing=north,part=head": {
+   "model": "behemothmoon:block/croissant/matelas_tete"
+  },
+  "facing=north,part=foot": {
+   "model": "behemothmoon:block/croissant/matelas_pied"
+  },
+  "facing=east,part=head": {
+   "model": "behemothmoon:block/croissant/matelas_tete",
+   "y": 90
+  },
+  "facing=east,part=foot": {
+   "model": "behemothmoon:block/croissant/matelas_pied",
+   "y": 90
+  },
+  "facing=south,part=head": {
+   "model": "behemothmoon:block/croissant/matelas_tete",
+   "y": 180
+  },
+  "facing=south,part=foot": {
+   "model": "behemothmoon:block/croissant/matelas_pied",
+   "y": 180
+  },
+  "facing=west,part=head": {
+   "model": "behemothmoon:block/croissant/matelas_tete",
+   "y": 270
+  },
+  "facing=west,part=foot": {
+   "model": "behemothmoon:block/croissant/matelas_pied",
+   "y": 270
+  }
+ }
+}

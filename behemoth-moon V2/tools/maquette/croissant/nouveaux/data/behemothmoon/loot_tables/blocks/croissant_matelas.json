@@ -1,0 +1,26 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "behemothmoon:croissant_matelas"
+    }
+   ],
+   "conditions": [
+    {
+     "condition": "minecraft:survives_explosion"
+    },
+    {
+     "condition": "minecraft:block_state_property",
+     "block": "behemothmoon:croissant_matelas",
+     "properties": {
+      "part": "head"
+     }
+    }
+   ]
+  }
+ ]
+}

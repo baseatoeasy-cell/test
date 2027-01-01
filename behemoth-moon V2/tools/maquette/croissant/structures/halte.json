@@ -1,0 +1,815 @@
+{
+ "lieu": "halte",
+ "titre": "La halte",
+ "module": "croissant/halte",
+ "terrain": "ile",
+ "pose": "y = 0 du plan : le bloc du sol. Suivre le relief comme dans la maquette (plan.terrain), jamais dans l’eau.",
+ "taille": [
+  21,
+  4,
+  15
+ ],
+ "ancre": [
+  -1,
+  -1,
+  -2
+ ],
+ "note_ancre": "position, dans la structure, de la case (0, 0, 0) du plan",
+ "coffres": 0,
+ "blocs": 157,
+ "chemins": [
+  {
+   "x": -6,
+   "z": 16,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": -5,
+   "z": 15,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": -5,
+   "z": 16,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": -5,
+   "z": 17,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": -4,
+   "z": 14,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": -4,
+   "z": 15,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": -4,
+   "z": 16,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": -4,
+   "z": 17,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": -3,
+   "z": 14,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": -3,
+   "z": 15,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": -2,
+   "z": 13,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": -2,
+   "z": 14,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": -2,
+   "z": 15,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": -1,
+   "z": 12,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": -1,
+   "z": 13,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": -1,
+   "z": 14,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": -1,
+   "z": 15,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 0,
+   "z": 12,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 0,
+   "z": 13,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 0,
+   "z": 14,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 1,
+   "z": 12,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 1,
+   "z": 13,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 2,
+   "z": 12,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 2,
+   "z": 13,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 2,
+   "z": 14,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 3,
+   "z": 9,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 3,
+   "z": 10,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 3,
+   "z": 11,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 3,
+   "z": 12,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 3,
+   "z": 13,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 4,
+   "z": 8,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 4,
+   "z": 9,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 4,
+   "z": 10,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 4,
+   "z": 11,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 4,
+   "z": 12,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 5,
+   "z": 9,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 5,
+   "z": 10,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 5,
+   "z": 11,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 5,
+   "z": 12,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 5,
+   "z": 13,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 6,
+   "z": 10,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 6,
+   "z": 11,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 6,
+   "z": 12,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 6,
+   "z": 13,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 7,
+   "z": 6,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 7,
+   "z": 7,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 7,
+   "z": 10,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 7,
+   "z": 11,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 7,
+   "z": 12,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 8,
+   "z": 5,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 8,
+   "z": 6,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 8,
+   "z": 7,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 8,
+   "z": 8,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 8,
+   "z": 9,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 8,
+   "z": 10,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 8,
+   "z": 11,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 8,
+   "z": 12,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 8,
+   "z": 13,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 9,
+   "z": 6,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 9,
+   "z": 7,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 9,
+   "z": 8,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 9,
+   "z": 9,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 9,
+   "z": 10,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 9,
+   "z": 11,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 9,
+   "z": 12,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 9,
+   "z": 13,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 9,
+   "z": 14,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 10,
+   "z": 5,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 10,
+   "z": 6,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 10,
+   "z": 7,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 10,
+   "z": 8,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 10,
+   "z": 9,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 10,
+   "z": 10,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 10,
+   "z": 11,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 10,
+   "z": 12,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 10,
+   "z": 13,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 10,
+   "z": 14,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 11,
+   "z": 3,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 11,
+   "z": 4,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 11,
+   "z": 5,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 11,
+   "z": 6,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 11,
+   "z": 7,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 11,
+   "z": 8,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 11,
+   "z": 9,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 11,
+   "z": 10,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 11,
+   "z": 11,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 11,
+   "z": 12,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 11,
+   "z": 13,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 12,
+   "z": 2,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 12,
+   "z": 3,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 12,
+   "z": 4,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 12,
+   "z": 5,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 12,
+   "z": 6,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 12,
+   "z": 8,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 12,
+   "z": 9,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 12,
+   "z": 10,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 12,
+   "z": 11,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 12,
+   "z": 12,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 12,
+   "z": 13,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 12,
+   "z": 14,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 13,
+   "z": 3,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 13,
+   "z": 4,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 13,
+   "z": 8,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 13,
+   "z": 9,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 13,
+   "z": 10,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 13,
+   "z": 11,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 13,
+   "z": 12,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 13,
+   "z": 13,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 13,
+   "z": 14,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 14,
+   "z": 9,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 14,
+   "z": 10,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 14,
+   "z": 11,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 14,
+   "z": 12,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 15,
+   "z": 9,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 15,
+   "z": 10,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 15,
+   "z": 11,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 16,
+   "z": 9,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 16,
+   "z": 10,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 16,
+   "z": 11,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 17,
+   "z": 9,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 17,
+   "z": 10,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 18,
+   "z": 9,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 18,
+   "z": 10,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 18,
+   "z": 11,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 19,
+   "z": 9,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 19,
+   "z": 10,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 19,
+   "z": 11,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 20,
+   "z": 9,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 20,
+   "z": 10,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 20,
+   "z": 11,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 20,
+   "z": 12,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 21,
+   "z": 10,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 21,
+   "z": 11,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 21,
+   "z": 12,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 22,
+   "z": 10,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 22,
+   "z": 11,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 22,
+   "z": 12,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 23,
+   "z": 10,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 23,
+   "z": 11,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 23,
+   "z": 12,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 24,
+   "z": 11,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 24,
+   "z": 12,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 24,
+   "z": 13,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 25,
+   "z": 11,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 25,
+   "z": 12,
+   "bloc": "behemothmoon:croissant_gres"
+  },
+  {
+   "x": 25,
+   "z": 13,
+   "bloc": "behemothmoon:croissant_gres"
+  }
+ ],
+ "note_chemins": "remplace le bloc du sol ; peut sortir un peu de la structure",
+ "habitants": [
+  {
+   "pos": [
+    7,
+    0,
+    6
+   ],
+   "regard": 90,
+   "geste": "sangler",
+   "entite": "behemothmoon:pnj:croissant_voilier_2"
+  },
+  {
+   "pos": [
+    12,
+    0,
+    7
+   ],
+   "regard": 320,
+   "geste": "repos",
+   "entite": "behemothmoon:pnj:crescent_mage"
+  },
+  {
+   "pos": [
+    12,
+    0,
+    13
+   ],
+   "regard": 160,
+   "geste": "repos",
+   "entite": "behemothmoon:pnj:croissant_intendante_1"
+  },
+  {
+   "pos": [
+    17,
+    0,
+    9
+   ],
+   "regard": 60,
+   "geste": "saluer",
+   "entite": "behemothmoon:pnj:croissant_enfant_1"
+  },
+  {
+   "pos": [
+    19,
+    0,
+    9
+   ],
+   "regard": 90,
+   "geste": "repos-couche",
+   "entite": "behemothmoon:pnj:sautefaille_du_croissant"
+  },
+  {
+   "pos": [
+    1,
+    0,
+    12
+   ],
+   "regard": 330,
+   "geste": "assis",
+   "entite": "behemothmoon:pnj:loup_des_iles"
+  }
+ ]
+}

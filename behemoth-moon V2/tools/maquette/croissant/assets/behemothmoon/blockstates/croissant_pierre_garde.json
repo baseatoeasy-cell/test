@@ -1,0 +1,64 @@
+{
+ "variants": {
+  "chargee=true,facing=south,part=0": {
+   "model": "behemothmoon:block/croissant/pierre_garde_0"
+  },
+  "chargee=true,facing=south,part=1": {
+   "model": "behemothmoon:block/croissant/pierre_garde_1"
+  },
+  "chargee=true,facing=west,part=0": {
+   "model": "behemothmoon:block/croissant/pierre_garde_0",
+   "y": 90
+  },
+  "chargee=true,facing=west,part=1": {
+   "model": "behemothmoon:block/croissant/pierre_garde_1",
+   "y": 90
+  },
+  "chargee=true,facing=north,part=0": {
+   "model": "behemothmoon:block/croissant/pierre_garde_0",
+   "y": 180
+  },
+  "chargee=true,facing=north,part=1": {
+   "model": "behemothmoon:block/croissant/pierre_garde_1",
+   "y": 180
+  },
+  "chargee=true,facing=east,part=0": {
+   "model": "behemothmoon:block/croissant/pierre_garde_0",
+   "y": 270
+  },
+  "chargee=true,facing=east,part=1": {
+   "model": "behemothmoon:block/croissant/pierre_garde_1",
+   "y": 270
+  },
+  "chargee=false,facing=south,part=0": {
+   "model": "behemothmoon:block/croissant/pierre_garde_0"
+  },
+  "chargee=false,facing=south,part=1": {
+   "model": "behemothmoon:block/croissant/pierre_garde_1_vide"
+  },
+  "chargee=false,facing=west,part=0": {
+   "model": "behemothmoon:block/croissant/pierre_garde_0",
+   "y": 90
+  },
+  "chargee=false,facing=west,part=1": {
+   "model": "behemothmoon:block/croissant/pierre_garde_1_vide",
+   "y": 90
+  },
+  "chargee=false,facing=north,part=0": {
+   "model": "behemothmoon:block/croissant/pierre_garde_0",
+   "y": 180
+  },
+  "chargee=false,facing=north,part=1": {
+   "model": "behemothmoon:block/croissant/pierre_garde_1_vide",
+   "y": 180
+  },
+  "chargee=false,facing=east,part=0": {
+   "model": "behemothmoon:block/croissant/pierre_garde_0",
+   "y": 270
+  },
+  "chargee=false,facing=east,part=1": {
+   "model": "behemothmoon:block/croissant/pierre_garde_1_vide",
+   "y": 270
+  }
+ }
+}

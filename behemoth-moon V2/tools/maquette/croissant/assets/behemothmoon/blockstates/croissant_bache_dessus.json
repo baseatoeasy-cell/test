@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=west": {
+   "model": "behemothmoon:block/croissant/bache_dessus"
+  },
+  "facing=north": {
+   "model": "behemothmoon:block/croissant/bache_dessus",
+   "y": 90
+  },
+  "facing=east": {
+   "model": "behemothmoon:block/croissant/bache_dessus",
+   "y": 180
+  },
+  "facing=south": {
+   "model": "behemothmoon:block/croissant/bache_dessus",
+   "y": 270
+  }
+ }
+}

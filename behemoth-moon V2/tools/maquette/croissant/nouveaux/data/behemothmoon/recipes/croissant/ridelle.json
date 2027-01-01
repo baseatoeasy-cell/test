@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "PPP",
+  "PPP",
+  " C "
+ ],
+ "key": {
+  "C": {
+   "item": "behemothmoon:cordage_du_croissant"
+  },
+  "P": {
+   "item": "behemothmoon:crescent_planks"
+  }
+ },
+ "result": {
+  "item": "behemothmoon:croissant_ridelle",
+  "count": 4
+ }
+}

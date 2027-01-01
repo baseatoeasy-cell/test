@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=west": {
+   "model": "behemothmoon:block/croissant/bache_courbe"
+  },
+  "facing=north": {
+   "model": "behemothmoon:block/croissant/bache_courbe",
+   "y": 90
+  },
+  "facing=east": {
+   "model": "behemothmoon:block/croissant/bache_courbe",
+   "y": 180
+  },
+  "facing=south": {
+   "model": "behemothmoon:block/croissant/bache_courbe",
+   "y": 270
+  }
+ }
+}

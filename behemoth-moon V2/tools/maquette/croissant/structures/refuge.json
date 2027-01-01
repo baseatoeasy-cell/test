@@ -1,0 +1,434 @@
+{
+ "lieu": "refuge",
+ "titre": "Le refuge",
+ "module": "croissant/refuge",
+ "terrain": "sous_ile",
+ "pose": "y = 0 du plan : le bloc du sol, à l’entrée. Le reste est sous terre ; la coque de roche est comprise et l’air creuse la grotte.",
+ "taille": [
+  66,
+  37,
+  69
+ ],
+ "ancre": [
+  31,
+  33,
+  26
+ ],
+ "note_ancre": "position, dans la structure, de la case (0, 0, 0) du plan",
+ "coffres": 1,
+ "blocs": 18071,
+ "chemins": [],
+ "note_chemins": "remplace le bloc du sol ; peut sortir un peu de la structure",
+ "habitants": [
+  {
+   "pos": [
+    13,
+    6,
+    33
+   ],
+   "regard": 90,
+   "geste": "charger",
+   "entite": "behemothmoon:pnj:croissant_intendante_3"
+  },
+  {
+   "pos": [
+    24,
+    6,
+    21
+   ],
+   "regard": 0,
+   "geste": "repos",
+   "entite": "behemothmoon:pnj:croissant_voilier_1"
+  },
+  {
+   "pos": [
+    27,
+    6,
+    24
+   ],
+   "regard": 290,
+   "geste": "parler",
+   "entite": "behemothmoon:pnj:crescent_traveller_2"
+  },
+  {
+   "pos": [
+    44,
+    6,
+    34
+   ],
+   "regard": 30,
+   "geste": "charger",
+   "entite": "behemothmoon:pnj:croissant_voilier_1"
+  },
+  {
+   "pos": [
+    46,
+    6,
+    41
+   ],
+   "regard": 250,
+   "geste": "donner",
+   "entite": "behemothmoon:pnj:croissant_voyageur_3"
+  },
+  {
+   "pos": [
+    33,
+    6,
+    28
+   ],
+   "regard": 50,
+   "geste": "saluer",
+   "entite": "behemothmoon:pnj:croissant_voyageur_3"
+  },
+  {
+   "pos": [
+    27,
+    9,
+    15
+   ],
+   "regard": 90,
+   "geste": "marche",
+   "entite": "behemothmoon:pnj:croissant_enfant_1"
+  },
+  {
+   "pos": [
+    24,
+    9,
+    15
+   ],
+   "regard": 270,
+   "geste": "marche",
+   "entite": "behemothmoon:pnj:croissant_enfant_3"
+  },
+  {
+   "pos": [
+    33,
+    17,
+    45
+   ],
+   "regard": 150,
+   "geste": "repos",
+   "entite": "behemothmoon:pnj:crescent_mage"
+  },
+  {
+   "pos": [
+    15,
+    9,
+    17
+   ],
+   "regard": 330,
+   "geste": "repos",
+   "entite": "behemothmoon:pnj:crescent_mage"
+  },
+  {
+   "pos": [
+    48,
+    6,
+    40
+   ],
+   "regard": 60,
+   "geste": "broute",
+   "entite": "behemothmoon:pnj:sautefaille_du_croissant"
+  },
+  {
+   "pos": [
+    49,
+    6,
+    41
+   ],
+   "regard": 120,
+   "geste": "picore",
+   "entite": "behemothmoon:pnj:picore_lune"
+  },
+  {
+   "pos": [
+    20,
+    6,
+    23
+   ],
+   "regard": 180,
+   "geste": "donner",
+   "entite": "behemothmoon:pnj:croissant_voyageur_2"
+  },
+  {
+   "pos": [
+    46,
+    6,
+    42
+   ],
+   "regard": 150,
+   "geste": "repos-couche",
+   "entite": "behemothmoon:pnj:sautefaille_du_croissant"
+  },
+  {
+   "pos": [
+    40,
+    9,
+    17
+   ],
+   "regard": 300,
+   "geste": "observer",
+   "entite": "behemothmoon:pnj:croissant_cartographe_1"
+  },
+  {
+   "pos": [
+    22,
+    9,
+    17
+   ],
+   "regard": 20,
+   "geste": "repos",
+   "entite": "behemothmoon:pnj:croissant_voyageur_1"
+  },
+  {
+   "pos": [
+    41,
+    6,
+    31
+   ],
+   "regard": 200,
+   "geste": "sangler",
+   "entite": "behemothmoon:pnj:croissant_voyageur_1"
+  },
+  {
+   "pos": [
+    42,
+    6,
+    42
+   ],
+   "regard": 30,
+   "geste": "marche-sol",
+   "entite": "behemothmoon:pnj:picore_lune"
+  },
+  {
+   "pos": [
+    29,
+    6,
+    30
+   ],
+   "regard": 265,
+   "geste": "repos",
+   "entite": "behemothmoon:pnj:croissant_enfant_1"
+  },
+  {
+   "pos": [
+    45,
+    6,
+    26
+   ],
+   "regard": 75,
+   "geste": "voyageur.repos",
+   "entite": "behemothmoon:pnj:thalven_voyageur"
+  },
+  {
+   "pos": [
+    23,
+    6,
+    39
+   ],
+   "regard": 90,
+   "geste": "saluer",
+   "entite": "behemothmoon:pnj:croissant_intendante_1"
+  },
+  {
+   "pos": [
+    49,
+    6,
+    13
+   ],
+   "regard": 270,
+   "geste": "hisser",
+   "entite": "behemothmoon:pnj:croissant_voilier_3"
+  },
+  {
+   "pos": [
+    18,
+    6,
+    29
+   ],
+   "regard": 90,
+   "geste": "mijoter",
+   "entite": "behemothmoon:pnj:croissant_intendante_3"
+  },
+  {
+   "pos": [
+    35,
+    6,
+    24
+   ],
+   "regard": 90,
+   "geste": "parler",
+   "entite": "behemothmoon:pnj:crescent_mage"
+  },
+  {
+   "pos": [
+    25,
+    6,
+    23
+   ],
+   "regard": 150,
+   "geste": "repos",
+   "entite": "behemothmoon:pnj:croissant_cartographe_1"
+  },
+  {
+   "pos": [
+    50,
+    6,
+    42
+   ],
+   "regard": 200,
+   "geste": "marche-sol",
+   "entite": "behemothmoon:pnj:picore_lune"
+  },
+  {
+   "pos": [
+    21,
+    6,
+    39
+   ],
+   "regard": 60,
+   "geste": "charger",
+   "entite": "behemothmoon:pnj:croissant_voyageur_2"
+  },
+  {
+   "pos": [
+    35,
+    6,
+    20
+   ],
+   "regard": 0,
+   "geste": "donner",
+   "entite": "behemothmoon:pnj:croissant_voyageur_1"
+  },
+  {
+   "pos": [
+    48,
+    6,
+    17
+   ],
+   "regard": 180,
+   "geste": "charger",
+   "entite": "behemothmoon:pnj:croissant_voyageur_3"
+  },
+  {
+   "pos": [
+    30,
+    6,
+    31
+   ],
+   "regard": 215,
+   "geste": "repos",
+   "entite": "behemothmoon:pnj:croissant_enfant_2"
+  },
+  {
+   "pos": [
+    44,
+    6,
+    25
+   ],
+   "regard": 290,
+   "geste": "repos",
+   "entite": "behemothmoon:pnj:croissant_cartographe_3"
+  },
+  {
+   "pos": [
+    39,
+    6,
+    37
+   ],
+   "regard": 0,
+   "geste": "coudre",
+   "entite": "behemothmoon:pnj:croissant_voilier_2"
+  },
+  {
+   "pos": [
+    7,
+    6,
+    26
+   ],
+   "regard": 90,
+   "geste": "repos",
+   "entite": "behemothmoon:pnj:croissant_voilier_1"
+  },
+  {
+   "pos": [
+    28,
+    17,
+    44
+   ],
+   "regard": 200,
+   "geste": "saluer",
+   "entite": "behemothmoon:pnj:croissant_voyageur_3"
+  },
+  {
+   "pos": [
+    22,
+    6,
+    40
+   ],
+   "regard": 190,
+   "geste": "saluer",
+   "entite": "behemothmoon:pnj:croissant_enfant_3"
+  },
+  {
+   "pos": [
+    20,
+    6,
+    21
+   ],
+   "regard": 0,
+   "geste": "servir",
+   "entite": "behemothmoon:pnj:croissant_intendante_2"
+  },
+  {
+   "pos": [
+    36,
+    9,
+    10
+   ],
+   "regard": 180,
+   "geste": "tracer",
+   "entite": "behemothmoon:pnj:croissant_cartographe_2"
+  },
+  {
+   "pos": [
+    30,
+    6,
+    24
+   ],
+   "regard": 270,
+   "geste": "repos",
+   "entite": "behemothmoon:pnj:croissant_enfant_2"
+  },
+  {
+   "pos": [
+    29,
+    6,
+    28
+   ],
+   "regard": 280,
+   "geste": "repos",
+   "entite": "behemothmoon:pnj:croissant_voyageur_1"
+  },
+  {
+   "pos": [
+    30,
+    6,
+    28
+   ],
+   "regard": 300,
+   "geste": "assis",
+   "entite": "behemothmoon:pnj:loup_des_iles"
+  },
+  {
+   "pos": [
+    34,
+    6,
+    31
+   ],
+   "regard": 120,
+   "geste": "repos",
+   "entite": "behemothmoon:pnj:croissant_intendante_1"
+  }
+ ]
+}

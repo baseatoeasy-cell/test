@@ -1,0 +1,45 @@
+{
+ "lieu": "caleche_brisee",
+ "titre": "La calèche brisée",
+ "module": "croissant/caleche_brisee",
+ "terrain": "ile",
+ "pose": "y = 0 du plan : le bloc du sol. Suivre le relief comme dans la maquette (plan.terrain), jamais dans l’eau.",
+ "taille": [
+  14,
+  3,
+  13
+ ],
+ "ancre": [
+  4,
+  -1,
+  2
+ ],
+ "note_ancre": "position, dans la structure, de la case (0, 0, 0) du plan",
+ "coffres": 1,
+ "blocs": 73,
+ "chemins": [],
+ "note_chemins": "remplace le bloc du sol ; peut sortir un peu de la structure",
+ "habitants": [
+  {
+   "pos": [
+    11,
+    0,
+    2
+   ],
+   "regard": 140,
+   "geste": "picore",
+   "entite": "behemothmoon:pnj:picore_lune"
+  },
+  {
+   "pos": [
+    8,
+    0,
+    11
+   ],
+   "regard": 230,
+   "geste": "marche-sol",
+   "entite": "behemothmoon:pnj:picore_lune"
+  }
+ ],
+ "note": "à faire apparaître plus souvent que le refuge, dont elle cache l’entrée"
+}

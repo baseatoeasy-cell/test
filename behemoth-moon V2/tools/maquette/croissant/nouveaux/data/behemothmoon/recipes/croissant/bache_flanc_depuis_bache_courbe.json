@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "ingredients": [
+  {
+   "item": "behemothmoon:croissant_bache_courbe"
+  }
+ ],
+ "result": {
+  "item": "behemothmoon:croissant_bache_flanc",
+  "count": 1
+ }
+}
