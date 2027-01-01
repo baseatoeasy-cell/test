@@ -55,6 +55,7 @@ for n in blocs:
     if n == 'legion_rail': t = lis(f"{A}/models/{premier(n).split(':')[1]}.json"); ecris(f, compose([(premier(n),(0,0,0))], (60,0,0), 1.) if 'elements' in t else {'parent':'minecraft:item/generated','textures':{'layer0':t['textures'].get('rail') or next(iter(t['textures'].values()))}}); continue
     if PLATS.get(n): ecris(f, {'parent':'minecraft:item/generated','textures':{'layer0':PLATS[n]}}); continue
     m = MODELE.get(n) or premier(n); t = modele(m)
+    if n == 'val_cloche': ecris(f, {'parent':m, 'display':{'gui':{'rotation':[23,211,0],'translation':[0,2.6,0],'scale':[.3]*3}, 'ground':{'translation':[0,4,0],'scale':[.13]*3}, 'fixed':{'translation':[0,2,0],'scale':[.25]*3}, 'thirdperson_righthand':{'rotation':[75,45,0],'translation':[0,4,0],'scale':[.17]*3}, 'firstperson_righthand':{'rotation':[0,45,0],'translation':[0,3,0],'scale':[.2]*3}, 'firstperson_lefthand':{'rotation':[0,225,0],'translation':[0,3,0],'scale':[.2]*3}}}); continue # (trois blocs de large)
     ecris(f, {'parent':m} if 'elements' not in t else {'parent':m, 'display':{'gui':{'rotation':[23,211,0],'translation':[0,0,0],'scale':[.69]*3}}})
 # ---- butins : tout se récupère à la main
 def butin(n, objet=None, compte=None, prop=None, dalle=False):
