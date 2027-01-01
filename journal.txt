@@ -1,0 +1,900 @@
+[01Jan2027 20:36:28.076] [main/WARN] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Configuration file /home/runner/work/test/test/behemoth-moon V2/run/config/fml.toml is not correct. Correcting
+[01Jan2027 20:36:36.139] [main/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Configuration file /home/runner/work/test/test/behemoth-moon V2/run/config/behemothmoon-common.toml is not correct. Correcting
+[01Jan2027 20:36:36.140] [main/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key behemoth_moon was corrected from null to its default, SimpleCommentedConfig:{}. 
+[01Jan2027 20:36:36.140] [main/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key behemoth_moon.frequency was corrected from null to its default, SimpleCommentedConfig:{}. 
+[01Jan2027 20:36:36.140] [main/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key behemoth_moon.frequency.chance was corrected from null to its default, 0.06. 
+[01Jan2027 20:36:36.141] [main/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key behemoth_moon.frequency.min_nights_between was corrected from null to its default, 12. 
+[01Jan2027 20:36:36.141] [main/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key behemoth_moon.frequency.valid_moon_phases was corrected from null to its default, [0, 1, 2, 3, 4, 5, 6, 7]. 
+[01Jan2027 20:36:36.141] [main/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key behemoth_moon.frequency.block_sleeping was corrected from null to its default, true. 
+[01Jan2027 20:36:36.141] [main/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key behemoth_moon.spawns was corrected from null to its default, SimpleCommentedConfig:{}. 
+[01Jan2027 20:36:36.141] [main/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key behemoth_moon.spawns.ground_mobs was corrected from null to its default, [mutantmonsters:mutant_zombie, 12, 1, 1, mutantmonsters:mutant_skeleton, 12, 1, 1, mutantmonsters:mutant_creeper, 9, 1, 1, mutantmonsters:mutant_e
+[01Jan2027 20:36:36.141] [main/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key behemoth_moon.spawns.flying_mobs was corrected from null to its default, [iceandfire:stymphalian_bird, 6, 1, 2, saintsdragons:latcher, 8, 1, 2, saintsdragons:whettled, 8, 1, 2, mowziesmobs:naga, 6, 1, 1, alexscaves:vesp
+[01Jan2027 20:36:36.141] [main/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key behemoth_moon.spawns.sea_mobs was corrected from null to its default, [cataclysm:deepling_brute, 10, 1, 2, cataclysm:deepling_angler, 8, 1, 2, cataclysm:deepling_warlock, 5, 1, 1, cataclysm:deepling_priest, 5, 1, 1, cat
+[01Jan2027 20:36:36.141] [main/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key behemoth_moon.spawns.cave_mobs was corrected from null to its default, [alexscaves:vallumraptor, 5, 2, 3, alexscaves:tremorsaurus, 3, 1, 1, alexscaves:underzealot, 5, 1, 2, alexscaves:watcher, 3, 1, 1, alexscaves:corrod
+[01Jan2027 20:36:36.142] [main/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key behemoth_moon.spawns.burrower_weight was corrected from null to its default, 10. 
+[01Jan2027 20:36:36.142] [main/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key behemoth_moon.spawns.deep_burrower_weight was corrected from null to its default, 4. 
+[01Jan2027 20:36:36.142] [main/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key behemoth_moon.spawns.deep_burrower_digs was corrected from null to its default, true. 
+[01Jan2027 20:36:36.142] [main/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key behemoth_moon.spawns.endgels_enabled was corrected from null to its default, true. 
+[01Jan2027 20:36:36.142] [main/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key behemoth_moon.spawns.endgels_min was corrected from null to its default, 1. 
+[01Jan2027 20:36:36.142] [main/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key behemoth_moon.spawns.endgels_max was corrected from null to its default, 2. 
+[01Jan2027 20:36:36.142] [main/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key behemoth_moon.spawns.deep_burrower_natural_spawns was corrected from null to its default, true. 
+[01Jan2027 20:36:36.142] [main/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key behemoth_moon.spawns.deep_burrower_max_y was corrected from null to its default, 0. 
+[01Jan2027 20:36:36.142] [main/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key behemoth_moon.spawns.deep_burrower_natural_chance was corrected from null to its default, 1.0. 
+[01Jan2027 20:36:36.142] [main/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key behemoth_moon.spawns.deep_burrower_biome_blacklist was corrected from null to its default, [alexscaves:*, minecraft:deep_dark, biomesoplenty:glowing_grotto, biomesoplenty:spider_nest, regions_unexplored:ancient_delta, r
+[01Jan2027 20:36:36.142] [main/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key behemoth_moon.spawns.wave_ravagers was corrected from null to its default, 1. 
+[01Jan2027 20:36:36.142] [main/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key behemoth_moon.spawns.wave_stalkers was corrected from null to its default, 4. 
+[01Jan2027 20:36:36.142] [main/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key behemoth_moon.spawns.max_mobs_per_player was corrected from null to its default, 10. 
+[01Jan2027 20:36:36.142] [main/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key behemoth_moon.spawns.flying_share was corrected from null to its default, 0.25. 
+[01Jan2027 20:36:36.142] [main/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key behemoth_moon.spawns.spawn_interval_seconds was corrected from null to its default, 4. 
+[01Jan2027 20:36:36.142] [main/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key behemoth_moon.spawns.spawn_distance_min was corrected from null to its default, 24. 
+[01Jan2027 20:36:36.143] [main/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key behemoth_moon.spawns.spawn_distance_max was corrected from null to its default, 48. 
+[01Jan2027 20:36:36.143] [main/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key behemoth_moon.spawns.xp_multiplier was corrected from null to its default, 2.0. 
+[01Jan2027 20:36:36.143] [main/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key behemoth_moon.spawns.despawn_when_moon_ends was corrected from null to its default, true. 
+[01Jan2027 20:36:36.143] [main/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key behemoth_moon.spawns.waves_enabled was corrected from null to its default, true. 
+[01Jan2027 20:36:36.143] [main/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key behemoth_moon.spawns.wave_count was corrected from null to its default, 5. 
+[01Jan2027 20:36:36.143] [main/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key behemoth_moon.spawns.wave_seconds was corrected from null to its default, 120. 
+[01Jan2027 20:36:36.143] [main/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key behemoth_moon.spawns.wave_stat_bonus was corrected from null to its default, 0.15. 
+[01Jan2027 20:36:36.143] [main/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key behemoth_moon.spawns.wave_spawn_boost was corrected from null to its default, 0.5. 
+[01Jan2027 20:36:36.143] [main/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key behemoth_moon.spawns.wave_interval_cut was corrected from null to its default, 0.15. 
+[01Jan2027 20:36:36.143] [main/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key behemoth_moon.spawns.hunt_range was corrected from null to its default, 64.0. 
+[01Jan2027 20:36:36.143] [main/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key behemoth_moon.spawns.clear_skies was corrected from null to its default, true. 
+[01Jan2027 20:36:36.143] [main/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key behemoth_moon.messages was corrected from null to its default, SimpleCommentedConfig:{}. 
+[01Jan2027 20:36:36.143] [main/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key behemoth_moon.messages.name was corrected from null to its default, Behemoth Moon. 
+[01Jan2027 20:36:36.143] [main/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key behemoth_moon.messages.rise_message was corrected from null to its default, The Heavy Hitters Are Out.... 
+[01Jan2027 20:36:36.143] [main/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key behemoth_moon.messages.set_message was corrected from null to its default, The Behemoth Moon fades. The heavy hitters retreat into the dark.. 
+[01Jan2027 20:36:36.143] [main/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key behemoth_moon.messages.color was corrected from null to its default, c2185b. 
+[01Jan2027 20:36:36.143] [main/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key behemoth_moon.visuals_and_sounds was corrected from null to its default, SimpleCommentedConfig:{}. 
+[01Jan2027 20:36:36.143] [main/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key behemoth_moon.visuals_and_sounds.heritage_auras was corrected from null to its default, true. 
+[01Jan2027 20:36:36.143] [main/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key behemoth_moon.visuals_and_sounds.moon_color was corrected from null to its default, d81b72. 
+[01Jan2027 20:36:36.143] [main/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key behemoth_moon.visuals_and_sounds.sky_light_color was corrected from null to its default, 7a1060. 
+[01Jan2027 20:36:36.143] [main/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key behemoth_moon.visuals_and_sounds.moon_size was corrected from null to its default, 34.0. 
+[01Jan2027 20:36:36.144] [main/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key behemoth_moon.visuals_and_sounds.custom_moon_texture was corrected from null to its default, true. 
+[01Jan2027 20:36:36.144] [main/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key behemoth_moon.visuals_and_sounds.rise_sound was corrected from null to its default, true. 
+[01Jan2027 20:36:36.144] [main/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key behemoth_moon.visuals_and_sounds.rise_sound_volume was corrected from null to its default, 1.0. 
+[01Jan2027 20:36:36.144] [main/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key behemoth_moon.visuals_and_sounds.ambient_music was corrected from null to its default, true. 
+[01Jan2027 20:36:36.150] [main/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key moon_cycle.moon_weights was corrected from null to its default, [behemothmoon:behemoth_moon, 21, enhancedcelestials:super_blood_moon, 15, enhancedcelestials:super_blue_moon, 15, enhancedcelestials:super_harvest_moon, 15
+[01Jan2027 20:36:36.182] [main/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key happy_day.moon_merchant.offers was corrected from null to its default, [behemothmoon:behemoth_shard, 3, minecraft:emerald, 8, 10, behemothmoon:behemoth_ingot, 1, minecraft:emerald_block, 3, 3, behemothmoon:behemoth_bloc
+[01Jan2027 20:36:36.239] [main/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] beds of Béhémoon as homes: true (16 states, 1 maps)
+[01Jan2027 20:36:36.288] [main/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] health limit raised to 1000000.0
+[01Jan2027 20:36:36.289] [main/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] armour limit raised to 1000.0
+[01Jan2027 20:36:36.289] [main/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] toughness limit raised to 1000.0
+[01Jan2027 20:36:37.963] [main/WARN] [net.minecraft.world.level.levelgen.DensityFunctions$TwoArgumentSimpleFunction/]: Creating a MAX function between two non-overlapping inputs: HolderHolder[function=Reference{ResourceKey[minecraft:worldgen/density_function / behemothmoon:behemoon/factor]=Marker[type=FlatCache, wrappe
+[01Jan2027 20:36:38.194] [main/ERROR] [net.minecraft.server.dedicated.DedicatedServerProperties/]: No key layers in MapLike[{}]
+[01Jan2027 20:36:38.944] [Worker-Main-3/ERROR] [net.minecraftforge.common.ForgeHooks/]: Couldn't parse element loot_tables:behemothmoon:blocks/bruleur_de_vesh
+com.google.gson.JsonSyntaxException: Expected name to be an item, was unknown string 'behemothmoon:bruleur_de_vesh'
+[01Jan2027 20:36:42.537] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: mob 'mutantmonsters:mutant_zombie' not found (mod not installed or wrong id) - skipped.
+[01Jan2027 20:36:42.537] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: mob 'mutantmonsters:mutant_skeleton' not found (mod not installed or wrong id) - skipped.
+[01Jan2027 20:36:42.537] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: mob 'mutantmonsters:mutant_creeper' not found (mod not installed or wrong id) - skipped.
+[01Jan2027 20:36:42.537] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: mob 'mutantmonsters:mutant_enderman' not found (mod not installed or wrong id) - skipped.
+[01Jan2027 20:36:42.537] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: mob 'born_in_chaos_v1:nightmare_stalker' not found (mod not installed or wrong id) - skipped.
+[01Jan2027 20:36:42.537] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: mob 'born_in_chaos_v1:lifestealer' not found (mod not installed or wrong id) - skipped.
+[01Jan2027 20:36:42.537] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: mob 'born_in_chaos_v1:scarlet_persecutor' not found (mod not installed or wrong id) - skipped.
+[01Jan2027 20:36:42.537] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: mob 'born_in_chaos_v1:skeleton_thrasher' not found (mod not installed or wrong id) - skipped.
+[01Jan2027 20:36:42.537] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: mob 'born_in_chaos_v1:zombie_bruiser' not found (mod not installed or wrong id) - skipped.
+[01Jan2027 20:36:42.537] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: mob 'mowziesmobs:umvuthana_raptor' not found (mod not installed or wrong id) - skipped.
+[01Jan2027 20:36:42.537] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: mob 'mowziesmobs:frostmaw' not found (mod not installed or wrong id) - skipped.
+[01Jan2027 20:36:42.537] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: mob 'iceandfire:stymphalian_bird' not found (mod not installed or wrong id) - skipped.
+[01Jan2027 20:36:42.537] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: mob 'saintsdragons:latcher' not found (mod not installed or wrong id) - skipped.
+[01Jan2027 20:36:42.537] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: mob 'saintsdragons:whettled' not found (mod not installed or wrong id) - skipped.
+[01Jan2027 20:36:42.537] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: mob 'mowziesmobs:naga' not found (mod not installed or wrong id) - skipped.
+[01Jan2027 20:36:42.537] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: mob 'alexscaves:vesper' not found (mod not installed or wrong id) - skipped.
+[01Jan2027 20:36:42.537] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: mob 'aether:zephyr' not found (mod not installed or wrong id) - skipped.
+[01Jan2027 20:36:42.537] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: mob 'twilightforest:wraith' not found (mod not installed or wrong id) - skipped.
+[01Jan2027 20:36:42.537] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: mob 'twilightforest:carminite_ghastguard' not found (mod not installed or wrong id) - skipped.
+[01Jan2027 20:36:42.537] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: mob 'cataclysm:deepling_brute' not found (mod not installed or wrong id) - skipped.
+[01Jan2027 20:36:42.537] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: mob 'cataclysm:deepling_angler' not found (mod not installed or wrong id) - skipped.
+[01Jan2027 20:36:42.537] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: mob 'cataclysm:deepling_warlock' not found (mod not installed or wrong id) - skipped.
+[01Jan2027 20:36:42.537] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: mob 'cataclysm:deepling_priest' not found (mod not installed or wrong id) - skipped.
+[01Jan2027 20:36:42.537] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: mob 'cataclysm:lionfish' not found (mod not installed or wrong id) - skipped.
+[01Jan2027 20:36:42.537] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: mob 'cataclysm:coralssus' not found (mod not installed or wrong id) - skipped.
+[01Jan2027 20:36:42.537] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: mob 'upgrade_aquatic:great_thrasher' not found (mod not installed or wrong id) - skipped.
+[01Jan2027 20:36:42.537] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: mob 'upgrade_aquatic:thrasher' not found (mod not installed or wrong id) - skipped.
+[01Jan2027 20:36:42.537] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: mob 'alexscaves:deep_one_knight' not found (mod not installed or wrong id) - skipped.
+[01Jan2027 20:36:42.537] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: mob 'alexscaves:deep_one_mage' not found (mod not installed or wrong id) - skipped.
+[01Jan2027 20:36:42.537] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: mob 'alexscaves:deep_one' not found (mod not installed or wrong id) - skipped.
+[01Jan2027 20:36:42.537] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: mob 'aquamirae:maw' not found (mod not installed or wrong id) - skipped.
+[01Jan2027 20:36:42.537] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: mob 'aquamirae:anglerfish' not found (mod not installed or wrong id) - skipped.
+[01Jan2027 20:36:42.538] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: mob 'aquamirae:eel' not found (mod not installed or wrong id) - skipped.
+[01Jan2027 20:36:42.538] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: mob 'undergarden:gwib' not found (mod not installed or wrong id) - skipped.
+[01Jan2027 20:36:42.538] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: mob 'deeperdarker:angler_fish' not found (mod not installed or wrong id) - skipped.
+[01Jan2027 20:36:42.538] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: mob 'iceandfire:siren' not found (mod not installed or wrong id) - skipped.
+[01Jan2027 20:36:42.538] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: mob 'iceandfire:sea_serpent' not found (mod not installed or wrong id) - skipped.
+[01Jan2027 20:36:42.538] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: mob 'alexscaves:vallumraptor' not found (mod not installed or wrong id) - skipped.
+[01Jan2027 20:36:42.538] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: mob 'alexscaves:tremorsaurus' not found (mod not installed or wrong id) - skipped.
+[01Jan2027 20:36:42.538] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: mob 'alexscaves:underzealot' not found (mod not installed or wrong id) - skipped.
+[01Jan2027 20:36:42.538] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: mob 'alexscaves:watcher' not found (mod not installed or wrong id) - skipped.
+[01Jan2027 20:36:42.538] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: mob 'alexscaves:corrodent' not found (mod not installed or wrong id) - skipped.
+[01Jan2027 20:36:42.538] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: mob 'alexscaves:magnetron' not found (mod not installed or wrong id) - skipped.
+[01Jan2027 20:36:42.538] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: mob 'alexscaves:teletor' not found (mod not installed or wrong id) - skipped.
+[01Jan2027 20:36:42.538] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: mob 'alexscaves:boundroid' not found (mod not installed or wrong id) - skipped.
+[01Jan2027 20:36:42.538] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: mob 'alexscaves:brainiac' not found (mod not installed or wrong id) - skipped.
+[01Jan2027 20:36:42.538] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: mob 'alexscaves:caniac' not found (mod not installed or wrong id) - skipped.
+[01Jan2027 20:36:42.538] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: mob 'alexscaves:licowitch' not found (mod not installed or wrong id) - skipped.
+[01Jan2027 20:36:42.538] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: mob 'alexscaves:forsaken' not found (mod not installed or wrong id) - skipped.
+[01Jan2027 20:36:42.538] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: mob 'deeperdarker:shattered' not found (mod not installed or wrong id) - skipped.
+[01Jan2027 20:36:42.538] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: mob 'deeperdarker:sculk_centipede' not found (mod not installed or wrong id) - skipped.
+[01Jan2027 20:36:42.538] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: mob 'deeperdarker:sludge' not found (mod not installed or wrong id) - skipped.
+[01Jan2027 20:36:42.538] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: mob 'deeperdarker:stalker' not found (mod not installed or wrong id) - skipped.
+[01Jan2027 20:36:42.538] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: mob 'undergarden:rotling' not found (mod not installed or wrong id) - skipped.
+[01Jan2027 20:36:42.538] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: mob 'undergarden:rotwalker' not found (mod not installed or wrong id) - skipped.
+[01Jan2027 20:36:42.538] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: mob 'undergarden:rotbeast' not found (mod not installed or wrong id) - skipped.
+[01Jan2027 20:36:42.538] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: mob 'undergarden:nargoyle' not found (mod not installed or wrong id) - skipped.
+[01Jan2027 20:36:42.538] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: mob 'undergarden:muncher' not found (mod not installed or wrong id) - skipped.
+[01Jan2027 20:36:42.538] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: mob 'undergarden:sploogie' not found (mod not installed or wrong id) - skipped.
+[01Jan2027 20:36:42.538] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: mob 'undergarden:forgotten' not found (mod not installed or wrong id) - skipped.
+[01Jan2027 20:36:42.538] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: mob 'twilightforest:troll' not found (mod not installed or wrong id) - skipped.
+[01Jan2027 20:36:42.538] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: mob 'twilightforest:minotaur' not found (mod not installed or wrong id) - skipped.
+[01Jan2027 20:36:42.538] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: mob 'twilightforest:king_spider' not found (mod not installed or wrong id) - skipped.
+[01Jan2027 20:36:42.538] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: mob 'twilightforest:fire_beetle' not found (mod not installed or wrong id) - skipped.
+[01Jan2027 20:36:42.538] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: mob 'twilightforest:pinch_beetle' not found (mod not installed or wrong id) - skipped.
+[01Jan2027 20:36:42.538] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: mob 'twilightforest:redcap' not found (mod not installed or wrong id) - skipped.
+[01Jan2027 20:36:42.538] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: mob 'twilightforest:blockchain_goblin' not found (mod not installed or wrong id) - skipped.
+[01Jan2027 20:36:42.538] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: mob 'twilightforest:lower_goblin_knight' not found (mod not installed or wrong id) - skipped.
+[01Jan2027 20:36:42.538] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: mob 'iceandfire:myrmex_soldier' not found (mod not installed or wrong id) - skipped.
+[01Jan2027 20:36:42.538] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: mob 'iceandfire:myrmex_sentinel' not found (mod not installed or wrong id) - skipped.
+[01Jan2027 20:36:42.538] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: mob 'iceandfire:dread_ghoul' not found (mod not installed or wrong id) - skipped.
+[01Jan2027 20:36:42.538] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: mob 'iceandfire:dread_thrall' not found (mod not installed or wrong id) - skipped.
+[01Jan2027 20:36:42.538] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: mob 'iceandfire:dread_knight' not found (mod not installed or wrong id) - skipped.
+[01Jan2027 20:36:42.538] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: mob 'iceandfire:dread_scuttler' not found (mod not installed or wrong id) - skipped.
+[01Jan2027 20:36:42.538] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: mob 'cataclysm:amethyst_crab' not found (mod not installed or wrong id) - skipped.
+[01Jan2027 20:36:42.538] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: mob 'cataclysm:koboleton' not found (mod not installed or wrong id) - skipped.
+[01Jan2027 20:36:42.539] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: no mob at all with the namespace 'aether' (is the mod installed? is its id different?).
+[01Jan2027 20:36:42.539] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: no mob at all with the namespace 'alexscaves' (is the mod installed? is its id different?).
+[01Jan2027 20:36:42.539] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: no mob at all with the namespace 'aquamirae' (is the mod installed? is its id different?).
+[01Jan2027 20:36:42.539] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: no mob at all with the namespace 'born_in_chaos_v1' (is the mod installed? is its id different?).
+[01Jan2027 20:36:42.539] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: no mob at all with the namespace 'cataclysm' (is the mod installed? is its id different?).
+[01Jan2027 20:36:42.539] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: no mob at all with the namespace 'deeperdarker' (is the mod installed? is its id different?).
+[01Jan2027 20:36:42.539] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: no mob at all with the namespace 'iceandfire' (is the mod installed? is its id different?).
+[01Jan2027 20:36:42.540] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: no mob at all with the namespace 'mowziesmobs' (is the mod installed? is its id different?).
+[01Jan2027 20:36:42.541] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: no mob at all with the namespace 'mutantmonsters' (is the mod installed? is its id different?).
+[01Jan2027 20:36:42.541] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: no mob at all with the namespace 'saintsdragons' (is the mod installed? is its id different?).
+[01Jan2027 20:36:42.541] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: no mob at all with the namespace 'twilightforest' (is the mod installed? is its id different?).
+[01Jan2027 20:36:42.541] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: no mob at all with the namespace 'undergarden' (is the mod installed? is its id different?).
+[01Jan2027 20:36:42.541] [Server thread/WARN] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: no mob at all with the namespace 'upgrade_aquatic' (is the mod installed? is its id different?).
+[01Jan2027 20:36:43.155] [Server thread/ERROR] [dev.behemothmoon.BehemothMoon/]: Behemoth Moon: could not find Enhanced Celestials' forecast API - the Lunar Almanac/Hourglass will show less information.
+java.lang.ClassNotFoundException: dev.corgitaco.enhancedcelestials.EnhancedCelestials
+	at dev.behemothmoon.compat.ECBridge.init(ECBridge.java:65) ~[%23186!/:?]
+	at dev.behemothmoon.compat.ECBridge.data(ECBridge.java:81) ~[%23186!/:?]
+	at dev.behemothmoon.compat.ECBridge.available(ECBridge.java:96) ~[%23186!/:?]
+	at dev.behemothmoon.world.MoonScheduler.tick(MoonScheduler.java:160) ~[%23186!/:?]
+	at dev.behemothmoon.world.MoonTracker.onLevelTick(MoonTracker.java:153) ~[%23186!/:?]
+	at dev.behemothmoon.world.__MoonTracker_onLevelTick_LevelTickEvent.invoke(.dynamic) ~[%23186!/:?]
+[01Jan2027 20:36:47.028] [Worker-Main-3/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] the village of arrival: 709 70 -1027, pass 0, missing [longere, longere, famille, famille], steep 0, 1492 ms
+[01Jan2027 20:36:47.076] [Worker-Main-3/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] arrivee at 709 70 -1027 (arrivee), 1543 ms
+[01Jan2027 20:36:48.380] [Worker-Main-3/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] village at 874 67 -753 (hameau), 1117 ms
+[01Jan2027 20:36:49.063] [Worker-Main-3/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] village at 310 68 -1505 (hameau), 482 ms
+[01Jan2027 20:36:49.407] [Worker-Main-3/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] village at 969 71 -1219 (village), 344 ms
+[01Jan2027 20:36:49.604] [Worker-Main-3/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] ponton at 441 62 -1059 (croissant/ponton), 1035 ms
+[01Jan2027 20:36:50.087] [Worker-Main-3/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] ponton at 676 62 -676 (croissant/ponton), 483 ms
+[01Jan2027 20:36:51.109] [Worker-Main-3/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] chateau at -572 92 -459 (legion/chateau), 1006 ms
+[01Jan2027 20:36:52.535] [Worker-Main-3/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] chateau at -199 97 463 (legion/chateau), 1177 ms
+[01Jan2027 20:36:53.634] [Worker-Main-3/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] thalven at 1420 100 648 (croissant/grotte_de_thalven), 179 ms
+[01Jan2027 20:36:54.044] [Worker-Main-3/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] chateau at 1060 93 1262 (legion/chateau), 1508 ms
+[01Jan2027 20:36:54.517] [Worker-Main-3/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] bagne at -1108 111 -948 (legion/prison), 3407 ms
+[01Jan2027 20:36:55.615] [Worker-Main-3/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] bastion at -542 110 -817 (legion/tribunal_de_korvath), 1097 ms
+[01Jan2027 20:36:56.130] [Worker-Main-3/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] fuseau at -1439 113 -1362 (legion/fuseau_d_ysmera), 514 ms
+[01Jan2027 20:36:56.194] [Worker-Main-3/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] fosse at -974 91 -552 (legion/grande_fosse), 63 ms
+[01Jan2027 20:36:57.217] [Worker-Main-3/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] bagne at -410 91 1664 (legion/prison), 894 ms
+[01Jan2027 20:36:58.538] [Worker-Main-3/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] bagne at 125 95 484 (legion/prison), 1236 ms
+[01Jan2027 20:36:59.519] [Worker-Main-3/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] bastion at -304 89 1432 (legion/tribunal_de_korvath), 2301 ms
+[01Jan2027 20:36:59.575] [Worker-Main-3/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] camp at -361 92 -143 (legion/camp_armee), 3286 ms
+[01Jan2027 20:36:59.706] [Worker-Main-3/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] mine at 56 72 -292 (legion/mine), 9613 ms
+[01Jan2027 20:36:59.707] [Worker-Main-3/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] radeau at 639 62 -639 (croissant/radeau_habite), 9614 ms
+[01Jan2027 20:36:59.847] [Worker-Main-3/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 646 63 -808 (val/cercle_pierres), 139 ms
+[01Jan2027 20:37:01.583] [Worker-Main-1/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] ponton at 886 62 -415 (croissant/ponton), 103 ms
+[01Jan2027 20:37:01.587] [Worker-Main-1/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] radeau at 769 62 -522 (croissant/radeau_double), 138 ms
+[01Jan2027 20:37:06.443] [Worker-Main-2/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] bastion at 1309 95 887 (legion/tribunal_de_korvath), 1197 ms
+[01Jan2027 20:37:06.973] [Worker-Main-2/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] fuseau at -456 85 1229 (legion/fuseau_d_ysmera), 529 ms
+[01Jan2027 20:37:08.092] [Worker-Main-2/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] chateau at -1297 91 3463 (legion/chateau), 1069 ms
+[01Jan2027 20:37:08.448] [Worker-Main-2/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] chateau at 257 91 2463 (legion/chateau), 355 ms
+[01Jan2027 20:37:09.593] [Worker-Main-2/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] bagne at -716 90 3329 (legion/prison), 1144 ms
+[01Jan2027 20:37:10.928] [Worker-Main-2/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] bagne at 575 91 2888 (legion/prison), 1334 ms
+[01Jan2027 20:37:11.994] [Worker-Main-2/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] bastion at -530 93 1855 (legion/tribunal_de_korvath), 5019 ms
+[01Jan2027 20:37:12.983] [Worker-Main-2/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] bastion at 758 94 2284 (legion/tribunal_de_korvath), 988 ms
+[01Jan2027 20:37:13.641] [Worker-Main-2/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] fuseau at 146 95 1036 (legion/fuseau_d_ysmera), 6667 ms
+[01Jan2027 20:37:13.835] [Worker-Main-2/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] fosse at -102 91 944 (legion/grande_fosse), 194 ms
+[01Jan2027 20:37:13.907] [Worker-Main-2/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] fosse at 887 90 468 (legion/grande_fosse), 71 ms
+[01Jan2027 20:37:14.192] [Worker-Main-2/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] camp at -306 92 150 (legion/camp_armee), 113 ms
+[01Jan2027 20:37:14.314] [Worker-Main-2/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] camp at 574 95 448 (legion/camp_armee), 121 ms
+[01Jan2027 20:37:14.497] [Worker-Main-2/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] mine at -133 111 -235 (legion/mine), 182 ms
+[01Jan2027 20:37:14.848] [Worker-Main-2/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] mine at -475 95 317 (legion/mine), 351 ms
+[01Jan2027 20:37:15.043] [Worker-Main-2/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] mine at 132 95 286 (legion/mine), 194 ms
+[01Jan2027 20:37:15.131] [Worker-Main-2/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] avant_poste at -239 111 -352 (legion/avant_poste), 67 ms
+[01Jan2027 20:37:15.303] [Worker-Main-2/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] avant_poste at -103 154 168 (legion/avant_poste), 171 ms
+[01Jan2027 20:37:15.376] [Worker-Main-2/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] puits_abandonne at -384 107 -389 (legion/puits_abandonne), 72 ms
+[01Jan2027 20:37:15.536] [Worker-Main-2/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] avant_poste at 177 85 -49 (legion/avant_poste), 61 ms
+[01Jan2027 20:37:15.603] [Worker-Main-2/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] avant_poste at 227 88 102 (legion/avant_poste), 66 ms
+[01Jan2027 20:37:15.907] [Worker-Main-2/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] puits_abandonne at 136 86 -180 (legion/puits_abandonne), 90 ms
+[01Jan2027 20:37:16.218] [Worker-Main-2/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] navire at 112 64 -343 (legion/navire_de_guerre), 264 ms
+[01Jan2027 20:37:16.789] [Worker-Main-2/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] thalven at -1302 91 4144 (croissant/grotte_de_thalven), 127 ms
+[01Jan2027 20:37:17.242] [Worker-Main-2/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] bagne at -531 92 4044 (legion/prison), 448 ms
+[01Jan2027 20:37:17.864] [Worker-Main-2/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] bastion at -1222 93 4021 (legion/tribunal_de_korvath), 1204 ms
+[01Jan2027 20:37:18.520] [Worker-Main-2/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] fuseau at -247 94 2424 (legion/fuseau_d_ysmera), 2113 ms
+[01Jan2027 20:37:18.581] [Worker-Main-2/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] fosse at -663 95 2510 (legion/grande_fosse), 2218 ms
+[01Jan2027 20:37:18.668] [Worker-Main-2/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] port at -603 64 1167 (legion/port), 2308 ms
+[01Jan2027 20:37:18.813] [Worker-Main-2/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] camp at -597 78 1284 (legion/camp_armee), 144 ms
+[01Jan2027 20:37:18.897] [Worker-Main-2/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] mine at -197 92 899 (legion/mine), 2541 ms
+[01Jan2027 20:37:18.961] [Worker-Main-2/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] avant_poste at -180 92 637 (legion/avant_poste), 2606 ms
+[01Jan2027 20:37:19.979] [Worker-Main-2/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] chateau at 3796 94 1103 (legion/chateau), 693 ms
+[01Jan2027 20:37:20.524] [Worker-Main-2/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] chateau at 3882 90 3317 (legion/chateau), 544 ms
+[01Jan2027 20:37:20.976] [Worker-Main-2/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] bagne at 3287 99 2047 (legion/prison), 451 ms
+[01Jan2027 20:37:22.014] [Worker-Main-2/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] bagne at 1924 97 1441 (legion/prison), 475 ms
+[01Jan2027 20:37:22.424] [Worker-Main-2/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] bastion at 2780 90 2556 (legion/tribunal_de_korvath), 3157 ms
+[01Jan2027 20:37:23.182] [Worker-Main-2/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] fuseau at 347 94 1821 (legion/fuseau_d_ysmera), 4056 ms
+[01Jan2027 20:37:23.270] [Worker-Main-2/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] fosse at 1117 95 1453 (legion/grande_fosse), 4150 ms
+[01Jan2027 20:37:23.353] [Worker-Main-2/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] camp at 143 88 1397 (legion/camp_armee), 4289 ms
+[01Jan2027 20:37:23.412] [Worker-Main-2/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] mine at 368 111 1039 (legion/mine), 58 ms
+[01Jan2027 20:37:23.476] [Worker-Main-2/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] avant_poste at 136 102 862 (legion/avant_poste), 4503 ms
+[01Jan2027 20:37:23.606] [Worker-Main-2/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] puits_abandonne at -226 89 233 (legion/puits_abandonne), 7261 ms
+[01Jan2027 20:37:23.802] [Worker-Main-2/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] puits_abandonne at 73 89 74 (legion/puits_abandonne), 57 ms
+[01Jan2027 20:37:29.070] [Worker-Main-3/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] camp at 790 96 621 (legion/camp_armee), 91 ms
+[01Jan2027 20:37:29.204] [Worker-Main-3/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] mine at 907 77 359 (legion/mine), 253 ms
+[01Jan2027 20:37:29.900] [Worker-Main-3/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] bastion at 1829 94 1033 (legion/tribunal_de_korvath), 661 ms
+[01Jan2027 20:37:30.393] [Worker-Main-3/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] fuseau at 2090 93 982 (legion/fuseau_d_ysmera), 492 ms
+[01Jan2027 20:37:30.652] [Worker-Main-3/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] camp at 827 116 896 (legion/camp_armee), 190 ms
+[01Jan2027 20:37:30.713] [Worker-Main-3/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] mine at 888 105 644 (legion/mine), 258 ms
+[01Jan2027 20:37:30.798] [Worker-Main-3/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] fosse at 1472 93 1811 (legion/grande_fosse), 70 ms
+[01Jan2027 20:37:30.970] [Worker-Main-3/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] camp at 1666 93 1048 (legion/camp_armee), 249 ms
+[01Jan2027 20:37:31.204] [Worker-Main-3/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] mine at 1536 98 943 (legion/mine), 490 ms
+[01Jan2027 20:37:31.260] [Worker-Main-3/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] mine_du_croissant at 1235 71 605 (legion/mine_du_croissant), 2055 ms
+[01Jan2027 20:37:31.367] [Worker-Main-3/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] avant_poste at 610 88 298 (legion/avant_poste), 2427 ms
+[01Jan2027 20:37:31.598] [Worker-Main-3/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] ponton at 431 62 -47 (croissant/ponton), 2761 ms
+[01Jan2027 20:37:31.608] [Worker-Main-3/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] radeau at 395 62 -139 (croissant/radeau_du_pecheur), 2930 ms
+[01Jan2027 20:37:35.865] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] thalven at 1998 109 673 (croissant/grotte_de_thalven), 243 ms
+[01Jan2027 20:37:36.075] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] thalven at 2615 78 -584 (croissant/grotte_de_thalven), 204 ms
+[01Jan2027 20:37:37.562] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] chateau at 5805 95 3272 (legion/chateau), 1223 ms
+[01Jan2027 20:37:38.718] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] bagne at 4374 100 2810 (legion/prison), 1155 ms
+[01Jan2027 20:37:39.746] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] chateau at 4764 91 826 (legion/chateau), 854 ms
+[01Jan2027 20:37:40.562] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] bagne at 4711 92 497 (legion/prison), 815 ms
+[01Jan2027 20:37:41.362] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] bastion at 3937 109 2186 (legion/tribunal_de_korvath), 5024 ms
+[01Jan2027 20:37:41.647] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] fuseau at 3233 92 3048 (legion/fuseau_d_ysmera), 5554 ms
+[01Jan2027 20:37:42.694] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] bastion at -1380 91 -1834 (legion/tribunal_de_korvath), 547 ms
+[01Jan2027 20:37:43.027] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] chateau at -2520 100 -338 (legion/chateau), 315 ms
+[01Jan2027 20:37:43.253] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] bagne at -2088 79 -1944 (legion/prison), 225 ms
+[01Jan2027 20:37:43.677] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] bagne at -2514 90 -903 (legion/prison), 406 ms
+[01Jan2027 20:37:44.356] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] bastion at -2287 92 -489 (legion/tribunal_de_korvath), 622 ms
+[01Jan2027 20:37:44.445] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] fosse at -782 85 -1712 (legion/grande_fosse), 2317 ms
+[01Jan2027 20:37:44.559] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] port at -653 64 -1405 (legion/port), 2463 ms
+[01Jan2027 20:37:44.908] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] port at 1598 64 2553 (legion/port), 124 ms
+[01Jan2027 20:37:45.001] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] fosse at 2620 70 447 (legion/grande_fosse), 74 ms
+[01Jan2027 20:37:45.082] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] port at 2612 64 619 (legion/port), 172 ms
+[01Jan2027 20:37:45.395] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] fosse at 2779 83 2109 (legion/grande_fosse), 310 ms
+[01Jan2027 20:37:45.476] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] port at 2557 64 2431 (legion/port), 393 ms
+[01Jan2027 20:37:46.081] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] fuseau at -1875 90 -2000 (legion/fuseau_d_ysmera), 569 ms
+[01Jan2027 20:37:46.483] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] fuseau at -1888 115 -812 (legion/fuseau_d_ysmera), 400 ms
+[01Jan2027 20:37:46.565] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] fosse at -1676 99 -1659 (legion/grande_fosse), 82 ms
+[01Jan2027 20:37:46.694] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] port at -2217 64 -1620 (legion/port), 128 ms
+[01Jan2027 20:37:46.944] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] camp at -2131 77 -1750 (legion/camp_armee), 1466 ms
+[01Jan2027 20:37:47.019] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] fosse at -2222 90 -1129 (legion/grande_fosse), 61 ms
+[01Jan2027 20:37:47.213] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] camp at -1558 109 -1037 (legion/camp_armee), 269 ms
+[01Jan2027 20:37:47.328] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] camp at -1870 135 -680 (legion/camp_armee), 114 ms
+[01Jan2027 20:37:47.604] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] bagne at -2731 87 227 (legion/prison), 273 ms
+[01Jan2027 20:37:48.052] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] bastion at -2168 103 185 (legion/tribunal_de_korvath), 448 ms
+[01Jan2027 20:37:48.616] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] fuseau at -2045 133 1087 (legion/fuseau_d_ysmera), 563 ms
+[01Jan2027 20:37:48.875] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] camp at -1838 140 52 (legion/camp_armee), 1545 ms
+[01Jan2027 20:37:49.237] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] bagne at -1978 128 2162 (legion/prison), 155 ms
+[01Jan2027 20:37:49.515] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] fosse at -1565 147 1924 (legion/grande_fosse), 472 ms
+[01Jan2027 20:37:49.575] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] camp at -1953 117 1238 (legion/camp_armee), 699 ms
+[01Jan2027 20:37:49.827] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] fosse at -1428 102 2982 (legion/grande_fosse), 56 ms
+[01Jan2027 20:37:50.044] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] camp at -1652 77 2620 (legion/camp_armee), 345 ms
+[01Jan2027 20:37:50.101] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] camp at -1390 110 -1632 (legion/camp_armee), 56 ms
+[01Jan2027 20:37:50.185] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] camp at -1284 114 -1013 (legion/camp_armee), 84 ms
+[01Jan2027 20:37:50.249] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] camp at -983 115 -672 (legion/camp_armee), 63 ms
+[01Jan2027 20:37:50.371] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] camp at -1117 90 201 (legion/camp_armee), 121 ms
+[01Jan2027 20:37:50.543] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] camp at -870 87 2154 (legion/camp_armee), 56 ms
+[01Jan2027 20:37:50.679] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] camp at -1413 86 2783 (legion/camp_armee), 135 ms
+[01Jan2027 20:37:50.910] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] camp at -476 71 -1168 (legion/camp_armee), 229 ms
+[01Jan2027 20:37:50.997] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] camp at -324 91 1904 (legion/camp_armee), 87 ms
+[01Jan2027 20:37:51.077] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] camp at -131 73 2253 (legion/camp_armee), 79 ms
+[01Jan2027 20:37:51.154] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] camp at 642 125 2084 (legion/camp_armee), 76 ms
+[01Jan2027 20:37:51.245] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] fosse at 180 93 2735 (legion/grande_fosse), 76 ms
+[01Jan2027 20:37:51.417] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] camp at 383 87 2749 (legion/camp_armee), 263 ms
+[01Jan2027 20:37:51.487] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] camp at 1000 94 2089 (legion/camp_armee), 69 ms
+[01Jan2027 20:37:51.574] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] camp at 957 167 2518 (legion/camp_armee), 86 ms
+[01Jan2027 20:37:51.648] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] camp at 2043 95 1833 (legion/camp_armee), 71 ms
+[01Jan2027 20:37:51.846] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] camp at 1970 82 2763 (legion/camp_armee), 198 ms
+[01Jan2027 20:37:52.022] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] camp at 2879 79 331 (legion/camp_armee), 173 ms
+[01Jan2027 20:37:52.127] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] camp at 2320 160 1400 (legion/camp_armee), 104 ms
+[01Jan2027 20:37:52.193] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] camp at 2405 89 1806 (legion/camp_armee), 66 ms
+[01Jan2027 20:37:52.690] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] chateau at 4823 95 5671 (legion/chateau), 451 ms
+[01Jan2027 20:37:52.929] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] bagne at 4720 107 3791 (legion/prison), 696 ms
+[01Jan2027 20:37:53.293] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] bastion at 4474 88 3554 (legion/tribunal_de_korvath), 1066 ms
+[01Jan2027 20:37:53.921] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] chateau at 6762 117 3296 (legion/chateau), 521 ms
+[01Jan2027 20:37:54.677] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] bagne at 6328 94 2329 (legion/prison), 756 ms
+[01Jan2027 20:37:55.862] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] bastion at 6533 94 2752 (legion/tribunal_de_korvath), 2493 ms
+[01Jan2027 20:37:56.537] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] chateau at 7115 93 5797 (legion/chateau), 670 ms
+[01Jan2027 20:37:57.691] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] bagne at 6306 105 3831 (legion/prison), 1152 ms
+[01Jan2027 20:37:58.850] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] bastion at 5928 109 3696 (legion/tribunal_de_korvath), 2988 ms
+[01Jan2027 20:37:59.575] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] fuseau at 4527 91 3174 (legion/fuseau_d_ysmera), 7367 ms
+[01Jan2027 20:37:59.660] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] fosse at 3324 72 2733 (legion/grande_fosse), 7453 ms
+[01Jan2027 20:37:59.806] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] camp at 2789 110 2845 (legion/camp_armee), 7612 ms
+[01Jan2027 20:37:59.929] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] camp at -2358 80 -1746 (legion/camp_armee), 65 ms
+[01Jan2027 20:38:00.062] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] mine at -1897 103 -1862 (legion/mine), 254 ms
+[01Jan2027 20:38:00.211] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] camp at -2722 83 -792 (legion/camp_armee), 143 ms
+[01Jan2027 20:38:00.267] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] mine at -2187 98 -1244 (legion/mine), 205 ms
+[01Jan2027 20:38:00.332] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] mine at -2242 113 -970 (legion/mine), 64 ms
+[01Jan2027 20:38:00.455] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] mine at -1790 93 -319 (legion/mine), 122 ms
+[01Jan2027 20:38:00.832] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] mine at -2143 95 346 (legion/mine), 376 ms
+[01Jan2027 20:38:01.240] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] port at -2063 64 2485 (legion/port), 125 ms
+[01Jan2027 20:38:01.439] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] mine at -1789 154 1824 (legion/mine), 352 ms
+[01Jan2027 20:38:01.591] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] mine at -2079 75 2379 (legion/mine), 152 ms
+[01Jan2027 20:38:01.980] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] mine at -1538 88 -1962 (legion/mine), 388 ms
+[01Jan2027 20:38:02.330] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] mine at -1560 94 -1609 (legion/mine), 350 ms
+[01Jan2027 20:38:02.463] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] mine at -1615 92 -632 (legion/mine), 132 ms
+[01Jan2027 20:38:02.536] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] mine at -1338 94 -226 (legion/mine), 72 ms
+[01Jan2027 20:38:02.715] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] mine at -1635 97 166 (legion/mine), 178 ms
+[01Jan2027 20:38:02.935] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] mine at -1669 89 649 (legion/mine), 219 ms
+[01Jan2027 20:38:03.104] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] mine at -1426 87 1670 (legion/mine), 169 ms
+[01Jan2027 20:38:03.384] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] mine at -1277 143 2016 (legion/mine), 279 ms
+[01Jan2027 20:38:03.534] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] mine at -1401 91 2688 (legion/mine), 149 ms
+[01Jan2027 20:38:03.618] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] mine at -881 68 -1845 (legion/mine), 83 ms
+[01Jan2027 20:38:03.694] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] mine at -699 71 -1584 (legion/mine), 75 ms
+[01Jan2027 20:38:04.082] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] mine at -737 98 -670 (legion/mine), 387 ms
+[01Jan2027 20:38:04.479] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] mine at -928 82 -398 (legion/mine), 396 ms
+[01Jan2027 20:38:04.616] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] mine at -840 74 497 (legion/mine), 136 ms
+[01Jan2027 20:38:04.810] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] mine at -982 77 677 (legion/mine), 193 ms
+[01Jan2027 20:38:04.997] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] mine at -712 71 1260 (legion/mine), 186 ms
+[01Jan2027 20:38:05.190] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] mine at -652 90 2067 (legion/mine), 192 ms
+[01Jan2027 20:38:05.935] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] fuseau at -922 94 3905 (legion/fuseau_d_ysmera), 720 ms
+[01Jan2027 20:38:05.993] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] fosse at -911 90 3390 (legion/grande_fosse), 786 ms
+[01Jan2027 20:38:06.054] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] mine at -925 99 2553 (legion/mine), 863 ms
+[01Jan2027 20:38:06.156] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] mine at -431 79 -1047 (legion/mine), 92 ms
+[01Jan2027 20:38:06.236] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] mine at -167 77 1501 (legion/mine), 80 ms
+[01Jan2027 20:38:06.298] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] mine at -229 89 2176 (legion/mine), 61 ms
+[01Jan2027 20:38:06.516] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] mine at -197 91 2769 (legion/mine), 217 ms
+[01Jan2027 20:38:06.634] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] mine at 133 93 1242 (legion/mine), 117 ms
+[01Jan2027 20:38:06.813] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] mine at 184 84 1967 (legion/mine), 178 ms
+[01Jan2027 20:38:06.971] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] mine at 64 89 2378 (legion/mine), 157 ms
+[01Jan2027 20:38:07.099] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] mine at 719 140 1451 (legion/mine), 127 ms
+[01Jan2027 20:38:07.211] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] mine at 858 93 1839 (legion/mine), 111 ms
+[01Jan2027 20:38:07.480] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] mine at 740 94 2549 (legion/mine), 267 ms
+[01Jan2027 20:38:07.604] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] mine at 1436 91 1513 (legion/mine), 121 ms
+[01Jan2027 20:38:07.798] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] mine at 1346 104 1973 (legion/mine), 193 ms
+[01Jan2027 20:38:07.908] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] port at 1397 64 2757 (legion/port), 106 ms
+[01Jan2027 20:38:08.220] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] mine at 1598 79 2689 (legion/mine), 422 ms
+[01Jan2027 20:38:08.349] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] mine at 2219 70 826 (legion/mine), 126 ms
+[01Jan2027 20:38:08.560] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] mine at 2163 89 1373 (legion/mine), 209 ms
+[01Jan2027 20:38:08.770] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] mine at 1900 83 1835 (legion/mine), 210 ms
+[01Jan2027 20:38:09.143] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] mine at 1962 75 2398 (legion/mine), 372 ms
+[01Jan2027 20:38:09.573] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] mine at 2593 67 313 (legion/mine), 427 ms
+[01Jan2027 20:38:09.748] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] mine at 2399 74 770 (legion/mine), 174 ms
+[01Jan2027 20:38:09.851] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] mine at 2449 79 1229 (legion/mine), 102 ms
+[01Jan2027 20:38:10.089] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] port at 3302 64 2464 (legion/port), 119 ms
+[01Jan2027 20:38:10.592] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] mine at 2492 94 1943 (legion/mine), 740 ms
+[01Jan2027 20:38:10.823] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] mine at 2465 110 2689 (legion/mine), 230 ms
+[01Jan2027 20:38:10.948] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] mine_du_croissant at 1326 65 -899 (legion/mine_du_croissant), 63 ms
+[01Jan2027 20:38:11.065] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] mine_du_croissant at 1711 111 494 (legion/mine_du_croissant), 96 ms
+[01Jan2027 20:38:11.434] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] mine_du_croissant at 1372 92 772 (legion/mine_du_croissant), 368 ms
+[01Jan2027 20:38:11.527] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] mine_du_croissant at 2503 69 -330 (legion/mine_du_croissant), 85 ms
+[01Jan2027 20:38:11.584] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] mine_du_croissant at 2161 70 472 (legion/mine_du_croissant), 55 ms
+[01Jan2027 20:38:11.746] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] refuge at 1626 110 508 (croissant/refuge), 63 ms
+[01Jan2027 20:38:11.818] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] refuge at 1314 91 668 (croissant/refuge), 71 ms
+[01Jan2027 20:38:12.741] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] village at 277 68 -1874 (village), 684 ms
+[01Jan2027 20:38:13.164] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] village at 894 66 -1866 (village), 414 ms
+[01Jan2027 20:38:14.930] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] village at 1320 66 -1854 (village), 1755 ms
+[01Jan2027 20:38:15.199] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] village at 1391 64 -1347 (hameau), 268 ms
+[01Jan2027 20:38:15.508] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] village at 1324 64 -722 (hameau), 308 ms
+[01Jan2027 20:38:16.933] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] village at 1849 75 -1765 (hameau), 1408 ms
+[01Jan2027 20:38:17.638] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] village at 1974 77 -1269 (village), 705 ms
+[01Jan2027 20:38:17.936] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] village at 1946 67 -871 (hameau), 297 ms
+[01Jan2027 20:38:18.230] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] village at 2590 64 -1781 (hameau), 282 ms
+[01Jan2027 20:38:18.626] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] village at 2566 67 -1433 (bourg), 394 ms
+[01Jan2027 20:38:19.033] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] village at 2510 68 -949 (hameau), 406 ms
+[01Jan2027 20:38:19.203] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] avant_poste at -2154 95 -2110 (legion/avant_poste), 156 ms
+[01Jan2027 20:38:19.269] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] avant_poste at -2001 71 -1689 (legion/avant_poste), 65 ms
+[01Jan2027 20:38:19.341] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] mine at -2388 79 -1557 (legion/mine), 67 ms
+[01Jan2027 20:38:19.395] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] avant_poste at -2217 95 -1354 (legion/avant_poste), 125 ms
+[01Jan2027 20:38:19.470] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] camp at -2444 87 -567 (legion/camp_armee), 72 ms
+[01Jan2027 20:38:19.745] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] mine at -2478 87 -677 (legion/mine), 274 ms
+[01Jan2027 20:38:19.805] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] avant_poste at -2208 120 -797 (legion/avant_poste), 409 ms
+[01Jan2027 20:38:19.905] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] avant_poste at -2118 135 -399 (legion/avant_poste), 100 ms
+[01Jan2027 20:38:20.215] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] avant_poste at -2122 111 74 (legion/avant_poste), 309 ms
+[01Jan2027 20:38:20.364] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] avant_poste at -2314 110 542 (legion/avant_poste), 148 ms
+[01Jan2027 20:38:20.506] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] avant_poste at -2253 92 1006 (legion/avant_poste), 142 ms
+[01Jan2027 20:38:20.592] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] avant_poste at -2176 89 2316 (legion/avant_poste), 80 ms
+[01Jan2027 20:38:20.766] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] avant_poste at -1719 110 -1989 (legion/avant_poste), 98 ms
+[01Jan2027 20:38:20.833] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] avant_poste at -1816 89 -1649 (legion/avant_poste), 67 ms
+[01Jan2027 20:38:20.907] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] avant_poste at -1560 125 -1330 (legion/avant_poste), 74 ms
+[01Jan2027 20:38:20.978] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] avant_poste at -1500 101 -693 (legion/avant_poste), 70 ms
+[01Jan2027 20:38:21.066] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] avant_poste at -1614 159 -41 (legion/avant_poste), 87 ms
+[01Jan2027 20:38:21.129] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] avant_poste at -1763 123 154 (legion/avant_poste), 63 ms
+[01Jan2027 20:38:21.207] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] avant_poste at -1612 92 620 (legion/avant_poste), 77 ms
+[01Jan2027 20:38:21.308] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] avant_poste at -1787 75 1214 (legion/avant_poste), 101 ms
+[01Jan2027 20:38:21.508] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] avant_poste at -1826 126 2145 (legion/avant_poste), 68 ms
+[01Jan2027 20:38:21.838] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] camp at -921 102 2996 (legion/camp_armee), 323 ms
+[01Jan2027 20:38:21.950] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] mine at -1256 93 3081 (legion/mine), 440 ms
+[01Jan2027 20:38:22.013] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] avant_poste at -1599 80 2817 (legion/avant_poste), 503 ms
+[01Jan2027 20:38:22.110] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] mine_du_croissant at -1056 87 -2411 (legion/mine_du_croissant), 94 ms
+[01Jan2027 20:38:22.217] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] refuge at -1039 66 -2160 (croissant/refuge), 106 ms
+[01Jan2027 20:38:22.272] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] avant_poste at -1266 78 -1968 (legion/avant_poste), 259 ms
+[01Jan2027 20:38:22.330] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] avant_poste at -1072 95 -1596 (legion/avant_poste), 57 ms
+[01Jan2027 20:38:22.387] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] avant_poste at -1040 122 -1199 (legion/avant_poste), 56 ms
+[01Jan2027 20:38:22.440] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] avant_poste at -1237 105 -815 (legion/avant_poste), 53 ms
+[01Jan2027 20:38:22.498] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] avant_poste at -1232 93 -228 (legion/avant_poste), 57 ms
+[01Jan2027 20:38:22.559] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] avant_poste at -1229 87 252 (legion/avant_poste), 60 ms
+[01Jan2027 20:38:22.618] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] avant_poste at -1212 144 530 (legion/avant_poste), 59 ms
+[01Jan2027 20:38:22.768] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] avant_poste at -1026 96 1813 (legion/avant_poste), 53 ms
+[01Jan2027 20:38:22.823] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] avant_poste at -1308 69 2295 (legion/avant_poste), 54 ms
+[01Jan2027 20:38:22.911] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] avant_poste at -1298 189 2516 (legion/avant_poste), 87 ms
+[01Jan2027 20:38:22.974] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] avant_poste at -812 87 -1482 (legion/avant_poste), 62 ms
+[01Jan2027 20:38:23.037] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] avant_poste at -619 101 -1077 (legion/avant_poste), 62 ms
+[01Jan2027 20:38:23.092] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] avant_poste at -818 89 -647 (legion/avant_poste), 54 ms
+[01Jan2027 20:38:23.156] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] avant_poste at -671 78 -221 (legion/avant_poste), 64 ms
+[01Jan2027 20:38:23.227] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] avant_poste at -521 108 411 (legion/avant_poste), 70 ms
+[01Jan2027 20:38:23.305] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] avant_poste at -766 95 635 (legion/avant_poste), 78 ms
+[01Jan2027 20:38:23.422] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] avant_poste at -545 91 1702 (legion/avant_poste), 57 ms
+[01Jan2027 20:38:23.483] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] avant_poste at -526 103 2300 (legion/avant_poste), 60 ms
+[01Jan2027 20:38:23.553] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] avant_poste at -674 108 2642 (legion/avant_poste), 69 ms
+[01Jan2027 20:38:23.641] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] avant_poste at -438 110 -921 (legion/avant_poste), 80 ms
+[01Jan2027 20:38:23.735] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] avant_poste at -198 85 1158 (legion/avant_poste), 93 ms
+[01Jan2027 20:38:23.789] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] avant_poste at -184 90 1801 (legion/avant_poste), 54 ms
+[01Jan2027 20:38:23.847] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] avant_poste at -168 95 2079 (legion/avant_poste), 57 ms
+[01Jan2027 20:38:23.902] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] avant_poste at -303 92 2732 (legion/avant_poste), 55 ms
+[01Jan2027 20:38:23.966] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] avant_poste at 381 111 1373 (legion/avant_poste), 61 ms
+[01Jan2027 20:38:24.155] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] avant_poste at 77 86 1870 (legion/avant_poste), 187 ms
+[01Jan2027 20:38:24.274] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] avant_poste at 79 94 1994 (legion/avant_poste), 118 ms
+[01Jan2027 20:38:24.406] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] camp at 282 91 3163 (legion/camp_armee), 121 ms
+[01Jan2027 20:38:24.561] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] mine at 112 92 2993 (legion/mine), 277 ms
+[01Jan2027 20:38:24.636] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] avant_poste at 415 77 2825 (legion/avant_poste), 361 ms
+[01Jan2027 20:38:24.705] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] avant_poste at 662 101 914 (legion/avant_poste), 67 ms
+[01Jan2027 20:38:24.766] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] avant_poste at 814 94 1071 (legion/avant_poste), 60 ms
+[01Jan2027 20:38:24.824] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] avant_poste at 659 93 1687 (legion/avant_poste), 57 ms
+[01Jan2027 20:38:24.879] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] avant_poste at 608 95 2308 (legion/avant_poste), 54 ms
+[01Jan2027 20:38:24.939] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] avant_poste at 633 119 2446 (legion/avant_poste), 60 ms
+[01Jan2027 20:38:25.010] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] avant_poste at 1053 103 729 (legion/avant_poste), 66 ms
+[01Jan2027 20:38:25.071] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] avant_poste at 1347 104 1344 (legion/avant_poste), 61 ms
+[01Jan2027 20:38:25.130] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] avant_poste at 1148 133 1602 (legion/avant_poste), 58 ms
+[01Jan2027 20:38:25.199] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] avant_poste at 1061 98 1987 (legion/avant_poste), 68 ms
+[01Jan2027 20:38:25.284] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] avant_poste at 1066 110 2701 (legion/avant_poste), 85 ms
+[01Jan2027 20:38:25.358] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] avant_poste at 1642 92 905 (legion/avant_poste), 70 ms
+[01Jan2027 20:38:25.429] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] avant_poste at 1516 97 1308 (legion/avant_poste), 70 ms
+[01Jan2027 20:38:25.489] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] avant_poste at 1595 90 1477 (legion/avant_poste), 60 ms
+[01Jan2027 20:38:25.546] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] avant_poste at 1570 82 2165 (legion/avant_poste), 56 ms
+[01Jan2027 20:38:25.621] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] avant_poste at 1488 85 2742 (legion/avant_poste), 75 ms
+[01Jan2027 20:38:25.690] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] avant_poste at 2071 93 868 (legion/avant_poste), 65 ms
+[01Jan2027 20:38:25.751] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] avant_poste at 2251 109 1163 (legion/avant_poste), 60 ms
+[01Jan2027 20:38:25.813] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] avant_poste at 2144 92 1667 (legion/avant_poste), 61 ms
+[01Jan2027 20:38:25.867] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] avant_poste at 1964 75 1997 (legion/avant_poste), 54 ms
+[01Jan2027 20:38:25.927] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] avant_poste at 2054 70 2452 (legion/avant_poste), 59 ms
+[01Jan2027 20:38:26.003] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] avant_poste at 2670 72 287 (legion/avant_poste), 71 ms
+[01Jan2027 20:38:26.065] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] avant_poste at 2507 70 563 (legion/avant_poste), 62 ms
+[01Jan2027 20:38:26.135] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] avant_poste at 2582 95 1203 (legion/avant_poste), 69 ms
+[01Jan2027 20:38:26.206] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] avant_poste at 2560 91 1820 (legion/avant_poste), 70 ms
+[01Jan2027 20:38:26.263] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] avant_poste at 2457 63 2316 (legion/avant_poste), 57 ms
+[01Jan2027 20:38:26.362] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] camp at 2868 93 3201 (legion/camp_armee), 68 ms
+[01Jan2027 20:38:26.496] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] mine at 2568 77 3197 (legion/mine), 210 ms
+[01Jan2027 20:38:26.758] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] camp at 3633 105 2625 (legion/camp_armee), 252 ms
+[01Jan2027 20:38:27.127] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] mine at 2998 80 2368 (legion/mine), 631 ms
+[01Jan2027 20:38:27.669] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] fuseau at 4213 83 3687 (legion/fuseau_d_ysmera), 523 ms
+[01Jan2027 20:38:27.733] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] camp at 3381 84 3199 (legion/camp_armee), 591 ms
+[01Jan2027 20:38:28.016] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] mine at 2967 99 3164 (legion/mine), 888 ms
+[01Jan2027 20:38:28.112] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] avant_poste at 2554 121 2594 (legion/avant_poste), 1848 ms
+[01Jan2027 20:38:28.309] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] puits_abandonne at -2062 148 -1286 (legion/puits_abandonne), 67 ms
+[01Jan2027 20:38:28.511] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] puits_abandonne at -2078 107 -918 (legion/puits_abandonne), 201 ms
+[01Jan2027 20:38:28.578] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] puits_abandonne at -2145 92 -69 (legion/puits_abandonne), 67 ms
+[01Jan2027 20:38:28.657] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] puits_abandonne at -1817 94 325 (legion/puits_abandonne), 78 ms
+[01Jan2027 20:38:28.813] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] puits_abandonne at -1663 91 1358 (legion/puits_abandonne), 83 ms
+[01Jan2027 20:38:28.933] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] puits_abandonne at -1660 159 2043 (legion/puits_abandonne), 119 ms
+[01Jan2027 20:38:29.098] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] puits_abandonne at -1498 102 -1773 (legion/puits_abandonne), 71 ms
+[01Jan2027 20:38:29.163] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] puits_abandonne at -1188 107 -1481 (legion/puits_abandonne), 64 ms
+[01Jan2027 20:38:29.232] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] puits_abandonne at -1481 113 -914 (legion/puits_abandonne), 69 ms
+[01Jan2027 20:38:29.322] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] puits_abandonne at -1239 89 -370 (legion/puits_abandonne), 89 ms
+[01Jan2027 20:38:29.382] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] puits_abandonne at -1310 95 410 (legion/puits_abandonne), 59 ms
+[01Jan2027 20:38:29.450] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] puits_abandonne at -1561 131 980 (legion/puits_abandonne), 68 ms
+[01Jan2027 20:38:29.562] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] puits_abandonne at -1369 161 1243 (legion/puits_abandonne), 111 ms
+[01Jan2027 20:38:29.707] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] puits_abandonne at -1195 161 2001 (legion/puits_abandonne), 144 ms
+[01Jan2027 20:38:29.776] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] puits_abandonne at -1167 94 2413 (legion/puits_abandonne), 68 ms
+[01Jan2027 20:38:29.843] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] puits_abandonne at -957 80 -1730 (legion/puits_abandonne), 67 ms
+[01Jan2027 20:38:29.907] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] puits_abandonne at -584 74 -1225 (legion/puits_abandonne), 63 ms
+[01Jan2027 20:38:29.972] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] puits_abandonne at -934 97 -1015 (legion/puits_abandonne), 64 ms
+[01Jan2027 20:38:30.034] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] puits_abandonne at -682 86 -101 (legion/puits_abandonne), 61 ms
+[01Jan2027 20:38:30.099] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] puits_abandonne at -1007 94 75 (legion/puits_abandonne), 64 ms
+[01Jan2027 20:38:30.172] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] puits_abandonne at -710 132 944 (legion/puits_abandonne), 73 ms
+[01Jan2027 20:38:30.231] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] puits_abandonne at -966 86 1138 (legion/puits_abandonne), 58 ms
+[01Jan2027 20:38:30.311] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] puits_abandonne at -728 92 1887 (legion/puits_abandonne), 80 ms
+[01Jan2027 20:38:30.396] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] puits_abandonne at -975 86 2211 (legion/puits_abandonne), 84 ms
+[01Jan2027 20:38:30.467] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] puits_abandonne at -519 118 -714 (legion/puits_abandonne), 65 ms
+[01Jan2027 20:38:30.554] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] puits_abandonne at -379 94 585 (legion/puits_abandonne), 87 ms
+[01Jan2027 20:38:30.623] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] puits_abandonne at -179 131 1278 (legion/puits_abandonne), 68 ms
+[01Jan2027 20:38:30.709] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] puits_abandonne at -234 87 1729 (legion/puits_abandonne), 85 ms
+[01Jan2027 20:38:30.769] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] puits_abandonne at -63 94 2414 (legion/puits_abandonne), 59 ms
+[01Jan2027 20:38:30.833] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] puits_abandonne at 502 91 756 (legion/puits_abandonne), 63 ms
+[01Jan2027 20:38:30.903] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] puits_abandonne at 142 107 1533 (legion/puits_abandonne), 69 ms
+[01Jan2027 20:38:30.965] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] puits_abandonne at 37 85 1719 (legion/puits_abandonne), 61 ms
+[01Jan2027 20:38:31.041] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] puits_abandonne at 436 110 2669 (legion/puits_abandonne), 75 ms
+[01Jan2027 20:38:31.142] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] puits_abandonne at 764 97 437 (legion/puits_abandonne), 99 ms
+[01Jan2027 20:38:31.206] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] puits_abandonne at 616 96 833 (legion/puits_abandonne), 63 ms
+[01Jan2027 20:38:31.263] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] puits_abandonne at 1029 102 1484 (legion/puits_abandonne), 57 ms
+[01Jan2027 20:38:31.323] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] puits_abandonne at 594 93 1793 (legion/puits_abandonne), 59 ms
+[01Jan2027 20:38:31.399] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] puits_abandonne at 827 94 2426 (legion/puits_abandonne), 75 ms
+[01Jan2027 20:38:31.495] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] puits_abandonne at 1112 108 673 (legion/puits_abandonne), 92 ms
+[01Jan2027 20:38:31.556] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] puits_abandonne at 1228 123 1582 (legion/puits_abandonne), 60 ms
+[01Jan2027 20:38:31.736] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] puits_abandonne at 1391 79 2051 (legion/puits_abandonne), 180 ms
+[01Jan2027 20:38:31.793] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] puits_abandonne at 1291 94 2200 (legion/puits_abandonne), 56 ms
+[01Jan2027 20:38:31.860] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] puits_abandonne at 1761 125 917 (legion/puits_abandonne), 63 ms
+[01Jan2027 20:38:31.940] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] puits_abandonne at 1722 129 1346 (legion/puits_abandonne), 79 ms
+[01Jan2027 20:38:31.998] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] puits_abandonne at 1760 73 1788 (legion/puits_abandonne), 58 ms
+[01Jan2027 20:38:32.059] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] puits_abandonne at 1886 75 2654 (legion/puits_abandonne), 60 ms
+[01Jan2027 20:38:32.233] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] puits_abandonne at 2309 158 1282 (legion/puits_abandonne), 141 ms
+[01Jan2027 20:38:32.293] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] puits_abandonne at 2241 69 2106 (legion/puits_abandonne), 60 ms
+[01Jan2027 20:38:32.381] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] puits_abandonne at 2534 68 2324 (legion/puits_abandonne), 88 ms
+[01Jan2027 20:38:32.547] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] puits_abandonne at -2316 71 -1825 (legion/puits_abandonne), 63 ms
+[01Jan2027 20:38:32.641] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] tour at -2028 64 -1814 (legion/tour_de_garde), 159 ms
+[01Jan2027 20:38:32.723] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] tour at -2035 64 -1504 (legion/tour_de_garde), 82 ms
+[01Jan2027 20:38:33.256] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] tour at -2150 64 650 (legion/tour_de_garde), 137 ms
+[01Jan2027 20:38:33.469] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] tour at -1969 64 2534 (legion/tour_de_garde), 72 ms
+[01Jan2027 20:38:34.219] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] tour at -1772 64 1007 (legion/tour_de_garde), 82 ms
+[01Jan2027 20:38:35.429] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] tour at -1537 64 2204 (legion/tour_de_garde), 98 ms
+[01Jan2027 20:38:35.618] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] tour at -1049 64 -1886 (legion/tour_de_garde), 120 ms
+[01Jan2027 20:38:36.628] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] tour at -805 64 -1337 (legion/tour_de_garde), 263 ms
+[01Jan2027 20:38:36.722] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] tour at -716 64 -1241 (legion/tour_de_garde), 93 ms
+[01Jan2027 20:38:37.189] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] tour at -709 64 1369 (legion/tour_de_garde), 82 ms
+[01Jan2027 20:38:37.502] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] tour at -476 64 -1284 (legion/tour_de_garde), 87 ms
+[01Jan2027 20:38:37.620] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] tour at -480 64 -1260 (legion/tour_de_garde), 118 ms
+[01Jan2027 20:38:37.708] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] tour at -356 64 -701 (legion/tour_de_garde), 87 ms
+[01Jan2027 20:38:38.523] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] tour at -197 64 -460 (legion/tour_de_garde), 81 ms
+[01Jan2027 20:38:41.614] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] tour at 1584 64 2317 (legion/tour_de_garde), 87 ms
+[01Jan2027 20:38:41.969] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] tour at 1693 64 1750 (legion/tour_de_garde), 114 ms
+[01Jan2027 20:38:42.047] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] tour at 1682 64 2050 (legion/tour_de_garde), 77 ms
+[01Jan2027 20:38:42.214] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] tour at 1759 64 2305 (legion/tour_de_garde), 167 ms
+[01Jan2027 20:38:42.701] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] tour at 2060 64 2040 (legion/tour_de_garde), 169 ms
+[01Jan2027 20:38:42.782] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] tour at 2077 64 2376 (legion/tour_de_garde), 81 ms
+[01Jan2027 20:38:42.879] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] tour at 2513 64 480 (legion/tour_de_garde), 91 ms
+[01Jan2027 20:38:42.970] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] tour at 2290 64 904 (legion/tour_de_garde), 91 ms
+[01Jan2027 20:38:43.213] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] tour at 2526 64 1529 (legion/tour_de_garde), 116 ms
+[01Jan2027 20:38:43.386] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] tour at 2403 64 2210 (legion/tour_de_garde), 94 ms
+[01Jan2027 20:38:43.464] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] tour at 2474 64 2382 (legion/tour_de_garde), 77 ms
+[01Jan2027 20:38:43.556] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] grand_cercle at -1191 70 -2039 (croissant/grand_cercle), 72 ms
+[01Jan2027 20:38:44.105] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] grand_cercle at 1792 72 485 (croissant/grand_cercle), 71 ms
+[01Jan2027 20:38:44.194] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] grand_cercle at 1745 114 580 (croissant/grand_cercle), 88 ms
+[01Jan2027 20:38:44.323] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] mine_du_croissant at 2638 88 -187 (legion/mine_du_croissant), 94 ms
+[01Jan2027 20:38:44.547] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] refuge at 2593 68 -328 (croissant/refuge), 224 ms
+[01Jan2027 20:38:44.927] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] mine_du_croissant at -819 70 -2929 (legion/mine_du_croissant), 74 ms
+[01Jan2027 20:38:45.078] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] refuge at -904 78 -2957 (croissant/refuge), 236 ms
+[01Jan2027 20:38:45.233] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] campement at -1175 70 -2162 (croissant/campement), 401 ms
+[01Jan2027 20:38:45.540] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] campement at 816 69 205 (croissant/campement), 85 ms
+[01Jan2027 20:38:45.648] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] campement at 1068 65 -758 (croissant/campement), 85 ms
+[01Jan2027 20:38:45.724] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] campement at 1196 70 -373 (croissant/campement), 76 ms
+[01Jan2027 20:38:46.726] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] campement at 1524 156 795 (croissant/campement), 445 ms
+[01Jan2027 20:38:46.879] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] campement at 1673 114 399 (croissant/campement), 71 ms
+[01Jan2027 20:38:47.289] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] campement at 1811 133 754 (croissant/campement), 410 ms
+[01Jan2027 20:38:47.416] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] campement at 2114 82 470 (croissant/campement), 81 ms
+[01Jan2027 20:38:47.631] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] campement at 2523 74 -515 (croissant/campement), 65 ms
+[01Jan2027 20:38:51.000] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] chantier at 1816 62 -400 (croissant/chantier_du_radeau), 91 ms
+[01Jan2027 20:38:52.698] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] village at 2837 71 -718 (hameau), 373 ms
+[01Jan2027 20:38:52.944] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] grand_cercle at 2865 69 -406 (croissant/grand_cercle), 68 ms
+[01Jan2027 20:38:53.189] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] campement at 2621 71 -79 (croissant/campement), 167 ms
+[01Jan2027 20:38:53.463] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] chantier at 2455 62 -216 (croissant/chantier_du_radeau), 174 ms
+[01Jan2027 20:38:53.983] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] ponton at -1716 62 -2196 (croissant/ponton), 282 ms
+[01Jan2027 20:38:54.090] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] ponton at -1489 62 -2059 (croissant/ponton), 82 ms
+[01Jan2027 20:38:54.196] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] ponton at -901 62 -2140 (croissant/ponton), 83 ms
+[01Jan2027 20:38:54.414] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] ponton at -756 62 -1816 (croissant/ponton), 96 ms
+[01Jan2027 20:38:55.732] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] village at 293 69 -2586 (village), 1227 ms
+[01Jan2027 20:38:57.162] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] ponton at -7 62 -1696 (croissant/ponton), 78 ms
+[01Jan2027 20:38:57.771] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] ponton at 669 62 93 (croissant/ponton), 78 ms
+[01Jan2027 20:38:57.877] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] ponton at 1062 62 -341 (croissant/ponton), 86 ms
+[01Jan2027 20:38:58.128] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] ponton at 1422 62 -329 (croissant/ponton), 112 ms
+[01Jan2027 20:38:58.471] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] ponton at 1340 62 515 (croissant/ponton), 245 ms
+[01Jan2027 20:38:58.594] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] ponton at 1567 62 -304 (croissant/ponton), 81 ms
+[01Jan2027 20:38:58.671] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] ponton at 1700 62 355 (croissant/ponton), 76 ms
+[01Jan2027 20:38:59.103] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] ponton at 2271 62 -461 (croissant/ponton), 86 ms
+[01Jan2027 20:38:59.596] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] ponton at 2168 62 536 (croissant/ponton), 269 ms
+[01Jan2027 20:38:59.845] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] ponton at 2492 62 -558 (croissant/ponton), 230 ms
+[01Jan2027 20:39:00.074] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] ponton at 2553 62 -157 (croissant/ponton), 228 ms
+[01Jan2027 20:39:01.531] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] bastion at 4727 92 1053 (legion/tribunal_de_korvath), 1362 ms
+[01Jan2027 20:39:01.737] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] thalven at 5913 91 863 (croissant/grotte_de_thalven), 86 ms
+[01Jan2027 20:39:02.145] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] bagne at 5540 96 1194 (legion/prison), 407 ms
+[01Jan2027 20:39:02.810] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] bastion at 5254 113 1546 (legion/tribunal_de_korvath), 1169 ms
+[01Jan2027 20:39:03.573] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] fuseau at 4051 95 986 (legion/fuseau_d_ysmera), 2014 ms
+[01Jan2027 20:39:03.630] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] camp at 3438 89 135 (legion/camp_armee), 3528 ms
+[01Jan2027 20:39:03.914] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] mine at 3159 102 340 (legion/mine), 283 ms
+[01Jan2027 20:39:03.995] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] avant_poste at 3251 103 240 (legion/avant_poste), 75 ms
+[01Jan2027 20:39:04.246] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] puits_abandonne at 2989 81 432 (legion/puits_abandonne), 4148 ms
+[01Jan2027 20:39:04.675] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_croissant at -1850 117 -2275 (croissant/champ_perdu), 162 ms
+[01Jan2027 20:39:04.775] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_croissant at -1680 85 -2139 (croissant/caleche_brisee), 61 ms
+[01Jan2027 20:39:04.844] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_croissant at -1560 92 -2072 (croissant/halte), 68 ms
+[01Jan2027 20:39:05.024] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_croissant at -1103 68 -1984 (croissant/caleche_brisee), 71 ms
+[01Jan2027 20:39:05.115] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_croissant at -844 65 -2145 (croissant/champ_perdu), 56 ms
+[01Jan2027 20:39:05.224] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_croissant at -703 70 -1752 (croissant/caleche_brisee), 53 ms
+[01Jan2027 20:39:05.389] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_croissant at -133 69 -2227 (croissant/caleche_brisee), 54 ms
+[01Jan2027 20:39:05.603] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_croissant at -72 62 -1854 (croissant/caleche_brisee), 214 ms
+[01Jan2027 20:39:05.812] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_croissant at 508 70 61 (croissant/halte), 62 ms
+[01Jan2027 20:39:05.921] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_croissant at 718 73 146 (croissant/cercle_de_veille), 68 ms
+[01Jan2027 20:39:06.058] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_croissant at 1029 67 -349 (croissant/halte), 60 ms
+[01Jan2027 20:39:06.126] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_croissant at 1085 71 412 (croissant/caleche_brisee), 56 ms
+[01Jan2027 20:39:06.244] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_croissant at 1271 63 -361 (croissant/champ_perdu), 66 ms
+[01Jan2027 20:39:06.401] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_croissant at 1275 88 745 (croissant/caleche_brisee), 141 ms
+[01Jan2027 20:39:06.490] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_croissant at 1470 65 -310 (croissant/halte), 58 ms
+[01Jan2027 20:39:06.548] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_croissant at 1512 109 495 (croissant/caleche_brisee), 54 ms
+[01Jan2027 20:39:06.722] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_croissant at 1574 118 424 (croissant/caleche_brisee), 77 ms
+[01Jan2027 20:39:06.784] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_croissant at 1627 110 602 (croissant/caleche_brisee), 61 ms
+[01Jan2027 20:39:06.852] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_croissant at 1685 91 794 (croissant/cercle_de_veille), 68 ms
+[01Jan2027 20:39:06.942] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_croissant at 1763 65 -346 (croissant/halte), 58 ms
+[01Jan2027 20:39:07.006] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_croissant at 1795 102 529 (croissant/caleche_brisee), 57 ms
+[01Jan2027 20:39:07.076] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_croissant at 1771 135 713 (croissant/champ_perdu), 69 ms
+[01Jan2027 20:39:07.148] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_croissant at 1791 138 799 (croissant/caleche_brisee), 71 ms
+[01Jan2027 20:39:07.242] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_croissant at 1972 71 416 (croissant/champ_perdu), 56 ms
+[01Jan2027 20:39:07.451] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_croissant at 2408 73 -527 (croissant/caleche_brisee), 63 ms
+[01Jan2027 20:39:07.703] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] radeau at -1550 62 -2206 (croissant/radeau_epave), 106 ms
+[01Jan2027 20:39:07.975] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] radeau at -760 62 -2264 (croissant/radeau_epave), 159 ms
+[01Jan2027 20:39:08.624] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] radeau at -589 62 -2253 (croissant/radeau_du_pecheur), 619 ms
+[01Jan2027 20:39:09.404] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at -91 69 -2239 (val/moulin), 61 ms
+[01Jan2027 20:39:09.462] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at -116 65 -1973 (val/tour_ruine), 57 ms
+[01Jan2027 20:39:09.523] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at -91 67 -1907 (val/champ_abandonne), 61 ms
+[01Jan2027 20:39:09.602] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 301 72 -2144 (val/cercle_pierres), 60 ms
+[01Jan2027 20:39:09.706] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 233 63 -1687 (val/tour_ruine), 59 ms
+[01Jan2027 20:39:09.801] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 385 104 -2156 (val/puits), 51 ms
+[01Jan2027 20:39:09.853] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 440 63 -1810 (val/oratoire), 52 ms
+[01Jan2027 20:39:09.983] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 483 67 -1652 (val/champ_abandonne), 129 ms
+[01Jan2027 20:39:10.043] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 450 66 -1536 (val/tour_ruine), 59 ms
+[01Jan2027 20:39:10.129] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 488 63 -1170 (val/ponton), 84 ms
+[01Jan2027 20:39:10.191] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 479 67 -1012 (val/ferme_isolee), 62 ms
+[01Jan2027 20:39:10.253] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 623 69 -1898 (val/bucheron), 52 ms
+[01Jan2027 20:39:10.312] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 604 64 -1694 (val/cabane_arbre), 58 ms
+[01Jan2027 20:39:10.369] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 567 67 -1537 (val/bucheron), 56 ms
+[01Jan2027 20:39:10.445] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 666 63 -1269 (val/ponton), 75 ms
+[01Jan2027 20:39:10.508] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 565 67 -1014 (val/abri_voyageur), 63 ms
+[01Jan2027 20:39:11.375] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] village at 969 93 -2595 (hameau), 854 ms
+[01Jan2027 20:39:11.436] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 789 67 -2236 (val/cabane_arbre), 919 ms
+[01Jan2027 20:39:13.017] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 818 70 -1617 (val/abri_voyageur), 53 ms
+[01Jan2027 20:39:13.072] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 745 68 -1489 (val/bucheron), 55 ms
+[01Jan2027 20:39:13.131] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 789 64 -1275 (val/oratoire), 58 ms
+[01Jan2027 20:39:13.202] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 913 63 -2142 (val/moulin), 62 ms
+[01Jan2027 20:39:13.263] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 1002 71 -1907 (val/cabane_arbre), 61 ms
+[01Jan2027 20:39:13.337] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 996 64 -1635 (val/bucheron), 73 ms
+[01Jan2027 20:39:13.429] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 960 70 -1009 (val/champ_abandonne), 55 ms
+[01Jan2027 20:39:13.483] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 1008 63 -852 (val/abri_voyageur), 53 ms
+[01Jan2027 20:39:13.540] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 1025 66 -565 (val/champ_abandonne), 57 ms
+[01Jan2027 20:39:13.602] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 1008 63 -421 (val/puits), 61 ms
+[01Jan2027 20:39:13.901] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] village at 1240 66 -2599 (hameau), 290 ms
+[01Jan2027 20:39:13.963] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 1161 67 -2203 (val/bucheron), 352 ms
+[01Jan2027 20:39:14.061] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 1195 65 -2036 (val/champ_abandonne), 98 ms
+[01Jan2027 20:39:14.121] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 1120 66 -1795 (val/estive), 59 ms
+[01Jan2027 20:39:14.182] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 1109 67 -1663 (val/ferme_brulee), 60 ms
+[01Jan2027 20:39:14.236] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 1165 71 -1485 (val/moulin), 53 ms
+[01Jan2027 20:39:14.292] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 1202 68 -1348 (val/cercle_pierres), 56 ms
+[01Jan2027 20:39:14.347] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 1155 69 -1121 (val/tour_ruine), 54 ms
+[01Jan2027 20:39:14.411] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 1155 68 -1007 (val/bucheron), 63 ms
+[01Jan2027 20:39:14.488] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 1109 68 -841 (val/bucheron), 77 ms
+[01Jan2027 20:39:14.550] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 1201 63 -567 (val/abri_voyageur), 60 ms
+[01Jan2027 20:39:14.616] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 1297 70 -1980 (val/abri_voyageur), 58 ms
+[01Jan2027 20:39:14.717] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 1351 64 -1626 (val/ferme_isolee), 60 ms
+[01Jan2027 20:39:14.774] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 1283 69 -1301 (val/abri_voyageur), 56 ms
+[01Jan2027 20:39:14.832] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 1267 75 -1147 (val/cercle_pierres), 57 ms
+[01Jan2027 20:39:15.010] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 1260 69 -568 (val/abri_voyageur), 111 ms
+[01Jan2027 20:39:15.065] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 1351 70 -466 (val/estive), 54 ms
+[01Jan2027 20:39:18.249] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] village at 1838 72 -2316 (hameau), 3175 ms
+[01Jan2027 20:39:18.304] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 1517 72 -2156 (val/estive), 3231 ms
+[01Jan2027 20:39:18.369] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 1462 67 -2013 (val/tour_ruine), 65 ms
+[01Jan2027 20:39:18.428] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 1493 64 -1863 (val/puits), 58 ms
+[01Jan2027 20:39:18.494] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 1525 70 -1661 (val/bucheron), 66 ms
+[01Jan2027 20:39:18.561] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 1439 64 -1116 (val/oratoire), 66 ms
+[01Jan2027 20:39:18.630] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 1440 67 -953 (val/cercle_pierres), 68 ms
+[01Jan2027 20:39:18.693] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 1454 64 -812 (val/oratoire), 62 ms
+[01Jan2027 20:39:18.755] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 1540 72 -654 (val/oratoire), 61 ms
+[01Jan2027 20:39:18.839] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 1551 67 -436 (val/oratoire), 84 ms
+[01Jan2027 20:39:18.906] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 1623 66 -2159 (val/moulin), 58 ms
+[01Jan2027 20:39:18.962] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 1682 69 -2061 (val/moulin), 55 ms
+[01Jan2027 20:39:19.022] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 1618 71 -1811 (val/ferme_brulee), 59 ms
+[01Jan2027 20:39:19.084] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 1613 63 -1306 (val/abri_voyageur), 62 ms
+[01Jan2027 20:39:19.143] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 1654 66 -1089 (val/puits), 58 ms
+[01Jan2027 20:39:19.202] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 1717 70 -972 (val/oratoire), 58 ms
+[01Jan2027 20:39:19.254] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 1679 67 -802 (val/abri_voyageur), 51 ms
+[01Jan2027 20:39:19.312] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 1667 68 -672 (val/abri_voyageur), 57 ms
+[01Jan2027 20:39:19.379] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 1642 66 -428 (val/champ_abandonne), 67 ms
+[01Jan2027 20:39:19.464] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 1842 67 -2062 (val/champ_abandonne), 76 ms
+[01Jan2027 20:39:19.520] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 1804 71 -1892 (val/cabane_arbre), 56 ms
+[01Jan2027 20:39:19.616] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 1906 69 -1636 (val/oratoire), 95 ms
+[01Jan2027 20:39:19.670] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 1795 72 -1457 (val/bucheron), 53 ms
+[01Jan2027 20:39:19.728] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 1810 69 -1356 (val/ferme_isolee), 58 ms
+[01Jan2027 20:39:19.789] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 1809 68 -1091 (val/oratoire), 60 ms
+[01Jan2027 20:39:19.845] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 1796 78 -963 (val/ferme_isolee), 55 ms
+[01Jan2027 20:39:19.904] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 1830 64 -764 (val/puits), 59 ms
+[01Jan2027 20:39:19.970] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 1894 73 -632 (val/oratoire), 65 ms
+[01Jan2027 20:39:20.024] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 1798 63 -486 (val/abri_voyageur), 54 ms
+[01Jan2027 20:39:20.208] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 2025 67 -2167 (val/cercle_pierres), 177 ms
+[01Jan2027 20:39:20.279] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 1993 77 -2063 (val/puits), 71 ms
+[01Jan2027 20:39:20.342] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 2066 66 -1841 (val/oratoire), 62 ms
+[01Jan2027 20:39:20.398] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 2026 64 -1680 (val/puits), 55 ms
+[01Jan2027 20:39:20.476] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 1993 62 -1380 (val/champ_abandonne), 78 ms
+[01Jan2027 20:39:20.532] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 2050 70 -1124 (val/cercle_pierres), 55 ms
+[01Jan2027 20:39:20.589] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 2082 65 -970 (val/tour_ruine), 56 ms
+[01Jan2027 20:39:20.647] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 1983 71 -637 (val/champ_abandonne), 57 ms
+[01Jan2027 20:39:20.743] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 1984 70 -489 (val/cercle_pierres), 95 ms
+[01Jan2027 20:39:23.407] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] village at 2427 75 -2578 (bourg), 2655 ms
+[01Jan2027 20:39:23.474] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 2219 73 -2230 (val/ferme_brulee), 2725 ms
+[01Jan2027 20:39:23.530] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 2167 75 -2014 (val/abri_voyageur), 55 ms
+[01Jan2027 20:39:23.586] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 2144 66 -1823 (val/cercle_pierres), 56 ms
+[01Jan2027 20:39:24.702] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 2212 63 -1716 (val/ponton), 1115 ms
+[01Jan2027 20:39:24.760] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 2169 67 -1441 (val/cercle_pierres), 58 ms
+[01Jan2027 20:39:24.816] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 2226 67 -1305 (val/puits), 55 ms
+[01Jan2027 20:39:24.872] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 2233 64 -948 (val/oratoire), 56 ms
+[01Jan2027 20:39:24.928] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 2185 83 -607 (val/puits), 55 ms
+[01Jan2027 20:39:25.131] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 2423 63 -1808 (val/moulin), 93 ms
+[01Jan2027 20:39:25.189] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 2426 73 -1615 (val/oratoire), 58 ms
+[01Jan2027 20:39:25.243] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 2322 71 -1490 (val/tour_ruine), 53 ms
+[01Jan2027 20:39:25.299] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 2319 66 -924 (val/abri_voyageur), 55 ms
+[01Jan2027 20:39:25.368] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 2368 71 -593 (val/tour_ruine), 68 ms
+[01Jan2027 20:39:39.033] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:val_grande_porte}[facing=south,mouvement=false,open=true,part=12,powered=false] but failed at location BlockPos{x=708, y=77, z=-1056}
+[01Jan2027 20:39:39.033] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:val_grande_porte}[facing=south,mouvement=false,open=true,part=13,powered=false] but failed at location BlockPos{x=709, y=77, z=-1056}
+[01Jan2027 20:39:39.033] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:val_grande_porte}[facing=south,mouvement=false,open=true,part=4,powered=false] but failed at location BlockPos{x=708, y=75, z=-1056}
+[01Jan2027 20:39:39.037] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:val_grande_porte}[facing=south,mouvement=false,open=true,part=14,powered=false] but failed at location BlockPos{x=710, y=77, z=-1056}
+[01Jan2027 20:39:39.037] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:val_grande_porte}[facing=south,mouvement=false,open=true,part=5,powered=false] but failed at location BlockPos{x=709, y=75, z=-1056}
+[01Jan2027 20:39:39.037] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:val_grande_porte}[facing=south,mouvement=false,open=true,part=15,powered=false] but failed at location BlockPos{x=711, y=77, z=-1056}
+[01Jan2027 20:39:39.037] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:val_grande_porte}[facing=south,mouvement=false,open=true,part=6,powered=false] but failed at location BlockPos{x=710, y=75, z=-1056}
+[01Jan2027 20:39:39.037] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:val_grande_porte}[facing=south,mouvement=false,open=true,part=7,powered=false] but failed at location BlockPos{x=711, y=75, z=-1056}
+[01Jan2027 20:39:39.037] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:val_grande_porte}[facing=south,mouvement=false,open=true,part=16,powered=false] but failed at location BlockPos{x=708, y=78, z=-1056}
+[01Jan2027 20:39:39.037] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:val_grande_porte}[facing=south,mouvement=false,open=true,part=17,powered=false] but failed at location BlockPos{x=709, y=78, z=-1056}
+[01Jan2027 20:39:39.037] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:val_grande_porte}[facing=south,mouvement=false,open=true,part=8,powered=false] but failed at location BlockPos{x=708, y=76, z=-1056}
+[01Jan2027 20:39:39.037] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:val_grande_porte}[facing=south,mouvement=false,open=true,part=18,powered=false] but failed at location BlockPos{x=710, y=78, z=-1056}
+[01Jan2027 20:39:39.037] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:val_grande_porte}[facing=south,mouvement=false,open=true,part=9,powered=false] but failed at location BlockPos{x=709, y=76, z=-1056}
+[01Jan2027 20:39:39.037] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:val_grande_porte}[facing=south,mouvement=false,open=true,part=19,powered=false] but failed at location BlockPos{x=711, y=78, z=-1056}
+[01Jan2027 20:39:39.037] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:val_grande_porte}[facing=south,mouvement=false,open=true,part=10,powered=false] but failed at location BlockPos{x=710, y=76, z=-1056}
+[01Jan2027 20:39:39.037] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:val_grande_porte}[facing=south,mouvement=false,open=true,part=1,powered=false] but failed at location BlockPos{x=709, y=74, z=-1056}
+[01Jan2027 20:39:39.037] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:val_grande_porte}[facing=south,mouvement=false,open=true,part=11,powered=false] but failed at location BlockPos{x=711, y=76, z=-1056}
+[01Jan2027 20:39:39.037] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:val_grande_porte}[facing=south,mouvement=false,open=true,part=2,powered=false] but failed at location BlockPos{x=710, y=74, z=-1056}
+[01Jan2027 20:39:39.037] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:val_grande_porte}[facing=south,mouvement=false,open=true,part=3,powered=false] but failed at location BlockPos{x=711, y=74, z=-1056}
+[01Jan2027 20:39:55.485] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] thalven at 3529 89 -2454 (croissant/grotte_de_thalven), 180 ms
+[01Jan2027 20:39:55.592] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] mine_du_croissant at 3380 110 -2711 (legion/mine_du_croissant), 89 ms
+[01Jan2027 20:39:55.652] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] refuge at 3506 70 -2709 (croissant/refuge), 159 ms
+[01Jan2027 20:39:56.134] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] mine_du_croissant at 3646 69 -2416 (legion/mine_du_croissant), 85 ms
+[01Jan2027 20:39:56.139] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] village at 3081 64 -2502 (village), 1227 ms
+[01Jan2027 20:39:56.591] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] village at 2892 66 -1917 (hameau), 452 ms
+[01Jan2027 20:39:57.869] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] village at 3031 70 -1228 (village), 1277 ms
+[01Jan2027 20:39:58.724] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] village at -3062 77 2366 (hameau), 835 ms
+[01Jan2027 20:39:59.315] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] village at -3002 72 2878 (village), 590 ms
+[01Jan2027 20:39:59.802] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] fuseau at -2000 79 3479 (legion/fuseau_d_ysmera), 111 ms
+[01Jan2027 20:39:59.814] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] village at -2919 70 3492 (hameau), 498 ms
+[01Jan2027 20:40:01.095] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] village at -212 68 -3072 (bourg), 1264 ms
+[01Jan2027 20:40:01.484] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] village at 289 63 -2883 (hameau), 385 ms
+[01Jan2027 20:40:01.939] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] village at 929 67 -3034 (bourg), 453 ms
+[01Jan2027 20:40:02.906] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] village at 1271 68 -2896 (village), 964 ms
+[01Jan2027 20:40:03.701] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] thalven at 1891 89 -4321 (croissant/grotte_de_thalven), 363 ms
+[01Jan2027 20:40:03.816] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] mine_du_croissant at 2334 73 -3728 (legion/mine_du_croissant), 534 ms
+[01Jan2027 20:40:03.823] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] village at 2041 66 -3104 (village), 915 ms
+[01Jan2027 20:40:04.233] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] village at 2426 71 -2977 (village), 408 ms
+[01Jan2027 20:40:05.474] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] mine_du_croissant at 2700 84 -3600 (legion/mine_du_croissant), 94 ms
+[01Jan2027 20:40:05.763] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] village at 2852 68 -3009 (hameau), 1529 ms
+[01Jan2027 20:40:06.392] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] mine_du_croissant at 4133 76 -2260 (legion/mine_du_croissant), 66 ms
+[01Jan2027 20:40:06.506] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] refuge at 4158 77 -1935 (croissant/refuge), 224 ms
+[01Jan2027 20:40:06.515] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] village at 3488 65 -1793 (village), 738 ms
+[01Jan2027 20:40:06.941] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] village at 3618 66 -1516 (village), 424 ms
+[01Jan2027 20:40:11.490] [Server thread/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] village at 3466 77 -825 (village), 4548 ms
+[01Jan2027 20:40:11.851] [Worker-Main-1/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 2492 70 -1552 (val/estive), 68 ms
+[01Jan2027 20:40:12.648] [Worker-Main-10/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 2494 63 -1313 (val/ponton), 176 ms
+[01Jan2027 20:40:16.859] [Worker-Main-3/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 2781 64 -1670 (val/abri_voyageur), 82 ms
+[01Jan2027 20:40:16.920] [Worker-Main-3/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 2736 67 -1449 (val/abri_voyageur), 60 ms
+[01Jan2027 20:40:17.165] [Worker-Main-1/INFO] [dev.behemothmoon.BehemothMoon/]: [Behemoon] petit_val at 2746 78 -1326 (val/puits), 59 ms
+[01Jan2027 20:40:52.006] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=east,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=-200, y=99, z=488}
+[01Jan2027 20:40:52.006] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=east,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=-200, y=99, z=483}
+[01Jan2027 20:40:52.010] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=east,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=-200, y=99, z=463}
+[01Jan2027 20:40:52.010] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=east,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=-200, y=99, z=448}
+[01Jan2027 20:40:52.010] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=east,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=-200, y=99, z=458}
+[01Jan2027 20:40:52.010] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=east,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=-200, y=99, z=453}
+[01Jan2027 20:40:52.162] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=east,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=-200, y=99, z=438}
+[01Jan2027 20:40:52.162] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=east,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=-200, y=99, z=443}
+[01Jan2027 20:40:52.536] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=east,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=-200, y=99, z=478}
+[01Jan2027 20:40:52.536] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=east,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=-200, y=99, z=473}
+[01Jan2027 20:40:52.537] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=east,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=-200, y=99, z=468}
+[01Jan2027 20:40:52.551] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=west,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=-192, y=99, z=458}
+[01Jan2027 20:40:52.551] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=west,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=-192, y=99, z=453}
+[01Jan2027 20:40:52.551] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=west,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=-192, y=99, z=463}
+[01Jan2027 20:40:52.551] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=west,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=-192, y=99, z=448}
+[01Jan2027 20:40:52.555] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=west,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=-192, y=99, z=438}
+[01Jan2027 20:40:52.556] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=west,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=-192, y=99, z=443}
+[01Jan2027 20:40:52.564] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=west,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=-192, y=99, z=473}
+[01Jan2027 20:40:52.564] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=west,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=-192, y=99, z=468}
+[01Jan2027 20:40:52.564] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=west,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=-192, y=99, z=478}
+[01Jan2027 20:40:52.631] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=west,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=-192, y=99, z=488}
+[01Jan2027 20:40:52.631] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=west,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=-192, y=99, z=483}
+[01Jan2027 20:41:03.624] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=north,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=103, y=97, z=479}
+[01Jan2027 20:41:03.626] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=north,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=108, y=105, z=479}
+[01Jan2027 20:41:03.626] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=north,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=98, y=97, z=479}
+[01Jan2027 20:41:03.627] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=north,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=108, y=97, z=479}
+[01Jan2027 20:41:03.627] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=south,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=103, y=113, z=465}
+[01Jan2027 20:41:03.627] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=south,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=98, y=113, z=465}
+[01Jan2027 20:41:03.627] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=south,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=103, y=105, z=465}
+[01Jan2027 20:41:03.627] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=south,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=108, y=113, z=465}
+[01Jan2027 20:41:03.627] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=south,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=98, y=105, z=465}
+[01Jan2027 20:41:03.627] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=south,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=103, y=97, z=465}
+[01Jan2027 20:41:03.627] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=north,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=103, y=113, z=479}
+[01Jan2027 20:41:03.627] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=south,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=108, y=105, z=465}
+[01Jan2027 20:41:03.627] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=south,mouvement=false,open=true,part=1,powered=false] but failed at location BlockPos{x=98, y=97, z=465}
+[01Jan2027 20:41:03.627] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=north,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=98, y=113, z=479}
+[01Jan2027 20:41:03.627] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=north,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=103, y=105, z=479}
+[01Jan2027 20:41:03.627] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=south,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=108, y=97, z=465}
+[01Jan2027 20:41:03.627] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=north,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=108, y=113, z=479}
+[01Jan2027 20:41:03.627] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=north,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=98, y=105, z=479}
+[01Jan2027 20:41:03.653] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=east,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=118, y=113, z=450}
+[01Jan2027 20:41:03.653] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=east,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=118, y=105, z=450}
+[01Jan2027 20:41:03.653] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=east,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=118, y=113, z=455}
+[01Jan2027 20:41:03.653] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=east,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=118, y=97, z=450}
+[01Jan2027 20:41:03.653] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=east,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=118, y=105, z=455}
+[01Jan2027 20:41:03.653] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=east,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=118, y=97, z=455}
+[01Jan2027 20:41:03.656] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=south,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=147, y=113, z=465}
+[01Jan2027 20:41:03.656] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=south,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=157, y=113, z=465}
+[01Jan2027 20:41:03.656] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=south,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=147, y=105, z=465}
+[01Jan2027 20:41:03.656] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=south,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=152, y=113, z=465}
+[01Jan2027 20:41:03.657] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=north,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=152, y=113, z=479}
+[01Jan2027 20:41:03.657] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=south,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=157, y=105, z=465}
+[01Jan2027 20:41:03.657] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=south,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=147, y=97, z=465}
+[01Jan2027 20:41:03.657] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=north,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=147, y=113, z=479}
+[01Jan2027 20:41:03.657] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=south,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=152, y=105, z=465}
+[01Jan2027 20:41:03.657] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=north,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=152, y=105, z=479}
+[01Jan2027 20:41:03.657] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=south,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=157, y=97, z=465}
+[01Jan2027 20:41:03.657] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=north,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=157, y=113, z=479}
+[01Jan2027 20:41:03.657] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=north,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=147, y=105, z=479}
+[01Jan2027 20:41:03.657] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=south,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=152, y=97, z=465}
+[01Jan2027 20:41:03.657] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=north,mouvement=false,open=true,part=1,powered=false] but failed at location BlockPos{x=152, y=97, z=479}
+[01Jan2027 20:41:03.657] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=north,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=157, y=105, z=479}
+[01Jan2027 20:41:03.657] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=north,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=147, y=97, z=479}
+[01Jan2027 20:41:03.657] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=north,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=157, y=97, z=479}
+[01Jan2027 20:41:03.658] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=south,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=162, y=113, z=465}
+[01Jan2027 20:41:03.658] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=north,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=162, y=97, z=479}
+[01Jan2027 20:41:03.658] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=south,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=162, y=105, z=465}
+[01Jan2027 20:41:03.658] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=south,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=162, y=97, z=465}
+[01Jan2027 20:41:03.658] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=north,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=162, y=113, z=479}
+[01Jan2027 20:41:03.658] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=north,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=162, y=105, z=479}
+[01Jan2027 20:41:03.658] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=east,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=118, y=105, z=440}
+[01Jan2027 20:41:03.658] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=east,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=118, y=113, z=445}
+[01Jan2027 20:41:03.658] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=east,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=118, y=105, z=435}
+[01Jan2027 20:41:03.658] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=east,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=118, y=97, z=440}
+[01Jan2027 20:41:03.658] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=east,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=118, y=105, z=445}
+[01Jan2027 20:41:03.658] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=east,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=118, y=97, z=435}
+[01Jan2027 20:41:03.658] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=east,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=118, y=97, z=445}
+[01Jan2027 20:41:03.658] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=east,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=118, y=113, z=440}
+[01Jan2027 20:41:03.658] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=east,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=118, y=113, z=435}
+[01Jan2027 20:41:03.677] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=south,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=93, y=113, z=465}
+[01Jan2027 20:41:03.677] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=south,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=88, y=113, z=465}
+[01Jan2027 20:41:03.677] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=north,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=88, y=113, z=479}
+[01Jan2027 20:41:03.677] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=south,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=93, y=105, z=465}
+[01Jan2027 20:41:03.677] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=south,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=88, y=105, z=465}
+[01Jan2027 20:41:03.677] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=north,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=88, y=105, z=479}
+[01Jan2027 20:41:03.677] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=south,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=93, y=97, z=465}
+[01Jan2027 20:41:03.677] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=north,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=93, y=113, z=479}
+[01Jan2027 20:41:03.677] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=south,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=88, y=97, z=465}
+[01Jan2027 20:41:03.677] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=north,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=88, y=97, z=479}
+[01Jan2027 20:41:03.677] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=north,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=93, y=105, z=479}
+[01Jan2027 20:41:03.678] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=north,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=93, y=97, z=479}
+[01Jan2027 20:41:03.765] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=south,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=142, y=113, z=465}
+[01Jan2027 20:41:03.765] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=south,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=142, y=105, z=465}
+[01Jan2027 20:41:03.765] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=south,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=142, y=97, z=465}
+[01Jan2027 20:41:03.766] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=north,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=142, y=113, z=479}
+[01Jan2027 20:41:03.766] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=north,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=142, y=105, z=479}
+[01Jan2027 20:41:03.766] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=north,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=142, y=97, z=479}
+[01Jan2027 20:41:03.774] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=west,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=132, y=97, z=450}
+[01Jan2027 20:41:03.774] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=west,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=132, y=105, z=455}
+[01Jan2027 20:41:03.774] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=west,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=132, y=97, z=455}
+[01Jan2027 20:41:03.774] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=west,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=132, y=113, z=450}
+[01Jan2027 20:41:03.774] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=west,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=132, y=105, z=450}
+[01Jan2027 20:41:03.774] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=west,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=132, y=113, z=455}
+[01Jan2027 20:41:03.778] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=west,mouvement=false,open=true,part=1,powered=false] but failed at location BlockPos{x=132, y=97, z=445}
+[01Jan2027 20:41:03.781] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=west,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=132, y=113, z=435}
+[01Jan2027 20:41:03.781] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=west,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=132, y=105, z=435}
+[01Jan2027 20:41:03.781] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=west,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=132, y=113, z=440}
+[01Jan2027 20:41:03.781] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=west,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=132, y=97, z=435}
+[01Jan2027 20:41:03.781] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=west,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=132, y=105, z=440}
+[01Jan2027 20:41:03.781] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=west,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=132, y=113, z=445}
+[01Jan2027 20:41:03.781] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=west,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=132, y=97, z=440}
+[01Jan2027 20:41:03.781] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_cachot}[facing=west,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=132, y=105, z=445}
+[01Jan2027 20:41:12.099] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_herse}[facing=north,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=-550, y=111, z=-844}
+[01Jan2027 20:41:12.099] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_herse}[facing=north,mouvement=false,open=false,part=3,powered=false] but failed at location BlockPos{x=-549, y=112, z=-844}
+[01Jan2027 20:41:12.099] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_herse}[facing=north,mouvement=false,open=false,part=2,powered=false] but failed at location BlockPos{x=-551, y=111, z=-844}
+[01Jan2027 20:41:12.099] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_herse}[facing=north,mouvement=false,open=false,part=4,powered=false] but failed at location BlockPos{x=-550, y=112, z=-844}
+[01Jan2027 20:41:12.099] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_herse}[facing=north,mouvement=false,open=false,part=6,powered=false] but failed at location BlockPos{x=-549, y=113, z=-844}
+[01Jan2027 20:41:12.099] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_herse}[facing=north,mouvement=false,open=false,part=5,powered=false] but failed at location BlockPos{x=-551, y=112, z=-844}
+[01Jan2027 20:41:12.099] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_herse}[facing=north,mouvement=false,open=false,part=7,powered=false] but failed at location BlockPos{x=-550, y=113, z=-844}
+[01Jan2027 20:41:12.099] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_herse}[facing=north,mouvement=false,open=false,part=8,powered=false] but failed at location BlockPos{x=-551, y=113, z=-844}
+[01Jan2027 20:41:12.099] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_herse}[facing=north,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=-542, y=111, z=-844}
+[01Jan2027 20:41:12.099] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_herse}[facing=north,mouvement=false,open=false,part=3,powered=false] but failed at location BlockPos{x=-541, y=112, z=-844}
+[01Jan2027 20:41:12.099] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_herse}[facing=north,mouvement=false,open=false,part=2,powered=false] but failed at location BlockPos{x=-543, y=111, z=-844}
+[01Jan2027 20:41:12.099] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_herse}[facing=north,mouvement=false,open=false,part=4,powered=false] but failed at location BlockPos{x=-542, y=112, z=-844}
+[01Jan2027 20:41:12.100] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_herse}[facing=north,mouvement=false,open=false,part=6,powered=false] but failed at location BlockPos{x=-541, y=113, z=-844}
+[01Jan2027 20:41:12.100] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_herse}[facing=north,mouvement=false,open=false,part=5,powered=false] but failed at location BlockPos{x=-543, y=112, z=-844}
+[01Jan2027 20:41:12.100] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_herse}[facing=north,mouvement=false,open=false,part=7,powered=false] but failed at location BlockPos{x=-542, y=113, z=-844}
+[01Jan2027 20:41:12.100] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_herse}[facing=north,mouvement=false,open=false,part=8,powered=false] but failed at location BlockPos{x=-543, y=113, z=-844}
+[01Jan2027 20:41:12.100] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_herse}[facing=north,mouvement=false,open=false,part=1,powered=false] but failed at location BlockPos{x=-534, y=111, z=-844}
+[01Jan2027 20:41:12.100] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_herse}[facing=north,mouvement=false,open=false,part=3,powered=false] but failed at location BlockPos{x=-533, y=112, z=-844}
+[01Jan2027 20:41:12.100] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_herse}[facing=north,mouvement=false,open=false,part=2,powered=false] but failed at location BlockPos{x=-535, y=111, z=-844}
+[01Jan2027 20:41:12.100] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_herse}[facing=north,mouvement=false,open=false,part=4,powered=false] but failed at location BlockPos{x=-534, y=112, z=-844}
+[01Jan2027 20:41:12.100] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{behemothmoon:legion_herse}[facing=north,mouvement=false,open=false,part=6,powered=false] but failed at location BlockPos{x=-533, y=113, z=-844}

@@ -1,0 +1,210 @@
+biome selenian_vale en 704, 80, -704 : courbe a 3.7 bloc pres (au pire 42.8), biais -0.2, hauteur vraie a 0.0 pres ; hauteurs {40=36, 50=42, 60=43}
+biome scarlet_wastes en 0, 80, 0 : courbe a 3.9 bloc pres (au pire 31.3), biais +0.9, hauteur vraie a 0.4 pres ; hauteurs {30=3, 40=1, 50=8, 60=7, 70=5, 80=15, 90=10, 100=14, 110=21, 120=5, 130=5, 140=9, 150=18}
+biome scarlet_sea en 192, 80, -256 : courbe a 3.6 bloc pres (au pire 14.8), biais +3.0, hauteur vraie a 0.0 pres ; hauteurs {30=9, 40=51, 50=7, 60=15, 70=12, 80=10, 90=8, 100=5, 110=2, 120=2}
+biome regolith_seas en 320, 80, -256 : courbe a 3.5 bloc pres (au pire 30.2), biais -0.4, hauteur vraie a 0.0 pres ; hauteurs {30=9, 40=79, 50=2, 60=8, 70=6, 80=7, 90=4, 100=2, 110=2, 120=2}
+arrivee : 1 pour 1 cases, 0 ms ; arrivee@709,70,-1027
+thalven : 3 pour 49 cases, 476 ms ; grotte_de_thalven@1420,100,648 grotte_de_thalven@1998,109,673 grotte_de_thalven@2615,78,-584
+chateau : 7 pour 9 cases, 4 ms ; chateau@-572,92,-459 chateau@-199,97,463 chateau@-1297,91,3463 chateau@1060,93,1262 chateau@257,91,2463 chateau@3796,94,1103
+bagne : 7 pour 9 cases, 2 ms ; prison@-1108,111,-948 prison@-410,91,1664 prison@-716,90,3329 prison@125,95,484 prison@575,91,2888 prison@1924,97,1441
+bastion : 7 pour 9 cases, 2 ms ; tribunal_de_korvath@-542,110,-817 tribunal_de_korvath@-304,89,1432 tribunal_de_korvath@-530,93,1855 tribunal_de_korvath@1309,95,887 tribunal_de_korvath@758,94,2284 tribunal_de_korvath@1829,94,1033
+fuseau : 7 pour 9 cases, 5557 ms ; fuseau_d_ysmera@-1439,113,-1362 fuseau_d_ysmera@-456,85,1229 fuseau_d_ysmera@-247,94,2424 fuseau_d_ysmera@146,95,1036 fuseau_d_ysmera@347,94,1821 fuseau_d_ysmera@2090,93,982
+fosse : 6 pour 9 cases, 1 ms ; grande_fosse@-974,91,-552 grande_fosse@-102,91,944 grande_fosse@-663,95,2510 grande_fosse@887,90,468 grande_fosse@1117,95,1453 grande_fosse@1472,93,1811
+port : 5 pour 25 cases, 3827 ms ; port@-653,64,-1405 port@-603,64,1167 port@1598,64,2553 port@2612,64,619 port@2557,64,2431
+camp : 33 pour 49 cases, 14330 ms ; camp_armee@-2131,77,-1750 camp_armee@-1558,109,-1037 camp_armee@-1870,135,-680 camp_armee@-1838,140,52 camp_armee@-1953,117,1238 camp_armee@-1652,77,2620
+mine : 56 pour 81 cases, 11015 ms ; mine@-1897,103,-1862 mine@-2187,98,-1244 mine@-2242,113,-970 mine@-1790,93,-319 mine@-2143,95,346 mine@-1789,154,1824
+mine_du_croissant : 6 pour 49 cases, 783 ms ; mine_du_croissant@1235,71,605 mine_du_croissant@1326,65,-899 mine_du_croissant@1711,111,494 mine_du_croissant@1372,92,772 mine_du_croissant@2503,69,-330 mine_du_croissant@2161,70,472
+refuge : 2 pour 49 cases, 386 ms ; refuge@1626,110,508 refuge@1314,91,668
+village : 14 pour 81 cases, 7051 ms ; village@277,68,-1874 hameau@310,68,-1505 village@894,66,-1866 village@969,71,-1219 hameau@874,67,-753 village@1320,66,-1854
+avant_poste : 80 pour 121 cases, 9066 ms ; avant_poste@-2154,95,-2110 avant_poste@-2001,71,-1689 avant_poste@-2217,95,-1354 avant_poste@-2208,120,-797 avant_poste@-2118,135,-399 avant_poste@-2122,111,74
+puits_abandonne : 53 pour 81 cases, 4269 ms ; puits_abandonne@-2062,148,-1286 puits_abandonne@-2078,107,-918 puits_abandonne@-2145,92,-69 puits_abandonne@-1817,94,325 puits_abandonne@-1663,91,1358 puits_abandonne@-1660,159,2043
+tour : 25 pour 225 cases, 11082 ms ; tour_de_garde@-2028,64,-1814 tour_de_garde@-2035,64,-1504 tour_de_garde@-2150,64,650 tour_de_garde@-1969,64,2534 tour_de_garde@-1772,64,1007 tour_de_garde@-1537,64,2204
+grand_cercle : 3 pour 81 cases, 1221 ms ; grand_cercle@-1191,70,-2039 grand_cercle@1792,72,485 grand_cercle@1745,114,580
+campement : 9 pour 225 cases, 2973 ms ; campement@-1175,70,-2162 campement@816,69,205 campement@1068,65,-758 campement@1196,70,-373 campement@1524,156,795 campement@1673,114,399
+chantier : 2 pour 225 cases, 6008 ms ; chantier_du_radeau@1816,62,-400 chantier_du_radeau@2455,62,-216
+ponton : 19 pour 169 cases, 10778 ms ; ponton@-1716,62,-2196 ponton@-1489,62,-2059 ponton@-901,62,-2140 ponton@-756,62,-1816 ponton@-7,62,-1696 ponton@441,62,-1059
+petit_croissant : 25 pour 625 cases, 3059 ms ; champ_perdu@-1850,117,-2275 caleche_brisee@-1680,85,-2139 halte@-1560,92,-2072 caleche_brisee@-1103,68,-1984 champ_perdu@-844,65,-2145 caleche_brisee@-703,70,-1752
+radeau : 74 pour 529 cases, 1527 ms ; radeau_du_pecheur@-1708,62,-2245 radeau_epave@-1550,62,-2206 radeau_habite@-1416,62,-2249 radeau_habite@-1294,62,-2069 radeau_habite@-866,62,-1981 radeau_epave@-760,62,-2264
+navire : 22 pour 121 cases, 168 ms ; navire_de_guerre@-1942,64,-1607 navire_de_guerre@-1744,64,-778 navire_de_guerre@-1957,64,1394 navire_de_guerre@-1981,64,1749 navire_de_guerre@-1311,64,-1286 navire_de_guerre@-1424,64,-1061
+petit_val : 94 pour 729 cases, 16171 ms ; moulin@-91,69,-2239 tour_ruine@-116,65,-1973 champ_abandonne@-91,67,-1907 cercle_pierres@301,72,-2144 tour_ruine@233,63,-1687 puits@385,104,-2156
+autel d'arrivee : BlockPos{x=709, y=71, z=-1027}, ciel true
+== arrivee : arrivee en 709 70 -1027, tourne 0 ; 256 chunks en 10962 ms
+   blocs justes 58472, faux 4 [bloc_mousse_douce>pupitre_des_memoires=1, val_caisse>fauteuil_des_memoires=1, val_tonneau>val_archives=1, water>lumen_frond=1]
+   coffres 31/31 (tables absentes 0), brasiers 0/0, postes 19, gens {gardien_des_memoires=1, golem_de_selenite=2, grand_gardien=1, lynx_du_val=1, mousselet_des_corniches=1, oriflamme_du_val=3, papillon_des_voutes=2, plieur_de_cime=2, sonde_roche=1, valcorne=8, villager=49}
+   marche au bord : 22 ; pieces 35 croisee [longere, longere, famille, famille]
+== village : village en 969 71 -1219, tourne 0 ; 110 chunks en 5757 ms
+   blocs justes 21948, faux 1 [water>lumen_frond=1]
+   coffres 18/18 (tables absentes 0), brasiers 0/0, postes 8, gens {golem_de_selenite=1, lynx_du_val=1, oriflamme_du_val=2, plieur_de_cime=2, sonde_roche=2, valcorne=5, villager=31}
+   marche au bord : 12 ; pieces 22 coteau []
+== bourg : bourg en 2566 67 -1433, tourne 0 ; 169 chunks en 8677 ms
+   blocs justes 27302, faux 1 [water>opal_coral=1]
+   coffres 21/21 (tables absentes 0), brasiers 0/0, postes 11, gens {golem_de_selenite=2, mousselet_des_corniches=1, oriflamme_du_val=2, papillon_des_voutes=2, plieur_de_cime=2, sonde_roche=2, valcorne=8, villager=30}
+   marche au bord : 36 ; pieces 22 etoile [cultivateur, fleuriste, jumelles, famille, jumelles, champ_orge]
+== hameau : hameau en 874 67 -753, tourne 0 ; 90 chunks en 5786 ms
+   blocs justes 14258, faux 0 []
+   coffres 12/12 (tables absentes 0), brasiers 0/0, postes 5, gens {golem_de_selenite=1, lynx_du_val=1, mousselet_des_corniches=1, oriflamme_du_val=3, papillon_des_voutes=2, plieur_de_cime=2, sonde_roche=2, valcorne=4, villager=18}
+   marche au bord : 11 ; pieces 13 etoile [champ_orge]
+== thalven : croissant/grotte_de_thalven en 1420 100 648, tourne 0 ; 56 chunks en 4019 ms
+   blocs justes 73447, faux 13 [deep_lunar_stone>deep_lunar_coal_ore=11, lunar_stone>lunar_coal_ore=2]
+   coffres 2/2 (tables absentes 0), brasiers 0/0, postes 0, gens {}
+   marche au bord : 13 ; pieces -
+== chateau : legion/chateau en -199 97 463, tourne 1 ; 280 chunks en 12200 ms
+   blocs justes 1326760, faux 0 []
+   coffres 74/74 (tables absentes 0), brasiers 84/86, postes 79, gens {garde_archer(captif)=1, garde_eclaireuse(captif)=1, garde_lancier(captif)=1, garde_prismiste(captif)=1, garde_rempart(captif)=1, garde_soigneuse(captif)=1, varkhun=1, villager(captif)=14}
+   marche au bord : 3 ; pieces -
+== bagne : legion/prison en 125 95 484, tourne 0 ; 196 chunks en 7467 ms
+   blocs justes 229103, faux 0 []
+   coffres 22/22 (tables absentes 0), brasiers 43/43, postes 70, gens {garde_archer(captif)=6, garde_eclaireuse(captif)=3, garde_lancier(captif)=7, garde_prismiste(captif)=5, garde_rempart(captif)=5, villager(captif)=43}
+   marche au bord : 15 ; pieces -
+== bastion : legion/tribunal_de_korvath en -542 110 -817, tourne 1 ; 120 chunks en 6960 ms
+   blocs justes 106351, faux 0 []
+   coffres 13/13 (tables absentes 0), brasiers 18/18, postes 11, gens {garde_lancier(captif)=1, villager(captif)=1}
+   marche au bord : 9 ; pieces -
+== fuseau : legion/fuseau_d_ysmera en 146 95 1036, tourne 0 ; 132 chunks en 6363 ms
+   blocs justes 43650, faux 0 []
+   coffres 15/15 (tables absentes 0), brasiers 21/21, postes 12, gens {}
+   marche au bord : 6 ; pieces -
+== fosse : legion/grande_fosse en -102 91 944, tourne 2 ; 42 chunks en 3732 ms
+   blocs justes 28822, faux 0 []
+   coffres 12/12 (tables absentes 0), brasiers 5/5, postes 8, gens {}
+   marche au bord : 4 ; pieces -
+== port : legion/port en -603 64 1167, tourne 3 ; 64 chunks en 3387 ms
+   blocs justes 27385, faux 0 []
+   coffres 16/16 (tables absentes 0), brasiers 4/4, postes 16, gens {}
+   marche au bord : 5 ; pieces -
+== camp : legion/camp_armee en -306 92 150, tourne 2 ; 42 chunks en 2731 ms
+   blocs justes 14215, faux 0 []
+   coffres 13/13 (tables absentes 0), brasiers 5/5, postes 19, gens {}
+   marche au bord : 2 ; pieces -
+== mine : legion/mine en -133 111 -235, tourne 2 ; 30 chunks en 2129 ms
+   blocs justes 10790, faux 0 []
+   coffres 9/9 (tables absentes 0), brasiers 3/3, postes 3, gens {}
+   marche au bord : 5 ; pieces -
+== mine_du_croissant : legion/mine_du_croissant en 1235 71 605, tourne 1 ; 20 chunks en 1756 ms
+   blocs justes 4521, faux 0 []
+   coffres 8/8 (tables absentes 0), brasiers 2/2, postes 4, gens {}
+   marche au bord : 14 ; pieces -
+== refuge : croissant/refuge en 1314 91 668, tourne 0 ; 36 chunks en 385 ms
+   blocs justes 46953, faux 1 [lunar_stone>lunar_silver_ore=1]
+   coffres 1/1 (tables absentes 0), brasiers 0/0, postes 0, gens {crescent_mage=3, crescent_traveller=1, loup_des_iles=1, picore_lune=3, sautefaille_du_croissant=2, villager=30}
+   marche au bord : 89 ; pieces -
+== avant_poste : legion/avant_poste en 177 85 -49, tourne 1 ; 20 chunks en 1521 ms
+   blocs justes 3819, faux 0 []
+   coffres 5/5 (tables absentes 0), brasiers 1/1, postes 8, gens {}
+   marche au bord : 5 ; pieces -
+== puits_abandonne : legion/puits_abandonne en 73 89 74, tourne 1 ; 12 chunks en 459 ms
+   blocs justes 3693, faux 0 []
+   coffres 4/4 (tables absentes 0), brasiers 0/0, postes 0, gens {}
+   marche au bord : 7 ; pieces -
+== tour : legion/tour_de_garde en -197 64 -460, tourne 2 ; 12 chunks en 1267 ms
+   blocs justes 2500, faux 0 []
+   coffres 4/4 (tables absentes 0), brasiers 0/0, postes 5, gens {}
+   marche au bord : 5 ; pieces -
+== grand_cercle : croissant/grand_cercle en 1745 114 580, tourne 0 ; 25 chunks en 1862 ms
+   blocs justes 1479, faux 0 []
+   coffres 2/2 (tables absentes 0), brasiers 0/0, postes 0, gens {crescent_mage=2, crescent_traveller=1, loup_des_iles=1, sautefaille_du_croissant=3, villager=22}
+   marche au bord : 3 ; pieces -
+== campement : croissant/campement en 816 69 205, tourne 0 ; 16 chunks en 1492 ms
+   blocs justes 1132, faux 0 []
+   coffres 2/2 (tables absentes 0), brasiers 0/0, postes 0, gens {crescent_mage=1, crescent_traveller=1, loup_des_iles=1, sautefaille_du_croissant=2, villager=6}
+   marche au bord : 6 ; pieces -
+== chantier : croissant/chantier_du_radeau en 1816 62 -400, tourne 0 ; 20 chunks en 1480 ms
+   blocs justes 644, faux 0 []
+   coffres 1/1 (tables absentes 0), brasiers 0/0, postes 0, gens {crescent_mage=1, crescent_traveller=1, loup_des_iles=1, picore_lune=1, sautefaille_du_croissant=1, villager=9}
+   marche au bord : 8 ; pieces -
+== ponton : croissant/ponton en 431 62 -47, tourne 3 ; 9 chunks en 1162 ms
+   blocs justes 235, faux 0 []
+   coffres 0/0 (tables absentes 0), brasiers 0/0, postes 0, gens {crescent_mage=1, picore_lune=1, villager=1}
+   marche au bord : 10 ; pieces -
+== caleche_brisee : croissant/caleche_brisee en 1085 71 412, tourne 1 ; 6 chunks en 994 ms
+   blocs justes 73, faux 0 []
+   coffres 1/1 (tables absentes 0), brasiers 0/0, postes 0, gens {picore_lune=2}
+   marche au bord : 4 ; pieces -
+== halte : croissant/halte en 508 70 61, tourne 3 ; 9 chunks en 1064 ms
+   blocs justes 271, faux 0 []
+   coffres 0/0 (tables absentes 0), brasiers 0/0, postes 0, gens {crescent_mage=1, loup_des_iles=1, sautefaille_du_croissant=1, villager=3}
+   marche au bord : 18 ; pieces -
+== cercle_de_veille : croissant/cercle_de_veille en 718 73 146, tourne 0 ; 9 chunks en 726 ms
+   blocs justes 158, faux 0 []
+   coffres 0/0 (tables absentes 0), brasiers 0/0, postes 0, gens {crescent_mage=1, crescent_traveller=1, loup_des_iles=1, villager=1}
+   marche au bord : 13 ; pieces -
+== lanternes : croissant/lanternes en 2582 67 -112, tourne 0 ; 9 chunks en 985 ms
+   blocs justes 292, faux 0 []
+   coffres 0/0 (tables absentes 0), brasiers 0/0, postes 0, gens {crescent_mage=1, picore_lune=1}
+   marche au bord : 63 ; pieces -
+== champ_perdu : croissant/champ_perdu en 1271 63 -361, tourne 0 ; 12 chunks en 1153 ms
+   blocs justes 207, faux 0 []
+   coffres 0/0 (tables absentes 0), brasiers 0/0, postes 0, gens {picore_lune=1, sautefaille_du_croissant=4}
+   marche au bord : 4 ; pieces -
+== radeau_habite : croissant/radeau_habite en 111 62 -604, tourne 2 ; 4 chunks en 674 ms
+   blocs justes 215, faux 0 []
+   coffres 1/1 (tables absentes 0), brasiers 0/0, postes 0, gens {villager=2}
+   marche au bord : 29 ; pieces -
+== radeau_du_pecheur : croissant/radeau_du_pecheur en 395 62 -139, tourne 0 ; 4 chunks en 272 ms
+   blocs justes 113, faux 0 []
+   coffres 1/1 (tables absentes 0), brasiers 0/0, postes 0, gens {villager=1}
+   marche au bord : 17 ; pieces -
+== radeau_double : croissant/radeau_double en -15 62 -484, tourne 2 ; 2 chunks en 731 ms
+   blocs justes 265, faux 0 []
+   coffres 1/1 (tables absentes 0), brasiers 0/0, postes 0, gens {crescent_mage=1, villager=2}
+   marche au bord : 21 ; pieces -
+== radeau_epave : croissant/radeau_epave en 176 62 -384, tourne 3 ; 4 chunks en 573 ms
+   blocs justes 107, faux 0 []
+   coffres 1/1 (tables absentes 0), brasiers 0/0, postes 0, gens {}
+   marche au bord : 57 ; pieces -
+== navire : legion/navire_de_guerre en 112 64 -343, tourne 2 ; 8 chunks en 361 ms
+   blocs justes 2677, faux 0 []
+   coffres 8/8 (tables absentes 0), brasiers 1/1, postes 4, gens {}
+   marche au bord : 19 ; pieces -
+== abri_voyageur : val/abri_voyageur en 565 67 -1014, tourne 1 ; 9 chunks en 242 ms
+   blocs justes 441, faux 0 []
+   coffres 1/1 (tables absentes 0), brasiers 0/0, postes 1, gens {valcorne=1}
+   marche au bord : 4 ; pieces -
+== oratoire : val/oratoire en 789 64 -1275, tourne 1 ; 9 chunks en 872 ms
+   blocs justes 274, faux 0 []
+   coffres 0/0 (tables absentes 0), brasiers 0/0, postes 0, gens {villager=1}
+   marche au bord : 2 ; pieces -
+== puits : val/puits en 1008 63 -421, tourne 2 ; 9 chunks en 1064 ms
+   blocs justes 222, faux 0 []
+   coffres 0/0 (tables absentes 0), brasiers 0/0, postes 0, gens {valcorne=1, villager=1}
+   marche au bord : 5 ; pieces -
+== champ_abandonne : val/champ_abandonne en 1025 66 -565, tourne 0 ; 9 chunks en 827 ms
+   blocs justes 279, faux 0 []
+   coffres 0/0 (tables absentes 0), brasiers 0/0, postes 0, gens {valcorne=2}
+   marche au bord : 3 ; pieces -
+== bucheron : val/bucheron en 1109 68 -841, tourne 0 ; 12 chunks en 1193 ms
+   blocs justes 554, faux 0 []
+   coffres 1/1 (tables absentes 0), brasiers 0/0, postes 0, gens {villager=1}
+   marche au bord : 4 ; pieces -
+== ferme_isolee : val/ferme_isolee en 479 67 -1012, tourne 3 ; 15 chunks en 708 ms
+   blocs justes 2286, faux 0 []
+   coffres 1/1 (tables absentes 0), brasiers 0/0, postes 0, gens {valcorne=1, villager=3}
+   marche au bord : 8 ; pieces -
+== estive : val/estive en 1351 70 -466, tourne 2 ; 12 chunks en 1145 ms
+   blocs justes 589, faux 0 []
+   coffres 1/1 (tables absentes 0), brasiers 0/0, postes 0, gens {valcorne=4, villager=1}
+   marche au bord : 46 ; pieces -
+== cabane_arbre : val/cabane_arbre en 604 64 -1694, tourne 2 ; 12 chunks en 1207 ms
+   blocs justes 1663, faux 0 []
+   coffres 1/1 (tables absentes 0), brasiers 0/0, postes 1, gens {plieur_de_cime=1}
+   marche au bord : 14 ; pieces -
+== moulin : val/moulin en 1165 71 -1485, tourne 2 ; 12 chunks en 1335 ms
+   blocs justes 857, faux 0 []
+   coffres 1/1 (tables absentes 0), brasiers 0/0, postes 0, gens {villager=1}
+   marche au bord : 38 ; pieces -
+== cercle_pierres : val/cercle_pierres en 646 63 -808, tourne 1 ; 9 chunks en 593 ms
+   blocs justes 183, faux 0 []
+   coffres 0/0 (tables absentes 0), brasiers 0/0, postes 0, gens {villager=1}
+   marche au bord : 44 ; pieces -
+== tour_ruine : val/tour_ruine en 450 66 -1536, tourne 3 ; 9 chunks en 1047 ms
+   blocs justes 651, faux 0 []
+   coffres 1/1 (tables absentes 0), brasiers 0/0, postes 0, gens {mousselet_des_corniches=1, sonde_roche=1}
+   marche au bord : 2 ; pieces -
+== ponton_de_peche : val/ponton en 488 63 -1170, tourne 0 ; 8 chunks en 741 ms
+   blocs justes 407, faux 0 []
+   coffres 1/1 (tables absentes 0), brasiers 0/0, postes 0, gens {echassier_ilun=1, villager=1}
+   marche au bord : 2 ; pieces -
+== ferme_brulee : val/ferme_brulee en 1109 67 -1663, tourne 1 ; 12 chunks en 1163 ms
+   blocs justes 426, faux 0 []
+   coffres 1/1 (tables absentes 0), brasiers 0/0, postes 0, gens {villager=1}
+   marche au bord : 2 ; pieces -
+FIN
