@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "SHS",
+  " H ",
+  " B "
+ ],
+ "key": {
+  "S": {
+   "item": "minecraft:stick"
+  },
+  "H": {
+   "item": "minecraft:hay_block"
+  },
+  "B": {
+   "item": "behemothmoon:charred_fence"
+  }
+ },
+ "result": {
+  "item": "behemothmoon:legion_mannequin",
+  "count": 1
+ }
+}

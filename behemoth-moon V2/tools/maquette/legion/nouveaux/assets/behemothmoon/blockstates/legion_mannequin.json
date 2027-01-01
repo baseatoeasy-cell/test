@@ -1,0 +1,64 @@
+{
+ "variants": {
+  "facing=south,part=0,tenue=paille": {
+   "model": "behemothmoon:block/legion_neuf/mannequin"
+  },
+  "facing=south,part=0,tenue=val": {
+   "model": "behemothmoon:block/legion_neuf/mannequin_val"
+  },
+  "facing=south,part=1,tenue=paille": {
+   "model": "behemothmoon:block/legion_neuf/mannequin_1"
+  },
+  "facing=south,part=1,tenue=val": {
+   "model": "behemothmoon:block/legion_neuf/mannequin_val_1"
+  },
+  "facing=west,part=0,tenue=paille": {
+   "model": "behemothmoon:block/legion_neuf/mannequin",
+   "y": 90
+  },
+  "facing=west,part=0,tenue=val": {
+   "model": "behemothmoon:block/legion_neuf/mannequin_val",
+   "y": 90
+  },
+  "facing=west,part=1,tenue=paille": {
+   "model": "behemothmoon:block/legion_neuf/mannequin_1",
+   "y": 90
+  },
+  "facing=west,part=1,tenue=val": {
+   "model": "behemothmoon:block/legion_neuf/mannequin_val_1",
+   "y": 90
+  },
+  "facing=north,part=0,tenue=paille": {
+   "model": "behemothmoon:block/legion_neuf/mannequin",
+   "y": 180
+  },
+  "facing=north,part=0,tenue=val": {
+   "model": "behemothmoon:block/legion_neuf/mannequin_val",
+   "y": 180
+  },
+  "facing=north,part=1,tenue=paille": {
+   "model": "behemothmoon:block/legion_neuf/mannequin_1",
+   "y": 180
+  },
+  "facing=north,part=1,tenue=val": {
+   "model": "behemothmoon:block/legion_neuf/mannequin_val_1",
+   "y": 180
+  },
+  "facing=east,part=0,tenue=paille": {
+   "model": "behemothmoon:block/legion_neuf/mannequin",
+   "y": 270
+  },
+  "facing=east,part=0,tenue=val": {
+   "model": "behemothmoon:block/legion_neuf/mannequin_val",
+   "y": 270
+  },
+  "facing=east,part=1,tenue=paille": {
+   "model": "behemothmoon:block/legion_neuf/mannequin_1",
+   "y": 270
+  },
+  "facing=east,part=1,tenue=val": {
+   "model": "behemothmoon:block/legion_neuf/mannequin_val_1",
+   "y": 270
+  }
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "ICI",
+  " S ",
+  "BBB"
+ ],
+ "key": {
+  "I": {
+   "item": "minecraft:iron_ingot"
+  },
+  "C": {
+   "item": "behemothmoon:scarlet_crystal"
+  },
+  "S": {
+   "item": "minecraft:spyglass"
+  },
+  "B": {
+   "item": "behemothmoon:charred_fence"
+  }
+ },
+ "result": {
+  "item": "behemothmoon:legion_longue_vue",
+  "count": 1
+ }
+}

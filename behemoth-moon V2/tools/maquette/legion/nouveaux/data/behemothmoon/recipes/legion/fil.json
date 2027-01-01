@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "FFF",
+  "FCF",
+  "FFF"
+ ],
+ "key": {
+  "F": {
+   "item": "minecraft:string"
+  },
+  "C": {
+   "item": "behemothmoon:scarlet_crystal"
+  }
+ },
+ "result": {
+  "item": "behemothmoon:legion_fil",
+  "count": 16
+ }
+}

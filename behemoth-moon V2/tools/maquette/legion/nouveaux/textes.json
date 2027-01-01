@@ -1,0 +1,156 @@
+{
+ "noms": {
+  "legion_email": [
+   "Brique émaillée écarlate",
+   "Scarlet Glazed Brick"
+  ],
+  "legion_levee": [
+   "Brasier de levée",
+   "Muster Brazier"
+  ],
+  "legion_fil": [
+   "Fil d’Ysmera",
+   "Ysmera’s Thread"
+  ],
+  "legion_soie": [
+   "Soie écarlate",
+   "Scarlet Silk"
+  ],
+  "legion_paroi": [
+   "???",
+   "???"
+  ],
+  "legion_rail": [
+   "Voie de mine",
+   "Mine Track"
+  ],
+  "legion_wagonnet": [
+   "Wagonnet de la Légion",
+   "Legion Mine Cart"
+  ],
+  "legion_poudre": [
+   "Baril de poudre",
+   "Powder Keg"
+  ],
+  "legion_cible": [
+   "Cible d’entraînement",
+   "Training Target"
+  ],
+  "legion_mannequin": [
+   "Mannequin d’entraînement",
+   "Training Dummy"
+  ],
+  "legion_longue_vue": [
+   "Longue-vue de guet",
+   "Watch Spyglass"
+  ],
+  "legion_pente": [
+   "Pan de tente de campagne",
+   "Campaign Tent Canvas"
+  ]
+ },
+ "jei": {
+  "legion_email": [
+   [
+    "Le rouge de la Légion : une brique de rempart émaillée. Décor, sans sanguinite dedans."
+   ],
+   [
+    "The red of the Legion: a glazed rampart brick. Decorative, with no sanguinite in it."
+   ]
+  ],
+  "legion_levee": [
+   [
+    "Tant qu’il brûle, des soldats de la Légion en sortent dès qu’un joueur approche à 20 blocs : quatre à la fois, douze en tout, puis il s’éteint.",
+    "Le casser y met fin pour de bon ; il ne rend que ses barreaux de fer, et les soldats levés ne portent pas de sanguinite. Fabriqué, il est éteint : un bloc de sanguinite brut le rallume pour une levée. À poser où tu veux te battre."
+   ],
+   [
+    "While it burns, Legion soldiers come out of it as soon as a player is within 20 blocks: four at a time, twelve in all, then it goes out.",
+    "Breaking it ends it for good; it only returns its iron bars, and mustered soldiers carry no sanguinite. A crafted one is unlit: a block of raw sanguinite lights it for one muster. Place it wherever you want a fight."
+   ]
+  ],
+  "legion_rail": [
+   [
+    "De vrais rails : tous les wagonnets roulent dessus, celui de la Légion comme ceux du jeu. Virages et pentes comme les rails classiques."
+   ],
+   [
+    "Real rails: every minecart runs on them, the Legion's and the game's. Curves and slopes work like ordinary rails."
+   ]
+  ],
+  "legion_wagonnet": [
+   [
+    "Un vrai wagonnet : posé sur des rails, il roule, se pousse et se laisse tirer. 27 cases, comme un coffre ; un entonnoir le vide.",
+    "Hors des rails il reste à l’arrêt, debout ou renversé. Chargé de minerai, son tas se voit."
+   ],
+   [
+    "A real minecart: on rails it rolls and can be pushed. 27 slots, like a chest; a hopper empties it.",
+    "Off the rails it stays parked, upright or overturned. When it carries ore, the heap shows."
+   ]
+  ],
+  "legion_poudre": [
+   [
+    "Une charge de mine. Le feu, une flèche enflammée ou un signal de redstone l’allume.",
+    "Elle ouvre la roche mieux que la TNT et tout ce qu’elle casse tombe au sol, sans perte."
+   ],
+   [
+    "A mining charge. Fire, a flaming arrow or a redstone signal sets it off.",
+    "It opens rock better than TNT, and everything it breaks drops, nothing is lost."
+   ]
+  ],
+  "legion_cible": [
+   [
+    "La cible des recrues. Une flèche qui la touche donne un signal de redstone, plus fort au centre, comme le bloc cible du jeu."
+   ],
+   [
+    "The recruits' target. An arrow that hits it gives a redstone signal, stronger at the centre, like the game's target block."
+   ]
+  ],
+  "legion_mannequin": [
+   [
+    "Un mannequin de paille, haut de deux blocs. Frappe-le : il affiche les dégâts de ton coup, sans jamais casser.",
+    "Clic droit : l’habiller en soldat du Val, qui encaisse comme un joueur en armure."
+   ],
+   [
+    "A straw dummy, two blocks tall. Hit it: it shows the damage of your blow and never breaks.",
+    "Right-click to dress it as a Val soldier, which takes hits like an armoured player."
+   ]
+  ],
+  "legion_longue_vue": [
+   [
+    "La grande longue-vue des Vigies, haute de deux blocs. Clic droit : regarder dedans.",
+    "Une Vigie postée à 3 blocs ou moins voit à 40 blocs au lieu de 18."
+   ],
+   [
+    "The Vigies' great spyglass, two blocks tall. Right-click to look through it.",
+    "A Vigie posted within 3 blocks of it sees 40 blocks away instead of 18."
+   ]
+  ],
+  "legion_pente": [
+   [
+    "La toile des tentes de la Légion : le haut au dos, la pente devant. Elle abrite de la pluie de cendre, et on tombe dessus sans se faire mal.",
+    "Clic droit avec une laize écarlate : ferme le triangle du fond."
+   ],
+   [
+    "The canvas of the Legion's tents: high at the back, sloping to the front. It shelters from the ash rain, and falling on it does not hurt.",
+    "Right-click with a scarlet drape: closes the triangle at the back."
+   ]
+  ],
+  "legion_fil": [
+   [
+    "Le fil d’Ysmera. Tendu, il coupe : un demi-cœur et un ralentissement à chaque passage, sauf pour la Légion. Il donne aussi un signal de redstone, comme un fil de détente.",
+    "Il se tend dans le sens où on le pose, droit, en travers ou en pente ; clic droit : changer de sens. Il se casse d’un coup, à la main, et tombe au sol ; aux cisailles, sans déclencher son signal."
+   ],
+   [
+    "Ysmera's thread. Once stretched, it cuts: half a heart and a slow each time you cross it, except for the Legion. It also gives a redstone signal, like a tripwire.",
+    "It stretches the way you place it: straight, diagonal or sloping; right-click to turn it. It breaks in one hit by hand and drops; with shears, it breaks without setting off its signal."
+   ]
+  ],
+  "legion_soie": [
+   [
+    "La soie des mages d’Ysmera. On tombe dessus sans se faire mal, et elle étouffe les bruits comme la laine."
+   ],
+   [
+    "The silk of Ysmera's mages. Falling on it does not hurt, and it muffles sounds like wool."
+   ]
+  ]
+ }
+}

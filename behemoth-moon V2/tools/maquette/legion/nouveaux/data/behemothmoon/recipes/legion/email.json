@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "RRR",
+  "RTR",
+  "RRR"
+ ],
+ "key": {
+  "R": {
+   "item": "behemothmoon:legion_rempart"
+  },
+  "T": {
+   "item": "minecraft:red_dye"
+  }
+ },
+ "result": {
+  "item": "behemothmoon:legion_email",
+  "count": 8
+ }
+}

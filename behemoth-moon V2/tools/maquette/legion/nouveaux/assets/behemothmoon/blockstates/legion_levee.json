@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "lit=true": {
+   "model": "behemothmoon:block/legion_neuf/levee"
+  },
+  "lit=false": {
+   "model": "behemothmoon:block/legion_neuf/levee_eteinte"
+  }
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "variants": {
+  "charge=vide,facing=south": {
+   "model": "behemothmoon:block/legion_neuf/wagonnet"
+  },
+  "charge=sanguinite,facing=south": {
+   "model": "behemothmoon:block/legion_neuf/wagonnet_sanguinite"
+  },
+  "charge=roche,facing=south": {
+   "model": "behemothmoon:block/legion_neuf/wagonnet_roche"
+  },
+  "charge=couche,facing=south": {
+   "model": "behemothmoon:block/legion_neuf/wagonnet_couche"
+  },
+  "charge=vide,facing=west": {
+   "model": "behemothmoon:block/legion_neuf/wagonnet",
+   "y": 90
+  },
+  "charge=sanguinite,facing=west": {
+   "model": "behemothmoon:block/legion_neuf/wagonnet_sanguinite",
+   "y": 90
+  },
+  "charge=roche,facing=west": {
+   "model": "behemothmoon:block/legion_neuf/wagonnet_roche",
+   "y": 90
+  },
+  "charge=couche,facing=west": {
+   "model": "behemothmoon:block/legion_neuf/wagonnet_couche",
+   "y": 90
+  },
+  "charge=vide,facing=north": {
+   "model": "behemothmoon:block/legion_neuf/wagonnet",
+   "y": 180
+  },
+  "charge=sanguinite,facing=north": {
+   "model": "behemothmoon:block/legion_neuf/wagonnet_sanguinite",
+   "y": 180
+  },
+  "charge=roche,facing=north": {
+   "model": "behemothmoon:block/legion_neuf/wagonnet_roche",
+   "y": 180
+  },
+  "charge=couche,facing=north": {
+   "model": "behemothmoon:block/legion_neuf/wagonnet_couche",
+   "y": 180
+  },
+  "charge=vide,facing=east": {
+   "model": "behemothmoon:block/legion_neuf/wagonnet",
+   "y": 270
+  },
+  "charge=sanguinite,facing=east": {
+   "model": "behemothmoon:block/legion_neuf/wagonnet_sanguinite",
+   "y": 270
+  },
+  "charge=roche,facing=east": {
+   "model": "behemothmoon:block/legion_neuf/wagonnet_roche",
+   "y": 270
+  },
+  "charge=couche,facing=east": {
+   "model": "behemothmoon:block/legion_neuf/wagonnet_couche",
+   "y": 270
+  }
+ }
+}

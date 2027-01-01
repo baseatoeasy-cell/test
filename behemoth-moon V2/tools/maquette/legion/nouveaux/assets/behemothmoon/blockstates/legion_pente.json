@@ -1,0 +1,34 @@
+{
+ "variants": {
+  "facing=south,pignon=false": {
+   "model": "behemothmoon:block/legion_neuf/pente"
+  },
+  "facing=south,pignon=true": {
+   "model": "behemothmoon:block/legion_neuf/pente_pignon"
+  },
+  "facing=west,pignon=false": {
+   "model": "behemothmoon:block/legion_neuf/pente",
+   "y": 90
+  },
+  "facing=west,pignon=true": {
+   "model": "behemothmoon:block/legion_neuf/pente_pignon",
+   "y": 90
+  },
+  "facing=north,pignon=false": {
+   "model": "behemothmoon:block/legion_neuf/pente",
+   "y": 180
+  },
+  "facing=north,pignon=true": {
+   "model": "behemothmoon:block/legion_neuf/pente_pignon",
+   "y": 180
+  },
+  "facing=east,pignon=false": {
+   "model": "behemothmoon:block/legion_neuf/pente",
+   "y": 270
+  },
+  "facing=east,pignon=true": {
+   "model": "behemothmoon:block/legion_neuf/pente_pignon",
+   "y": 270
+  }
+ }
+}
