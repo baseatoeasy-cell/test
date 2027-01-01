@@ -32,4 +32,11 @@ public abstract class MechanicalExcavationMixin {
             ci.setReturnValue(v);
         }
     }
+
+    @Inject(method = "allowed", at = @At("RETURN"), cancellable = true, remap = false, require = 0)
+    private static void behemothmoon$permis(@Coerce Mob robot, BlockPos pos, CallbackInfoReturnable<Boolean> ci) {
+        if (!ci.getReturnValueZ() && Minerais.permis(robot, pos)) {
+            ci.setReturnValue(true);
+        }
+    }
 }

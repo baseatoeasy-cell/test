@@ -40,14 +40,6 @@
       "required": false
     },
     {
-      "id": "aether:icestone",
-      "required": false
-    },
-    {
-      "id": "aether:quicksoil",
-      "required": false
-    },
-    {
       "id": "undergarden:deepturf",
       "required": false
     }

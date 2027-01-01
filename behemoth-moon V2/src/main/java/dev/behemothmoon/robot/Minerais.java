@@ -8,8 +8,11 @@ import com.mojang.serialization.JsonOps;
 import dev.behemothmoon.BehemothMoon;
 import dev.behemothmoon.alliances.Alliances;
 import dev.behemothmoon.alliances.NickelNoir;
+import dev.behemothmoon.arsenal.Arsenal;
+import dev.behemothmoon.camp.Tempering;
 import dev.behemothmoon.network.BMNetwork;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -33,12 +36,14 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.TieredItem;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.EmptyBlockGetter;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.InfestedBlock;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.levelgen.NoiseGeneratorSettings;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.feature.configurations.OreConfiguration;
@@ -60,6 +65,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 import org.jetbrains.annotations.Nullable;
 import org.slf4j.Logger;
 
+import java.lang.reflect.Method;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -136,12 +142,57 @@ public final class Minerais {
         if (s.is(Alliances.MINERAI.get())) {
             return NickelNoir.assez(pioche) ? v : 0.0F;
         }
-        if (v <= 0.0F && minerai(s) && !s.is(BlockTags.MINEABLE_WITH_PICKAXE) && pioche.canPerformAction(ToolActions.PICKAXE_DIG) && pioche.getItem() instanceof TieredItem t
+        BooleanProperty vu = cache(s);
+        if (vu != null && !s.getValue(vu)) { // Occultism's iesnium hides in the netherrack: only its own pickaxes bring it out, any other spoils it
+            if (!pioche.canPerformAction(ToolActions.PICKAXE_DIG) || !"occultism".equals(BuiltInRegistries.ITEM.getKey(pioche.getItem()).getNamespace())) {
+                return 0.0F;
+            }
+            robot.level().setBlock(at, s.setValue(vu, true), Block.UPDATE_ALL);
+            return v;
+        }
+        if (v <= 0.0F && (minerai(s) || roche(s)) && !s.is(BlockTags.MINEABLE_WITH_PICKAXE) && pioche.canPerformAction(ToolActions.PICKAXE_DIG) && pioche.getItem() instanceof TieredItem t
                 && TierSortingRegistry.isCorrectTierForDrops(t.getTier(), s)) {
             return pioche.getDestroySpeed(Blocks.STONE.defaultBlockState()) / Math.max(0.1F, s.getDestroySpeed(robot.level(), at)) / 30.0F;
         }
         return v;
     }
+
+    @Nullable
+    private static BooleanProperty cache(BlockState s) {
+        return minerai(s) && "occultism".equals(BuiltInRegistries.BLOCK.getKey(s.getBlock()).getNamespace()) && s.getBlock().getStateDefinition().getProperty("uncovered") instanceof BooleanProperty b ? b : null;
+    }
+
+    /**
+     * The robot never touches a block that holds something. Powah's uraninite says that it does (every block of that mod does), and holds nothing:
+     * it is looked at for real. Everything else the robot asks stays asked: a place it may touch, no liquid against it.
+     */
+    public static boolean permis(Mob robot, BlockPos at) {
+        Level w = robot.level();
+        BlockState s = w.getBlockState(at);
+        if (!s.hasBlockEntity() || !minerai(s) || w.getBlockEntity(at) != null || s.getDestroySpeed(w, at) < 0.0F || !s.getFluidState().isEmpty()) {
+            return false;
+        }
+        for (Direction d : Direction.values()) {
+            if (!w.isLoaded(at.relative(d)) || !w.getFluidState(at.relative(d)).isEmpty()) {
+                return false;
+            }
+        }
+        try {
+            if (permitted == null) {
+                for (Method m : Class.forName("fr.behemoon.robotics.behavior.RobotWork").getMethods()) {
+                    if (m.getName().equals("permitted") && m.getParameterCount() == 2) {
+                        permitted = m;
+                    }
+                }
+            }
+            return permitted != null && Boolean.TRUE.equals(permitted.invoke(null, robot, at));
+        } catch (ReflectiveOperationException e) {
+            return false;
+        }
+    }
+
+    @Nullable
+    private static Method permitted;
 
     /** The Aether's gravitite flies away as soon as nothing is above it: the robot that is digging it out catches it. */
     @SubscribeEvent
@@ -403,7 +454,10 @@ public final class Minerais {
     /** What drops from it, for a good pickaxe: what comes at least every other time. */
     private static Set<Item> butin(ServerLevel w, BlockState s) {
         Map<Item, Integer> n = new HashMap<>();
-        ItemStack pioche = new ItemStack(Items.NETHERITE_PICKAXE);
+        ItemStack pioche = s.is(Alliances.MINERAI.get()) ? Tempering.temper(Arsenal.objet("heliorite_pickaxe").getDefaultInstance(), NickelNoir.RANG) : new ItemStack(Items.NETHERITE_PICKAXE);
+        if (s.getBlock().getStateDefinition().getProperty("uncovered") instanceof BooleanProperty b) {
+            s = s.setValue(b, true);
+        }
         try {
             for (int k = 0; k < 6; k++) {
                 Set<Item> fois = new HashSet<>();

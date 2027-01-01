@@ -118,6 +118,9 @@ final class Essais254Robot {
         if (minerai.is(dev.behemothmoon.alliances.Alliances.MINERAI.get()) && !sans) {
             pioche = dev.behemothmoon.camp.Tempering.temper(Essais253.i("heliorite_pickaxe"), 3);
         }
+        if (nom(minerai.getBlock()).startsWith("occultism:iesnium")) {
+            pioche = Essais253.i("occultism:iesnium_pickaxe");
+        }
         pioche.enchant(net.minecraft.world.item.enchantment.Enchantments.BLOCK_EFFICIENCY, 5);
         inv.setStackInSlot(27, pioche);
         inv.setStackInSlot(29, signe);
