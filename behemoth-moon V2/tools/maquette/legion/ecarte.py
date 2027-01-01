@@ -29,6 +29,7 @@ if __name__ == '__main__':
                 if A.get('rotation') == B.get('rotation'): v = o[k][a]+sg*PAS
                 else: v = q[k][a]+sg*.11
                 if a == 1 and not s and v < 0 and min(o[k][a],q[k][a]) >= 0: v = o[k][a]-sg*PAS                # le dessous ne s'enfonce pas dans le sol
+                if not -16 <= v <= 32: q, v = o, q[k][a]-sg*PAS                                  # le jeu refuse un modèle qui sort de -16..32 : c'est l'autre qui recule
                 q[k][a] = round(v,3)
             open(f,'w').write(json.dumps(J,ensure_ascii=False,**FO)+('\n' if brut.endswith('\n') else '')); P = paires(n)
             if not P: break

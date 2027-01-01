@@ -61,6 +61,19 @@ public final class Prisonniers {
         return k != null && k.getPath().equals("legion_cachot");
     }
 
+    /** Is a captive locked up behind this cell door? */
+    public static boolean derriere(ServerLevel l, BlockPos porte) {
+        for (Mob m : LA) {
+            if (m.level() == l && m.isAlive() && captif(m)) {
+                CompoundTag t = m.getPersistentData().getCompound(CAPTIF);
+                if (t.contains("Porte") && !t.contains("Fuite") && NbtUtils.readBlockPos(t.getCompound("Porte")).distManhattan(porte) <= 2) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
     static void enfermer(ServerLevel l, Mob m) {
         CompoundTag t = new CompoundTag();
         BlockPos best = null;

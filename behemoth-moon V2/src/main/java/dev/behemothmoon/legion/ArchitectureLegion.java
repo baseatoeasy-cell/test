@@ -443,6 +443,17 @@ public final class ArchitectureLegion {
             bascule(l,p,s);
         }
 
+        /** v2.51.0 - its lock broken by hand, without a signal. */
+        void forcer(Level l, BlockPos p, BlockState s) {
+            BlockPos a=origine(p,s);
+            Direction d=s.getValue(FACING);
+            for (int i=0;i<total;i++) if (!correspond(l.getBlockState(cellule(a,d,i)),d,i)) return;
+            for (int i=0;i<total;i++)
+                l.setBlock(cellule(a,d,i),s.setValue(partie(),i).setValue(OUVERT,true).setValue(ALIM,false).setValue(MOUVEMENT,true),Block.UPDATE_CLIENTS);
+            dev.behemothmoon.block.Vantaux.son(l,a,this,true);
+            l.scheduleTick(a,this,duree()+1);
+        }
+
         private void bascule(Level l, BlockPos p, BlockState s) {
             BlockPos a=origine(p,s);
             Direction d=s.getValue(FACING);
@@ -455,6 +466,7 @@ public final class ArchitectureLegion {
             boolean etait=s.getValue(OUVERT), alim=s.getValue(ALIM);
             
             boolean ouvrir=signal;
+            if (etait && !alim && !signal) return; // v2.51.0: forced open by hand, it stays so
             if (etait==ouvrir && signal==alim) return;
             if (!ouvrir) {
                 for (int i=0;i<total;i++) {
@@ -489,6 +501,14 @@ public final class ArchitectureLegion {
         @Override public int duree() {return 14;}
         Cachot(BlockBehaviour.Properties p) {super(1,p);}
         @Override IntegerProperty partie() {return P2;}
+        /** v2.51.0 - someone is locked up behind it: one only has to open. */
+        @Override public InteractionResult use(BlockState s, Level l, BlockPos p, Player joueur, InteractionHand main, BlockHitResult touche) {
+            if (l instanceof ServerLevel w && !s.getValue(OUVERT) && l.mayInteract(joueur,p) && dev.behemothmoon.lieux.Prisonniers.derriere(w,p)) {
+                forcer(l,p,s);
+                return InteractionResult.SUCCESS;
+            }
+            return super.use(s,l,p,joueur,main,touche);
+        }
     }
 
     private static void dire(Player p,String cle,Object... valeurs) {

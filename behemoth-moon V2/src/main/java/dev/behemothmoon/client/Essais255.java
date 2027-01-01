@@ -250,6 +250,9 @@ final class Essais255 {
         if (part.contains("jeu")) {
             jeu(server);
         }
+        if (part.contains("blocs")) {
+            blocs(server, new BlockPos(x, y, z));
+        }
     }
 
     // ------------------------------------------------------------------ what happens there
@@ -264,7 +267,8 @@ final class Essais255 {
     }
 
     private static boolean fait(String id) {
-        return Essais250.fait(id);
+        var a = p.server.getAdvancements().getAdvancement(BehemothMoon.id(id));
+        return a != null && p.getAdvancements().getOrStartProgress(a).isDone();
     }
 
     private static int soldats(double r) {
@@ -292,14 +296,22 @@ final class Essais255 {
                 }
             }
             ok(n > 0 && plein > n * .8, "its chests: " + plein + " of " + n + " hold something");
-            w.setDayTime(13200);
-            q.server.overworld().setDayTime(13200);
+            w.setDayTime(18000);
+            q.server.overworld().setDayTime(18000);
+            ((net.minecraft.world.level.storage.ServerLevelData) q.server.overworld().getLevelData()).setGameTime(200000);
             q.setGameMode(GameType.CREATIVE);
         }, 1400);
         dis(server, q -> {
             var v = w.getEntitiesOfClass(Villager.class, new AABB(la.zone[0], la.y - 20, la.zone[1], la.zone[2], la.y + 60, la.zone[3]));
             long dort = v.stream().filter(LivingEntity::isSleeping).count(), chez = v.stream().filter(a -> a.getBrain().getMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.HOME).isPresent()).count();
             ok(dort > 0, "at night " + dort + " villagers of " + v.size() + " sleep, " + chez + " have a home");
+            Map<String, Integer> quoi = new TreeMap<>();
+            for (Villager a : v) {
+                var h = a.getBrain().getMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.HOME).orElse(null);
+                BlockState l = h == null ? null : w.getBlockState(h.pos());
+                quoi.merge(a.getBrain().getActiveNonCoreActivity().map(Object::toString).orElse("-") + (h == null ? " homeless" : a.isSleeping() ? " asleep" : h.pos().closerToCenterThan(a.position(), 3) ? " by the bed " + l : " far") + (a.isPassenger() ? " sitting" : ""), 1, Integer::sum);
+            }
+            log("time " + w.getDayTime() + ", " + quoi);
             BlockPos lit = null;
             for (Villager a : v) {
                 lit = a.isSleeping() ? a.getSleepingPos().orElse(null) : lit;
@@ -451,10 +463,11 @@ final class Essais255 {
             Varkhun v = varkhun();
             if (v != null) {
                 ok(dort(v), "someone walks beside him: he sleeps on");
-                q.setInvulnerable(true);
-                v.hurt(q.damageSources().playerAttack(q), 30);
+                q.setInvulnerable(false);
+                q.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE, 6000, 4, false, false));
+                log("struck: " + v.hurt(q.damageSources().playerAttack(q), 30) + ", " + v.getHealth() + " of " + v.getMaxHealth());
             }
-        }, 160);
+        }, 120);
         dis(server, q -> {
             Varkhun v = varkhun();
             if (v != null) {
@@ -548,6 +561,99 @@ final class Essais255 {
         dis(server, q -> {
             q.setGameMode(GameType.CREATIVE);
             log("the trial is over");
+        }, 2);
+    }
+
+    /** Every new block, set down by hand as a player would, then taken back. */
+    private static void blocs(MinecraftServer server, BlockPos o) {
+        String[] tous = {"val_lit", "val_tonneau", "val_caisse", "val_etagere", "val_auvent", "val_etoffe", "val_boiserie", "val_boiserie_dalle", "val_boiserie_escalier", "val_vitrail", "val_rose", "val_cloche",
+                "legion_email", "legion_levee", "legion_pente", "legion_cible", "legion_mannequin", "legion_rail", "legion_wagonnet", "legion_poudre", "legion_fil", "legion_soie", "legion_longue_vue",
+                "croissant_matelas", "croissant_roue", "croissant_ridelle", "croissant_bache_flanc", "croissant_bache_courbe", "croissant_bache_dessus", "croissant_brancard", "croissant_geode_fendue", "croissant_pierre_garde", "croissant_carillon", "croissant_cercle"};
+        dis(server, q -> {
+            for (BlockPos b : BlockPos.betweenClosed(o.offset(-46, -2, -46), o.offset(46, 14, 46))) {
+                w.setBlock(b, b.getY() < o.getY() ? net.minecraft.world.level.block.Blocks.SMOOTH_STONE.defaultBlockState() : net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2);
+            }
+            q.setGameMode(GameType.CREATIVE);
+            poser(q, Vec3.atBottomCenterOf(o.offset(0, 0, 20)));
+        }, 20);
+        for (int i = 0; i < tous.length; i++) {
+            String n = tous[i];
+            BlockPos at = o.offset(-25 + i % 6 * 10, 0, -30 + i / 6 * 10);
+            dis(server, q -> {
+                var it = ForgeRegistries.ITEMS.getValue(BehemothMoon.id(n));
+                var st = new net.minecraft.world.item.ItemStack(it, 8);
+                boolean mur = n.equals("val_etagere") || n.equals("val_auvent") || n.equals("croissant_carillon"), plafond = n.equals("val_cloche") || n.equals("val_etoffe");
+                if (mur || plafond) {
+                    for (int a = -2; a <= 2; a++) {
+                        for (int b = 0; b <= 4; b++) {
+                            w.setBlock(mur ? at.offset(a, b, -1) : at.offset(a, 4, b - 2), net.minecraft.world.level.block.Blocks.OAK_PLANKS.defaultBlockState(), 2);
+                        }
+                    }
+                }
+                q.setShiftKeyDown(false);
+                q.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, st);
+                q.connection.teleport(at.getX() + 0.5, at.getY(), at.getZ() + 4.5, 180, 30);
+                BlockPos sur = mur ? at.offset(0, 2, -1) : plafond ? at.offset(0, 4, 0) : at.below();
+                net.minecraft.core.Direction d = mur ? net.minecraft.core.Direction.SOUTH : plafond ? net.minecraft.core.Direction.DOWN : net.minecraft.core.Direction.UP;
+                var r = q.gameMode.useItemOn(q, w, st, net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.phys.BlockHitResult(Vec3.atCenterOf(sur).relative(d, .5), d, sur, false));
+                int poses = 0;
+                BlockPos un = null;
+                for (BlockPos b : BlockPos.betweenClosed(at.offset(-5, 0, -4), at.offset(4, 9, 4))) {
+                    if (w.getBlockState(b).is(bloc(n))) {
+                        poses++;
+                        un = un == null ? b.immutable() : un;
+                    }
+                }
+                ok(poses > 0, n + ": " + r + ", " + poses + " parts, first " + (un == null ? "none" : w.getBlockState(un)));
+                M.put("un" + n, un == null ? at : un);
+            }, 3);
+        }
+        for (int j = 0; j < 6; j++) {
+            int z = -30 + j * 10;
+            dis(server, q -> SkyShots.look(q.server, Vec3.atBottomCenterOf(o.offset(0, 9, z + 13)), Vec3.atBottomCenterOf(o.offset(0, 1, z))), 50);
+            photo("blocs_" + j);
+        }
+        dis(server, q -> {
+            q.getInventory().clearContent();
+            for (int i = 0; i < tous.length; i++) {
+                if (i < 36) {
+                    q.getInventory().items.set(i, new net.minecraft.world.item.ItemStack(ForgeRegistries.ITEMS.getValue(BehemothMoon.id(tous[i]))));
+                }
+            }
+        }, 10);
+        SkyShots.STEPS.add(mc -> {
+            SkyShots.keepScreen = true;
+            mc.options.hideGui = false;
+            mc.player.getAbilities().instabuild = false;
+            mc.setScreen(new net.minecraft.client.gui.screens.inventory.InventoryScreen(mc.player));
+            return 20;
+        });
+        SkyShots.STEPS.add(mc -> SkyShots.shot(mc, "scarlet_q255_blocs_objets"));
+        SkyShots.STEPS.add(mc -> {
+            mc.setScreen(null);
+            SkyShots.keepScreen = false;
+            return 4;
+        });
+        for (String n : tous) {
+            dis(server, q -> {
+                q.setGameMode(GameType.SURVIVAL);
+                q.setInvulnerable(true);
+                q.getInventory().clearContent();
+                BlockPos un = (BlockPos) M.get("un" + n);
+                poser(q, Vec3.atBottomCenterOf(un.offset(0, 0, 3)));
+                w.getEntitiesOfClass(ItemEntity.class, new AABB(un).inflate(30)).forEach(Entity::discard);
+                q.gameMode.destroyBlock(un);
+                int reste = 0;
+                for (BlockPos b : BlockPos.betweenClosed(un.offset(-5, -4, -5), un.offset(5, 9, 5))) {
+                    reste += w.getBlockState(b).is(bloc(n)) ? 1 : 0;
+                }
+                var l = w.getEntitiesOfClass(ItemEntity.class, new AABB(un).inflate(12)).stream().map(e -> e.getItem().toString()).toList();
+                ok(reste == 0 && (l.size() == 1 || n.equals("legion_levee") || n.equals("croissant_geode_fendue")), n + " broken: " + reste + " parts left, drops " + l);
+            }, 2);
+        }
+        dis(server, q -> {
+            q.setGameMode(GameType.CREATIVE);
+            log("the blocks are done");
         }, 2);
     }
 

@@ -314,6 +314,8 @@ public final class Lieux {
                         continue;
                     }
                     l = new Lieu(g, plan, l.x, y, l.z, l.k);
+                } else if (g.sol != Genre.Sol.LARGE && !rivageVrai(w, g, plan, l)) {
+                    continue;
                 }
                 note = e[1];
                 best = l;
@@ -345,6 +347,25 @@ public final class Lieux {
         }
         Arrays.sort(v);
         return v[12] < EAU || v[12] + plan.y0 < w.h.getMinBuildHeight() + 2 ? Integer.MIN_VALUE : v[12];
+    }
+
+    /** On a shore: is the sea truly where its plan wants water, and the bank truly low? */
+    private static boolean rivageVrai(Monde w, Genre g, Plan p, Lieu l) {
+        int[] q = p.parcelle;
+        boolean pont = p.nom.equals("val/ponton"), rive = g.sol == Genre.Sol.RIVE, cote = g.sol == Genre.Sol.COTE;
+        int bord = rive ? p.bord() : 0, mer = 0, eau = 0, terre = 0, bon = 0, lim = pont ? 5 : rive ? 9 : cote ? 12 : 16;
+        for (int i = 0; i < 36; i++) {
+            int a = q[0] + (q[2] - q[0]) * (i % 6) / 5, c = q[1] + (q[3] + (cote ? 24 : 0) - q[1]) * (i / 6) / 5;
+            int y = w.vrai(l.x + Plan.tx(a, c, l.k), l.z + Plan.tz(a, c, l.k));
+            if (pont ? a >= 8 : rive ? c > bord + 2 : cote ? c > q[3] + 8 : c < 4) {
+                mer++;
+                eau += y < EAU ? 1 : 0;
+            } else if (!cote || c <= q[3]) {
+                terre++;
+                bon += y >= EAU - 2 && y <= EAU + lim ? 1 : 0;
+            }
+        }
+        return eau >= mer * .7 && bon >= terre * .7;
     }
 
     /** Is there a more important place, or a dragon's den in the way? */

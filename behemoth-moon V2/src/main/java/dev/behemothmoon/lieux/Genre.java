@@ -20,7 +20,7 @@ public enum Genre {
     CAMP(Pays.LEGION, Sol.PLAT, 46, 31, 14, 16, 1, "legion/camp_armee"),
     MINE(Pays.LEGION, Sol.COLLINE, 36, 44, 9, 12, 1, "legion/mine"),
     MINE_DU_CROISSANT(Pays.CROISSANT, Sol.PLAT, 40, 21, 9, 10, 1, "legion/mine_du_croissant"),
-    REFUGE(Pays.CROISSANT, Sol.SOUS_ILE, 52, 46, 6, 9, 1, "croissant/refuge"),
+    REFUGE(Pays.CROISSANT, Sol.SOUS_ILE, 38, 46, 6, 9, 1, "croissant/refuge"),
     VILLAGE(Pays.VAL, Sol.VILLAGE, 34, 105, 9, 20, 1),
     AVANT_POSTE(Pays.LEGION, Sol.PLAT, 30, 27, 10, 11, 1, "legion/avant_poste"),
     PUITS_ABANDONNE(Pays.LEGION, Sol.PLAT, 34, 15, 8, 9, 1, "legion/puits_abandonne"),

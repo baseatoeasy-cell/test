@@ -242,6 +242,10 @@ public final class Pose extends Feature<NoneFeatureConfiguration> {
                             int Y = c.y() + y + k;
                             met(X, Y, Z, mouille && Y <= Lieux.EAU && l.getFluidState(m.set(X, Y, Z)).is(Fluids.WATER) && !cale(c.plan(), u, y + k, v) ? s.setValue(BlockStateProperties.WATERLOGGED, true) : s);
                         }
+                        int Y = c.y() + y + n; // (no weed on a floor)
+                        if (!s.isAir() && !c.plan().dit(u, y + n, v) && ici(X, Z) && l.getBlockState(m.set(X, Y, Z)).getBlock() instanceof net.minecraft.world.level.block.BushBlock && !l.getBlockState(m).canSurvive(l, m)) {
+                            met(X, Y, Z, air);
+                        }
                     });
                 }
             }

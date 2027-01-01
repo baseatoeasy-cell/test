@@ -185,6 +185,13 @@ public final class Plan {
         return r[0];
     }
 
+    /** Does its plan say anything of this very spot? */
+    public boolean dit(int x, int y, int z) {
+        boolean[] r = new boolean[1];
+        colonne(x, z, (b, n, e) -> r[0] |= y >= b && y < b + n);
+        return r[0];
+    }
+
     /** Does the building hollow this very spot out? */
     public boolean creux(int x, int y, int z) {
         boolean[] r = new boolean[1];
