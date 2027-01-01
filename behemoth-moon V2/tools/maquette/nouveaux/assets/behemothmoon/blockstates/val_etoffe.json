@@ -1,0 +1,229 @@
+{
+ "variants": {
+  "couleur=ilun,facing=south,partie=haut": {
+   "model": "behemothmoon:block/val_neuf/etoffe_ilun_haut"
+  },
+  "couleur=ilun,facing=south,partie=milieu": {
+   "model": "behemothmoon:block/val_neuf/etoffe_ilun_milieu"
+  },
+  "couleur=ilun,facing=south,partie=bas": {
+   "model": "behemothmoon:block/val_neuf/etoffe_ilun_bas"
+  },
+  "couleur=miel,facing=south,partie=haut": {
+   "model": "behemothmoon:block/val_neuf/etoffe_miel_haut"
+  },
+  "couleur=miel,facing=south,partie=milieu": {
+   "model": "behemothmoon:block/val_neuf/etoffe_miel_milieu"
+  },
+  "couleur=miel,facing=south,partie=bas": {
+   "model": "behemothmoon:block/val_neuf/etoffe_miel_bas"
+  },
+  "couleur=jade,facing=south,partie=haut": {
+   "model": "behemothmoon:block/val_neuf/etoffe_jade_haut"
+  },
+  "couleur=jade,facing=south,partie=milieu": {
+   "model": "behemothmoon:block/val_neuf/etoffe_jade_milieu"
+  },
+  "couleur=jade,facing=south,partie=bas": {
+   "model": "behemothmoon:block/val_neuf/etoffe_jade_bas"
+  },
+  "couleur=violet,facing=south,partie=haut": {
+   "model": "behemothmoon:block/val_neuf/etoffe_violet_haut"
+  },
+  "couleur=violet,facing=south,partie=milieu": {
+   "model": "behemothmoon:block/val_neuf/etoffe_violet_milieu"
+  },
+  "couleur=violet,facing=south,partie=bas": {
+   "model": "behemothmoon:block/val_neuf/etoffe_violet_bas"
+  },
+  "couleur=ecru,facing=south,partie=haut": {
+   "model": "behemothmoon:block/val_neuf/etoffe_ecru_haut"
+  },
+  "couleur=ecru,facing=south,partie=milieu": {
+   "model": "behemothmoon:block/val_neuf/etoffe_ecru_milieu"
+  },
+  "couleur=ecru,facing=south,partie=bas": {
+   "model": "behemothmoon:block/val_neuf/etoffe_ecru_bas"
+  },
+  "couleur=ilun,facing=west,partie=haut": {
+   "model": "behemothmoon:block/val_neuf/etoffe_ilun_haut",
+   "y": 90
+  },
+  "couleur=ilun,facing=west,partie=milieu": {
+   "model": "behemothmoon:block/val_neuf/etoffe_ilun_milieu",
+   "y": 90
+  },
+  "couleur=ilun,facing=west,partie=bas": {
+   "model": "behemothmoon:block/val_neuf/etoffe_ilun_bas",
+   "y": 90
+  },
+  "couleur=miel,facing=west,partie=haut": {
+   "model": "behemothmoon:block/val_neuf/etoffe_miel_haut",
+   "y": 90
+  },
+  "couleur=miel,facing=west,partie=milieu": {
+   "model": "behemothmoon:block/val_neuf/etoffe_miel_milieu",
+   "y": 90
+  },
+  "couleur=miel,facing=west,partie=bas": {
+   "model": "behemothmoon:block/val_neuf/etoffe_miel_bas",
+   "y": 90
+  },
+  "couleur=jade,facing=west,partie=haut": {
+   "model": "behemothmoon:block/val_neuf/etoffe_jade_haut",
+   "y": 90
+  },
+  "couleur=jade,facing=west,partie=milieu": {
+   "model": "behemothmoon:block/val_neuf/etoffe_jade_milieu",
+   "y": 90
+  },
+  "couleur=jade,facing=west,partie=bas": {
+   "model": "behemothmoon:block/val_neuf/etoffe_jade_bas",
+   "y": 90
+  },
+  "couleur=violet,facing=west,partie=haut": {
+   "model": "behemothmoon:block/val_neuf/etoffe_violet_haut",
+   "y": 90
+  },
+  "couleur=violet,facing=west,partie=milieu": {
+   "model": "behemothmoon:block/val_neuf/etoffe_violet_milieu",
+   "y": 90
+  },
+  "couleur=violet,facing=west,partie=bas": {
+   "model": "behemothmoon:block/val_neuf/etoffe_violet_bas",
+   "y": 90
+  },
+  "couleur=ecru,facing=west,partie=haut": {
+   "model": "behemothmoon:block/val_neuf/etoffe_ecru_haut",
+   "y": 90
+  },
+  "couleur=ecru,facing=west,partie=milieu": {
+   "model": "behemothmoon:block/val_neuf/etoffe_ecru_milieu",
+   "y": 90
+  },
+  "couleur=ecru,facing=west,partie=bas": {
+   "model": "behemothmoon:block/val_neuf/etoffe_ecru_bas",
+   "y": 90
+  },
+  "couleur=ilun,facing=north,partie=haut": {
+   "model": "behemothmoon:block/val_neuf/etoffe_ilun_haut",
+   "y": 180
+  },
+  "couleur=ilun,facing=north,partie=milieu": {
+   "model": "behemothmoon:block/val_neuf/etoffe_ilun_milieu",
+   "y": 180
+  },
+  "couleur=ilun,facing=north,partie=bas": {
+   "model": "behemothmoon:block/val_neuf/etoffe_ilun_bas",
+   "y": 180
+  },
+  "couleur=miel,facing=north,partie=haut": {
+   "model": "behemothmoon:block/val_neuf/etoffe_miel_haut",
+   "y": 180
+  },
+  "couleur=miel,facing=north,partie=milieu": {
+   "model": "behemothmoon:block/val_neuf/etoffe_miel_milieu",
+   "y": 180
+  },
+  "couleur=miel,facing=north,partie=bas": {
+   "model": "behemothmoon:block/val_neuf/etoffe_miel_bas",
+   "y": 180
+  },
+  "couleur=jade,facing=north,partie=haut": {
+   "model": "behemothmoon:block/val_neuf/etoffe_jade_haut",
+   "y": 180
+  },
+  "couleur=jade,facing=north,partie=milieu": {
+   "model": "behemothmoon:block/val_neuf/etoffe_jade_milieu",
+   "y": 180
+  },
+  "couleur=jade,facing=north,partie=bas": {
+   "model": "behemothmoon:block/val_neuf/etoffe_jade_bas",
+   "y": 180
+  },
+  "couleur=violet,facing=north,partie=haut": {
+   "model": "behemothmoon:block/val_neuf/etoffe_violet_haut",
+   "y": 180
+  },
+  "couleur=violet,facing=north,partie=milieu": {
+   "model": "behemothmoon:block/val_neuf/etoffe_violet_milieu",
+   "y": 180
+  },
+  "couleur=violet,facing=north,partie=bas": {
+   "model": "behemothmoon:block/val_neuf/etoffe_violet_bas",
+   "y": 180
+  },
+  "couleur=ecru,facing=north,partie=haut": {
+   "model": "behemothmoon:block/val_neuf/etoffe_ecru_haut",
+   "y": 180
+  },
+  "couleur=ecru,facing=north,partie=milieu": {
+   "model": "behemothmoon:block/val_neuf/etoffe_ecru_milieu",
+   "y": 180
+  },
+  "couleur=ecru,facing=north,partie=bas": {
+   "model": "behemothmoon:block/val_neuf/etoffe_ecru_bas",
+   "y": 180
+  },
+  "couleur=ilun,facing=east,partie=haut": {
+   "model": "behemothmoon:block/val_neuf/etoffe_ilun_haut",
+   "y": 270
+  },
+  "couleur=ilun,facing=east,partie=milieu": {
+   "model": "behemothmoon:block/val_neuf/etoffe_ilun_milieu",
+   "y": 270
+  },
+  "couleur=ilun,facing=east,partie=bas": {
+   "model": "behemothmoon:block/val_neuf/etoffe_ilun_bas",
+   "y": 270
+  },
+  "couleur=miel,facing=east,partie=haut": {
+   "model": "behemothmoon:block/val_neuf/etoffe_miel_haut",
+   "y": 270
+  },
+  "couleur=miel,facing=east,partie=milieu": {
+   "model": "behemothmoon:block/val_neuf/etoffe_miel_milieu",
+   "y": 270
+  },
+  "couleur=miel,facing=east,partie=bas": {
+   "model": "behemothmoon:block/val_neuf/etoffe_miel_bas",
+   "y": 270
+  },
+  "couleur=jade,facing=east,partie=haut": {
+   "model": "behemothmoon:block/val_neuf/etoffe_jade_haut",
+   "y": 270
+  },
+  "couleur=jade,facing=east,partie=milieu": {
+   "model": "behemothmoon:block/val_neuf/etoffe_jade_milieu",
+   "y": 270
+  },
+  "couleur=jade,facing=east,partie=bas": {
+   "model": "behemothmoon:block/val_neuf/etoffe_jade_bas",
+   "y": 270
+  },
+  "couleur=violet,facing=east,partie=haut": {
+   "model": "behemothmoon:block/val_neuf/etoffe_violet_haut",
+   "y": 270
+  },
+  "couleur=violet,facing=east,partie=milieu": {
+   "model": "behemothmoon:block/val_neuf/etoffe_violet_milieu",
+   "y": 270
+  },
+  "couleur=violet,facing=east,partie=bas": {
+   "model": "behemothmoon:block/val_neuf/etoffe_violet_bas",
+   "y": 270
+  },
+  "couleur=ecru,facing=east,partie=haut": {
+   "model": "behemothmoon:block/val_neuf/etoffe_ecru_haut",
+   "y": 270
+  },
+  "couleur=ecru,facing=east,partie=milieu": {
+   "model": "behemothmoon:block/val_neuf/etoffe_ecru_milieu",
+   "y": 270
+  },
+  "couleur=ecru,facing=east,partie=bas": {
+   "model": "behemothmoon:block/val_neuf/etoffe_ecru_bas",
+   "y": 270
+  }
+ }
+}

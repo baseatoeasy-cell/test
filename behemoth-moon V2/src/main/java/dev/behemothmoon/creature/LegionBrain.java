@@ -197,6 +197,11 @@ public final class LegionBrain {
         }
     }
 
+    /** How far a creature goes about its place: the golem nobody built belongs to its whole village ("village_round", "village_leash"). */
+    static float place(BehemoonCreature m, JsonObject b, String k, float d) {
+        return f(b, m.owner == null && b.has("village_" + k) ? "village_" + k : k, d);
+    }
+
     static float f(JsonObject o, String k, float d) {
         return o != null && o.has(k) ? o.get(k).getAsFloat() : d;
     }
@@ -440,6 +445,15 @@ public final class LegionBrain {
         private double lungeDist = -1;
         /** v2.35.0 - a leap on the foe: where it took off, where it comes down. */
         private Vec3 leapFrom, leapTo;
+        /** The golem's foe, where it was a tick ago and how it moves (blocks a tick, smoothed). */
+        private LivingEntity paced;
+        private Vec3 pacedAt = Vec3.ZERO, pace = Vec3.ZERO;
+
+        /** How fast the foe runs from this one, in blocks a tick. */
+        private double away(LivingEntity t) {
+            Vec3 to = t.position().subtract(m.position()).multiply(1, 0, 1).normalize();
+            return paced == t ? pace.x * to.x + pace.z * to.z : 0.0;
+        }
 
         FightGoal(BehemoonCreature m) {
             this.m = m;
@@ -459,7 +473,7 @@ public final class LegionBrain {
 
         /** v2.35.0 - a guard of a place does not leave it for good (Golem de sélénite: 24 blocks). */
         private boolean strayed(LivingEntity t, float more) {
-            float leash = f(beh(), "leash", 0.0F);
+            float leash = place(m, beh(), "leash", 0.0F);
             return leash > 0.0F && m.home != null && t.distanceToSqr(Vec3.atBottomCenterOf(m.home)) > (leash + more) * (leash + more);
         }
 
@@ -515,6 +529,11 @@ public final class LegionBrain {
         public void tick() {
             long now = m.level().getGameTime();
             LivingEntity t = m.getTarget();
+            if (t != null) {
+                pace = t == paced ? pace.scale(0.8).add(t.position().subtract(pacedAt).scale(0.2)) : Vec3.ZERO;
+                paced = t;
+                pacedAt = t.position();
+            }
             if (cur != null) {
                 // v2.35.0 - struck while she winds up: the Éclaireuse gives up her blow and rolls aside
                 if (!(beh().has("dodge") && m.hurtTime > 0 && t != null && cur.has("hits") && t() < firstHit() - 0.1F && dodge(now, t, m.distanceTo(t)))) {
@@ -622,6 +641,14 @@ public final class LegionBrain {
                     w = buffTarget(a.getAsJsonObject("buff")) != null ? 4 : 0;
                 } else if (d < range.get(0).getAsFloat() || d > range.get(1).getAsFloat()) {
                     continue;
+                }
+                if (b.has("golem") && a.has("hits") && t != null) {
+                    // the golem's arm is slow: on a foe who runs from it, it strikes only once near enough to touch him
+                    double away = away(t);
+                    JsonObject h = a.getAsJsonArray("hits").get(0).getAsJsonObject();
+                    if (away > 0.04 && d + away * 20.0 * f(h, "t", 0.5F) - t.getBbWidth() * 0.5 > f(h, "reach", 2.5F) + 0.4) {
+                        continue;
+                    }
                 }
                 if (a.has("crowd")) {
                     int foes = m.level().getEntitiesOfClass(LivingEntity.class, m.getBoundingBox().inflate(3.0), e -> foe(m, e)).size();
@@ -1617,11 +1644,20 @@ public final class LegionBrain {
                 }
             }
             reach = reach == Float.MAX_VALUE ? 2.0F : Math.max(2.0F, reach);
-            if (d > reach) {
-                m.fleeing = d > 5.0;
+            boolean golem = b.has("golem"), runs = golem && away(t) > 0.04;
+            if (runs && d > 1.4 && d < 6.0 && sees && Math.abs(t.getY() - m.getY()) < 1.2) {
+                // on the heels of one who runs: straight at him (a way asked for again and again so near him made it halt at every step)
+                m.fleeing = true;
+                m.getNavigation().stop();
+                m.getMoveControl().setWantedPosition(t.getX() + pace.x * 5.0, t.getY(), t.getZ() + pace.z * 5.0, m.modifierFor(f(b, "chase", 3.35F)));
+                return;
+            }
+            if (d > (runs ? 1.4F : reach)) {
+                m.fleeing = d > 5.0 || runs;
                 if (now >= repath || m.getNavigation().isDone()) {
                     repath = now + 8;
-                    m.getNavigation().moveTo(t, d > 5.0 ? m.runModifier() : m.walkModifier() * 1.4);
+                    // (the golem comes on faster than one walks: only a sprint leaves it behind)
+                    m.getNavigation().moveTo(t, golem && (d > 5.0 || runs) ? m.modifierFor(f(b, "chase", 3.35F)) : d > 5.0 ? m.runModifier() : m.walkModifier() * 1.4);
                 }
             } else {
                 m.getNavigation().stop();
@@ -1848,7 +1884,7 @@ public final class LegionBrain {
                 return false;
             }
             // v2.35.0 - those who make rounds (soldiers, golem) come back from beyond them
-            float round = f(m.baseSpecies().behavior, "round", 0.0F);
+            float round = place(m, m.baseSpecies().behavior, "round", 0.0F);
             return m.getTarget() == null && !m.busy() && m.home.distSqr(m.blockPosition()) > Math.max(64.0F, (round + 2.0F) * (round + 2.0F)) && Math.floorMod(m.level().getGameTime() - m.getId(), 20L) < 2;
         }
 

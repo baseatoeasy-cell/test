@@ -1,0 +1,6 @@
+__pycache__/
+*.html
+*.jpg
+*.png
+!gabarit.html
+!nouveaux/assets/**/*.png

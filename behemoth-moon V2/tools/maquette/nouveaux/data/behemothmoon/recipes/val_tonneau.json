@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "BDB",
+  "L L",
+  "BDB"
+ ],
+ "key": {
+  "B": {
+   "item": "behemothmoon:val_boiserie"
+  },
+  "D": {
+   "item": "behemothmoon:val_boiserie_dalle"
+  },
+  "L": {
+   "item": "behemothmoon:lunar_silver_nugget"
+  }
+ },
+ "result": {
+  "item": "behemothmoon:val_tonneau",
+  "count": 1
+ }
+}

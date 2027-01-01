@@ -25,8 +25,8 @@
     "absorb": 0.35,
     "mend": 0.01,
     "detect": 20,
-    "leash": 32,
-    "round": 12,
+    "leash": 32, "village_leash": 72, "chase": 4.8, "follow": 40,
+    "round": 12, "village_round": 48,
     "combat_idle": "repos",
     "attacks": [
       {

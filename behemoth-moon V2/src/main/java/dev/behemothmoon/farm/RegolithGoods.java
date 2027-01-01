@@ -391,7 +391,7 @@ public final class RegolithGoods {
             return;
         }
         for (BehemoonCreature w : master.level().getEntitiesOfClass(BehemoonCreature.class, master.getBoundingBox().inflate(24.0),
-                e -> e.isAlive() && master.getUUID().equals(e.owner) && !e.sitting)) {
+                e -> e.isAlive() && master.getUUID().equals(e.owner) && !e.sitting && !dev.behemothmoon.creature.RoyalGuard.is(e))) { // (a golem has its own foes: it went for the villager its builder struck)
             w.setTarget(other);
         }
     }

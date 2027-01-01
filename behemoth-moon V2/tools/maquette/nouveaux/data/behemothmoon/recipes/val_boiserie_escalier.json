@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "B  ",
+  "BB ",
+  "BBB"
+ ],
+ "key": {
+  "B": {
+   "item": "behemothmoon:val_boiserie"
+  }
+ },
+ "result": {
+  "item": "behemothmoon:val_boiserie_escalier",
+  "count": 4
+ }
+}

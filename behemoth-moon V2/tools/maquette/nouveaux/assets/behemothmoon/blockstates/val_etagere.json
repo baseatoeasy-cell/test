@@ -1,0 +1,64 @@
+{
+ "variants": {
+  "facing=south,garni=pots": {
+   "model": "behemothmoon:block/val_neuf/etagere_pots"
+  },
+  "facing=south,garni=bocaux": {
+   "model": "behemothmoon:block/val_neuf/etagere_bocaux"
+  },
+  "facing=south,garni=vaisselle": {
+   "model": "behemothmoon:block/val_neuf/etagere_vaisselle"
+  },
+  "facing=south,garni=etoffes": {
+   "model": "behemothmoon:block/val_neuf/etagere_etoffes"
+  },
+  "facing=west,garni=pots": {
+   "model": "behemothmoon:block/val_neuf/etagere_pots",
+   "y": 90
+  },
+  "facing=west,garni=bocaux": {
+   "model": "behemothmoon:block/val_neuf/etagere_bocaux",
+   "y": 90
+  },
+  "facing=west,garni=vaisselle": {
+   "model": "behemothmoon:block/val_neuf/etagere_vaisselle",
+   "y": 90
+  },
+  "facing=west,garni=etoffes": {
+   "model": "behemothmoon:block/val_neuf/etagere_etoffes",
+   "y": 90
+  },
+  "facing=north,garni=pots": {
+   "model": "behemothmoon:block/val_neuf/etagere_pots",
+   "y": 180
+  },
+  "facing=north,garni=bocaux": {
+   "model": "behemothmoon:block/val_neuf/etagere_bocaux",
+   "y": 180
+  },
+  "facing=north,garni=vaisselle": {
+   "model": "behemothmoon:block/val_neuf/etagere_vaisselle",
+   "y": 180
+  },
+  "facing=north,garni=etoffes": {
+   "model": "behemothmoon:block/val_neuf/etagere_etoffes",
+   "y": 180
+  },
+  "facing=east,garni=pots": {
+   "model": "behemothmoon:block/val_neuf/etagere_pots",
+   "y": 270
+  },
+  "facing=east,garni=bocaux": {
+   "model": "behemothmoon:block/val_neuf/etagere_bocaux",
+   "y": 270
+  },
+  "facing=east,garni=vaisselle": {
+   "model": "behemothmoon:block/val_neuf/etagere_vaisselle",
+   "y": 270
+  },
+  "facing=east,garni=etoffes": {
+   "model": "behemothmoon:block/val_neuf/etagere_etoffes",
+   "y": 270
+  }
+ }
+}

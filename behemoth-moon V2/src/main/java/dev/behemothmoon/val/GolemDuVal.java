@@ -32,7 +32,8 @@ import java.util.List;
 /**
  * v2.35.0 - the Val's selenite golem (ChatGPT's lot): built like an iron golem, four selenite blocks in a T and a carved
  * pumpkin set last, by a player. It guards the place where it was built (RoyalGuard: monsters, the Legion, who hunts a
- * Sélénien or a player), never a player; a selenite gem mends 80 HP; by day it holds a flower out to a child.
+ * Sélénien or a player), never its builder; a selenite gem mends 80 HP; by day it holds a flower out to a child.
+ * A golem nobody built belongs to its village: it walks all its streets and goes for the player who strikes a Sélénien.
  */
 @Mod.EventBusSubscriber(modid = BehemothMoon.MOD_ID)
 public final class GolemDuVal {
@@ -128,6 +129,34 @@ public final class GolemDuVal {
             net.minecraft.advancements.CriteriaTriggers.SUMMONED_ENTITY.trigger(sp, golem);
         }
         return true;
+    }
+
+    // ------------------------------------------------------------------ the golem of a village
+
+    static final net.minecraft.tags.TagKey<Block> STREETS = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.BLOCK, BehemothMoon.id("rues_du_val"));
+
+    /** Where the golem of a village walks next: once in three towards a villager who is out, else along a street, else over the grass. */
+    public static Vec3 stroll(BehemoonCreature m, float round) {
+        Vec3 home = Vec3.atBottomCenterOf(m.home);
+        if (m.getRandom().nextInt(3) == 0) {
+            List<Villager> out = m.level().getEntitiesOfClass(Villager.class, m.getBoundingBox().inflate(24, 6, 24),
+                    v -> !v.isSleeping() && v.distanceToSqr(m) > 36 && v.distanceToSqr(home) < round * round && m.level().canSeeSky(v.blockPosition().above()));
+            if (!out.isEmpty()) {
+                return out.get(m.getRandom().nextInt(out.size())).position();
+            }
+        }
+        // a street within 20 blocks, under the open sky, rather far from where it stands
+        for (int i = 0; i < 80; i++) {
+            int x = m.getBlockX() + m.getRandom().nextInt(41) - 20, z = m.getBlockZ() + m.getRandom().nextInt(41) - 20;
+            BlockPos feet = m.level().getHeightmapPos(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, new BlockPos(x, 0, z));
+            double d = feet.distSqr(m.blockPosition());
+            if (d > 49 && d < 400 && feet.distToCenterSqr(home) < round * round && Math.abs(feet.getY() - m.getY()) < 6
+                    && m.level().getBlockState(feet.below()).is(STREETS)) {
+                return Vec3.atBottomCenterOf(feet);
+            }
+        }
+        // no street here: back towards the middle of its village
+        return net.minecraft.world.entity.ai.util.DefaultRandomPos.getPosTowards(m, 16, 5, home, Math.PI / 2);
     }
 
     // ------------------------------------------------------------------ mended

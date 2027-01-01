@@ -384,6 +384,12 @@ public final class ValArts {
                 }
             }
             m.patrol = false;
+            if (m.owner == null && dev.behemothmoon.val.GolemDuVal.is(m)) {
+                // the golem of a village walks its streets, from one end to the other
+                next = now + 60 + m.getRandom().nextInt(120);
+                Vec3 to = dev.behemothmoon.val.GolemDuVal.stroll(m, LegionBrain.place(m, m.baseSpecies().behavior, "round", 10.0F));
+                return to != null && m.getNavigation().moveTo(to.x, to.y, to.z, m.walkModifier());
+            }
             next = now + 120 + m.getRandom().nextInt(200);
             float r = LegionBrain.f(m.baseSpecies().behavior, "round", 10.0F);
             Vec3 home = Vec3.atBottomCenterOf(m.home);

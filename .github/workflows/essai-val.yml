@@ -1,0 +1,45 @@
+name: Val trial (compiles, runs a server alone, publishes nothing)
+
+on:
+  push:
+    branches: [constructions-val]
+    paths:
+      - "behemoth-moon V2/src/main/java/**"
+      - ".github/workflows/essai-val.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  essai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Compile
+        working-directory: "behemoth-moon V2"
+        run: |
+          chmod +x ./gradlew
+          ./gradlew compileJava --no-daemon 2>&1 | tail -n 60
+          test "${PIPESTATUS[0]}" = 0
+      - name: Trial
+        working-directory: "behemoth-moon V2"
+        env:
+          VAL_ESSAI: "1"
+        run: |
+          sed -i '/modId="enhancedcelestials"/,/mandatory/ s/mandatory=true/mandatory=false/' src/main/resources/META-INF/mods.toml
+          mkdir -p run
+          echo "eula=true" > run/eula.txt
+          printf "online-mode=false\nspawn-protection=0\nlevel-type=minecraft\\\\:flat\ngenerate-structures=false\ndifficulty=hard\nmax-tick-time=-1\n" > run/server.properties
+          ulimit -f 1048576
+          timeout -k 30 1500 ./gradlew runServer --no-daemon > /tmp/serveur.txt 2>&1 || true
+          grep -nE "ERROR|Exception|Caused by|at dev.behemothmoon.val" run/logs/latest.log | head -40 | cut -c1-260 || true
+          echo "===== REPORT ====="
+          # (as an annotation too: it can be read without the log)
+          test -f run/val-essai.txt && echo "::notice title=val-essai::$(grep -v ' golem .*cible .*but' run/val-essai.txt | sed ':a;N;$!ba;s/%/%25/g;s/\n/%0A/g')"
+          cat run/val-essai.txt || (tail -n 40 /tmp/serveur.txt | cut -c1-300; exit 1)
