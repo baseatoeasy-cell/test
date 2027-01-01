@@ -54,6 +54,10 @@ final class Essais254 {
     static void lancer(MinecraftServer server, int x, int y, int z, String part) {
         Essais253.o = new BlockPos(x, y, z);
         Essais250.lancer(server, x, y, z, "q250rien");
+        SkyShots.STEPS.add(mc -> {
+            SkyShots.keepScreen = true; // (the screens that the tests open stay open)
+            return 1;
+        });
         if (part.contains("fours")) {
             recettes(server);
             vitrine(server);
@@ -69,7 +73,7 @@ final class Essais254 {
         if (part.contains("ae2")) {
             Essais254Voisins.Ae.lancer(server);
         }
-        if (part.contains("rs")) {
+        if (part.contains("refined")) {
             Essais254Voisins.Rs.lancer(server);
         }
         if (part.contains("autel")) {
@@ -87,6 +91,15 @@ final class Essais254 {
             l.addAll(List.of(IW + "ender_link", IW + "enderite_furnace_upgrade", IW + "enderite_chest_upgrade", "ironfurnaces:netherite_furnace"));
             Essais249.pages("q253", l.toArray(new String[0]));
         }
+    }
+
+    /** A picture with the screen that is open. */
+    static void ecran(String n) {
+        SkyShots.STEPS.add(mc -> {
+            SkyShots.keepScreen = true;
+            return 6;
+        });
+        photo(n);
     }
 
     static BlockState b(String id, String... p) {
@@ -247,19 +260,30 @@ final class Essais254 {
             ok(bon, "32 raw iron give: " + s);
             w.setBlock(at, Blocks.AIR.defaultBlockState(), 3);
         }, 4);
-        // fuel: in the Overworld, by day, at night, under a roof
+        // fuel: in the Overworld, by day, at night, under a roof (the light needs some time to change)
+        BlockPos dehors = new BlockPos(8, 250, 8), dessous = new BlockPos(8, 250, 40);
+        long[] heure = {0};
         dis(server, q -> {
             ServerLevel v = server.overworld();
-            BlockPos at = new BlockPos(8, 250, 8);
-            v.getChunk(at);
-            long heure = v.getDayTime();
+            heure[0] = v.getDayTime();
+            for (int cx = -1; cx < 2; cx++) {
+                for (int cz = -1; cz < 4; cz++) {
+                    v.setChunkForced(cx, cz, true);
+                }
+            }
+            for (BlockPos x : BlockPos.betweenClosed(dessous.offset(-4, 3, -4), dessous.offset(4, 3, 4))) {
+                v.setBlock(x, Blocks.STONE.defaultBlockState(), 3);
+            }
+        }, 60);
+        dis(server, q -> {
+            ServerLevel v = server.overworld();
             Map<String, String> m = new LinkedHashMap<>();
             boolean bon = true;
             for (int k = 0; k < 5; k++) {
                 int[] n = new int[3];
                 for (int cas = 0; cas < 3; cas++) {
+                    BlockPos at = cas == 2 ? dessous : dehors;
                     v.setDayTime(cas == 0 ? 6000 : 18000);
-                    v.setBlock(at.above(3), cas == 2 ? Blocks.STONE.defaultBlockState() : Blocks.AIR.defaultBlockState(), 3);
                     v.setBlock(at, Blocks.AIR.defaultBlockState(), 3);
                     v.setBlock(at, b(IW + T[k] + "_furnace"), 3);
                     Container f = (Container) v.getBlockEntity(at);
@@ -267,13 +291,14 @@ final class Essais254 {
                     travaille(v, at, 41, () -> {
                     });
                     n[cas] = 64 - f.getItem(0).getCount();
+                    f.clearContent();
                 }
                 m.put(T[k], "day " + n[0] + ", night " + n[1] + ", night under a roof " + n[2]);
                 bon &= k == 4 ? n[0] > 0 && n[1] > 0 && n[2] > 0 : k == 0 ? n[0] + n[1] + n[2] == 0 : n[0] == 0 && n[1] > 0 && n[2] == 0;
             }
-            v.setBlock(at.above(3), Blocks.AIR.defaultBlockState(), 3);
-            v.setBlock(at, Blocks.AIR.defaultBlockState(), 3);
-            v.setDayTime(heure);
+            v.setBlock(dehors, Blocks.AIR.defaultBlockState(), 3);
+            v.setBlock(dessous, Blocks.AIR.defaultBlockState(), 3);
+            v.setDayTime(heure[0]);
             ok(bon, "without fuel, in the Overworld: " + m);
         }, 4);
         // the augments
@@ -309,6 +334,8 @@ final class Essais254 {
                 w.setBlock(at, b(IW + T[k] + "_furnace"), 3);
                 BlockEntity g = w.getBlockEntity(at);
                 ((Container) g).setItem(5, i("ironfurnaces:augment_generator"));
+                travaille(w, at, 1, () -> { // (putting an augment in empties the furnace)
+                });
                 ((Container) g).setItem(6, new ItemStack(Items.COAL, 8));
                 travaille(w, at, 20, () -> {
                 });
@@ -407,7 +434,7 @@ final class Essais254 {
             ((Container) Essais253.w.getBlockEntity(at)).setItem(0, new ItemStack(Items.SAND, 64));
             sur(at, Direction.NORTH);
         }, 12);
-        photo("four_ecran");
+        ecran("four_ecran");
         dis(server, q -> {
             log("the furnace's screen: " + q.containerMenu.getClass().getName());
             ok(q.containerMenu.getClass().getSimpleName().equals("FurnaceMenu"), "it opens");
@@ -437,7 +464,7 @@ final class Essais254 {
             q.containerMenu.quickMoveStack(q, 300);
             ok(q.getInventory().countItem(Items.DIAMOND) == 7 && ((Container) v.getBlockEntity(loin)).getItem(300).isEmpty(), "seven diamonds come out of slot 300: " + q.getInventory().countItem(Items.DIAMOND));
         }, 30);
-        photo("coffre_de_loin");
+        ecran("coffre_de_loin");
         dis(server, q -> {
             ok(q.containerMenu.getClass().getSimpleName().equals("ChestMenu"), "a second and a half later it is still open");
             q.closeContainer();
@@ -459,6 +486,8 @@ final class Essais254 {
             StringBuilder s = new StringBuilder();
             boolean bon = true;
             for (int k = 0; k < 5; k++) {
+                Essais250.sol(12);
+                q.teleportTo(Essais253.o.getX() + 0.5, Essais253.o.getY(), Essais253.o.getZ() + 0.5);
                 w.setBlock(at, b(IW + T[k] + "_chest"), 3);
                 Container c = (Container) w.getBlockEntity(at);
                 int n = c.getContainerSize();
@@ -499,7 +528,9 @@ final class Essais254 {
             }
             ok(bon, "broken, blown up, put back: " + s);
             Essais250.sol(16);
-        }, 10);
+            q.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
+            q.teleportTo(Essais253.o.getX() + 0.5, Essais253.o.getY(), Essais253.o.getZ() + 0.5);
+        }, 30);
         // from a diamond chest up to the Heliorite one
         dis(server, q -> {
             var w = Essais253.w;
@@ -557,7 +588,7 @@ final class Essais254 {
             c.clearContent();
             int k = 0;
             for (var it : ForgeRegistries.ITEMS) {
-                if (k < 290 && it != Items.AIR && !it.toString().contains("spawn_egg")) {
+                if (k < 290 && it != Items.AIR && !it.toString().contains("_egg")) {
                     c.setItem((k * 7) % 324, new ItemStack(it, 1 + k % Math.max(1, it.getMaxStackSize())));
                     k++;
                 }
@@ -566,17 +597,17 @@ final class Essais254 {
             sur(at, Direction.NORTH);
             regarde(server, ici(0, 0, 0), ici(0, 1, 4));
         }, 20);
-        photo("coffre_ecran");
+        ecran("coffre_ecran");
         SkyShots.STEPS.add(mc -> {
             Essais.faire(mc.screen, "scrollLines", 99);
             return 4;
         });
-        photo("coffre_ecran_bas");
+        ecran("coffre_ecran_bas");
         SkyShots.STEPS.add(mc -> {
             Essais.faire(mc.screen, "search", "iron");
             return 6;
         });
-        photo("coffre_recherche");
+        ecran("coffre_recherche");
         // a real click through the screen: the first slot seen goes to the player
         SkyShots.STEPS.add(mc -> {
             var m = mc.player.containerMenu;
@@ -600,7 +631,7 @@ final class Essais254 {
             mc.gameMode.handleInventoryButtonClick(mc.player.containerMenu.containerId, 2);
             return 10;
         });
-        photo("coffre_range");
+        ecran("coffre_range");
         dis(server, q -> {
             Container c = (Container) Essais253.w.getBlockEntity(at);
             int plein = 0, trou = -1;
@@ -610,11 +641,11 @@ final class Essais254 {
             }
             ok(trou == plein, "sorted: " + plein + " stacks, the first hole at " + trou);
             q.closeContainer();
-            ItemEntity x = new ItemEntity(Essais253.w, at.getX() + 2.5, at.getY() + 0.2, at.getZ() + 2.5, new ItemStack(Items.BEDROCK, 3));
+            ItemEntity x = new ItemEntity(Essais253.w, at.getX() + 2.5, at.getY() + 0.2, at.getZ() + 2.5, new ItemStack(Items.DRAGON_EGG, 3));
             x.setNoPickUpDelay();
             Essais253.w.addFreshEntity(x);
         }, 30);
-        dis(server, q -> ok(compte((Container) Essais253.w.getBlockEntity(at), Items.BEDROCK) == 0, "off, the magnet takes nothing"), 4);
+        dis(server, q -> ok(compte((Container) Essais253.w.getBlockEntity(at), Items.DRAGON_EGG) == 0, "off, the magnet takes nothing"), 4);
         for (int k : new int[]{0, 2}) {
             final int n = k;
             dis(server, q -> {
@@ -623,7 +654,7 @@ final class Essais254 {
                 ((Container) Essais253.w.getBlockEntity(at)).setItem(5, new ItemStack(Items.GOLD_BLOCK, 9));
                 sur(at, Direction.NORTH);
             }, 12);
-            photo("coffre_ecran_" + T[n]);
+            ecran("coffre_ecran_" + T[n]);
             dis(server, q -> q.closeContainer(), 4);
         }
         // an open lid

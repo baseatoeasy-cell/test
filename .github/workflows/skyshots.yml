@@ -67,7 +67,7 @@ jobs:
           xvfb-run -a env LIBGL_ALWAYS_SOFTWARE=1 glxinfo -B | grep -E "renderer|version" || true
       - name: Install Minecraft 1.20.1 + Forge (47.4.0, or the one asked for with "forge=" among the extra mods)
         run: |
-          F=47.4.0; for m in ${{ inputs.extra }}; do case "$m" in forge=*) F="${m#forge=}";; esac; done; echo "FORGE=$F" >> "$GITHUB_ENV"
+          F=47.4.0; for m in ${{ inputs.extra }}; do case "$m" in forge=*) F="${m#forge=}";; esac; done; echo "FORGE=$F" >> "$GITHUB_ENV"; if [ "$F" != 47.4.0 ]; then echo "XMX=8G" >> "$GITHUB_ENV"; fi
           mkdir -p "$HOME/game" "$HOME/mc"
           portablemc --main-dir "$HOME/mc" start forge::1.20.1-$F --mc-dir "$HOME/game" --dry 2>&1 | grep -vE "Downloading --" | tail -40
       - name: Mods and options

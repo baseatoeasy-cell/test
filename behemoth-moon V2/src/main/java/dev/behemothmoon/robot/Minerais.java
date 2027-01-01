@@ -6,11 +6,18 @@ import com.google.gson.JsonObject;
 import com.mojang.logging.LogUtils;
 import com.mojang.serialization.JsonOps;
 import dev.behemothmoon.BehemothMoon;
+import dev.behemothmoon.alliances.Alliances;
+import dev.behemothmoon.alliances.NickelNoir;
+import dev.behemothmoon.arsenal.Arsenal;
+import dev.behemothmoon.camp.Tempering;
 import dev.behemothmoon.network.BMNetwork;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtUtils;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.RegistryOps;
 import net.minecraft.resources.ResourceLocation;
@@ -21,32 +28,44 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.SimpleContainer;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.TieredItem;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.EmptyBlockGetter;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.InfestedBlock;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.levelgen.NoiseGeneratorSettings;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.feature.configurations.OreConfiguration;
 import net.minecraft.world.level.levelgen.structure.templatesystem.RuleTest;
 import net.minecraftforge.common.Tags;
+import net.minecraftforge.common.TierSortingRegistry;
+import net.minecraftforge.common.ToolActions;
 import net.minecraftforge.event.OnDatapackSyncEvent;
+import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 import net.minecraftforge.event.server.ServerStartedEvent;
 import net.minecraftforge.event.server.ServerStoppedEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.network.NetworkEvent;
 import net.minecraftforge.network.PacketDistributor;
+import net.minecraftforge.registries.ForgeRegistries;
+import org.jetbrains.annotations.Nullable;
 import org.slf4j.Logger;
 
+import java.lang.reflect.Method;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -98,6 +117,110 @@ public final class Minerais {
     /** The ores that give this item (or that are it). */
     public static Set<Block> donnent(ItemStack s) {
         return s.isEmpty() ? Set.of() : sources.getOrDefault(s.getItem(), Set.of());
+    }
+
+    private static final int PIOCHE = 27, MODELE = 29;
+
+    /** What a robot carries: its bag is 0 to 26, its pickaxe 27, its sample 29. */
+    @Nullable
+    private static IItemHandler sac(Entity robot) {
+        try {
+            return robot.getClass().getField("inventory").get(robot) instanceof IItemHandler h && h.getSlots() > MODELE ? h : null;
+        } catch (ReflectiveOperationException e) {
+            return null;
+        }
+    }
+
+    /** How fast the robot digs this block (0: not with this pickaxe). */
+    public static float vitesse(Mob robot, BlockPos at, float v) {
+        IItemHandler sac = sac(robot);
+        if (sac == null) {
+            return v;
+        }
+        BlockState s = robot.level().getBlockState(at);
+        ItemStack pioche = sac.getStackInSlot(PIOCHE);
+        if (s.is(Alliances.MINERAI.get())) {
+            return NickelNoir.assez(pioche) ? v : 0.0F;
+        }
+        BooleanProperty vu = cache(s);
+        if (vu != null && !s.getValue(vu)) { // Occultism's iesnium hides in the netherrack: only its own pickaxes bring it out, any other spoils it
+            if (!pioche.canPerformAction(ToolActions.PICKAXE_DIG) || !"occultism".equals(BuiltInRegistries.ITEM.getKey(pioche.getItem()).getNamespace())) {
+                return 0.0F;
+            }
+            robot.level().setBlock(at, s.setValue(vu, true), Block.UPDATE_ALL);
+            return v;
+        }
+        if (v <= 0.0F && (minerai(s) || roche(s)) && !s.is(BlockTags.MINEABLE_WITH_PICKAXE) && pioche.canPerformAction(ToolActions.PICKAXE_DIG) && pioche.getItem() instanceof TieredItem t
+                && TierSortingRegistry.isCorrectTierForDrops(t.getTier(), s)) {
+            return pioche.getDestroySpeed(Blocks.STONE.defaultBlockState()) / Math.max(0.1F, s.getDestroySpeed(robot.level(), at)) / 30.0F;
+        }
+        return v;
+    }
+
+    @Nullable
+    private static BooleanProperty cache(BlockState s) {
+        return minerai(s) && "occultism".equals(BuiltInRegistries.BLOCK.getKey(s.getBlock()).getNamespace()) && s.getBlock().getStateDefinition().getProperty("uncovered") instanceof BooleanProperty b ? b : null;
+    }
+
+    /**
+     * The robot never touches a block that holds something. Powah's uraninite says that it does (every block of that mod does), and holds nothing:
+     * it is looked at for real. Everything else the robot asks stays asked: a place it may touch, no liquid against it.
+     */
+    public static boolean permis(Mob robot, BlockPos at) {
+        Level w = robot.level();
+        BlockState s = w.getBlockState(at);
+        if (!s.hasBlockEntity() || !minerai(s) || w.getBlockEntity(at) != null || s.getDestroySpeed(w, at) < 0.0F || !s.getFluidState().isEmpty()) {
+            return false;
+        }
+        for (Direction d : Direction.values()) {
+            if (!w.isLoaded(at.relative(d)) || !w.getFluidState(at.relative(d)).isEmpty()) {
+                return false;
+            }
+        }
+        try {
+            if (permitted == null) {
+                for (Method m : Class.forName("fr.behemoon.robotics.behavior.RobotWork").getMethods()) {
+                    if (m.getName().equals("permitted") && m.getParameterCount() == 2) {
+                        permitted = m;
+                    }
+                }
+            }
+            return permitted != null && Boolean.TRUE.equals(permitted.invoke(null, robot, at));
+        } catch (ReflectiveOperationException e) {
+            return false;
+        }
+    }
+
+    @Nullable
+    private static Method permitted;
+
+    /** The Aether's gravitite flies away as soon as nothing is above it: the robot that is digging it out catches it. */
+    @SubscribeEvent
+    public static void envol(EntityJoinLevelEvent e) {
+        if (!(e.getLevel() instanceof ServerLevel w) || minerais.isEmpty() || !"aether:floating_block".equals(String.valueOf(ForgeRegistries.ENTITY_TYPES.getKey(e.getEntity().getType())))) {
+            return;
+        }
+        BlockState s = NbtUtils.readBlockState(w.holderLookup(Registries.BLOCK), e.getEntity().saveWithoutId(new CompoundTag()).getCompound("BlockState"));
+        if (!minerai(s)) {
+            return;
+        }
+        for (Mob robot : w.getEntitiesOfClass(Mob.class, e.getEntity().getBoundingBox().inflate(6.0D), m -> "behemoon_robotics:create_robot".equals(String.valueOf(ForgeRegistries.ENTITY_TYPES.getKey(m.getType()))))) {
+            IItemHandler sac = sac(robot);
+            if (sac == null || !donnent(sac.getStackInSlot(MODELE)).contains(s.getBlock()) || sac.getStackInSlot(PIOCHE).isEmpty()) {
+                continue;
+            }
+            for (ItemStack x : Block.getDrops(s, w, e.getEntity().blockPosition(), null, robot, sac.getStackInSlot(PIOCHE))) {
+                ItemStack reste = x;
+                for (int k = 0; k < PIOCHE && !reste.isEmpty(); k++) {
+                    reste = sac.insertItem(k, reste, false);
+                }
+                if (!reste.isEmpty()) {
+                    robot.spawnAtLocation(reste);
+                }
+            }
+            e.setCanceled(true);
+            return;
+        }
     }
 
     public static Set<Block> minerais() {
@@ -331,7 +454,10 @@ public final class Minerais {
     /** What drops from it, for a good pickaxe: what comes at least every other time. */
     private static Set<Item> butin(ServerLevel w, BlockState s) {
         Map<Item, Integer> n = new HashMap<>();
-        ItemStack pioche = new ItemStack(Items.NETHERITE_PICKAXE);
+        ItemStack pioche = s.is(Alliances.MINERAI.get()) ? Tempering.temper(Arsenal.objet("heliorite_pickaxe").getDefaultInstance(), NickelNoir.RANG) : new ItemStack(Items.NETHERITE_PICKAXE);
+        if (s.getBlock().getStateDefinition().getProperty("uncovered") instanceof BooleanProperty b) {
+            s = s.setValue(b, true);
+        }
         try {
             for (int k = 0; k < 6; k++) {
                 Set<Item> fois = new HashSet<>();

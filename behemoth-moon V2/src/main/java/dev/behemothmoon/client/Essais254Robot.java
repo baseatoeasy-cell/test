@@ -49,6 +49,10 @@ final class Essais254Robot {
         int pris = -1;
     }
 
+    /** Only these, when the plan asks for the hard cases. */
+    private static final String CAS = "uraninite xpetrified nightfall gravitite black_nickel grimstone_deepsilver soulium iesnium heliorite";
+    private static boolean sans;
+
     private Essais254Robot() {
     }
 
@@ -91,7 +95,7 @@ final class Essais254Robot {
             ok(bati.isEmpty(), "it still touches nothing built; it would dig " + bati);
         }, 10);
         if (part.contains("arenes")) {
-            arenes(server);
+            arenes(server, part);
         }
         if (part.contains("mondes")) {
             mondes(server);
@@ -111,6 +115,12 @@ final class Essais254Robot {
         if (!pioche.isCorrectToolForDrops(minerai)) {
             pioche = Essais253.i("heliorite_pickaxe");
         }
+        if (minerai.is(dev.behemothmoon.alliances.Alliances.MINERAI.get()) && !sans) {
+            pioche = dev.behemothmoon.camp.Tempering.temper(Essais253.i("heliorite_pickaxe"), 3);
+        }
+        if (nom(minerai.getBlock()).startsWith("occultism:iesnium")) {
+            pioche = Essais253.i("occultism:iesnium_pickaxe");
+        }
         pioche.enchant(net.minecraft.world.item.enchantment.Enchantments.BLOCK_EFFICIENCY, 5);
         inv.setStackInSlot(27, pioche);
         inv.setStackInSlot(29, signe);
@@ -126,19 +136,38 @@ final class Essais254Robot {
         return r;
     }
 
+    private static void pourquoi(Essai e) {
+        BlockState m = e.minerai.defaultBlockState();
+        IItemHandlerModifiable inv = (IItemHandlerModifiable) Essais.champ(e.robot, "inventory");
+        Class<?> c = Essais.classe(PAQUET + "behavior.mechanical.MechanicalExcavation");
+        ItemStack pioche = inv.getStackInSlot(27);
+        e.robot.teleportTo(e.at.getX() + 1.5, e.at.getY(), e.at.getZ() + 0.5);
+        var acteur = (net.minecraftforge.common.util.FakePlayer) Essais.faire(Essais.classe(PAQUET + "behavior.RobotWork"), "actor", e.robot);
+        acteur.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, pioche);
+        int xp = net.minecraftforge.common.ForgeHooks.onBlockBreakEvent(e.w, net.minecraft.world.level.GameType.SURVIVAL, acteur, e.at);
+        acteur.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+        log("why not " + nom(e.minerai) + " (" + e.minerai.getClass().getName() + "): there " + e.w.getBlockState(e.at) + ", holds something " + m.hasBlockEntity() + ", hardness " + e.minerai.defaultDestroyTime() + ", pickaxe " + pioche + " right "
+                + pioche.isCorrectToolForDrops(m) + ", speed " + Essais.faire(c, "speed", e.robot, e.at) + ", allowed " + Essais.faire(c, "allowed", e.robot, e.at) + ", terrain " + Essais.faire(c, "terrain", m) + ", reachable "
+                + Essais.faire(c, "reachable", e.robot, e.at) + ", breaking it gives " + xp + " xp, drops " + Block.getDrops(m, e.w, e.at, null, e.robot, pioche));
+    }
+
     private static Item signe(Block b) {
         // what drops from it rather than the block itself: it is what a player has in hand
         return BuiltInRegistries.ITEM.stream().filter(x -> x != b.asItem() && Minerais.donnent(new ItemStack(x)).contains(b)).min(Comparator.comparingInt(x -> Minerais.donnent(new ItemStack(x)).size())).orElse(b.asItem());
     }
 
     /** Every ore, buried in a block of one of the rocks, a robot on top: sixteen at a time, far enough from each other. */
-    private static void arenes(MinecraftServer server) {
+    private static void arenes(MinecraftServer server, String part) {
         List<Essai> tous = new ArrayList<>();
         dis(server, q -> {
             List<Block> r = new ArrayList<>(Minerais.roches());
             r.sort(Comparator.comparing(Essais254Robot::nom));
             List<Block> m = new ArrayList<>(Minerais.minerais());
             m.sort(Comparator.comparing(Essais254Robot::nom));
+            if (part.contains("cas")) {
+                m.removeIf(b -> java.util.Arrays.stream(CAS.split(" ")).noneMatch(nom(b)::contains));
+                r.removeIf(b -> !nom(b).contains("stone") && !nom(b).contains("layer") && !nom(b).contains("aseterite") && !nom(b).contains("clorite"));
+            }
             int k = 0;
             for (int n = 0; n < Math.max(r.size(), m.size()); n++) { // (every rock has its turn too)
                 Essai e = new Essai();
@@ -183,14 +212,17 @@ final class Essais254Robot {
             }, 20);
             for (int k = 0; k < 9; k++) {
                 final int s = k;
-                dis(server, q -> {
+                SkyShots.STEPS.add(mc -> {
+                    server.executeBlocking(() -> {
                     for (int n = t * COTE * COTE; n < Math.min(tous.size(), (t + 1) * COTE * COTE); n++) {
                         Essai e = tous.get(n);
                         if (e.pris < 0 && e.robot != null && !e.w.getBlockState(e.at).is(e.minerai)) {
                             e.pris = s;
                         }
                     }
-                }, t * COTE * COTE < 400 ? 80 : 2);
+                    });
+                    return t * COTE * COTE < tous.size() ? 100 : 1; // (how many there are is known only now)
+                });
             }
             dis(server, q -> {
                 int bon = 0, total = 0;
@@ -214,6 +246,7 @@ final class Essais254Robot {
                             vide.append(nom(e.minerai)).append(" in ").append(nom(e.roche)).append("; ");
                         }
                     } else {
+                        pourquoi(e);
                         non.append(nom(e.minerai)).append(" in ").append(nom(e.roche)).append(" shown ").append(e.signe).append(" (").append(Essais.faire(e.robot, "statusKey")).append(", at ")
                                 .append(e.robot.blockPosition().subtract(e.at).toShortString()).append("); ");
                     }
@@ -224,6 +257,28 @@ final class Essais254Robot {
                 }
             }, 4);
         }
+        // without its tempering, the pickaxe does not spoil the black nickel
+        Essai[] n = {null};
+        dis(server, q -> {
+            sans = true;
+            Essai e = n[0] = new Essai();
+            e.w = Essais253.w;
+            e.minerai = dev.behemothmoon.alliances.Alliances.MINERAI.get();
+            BlockPos a = new BlockPos(Essais253.o.getX() + 60, 200, Essais253.o.getZ() + 60);
+            for (BlockPos x : BlockPos.betweenClosed(a, a.offset(13, HAUT - 1, 13))) {
+                e.w.setBlock(x, Blocks.STONE.defaultBlockState(), 2);
+            }
+            e.at = a.offset(8, 4, 6);
+            e.coffre = a.offset(6, HAUT, 9);
+            e.w.setBlock(e.at, e.minerai.defaultBlockState(), 2);
+            e.w.setBlock(e.coffre, Blocks.CHEST.defaultBlockState(), 2);
+            e.robot = robot(e.w, a.getX() + 3.5, a.getY() + HAUT, a.getZ() + 3.5, e.coffre, new ItemStack(Essais253.i("raw_black_nickel").getItem()), e.minerai.defaultBlockState());
+            sans = false;
+        }, 400);
+        dis(server, q -> {
+            ok(n[0].w.getBlockState(n[0].at).is(n[0].minerai), "a pickaxe without tempering leaves the black nickel where it is; the robot says " + Essais.faire(n[0].robot, "statusKey"));
+            n[0].robot.discard();
+        }, 4);
         dis(server, q -> {
             Set<Block> faits = new HashSet<>(), rates = new HashSet<>();
             tous.forEach(e -> (e.pris >= 0 ? faits : rates).add(e.minerai));

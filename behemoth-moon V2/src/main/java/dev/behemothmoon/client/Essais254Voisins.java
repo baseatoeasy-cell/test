@@ -62,10 +62,10 @@ final class Essais254Voisins {
                 BlockEntity s = Essais253.w.getBlockEntity(at);
                 log("in the station: module " + Essais.faire(Essais.champ(s, "moduleSlot"), "getStack") + ", suit " + Essais.faire(Essais.champ(s, "containerSlot"), "getStack"));
             }, 6);
-            photo("station");
+            Essais254.ecran("station");
             dis(server, q -> {
             }, 60);
-            photo("station_faite");
+            Essais254.ecran("station_faite");
             dis(server, q -> {
                 BlockEntity s = Essais253.w.getBlockEntity(at);
                 ItemStack a = (ItemStack) Essais.faire(Essais.champ(s, "containerSlot"), "getStack"), m = (ItemStack) Essais.faire(Essais.champ(s, "moduleSlot"), "getStack");
@@ -140,13 +140,23 @@ final class Essais254Voisins {
                 main(ItemStack.EMPTY);
                 sur(cable, Direction.NORTH);
                 log("the terminal's screen: " + q.containerMenu.getClass().getSimpleName());
-                for (var t : q.containerMenu.slots) {
-                    if (t.container == q.getInventory() && (t.getContainerSlot() == 9 || t.getContainerSlot() == 10)) {
-                        q.containerMenu.quickMoveStack(q, t.index);
+            }, 10); // (it has to see the network first)
+            dis(server, q -> {
+                log("ten ticks later: " + q.containerMenu.getClass().getSimpleName() + ", slots of the bag " + q.containerMenu.slots.stream().filter(t -> t.container == q.getInventory() && !t.getItem().isEmpty()).map(t -> t.index + " " + t.getItem()).toList());
+                var n = ((appeng.api.networking.IInWorldGridNodeHost) Essais253.w.getBlockEntity(at)).getGridNode(Direction.UP);
+                long plus = n.getGrid().getStorageService().getInventory().insert(appeng.api.stacks.AEItemKey.of(Items.GOLD_INGOT), 1000, appeng.api.config.Actionable.MODULATE, appeng.api.networking.security.IActionSource.ofPlayer(q));
+                ok(plus == 1000, "a second kind of thing in the same cell: " + plus);
+                log("with the network: " + Essais.faire(q.containerMenu, "canInteractWithGrid") + ", power " + Essais.faire(q.containerMenu, "isPowered"));
+            }, 4);
+            SkyShots.STEPS.add(mc -> { // by real shift clicks
+                for (var t : mc.player.containerMenu.slots) {
+                    if (t.container == mc.player.getInventory() && (t.getContainerSlot() == 9 || t.getContainerSlot() == 10)) {
+                        mc.gameMode.handleInventoryMouseClick(mc.player.containerMenu.containerId, t.index, 0, net.minecraft.world.inventory.ClickType.QUICK_MOVE, mc.player);
                     }
                 }
-            }, 20);
-            photo("ae2_terminal");
+                return 20;
+            });
+            Essais254.ecran("ae2_terminal");
             dis(server, q -> {
                 var n = ((appeng.api.networking.IInWorldGridNodeHost) Essais253.w.getBlockEntity(at)).getGridNode(Direction.UP);
                 var l = n.getGrid().getStorageService().getInventory().getAvailableStacks();
@@ -168,10 +178,12 @@ final class Essais254Voisins {
                 var w = Essais253.w;
                 main(i("refinedstorage:creative_controller"));
                 sur(at.below(), Direction.UP);
+                q.setShiftKeyDown(true); // (a player sneaks to set a block against a machine)
                 main(i("refinedstorage:disk_drive"));
                 sur(at, Direction.EAST);
                 main(i("refinedstorage:grid"));
                 sur(at, Direction.UP);
+                q.setShiftKeyDown(false);
                 log("set down: " + w.getBlockState(at) + " " + w.getBlockState(at.east()) + " " + w.getBlockState(at.above()));
                 q.getInventory().setItem(9, i("disque_heliorite"));
                 q.getInventory().setItem(10, new ItemStack(Items.DIAMOND, 64));
@@ -197,13 +209,15 @@ final class Essais254Voisins {
                 ok(reste.isEmpty() && pris.getCount() == 64 && la == 50_000_000 - 64, "through the network: left over " + reste + ", taken out " + pris + ", seen " + la);
                 sur(at.above(), Direction.NORTH);
                 log("the grid's screen: " + q.containerMenu.getClass().getSimpleName());
+            }, 10);
+            dis(server, q -> {
                 for (var t : q.containerMenu.slots) {
                     if (t.container == q.getInventory() && t.getContainerSlot() == 10) {
                         q.containerMenu.quickMoveStack(q, t.index);
                     }
                 }
             }, 20);
-            photo("rs_grille");
+            Essais254.ecran("rs_grille");
             dis(server, q -> {
                 var n = com.refinedmods.refinedstorage.apiimpl.API.instance().getNetworkManager(Essais253.w).getNetwork(at);
                 int d = n.getItemStorageCache().getList().getCount(new ItemStack(Items.DIAMOND));
@@ -224,8 +238,8 @@ final class Essais254Voisins {
                 Essais250.nu();
                 q.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
                 var w = Essais253.w;
-                heure[0] = w.getDayTime();
-                w.setDayTime(18000);
+                heure[0] = server.overworld().getDayTime();
+                server.overworld().setDayTime(18000); // (a necroturgy ritual is for the night)
                 w.setBlock(at.below(), Essais.bloc("goety:cursed_cage"), 3);
                 w.setBlock(at, Essais.bloc("goety:dark_altar"), 3);
                 ItemStack t = i("goety:totem_of_souls");
@@ -252,8 +266,9 @@ final class Essais254Voisins {
                 }
                 ok(mis == 8, "on the pedestals: " + mis + " of 8");
                 regarde(server, ici(0, 1.2, -1.6), ici(0, 0.8, 4));
-            }, 20);
+            }, 40);
             dis(server, q -> {
+                log("how dark the sky is: " + Essais253.w.getSkyDarken());
                 main(i("goety:empty_focus"));
                 sur(at, Direction.UP);
                 Object r = Essais.faire(Essais253.w.getBlockEntity(at), "getCurrentRitualRecipe");
@@ -267,7 +282,7 @@ final class Essais254Voisins {
                 boolean au_sol = l.stream().anyMatch(x -> x.is(i("focus_ecarlate").getItem())), sac = q.getInventory().contains(i("focus_ecarlate"));
                 ok(au_sol || sac || contient(at), "thirty seconds later the Scarlet Focus is made: on the ground " + l + ", in the bag " + sac + ", on the altar " + contient(at) + ", souls left "
                         + Essais.faire(Essais253.w.getBlockEntity(at.below()), "getSouls"));
-                Essais253.w.setDayTime(heure[0]);
+                server.overworld().setDayTime(heure[0]);
             }, 10);
             photo("autel_fini");
             Essais253Voisins.goety(server);
