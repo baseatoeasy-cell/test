@@ -240,6 +240,18 @@ public final class PasAPas {
         page(l, "pirates", "thieves_tides", "thieves_tides:basalt_cannonball thieves_tides:crescent_sails", donne(un(it("thieves_tides:cannonball", 8)), un(it("fragment_de_basalte")), un(it("thieves_tides:basalt_cannonball", 8))), photo("boulet_basalte"), photo("voiles_croissant"));
         page(l, "focus", "goety", "focus_ecarlate", rang(it("legionnaire_de_ligne_spawn_egg"), it("focus_ecarlate"), it("briseur_ecarlate_spawn_egg")), donne(un(it("focus_ecarlate")), un(it("goety:dark_wand")), un(it("legionnaire_de_ligne_spawn_egg"))), photo("releves"));
         page(l, "sang", "evilcraft", "sang_ysmera soif_ysmera", donne(un(it("sang_ysmera")), un(it("evilcraft:dark_tank")), un(it("evilcraft:bucket_blood"))), rang(it("soif_ysmera")), photo("soif_nova"));
+        // v2.50.0 - the Lunar Module step by step; the furnaces and the chests of Behemoon Ironworks; AutonomRobotic's Create robot before every ore
+        page(l, "module", "mekanism", "module_lunaire", photo("module_station"), donne(un(it("mekanism:mekasuit_bodyarmor")), un(it("module_lunaire")), un(it("mekanism:mekasuit_bodyarmor"))), rang(new ItemStack(Items.LAVA_BUCKET), it("legion_dragon")));
+        String fours = "", coffres = "", iw = "behemoon_ironworks:";
+        for (String t : new String[]{"enderite", "lunar_silver", "sanguinite", "selenite", "heliorite"}) {
+            fours += iw + t + "_furnace " + iw + t + "_furnace_upgrade ";
+            coffres += iw + t + "_chest " + iw + t + "_chest_upgrade ";
+        }
+        page(l, "fours", "behemoon_ironworks", fours.trim(), photo("fours_rangee"), donne(un(it("ironfurnaces:netherite_furnace")), un(it(iw + "enderite_furnace_upgrade")), un(it(iw + "enderite_furnace"))), rang(it("sanguinite_ingot"), it("selenite_gem"), it("heliorite")));
+        page(l, "lien", "behemoon_ironworks", fours + iw + "ender_link " + iw + "heliorite_chest", rang(it(iw + "ender_link"), new ItemStack(Items.CHEST)), photo("lien_four"), rang(it(iw + "ender_link"), it(iw + "heliorite_chest")));
+        page(l, "coffres", "behemoon_ironworks", coffres.trim(), photo("coffres_rangee"), photo("coffre_ecran"), rang(it(iw + "lunar_silver_chest"), it(iw + "sanguinite_chest"), it(iw + "selenite_chest"), it(iw + "heliorite_chest")));
+        page(l, "robot", "behemoon_robotics", "behemoon_robotics:mechanical_head behemoon_robotics:create_robot_spawn_egg", rang(new ItemStack(Items.NETHERITE_PICKAXE), new ItemStack(Items.RAW_IRON), new ItemStack(Items.CHEST)),
+                rang(it("deep_heliorite_ore"), it("selenite_gem"), new ItemStack(Items.ANCIENT_DEBRIS), new ItemStack(Items.DIAMOND)), rang(new ItemStack(Items.DEEPSLATE), new ItemStack(Items.NETHERRACK), new ItemStack(Items.END_STONE), it("deep_lunar_stone")));
         // the crest of the five
         List<ItemStack> plastrons = new ArrayList<>(apres);
         page(l, "blason", "", "blason_des_cinq", donne(plastrons, List.of(it("khar_zuul_meteor"), it("heliorite_block", 3)), un(it("blason_des_cinq"))), photo("blason_roue"), photo("blason_change"));

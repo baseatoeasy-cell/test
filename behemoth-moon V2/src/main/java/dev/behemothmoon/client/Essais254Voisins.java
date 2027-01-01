@@ -146,12 +146,16 @@ final class Essais254Voisins {
                 var n = ((appeng.api.networking.IInWorldGridNodeHost) Essais253.w.getBlockEntity(at)).getGridNode(Direction.UP);
                 long plus = n.getGrid().getStorageService().getInventory().insert(appeng.api.stacks.AEItemKey.of(Items.GOLD_INGOT), 1000, appeng.api.config.Actionable.MODULATE, appeng.api.networking.security.IActionSource.ofPlayer(q));
                 ok(plus == 1000, "a second kind of thing in the same cell: " + plus);
-                for (var t : q.containerMenu.slots) {
-                    if (t.container == q.getInventory() && (t.getContainerSlot() == 9 || t.getContainerSlot() == 10)) {
-                        q.containerMenu.quickMoveStack(q, t.index);
+                log("with the network: " + Essais.faire(q.containerMenu, "canInteractWithGrid") + ", power " + Essais.faire(q.containerMenu, "isPowered"));
+            }, 4);
+            SkyShots.STEPS.add(mc -> { // by real shift clicks
+                for (var t : mc.player.containerMenu.slots) {
+                    if (t.container == mc.player.getInventory() && (t.getContainerSlot() == 9 || t.getContainerSlot() == 10)) {
+                        mc.gameMode.handleInventoryMouseClick(mc.player.containerMenu.containerId, t.index, 0, net.minecraft.world.inventory.ClickType.QUICK_MOVE, mc.player);
                     }
                 }
-            }, 20);
+                return 20;
+            });
             Essais254.ecran("ae2_terminal");
             dis(server, q -> {
                 var n = ((appeng.api.networking.IInWorldGridNodeHost) Essais253.w.getBlockEntity(at)).getGridNode(Direction.UP);

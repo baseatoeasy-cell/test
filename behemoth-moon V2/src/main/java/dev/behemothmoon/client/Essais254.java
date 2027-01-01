@@ -54,6 +54,10 @@ final class Essais254 {
     static void lancer(MinecraftServer server, int x, int y, int z, String part) {
         Essais253.o = new BlockPos(x, y, z);
         Essais250.lancer(server, x, y, z, "q250rien");
+        SkyShots.STEPS.add(mc -> {
+            SkyShots.keepScreen = true; // (the screens that the tests open stay open)
+            return 1;
+        });
         if (part.contains("fours")) {
             recettes(server);
             vitrine(server);

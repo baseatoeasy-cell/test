@@ -184,6 +184,7 @@ public final class Liens {
             new Page("plaque", "cataclysm", "ignitium_ecarlate cursium_lunaire"), new Page("sceau", "forbidden_arcanus", "sceau_eternel"), new Page("reliques", "artifacts", "relique_val relique_croissant relique_legion"),
             new Page("anneau", "enigmaticlegacy", "anneau_coeur_noir"), new Page("marteau", "goldenwarden", "marteau_dore"), new Page("festin", "farmersdelight", "festin_des_trois_peuples plat_val plat_croissant plat_legion"),
             new Page("automate", "behemoon_robotics", "tete_selenienne selenite_gem"),
+            new Page("robot", "behemoon_robotics", "behemoon_robotics:mechanical_head behemoon_robotics:create_robot_spawn_egg"), // v2.50.0
             // v2.49.0
             new Page("nickel", "", "black_nickel_ore raw_black_nickel black_nickel_ingot black_nickel_block"), new Page("etoile", "", "etoile_tombee verre_d_etoile"), new Page("bruleur", "create", "bruleur_de_vesh"),
             new Page("module", "mekanism", "module_lunaire"), new Page("cellules", "ae2", "composant_heliorite cellule_heliorite cellule_heliorite_fluide"), new Page("cellules", "refinedstorage", "disque_heliorite disque_heliorite_fluide"),
