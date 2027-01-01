@@ -20,7 +20,7 @@ import java.util.function.Supplier;
 public final class BMNetwork {
 
     /** Bumped whenever a packet changes: client and server must run the same version of the mod. */
-    private static final String PROTOCOL = "23";
+    private static final String PROTOCOL = "24";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             BehemothMoon.id("main"), () -> PROTOCOL, PROTOCOL::equals, PROTOCOL::equals);
 
@@ -28,6 +28,9 @@ public final class BMNetwork {
     }
 
     public static void register() {
+        // v2.50.0: the ores the robots know
+        CHANNEL.registerMessage(47, dev.behemothmoon.robot.Minerais.Liste.class, dev.behemothmoon.robot.Minerais.Liste::encode, dev.behemothmoon.robot.Minerais.Liste::decode,
+                dev.behemothmoon.robot.Minerais.Liste::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         // v2.46.0: the crest of the five
         CHANNEL.registerMessage(46, dev.behemothmoon.fusion.Blason.Choix.class, dev.behemothmoon.fusion.Blason.Choix::encode, dev.behemothmoon.fusion.Blason.Choix::decode,
                 dev.behemothmoon.fusion.Blason.Choix::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
