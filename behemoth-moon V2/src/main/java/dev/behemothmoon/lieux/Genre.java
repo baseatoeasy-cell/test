@@ -27,7 +27,7 @@ public enum Genre {
     TOUR(Pays.LEGION, Sol.COTE, 20, 17, 7, 12, 1, "legion/tour_de_garde"),
     GRAND_CERCLE(Pays.CROISSANT, Sol.PLAT, 34, 26, 8, 10, 1, "croissant/grand_cercle"),
     CAMPEMENT(Pays.CROISSANT, Sol.PLAT, 20, 21, 8, 10, 1, "croissant/campement"),
-    CHANTIER(Pays.CROISSANT, Sol.RIVE, 24, 19, 8, 10, 1, "croissant/chantier_du_radeau"),
+    CHANTIER(Pays.CROISSANT, Sol.RIVE, 20, 19, 9, 13, 1, "croissant/chantier_du_radeau"),
     PONTON(Pays.CROISSANT, Sol.RIVE, 24, 13, 7, 7, 1, "croissant/ponton"),
     /** The first ones come more often: a broken cart deceives no one if it is rarer than a refuge. */
     PETIT_CROISSANT(Pays.CROISSANT, Sol.PLAT, 12, 15, 7, 7, 4, "croissant/caleche_brisee", "croissant/halte", "croissant/cercle_de_veille", "croissant/lanternes", "croissant/champ_perdu"),

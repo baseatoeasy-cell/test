@@ -353,7 +353,7 @@ public final class Lieux {
     private static boolean rivageVrai(Monde w, Genre g, Plan p, Lieu l) {
         int[] q = p.parcelle;
         boolean pont = p.nom.equals("val/ponton"), rive = g.sol == Genre.Sol.RIVE, cote = g.sol == Genre.Sol.COTE;
-        int bord = rive ? p.bord() : 0, mer = 0, eau = 0, terre = 0, bon = 0, lim = pont ? 5 : rive ? 9 : cote ? 12 : 16;
+        int bord = rive ? p.bord() : 0, mer = 0, eau = 0, terre = 0, bon = 0, lim = pont ? 5 : cote || rive ? 12 : 16;
         for (int i = 0; i < 36; i++) {
             int a = q[0] + (q[2] - q[0]) * (i % 6) / 5, c = q[1] + (q[3] + (cote ? 24 : 0) - q[1]) * (i / 6) / 5;
             int y = w.vrai(l.x + Plan.tx(a, c, l.k), l.z + Plan.tz(a, c, l.k));
@@ -365,7 +365,7 @@ public final class Lieux {
                 bon += y >= EAU - 2 && y <= EAU + lim ? 1 : 0;
             }
         }
-        return eau >= mer * .7 && bon >= terre * .7;
+        return eau >= mer * .7 && bon >= terre * (rive ? .6 : .7);
     }
 
     /** Is there a more important place, or a dragon's den in the way? */
@@ -479,7 +479,7 @@ public final class Lieux {
             return null;
         }
         int y = rive ? EAU : pont ? EAU + 1 : g.sol == Genre.Sol.COTE || g.sol == Genre.Sol.PORT ? EAU + 2 : (int) Math.round(med);
-        if (g.sol == Genre.Sol.COTE && hi > EAU + 12 || (g.sol == Genre.Sol.PORT || rive) && hi > EAU + (rive ? 11 : 16) || y + p.y0 < w.h.getMinBuildHeight() + 2) {
+        if (g.sol == Genre.Sol.COTE && hi > EAU + 12 || (g.sol == Genre.Sol.PORT || rive) && hi > EAU + (rive ? 14 : 16) || y + p.y0 < w.h.getMinBuildHeight() + 2) {
             return null;
         }
         double note = hi - lo;
