@@ -42,7 +42,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.Map;
 
-/** v2.50.0 - barrels, crates and shelves one can keep things in; those of the world hold the loot of their building (Partage). */
+/** v2.51.0 - barrels, crates and shelves one can keep things in; those of the world hold the loot of their building (Partage). */
 public class Rangement extends BaseEntityBlock {
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
 

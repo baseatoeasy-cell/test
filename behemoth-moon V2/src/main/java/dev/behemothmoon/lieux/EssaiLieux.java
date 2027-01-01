@@ -24,7 +24,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
 
-/** v2.50.0 - the places tried on a server without anyone (.github/workflows/essai-lieux.yml, LIEUX_ESSAI=1); nothing in play. */
+/** v2.51.0 - the places tried on a server without anyone (.github/workflows/essai-lieux.yml, LIEUX_ESSAI=1); nothing in play. */
 @Mod.EventBusSubscriber(modid = BehemothMoon.MOD_ID)
 public final class EssaiLieux {
     private static final boolean OUI = System.getenv("LIEUX_ESSAI") != null;

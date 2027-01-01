@@ -8,7 +8,7 @@ import net.minecraft.world.entity.MobSpawnType;
 import net.minecraftforge.event.ForgeEventFactory;
 import net.minecraftforge.registries.ForgeRegistries;
 
-/** v2.50.0 - Varkhûn's lair, under the Chief's castle: the Legion watches over him and cannot tame him; he sleeps until someone strikes him. */
+/** v2.51.0 - Varkhûn's lair, under the Chief's castle: the Legion watches over him and cannot tame him; he sleeps until someone strikes him. */
 final class Antre {
     private Antre() {
     }

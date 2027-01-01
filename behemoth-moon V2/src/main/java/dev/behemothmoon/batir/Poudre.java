@@ -21,7 +21,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.Optional;
 
-/** v2.50.0 - the mine's powder keg: fire or a signal sets it off; it opens rock better than the game's TNT, and nothing it breaks is lost. */
+/** v2.51.0 - the mine's powder keg: fire or a signal sets it off; it opens rock better than the game's TNT, and nothing it breaks is lost. */
 public final class Poudre extends TntBlock {
     private static final VoxelShape FORME = box(2, 0, 2, 14, 16, 14);
 

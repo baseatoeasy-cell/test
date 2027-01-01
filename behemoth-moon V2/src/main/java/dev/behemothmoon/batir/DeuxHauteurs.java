@@ -18,7 +18,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 
-/** v2.50.0 - something two blocks tall: part 0 at its foot, part 1 above; one falls with the other. */
+/** v2.51.0 - something two blocks tall: part 0 at its foot, part 1 above; one falls with the other. */
 public abstract class DeuxHauteurs extends HorizontalDirectionalBlock {
     public static final IntegerProperty PART = IntegerProperty.create("part", 0, 1);
     private final VoxelShape bas, haut;

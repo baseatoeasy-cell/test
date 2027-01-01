@@ -54,7 +54,7 @@ public final class ArchitectureLegion {
         OBJETS.register("legion_" + id, () -> objet.apply(bloc.get()));
     }
 
-    /** v2.50.0 - the shapes of a barrel, of a crate, by the side they look at. */
+    /** v2.51.0 - the shapes of a barrel, of a crate, by the side they look at. */
     private static Map<Direction, VoxelShape> formes(String nom) {
         return dev.behemothmoon.batir.Tissus.partout(d -> volume(nom, d));
     }
@@ -138,7 +138,7 @@ public final class ArchitectureLegion {
         definir("hublot", () -> new Oriente("plein",materiau("wood",6,false,false)));
         definir("bastingage", () -> new Toile(materiau("wood",0,false,false)));
         definir("baril", () -> new dev.behemothmoon.batir.Rangement.Tourne(materiau("wood",0,false,false),3,formes("pot")));
-        // v2.50.0 : les blocs de ses places fortes (batir/)
+        // v2.51.0 : les blocs de ses places fortes (batir/)
         definir("email", () -> new Block(materiau("stone",0,true,false)));
         definir("levee", () -> new dev.behemothmoon.batir.Levee(materiau("metal",0,true,true).strength(4F,1200F).lightLevel(s -> s.getValue(dev.behemothmoon.batir.Levee.LIT) ? 14 : 0),4,12,20));
         definir("rail", () -> new RailBlock(BlockBehaviour.Properties.copy(Blocks.RAIL)));

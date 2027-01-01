@@ -74,7 +74,7 @@ public final class PierreDeRonde extends BaseEntityBlock {
     public static final int MAX = 9;
 
     public final int camp;
-    /** v2.50.0 - the post of a single soldier in a building of the world: unseen, walked through, set where he stands (lieux/Pose). */
+    /** v2.51.0 - the post of a single soldier in a building of the world: unseen, walked through, set where he stands (lieux/Pose). */
     public final boolean cache;
 
     public PierreDeRonde(int camp) {
@@ -200,7 +200,7 @@ public final class PierreDeRonde extends BaseEntityBlock {
         final int[] nombre = new int[MAX];
         int mode = GARDE, rayon = 1, releve = 3;
         boolean colonne = true;
-        /** v2.50.0 - a mage's post in a tower. */
+        /** v2.51.0 - a mage's post in a tower. */
         boolean guet;
         /** The way, seen from the stone: ahead of its arrow, up, to its right. */
         final List<BlockPos> points = new ArrayList<>();

@@ -15,7 +15,7 @@ import java.lang.reflect.Modifier;
 import java.util.List;
 import java.util.Map;
 
-/** v2.50.0 - a bed of Béhémoon: the game's bed in everything (one sleeps in it, its villagers too), drawn by its own model. */
+/** v2.51.0 - a bed of Béhémoon: the game's bed in everything (one sleeps in it, its villagers too), drawn by its own model. */
 public final class Lit extends BedBlock {
     public Lit(Properties p) {
         super(DyeColor.WHITE, p);

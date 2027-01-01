@@ -44,7 +44,7 @@ public final class DragonFire {
      */
     public static boolean mayBreak(Level level, Entity dragon) {
         if (dragon != null && dragon.getPersistentData().contains("Antre")) {
-            return false; // v2.50.0: under the Chief's castle he breaks nothing
+            return false; // v2.51.0: under the Chief's castle he breaks nothing
         }
         if (!(level instanceof ServerLevel) || dragon == null) {
             return level instanceof ServerLevel;

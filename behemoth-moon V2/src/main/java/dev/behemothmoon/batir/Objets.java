@@ -34,7 +34,7 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-/** v2.50.0 - what answers when one uses it: the Vale's bell, the recruits' target, the spyglass of the Vigies, and the thing at the bottom. */
+/** v2.51.0 - what answers when one uses it: the Vale's bell, the recruits' target, the spyglass of the Vigies, and the thing at the bottom. */
 public final class Objets {
     private Objets() {
     }

@@ -6,7 +6,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 
-/** v2.50.0 - one place, where it stands: its building's own (0, 0, 0) is at (x, y, z), turned k quarter turns; or a whole village. */
+/** v2.51.0 - one place, where it stands: its building's own (0, 0, 0) is at (x, y, z), turned k quarter turns; or a whole village. */
 public final class Lieu {
     public final Genre genre;
     public final int x, y, z, k;

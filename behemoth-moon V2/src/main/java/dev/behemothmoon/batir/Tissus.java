@@ -29,7 +29,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 import java.util.EnumMap;
 import java.util.Map;
 
-/** v2.50.0 - what is made of cloth: awnings and drying cloths of the Vale, tent canvas and silk of the Legion. */
+/** v2.51.0 - what is made of cloth: awnings and drying cloths of the Vale, tent canvas and silk of the Legion. */
 public final class Tissus {
     private Tissus() {
     }

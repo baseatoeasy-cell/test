@@ -9,7 +9,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.zip.GZIPInputStream;
 
 /**
- * v2.50.0 - a building of Béhémoon as it was drawn (tools/maquette/exporter.py writes it): columns of vertical runs. Where a column has a
+ * v2.51.0 - a building of Béhémoon as it was drawn (tools/maquette/exporter.py writes it): columns of vertical runs. Where a column has a
  * hole, the land is left as it is; "air" digs. Knows nothing of the game, so that the village planner can be tried on its own.
  * Its own axes: x east, z south, y = 0 the ground's top block.
  */
@@ -89,6 +89,17 @@ public final class Plan {
         for (int i = 0; i < fond.length; i++) {
             fond[i] = d.readShort();
         }
+    }
+
+    /** The first row (z) where its plan is over the water, in the middle of its plot. */
+    public int bord() {
+        int x = (parcelle[0] + parcelle[2]) / 2;
+        for (int z = parcelle[1]; z <= parcelle[3]; z++) {
+            if (fond(x, z) != Integer.MIN_VALUE) {
+                return z;
+            }
+        }
+        return parcelle[3];
     }
 
     /** The bed it asks for in this column (under a quay, a pontoon); MIN_VALUE: the land decides. */

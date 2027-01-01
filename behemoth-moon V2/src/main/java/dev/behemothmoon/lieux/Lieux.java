@@ -20,7 +20,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.FutureTask;
 
 /**
- * v2.50.0 - where the places of Béhémoon stand (Alexandre, 29/12 to 01/01: the villages of the Vale, the Legion's strongholds). Worked out from the
+ * v2.51.0 - where the places of Béhémoon stand (Alexandre, 29/12 to 01/01: the villages of the Vale, the Legion's strongholds). Worked out from the
  * world's seed and the relief's own curve alone, whatever has been explored: every chunk finds the same places, draws its part of them
  * (Pose), and a command can point to one that nobody has seen.
  */
@@ -264,7 +264,7 @@ public final class Lieux {
                 }
                 x = b[0];
                 z = b[1];
-            } else if (g.sol == Genre.Sol.COTE || g.sol == Genre.Sol.PORT) {
+            } else if (g.sol == Genre.Sol.COTE || g.sol == Genre.Sol.PORT || g.sol == Genre.Sol.RIVE) {
                 int[] b = rivage(w, x, z, 200);
                 if (b == null) {
                     continue;
@@ -272,8 +272,8 @@ public final class Lieux {
                 x = b[0];
                 z = b[1];
             }
-            int k0 = r.nextInt(4);
-            for (int j = 0; j < 4; j++) {
+            int k0 = g == Genre.THALVEN ? 0 : r.nextInt(4);
+            for (int j = 0; j < (g == Genre.THALVEN ? 1 : 4); j++) {
                 double[] e = essai(w, g, plan, x, z, k0 + j & 3);
                 if (e == null || e[1] >= note) {
                     continue;
@@ -330,10 +330,11 @@ public final class Lieux {
      */
     private static double[] essai(Monde w, Genre g, Plan p, int x, int z, int k) {
         int[] q = p.parcelle;
-        boolean pont = p.nom.equals("val/ponton");
-        if (pont || g.sol == Genre.Sol.COTE || g.sol == Genre.Sol.PORT) {
+        boolean pont = p.nom.equals("val/ponton"), rive = g.sol == Genre.Sol.RIVE;
+        int bord = rive ? p.bord() : 0; // (the first row of its plan over the water)
+        if (rive || pont || g.sol == Genre.Sol.COTE || g.sol == Genre.Sol.PORT) {
             // (which of its own columns is the shore: the tower's front, the quay, the bank under the pontoon)
-            int a = pont ? 5 : 0, c = pont ? 3 : g.sol == Genre.Sol.COTE ? q[3] + 3 : 4;
+            int a = pont ? 5 : rive ? (q[0] + q[2]) / 2 : 0, c = pont ? 3 : rive ? bord : g.sol == Genre.Sol.COTE ? q[3] + 3 : 4;
             x -= Plan.tx(a, c, k);
             z -= Plan.tz(a, c, k);
         }
@@ -344,8 +345,14 @@ public final class Lieux {
                 int wx = x + Plan.tx(a, c, k), wz = z + Plan.tz(a, c, k);
                 double v = w.haut(wx, wz);
                 if (g.sol == Genre.Sol.LARGE) {
-                    if (v > EAU - 9) {
+                    if (v > EAU - (p.y0 < -5 ? 9 : 5)) {
                         return null;
+                    }
+                } else if (rive && c > bord + 2) {
+                    if (v <= EAU) {
+                        mer++;
+                    } else {
+                        sec++;
                     }
                 } else if (pont ? a >= 8 : g.sol == Genre.Sol.PORT && c < 4) {
                     if (v <= EAU) {
@@ -354,7 +361,7 @@ public final class Lieux {
                         sec++;
                     }
                 } else {
-                    if (v < EAU + .5 && !(pont && a >= 2) && !(g.sol == Genre.Sol.PORT && c < 12)) {
+                    if (v < EAU + .5 && !(pont && a >= 2) && !(rive && c >= bord - 3) && !(g.sol == Genre.Sol.PORT && c < 12)) {
                         return null;
                     }
                     h.add(v);
@@ -373,7 +380,7 @@ public final class Lieux {
             }
         }
         if (g.sol == Genre.Sol.LARGE) {
-            return new double[]{EAU + 2, 0, x, z};
+            return new double[]{g == Genre.NAVIRE ? EAU + 2 : EAU, 0, x, z};
         }
         if (mer + sec > 0 && sec > mer / 4) {
             return null; // (it must stand over water)
@@ -387,16 +394,29 @@ public final class Lieux {
                 }
             }
         }
+        if (h.isEmpty()) {
+            return null;
+        }
         h.sort(null);
         double lo = h.get(0), hi = h.get(h.size() - 1), med = h.get(h.size() / 2);
         if (hi - lo > g.pente) {
             return null;
         }
-        int y = pont ? EAU + 1 : g.sol == Genre.Sol.COTE || g.sol == Genre.Sol.PORT ? EAU + 2 : (int) Math.round(med);
-        if (g.sol == Genre.Sol.COTE && hi > EAU + 12 || g.sol == Genre.Sol.PORT && hi > EAU + 16 || y + p.y0 < w.h.getMinBuildHeight() + 2) {
+        int y = rive ? EAU : pont ? EAU + 1 : g.sol == Genre.Sol.COTE || g.sol == Genre.Sol.PORT ? EAU + 2 : (int) Math.round(med);
+        if (g.sol == Genre.Sol.COTE && hi > EAU + 12 || (g.sol == Genre.Sol.PORT || rive) && hi > EAU + (rive ? 8 : 16) || y + p.y0 < w.h.getMinBuildHeight() + 2) {
             return null;
         }
         double note = hi - lo;
+        if (g.sol == Genre.Sol.SOUS_ILE) { // (the whole cave under the same isle, its roof nowhere bare)
+            for (int a = p.x0; a < p.x0 + p.larg; a += 9) {
+                for (int c = p.z0; c < p.z0 + p.prof; c += 9) {
+                    double v = w.haut(x + Plan.tx(a, c, k), z + Plan.tz(a, c, k));
+                    if (v < EAU - 1 || v < y - 9) {
+                        return null;
+                    }
+                }
+            }
+        }
         if (g.sol == Genre.Sol.COLLINE) { // (the hill is behind it: its galleries go north)
             double dos = 0;
             for (int d = 8; d <= 32; d += 8) {

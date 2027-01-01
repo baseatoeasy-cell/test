@@ -18,7 +18,7 @@ import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
-/** v2.50.0 - looking through the great spyglass of the Vigies: until one steps away, sneaks or clicks again. */
+/** v2.51.0 - looking through the great spyglass of the Vigies: until one steps away, sneaks or clicks again. */
 @Mod.EventBusSubscriber(modid = BehemothMoon.MOD_ID, value = Dist.CLIENT)
 public final class LongueVueClient {
     private static final ResourceLocation RONDE = new ResourceLocation("textures/misc/spyglass_scope.png");

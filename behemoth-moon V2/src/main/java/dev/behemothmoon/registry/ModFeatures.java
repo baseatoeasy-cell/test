@@ -43,7 +43,7 @@ public final class ModFeatures {
     public static final RegistryObject<Feature<NoneFeatureConfiguration>> SANCTUAIRE = FEATURES.register("sanctuaire_de_thalven",
             dev.behemothmoon.worldgen.SanctuaireTrait::new);
 
-    /** v2.50.0: the villages of the Vale, the strongholds of the Legion, the camps of the Crescent. */
+    /** v2.51.0: the villages of the Vale, the strongholds of the Legion, the camps of the Crescent. */
     public static final RegistryObject<Feature<NoneFeatureConfiguration>> LIEUX = FEATURES.register("lieux", dev.behemothmoon.lieux.Pose::new);
 
     private ModFeatures() {

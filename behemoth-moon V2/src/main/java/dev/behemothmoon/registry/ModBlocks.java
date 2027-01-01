@@ -95,7 +95,7 @@ public final class ModBlocks {
     /** v2.41.0 - the round stones (ronde/PierreDeRonde): in creative they give soldiers their orders, in survival they are carved stones. */
     public static final RegistryObject<Block> RONDE_LEGION = BLOCKS.register("pierre_de_ronde_legion", () -> new dev.behemothmoon.ronde.PierreDeRonde(dev.behemothmoon.ronde.PierreDeRonde.LEGION));
     public static final RegistryObject<Block> RONDE_VAL = BLOCKS.register("pierre_de_ronde_val", () -> new dev.behemothmoon.ronde.PierreDeRonde(dev.behemothmoon.ronde.PierreDeRonde.VAL));
-    /** v2.50.0: the same, unseen: one soldier's post in a building of the world. */
+    /** v2.51.0: the same, unseen: one soldier's post in a building of the world. */
     public static final RegistryObject<Block> POSTE_LEGION = BLOCKS.register("poste_de_la_legion", () -> new dev.behemothmoon.ronde.PierreDeRonde(dev.behemothmoon.ronde.PierreDeRonde.LEGION, true));
     public static final RegistryObject<Block> POSTE_VAL = BLOCKS.register("poste_du_val", () -> new dev.behemothmoon.ronde.PierreDeRonde(dev.behemothmoon.ronde.PierreDeRonde.VAL, true));
     @SuppressWarnings("DataFlowIssue")

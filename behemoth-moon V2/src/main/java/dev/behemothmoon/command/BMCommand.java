@@ -62,7 +62,7 @@ public final class BMCommand {
                 .then(Commands.literal("locate").then(Commands.literal("dragon").executes(ctx -> locateDragon(ctx.getSource())))
                         .then(Commands.literal("drake").executes(ctx -> locateDrake(ctx.getSource())))
                         .then(Commands.literal("thalven").executes(ctx -> locateThalven(ctx.getSource()))))
-                // v2.50.0: the places of Béhémoon - the nearest of a kind, and going there
+                // v2.51.0: the places of Béhémoon - the nearest of a kind, and going there
                 .then(Commands.literal("lieu").then(Commands.argument("nom", StringArgumentType.word())
                         .suggests((ctx, b) -> SharedSuggestionProvider.suggest(dev.behemothmoon.lieux.Lieux.noms(), b))
                         .executes(ctx -> lieu(ctx.getSource(), StringArgumentType.getString(ctx, "nom"), false))
@@ -510,7 +510,7 @@ public final class BMCommand {
         return 1;
     }
 
-    /** v2.50.0 - the nearest place of this name, found by the relief alone: nobody needs to have been there. */
+    /** v2.51.0 - the nearest place of this name, found by the relief alone: nobody needs to have been there. */
     private static int lieu(CommandSourceStack source, String nom, boolean aller) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
         net.minecraft.server.level.ServerLevel moon = source.getServer().getLevel(dev.behemothmoon.world.Behemoon.LEVEL);
         if (moon == null || !aller && source.getLevel() != moon) {

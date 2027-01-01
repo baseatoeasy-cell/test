@@ -23,7 +23,7 @@ import net.minecraftforge.registries.RegistryObject;
 import java.util.ArrayList;
 import java.util.List;
 
-/** v2.50.0 - what the new blocks of the three peoples need besides themselves (the blocks are declared with the others of their people: ArchitectureVal, ArchitectureLegion...). */
+/** v2.51.0 - what the new blocks of the three peoples need besides themselves (the blocks are declared with the others of their people: ArchitectureVal, ArchitectureLegion...). */
 @Mod.EventBusSubscriber(modid = BehemothMoon.MOD_ID)
 public final class BatirRegistre {
     private static final DeferredRegister<BlockEntityType<?>> ENTITES = DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, BehemothMoon.MOD_ID);

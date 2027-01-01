@@ -51,7 +51,7 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * v2.50.0 - the muster brazier of the Legion (Alexandre, 30/12: "des générateurs"): while it burns, a player at twenty blocks brings soldiers out of it, four at a time,
+ * v2.51.0 - the muster brazier of the Legion (Alexandre, 30/12: "des générateurs"): while it burns, a player at twenty blocks brings soldiers out of it, four at a time,
  * twelve in all; then it goes out. Broken, it is over, and only its bars are left; those it raised carry no sanguinite. One that is made is
  * out: a block of raw sanguinite lights it for one muster.
  */

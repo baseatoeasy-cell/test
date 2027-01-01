@@ -10,7 +10,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * v2.50.0 - the villages of the Val (Alexandre, 29/12: "façon villageois": the same houses, never the same shape). The very planner
+ * v2.51.0 - the villages of the Val (Alexandre, 29/12: "façon villageois": the same houses, never the same shape). The very planner
  * of the models (tools/maquette/village.py), brought to the game: streets, plots, relief; the same seed on the same land gives the same
  * village. Knows nothing of the game itself: heights are counted from the village's own ground, x east, z south.
  */

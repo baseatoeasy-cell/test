@@ -28,7 +28,7 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * v2.50.0 - the loot of a chest found in the world (Alexandre, 29/12: "des coffres compatibles Lootr"). With Lootr in the pack each player finds his own share in
+ * v2.51.0 - the loot of a chest found in the world (Alexandre, 29/12: "des coffres compatibles Lootr"). With Lootr in the pack each player finds his own share in
  * it, and the chest keeps the looks of its wood: Lootr would put its own chest in its place, so the table is kept here, where it does not
  * look. Without Lootr it is an ordinary chest, filled the first time it is opened.
  */

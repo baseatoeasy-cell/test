@@ -20,7 +20,7 @@ import org.jetbrains.annotations.Nullable;
 /**
  * A chest of one of Behemoon's woods (v2.15.0): the game's chest - single or double, its lid, its 27 or 54 slots -
  * drawn with its wood's textures (textures/entity/chest/&lt;wood&gt;[_left|_right].png, client/MoonChestRenderer).
- * v2.50.0: with Lootr, a chest of the world gives each player his own share and keeps its looks (batir/Partage).
+ * v2.51.0: with Lootr, a chest of the world gives each player his own share and keeps its looks (batir/Partage).
  */
 public class MoonChestBlock extends ChestBlock {
 

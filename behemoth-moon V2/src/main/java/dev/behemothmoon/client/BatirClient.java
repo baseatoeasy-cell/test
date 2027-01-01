@@ -25,7 +25,7 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.registries.ForgeRegistries;
 
-/** v2.50.0 - the mine cart that rolls and the powder keg about to go off: their blocks, drawn where they are. */
+/** v2.51.0 - the mine cart that rolls and the powder keg about to go off: their blocks, drawn where they are. */
 @Mod.EventBusSubscriber(modid = BehemothMoon.MOD_ID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class BatirClient {
     private BatirClient() {

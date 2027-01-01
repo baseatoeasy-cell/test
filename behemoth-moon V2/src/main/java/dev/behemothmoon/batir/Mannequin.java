@@ -36,7 +36,7 @@ import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * v2.50.0 - the recruits' dummy. The block is what one sees; what takes the blows is an unseen body in its place, so that every weapon counts, those of
+ * v2.51.0 - the recruits' dummy. The block is what one sees; what takes the blows is an unseen body in its place, so that every weapon counts, those of
  * other mods too. It shows each blow's damage and never breaks; dressed as a soldier of the Vale, it takes them as someone in armour.
  */
 public final class Mannequin extends DeuxHauteurs implements EntityBlock {

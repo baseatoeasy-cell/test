@@ -8,8 +8,9 @@ HORS = {'__init__','style','petites','places','champs'}
 def liste():
     L = ['val/'+f[:-3] for f in sorted(os.listdir(ICI+'/val')) if f.endswith('.py') and f[:-3] not in HORS]
     L += ['legion/'+n for n in ('avant_poste','camp_armee','chateau','fuseau_d_ysmera','grande_fosse','mine','mine_du_croissant','navire_de_guerre','port','prison','puits_abandonne','tour_de_garde','tribunal_de_korvath')]
-    c = ICI+'/croissant/LIEUX'
-    return L+(['croissant/'+n for n in open(c).read().split()] if os.path.exists(c) else [])
+    try: from croissant.exporter import LIEUX
+    except ImportError: return L
+    return L+['croissant/'+m for m in LIEUX]
 def var(n):
     o = bytearray()
     while n > 127: o.append(n&127|128); n >>= 7
@@ -24,13 +25,17 @@ def boites(bat, depart, limites=None):
     c = (x0,z0,x1,z1)
     if limites: x0, z0, x1 = limites[0], limites[1], limites[2]
     return (x0,z0,x1,z1), c, (depart[0], z1+1)
+ET = lambda e, q, bat: etat(e)
+def etat_croissant(e, q, bat):
+    from croissant.exporter import etat as f
+    n, p = f(e, q, bat); return n+('['+','.join(f'{a}={b}' for a, b in sorted(p.items()))+']' if p else '')
 def ecrire(nom, bat, f, parcelle, depart, butin=(), levees=(), invisibles=None, limites=None, fonds=None):
     B = {}; P = []
     for q, v in bat.items():
         e = v[0]
         if e.startswith('pnj:'):
             n, p = blocs.lire(e); P.append((q, n[4:], p.get('geste','repos'), int(round(float(p.get('yaw',0))))%360))
-        else: B[q] = etat(e)
+        else: B[q] = ET(e, q, bat)
     for q, e in (invisibles or {}).items(): B[q] = etat(e if isinstance(e, str) else e[0])
     K = list(B)+[q for q, *_ in P]; lo = [min(q[i] for q in K) for i in range(3)]; hi = [max(q[i] for q in K) for i in range(3)]
     pal = {}; cols = {}
@@ -61,7 +66,13 @@ def ecrire(nom, bat, f, parcelle, depart, butin=(), levees=(), invisibles=None, 
 if __name__ == '__main__':
     tot = 0
     for n in sys.argv[1:] or liste():
-        m = construire.module(n); s = getattr(m, 's', None); r = ecrire(n, m.BAT, f'{SORTIE}/{n}.plan', m.PARCELLE, m.DEPART, getattr(s,'butin',None) or {}, getattr(s,'LEVEES',None) or {}, getattr(m,'INVISIBLES',None), getattr(m,'LIMITES',None), m.SITES[0]['lit'] if n in ('legion/port','val/ponton','val/passeur','val/pecheur') else None); tot += r[3]
+        m = construire.module(n); s = getattr(m, 's', None); bat = m.BAT; lit = m.SITES[0]['lit'] if n in ('legion/port','val/ponton','val/passeur','val/pecheur','croissant/ponton','croissant/chantier') else None; ET = lambda e, q, bat: etat(e)
+        if n.startswith('croissant/'):
+            from croissant.exporter import LIEUX
+            ET = etat_croissant; x0,z0,x1,z1 = m.PARCELLE; n = 'croissant/'+LIEUX[n.split('/')[1]][0]; bat = dict(bat)
+            for (x,z), e in (m.rue(lambda *_: 0) if getattr(m,'rue',None) else {}).items():          # les chemins usés, au niveau du sol
+                if isinstance(e, str) and x0 <= x <= x1 and z0 <= z <= z1 and (x,0,z) not in bat: bat[x,0,z] = (e, 0)
+        r = ecrire(n, bat, f'{SORTIE}/{n}.plan', m.PARCELLE, m.DEPART, getattr(s,'butin',None) or {}, getattr(s,'LEVEES',None) or {}, getattr(m,'INVISIBLES',None), getattr(m,'LIMITES',None), lit); tot += r[3]
         print(n, *r)
         if n == 'val/intendant': r = ecrire(n, m.MEMOIRES, f'{SORTIE}/{n}_memoires.plan', m.PARCELLE, m.DEPART); print('  memoires', *r)
     print('total', tot)

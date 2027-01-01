@@ -11,7 +11,7 @@ import net.minecraft.world.level.levelgen.placement.PlacementModifierType;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.RegistryObject;
 
-/** v2.50.0 - "behemothmoon:hors_des_lieux", in a placed feature: no tree, lake or nest grows where a village or a stronghold stands. */
+/** v2.51.0 - "behemothmoon:hors_des_lieux", in a placed feature: no tree, lake or nest grows where a village or a stronghold stands. */
 public final class HorsDesLieux extends PlacementFilter {
     public static final HorsDesLieux UN = new HorsDesLieux();
     public static final Codec<HorsDesLieux> CODEC = Codec.unit(UN);

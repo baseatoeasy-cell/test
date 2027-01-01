@@ -38,7 +38,7 @@ public final class Varkhun extends PathfinderMob implements GeoEntity {
     private final Set<UUID> struck=new HashSet<>();
     private final StrikeZone[] zones=new StrikeZone[6];
     private BlockPos nest;
-    /** v2.50.0 - the lair under the Chief's castle (Alexandre, 30/12: "Varkhûn dort... le joueur doit le frapper pour le réveiller"): he sleeps on his island until a blow
+    /** v2.51.0 - the lair under the Chief's castle (Alexandre, 30/12: "Varkhûn dort... le joueur doit le frapper pour le réveiller"): he sleeps on his island until a blow
      * wakes him, never leaves the cave, breaks nothing, flies under its roof, and goes back to sleep once alone. Written in his ForgeData by lieux/Antre. */
     private boolean antre(){return getPersistentData().contains("Antre");}
     private static final double VOUTE=42;

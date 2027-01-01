@@ -34,7 +34,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 import java.util.Map;
 
-/** v2.50.0 - Ysmera's thread: stretched across a way, it cuts who goes through it (half a heart, and a slow), unless he is of the Legion; a signal too. */
+/** v2.51.0 - Ysmera's thread: stretched across a way, it cuts who goes through it (half a heart, and a slow), unless he is of the Legion; a signal too. */
 public final class Fil extends Block {
     public enum Forme implements StringRepresentable {
         X, Z, Y, XZ, ZX, NOEUD, MONTE_NORD, MONTE_EST, MONTE_SUD, MONTE_OUEST;

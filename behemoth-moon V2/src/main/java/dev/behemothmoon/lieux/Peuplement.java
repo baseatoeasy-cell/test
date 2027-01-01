@@ -34,7 +34,7 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentLinkedQueue;
 
 /**
- * v2.50.0 - who lives in the places: villagers, beasts, golems, captives. The land is made by many hands at once, off the game's own beat:
+ * v2.51.0 - who lives in the places: villagers, beasts, golems, captives. The land is made by many hands at once, off the game's own beat:
  * each chunk only notes that someone is expected there, and they come, once, the first time it wakes. (Soldiers have their posts: ronde/PierreDeRonde.)
  */
 @Mod.EventBusSubscriber(modid = BehemothMoon.MOD_ID)
@@ -239,7 +239,8 @@ public final class Peuplement extends SavedData {
     /** No beast of the wild appears by itself inside a village or a stronghold: who lives there has been brought there. */
     @SubscribeEvent
     public static void apparition(MobSpawnEvent.PositionCheck e) {
-        if (e.getSpawnType() != MobSpawnType.NATURAL && e.getSpawnType() != MobSpawnType.CHUNK_GENERATION || !(e.getLevel() instanceof net.minecraft.world.level.ServerLevelAccessor a)
+        net.minecraft.world.level.ServerLevelAccessor a = e.getLevel();
+        if (e.getSpawnType() != MobSpawnType.NATURAL && e.getSpawnType() != MobSpawnType.CHUNK_GENERATION
                 || !a.getLevel().dimension().equals(Behemoon.LEVEL) || Pose.ancien) {
             return;
         }

@@ -27,7 +27,7 @@ import java.util.Map;
 import java.util.Random;
 import java.util.concurrent.ConcurrentHashMap;
 
-/** v2.50.0 - the last step of each chunk of Béhémoon: it draws the part of every place that stands in it, and nothing outside of itself. */
+/** v2.51.0 - the last step of each chunk of Béhémoon: it draws the part of every place that stands in it, and nothing outside of itself. */
 public final class Pose extends Feature<NoneFeatureConfiguration> {
     /** (The CI plays a land made before the places.) */
     public static boolean ancien;
@@ -214,6 +214,7 @@ public final class Pose extends Feature<NoneFeatureConfiguration> {
 
         void batir(Lieu.Corps c) {
             BlockState[] e = etats(c.plan(), c.k());
+            boolean flotte = q.genre == Genre.RADEAU;
             for (int x = x0; x < x0 + 16; x++) {
                 for (int z = z0; z < z0 + 16; z++) {
                     int X = x, Z = z;
@@ -223,6 +224,11 @@ public final class Pose extends Feature<NoneFeatureConfiguration> {
                             return;
                         }
                         boolean mouille = s.hasProperty(BlockStateProperties.WATERLOGGED);
+                        if (flotte && y == c.plan().y0) { // (the pole that holds the raft goes down to the bed)
+                            for (int Y = c.y() + y - 1; Y > c.y() - 40 && !terre(l.getBlockState(m.set(X, Y, Z))); Y--) {
+                                met(X, Y, Z, mouille ? s.setValue(BlockStateProperties.WATERLOGGED, true) : s);
+                            }
+                        }
                         for (int k = 0; k < n; k++) {
                             int Y = c.y() + y + k;
                             met(X, Y, Z, mouille && Y <= Lieux.EAU && l.getFluidState(m.set(X, Y, Z)).is(Fluids.WATER) ? s.setValue(BlockStateProperties.WATERLOGGED, true) : s);

@@ -131,7 +131,7 @@ public final class ArchitectureVal {
         definir("appareil_escalier", () -> new Marche("appareil",materiau("stone",0,false,false)));
         definir("tuile_escalier", () -> new Marche("tuile",materiau("roof",0,false,false)));
         definir("ecaille_escalier", () -> new Marche("ecaille",materiau("roof",0,false,false)));
-        // v2.50.0 : les blocs des villages (batir/)
+        // v2.51.0 : les blocs des villages (batir/)
         definir("boiserie", () -> new Block(materiau("wood",0,true,false)));
         definir("boiserie_dalle", () -> new SlabBlock(materiau("wood",0,false,false)));
         definir("boiserie_escalier", () -> new Marche("boiserie",materiau("wood",0,false,false)));
@@ -315,7 +315,7 @@ public final class ArchitectureVal {
         @Override IntegerProperty partie() {return P9;}
     }
 
-    /** v2.50.0 - a stained glass window, 2 x 5: the tree, the moon or the lantern (a bare hand, sneaking, changes what it shows). */
+    /** v2.51.0 - a stained glass window, 2 x 5: the tree, the moon or the lantern (a bare hand, sneaking, changes what it shows). */
     private static final class Vitrail extends Ensemble {
         enum Sujet implements net.minecraft.util.StringRepresentable {
             ARBRE, LUNE, LANTERNE;
@@ -343,7 +343,7 @@ public final class ArchitectureVal {
             return InteractionResult.sidedSuccess(l.isClientSide);
         }
     }
-    /** v2.50.0 - the great rose, 8 x 8: the twelve phases of the moon around the lotus of jade. */
+    /** v2.51.0 - the great rose, 8 x 8: the twelve phases of the moon around the lotus of jade. */
     private static final class Rose extends Ensemble {
         Rose(BlockBehaviour.Properties p) {super(8,"vitre",p);}
         @Override IntegerProperty partie() {return P64;}

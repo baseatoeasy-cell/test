@@ -142,7 +142,7 @@ public class GlbCreatureRenderer<T extends BehemoonCreature> extends EntityRende
                 }
             }
         }
-        if (entity instanceof dev.behemothmoon.creature.BehemoonCreature d && d.desarme()) { // v2.50.0: a captive
+        if (entity.desarme()) { // v2.51.0: a captive
             for (String n : DESARMES) {
                 Integer o = st.bones.get(n);
                 if (o != null) {

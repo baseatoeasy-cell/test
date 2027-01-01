@@ -37,7 +37,7 @@ import java.util.Set;
 import java.util.WeakHashMap;
 
 /**
- * v2.50.0 - the captives of the Legion (Alexandre, 30/12: "ils s'enfuient, et un des leurs récompense le joueur plus tard dans son village"). Behind his bars a captive waits, and the
+ * v2.51.0 - the captives of the Legion (Alexandre, 30/12: "ils s'enfuient, et un des leurs récompense le joueur plus tard dans son village"). Behind his bars a captive waits, and the
  * Legion leaves him be; his door opened, he runs away. Later someone of his people, in a village, comes to thank who opened it.
  */
 @Mod.EventBusSubscriber(modid = BehemothMoon.MOD_ID)

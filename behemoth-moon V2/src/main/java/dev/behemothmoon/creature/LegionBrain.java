@@ -133,7 +133,7 @@ public final class LegionBrain {
         return l instanceof net.minecraft.world.entity.Mob mob && legion(mob.getTarget());
     }
 
-    /** v2.50.0 - how far a mage posted high in a stronghold sees and strikes (Alexandre, 30/12: "des mages qui tirent de loin depuis les tours"), and a Vigie by her great spyglass. */
+    /** v2.51.0 - how far a mage posted high in a stronghold sees and strikes (Alexandre, 30/12: "des mages qui tirent de loin depuis les tours"), and a Vigie by her great spyglass. */
     static final float GUET = 40.0F;
 
     private static boolean longueVue(BehemoonCreature m) {

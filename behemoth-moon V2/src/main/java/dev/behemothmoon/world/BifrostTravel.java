@@ -534,7 +534,7 @@ public final class BifrostTravel {
             }
             data.arrival = null;
         }
-        // v2.50.0 (Alexandre, 29/12: "on arrive toujours dans un village"): the altar on the square of the village of arrival, the Temple before one's eyes
+        // v2.51.0 (Alexandre, 29/12: "on arrive toujours dans un village"): the altar on the square of the village of arrival, the Temple before one's eyes
         BlockPos village = dev.behemothmoon.lieux.Lieux.autel(moon);
         if (village != null) {
             data.arrival = village;

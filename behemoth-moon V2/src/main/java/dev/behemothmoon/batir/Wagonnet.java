@@ -25,7 +25,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 import java.util.Map;
 
-/** v2.50.0 - the Legion's mine cart (Alexandre, 30/12: "le wagonnet devra fonctionner sur les rails"): on rails a true minecart of 27 slots; elsewhere it stands where it was left. */
+/** v2.51.0 - the Legion's mine cart (Alexandre, 30/12: "le wagonnet devra fonctionner sur les rails"): on rails a true minecart of 27 slots; elsewhere it stands where it was left. */
 public final class Wagonnet extends Rangement {
     public enum Charge implements StringRepresentable {
         VIDE, SANGUINITE, ROCHE, COUCHE;
