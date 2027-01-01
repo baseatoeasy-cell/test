@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "N#N",
+    "#X#",
+    "NSN"
+  ],
+  "key": {
+    "N": {
+      "item": "behemothmoon:heliorite"
+    },
+    "#": {
+      "item": "behemothmoon:verre_d_etoile"
+    },
+    "S": {
+      "item": "minecraft:nether_star"
+    },
+    "X": {
+      "item": "behemoon_ironworks:selenite_chest"
+    }
+  },
+  "result": {
+    "item": "behemoon_ironworks:heliorite_chest"
+  },
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "behemothmoon"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "behemoon_ironworks:enderite_furnace_upgrade",
+    "behemoon_ironworks:lunar_silver_furnace_upgrade",
+    "behemoon_ironworks:sanguinite_furnace_upgrade",
+    "behemoon_ironworks:selenite_furnace_upgrade",
+    "behemoon_ironworks:heliorite_furnace_upgrade"
+  ]
+}

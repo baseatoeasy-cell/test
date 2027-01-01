@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "behemoon_ironworks:enderite_furnace",
+    "behemoon_ironworks:lunar_silver_furnace",
+    "behemoon_ironworks:sanguinite_furnace",
+    "behemoon_ironworks:selenite_furnace",
+    "behemoon_ironworks:heliorite_furnace"
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "behemothmoon"
+    }
+  ],
+  "parent": "behemoon_ironworks:sanguinite_furnace",
+  "display": {
+    "icon": {
+      "item": "behemoon_ironworks:selenite_furnace"
+    },
+    "title": {
+      "translate": "advancements.behemoon_ironworks.selenite_furnace.title"
+    },
+    "description": {
+      "translate": "advancements.behemoon_ironworks.selenite_furnace.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "has_0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemoon_ironworks:selenite_furnace"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 300
+  }
+}

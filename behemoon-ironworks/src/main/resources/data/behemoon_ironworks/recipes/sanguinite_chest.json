@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "N#N",
+    "#X#",
+    "NSN"
+  ],
+  "key": {
+    "N": {
+      "item": "behemothmoon:sanguinite_ingot"
+    },
+    "#": {
+      "item": "behemothmoon:legion_scale"
+    },
+    "S": {
+      "item": "behemothmoon:sanguinite_block"
+    },
+    "X": {
+      "item": "behemoon_ironworks:lunar_silver_chest"
+    }
+  },
+  "result": {
+    "item": "behemoon_ironworks:sanguinite_chest"
+  },
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "behemothmoon"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "behemothmoon"
+    }
+  ],
+  "parent": "behemoon_ironworks:enderite_furnace",
+  "display": {
+    "icon": {
+      "item": "behemoon_ironworks:lunar_silver_furnace"
+    },
+    "title": {
+      "translate": "advancements.behemoon_ironworks.lunar_silver_furnace.title"
+    },
+    "description": {
+      "translate": "advancements.behemoon_ironworks.lunar_silver_furnace.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "has_0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemoon_ironworks:lunar_silver_furnace"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 150
+  }
+}

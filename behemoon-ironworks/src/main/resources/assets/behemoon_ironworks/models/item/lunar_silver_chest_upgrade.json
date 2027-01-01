@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "behemoon_ironworks:item/lunar_silver_chest_upgrade"
+  }
+}

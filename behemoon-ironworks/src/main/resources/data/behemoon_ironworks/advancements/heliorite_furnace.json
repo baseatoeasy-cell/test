@@ -1,0 +1,38 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "behemothmoon"
+    }
+  ],
+  "parent": "behemoon_ironworks:selenite_furnace",
+  "display": {
+    "icon": {
+      "item": "behemoon_ironworks:heliorite_furnace"
+    },
+    "title": {
+      "translate": "advancements.behemoon_ironworks.heliorite_furnace.title"
+    },
+    "description": {
+      "translate": "advancements.behemoon_ironworks.heliorite_furnace.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "has_0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemoon_ironworks:heliorite_furnace"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 500
+  }
+}

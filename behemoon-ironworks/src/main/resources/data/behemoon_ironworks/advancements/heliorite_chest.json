@@ -1,0 +1,38 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "behemothmoon"
+    }
+  ],
+  "parent": "behemoon_ironworks:selenite_chest",
+  "display": {
+    "icon": {
+      "item": "behemoon_ironworks:heliorite_chest"
+    },
+    "title": {
+      "translate": "advancements.behemoon_ironworks.heliorite_chest.title"
+    },
+    "description": {
+      "translate": "advancements.behemoon_ironworks.heliorite_chest.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "has_0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemoon_ironworks:heliorite_chest"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 500
+  }
+}

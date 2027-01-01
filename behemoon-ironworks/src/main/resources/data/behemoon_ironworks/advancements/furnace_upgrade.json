@@ -1,0 +1,30 @@
+{
+  "parent": "behemoon_ironworks:enderite_furnace",
+  "display": {
+    "icon": {
+      "item": "behemoon_ironworks:enderite_furnace_upgrade"
+    },
+    "title": {
+      "translate": "advancements.behemoon_ironworks.furnace_upgrade.title"
+    },
+    "description": {
+      "translate": "advancements.behemoon_ironworks.furnace_upgrade.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "has_0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "behemoon_ironworks:furnace_upgrades"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 50
+  }
+}

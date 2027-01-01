@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "N#N",
+    "#X#",
+    "NSN"
+  ],
+  "key": {
+    "N": {
+      "item": "enderite:enderite_ingot"
+    },
+    "#": {
+      "item": "minecraft:ender_eye"
+    },
+    "S": {
+      "item": "minecraft:ender_chest"
+    },
+    "X": {
+      "tag": "forge:glass"
+    }
+  },
+  "result": {
+    "item": "behemoon_ironworks:enderite_chest_upgrade"
+  },
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "enderite"
+    }
+  ]
+}

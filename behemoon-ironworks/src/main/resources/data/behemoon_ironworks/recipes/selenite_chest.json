@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "N#N",
+    "#X#",
+    "NSN"
+  ],
+  "key": {
+    "N": {
+      "item": "behemothmoon:selenite_gem"
+    },
+    "#": {
+      "item": "minecraft:experience_bottle"
+    },
+    "S": {
+      "item": "behemothmoon:selenite_block"
+    },
+    "X": {
+      "item": "behemoon_ironworks:sanguinite_chest"
+    }
+  },
+  "result": {
+    "item": "behemoon_ironworks:selenite_chest"
+  },
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "behemothmoon"
+    }
+  ]
+}

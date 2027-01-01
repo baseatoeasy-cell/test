@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "N#N",
+    "#X#",
+    "NSN"
+  ],
+  "key": {
+    "N": {
+      "item": "behemothmoon:heliorite"
+    },
+    "#": {
+      "item": "behemothmoon:verre_d_etoile"
+    },
+    "S": {
+      "item": "behemothmoon:coeur_de_lava_golem"
+    },
+    "X": {
+      "item": "behemoon_ironworks:selenite_furnace"
+    }
+  },
+  "result": {
+    "item": "behemoon_ironworks:heliorite_furnace"
+  },
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "behemothmoon"
+    }
+  ]
+}

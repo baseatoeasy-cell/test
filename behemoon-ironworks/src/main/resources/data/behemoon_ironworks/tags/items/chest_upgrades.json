@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "behemoon_ironworks:enderite_chest_upgrade",
+    "behemoon_ironworks:lunar_silver_chest_upgrade",
+    "behemoon_ironworks:sanguinite_chest_upgrade",
+    "behemoon_ironworks:selenite_chest_upgrade",
+    "behemoon_ironworks:heliorite_chest_upgrade"
+  ]
+}

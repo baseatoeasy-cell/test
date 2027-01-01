@@ -1,0 +1,32 @@
+{
+  "parent": "behemoon_ironworks:root",
+  "display": {
+    "icon": {
+      "item": "behemoon_ironworks:enderite_furnace"
+    },
+    "title": {
+      "translate": "advancements.behemoon_ironworks.enderite_furnace.title"
+    },
+    "description": {
+      "translate": "advancements.behemoon_ironworks.enderite_furnace.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "has_0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemoon_ironworks:enderite_furnace"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 100
+  }
+}

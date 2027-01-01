@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "N#N",
+    "#X#",
+    "NSN"
+  ],
+  "key": {
+    "N": {
+      "item": "behemothmoon:lunar_silver_ingot"
+    },
+    "#": {
+      "item": "behemothmoon:lunar_silver_nugget"
+    },
+    "S": {
+      "item": "minecraft:lodestone"
+    },
+    "X": {
+      "tag": "forge:glass"
+    }
+  },
+  "result": {
+    "item": "behemoon_ironworks:lunar_silver_chest_upgrade"
+  },
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "behemothmoon"
+    },
+    {
+      "type": "forge:mod_loaded",
+      "modid": "enderite"
+    }
+  ]
+}

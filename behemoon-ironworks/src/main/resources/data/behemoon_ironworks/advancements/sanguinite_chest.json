@@ -1,0 +1,38 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "behemothmoon"
+    }
+  ],
+  "parent": "behemoon_ironworks:lunar_silver_chest",
+  "display": {
+    "icon": {
+      "item": "behemoon_ironworks:sanguinite_chest"
+    },
+    "title": {
+      "translate": "advancements.behemoon_ironworks.sanguinite_chest.title"
+    },
+    "description": {
+      "translate": "advancements.behemoon_ironworks.sanguinite_chest.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "has_0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "behemoon_ironworks:sanguinite_chest"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 200
+  }
+}

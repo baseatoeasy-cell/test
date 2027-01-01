@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "N#N",
+    "#X#",
+    "NSN"
+  ],
+  "key": {
+    "N": {
+      "item": "behemothmoon:lunar_silver_ingot"
+    },
+    "#": {
+      "item": "behemothmoon:lunar_coal"
+    },
+    "S": {
+      "item": "behemothmoon:lunar_silver_block"
+    },
+    "X": {
+      "item": "behemoon_ironworks:enderite_furnace"
+    }
+  },
+  "result": {
+    "item": "behemoon_ironworks:lunar_silver_furnace"
+  },
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "behemothmoon"
+    },
+    {
+      "type": "forge:mod_loaded",
+      "modid": "enderite"
+    }
+  ]
+}
