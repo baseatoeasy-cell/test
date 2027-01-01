@@ -74,11 +74,19 @@ public final class PierreDeRonde extends BaseEntityBlock {
     public static final int MAX = 9;
 
     public final int camp;
+    /** v2.50.0 - the post of a single soldier in a building of the world: unseen, walked through, set where he stands (lieux/Pose). */
+    public final boolean cache;
 
     public PierreDeRonde(int camp) {
-        super(BlockBehaviour.Properties.of().mapColor(camp == LEGION ? MapColor.COLOR_RED : MapColor.COLOR_CYAN).strength(-1.0F, 3600000.0F).noLootTable()
+        this(camp, false);
+    }
+
+    public PierreDeRonde(int camp, boolean cache) {
+        super(cache ? BlockBehaviour.Properties.of().noCollission().noOcclusion().noLootTable().replaceable().air().pushReaction(PushReaction.DESTROY)
+                : BlockBehaviour.Properties.of().mapColor(camp == LEGION ? MapColor.COLOR_RED : MapColor.COLOR_CYAN).strength(-1.0F, 3600000.0F).noLootTable()
                 .sound(net.minecraft.world.level.block.SoundType.DEEPSLATE_TILES).pushReaction(PushReaction.BLOCK).lightLevel(s -> 5));
         this.camp = camp;
+        this.cache = cache;
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(MIROIR, false));
     }
 
@@ -105,7 +113,17 @@ public final class PierreDeRonde extends BaseEntityBlock {
 
     @Override
     public RenderShape getRenderShape(BlockState s) {
-        return RenderShape.MODEL;
+        return cache ? RenderShape.INVISIBLE : RenderShape.MODEL;
+    }
+
+    @Override
+    public net.minecraft.world.phys.shapes.VoxelShape getShape(BlockState s, BlockGetter l, BlockPos p, net.minecraft.world.phys.shapes.CollisionContext c) {
+        return cache ? net.minecraft.world.phys.shapes.Shapes.empty() : super.getShape(s, l, p, c);
+    }
+
+    @Override
+    public boolean propagatesSkylightDown(BlockState s, BlockGetter l, BlockPos p) {
+        return cache || super.propagatesSkylightDown(s, l, p);
     }
 
     @Override
@@ -121,7 +139,7 @@ public final class PierreDeRonde extends BaseEntityBlock {
 
     @Override
     public InteractionResult use(BlockState s, Level l, BlockPos p, Player player, InteractionHand hand, BlockHitResult hit) {
-        if (!player.isCreative()) {
+        if (cache || !player.isCreative()) {
             return InteractionResult.PASS; // (in survival it is a stone)
         }
         if (hand != InteractionHand.MAIN_HAND) {
@@ -182,6 +200,8 @@ public final class PierreDeRonde extends BaseEntityBlock {
         final int[] nombre = new int[MAX];
         int mode = GARDE, rayon = 1, releve = 3;
         boolean colonne = true;
+        /** v2.50.0 - a mage's post in a tower. */
+        boolean guet;
         /** The way, seen from the stone: ahead of its arrow, up, to its right. */
         final List<BlockPos> points = new ArrayList<>();
 
@@ -201,6 +221,28 @@ public final class PierreDeRonde extends BaseEntityBlock {
 
         public Entite(BlockPos p, BlockState s) {
             super(ModBlocks.RONDE.get(), p, s);
+        }
+
+        /** Written with a building of the world: this soldier, and what he does there. */
+        public void ordonner(String soldat, int quoi, int rayon, boolean haut) {
+            int i = java.util.Arrays.asList(TROUPES[camp()]).indexOf(soldat);
+            if (i >= 0) {
+                nombre[i] = 1;
+                mode = quoi;
+                this.rayon = rayon;
+                guet = haut && quoi == GARDE && (soldat.equals("aiguilleur_de_sang") || soldat.equals("graveur_des_sceaux"));
+                releve = 2;
+                change();
+            }
+        }
+
+        boolean cache() {
+            return getBlockState().getBlock() instanceof PierreDeRonde b && b.cache;
+        }
+
+        /** Where one stands on the stone; the unseen post is where he stands. */
+        private BlockPos dessus() {
+            return cache() ? worldPosition : worldPosition.above();
         }
 
         int camp() {
@@ -254,7 +296,9 @@ public final class PierreDeRonde extends BaseEntityBlock {
                     }
                 }
                 // (a round that has not been traced yet: they roam around the stone meanwhile)
-                consigne = new Consigne(worldPosition, getBlockState().getValue(FACING), mode == RONDE && l.size() < 2 ? RODE : mode, RAYONS[Mth.clamp(rayon, 0, 3)], colonne, List.copyOf(l), boucle);
+                int m = mode == RONDE && l.size() < 2 ? RODE : mode;
+                BlockPos de = !cache() ? worldPosition : m == GARDE ? worldPosition.below().relative(getBlockState().getValue(FACING).getOpposite()) : worldPosition.below();
+                consigne = new Consigne(de, getBlockState().getValue(FACING), m, RAYONS[Mth.clamp(rayon, 0, 3)], colonne, List.copyOf(l), boucle);
             }
             return consigne;
         }
@@ -380,6 +424,7 @@ public final class PierreDeRonde extends BaseEntityBlock {
                     c.effectif = soldats.size();
                     c.ecart = Math.max(1.6, large + 0.7);
                     c.consigne = consigne();
+                    c.guet = guet;
                 }
             }
         }
@@ -432,12 +477,12 @@ public final class PierreDeRonde extends BaseEntityBlock {
                 case GARDE -> c.poste(k, Math.max(1.6, type.getWidth() + 0.7));
                 default -> {
                     double a = w.random.nextDouble() * Math.PI * 2, d = 2 + w.random.nextDouble() * c.rayon() * 0.6;
-                    yield Vec3.atBottomCenterOf(worldPosition.above()).add(Math.cos(a) * d, 0, Math.sin(a) * d);
+                    yield Vec3.atBottomCenterOf(dessus()).add(Math.cos(a) * d, 0, Math.sin(a) * d);
                 }
             };
             Vec3 ou = Soldats.place(w, type, want, c.mode() == GARDE ? 4 : 7);
             if (ou == null && c.mode() == RODE) {
-                ou = Soldats.place(w, type, Vec3.atBottomCenterOf(worldPosition.above()), 7);
+                ou = Soldats.place(w, type, Vec3.atBottomCenterOf(dessus()), 7);
             }
             if (ou == null) {
                 return -1;
@@ -572,6 +617,7 @@ public final class PierreDeRonde extends BaseEntityBlock {
         @Override
         protected void saveAdditional(CompoundTag t) {
             super.saveAdditional(t);
+            t.putBoolean("Guet", guet);
             t.merge(ordres());
             t.putLong("Origine", origine);
             t.putBoolean("Venue", venue);
@@ -596,6 +642,7 @@ public final class PierreDeRonde extends BaseEntityBlock {
         @Override
         public void load(CompoundTag t) {
             super.load(t);
+            guet = t.getBoolean("Guet");
             ordonner(t);
             points.clear();
             for (Tag q : t.getList("Chemin", Tag.TAG_COMPOUND)) {

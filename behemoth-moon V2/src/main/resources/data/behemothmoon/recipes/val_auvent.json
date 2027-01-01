@@ -1,0 +1,23 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "VEV",
+  "S S"
+ ],
+ "key": {
+  "E": {
+   "item": "behemothmoon:etoffe_de_jade"
+  },
+  "S": {
+   "item": "minecraft:stick"
+  },
+  "V": {
+   "item": "behemothmoon:etoffe_vert_mousse"
+  }
+ },
+ "result": {
+  "item": "behemothmoon:val_auvent",
+  "count": 2
+ }
+}

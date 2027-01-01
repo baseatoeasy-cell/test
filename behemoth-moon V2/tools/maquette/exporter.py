@@ -24,7 +24,7 @@ def boites(bat, depart, limites=None):
     c = (x0,z0,x1,z1)
     if limites: x0, z0, x1 = limites[0], limites[1], limites[2]
     return (x0,z0,x1,z1), c, (depart[0], z1+1)
-def ecrire(nom, bat, f, parcelle, depart, butin=(), levees=(), invisibles=None, limites=None):
+def ecrire(nom, bat, f, parcelle, depart, butin=(), levees=(), invisibles=None, limites=None, fonds=None):
     B = {}; P = []
     for q, v in bat.items():
         e = v[0]
@@ -52,11 +52,16 @@ def ecrire(nom, bat, f, parcelle, depart, butin=(), levees=(), invisibles=None, 
     for q, t in dict(levees).items(): w(struct.pack('>3h', *q)+utf(t))
     w(struct.pack('>H', len(P)))
     for q, n, g, y in P: w(struct.pack('>3h', *q)+utf(n)+utf(g)+struct.pack('>h', y))
+    if fonds: # le fond imposé (quai, ponton) : un rectangle, -999 là où le terrain décide
+        x0,z0,x1,z1 = parcelle[0]-12, parcelle[1]-12, parcelle[2]+12, parcelle[3]+12; w(struct.pack('>4h', x0, z0, x1-x0+1, z1-z0+1))
+        for z in range(z0, z1+1):
+            for x in range(x0, x1+1): v = fonds(x, z); w(struct.pack('>h', -999 if v is None else int(v)))
+    else: w(struct.pack('>4h', 0, 0, 0, 0))
     os.makedirs(os.path.dirname(f), exist_ok=True); d = gzip.compress(o.getvalue(), 9, mtime=0); open(f, 'wb').write(d); return len(B), len(pal), len(P), len(d)
 if __name__ == '__main__':
     tot = 0
     for n in sys.argv[1:] or liste():
-        m = construire.module(n); s = getattr(m, 's', None); r = ecrire(n, m.BAT, f'{SORTIE}/{n}.plan', m.PARCELLE, m.DEPART, getattr(s,'butin',None) or {}, getattr(s,'LEVEES',None) or {}, getattr(m,'INVISIBLES',None), getattr(m,'LIMITES',None)); tot += r[3]
+        m = construire.module(n); s = getattr(m, 's', None); r = ecrire(n, m.BAT, f'{SORTIE}/{n}.plan', m.PARCELLE, m.DEPART, getattr(s,'butin',None) or {}, getattr(s,'LEVEES',None) or {}, getattr(m,'INVISIBLES',None), getattr(m,'LIMITES',None), m.SITES[0]['lit'] if n in ('legion/port','val/ponton','val/passeur','val/pecheur') else None); tot += r[3]
         print(n, *r)
         if n == 'val/intendant': r = ecrire(n, m.MEMOIRES, f'{SORTIE}/{n}_memoires.plan', m.PARCELLE, m.DEPART); print('  memoires', *r)
     print('total', tot)

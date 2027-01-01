@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "CIC",
+  "IBI",
+  "CIC"
+ ],
+ "key": {
+  "C": {
+   "item": "behemothmoon:scarlet_crystal"
+  },
+  "I": {
+   "item": "minecraft:iron_bars"
+  },
+  "B": {
+   "item": "behemothmoon:legion_brasero"
+  }
+ },
+ "result": {
+  "item": "behemothmoon:legion_levee",
+  "count": 1
+ }
+}

@@ -45,9 +45,18 @@ public final class ArchitectureLegion {
     }
 
     private static void definir(String id, Supplier<Block> fabrique) {
+        definir(id, fabrique, b -> new BlockItem(b, new Item.Properties()));
+    }
+
+    private static void definir(String id, Supplier<Block> fabrique, java.util.function.Function<Block, Item> objet) {
         RegistryObject<Block> bloc = BLOCS.register("legion_" + id, fabrique);
         CATALOGUE.put(id, bloc);
-        OBJETS.register("legion_" + id, () -> new BlockItem(bloc.get(), new Item.Properties()));
+        OBJETS.register("legion_" + id, () -> objet.apply(bloc.get()));
+    }
+
+    /** v2.50.0 - the shapes of a barrel, of a crate, by the side they look at. */
+    private static Map<Direction, VoxelShape> formes(String nom) {
+        return dev.behemothmoon.batir.Tissus.partout(d -> volume(nom, d));
     }
 
     // Distinguer une découpe à la main des faces couvrant la cellule entière.
@@ -112,7 +121,7 @@ public final class ArchitectureLegion {
         definir("registre", () -> new Signal("registre","livre",materiau("wood",3,false,true),3));
         definir("chaine", () -> new Oriente("corde",materiau("metal",0,false,false).noCollission()));
         definir("tabouret", () -> new Assis("pouf",materiau("wood",0,false,false),8.6/16));
-        definir("caisse", () -> new Oriente("plein",materiau("wood",0,true,false)));
+        definir("caisse", () -> new dev.behemothmoon.batir.Rangement.Tourne(materiau("wood",0,true,false),3,formes("plein")));
         definir("carte", () -> new Signal("carte","table",materiau("wood",5,false,true),5));
         definir("codex", () -> new Signal("codex","livre",materiau("art",10,false,true),10));
         definir("sceau", () -> new Disque(materiau("art",7,false,true)));
@@ -128,7 +137,20 @@ public final class ArchitectureLegion {
         definir("proue", () -> new Oriente("mural",materiau("metal",0,false,false)));
         definir("hublot", () -> new Oriente("plein",materiau("wood",6,false,false)));
         definir("bastingage", () -> new Toile(materiau("wood",0,false,false)));
-        definir("baril", () -> new Oriente("pot",materiau("wood",0,false,false)));
+        definir("baril", () -> new dev.behemothmoon.batir.Rangement.Tourne(materiau("wood",0,false,false),3,formes("pot")));
+        // v2.50.0 : les blocs de ses places fortes (batir/)
+        definir("email", () -> new Block(materiau("stone",0,true,false)));
+        definir("levee", () -> new dev.behemothmoon.batir.Levee(materiau("metal",0,true,true).strength(4F,1200F).lightLevel(s -> s.getValue(dev.behemothmoon.batir.Levee.LIT) ? 14 : 0),4,12,20));
+        definir("rail", () -> new RailBlock(BlockBehaviour.Properties.copy(Blocks.RAIL)));
+        definir("wagonnet", () -> new dev.behemothmoon.batir.Wagonnet(materiau("metal",0,false,true),dev.behemothmoon.batir.Tissus.partout(d -> boite(d,1,0,0,15,14,16))), b -> new dev.behemothmoon.batir.Wagonnet.Objet(b, new Item.Properties()));
+        definir("poudre", () -> new dev.behemothmoon.batir.Poudre(BlockBehaviour.Properties.of().instabreak().sound(SoundType.WOOD).ignitedByLava().noOcclusion()));
+        definir("fil", () -> new dev.behemothmoon.batir.Fil(BlockBehaviour.Properties.of().instabreak().sound(SoundType.WOOL).noCollission().noOcclusion().pushReaction(PushReaction.DESTROY)));
+        definir("soie", () -> new dev.behemothmoon.batir.Tissus.Soie(materiau("cloth",0,true,false)));
+        definir("pente", () -> new dev.behemothmoon.batir.Tissus.Pente(materiau("cloth",0,false,false)));
+        definir("cible", () -> new dev.behemothmoon.batir.Objets.Cible(materiau("cloth",0,false,false)));
+        definir("mannequin", () -> new dev.behemothmoon.batir.Mannequin(materiau("wood",0,false,true)));
+        definir("longue_vue", () -> new dev.behemothmoon.batir.Objets.LongueVue(materiau("metal",0,false,true)));
+        definir("paroi", () -> new dev.behemothmoon.batir.Objets.Paroi(BlockBehaviour.Properties.of().strength(-1F,3600000F).noLootTable().sound(SoundType.SCULK).lightLevel(s -> s.getValue(dev.behemothmoon.batir.Objets.Paroi.VEINE).ordinal() * 3)));
         definir("amarre", () -> new Oriente("pot",materiau("wood",0,false,false)));
         definir("baliste", () -> new Engin(materiau("wood",0,false,true)));
         definir("siege", () -> new Trone(materiau("wood",0,false,true)));

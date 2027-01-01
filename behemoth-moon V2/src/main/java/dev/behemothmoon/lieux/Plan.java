@@ -33,6 +33,8 @@ public final class Plan {
     private final short[] tron;
     public final Marque[] butins, levees;
     public final Habitant[] habitants;
+    private final int[] fx = new int[4];
+    private final short[] fond;
 
     private Plan(String nom, DataInputStream d) throws IOException {
         this.nom = nom;
@@ -80,6 +82,23 @@ public final class Plan {
         for (int i = 0; i < habitants.length; i++) {
             habitants[i] = new Habitant(d.readShort(), d.readShort(), d.readShort(), d.readUTF(), d.readUTF(), d.readShort());
         }
+        for (int i = 0; i < 4; i++) {
+            fx[i] = d.readShort();
+        }
+        fond = new short[fx[2] * fx[3]];
+        for (int i = 0; i < fond.length; i++) {
+            fond[i] = d.readShort();
+        }
+    }
+
+    /** The bed it asks for in this column (under a quay, a pontoon); MIN_VALUE: the land decides. */
+    public int fond(int x, int z) {
+        x -= fx[0];
+        z -= fx[1];
+        if (x < 0 || z < 0 || x >= fx[2] || z >= fx[3] || fond[z * fx[2] + x] == -999) {
+            return Integer.MIN_VALUE;
+        }
+        return fond[z * fx[2] + x];
     }
 
     private static Marque[] marques(DataInputStream d) throws IOException {
@@ -131,6 +150,21 @@ public final class Plan {
         for (int k = debut[i]; k < debut[i + 1]; k += 3) {
             t.pose(y0 + tron[k], tron[k + 1], tron[k + 2] & 0xFFFF);
         }
+    }
+
+    /** Where this block is in the building (its first one), or null. */
+    public int[] chercher(String bloc) {
+        for (int x = x0; x < x0 + larg; x++) {
+            for (int z = z0; z < z0 + prof; z++) {
+                int[][] r = new int[1][];
+                int X = x, Z = z;
+                colonne(x, z, (y, n, e) -> r[0] = r[0] == null && palette[e].split("\\[")[0].equals(bloc) ? new int[]{X, y, Z} : r[0]);
+                if (r[0] != null) {
+                    return r[0];
+                }
+            }
+        }
+        return null;
     }
 
     /** Is there a block of the building (not a hollow) in this column, at this height or above? */

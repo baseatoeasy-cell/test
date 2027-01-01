@@ -43,6 +43,9 @@ public final class DragonFire {
      * whatever the mobGriefing rule says. A protection mod that explicitly forbids it (a claimed chunk) is still obeyed.
      */
     public static boolean mayBreak(Level level, Entity dragon) {
+        if (dragon != null && dragon.getPersistentData().contains("Antre")) {
+            return false; // v2.50.0: under the Chief's castle he breaks nothing
+        }
         if (!(level instanceof ServerLevel) || dragon == null) {
             return level instanceof ServerLevel;
         }

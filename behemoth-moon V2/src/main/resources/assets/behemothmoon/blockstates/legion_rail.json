@@ -1,0 +1,41 @@
+{
+ "variants": {
+  "shape=north_south": {
+   "model": "behemothmoon:block/legion_neuf/rail"
+  },
+  "shape=east_west": {
+   "model": "behemothmoon:block/legion_neuf/rail",
+   "y": 90
+  },
+  "shape=ascending_north": {
+   "model": "behemothmoon:block/legion_neuf/rail_pente"
+  },
+  "shape=ascending_east": {
+   "model": "behemothmoon:block/legion_neuf/rail_pente",
+   "y": 90
+  },
+  "shape=ascending_south": {
+   "model": "behemothmoon:block/legion_neuf/rail_pente",
+   "y": 180
+  },
+  "shape=ascending_west": {
+   "model": "behemothmoon:block/legion_neuf/rail_pente",
+   "y": 270
+  },
+  "shape=north_west": {
+   "model": "behemothmoon:block/legion_neuf/rail_courbe"
+  },
+  "shape=north_east": {
+   "model": "behemothmoon:block/legion_neuf/rail_courbe",
+   "y": 90
+  },
+  "shape=south_east": {
+   "model": "behemothmoon:block/legion_neuf/rail_courbe",
+   "y": 180
+  },
+  "shape=south_west": {
+   "model": "behemothmoon:block/legion_neuf/rail_courbe",
+   "y": 270
+  }
+ }
+}

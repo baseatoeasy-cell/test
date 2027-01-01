@@ -62,6 +62,11 @@ public final class BMCommand {
                 .then(Commands.literal("locate").then(Commands.literal("dragon").executes(ctx -> locateDragon(ctx.getSource())))
                         .then(Commands.literal("drake").executes(ctx -> locateDrake(ctx.getSource())))
                         .then(Commands.literal("thalven").executes(ctx -> locateThalven(ctx.getSource()))))
+                // v2.50.0: the places of Béhémoon - the nearest of a kind, and going there
+                .then(Commands.literal("lieu").then(Commands.argument("nom", StringArgumentType.word())
+                        .suggests((ctx, b) -> SharedSuggestionProvider.suggest(dev.behemothmoon.lieux.Lieux.noms(), b))
+                        .executes(ctx -> lieu(ctx.getSource(), StringArgumentType.getString(ctx, "nom"), false))
+                        .then(Commands.literal("aller").executes(ctx -> lieu(ctx.getSource(), StringArgumentType.getString(ctx, "nom"), true)))))
                 // v2.17.0: the bestiary's creatures - list, play or release a clip on the nearest one (16 blocks)
                 .then(Commands.literal("creature")
                         .then(Commands.literal("clips").executes(ctx -> creature(ctx.getSource(), null)))
@@ -501,6 +506,37 @@ public final class BMCommand {
         source.sendSuccess(() -> Component.translatable("behemothmoon.locate.thalven.found", coords, dist), false);
         if (source.getEntity() instanceof net.minecraft.server.level.ServerPlayer p) {
             dev.behemothmoon.val.Eclaireuse.route(p, 7, way);
+        }
+        return 1;
+    }
+
+    /** v2.50.0 - the nearest place of this name, found by the relief alone: nobody needs to have been there. */
+    private static int lieu(CommandSourceStack source, String nom, boolean aller) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        net.minecraft.server.level.ServerLevel moon = source.getServer().getLevel(dev.behemothmoon.world.Behemoon.LEVEL);
+        if (moon == null || !aller && source.getLevel() != moon) {
+            source.sendFailure(Component.translatable("behemothmoon.lieu.ailleurs"));
+            return 0;
+        }
+        net.minecraft.core.BlockPos from = source.getLevel() == moon ? net.minecraft.core.BlockPos.containing(source.getPosition()) : net.minecraft.core.BlockPos.ZERO;
+        dev.behemothmoon.lieux.Lieu l = dev.behemothmoon.lieux.Lieux.parNom(moon, nom, from, 12000);
+        if (l == null) {
+            source.sendFailure(Component.translatable("behemothmoon.lieu.aucun"));
+            return 0;
+        }
+        net.minecraft.core.BlockPos at = l.devant();
+        int dist = (int) Math.round(Math.hypot(at.getX() - from.getX(), at.getZ() - from.getZ()));
+        Component coords = net.minecraft.network.chat.ComponentUtils.wrapInSquareBrackets(Component.translatable("chat.coordinates", at.getX(), at.getY(), at.getZ())).withStyle(st -> st
+                .withColor(net.minecraft.ChatFormatting.GREEN)
+                .withClickEvent(new net.minecraft.network.chat.ClickEvent(net.minecraft.network.chat.ClickEvent.Action.SUGGEST_COMMAND, "/behemothmoon lieu " + nom + " aller"))
+                .withHoverEvent(new net.minecraft.network.chat.HoverEvent(net.minecraft.network.chat.HoverEvent.Action.SHOW_TEXT, Component.translatable("chat.coordinates.tooltip"))));
+        source.sendSuccess(() -> Component.translatable("behemothmoon.lieu.trouve", Component.translatable("behemothmoon.lieu." + nom), coords, dist), false);
+        if (aller) {
+            net.minecraft.server.level.ServerPlayer p = source.getPlayerOrException();
+            moon.getChunk(at.getX() >> 4, at.getZ() >> 4);
+            int y = Math.max(at.getY(), moon.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, at.getX(), at.getZ()));
+            net.minecraft.core.BlockPos c = new net.minecraft.core.BlockPos(l.x, y, l.z);
+            float yaw = (float) Math.toDegrees(Math.atan2(-(c.getX() - at.getX()), c.getZ() - at.getZ()));
+            dev.behemothmoon.world.BifrostTravel.carry(p, moon, net.minecraft.world.phys.Vec3.atBottomCenterOf(new net.minecraft.core.BlockPos(at.getX(), y, at.getZ())), yaw, 0);
         }
         return 1;
     }

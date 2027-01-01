@@ -61,7 +61,8 @@
       "behemothmoon:behemoon/moon_lily"
     ],
     [
-      "behemothmoon:behemoon/sanctuary"
+      "behemothmoon:behemoon/sanctuary",
+      "behemothmoon:behemoon/lieux"
     ]
   ]
 }

@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "veine=lisse": {
+   "model": "behemothmoon:block/legion_neuf/paroi_lisse"
+  },
+  "veine=veine": {
+   "model": "behemothmoon:block/legion_neuf/paroi_veine"
+  },
+  "veine=noeud": {
+   "model": "behemothmoon:block/legion_neuf/paroi_noeud"
+  }
+ }
+}

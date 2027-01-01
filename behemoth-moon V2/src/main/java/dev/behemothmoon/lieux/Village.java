@@ -65,6 +65,11 @@ public final class Village {
             return false;
         }
 
+        /** Top block of the water. */
+        default int niveau() {
+            return -2;
+        }
+
         /** The bed of a column of water. */
         default int fond(int x, int z) {
             return -4;
@@ -155,6 +160,10 @@ public final class Village {
     public final List<Hote> hotes = new ArrayList<>();
     public final List<int[]> arbres = new ArrayList<>(), rochers = new ArrayList<>();
     public String place;
+    /** Top block of the water, from the village's ground. */
+    public final int eau;
+    /** Columns where the land stays as it was. */
+    public final boolean[] garde = new boolean[C * C];
     int rp;
     public int rayon, raides;
 
@@ -163,6 +172,7 @@ public final class Village {
         this.forme = forme;
         this.graine = graine;
         this.terre = terre;
+        eau = terre.niveau();
         r = new Alea(graine);
         int[] t = switch (genre) {
             case "arrivee" -> new int[]{9999, 80};
@@ -601,9 +611,6 @@ public final class Village {
         }
     }
 
-    /** Top block of the water, from the village's ground. */
-    public int eau = -2;
-
     private boolean auBord(Plan p, int rive, int ox, int oz, int k) {
         for (int b = p.boite[1]; b <= p.boite[3]; b += 2) {
             for (int a = p.boite[0]; a <= p.boite[2] + 1; a += 2) {
@@ -896,6 +903,7 @@ public final class Village {
             for (int z = -R; z <= R; z++) {
                 if (terre.eau(x, z)) {
                     t[c(x, z)] = terre.fond(x, z);
+                    garde[c(x, z)] = true;
                     continue;
                 }
                 double reste = 1, haut = 0, poids = 0;
@@ -913,6 +921,7 @@ public final class Village {
                         poids += v;
                     }
                 }
+                garde[c(x, z)] = net == null && poids == 0;
                 t[c(x, z)] = net != null ? net : terre.haut(x, z) * reste + (poids != 0 ? haut / poids : 0) * (1 - reste);
             }
         }
@@ -935,6 +944,7 @@ public final class Village {
                 continue;
             }
             int i = c(c[0], c[1]);
+            garde[i] = false;
             boolean e = terre.eau(c[0], c[1]);
             if (e) {
                 t[i] = eau + 1;
@@ -964,6 +974,7 @@ public final class Village {
                         vu[c(x, z)] = true;
                         if (route[c(x, z)] == 0 && !fixe[c(x, z)] && !terre.eau(x, z)) {
                             pres.add(new int[]{x, z});
+                            garde[c(x, z)] = false;
                         }
                     }
                 }
@@ -1046,6 +1057,7 @@ public final class Village {
                     continue;
                 }
                 la[i] = true;
+                garde[i] = false;
                 niv[i] = sol[i] = c[2] == 0 ? h : Math.max(h - 1, Math.min(h + 1, sol[i]));
                 f.add(new int[]{x, z, c[2] + 1});
             }

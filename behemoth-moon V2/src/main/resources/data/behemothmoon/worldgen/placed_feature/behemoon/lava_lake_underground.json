@@ -56,6 +56,9 @@
     },
     {
       "type": "minecraft:biome"
+    },
+    {
+      "type": "behemothmoon:hors_des_lieux"
     }
   ]
 }

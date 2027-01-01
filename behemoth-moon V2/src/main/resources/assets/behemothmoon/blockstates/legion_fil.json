@@ -1,0 +1,124 @@
+{
+ "variants": {
+  "bas=false,forme=x,haut=false": {
+   "model": "behemothmoon:block/legion_neuf/fil_x"
+  },
+  "bas=false,forme=x,haut=true": {
+   "model": "behemothmoon:block/legion_neuf/fil_x_haut"
+  },
+  "bas=true,forme=x,haut=false": {
+   "model": "behemothmoon:block/legion_neuf/fil_x_bas"
+  },
+  "bas=true,forme=x,haut=true": {
+   "model": "behemothmoon:block/legion_neuf/fil_x_bas_haut"
+  },
+  "bas=false,forme=z,haut=false": {
+   "model": "behemothmoon:block/legion_neuf/fil_z"
+  },
+  "bas=false,forme=z,haut=true": {
+   "model": "behemothmoon:block/legion_neuf/fil_z_haut"
+  },
+  "bas=true,forme=z,haut=false": {
+   "model": "behemothmoon:block/legion_neuf/fil_z_bas"
+  },
+  "bas=true,forme=z,haut=true": {
+   "model": "behemothmoon:block/legion_neuf/fil_z_bas_haut"
+  },
+  "bas=false,forme=y,haut=false": {
+   "model": "behemothmoon:block/legion_neuf/fil_y"
+  },
+  "bas=false,forme=y,haut=true": {
+   "model": "behemothmoon:block/legion_neuf/fil_y_haut"
+  },
+  "bas=true,forme=y,haut=false": {
+   "model": "behemothmoon:block/legion_neuf/fil_y_bas"
+  },
+  "bas=true,forme=y,haut=true": {
+   "model": "behemothmoon:block/legion_neuf/fil_y_bas_haut"
+  },
+  "bas=false,forme=xz,haut=false": {
+   "model": "behemothmoon:block/legion_neuf/fil_xz"
+  },
+  "bas=false,forme=xz,haut=true": {
+   "model": "behemothmoon:block/legion_neuf/fil_xz_haut"
+  },
+  "bas=true,forme=xz,haut=false": {
+   "model": "behemothmoon:block/legion_neuf/fil_xz_bas"
+  },
+  "bas=true,forme=xz,haut=true": {
+   "model": "behemothmoon:block/legion_neuf/fil_xz_bas_haut"
+  },
+  "bas=false,forme=zx,haut=false": {
+   "model": "behemothmoon:block/legion_neuf/fil_zx"
+  },
+  "bas=false,forme=zx,haut=true": {
+   "model": "behemothmoon:block/legion_neuf/fil_zx_haut"
+  },
+  "bas=true,forme=zx,haut=false": {
+   "model": "behemothmoon:block/legion_neuf/fil_zx_bas"
+  },
+  "bas=true,forme=zx,haut=true": {
+   "model": "behemothmoon:block/legion_neuf/fil_zx_bas_haut"
+  },
+  "bas=false,forme=monte_est,haut=false": {
+   "model": "behemothmoon:block/legion_neuf/fil_monte_est"
+  },
+  "bas=false,forme=monte_est,haut=true": {
+   "model": "behemothmoon:block/legion_neuf/fil_monte_est_haut"
+  },
+  "bas=true,forme=monte_est,haut=false": {
+   "model": "behemothmoon:block/legion_neuf/fil_monte_est_bas"
+  },
+  "bas=true,forme=monte_est,haut=true": {
+   "model": "behemothmoon:block/legion_neuf/fil_monte_est_bas_haut"
+  },
+  "bas=false,forme=monte_ouest,haut=false": {
+   "model": "behemothmoon:block/legion_neuf/fil_monte_ouest"
+  },
+  "bas=false,forme=monte_ouest,haut=true": {
+   "model": "behemothmoon:block/legion_neuf/fil_monte_ouest_haut"
+  },
+  "bas=true,forme=monte_ouest,haut=false": {
+   "model": "behemothmoon:block/legion_neuf/fil_monte_ouest_bas"
+  },
+  "bas=true,forme=monte_ouest,haut=true": {
+   "model": "behemothmoon:block/legion_neuf/fil_monte_ouest_bas_haut"
+  },
+  "bas=false,forme=monte_sud,haut=false": {
+   "model": "behemothmoon:block/legion_neuf/fil_monte_sud"
+  },
+  "bas=false,forme=monte_sud,haut=true": {
+   "model": "behemothmoon:block/legion_neuf/fil_monte_sud_haut"
+  },
+  "bas=true,forme=monte_sud,haut=false": {
+   "model": "behemothmoon:block/legion_neuf/fil_monte_sud_bas"
+  },
+  "bas=true,forme=monte_sud,haut=true": {
+   "model": "behemothmoon:block/legion_neuf/fil_monte_sud_bas_haut"
+  },
+  "bas=false,forme=monte_nord,haut=false": {
+   "model": "behemothmoon:block/legion_neuf/fil_monte_nord"
+  },
+  "bas=false,forme=monte_nord,haut=true": {
+   "model": "behemothmoon:block/legion_neuf/fil_monte_nord_haut"
+  },
+  "bas=true,forme=monte_nord,haut=false": {
+   "model": "behemothmoon:block/legion_neuf/fil_monte_nord_bas"
+  },
+  "bas=true,forme=monte_nord,haut=true": {
+   "model": "behemothmoon:block/legion_neuf/fil_monte_nord_bas_haut"
+  },
+  "bas=false,forme=noeud,haut=false": {
+   "model": "behemothmoon:block/legion_neuf/fil_noeud"
+  },
+  "bas=false,forme=noeud,haut=true": {
+   "model": "behemothmoon:block/legion_neuf/fil_noeud_haut"
+  },
+  "bas=true,forme=noeud,haut=false": {
+   "model": "behemothmoon:block/legion_neuf/fil_noeud_bas"
+  },
+  "bas=true,forme=noeud,haut=true": {
+   "model": "behemothmoon:block/legion_neuf/fil_noeud_bas_haut"
+  }
+ }
+}

@@ -123,7 +123,7 @@ public final class LegionBrain {
         if (dev.behemothmoon.vesh.LuneVesh.tient(m)) {
             return !legion(l) && l instanceof net.minecraft.world.entity.Mob b && legion(b.getTarget()); // (a night of Vesh is for the players: their villagers and beasts are left alone)
         }
-        if (l instanceof net.minecraft.world.entity.decoration.ArmorStand || l.isInvulnerable() || legion(l) || l instanceof dev.behemothmoon.val.BehemoonElder) {
+        if (l instanceof net.minecraft.world.entity.decoration.ArmorStand || l instanceof dev.behemothmoon.batir.Mannequin.Corps || l.getPersistentData().contains("Antre") || l.isInvulnerable() || legion(l) || l instanceof dev.behemothmoon.val.BehemoonElder) {
             return false;
         }
         if (RoyalGuard.friend(l) || dev.behemothmoon.alliances.Serviteurs.est(l) || l instanceof net.minecraft.world.entity.npc.AbstractVillager || l instanceof net.minecraft.world.entity.animal.AbstractGolem
@@ -131,6 +131,18 @@ public final class LegionBrain {
             return true;
         }
         return l instanceof net.minecraft.world.entity.Mob mob && legion(mob.getTarget());
+    }
+
+    /** v2.50.0 - how far a mage posted high in a stronghold sees and strikes (Alexandre, 30/12: "des mages qui tirent de loin depuis les tours"), and a Vigie by her great spyglass. */
+    static final float GUET = 40.0F;
+
+    private static boolean longueVue(BehemoonCreature m) {
+        for (BlockPos p : BlockPos.betweenClosed(m.blockPosition().offset(-3, -1, -3), m.blockPosition().offset(3, 2, 3))) {
+            if (m.level().getBlockState(p).getBlock() instanceof dev.behemothmoon.batir.Objets.LongueVue) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public static void install(BehemoonCreature m, GoalSelector goals, GoalSelector targets) {
@@ -376,7 +388,7 @@ public final class LegionBrain {
             if (Math.floorMod(m.level().getGameTime() - m.getId(), 10L) >= 2 || m.getTarget() != null || m.baby() || TuskerLife.is(m) && TuskerLife.calmed(m)) {
                 return false;
             }
-            float range = f(m.baseSpecies().behavior, "detect", 16.0F);
+            float range = m.guet ? GUET : f(m.baseSpecies().behavior, "detect", 16.0F);
             LivingEntity p = legion(m) || dev.behemothmoon.alliances.Serviteurs.est(m) ? Menace.nearest(m, range, e -> foe(m, e)) : seen(m, range);
             if (TRACE && m.swimmer() && Math.floorMod(m.level().getGameTime() - m.getId(), 40L) < 2) {
                 trace(m.baseSpecies().id + " looks: " + (p == null ? "nobody in sight" : p.getName().getString() + " in water " + p.isInWater()));
@@ -390,7 +402,7 @@ public final class LegionBrain {
 
         @Override
         protected double getFollowDistance() {
-            return Math.max(f(m.baseSpecies().behavior, "detect", 16.0F) + 8.0, f(m.baseSpecies().behavior, "follow", 0.0F));
+            return m.guet ? GUET + 4.0 : Math.max(f(m.baseSpecies().behavior, "detect", 16.0F) + 8.0, f(m.baseSpecies().behavior, "follow", 0.0F));
         }
     }
 
@@ -480,7 +492,7 @@ public final class LegionBrain {
         @Override
         public boolean canContinueToUse() {
             LivingEntity t = m.getTarget();
-            boolean on = t != null && t.isAlive() && foe(m, t) && t.distanceToSqr(m) < 40.0 * 40.0 && !ScarletFauna.dormant(m) && (!m.swimmer() || t.isInWater()) && !strayed(t, 4.0F);
+            boolean on = t != null && t.isAlive() && foe(m, t) && t.distanceToSqr(m) < (m.guet ? 46.0 * 46.0 : 40.0 * 40.0) && !ScarletFauna.dormant(m) && (!m.swimmer() || t.isInWater()) && !strayed(t, 4.0F);
             return on || cur != null;
         }
 
@@ -582,7 +594,7 @@ public final class LegionBrain {
                 return;
             }
             // the Aiguilleur slips away from a foe that comes close
-            if (b.has("blink") && d < f(b.getAsJsonObject("blink"), "near", 4.5F) && now >= blinkReady) {
+            if (b.has("blink") && !m.guet && d < f(b.getAsJsonObject("blink"), "near", 4.5F) && now >= blinkReady) {
                 Vec3 to = blinkSpot(t, b.getAsJsonObject("blink"));
                 if (to != null) {
                     blinkTo = to;
@@ -639,7 +651,7 @@ public final class LegionBrain {
                 int w = (int) f(a, "weight", 1.0F);
                 if (a.has("buff")) {
                     w = buffTarget(a.getAsJsonObject("buff")) != null ? 4 : 0;
-                } else if (d < range.get(0).getAsFloat() || d > range.get(1).getAsFloat()) {
+                } else if (d < range.get(0).getAsFloat() || d > (m.guet && (a.has("needles") || a.has("seal")) ? GUET : range.get(1).getAsFloat())) {
                     continue;
                 }
                 if (b.has("golem") && a.has("hits") && t != null) {
@@ -1502,6 +1514,10 @@ public final class LegionBrain {
         }
 
         private void move(LivingEntity t, double d, boolean sees, long now) {
+            if (m.guet) {
+                m.getNavigation().stop(); // (posted in a tower: he does not leave it)
+                return;
+            }
             JsonObject b = beh();
             if (b.has("keep")) {
                 JsonArray k = b.getAsJsonArray("keep");
@@ -1682,6 +1698,8 @@ public final class LegionBrain {
         private boolean lost;
         private boolean sent;
         private long next;
+        private long regarde;
+        private boolean verre;
 
         VigilGoal(BehemoonCreature m) {
             this.m = m;
@@ -1698,7 +1716,11 @@ public final class LegionBrain {
             if (now < next || Math.floorMod(now - m.getId(), 5L) >= 2) {
                 return false;
             }
-            seen = seen(m, f(m.baseSpecies().behavior, "detect", 18.0F));
+            if (now >= regarde) {
+                regarde = now + 200;
+                verre = longueVue(m);
+            }
+            seen = seen(m, verre ? GUET : f(m.baseSpecies().behavior, "detect", 18.0F));
             return seen != null;
         }
 

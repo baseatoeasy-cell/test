@@ -1,4 +1,8 @@
 {
   "feature": "behemothmoon:behemoon/drake_nest",
-  "placement": []
+  "placement": [
+    {
+      "type": "behemothmoon:hors_des_lieux"
+    }
+  ]
 }

@@ -1,0 +1,57 @@
+name: Places trial (compiles, runs a server alone, publishes only its report)
+
+on:
+  push:
+    branches: [mise-en-jeu]
+    paths:
+      - "behemoth-moon V2/src/main/**"
+      - ".github/workflows/essai-lieux.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: essai-lieux
+  cancel-in-progress: true
+
+jobs:
+  essai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Compile
+        working-directory: "behemoth-moon V2"
+        run: |
+          chmod +x ./gradlew
+          mkdir -p /tmp/out
+          python3 tools/ci/garde_paliers.py > /tmp/out/paliers.txt 2>&1 || true
+          ./gradlew compileJava --no-daemon > /tmp/compile.txt 2>&1 || (grep -A3 -E "error:|erreur|FAILED" /tmp/compile.txt | head -400 > /tmp/out/compile.txt; exit 1)
+      - name: Trial
+        working-directory: "behemoth-moon V2"
+        env:
+          LIEUX_ESSAI: "1"
+        run: |
+          sed -i '/modId="enhancedcelestials"/,/mandatory/ s/mandatory=true/mandatory=false/' src/main/resources/META-INF/mods.toml
+          mkdir -p run
+          echo "eula=true" > run/eula.txt
+          printf "online-mode=false\nspawn-protection=0\nlevel-type=minecraft\\\\:flat\ngenerate-structures=false\ndifficulty=hard\nmax-tick-time=-1\nlevel-seed=20270101\n" > run/server.properties
+          timeout -k 30 2700 ./gradlew runServer --no-daemon > /tmp/serveur.txt 2>&1 || true
+          cp run/lieux-essai.txt /tmp/out/ 2>/dev/null || tail -n 60 /tmp/serveur.txt | cut -c1-300 > /tmp/out/serveur-fin.txt
+          cp run/lieux-*.png /tmp/out/ 2>/dev/null || true
+          grep -E "\[Behemoon\]|ERROR|Exception|Caused by|WARN.*behem|at dev.behemothmoon" run/logs/latest.log | cut -c1-320 | head -900 > /tmp/out/journal.txt || true
+      - name: Publish the report
+        if: always()
+        run: |
+          mkdir -p /tmp/out && cd /tmp/out && date > quand.txt
+          git init -q -b essai-lieux
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Places trial of ${GITHUB_SHA}"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" essai-lieux

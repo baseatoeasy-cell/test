@@ -38,6 +38,18 @@ public final class Varkhun extends PathfinderMob implements GeoEntity {
     private final Set<UUID> struck=new HashSet<>();
     private final StrikeZone[] zones=new StrikeZone[6];
     private BlockPos nest;
+    /** v2.50.0 - the lair under the Chief's castle (Alexandre, 30/12: "Varkhûn dort... le joueur doit le frapper pour le réveiller"): he sleeps on his island until a blow
+     * wakes him, never leaves the cave, breaks nothing, flies under its roof, and goes back to sleep once alone. Written in his ForgeData by lieux/Antre. */
+    private boolean antre(){return getPersistentData().contains("Antre");}
+    private static final double VOUTE=42;
+    public void coucher(BlockPos ile){nest=ile.immutable();rest=0;entityData.set(MOTION,SLEEP.ordinal());entityData.set(START,level().getGameTime());}
+    /** In the cave: is there this much air above? Outside: is there the sky? */
+    private boolean ciel(BlockPos p){
+        if(!antre())return level().canSeeSky(p);
+        for(int i=0;i<16;i++)if(!level().getBlockState(p.above(i)).getCollisionShape(level(),p.above(i)).isEmpty())return false;
+        return true;
+    }
+    private boolean dansAntre(Vec3 p){return Math.abs(p.x-home().x)<100&&Math.abs(p.z-home().z)<100&&p.y<home().y+58&&p.y>home().y-20;}
     private Vec3 destination, impact=Vec3.ZERO, aim=Vec3.ZERO, planned=Vec3.ZERO, velocity=Vec3.ZERO;
     private int rest=660, slumber=880, rearm, airborne, lost, wayTime, provoked, stuck, nextFlight=345;
     private boolean returning, aerial;
@@ -219,7 +231,7 @@ public final class Varkhun extends PathfinderMob implements GeoEntity {
     static double flat(Vec3 a,Vec3 b){return Math.hypot(a.x-b.x,a.z-b.z);}
     boolean edible(LivingEntity e) {
         if(e==null||!e.isAlive()||e.level()!=level()||e instanceof Varkhun||e instanceof ArmorStand
-            ||e.isInvulnerable()||e.isSpectator()||e.getType().is(VarkhunModule.EXEMPT)||isAlliedTo(e))return false;
+            ||dev.behemothmoon.creature.LegionBrain.legion(e)&&antre()||e.isInvulnerable()||e.isSpectator()||e.getType().is(VarkhunModule.EXEMPT)||isAlliedTo(e))return false;
         if(level().getDifficulty()==Difficulty.PEACEFUL || (e instanceof Player p && p.isCreative()))return false;
         return true;
     }
@@ -230,14 +242,14 @@ public final class Varkhun extends PathfinderMob implements GeoEntity {
     private void hunt(boolean sleeping) {
         if(level().getDifficulty()==Difficulty.PEACEFUL){setTarget(null);return;}
         LivingEntity victim=getTarget();
-        if(!edible(victim)||flat(victim.position(),home())>220||distanceTo(victim)>220||lost>1200) {
+        if(!edible(victim)||antre()&&(!dansAntre(victim.position())||lost>500)||flat(victim.position(),home())>220||distanceTo(victim)>220||lost>1200) {
             setTarget(null);lost=0;
         }
         if(getTarget()!=null) {
             if(tickCount%10==0)lost=visible(point(1,1),getTarget().getEyePosition())?0:lost+10;
             return;
         }
-        if(tickCount%15!=0||returning||level().getDifficulty()==Difficulty.PEACEFUL)return;
+        if(antre()||tickCount%15!=0||returning||level().getDifficulty()==Difficulty.PEACEFUL)return;
         double radius=sleeping?20:84,score=Double.MAX_VALUE;
         List<LivingEntity> candidates=level().getEntitiesOfClass(LivingEntity.class,getBoundingBox().inflate(radius,52,radius),this::edible);
         for(LivingEntity e:candidates){
@@ -318,6 +330,7 @@ public final class Varkhun extends PathfinderMob implements GeoEntity {
             if(!aerial && forced==null)next=new AABB(next.minX,next.minY+.55,next.minZ,next.maxX,next.maxY,next.maxZ);
             dev.behemothmoon.creature.DragonFire.plough(level(),next,this,110);
         }
+        if(antre() && aerial && getY()+step.y>home().y+VOUTE)step=new Vec3(step.x,Math.min(step.y,-.1),step.z);
         setDeltaMovement(step);
         move(MoverType.SELF,step);
         if(aerial)airStuck=horizontalCollision||verticalCollision&&step.y>0?airStuck+1:Math.max(0,airStuck-1);
@@ -358,7 +371,7 @@ public final class Varkhun extends PathfinderMob implements GeoEntity {
         hunt(a==SLEEP||a==LIE);
         if(getTarget()!=null && flat(position(),home())<170)returning=false;
         if(a==SLEEP){
-            if(getTarget()!=null||--slumber<=0){rest=1100+random.nextInt(500);change(WAKE);}
+            if(getTarget()!=null||!antre()&&--slumber<=0){rest=1100+random.nextInt(500);change(WAKE);}
             else if(t%108==0)sound("sleep",1.3f);
             return;
         }
@@ -371,13 +384,13 @@ public final class Varkhun extends PathfinderMob implements GeoEntity {
         else patrol();
     }
     private void patrol() {
-        if(--rest<=0)returning=true;
+        if(--rest<=0||antre()){returning=true;rest=Math.min(rest,0);}
         if(returning && flat(position(),home())<2.8 && Math.abs(getY()-home().y)<3){
             returning=false;destination=null;fullStop();
             if(rest<=0)change(LIE);else change(IDLE);
             return;
         }
-        if(!returning && nextFlight==0 && level().canSeeSky(blockPosition().above(11))){
+        if(!returning && nextFlight==0 && ciel(blockPosition().above(11))){
             destination=null;change(TAKEOFF);return;
         }
         if(returning)destination=home();
@@ -400,7 +413,7 @@ public final class Varkhun extends PathfinderMob implements GeoEntity {
         if(cliff && stuck<=7)return;
         if(stuck>7) {
             stuck=0;
-            if(level().canSeeSky(blockPosition().above(10)))change(TAKEOFF);
+            if(ciel(blockPosition().above(10)))change(TAKEOFF);
             else destination=null;
             return;
         }
@@ -409,6 +422,11 @@ public final class Varkhun extends PathfinderMob implements GeoEntity {
     }
     private int surface(Vec3 pos) {
         BlockPos b=BlockPos.containing(pos);
+        if(antre()) { // (the cave's floor, not the castle's roofs)
+            BlockPos.MutableBlockPos m=new BlockPos.MutableBlockPos(b.getX(),Math.min(b.getY()+3,(int)home().y+40),b.getZ());
+            for(int i=0;i<70;i++,m.move(0,-1,0))if(!level().getBlockState(m).getCollisionShape(level(),m).isEmpty())return m.getY()+1;
+            return (int)home().y;
+        }
         return level().hasChunkAt(b)?level().getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,b.getX(),b.getZ()):nest.getY();
     }
     /** v2.34.0 - flight at a steady speed that turns at most {@code turn} degrees a tick (wide, banked turns). */
@@ -471,7 +489,7 @@ public final class Varkhun extends PathfinderMob implements GeoEntity {
         // dives now and then; after three runs it lands by its prey. Its heading follows its flight.
         double d=flat(position(),target.position());
         Vec3 prey=target.getBoundingBox().getCenter();
-        boolean exposed=level().canSeeSky(target.blockPosition().above());
+        boolean exposed=antre()||level().canSeeSky(target.blockPosition().above());
         boolean grounded=target.onGround() || target.getY()-surface(target.position())<3;
         if(!exposed) {
             // the prey hides underground or under a roof: straight at it, through the rock

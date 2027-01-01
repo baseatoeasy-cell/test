@@ -44,9 +44,13 @@ public final class ArchitectureVal {
     }
 
     private static void definir(String id, Supplier<Block> fabrique) {
+        definir(id, fabrique, b -> new BlockItem(b, new Item.Properties()));
+    }
+
+    private static void definir(String id, Supplier<Block> fabrique, java.util.function.Function<Block, Item> objet) {
         RegistryObject<Block> bloc = BLOCS.register("val_" + id, fabrique);
         CATALOGUE.put(id, bloc);
-        OBJETS.register("val_" + id, () -> new BlockItem(bloc.get(), new Item.Properties()));
+        OBJETS.register("val_" + id, () -> objet.apply(bloc.get()));
     }
 
     // Distinguer une découpe à la main des faces couvrant la cellule entière.
@@ -127,6 +131,20 @@ public final class ArchitectureVal {
         definir("appareil_escalier", () -> new Marche("appareil",materiau("stone",0,false,false)));
         definir("tuile_escalier", () -> new Marche("tuile",materiau("roof",0,false,false)));
         definir("ecaille_escalier", () -> new Marche("ecaille",materiau("roof",0,false,false)));
+        // v2.50.0 : les blocs des villages (batir/)
+        definir("boiserie", () -> new Block(materiau("wood",0,true,false)));
+        definir("boiserie_dalle", () -> new SlabBlock(materiau("wood",0,false,false)));
+        definir("boiserie_escalier", () -> new Marche("boiserie",materiau("wood",0,false,false)));
+        definir("lit", () -> new dev.behemothmoon.batir.Lit(materiau("wood",0,false,false).pushReaction(PushReaction.DESTROY)), b -> new net.minecraft.world.item.BedItem(b, new Item.Properties()));
+        definir("tonneau", () -> new dev.behemothmoon.batir.Rangement(materiau("wood",0,false,false),3,false,Map.of(Direction.SOUTH,Block.box(1,0,1,15,16,15))));
+        definir("caisse", () -> new dev.behemothmoon.batir.Rangement(materiau("wood",0,false,false),2,false,Map.of(Direction.SOUTH,Shapes.block())));
+        definir("etagere", () -> new dev.behemothmoon.batir.Rangement.Etagere(materiau("wood",0,false,false),dev.behemothmoon.batir.Tissus.partout(d -> boite(d,0,0,0,16,15,7))));
+        definir("auvent", () -> new dev.behemothmoon.batir.Tissus.Auvent(materiau("cloth",0,false,false)));
+        definir("etoffe", () -> new dev.behemothmoon.batir.Tissus.Etoffe(materiau("cloth",0,false,false).noCollission()));
+        definir("nenuphar", () -> new dev.behemothmoon.block.MoonLilyBlock(BlockBehaviour.Properties.copy(Blocks.LILY_PAD)), b -> new net.minecraft.world.item.PlaceOnWaterBlockItem(b, new Item.Properties()));
+        definir("vitrail", () -> new Vitrail(materiau("glass",9,false,true)));
+        definir("rose", () -> new Rose(materiau("glass",9,false,true)));
+        definir("cloche", () -> new dev.behemothmoon.batir.Objets.Cloche(materiau("gate",0,false,false).sound(SoundType.ANVIL)));
     }
 
     private static VoxelShape boite(Direction sens, double x, double y, double z, double X, double Y, double Z) {
@@ -204,6 +222,8 @@ public final class ArchitectureVal {
     private static final IntegerProperty P2 = IntegerProperty.create("part",0,1);
     private static final IntegerProperty P6 = IntegerProperty.create("part",0,5);
     private static final IntegerProperty P9 = IntegerProperty.create("part",0,8);
+    private static final IntegerProperty P10 = IntegerProperty.create("part",0,9);
+    private static final IntegerProperty P64 = IntegerProperty.create("part",0,63);
     private static final IntegerProperty P20 = IntegerProperty.create("part",0,19);
 
     // Les propriétés sont demandées par Block avant l'initialisation des champs de l'instance.
@@ -293,6 +313,40 @@ public final class ArchitectureVal {
     private static final class Verriere extends Ensemble {
         Verriere(BlockBehaviour.Properties p) {super(3,"vitre",p);}
         @Override IntegerProperty partie() {return P9;}
+    }
+
+    /** v2.50.0 - a stained glass window, 2 x 5: the tree, the moon or the lantern (a bare hand, sneaking, changes what it shows). */
+    private static final class Vitrail extends Ensemble {
+        enum Sujet implements net.minecraft.util.StringRepresentable {
+            ARBRE, LUNE, LANTERNE;
+            @Override public String getSerializedName() {return name().toLowerCase(Locale.ROOT);}
+        }
+        static final EnumProperty<Sujet> SUJET = EnumProperty.create("sujet",Sujet.class);
+        Vitrail(BlockBehaviour.Properties p) {
+            super(2,"vitre",p);
+            registerDefaultState(defaultBlockState().setValue(SUJET,Sujet.ARBRE));
+        }
+        @Override IntegerProperty partie() {return P10;}
+        @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> b) {
+            super.createBlockStateDefinition(b);
+            b.add(SUJET);
+        }
+        @Override public InteractionResult use(BlockState s, Level l, BlockPos p, Player j, InteractionHand main, BlockHitResult touche) {
+            if (!j.isShiftKeyDown() || !j.getItemInHand(main).isEmpty() || !j.mayBuild()) return InteractionResult.PASS;
+            BlockPos a=origine(p,s);
+            BlockState n=s.cycle(SUJET);
+            for (int i=0;i<total;i++) {
+                BlockPos q=cellule(a,s.getValue(FACING),i);
+                if (correspond(l.getBlockState(q),s.getValue(FACING),i)) l.setBlock(q,n.setValue(partie(),i),Block.UPDATE_CLIENTS|Block.UPDATE_KNOWN_SHAPE);
+            }
+            l.playSound(j,p,SoundEvents.AMETHYST_BLOCK_CHIME,SoundSource.BLOCKS,1,1);
+            return InteractionResult.sidedSuccess(l.isClientSide);
+        }
+    }
+    /** v2.50.0 - the great rose, 8 x 8: the twelve phases of the moon around the lotus of jade. */
+    private static final class Rose extends Ensemble {
+        Rose(BlockBehaviour.Properties p) {super(8,"vitre",p);}
+        @Override IntegerProperty partie() {return P64;}
     }
 
     private static abstract class Porte extends Ensemble implements net.minecraft.world.level.block.EntityBlock, dev.behemothmoon.block.Vantaux.Porte {

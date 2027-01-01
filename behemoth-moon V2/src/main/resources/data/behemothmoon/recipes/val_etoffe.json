@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "S",
+  "E",
+  "E"
+ ],
+ "key": {
+  "E": {
+   "item": "behemothmoon:etoffe_de_jade"
+  },
+  "S": {
+   "item": "minecraft:stick"
+  }
+ },
+ "result": {
+  "item": "behemothmoon:val_etoffe",
+  "count": 2
+ }
+}

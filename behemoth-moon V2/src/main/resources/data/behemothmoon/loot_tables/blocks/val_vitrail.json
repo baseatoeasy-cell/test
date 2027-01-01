@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "behemothmoon:val_vitrail",
+          "functions": [
+            {
+              "function": "minecraft:explosion_decay"
+            }
+          ],
+          "conditions": [
+            {
+              "condition": "minecraft:block_state_property",
+              "block": "behemothmoon:val_vitrail",
+              "properties": {
+                "part": "0"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

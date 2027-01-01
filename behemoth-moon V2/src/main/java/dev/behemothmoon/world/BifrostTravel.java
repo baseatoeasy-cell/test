@@ -534,6 +534,15 @@ public final class BifrostTravel {
             }
             data.arrival = null;
         }
+        // v2.50.0 (Alexandre, 29/12: "on arrive toujours dans un village"): the altar on the square of the village of arrival, the Temple before one's eyes
+        BlockPos village = dev.behemothmoon.lieux.Lieux.autel(moon);
+        if (village != null) {
+            data.arrival = village;
+            data.arrivalVersion = 2;
+            data.arrivalYaw = 180.0F;
+            data.setDirty();
+            return village;
+        }
         Pair<BlockPos, Holder<Biome>> vale = moon.findClosestBiome3d(h -> h.is(Behemoon.SELENIAN_VALE), new BlockPos(0, 80, 0), 6400, 32, 64);
         BlockPos closest = vale != null ? vale.getFirst() : new BlockPos(0, 80, 0);
         // the heart of the Vale: its prairies and its sky all around (v2.11.0)

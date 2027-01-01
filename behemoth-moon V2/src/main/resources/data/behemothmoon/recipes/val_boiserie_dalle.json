@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "BBB"
+ ],
+ "key": {
+  "B": {
+   "item": "behemothmoon:val_boiserie"
+  }
+ },
+ "result": {
+  "item": "behemothmoon:val_boiserie_dalle",
+  "count": 6
+ }
+}

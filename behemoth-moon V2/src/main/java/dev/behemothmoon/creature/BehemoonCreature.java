@@ -41,6 +41,8 @@ public class BehemoonCreature extends PathfinderMob implements net.minecraft.wor
     /** v2.25.1 - state bits drawn by the client: 1 the Gecko without its tail, 2 a Detritivore buried, 4 a Lava Golem asleep. */
     private static final EntityDataAccessor<Integer> STATE = SynchedEntityData.defineId(BehemoonCreature.class, EntityDataSerializers.INT);
     /** v2.28.0 - on a wall (the Tarantula climbs as a spider): the renderer stands its body up against it. */
+    /** v2.50.0 - a captive: his weapon is not drawn. */
+    private static final EntityDataAccessor<Boolean> DESARME = SynchedEntityData.defineId(BehemoonCreature.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Boolean> CLIMBING = SynchedEntityData.defineId(BehemoonCreature.class, EntityDataSerializers.BOOLEAN);
 
     private CreatureSpecies base;
@@ -69,6 +71,14 @@ public class BehemoonCreature extends PathfinderMob implements net.minecraft.wor
             speciesVariant = v;
         }
         return species;
+    }
+
+    public boolean desarme() {
+        return entityData.get(DESARME);
+    }
+
+    public void desarmer(boolean b) {
+        entityData.set(DESARME, b);
     }
 
     public int variant() {
@@ -235,6 +245,7 @@ public class BehemoonCreature extends PathfinderMob implements net.minecraft.wor
         entityData.define(BODY_PITCH, 0.0F);
         entityData.define(STATE, 0);
         entityData.define(CLIMBING, false);
+        entityData.define(DESARME, false);
     }
 
     public boolean climbing() {
@@ -846,6 +857,8 @@ public class BehemoonCreature extends PathfinderMob implements net.minecraft.wor
     /** v2.41.0 - the round stone he belongs to (ronde/PierreDeRonde), his rank among its soldiers, how far apart they stand, its orders. */
     public net.minecraft.core.BlockPos pierre;
     public int rang, effectif;
+    /** v2.50.0 - posted high in a stronghold: he sees and strikes far, and keeps his place. */
+    public boolean guet;
     public double ecart = 1.6;
     public dev.behemothmoon.ronde.PierreDeRonde.Consigne consigne;
     /** Laid down with a building that was saved with its soldiers: not one of them. */
@@ -1254,6 +1267,9 @@ public class BehemoonCreature extends PathfinderMob implements net.minecraft.wor
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
         tag.putInt("ScarletState", entityData.get(STATE));
+        if (desarme()) {
+            tag.putBoolean("Desarme", true);
+        }
         if (tailAt >= 0) {
             tag.putLong("TailAt", tailAt);
         }
@@ -1310,6 +1326,7 @@ public class BehemoonCreature extends PathfinderMob implements net.minecraft.wor
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
+        desarmer(tag.getBoolean("Desarme"));
         entityData.set(STATE, tag.getInt("ScarletState"));
         tailAt = tag.contains("TailAt") ? tag.getLong("TailAt") : -1L;
         if (tag.contains("Home")) {

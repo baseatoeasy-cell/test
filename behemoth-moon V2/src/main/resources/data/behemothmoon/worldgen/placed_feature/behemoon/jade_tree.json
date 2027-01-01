@@ -46,6 +46,9 @@
           }
         }
       }
+    },
+    {
+      "type": "behemothmoon:hors_des_lieux"
     }
   ]
 }

@@ -77,6 +77,7 @@ public final class BehemothMoon {
         dev.behemothmoon.registry.RegolithFarm.POIS.register(modBus); // v2.24.0: the filled feeders
         dev.behemothmoon.registry.MoonSets.register(modBus);
         dev.behemothmoon.registry.ModFeatures.FEATURES.register(modBus);
+        dev.behemothmoon.lieux.HorsDesLieux.TYPES.register(modBus);
         dev.behemothmoon.registry.ModParticles.PARTICLES.register(modBus);
         dev.behemothmoon.gear.VeshGear.ITEMS.register(modBus); // v2.31.0: the Drake de Vesh's gear
         dev.behemothmoon.heritage.Heritages.register(modBus); // v2.37.0: the bosses' heritages
@@ -89,6 +90,7 @@ public final class BehemothMoon {
         dev.behemothmoon.val.ValCitizens.register(modBus);
         dev.behemothmoon.val.ArchitectureVal.register(modBus); // v2.35.0: 184 building blocks (ChatGPT), creative tab of their own
         dev.behemothmoon.legion.ArchitectureLegion.register(modBus);
+        dev.behemothmoon.batir.BatirRegistre.register(modBus);
         dev.behemothmoon.croissant.ArchitectureCroissant.register(modBus);
         dev.behemothmoon.thalven.Astrolabe.register(modBus);
         dev.behemothmoon.boussole.Boussole.register(modBus); // the son's compass: the way to Khar'Zuul

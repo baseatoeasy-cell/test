@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  " T ",
+  "III",
+  "OIO"
+ ],
+ "key": {
+  "I": {
+   "item": "behemothmoon:lunar_silver_ingot"
+  },
+  "O": {
+   "item": "minecraft:gold_ingot"
+  },
+  "T": {
+   "item": "behemothmoon:jade_log"
+  }
+ },
+ "result": {
+  "item": "behemothmoon:val_cloche",
+  "count": 1
+ }
+}

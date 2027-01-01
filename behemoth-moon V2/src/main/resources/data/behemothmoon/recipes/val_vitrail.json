@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "GCG",
+    "GCG",
+    "AAA"
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "C": {
+      "item": "behemothmoon:lunar_silver_nugget"
+    },
+    "A": {
+      "item": "behemothmoon:val_appareil"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:val_vitrail",
+    "count": 1
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "VAV",
+    "ALA",
+    "VAV"
+  ],
+  "key": {
+    "V": {
+      "item": "behemothmoon:val_vitrail"
+    },
+    "A": {
+      "item": "behemothmoon:val_appareil"
+    },
+    "L": {
+      "item": "behemothmoon:jade_bell"
+    }
+  },
+  "result": {
+    "item": "behemothmoon:val_rose",
+    "count": 1
+  }
+}

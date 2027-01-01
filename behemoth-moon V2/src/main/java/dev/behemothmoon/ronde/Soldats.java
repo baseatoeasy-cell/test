@@ -87,6 +87,7 @@ public final class Soldats {
             m.discard();
         } else {
             m.consigne = e.consigne();
+            m.guet = e.guet;
             equiper(m);
             m.rang = e.rangDe(m.getUUID()); // (kept too when no one is near the stone itself)
         }

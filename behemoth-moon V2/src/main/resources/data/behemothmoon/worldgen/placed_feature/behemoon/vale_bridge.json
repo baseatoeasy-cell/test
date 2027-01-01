@@ -4,6 +4,9 @@
     {
       "type": "minecraft:rarity_filter",
       "chance": 10
+    },
+    {
+      "type": "behemothmoon:hors_des_lieux"
     }
   ]
 }

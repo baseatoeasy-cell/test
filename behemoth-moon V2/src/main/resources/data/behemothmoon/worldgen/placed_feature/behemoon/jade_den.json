@@ -1,4 +1,8 @@
 {
   "feature": "behemothmoon:behemoon/jade_den",
-  "placement": []
+  "placement": [
+    {
+      "type": "behemothmoon:hors_des_lieux"
+    }
+  ]
 }

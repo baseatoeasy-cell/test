@@ -67,6 +67,8 @@
       "behemothmoon:behemoon/ember_shrub",
       "behemothmoon:behemoon/ember_bloom"
     ],
-    []
+    [
+      "behemothmoon:behemoon/lieux"
+    ]
   ]
 }

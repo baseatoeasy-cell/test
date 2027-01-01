@@ -1,0 +1,23 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "LW",
+  "LS"
+ ],
+ "key": {
+  "L": {
+   "item": "behemothmoon:legion_laize"
+  },
+  "W": {
+   "item": "minecraft:white_wool"
+  },
+  "S": {
+   "item": "minecraft:stick"
+  }
+ },
+ "result": {
+  "item": "behemothmoon:legion_pente",
+  "count": 4
+ }
+}

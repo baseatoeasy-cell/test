@@ -70,6 +70,8 @@ public class GlbCreatureRenderer<T extends BehemoonCreature> extends EntityRende
         return net.minecraft.client.renderer.texture.MissingTextureAtlasSprite.getLocation();
     }
 
+    private static final String[] DESARMES = {"lance", "arc", "fleche", "etui", "epee", "pavois", "dague", "volume-1", "volume1", "runes-1", "runes1", "reliure", "outil"};
+
     @Override
     public void render(T entity, float entityYaw, float partialTick, PoseStack poseStack, MultiBufferSource buffers, int light) {
         if (entity instanceof dev.behemothmoon.kharzuul.KharZuul && entity.isInvisible()) {
@@ -137,6 +139,14 @@ public class GlbCreatureRenderer<T extends BehemoonCreature> extends EntityRende
                 Integer bone = st.bones.get(a.get(0).getAsString());
                 if (bone != null && st.phase >= a.get(1).getAsFloat() && st.phase <= a.get(2).getAsFloat()) {
                     pose.shrink(bone);
+                }
+            }
+        }
+        if (entity instanceof dev.behemothmoon.creature.BehemoonCreature d && d.desarme()) { // v2.50.0: a captive
+            for (String n : DESARMES) {
+                Integer o = st.bones.get(n);
+                if (o != null) {
+                    pose.shrink(o);
                 }
             }
         }
