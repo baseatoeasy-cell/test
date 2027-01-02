@@ -2478,6 +2478,8 @@ public final class SkyShots {
             lord239(server, x, y, z, clear, part);
         } else if (part.startsWith("q240")) {
             combat240(server, x, y, z, part);
+        } else if (part.startsWith("q256")) {
+            Essais256.lancer(server, x, y, z, part);
         } else if (part.startsWith("q255")) {
             Essais255.lancer(server, x, y, z, part);
         } else if (part.startsWith("q254")) {
