@@ -1,0 +1,39 @@
+{
+  "type": "behemoon_ironworks:keep_content",
+  "category": "misc",
+  "pattern": [
+    "N#N",
+    "#X#",
+    "NSN"
+  ],
+  "key": {
+    "N": {
+      "item": "behemothmoon:lunar_silver_ingot"
+    },
+    "#": {
+      "item": "behemothmoon:lunar_silver_nugget"
+    },
+    "S": {
+      "item": "minecraft:lodestone"
+    },
+    "X": {
+      "item": "sophisticatedstorage:diamond_chest"
+    }
+  },
+  "result": {
+    "item": "behemoon_ironworks:lunar_silver_chest"
+  },
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "behemothmoon"
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:mod_loaded",
+        "modid": "enderite"
+      }
+    }
+  ]
+}

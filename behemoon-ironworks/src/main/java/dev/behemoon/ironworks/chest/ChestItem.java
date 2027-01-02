@@ -1,65 +1,70 @@
 package dev.behemoon.ironworks.chest;
 
 import dev.behemoon.ironworks.Tier;
+import java.util.List;
+import javax.annotation.Nullable;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
+import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.client.extensions.common.IClientItemExtensions;
-import org.jetbrains.annotations.Nullable;
+import net.p3pp3rf1y.sophisticatedstorage.block.ChestBlockEntity;
+import net.p3pp3rf1y.sophisticatedstorage.item.ChestBlockItem;
 
-import java.util.List;
-import java.util.function.Consumer;
+/** The chests in the hand. What a chest holds when it is broken waits in the world's save, as with every packed chest of Sophisticated Storage. */
+public class ChestItem extends ChestBlockItem {
 
-/** The chests in the hand. What a chest holds when it is broken waits in the world's save ({@link ChestStore}). */
-public class ChestItem extends BlockItem {
+    /** Where the version 1.0.0 wrote the number of what the chest held ({@link ChestStore}). */
+    private static final String FIRST_VERSION = "IronworksChest";
 
-    private static final String KEY = "IronworksChest";
-
+    private final TierChestBlock block;
     private final Tier tier;
 
     public ChestItem(TierChestBlock block, Item.Properties properties) {
         super(block, properties);
+        this.block = block;
         this.tier = block.tier();
     }
 
-    static void store(ServerLevel level, ChestEntity chest, ItemStack stack) {
-        if (chest.hasCustomName()) {
-            stack.setHoverName(chest.getCustomName());
-        }
-        if (chest.isEmpty()) {
+    /** A chest picked up with the version 1.0.0: what it holds goes where Sophisticated Storage keeps it. */
+    static void update(ServerLevel level, ItemStack stack) {
+        CompoundTag old = stack.getTagElement(FIRST_VERSION);
+        if (old == null || !(stack.getItem() instanceof ChestItem item)) {
             return;
         }
-        int used = 0;
-        for (int i = 0; i < chest.getContainerSize(); i++) {
-            used += chest.getItem(i).isEmpty() ? 0 : 1;
-        }
-        CompoundTag tag = stack.getOrCreateTagElement(KEY);
-        tag.putUUID("Id", ChestStore.of(level.getServer()).put(chest.saveWithoutMetadata()));
-        tag.putInt("Used", used);
-    }
-
-    static void giveBack(ServerLevel level, ChestEntity chest, ItemStack stack) {
-        CompoundTag tag = stack.getTagElement(KEY);
-        CompoundTag content = tag == null || !tag.hasUUID("Id") ? null : ChestStore.of(level.getServer()).take(tag.getUUID("Id"));
+        stack.removeTagKey(FIRST_VERSION);
+        CompoundTag content = old.hasUUID("Id") ? ChestStore.of(level.getServer()).take(old.getUUID("Id")) : null;
         if (content != null) {
-            chest.load(content);
-            chest.setChanged();
+            ChestBlockEntity chest = new ChestBlockEntity(BlockPos.ZERO, item.block.defaultBlockState());
+            ChestContent.fillFromFirstVersion(chest, content);
+            item.block.addDropData(stack, chest);
         }
     }
 
-    public static int used(ItemStack stack) {
-        CompoundTag tag = stack.getTagElement(KEY);
-        return tag == null ? 0 : tag.getInt("Used");
+    private static boolean isFull(ItemStack stack) {
+        return isPacked(stack) || stack.getTagElement(FIRST_VERSION) != null;
+    }
+
+    @Override
+    public void inventoryTick(ItemStack stack, Level level, Entity entity, int slot, boolean selected) {
+        super.inventoryTick(stack, level, entity, slot, selected);
+        if (level instanceof ServerLevel server) {
+            update(server, stack);
+        }
+    }
+
+    /** No dye. */
+    @Override
+    public boolean isTintable(ItemStack stack) {
+        return false;
     }
 
     @Override
@@ -76,7 +81,7 @@ public class ChestItem extends BlockItem {
     @Override
     public boolean onEntityItemUpdate(ItemStack stack, ItemEntity entity) {
         if (!entity.level().isClientSide) {
-            if (entity.getAge() >= 0 && used(stack) > 0) {
+            if (entity.getAge() >= 0 && isFull(stack)) {
                 entity.setUnlimitedLifetime();
             }
             if (entity.getY() < entity.level().getMinBuildHeight() + 1) {
@@ -86,34 +91,26 @@ public class ChestItem extends BlockItem {
                 entity.setGlowingTag(true);
             }
         }
-        return false;
+        return super.onEntityItemUpdate(stack, entity);
     }
 
     @Override
     public int getMaxStackSize(ItemStack stack) {
-        return used(stack) > 0 ? 1 : super.getMaxStackSize(stack);
+        return isFull(stack) ? 1 : super.getMaxStackSize(stack);
     }
 
     @Override
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> lines, TooltipFlag flag) {
-        lines.add(Component.translatable("tooltip.behemoon_ironworks.chest.slots", tier.slots).withStyle(tier.format));
+        boolean twice = TierChestBlock.isDouble(stack);
+        if (twice) {
+            lines.add(Component.translatable("tooltip.behemoon_ironworks.chest.double").withStyle(ChatFormatting.LIGHT_PURPLE));
+        }
+        lines.add(Component.translatable("tooltip.behemoon_ironworks.chest.slots", tier.slots * (twice ? 2 : 1), tier.upgrades).withStyle(tier.format));
         for (Tier power : Tier.values()) {
             if (tier.has(power)) {
                 lines.add(Component.literal("• ").append(Component.translatable("tooltip.behemoon_ironworks.chest." + power.id)).withStyle(power == tier ? ChatFormatting.WHITE : ChatFormatting.GRAY));
             }
         }
-        if (used(stack) > 0) {
-            lines.add(Component.translatable("tooltip.behemoon_ironworks.chest.holds", used(stack), tier.slots).withStyle(ChatFormatting.LIGHT_PURPLE));
-        }
-    }
-
-    @Override
-    public void initializeClient(Consumer<IClientItemExtensions> consumer) {
-        consumer.accept(new IClientItemExtensions() {
-            @Override
-            public BlockEntityWithoutLevelRenderer getCustomRenderer() {
-                return dev.behemoon.ironworks.client.TierChestRenderer.ItemRenderer.get();
-            }
-        });
+        super.appendHoverText(stack, level, lines, flag);
     }
 }

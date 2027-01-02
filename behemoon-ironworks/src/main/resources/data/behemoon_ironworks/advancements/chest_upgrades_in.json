@@ -1,0 +1,23 @@
+{
+  "parent": "behemoon_ironworks:enderite_chest",
+  "display": {
+    "icon": {
+      "item": "sophisticatedstorage:stack_upgrade_tier_1"
+    },
+    "title": {
+      "translate": "advancements.behemoon_ironworks.chest_upgrades_in.title"
+    },
+    "description": {
+      "translate": "advancements.behemoon_ironworks.chest_upgrades_in.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "experience": 50
+  }
+}

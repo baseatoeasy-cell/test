@@ -29,6 +29,7 @@ minecraft {
 
 repositories {
     maven { url 'https://maven.blamejared.com/' }
+    flatDir { dir '../behemoon-backpacks/libs' } // Sophisticated Core, compile only
     maven {
         url 'https://api.modrinth.com/maven'
         content { includeGroup 'maven.modrinth' }
@@ -39,6 +40,8 @@ dependencies {
     // Compile only, never shipped: the very versions of the modpack (Iron Furnaces 4.1.8, Iron Chests 1.20.1-14.4.4).
     compileOnly fg.deobf("maven.modrinth:iron-furnaces:KHAcRQwi")
     compileOnly fg.deobf("maven.modrinth:iron-chests:YjbOtYwN")
+    compileOnly fg.deobf("maven.modrinth:hMlaZH8f:1.20.1-1.5.15.2220") // Sophisticated Storage
+    compileOnly fg.deobf("blank:sophisticatedcore-1.20.1:1.5.29.2459")
     compileOnly fg.deobf("mezz.jei:jei-1.20.1-common-api:15.2.0.27")
     compileOnly fg.deobf("mezz.jei:jei-1.20.1-forge-api:15.2.0.27")
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"

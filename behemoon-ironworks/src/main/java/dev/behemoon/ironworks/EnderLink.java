@@ -1,8 +1,9 @@
 package dev.behemoon.ironworks;
 
-import dev.behemoon.ironworks.chest.ChestEntity;
+import dev.behemoon.ironworks.chest.RemoteChestMenu;
 import dev.behemoon.ironworks.furnace.FurnaceEntity;
 import ironfurnaces.tileentity.furnaces.BlockIronFurnaceTileBase;
+import dev.behemoon.ironworks.chest.TierChestBlock;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -22,6 +23,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
+import net.p3pp3rf1y.sophisticatedstorage.block.ChestBlockEntity;
 
 /**
  * Right-click a chest: the link remembers it. Right-click one of the furnaces: what it cooks goes to that chest, wherever it is.
@@ -63,10 +65,14 @@ public class EnderLink extends Item {
             Component name = entity instanceof Nameable nameable ? nameable.getDisplayName() : entity.getBlockState().getBlock().getName();
             Link link = Link.of(level, context.getClickedPos(), name);
             stack.getOrCreateTag().put("EnderLink", link.write());
-            tell(player, entity instanceof ChestEntity chest && chest.tier.has(Tier.HELIORITE) ? "remembered_heliorite" : "remembered", ChatFormatting.AQUA, link.describe());
+            tell(player, entity instanceof ChestBlockEntity && isHeliorite(entity) ? "remembered_heliorite" : "remembered", ChatFormatting.AQUA, link.describe());
             ding(player, 1.4F);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
+    }
+
+    private static boolean isHeliorite(BlockEntity entity) {
+        return entity.getBlockState().getBlock() instanceof TierChestBlock && Tier.of(entity.getBlockState()).has(Tier.HELIORITE);
     }
 
     private static void linkFurnace(ItemStack stack, Player player, FurnaceEntity furnace) {
@@ -93,13 +99,13 @@ public class EnderLink extends Item {
             Link link = linkOf(stack);
             if (link == null) {
                 tell(player, "empty", ChatFormatting.RED);
-            } else if (!(link.find(server.server) instanceof ChestEntity chest)) {
+            } else if (!(link.find(server.server) instanceof ChestBlockEntity chest)) {
                 tell(player, link.level(server.server) != null && link.level(server.server).isLoaded(link.pos()) ? "not_heliorite" : "far", ChatFormatting.RED);
-            } else if (!chest.tier.has(Tier.HELIORITE)) {
+            } else if (!isHeliorite(chest)) {
                 tell(player, "not_heliorite", ChatFormatting.RED);
             } else {
                 level.playSound(null, player.blockPosition(), SoundEvents.ENDER_CHEST_OPEN, SoundSource.PLAYERS, 0.5F, 1.2F);
-                chest.open(server, true);
+                RemoteChestMenu.open(server, chest);
             }
         }
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);

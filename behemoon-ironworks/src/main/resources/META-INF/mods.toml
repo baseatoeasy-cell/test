@@ -38,6 +38,20 @@ description='''${mod_description}'''
     side="BOTH"
 
 [[dependencies.${mod_id}]]
+    modId="sophisticatedcore"
+    mandatory=true
+    versionRange="[1.20.1-1.5,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="sophisticatedstorage"
+    mandatory=true
+    versionRange="[1.20.1-1.5,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
     modId="enderite"
     mandatory=false
     versionRange="[0,)"

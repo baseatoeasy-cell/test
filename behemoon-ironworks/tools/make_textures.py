@@ -169,7 +169,8 @@ def furnace(k):
     film(lambda f: logs(front(k), k, f), b + "front_on_smoke.png")
 
 
-# ---- the chests: the 64x64 sheet of the game's chest (the sides are upside down in it)
+# ---- the chests: the 64x64 sheet of the game's chest (the sides are upside down in it), with a body of 9 pixels and not 10:
+# it stops where the lid begins (see TierChestRenderer), so that nothing flickers between the two
 MOTIF = {
     "enderite": ["..####..", ".#oooo#.", "#oO**Oo#", "#o*@@*o#", "#o*@@*o#", "#oO**Oo#", ".#oooo#.", "..####.."],
     "lunar_silver": ["..####..", ".##OO#..", "#OO#....", "#O#...*.", "#O#.....", "#OO#...#", ".#OO###.", "..####.."],
@@ -199,7 +200,7 @@ def face(k, w, h, band=None):
     if h > 6:
         for x in range(1, w - 1):
             im.putpixel((x, 1), p[0]); im.putpixel((x, h - 2), mix(p[1], p[2], 0.5))
-        for x in (3, w - 4):
+        for x in (3, w - 4) if w < 20 else (3, 10, w - 11, w - 4):
             for y in range(1, h - 1):
                 im.putpixel((x, y), p[2] if y % 3 else p[4])
     for x, y in ((0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1)):
@@ -207,55 +208,70 @@ def face(k, w, h, band=None):
     return im
 
 
-def lid(k):
-    p, im = P[k], plate(k, 14, 14, 0.62)
-    for i in range(14):
+def lid(k, w=14):
+    p, im = P[k], plate(k, w, 14, 0.62)
+    for i in range(w):
         for j in range(14):
-            d = min(i, j, 13 - i, 13 - j)
+            d = min(i, j, w - 1 - i, 13 - j)
             if d == 0:
                 im.putpixel((i, j), p[3] if i == 0 or j == 0 else p[2])
             elif d == 1:
                 im.putpixel((i, j), p[0])
-    for x, y in ((0, 0), (13, 0), (0, 13), (13, 13)):
+    for x, y in ((0, 0), (w - 1, 0), (0, 13), (w - 1, 13)):
         im.putpixel((x, y), p[4])
     for y, row in enumerate(MOTIF[k]):
         for x, c in enumerate(row):
             if c != ".":
-                im.putpixel((x + 3, y + 3), {"#": p[2], "o": p[0], "O": p[3], "*": p[4], "@": FIRE[k][1]}[c])
+                im.putpixel((x + w // 2 - 4, y + 3), {"#": p[2], "o": p[0], "O": p[3], "*": p[4], "@": FIRE[k][1]}[c])
+    if w > 20:  # a double chest: a strap on each side of the emblem
+        for x in (6, w - 7):
+            for y in range(1, 13):
+                im.putpixel((x, y), p[2] if y % 3 else p[4])
     return im
 
 
 def chest(k):
-    p, im = P[k], Image.new("RGBA", (64, 64), (0, 0, 0, 0))
-    inside = Image.new("RGB", (14, 14))
-    for x in range(14):
-        for y in range(14):
-            d = min(x, y, 13 - x, 13 - y)
-            inside.putpixel((x, y), p[3] if d == 0 else mix(p[0], (0, 0, 0), 0.4 + 0.06 * min(d, 5)))
-    bottom = face(k, 14, 14)
-    flip = Image.Transpose.FLIP_TOP_BOTTOM
+    p = P[k]
+    for name, w in (("", 14), ("_right", 30), ("_left", 30)):
+        im = Image.new("RGBA", (64, 64), (0, 0, 0, 0))
+        half = w // 2 if name else w  # a half of a double chest is 15 wide
+        inside = Image.new("RGB", (w, 14))
+        for x in range(w):
+            for y in range(14):
+                d = min(x, y, w - 1 - x, 13 - y)
+                inside.putpixel((x, y), p[3] if d == 0 else mix(p[0], (0, 0, 0), 0.4 + 0.06 * min(d, 5)))
 
-    def box(u, v, h, under, over, sides, front_):
-        im.paste(under, (u + 14, v)); im.paste(over, (u + 28, v))
-        for i in range(4):
-            im.paste((front_ if i == 3 else sides).transpose(flip), (u + 14 * i, v + 14))
-    f = face(k, 14, 10)
-    for x in range(5, 9):  # the plate behind the lock
-        for y in range(0, 4):
-            f.putpixel((x, y), p[2] if x in (5, 8) or y == 3 else p[0])
-    l = face(k, 14, 5)
-    for x in range(5, 9):
-        for y in range(1, 5):
-            l.putpixel((x, y), p[2] if x in (5, 8) or y == 1 else p[0])
-    box(0, 0, 5, inside, lid(k).transpose(flip), face(k, 14, 5), l)
-    box(0, 19, 10, bottom, inside, face(k, 14, 10), f)
-    # the lock, 2x4x1: a gem
-    for x in range(6):
-        for y in range(5):
-            if y == 0 and not 1 <= x < 5:
-                continue
-            im.putpixel((x, y), (p[4] if y in (0, 1) else FIRE[k][1] if y < 4 else p[2]) + (255,))
-    save(im, "entity/chest/%s.png" % k)
+        def cut(picture, behind=False):
+            """The part of this half: seen from the front (or from above), the right half is on the left"""
+            first = not name or (name == "_right") != behind
+            return picture.crop((0, 0, half, picture.height) if first else (w - half, 0, w, picture.height))
+
+        def box(u, v, h, under, over, front_):
+            turn, flip = Image.Transpose.ROTATE_180, Image.Transpose.FLIP_TOP_BOTTOM
+            im.paste(cut(under).transpose(flip), (u + 14, v)); im.paste(cut(over).transpose(flip), (u + 14 + half, v))
+            end, back = face(k, 14, h).transpose(turn), cut(face(k, w, h), True).transpose(turn)
+            im.paste(end, (u, v + 14)); im.paste(back, (u + 14, v + 14)); im.paste(end, (u + 14 + half, v + 14))
+            im.paste(cut(front_).transpose(turn), (u + 28 + half, v + 14))
+
+        m = w // 2
+        f = face(k, w, 9)
+        for x in range(m - 2, m + 2):  # the plate behind the lock
+            for y in range(0, 4):
+                f.putpixel((x, y), p[2] if x in (m - 2, m + 1) or y == 3 else p[0])
+        l = face(k, w, 5)
+        for x in range(m - 2, m + 2):
+            for y in range(1, 5):
+                l.putpixel((x, y), p[2] if x in (m - 2, m + 1) or y == 1 else p[0])
+        box(0, 0, 5, inside, lid(k, w), l)
+        box(0, 19, 9, face(k, w, 14), inside, f)
+        # the lock, 2x4x1 (1x4x1 on each half of a double chest): a gem
+        wide = 4 if name else 6
+        for x in range(wide):
+            for y in range(5):
+                if y == 0 and not 1 <= x < wide - 1:
+                    continue
+                im.putpixel((x, y), (p[4] if y in (0, 1) else FIRE[k][1] if y < 4 else p[2]) + (255,))
+        save(im, "entity/chest/%s%s.png" % (k, name))
     save(plate(k, 16, 16, 0.75), "block/%s_chest.png" % k)
 
 

@@ -1,5 +1,5 @@
 {
-  "type": "minecraft:crafting_shaped",
+  "type": "behemoon_ironworks:keep_content",
   "category": "misc",
   "pattern": [
     "N#N",

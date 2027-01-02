@@ -1,0 +1,23 @@
+{
+  "parent": "behemoon_ironworks:enderite_chest",
+  "display": {
+    "icon": {
+      "item": "behemoon_ironworks:enderite_chest"
+    },
+    "title": {
+      "translate": "advancements.behemoon_ironworks.double_chest.title"
+    },
+    "description": {
+      "translate": "advancements.behemoon_ironworks.double_chest.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "experience": 50
+  }
+}

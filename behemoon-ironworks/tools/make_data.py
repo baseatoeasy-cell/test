@@ -13,6 +13,7 @@ EN = dict(zip(TIERS, ["Enderite", "Lunar Silver", "Sanguinite", "Selenite", "Hel
 FR = dict(zip(TIERS, ["en Enderite", "en argent lunaire", "en sanguinite", "en sélénite", "en héliorite"]))
 SPEED = dict(zip(TIERS, [20, 40, 80, 160, 320]))
 SLOTS = dict(zip(TIERS, [144, 180, 216, 264, 324]))
+UPGRADES = dict(zip(TIERS, [6, 7, 8, 9, 10]))
 
 
 def w(path, obj):
@@ -93,8 +94,8 @@ def missing(mod):
     return {"type": "forge:not", "value": loaded(mod)}
 
 
-def shaped(name, pattern, key, result, conditions):
-    o = {"type": "minecraft:crafting_shaped", "category": "misc", "pattern": pattern, "key": key, "result": {"item": result}}
+def shaped(name, pattern, key, result, conditions, kind="minecraft:crafting_shaped"):
+    o = {"type": kind, "category": "misc", "pattern": pattern, "key": key, "result": {"item": result}}
     if conditions:
         o["conditions"] = conditions
     w(D + "behemoon_ironworks/recipes/%s.json" % name, o)
@@ -114,6 +115,7 @@ CHEST = {"enderite": (MC + "ender_eye", MC + "ender_chest"), "lunar_silver": (BM
          "sanguinite": (BM + "legion_scale", BM + "sanguinite_block"), "selenite": (MC + "experience_bottle", BM + "selenite_block"),
          "heliorite": (BM + "verre_d_etoile", MC + "nether_star")}
 PATTERN = ["N#N", "#X#", "NSN"]
+KEEP = M + "keep_content"  # a full chest gives a full chest
 for i, k in enumerate(TIERS):
     need = [loaded("enderite" if k == "enderite" else "behemothmoon")]
     for what, sides, first, core in (("furnace", FURNACE, "ironfurnaces:netherite_furnace", None), ("chest", CHEST, None, "#forge:glass")):
@@ -123,7 +125,12 @@ for i, k in enumerate(TIERS):
             for wood in ("diamond", "crystal", "obsidian"):
                 shaped("enderite_chest_from_" + wood, PATTERN, {**key, "X": item("ironchest:%s_chest" % wood)}, M + "enderite_chest", need)
         else:
-            shaped("%s_%s" % (k, what), PATTERN, {**key, "X": item(before or first)}, M + "%s_%s" % (k, what), need + ([loaded("enderite")] if i == 1 else []))
+            shaped("%s_%s" % (k, what), PATTERN, {**key, "X": item(before or first)}, M + "%s_%s" % (k, what), need + ([loaded("enderite")] if i == 1 else []),
+                   KEEP if what == "chest" else "minecraft:crafting_shaped")
+        if what == "chest" and i < 2:  # from the best chests of Sophisticated Storage, and what they hold is kept
+            for wood in ("diamond", "netherite"):
+                shaped("%s_chest_from_sophisticated_%s" % (k, wood), PATTERN, {**key, "X": item("sophisticatedstorage:%s_chest" % wood)}, M + k + "_chest",
+                       need + ([missing("enderite")] if i == 1 else []), KEEP)
         if i == 1:  # without the Enderite mod, straight from the best of the other mod
             shaped("%s_%s_without_enderite" % (k, what), PATTERN, {**key, "X": item(first or "ironchest:diamond_chest")}, M + "%s_%s" % (k, what), need + [missing("enderite")])
         shaped("%s_%s_upgrade" % (k, what), PATTERN, {**key, "X": item(core or (METAL[TIERS[i - 1]] if i else MC + "netherite_ingot"))}, M + "%s_%s_upgrade" % (k, what),
@@ -137,16 +144,18 @@ t("tooltip.behemoon_ironworks.furnace.lunar_silver", "No fuel at night under the
 t("tooltip.behemoon_ironworks.furnace.sanguinite", "Ores and raw ores give 50% more", "Les minerais (bruts ou en bloc) donnent 50 % de plus")
 t("tooltip.behemoon_ironworks.furnace.selenite", "Experience x3, and furnaces within 8 blocks cook twice as fast", "Expérience ×3, et les fours à moins de 8 blocs cuisent deux fois plus vite")
 t("tooltip.behemoon_ironworks.furnace.heliorite", "Never needs fuel, and ores and raw ores give double", "Jamais de carburant, et les minerais (bruts ou en bloc) donnent le double")
-t("tooltip.behemoon_ironworks.chest.slots", "%s slots", "%s emplacements")
+t("tooltip.behemoon_ironworks.chest.slots", "%s slots, %s upgrades", "%s emplacements, %s améliorations")
+t("tooltip.behemoon_ironworks.chest.double", "Double chest: needs two blocks side by side", "Coffre double : il lui faut deux blocs côte à côte")
 t("tooltip.behemoon_ironworks.chest.enderite", "Keeps its content when broken; no explosion, lava or void destroys it", "Garde son contenu quand on le casse ; ni explosion, ni lave, ni vide ne le détruit")
 t("tooltip.behemoon_ironworks.chest.lunar_silver", "Magnet: takes in the items dropped within 8 blocks", "Aimant : ramasse les objets tombés à moins de 8 blocs")
 t("tooltip.behemoon_ironworks.chest.sanguinite", "Refill: keeps your hotbar stacks full within 16 blocks", "Réserve : garde pleines les piles de ta barre à moins de 16 blocs")
 t("tooltip.behemoon_ironworks.chest.selenite", "Repairs the tools, weapons and armors it holds", "Répare les outils, armes et armures rangés dedans")
 t("tooltip.behemoon_ironworks.chest.heliorite", "Opens from anywhere with an Ender Link, its chunk always loaded", "S'ouvre de n'importe où avec un Lien de l'Ender, son chunk toujours chargé")
-t("tooltip.behemoon_ironworks.chest.holds", "Holds %s stacks of %s", "Contient %s piles sur %s")
 t("tooltip.behemoon_ironworks.linked", "Linked to: %s", "Lié à : %s")
 t("tooltip.behemoon_ironworks.upgrade", "Right-click a placed %s: it keeps everything inside", "Clic droit sur un %s posé : tout ce qu'il contient est gardé")
-t("tooltip.behemoon_ironworks.chest_upgrade.enderite", "Right-click a placed Diamond, Crystal or Obsidian Chest: it keeps everything inside", "Clic droit sur un coffre en diamant, en cristal ou en obsidienne posé : tout ce qu'il contient est gardé")
+t("tooltip.behemoon_ironworks.chest_upgrade.enderite", "Right-click a placed Diamond, Crystal or Obsidian Chest (Iron Chests), or a Diamond or Netherite Chest (Sophisticated Storage): it keeps everything inside",
+  "Clic droit sur un coffre posé en diamant, en cristal ou en obsidienne (Iron Chests), ou en diamant ou en Netherite (Sophisticated Storage) : tout ce qu'il contient est gardé")
+t("tooltip.behemoon_ironworks.chest_upgrade.double", "A double chest takes two of them", "Il en faut deux pour un coffre double")
 t("tooltip.behemoon_ironworks.link.1", "1. Right-click a chest to remember it", "1. Clic droit sur un coffre : il est retenu")
 t("tooltip.behemoon_ironworks.link.2", "2. Right-click an Enderite Furnace or better: its results go there (sneak to unlink)", "2. Clic droit sur un four en Enderite ou mieux : ce qu'il cuit part dedans (accroupi pour délier)")
 t("tooltip.behemoon_ironworks.link.3", "Right-click in the air: opens the remembered Heliorite Chest", "Clic droit dans le vide : ouvre le coffre en héliorite retenu")
@@ -160,13 +169,16 @@ for k, e, f in (
     ("not_heliorite", "Only a Heliorite Chest opens from afar", "Seul un coffre en héliorite s'ouvre à distance"),
     ("far", "This chest is not loaded: it cannot be reached", "Ce coffre n'est pas chargé : impossible de l'atteindre"),
     ("in_use", "Someone is using a chest nearby", "Quelqu'un se sert d'un coffre à côté"),
+    ("two_upgrades", "A double chest takes two upgrades", "Il faut deux améliorations pour un coffre double"),
+    ("linked_storage", "This chest is linked to others by Sophisticated Storage: unlink it first", "Ce coffre est lié à d'autres par Sophisticated Storage : délie-le d'abord"),
+    ("no_tape", "No need for packing tape: this chest always keeps what it holds", "Pas besoin de ruban adhésif : ce coffre garde toujours ce qu'il contient"),
+    ("settings_far", "These settings are changed at the chest itself", "Ces réglages se changent devant le coffre"),
 ):
     t("message.behemoon_ironworks." + k, e, f)
 for k, e, f in (
-    ("search", "Search...", "Chercher..."), ("on", "on", "activé"), ("off", "off", "coupé"),
+    ("on", "on", "activé"), ("off", "off", "coupé"),
     ("magnet", "Magnet", "Aimant"), ("magnet.tip", "Takes in the items dropped within 8 blocks", "Ramasse les objets tombés à moins de 8 blocs"),
     ("refill", "Refill", "Réserve"), ("refill.tip", "Keeps the stacks of your hotbar full, within 16 blocks", "Garde pleines les piles de ta barre, à moins de 16 blocs"),
-    ("sort", "Sort", "Ranger"), ("sort.tip", "Stacks and puts everything in order", "Empile et met tout en ordre"),
 ):
     t("gui.behemoon_ironworks." + k, e, f)
 
@@ -184,18 +196,20 @@ t(J + "furnace.heliorite", "Heliorite Furnace: 320 items per second, the fastest
   "Four en héliorite : 320 objets par seconde, le plus rapide de tous.\n\nSes pouvoirs : il n'a jamais besoin de carburant, où qu'il soit, et les minerais, bruts ou en bloc, donnent le double. Avec l'augment Factory, il n'a pas besoin d'énergie non plus. Il garde le Lien de l'Ender, l'expérience ×3 et les fours voisins accélérés. Lie-le à un coffre : sinon sa case de sortie se remplit d'un coup.")
 t(J + "furnace.all", "It is a furnace of Iron Furnaces: same screen, same augments (blasting, smoking, speed, fuel, factory, generator), same settings. Its upgrade item turns a furnace already placed into this one: right-click it, everything inside is kept.",
   "C'est un four d'Iron Furnaces : même écran, mêmes augments (blasting, smoking, speed, fuel, factory, generator), mêmes réglages. Son objet d'amélioration transforme un four déjà posé : clic droit dessus, tout ce qu'il contient est gardé.")
-t(J + "chest.enderite", "Enderite Chest: 144 slots.\n\nIts power: broken, it keeps everything it holds, like a shulker box. No explosion breaks it. Dropped, it does not burn, does not vanish, and the void gives it back.",
-  "Coffre en Enderite : 144 emplacements.\n\nSon pouvoir : quand on le casse, il garde tout ce qu'il contient, comme une boîte de Shulker. Aucune explosion ne le casse. Tombé par terre, il ne brûle pas, ne disparaît pas, et le vide le rend.")
-t(J + "chest.lunar_silver", "Lunar Silver Chest: 180 slots.\n\nIts power, the Magnet: the items dropped within 8 blocks come into the chest. Perfect under a farm. The magnet button on the left of its screen turns it on or off. It keeps the power of the chest before it.",
-  "Coffre en argent lunaire : 180 emplacements.\n\nSon pouvoir, l'Aimant : les objets tombés à moins de 8 blocs rentrent dans le coffre. Parfait sous une ferme. Le bouton aimant, à gauche de son écran, l'active ou le coupe. Il garde le pouvoir du coffre d'avant.")
-t(J + "chest.sanguinite", "Sanguinite Chest: 216 slots.\n\nIts power, the Refill: within 16 blocks, the stacks of your hotbar and of your other hand stay full as long as the chest holds the same item (torches, blocks, arrows...). Only for the player who placed it. Its button on the left of the screen turns it on or off. It keeps the powers of the chests before it.",
-  "Coffre en sanguinite : 216 emplacements.\n\nSon pouvoir, la Réserve : à moins de 16 blocs, les piles de ta barre et de ton autre main restent pleines tant que le coffre contient le même objet (torches, blocs, flèches...). Seulement pour le joueur qui l'a posé. Son bouton, à gauche de l'écran, l'active ou la coupe. Il garde les pouvoirs des coffres d'avant.")
-t(J + "chest.selenite", "Selenite Chest: 264 slots.\n\nIts power: the tools, weapons and armors stored in it mend, 2% of their durability per second. Items whose uses are counted (grafts, seals...) are left as they are. It keeps the powers of the chests before it.",
-  "Coffre en sélénite : 264 emplacements.\n\nSon pouvoir : les outils, armes et armures rangés dedans se réparent, de 2 % de leur durabilité par seconde. Les objets dont les utilisations sont comptées (greffons, sceaux...) restent comme ils sont. Il garde les pouvoirs des coffres d'avant.")
-t(J + "chest.heliorite", "Heliorite Chest: 324 slots, the largest of all.\n\nIts power: it opens from anywhere, in any dimension. Right-click it with an Ender Link, then right-click in the air with that link. It keeps its own chunk loaded, so the furnaces linked to it can always send it what they cook. It keeps the powers of the chests before it.",
-  "Coffre en héliorite : 324 emplacements, le plus grand de tous.\n\nSon pouvoir : il s'ouvre de n'importe où, dans n'importe quelle dimension. Clic droit dessus avec un Lien de l'Ender, puis clic droit dans le vide avec ce lien. Il garde son propre chunk chargé : les fours qui lui sont liés peuvent toujours lui envoyer ce qu'ils cuisent. Il garde les pouvoirs des coffres d'avant.")
-t(J + "chest.all", "Its screen scrolls (mouse wheel), searches (type a name, or @ and the name of a mod) and sorts. Its upgrade item turns a chest already placed into this one: right-click it, everything inside is kept.",
-  "Son écran défile (molette), cherche (tape un nom, ou @ puis le nom d'un mod) et range. Son objet d'amélioration transforme un coffre déjà posé : clic droit dessus, tout ce qu'il contient est gardé.")
+t(J + "chest.enderite", "Enderite Chest: 144 slots and 6 upgrades.\n\nIts power: broken, it keeps everything it holds, like a shulker box. No explosion breaks it. Dropped, it does not burn, does not vanish, and the void gives it back.",
+  "Coffre en Enderite : 144 emplacements et 6 améliorations.\n\nSon pouvoir : quand on le casse, il garde tout ce qu'il contient, comme une boîte de Shulker. Aucune explosion ne le casse. Tombé par terre, il ne brûle pas, ne disparaît pas, et le vide le rend.")
+t(J + "chest.lunar_silver", "Lunar Silver Chest: 180 slots and 7 upgrades.\n\nIts power, the Magnet: the items dropped within 8 blocks come into the chest. Perfect under a farm. The magnet button on the left of its screen turns it on or off. It keeps the power of the chest before it.",
+  "Coffre en argent lunaire : 180 emplacements et 7 améliorations.\n\nSon pouvoir, l'Aimant : les objets tombés à moins de 8 blocs rentrent dans le coffre. Parfait sous une ferme. Le bouton aimant, à gauche de son écran, l'active ou le coupe. Il garde le pouvoir du coffre d'avant.")
+t(J + "chest.sanguinite", "Sanguinite Chest: 216 slots and 8 upgrades.\n\nIts power, the Refill: within 16 blocks, the stacks of your hotbar and of your other hand stay full as long as the chest holds the same item (torches, blocks, arrows...). Only for the player who placed it. Its button on the left of the screen turns it on or off. It keeps the powers of the chests before it.",
+  "Coffre en sanguinite : 216 emplacements et 8 améliorations.\n\nSon pouvoir, la Réserve : à moins de 16 blocs, les piles de ta barre et de ton autre main restent pleines tant que le coffre contient le même objet (torches, blocs, flèches...). Seulement pour le joueur qui l'a posé. Son bouton, à gauche de l'écran, l'active ou la coupe. Il garde les pouvoirs des coffres d'avant.")
+t(J + "chest.selenite", "Selenite Chest: 264 slots and 9 upgrades.\n\nIts power: the tools, weapons and armors stored in it mend, 2% of their durability per second. Items whose uses are counted (grafts, seals...) are left as they are. It keeps the powers of the chests before it.",
+  "Coffre en sélénite : 264 emplacements et 9 améliorations.\n\nSon pouvoir : les outils, armes et armures rangés dedans se réparent, de 2 % de leur durabilité par seconde. Les objets dont les utilisations sont comptées (greffons, sceaux...) restent comme ils sont. Il garde les pouvoirs des coffres d'avant.")
+t(J + "chest.heliorite", "Heliorite Chest: 324 slots and 10 upgrades, the largest of all.\n\nIts power: it opens from anywhere, in any dimension. Right-click it with an Ender Link, then right-click in the air with that link. It keeps its own chunk loaded, so the furnaces linked to it can always send it what they cook. It keeps the powers of the chests before it.",
+  "Coffre en héliorite : 324 emplacements et 10 améliorations, le plus grand de tous.\n\nSon pouvoir : il s'ouvre de n'importe où, dans n'importe quelle dimension. Clic droit dessus avec un Lien de l'Ender, puis clic droit dans le vide avec ce lien. Il garde son propre chunk chargé : les fours qui lui sont liés peuvent toujours lui envoyer ce qu'ils cuisent. Il garde les pouvoirs des coffres d'avant.")
+t(J + "chest.all", "Double chest: place a second one of the same metal beside it, as with the game's chests (sneak to keep them apart). It holds twice as much. Broken full, the two come as one item, with everything inside; broken empty, one half at a time.\n\nUpgrades: it is a true chest of Sophisticated Storage. The slots on the left of its screen take every upgrade of that mod (Stack Upgrades and Downgrades, Void, Filter, Pickup, Magnet, Compacting, Crafting, Smelting, Hopper...), and the Storage Controller sees it. Its screen sorts, searches (a name, or @ and the name of a mod) and scrolls.",
+  "Coffre double : pose-en un deuxième du même métal à côté, comme avec les coffres du jeu (accroupi pour les garder séparés). Il contient deux fois plus. Cassé plein, les deux viennent en un seul objet, avec tout dedans ; cassé vide, une moitié à la fois.\n\nAméliorations : c'est un vrai coffre de Sophisticated Storage. Les emplacements à gauche de son écran prennent toutes les améliorations de ce mod (Stack Upgrade et Downgrade, Void, Filter, Pickup, Magnet, Compacting, Crafting, Smelting, Hopper...), et le Storage Controller le voit. Son écran range, cherche (un nom, ou @ puis le nom d'un mod) et défile.")
+t(J + "chest.before", "Where it comes from: the Enderite Chest is made from a Diamond, Crystal or Obsidian Chest of Iron Chests, or from a Diamond or Netherite Chest of Sophisticated Storage; each of the next ones from the chest before it. A full chest put in the recipe gives a full chest.\n\nIts upgrade item does the same to a chest already placed: right-click it, and its content, its upgrades and its settings stay. A double chest takes two of them.",
+  "D'où il vient : le coffre en Enderite se fabrique à partir d'un coffre en diamant, en cristal ou en obsidienne d'Iron Chests, ou d'un coffre en diamant ou en Netherite de Sophisticated Storage ; les suivants, chacun à partir du coffre d'avant. Un coffre plein mis dans la recette donne un coffre plein.\n\nSon objet d'amélioration fait la même chose à un coffre déjà posé : clic droit dessus, et son contenu, ses améliorations et ses réglages restent. Il en faut deux pour un coffre double.")
 t(J + "link", "Ender Link\n\n1. Right-click any chest (or machine that stores items): the link remembers it.\n2. Right-click an Enderite Furnace or better: everything it cooks now goes to that chest, wherever it is, as long as it is loaded. One link can serve for as many furnaces as you want. Sneak and right-click a furnace to unlink it.\n\nIf what it remembers is a Heliorite Chest, right-click in the air to open it from anywhere.",
   "Lien de l'Ender\n\n1. Clic droit sur n'importe quel coffre (ou machine qui range des objets) : le lien le retient.\n2. Clic droit sur un four en Enderite ou mieux : tout ce qu'il cuit part maintenant dans ce coffre, où qu'il soit, tant qu'il est chargé. Un même lien sert pour autant de fours que tu veux. Accroupi + clic droit sur un four pour le délier.\n\nSi c'est un coffre en héliorite qui est retenu, clic droit dans le vide pour l'ouvrir de n'importe où.")
 t(J + "netherite", "The Netherite Furnace can go further: with Enderite, then with the metals of Behemoon (Lunar Silver, Sanguinite, Selenite, Heliorite), each furnace twice as fast as the one before.",
@@ -204,7 +218,7 @@ t(J + "netherite", "The Netherite Furnace can go further: with Enderite, then wi
 
 # ---- advancements
 def adv(name, icon, frame, parent, xp, title, desc, items, mod=None):
-    """items: one entry = any item of the list (or a tag); several entries = all of them."""
+    """items: one entry = any item of the list (or a tag); several entries = all of them; None = given by the code."""
     a = "advancements.behemoon_ironworks.%s." % name
     t(a + "title", *title)
     t(a + "description", *desc)
@@ -215,14 +229,14 @@ def adv(name, icon, frame, parent, xp, title, desc, items, mod=None):
     if parent:
         o["parent"] = M + parent
     o["display"] = display
-    o["criteria"] = {"has_%d" % i: {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"tag": g[1:]} if isinstance(g, str) else {"items": g}]}} for i, g in enumerate(items)}
+    o["criteria"] = {"done": {"trigger": "minecraft:impossible"}} if items is None else {"has_%d" % i: {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"tag": g[1:]} if isinstance(g, str) else {"items": g}]}} for i, g in enumerate(items)}
     if xp:
         o["rewards"] = {"experience": xp}
     w(D + "behemoon_ironworks/advancements/%s.json" % name, o)
 
 
 adv("root", M + "enderite_furnace", "task", None, 0, ("Behemoon - Ironworks", "Behemoon - Fours et coffres"), ("Forge fires worthy of the moon", "Des feux de forge dignes de la lune"),
-    [["ironfurnaces:netherite_furnace", "ironchest:diamond_chest", "ironchest:crystal_chest", "ironchest:obsidian_chest"] + FURNACES + CHESTS])
+    [["ironfurnaces:netherite_furnace", "ironchest:diamond_chest", "ironchest:crystal_chest", "ironchest:obsidian_chest", "sophisticatedstorage:diamond_chest", "sophisticatedstorage:netherite_chest"] + FURNACES + CHESTS])
 ADV = {
     "enderite": ("goal", 100, ("Cooked in the End", "Cuit dans l'End"), ("Nothing Gets Lost", "Rien ne se perd")),
     "lunar_silver": ("goal", 150, ("By Moonlight", "Au clair de lune"), ("Everything Comes to Me", "Tout vient à moi")),
@@ -243,6 +257,11 @@ adv("furnace_upgrade", M + "enderite_furnace_upgrade", "task", "enderite_furnace
     ("Craft a furnace upgrade: a placed furnace becomes the next one", "Fabrique une amélioration de four : un four posé devient le suivant"), ["#" + M + "furnace_upgrades"])
 adv("chest_upgrade", M + "enderite_chest_upgrade", "task", "enderite_chest", 50, ("Without Emptying It", "Sans rien vider"),
     ("Craft a chest upgrade: a placed chest becomes the next one", "Fabrique une amélioration de coffre : un coffre posé devient le suivant"), ["#" + M + "chest_upgrades"])
+
+adv("double_chest", M + "enderite_chest", "task", "enderite_chest", 50, ("Two Are Better Than One", "Deux valent mieux qu'un"),
+    ("Place two of these chests side by side: a double chest", "Pose deux de ces coffres côte à côte : un coffre double"), None)
+adv("chest_upgrades_in", "sophisticatedstorage:stack_upgrade_tier_1", "task", "enderite_chest", 50, ("More in the Same Box", "Plus dans la même boîte"),
+    ("Put an upgrade of Sophisticated Storage in one of these chests", "Mets une amélioration de Sophisticated Storage dans un de ces coffres"), None)
 
 w(A + "lang/en_us.json", en)
 w(A + "lang/fr_fr.json", fr)
