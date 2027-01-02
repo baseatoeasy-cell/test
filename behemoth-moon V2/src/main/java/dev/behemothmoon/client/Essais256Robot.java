@@ -207,7 +207,7 @@ final class Essais256Robot {
             }
         }
         dis(server, q -> l.forEach(s -> ok(s.pris >= 0 && s.rendu >= 0 && s.robot.isAlive() && s.pire < 12, s.nom + ": dug at " + s.pris + " s, in the chest at " + s.rendu + " s (" + range(s) + " of " + s.ores.size() + "), longest stop " + s.pire + " s ("
-                + s.ou + "), up to " + s.planches + " planks at once, health " + s.robot.getHealth() + ", now " + Essais.faire(s.robot, "statusKey") + " at " + s.robot.blockPosition().subtract(s.coin).toShortString()))), 1600);
+                + s.ou + "), up to " + s.planches + " planks at once, health " + s.robot.getHealth() + ", now " + Essais.faire(s.robot, "statusKey") + " at " + s.robot.blockPosition().subtract(s.coin).toShortString())), 1600);
         dis(server, q -> l.forEach(s -> {
             int p = 0, autre = 0;
             Map<String, Integer> quoi = new HashMap<>();
