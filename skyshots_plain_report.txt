@@ -1,0 +1,64 @@
+land vale: closest at 672, 100, 640, heart at 763, 100, 731 (reach 128)
+land vale at 763, 80, 731, camera at y=96
+land regolith: closest at 0, 100, 0, heart at 0, 100, 0 (reach 192)
+land regolith at 76, 73, 24, camera at y=79
+land wastes: closest at -832, 100, -768, heart at -923, 100, -859 (reach 128)
+land wastes at -923, 102, -859, camera at y=114
+land sea: closest at -896, 100, -672, heart at -1117, 100, -487 (reach 128)
+land sea at -1117, 63, -487, camera at y=69
+shaders in use: false, dome: color
+scarlet site -922 102 -858, cave BlockPos{x=-915, y=17, z=-854}, sea BlockPos{x=-921, y=63, z=-609}
+scarlet plan: 40 steps
+teleported to -921 103 -845 ok=true
+q235 advancements loaded: 277, recipes 577
+q253 [Enderite Chest, Double chest: needs two blocks side by side, 288 slots, 6 upgrades, • Keeps its content when broken; no explosion, lava or void destroys it, Press <Left Shift> to View Contents]
+q253 PASS enderite: left+right 288 saved, broken 4 times and put back, removed, halves ok
+q253 [Lunar Silver Chest, Double chest: needs two blocks side by side, 360 slots, 7 upgrades, • Keeps its content when broken; no explosion, lava or void destroys it, • Magnet: takes in the items dropped within 8 blocks, Press <Left Shift> to View Contents]
+q253 PASS lunar_silver: left+right 360 saved, broken 4 times and put back, removed, halves ok
+q253 [Sanguinite Chest, Double chest: needs two blocks side by side, 432 slots, 8 upgrades, • Keeps its content when broken; no explosion, lava or void destroys it, • Magnet: takes in the items dropped within 8 blocks, • Refill: keeps your hotbar stacks full within 16 blocks, Press <Left Shift> to View Contents]
+q253 PASS sanguinite: left+right 432 saved, broken 4 times and put back, removed, halves ok
+q253 [Selenite Chest, Double chest: needs two blocks side by side, 528 slots, 9 upgrades, • Keeps its content when broken; no explosion, lava or void destroys it, • Magnet: takes in the items dropped within 8 blocks, • Refill: keeps your hotbar stacks full within 16 blocks, • Repairs the tools, weapons and armors it holds, Press <Left Shift> to View Contents]
+q253 PASS selenite: left+right 528 saved, broken 4 times and put back, removed, halves ok
+q253 [Heliorite Chest, Double chest: needs two blocks side by side, 648 slots, 10 upgrades, • Keeps its content when broken; no explosion, lava or void destroys it, • Magnet: takes in the items dropped within 8 blocks, • Refill: keeps your hotbar stacks full within 16 blocks, • Repairs the tools, weapons and armors it holds, • Opens from anywhere with an Ender Link, its chunk always loaded, Press <Left Shift> to View Contents]
+q253 PASS heliorite: left+right 648 saved, broken 4 times and put back, removed, halves ok
+q253 PASS advancement: a double chest
+q253 PASS the light of the Heliorite Chest: 12
+q253 PASS 324 stacks of 64, broken without sneaking: true, on the ground 1
+q253 PASS a chest placed with 1.0.0: 60 emeralds, now saved as sophisticatedstorage:chest
+q253 in the bag: 1 heliorite_chest {display:{Name:'{"text":"Old"}'},numberOfInventorySlots:324,numberOfUpgradeSlots:10,packed:1b,uuid:[I;398806239,-1370206851,-1795044017,-509240510]}
+q253 PASS a chest picked up with 1.0.0: 60 emeralds
+q253 PASS from Iron Chests, in place: diamond 21; crystal 21; obsidian 21; 
+q253 PASS from a diamond chest of Sophisticated Storage (108 slots, two upgrades in it), in place: enderite 144 200 gold_ingot 6; lunar_silver 180 200 gold_ingot 7; sanguinite 216 200 gold_ingot 8; selenite 264 200 gold_ingot 9; heliorite 324 200 gold_ingot 10; 
+q253 PASS from a double diamond chest of Sophisticated Storage (216 slots, two upgrades in it), in place: enderite 288 200 gold_ingot 6; lunar_silver 360 200 gold_ingot 7; sanguinite 432 200 gold_ingot 8; selenite 528 200 gold_ingot 9; heliorite 648 200 gold_ingot 10; 
+q253 PASS from a netherite chest of Sophisticated Storage (132 slots, two upgrades in it), in place: enderite 144 200 gold_ingot 6; lunar_silver 180 200 gold_ingot 7; sanguinite 216 200 gold_ingot 8; selenite 264 200 gold_ingot 9; heliorite 324 200 gold_ingot 10; 
+q253 PASS from a double netherite chest of Sophisticated Storage (264 slots, two upgrades in it), in place: enderite 288 200 gold_ingot 6; lunar_silver 360 200 gold_ingot 7; sanguinite 432 200 gold_ingot 8; selenite 528 200 gold_ingot 9; heliorite 648 200 gold_ingot 10; 
+q253 PASS ten upgrades in a double Heliorite Chest, by hand: stack_upgrade_tier_5 stack_upgrade_tier_4 advanced_void_upgrade crafting_upgrade stonecutter_upgrade advanced_pickup_upgrade advanced_filter_upgrade auto_smelting_upgrade advanced_hopper_upgrade advanced_compacting_upgrade 
+q253 a slot of stone now holds 32768
+q253 PASS the two stack upgrades multiply: 32768 stone in one slot
+q253 PASS a stack downgrade: 4 stone in one slot
+q253 PASS packing tape leaves it as it is
+q253 full, in the recipe of the next one: 1 lunar_silver_chest {numberOfInventorySlots:180,numberOfUpgradeSlots:7,packed:1b,uuid:[I;1313121592,-2132784570,-1283973685,-16130067]}
+q253 PASS crafted full, placed: 5 stone, 180 slots
+q253 PASS the first one, from either mod
+q253 PASS the Storage Controller sees a double Selenite Chest: 528 slots
+q253 PASS the magnet: bones in the chest 150, on the ground [30 bone]
+q253 PASS the refill: hotbar 64 torch, other hand 64 torch, in the bag 1 torch, left in the chest 70
+q253 PASS the repair: sword 1000 -> 876, chestplate 500 -> 456, carrot on a stick 20 -> 20
+shot plain_scarlet_q253_double_ecran.png  sky=2.206 ms/frame over 181 frames  fps=4  land=scarlet_wastes  dome=color
+q253 the buttons of the powers on the screen: 2, the screen StorageScreen
+q253 PASS its button turns the magnet off
+shot plain_scarlet_q253_double_aimant_coupe.png  sky=1.436 ms/frame over 16 frames  fps=5  land=scarlet_wastes  dome=color
+q253 on the player's side, the last stack is in slot 647.0: 58 pink_wool of 684
+q253 PASS a shift click on slot 647.0 of a double chest: [64 torch, 58 pink_wool, 1 torch]
+q253 PASS off, the magnet takes nothing
+q253 PASS advancement: an upgrade in one of these chests
+q253 the link: {EnderLink:{Dimension:"behemothmoon:behemoon",Name:'{"translate":"block.behemoon_ironworks.heliorite_chest","with":[{"translate":"wood_name.sophisticatedstorage.acacia","fallback":"Acacia"}," "]}',Pos:-252887677886362L}}
+shot plain_scarlet_q253_loin_ecran.png  sky=1.408 ms/frame over 51 frames  fps=7  land=regolith_seas  dome=color
+q253 from afar: dev.behemoon.ironworks.client.RemoteChestScreen@64f6183e, 684 slots, the first stack 0.0
+q253 the buttons of the powers on the screen: 2, the screen RemoteChestScreen
+q253 PASS from 3000 blocks away: a shift click takes slot 0.0
+q253 PASS and the button turns the magnet on again
+shot plain_scarlet_q253_simple_ecran_enderite.png  sky=1.268 ms/frame over 69 frames  fps=21  land=scarlet_wastes  dome=color
+shot plain_scarlet_q253_simple_ecran_sanguinite.png  sky=0.999 ms/frame over 27 frames  fps=15  land=scarlet_wastes  dome=color
+q235 done
+done
