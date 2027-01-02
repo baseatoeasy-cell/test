@@ -10,7 +10,7 @@ ADV = [
      ("Craft the table that reaches into your chests", "Fabrique l'établi qui se sert dans tes coffres"),
      {"table": {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": [TABLE]}]}}}),
     ("linked", "minecraft:chest", "task", "root", 20, ("Well Connected", "Bien entouré"),
-     ("Open a Linked Crafting Table touching a chest or a barrel", "Ouvre un établi relié collé à un coffre ou à un tonneau"), IMPOSSIBLE),
+     ("Open a Linked Crafting Table near a chest or a barrel", "Ouvre un établi relié près d'un coffre ou d'un tonneau"), IMPOSSIBLE),
     ("one_click", "minecraft:knowledge_book", "task", "linked", 20, ("One Click Is Enough", "Un clic suffit"),
      ("Fill the grid from your chests with the + button of JEI", "Remplis la grille depuis tes coffres avec le bouton + de JEI"), IMPOSSIBLE),
     ("endless_craft", "minecraft:crafting_table", "goal", "one_click", 40, ("Assembly Line", "À la chaîne"),

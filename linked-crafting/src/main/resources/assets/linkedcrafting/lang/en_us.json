@@ -1,9 +1,9 @@
 {
   "block.linkedcrafting.linked_crafting_table": "Linked Crafting Table",
   "container.linkedcrafting.linked_crafting_table": "Linked Crafting Table",
-  "tooltip.linkedcrafting.linked_crafting_table.1": "Crafts with the items of the chests, barrels and storage touching it.",
-  "tooltip.linkedcrafting.linked_crafting_table.2": "Chests touching those chests count too.",
-  "gui.linkedcrafting.storage": "Linked storage: %s",
+  "tooltip.linkedcrafting.linked_crafting_table.1": "Crafts with everything in the chests, barrels and other storages within 8 blocks, of any mod.",
+  "tooltip.linkedcrafting.linked_crafting_table.2": "And with what the furnaces around have cooked.",
+  "gui.linkedcrafting.storage": "Storage around: %s",
   "gui.linkedcrafting.search": "Search",
   "gui.linkedcrafting.search_hint": "Search...",
   "gui.linkedcrafting.sort": "Sort: %s",
@@ -14,14 +14,14 @@
   "gui.linkedcrafting.deposit_inventory": "Store your inventory in the storage (hotbar kept)",
   "gui.linkedcrafting.amount": "Stored: %s",
   "gui.linkedcrafting.click_help": "Left: stack · Right: half · Shift: to inventory",
-  "gui.linkedcrafting.no_storage": "No storage linked. Place chests or barrels against the table.",
-  "gui.linkedcrafting.storage_empty": "The linked storage is empty.",
+  "gui.linkedcrafting.no_storage": "No storage within 8 blocks. Place chests or barrels around the table.",
+  "gui.linkedcrafting.storage_empty": "The storages around are empty.",
   "gui.linkedcrafting.no_match": "Nothing matches your search.",
   "jei.linkedcrafting.missing": "Missing from the storage and your inventory",
   "advancements.linkedcrafting.root.title": "Linked Crafting",
   "advancements.linkedcrafting.root.description": "Craft the table that reaches into your chests",
   "advancements.linkedcrafting.linked.title": "Well Connected",
-  "advancements.linkedcrafting.linked.description": "Open a Linked Crafting Table touching a chest or a barrel",
+  "advancements.linkedcrafting.linked.description": "Open a Linked Crafting Table near a chest or a barrel",
   "advancements.linkedcrafting.one_click.title": "One Click Is Enough",
   "advancements.linkedcrafting.one_click.description": "Fill the grid from your chests with the + button of JEI",
   "advancements.linkedcrafting.endless_craft.title": "Assembly Line",
@@ -31,5 +31,6 @@
   "advancements.linkedcrafting.web.title": "Spider's Web",
   "advancements.linkedcrafting.web.description": "Link 10 chests, barrels or storage blocks to one table",
   "advancements.linkedcrafting.library.title": "Everything at Hand",
-  "advancements.linkedcrafting.library.description": "Have 250 different items within reach of one table"
+  "advancements.linkedcrafting.library.description": "Have 250 different items within reach of one table",
+  "jei.linkedcrafting.info": "Right-click the table: on the left, everything that is stored around it, in one list. Every chest, barrel, crate, drawer or cabinet within 8 blocks counts, whatever its mod (Iron Chests, Sophisticated Storage, Behemoon Ironworks...) and whatever stands between, and a row of chests that touches the table is followed further. Furnaces count too, but only for what they have finished cooking: what is cooking and its fuel are never touched.\n\nClick an item to take a stack, right-click for half of it, shift-click to send it to your inventory. Click the list with an item in hand to store it: it goes with its like first, then in the nearest storage with room.\n\nThe + of JEI fills the grid straight from all of it (shift for as many as possible), and the grid refills itself after each craft."
 }

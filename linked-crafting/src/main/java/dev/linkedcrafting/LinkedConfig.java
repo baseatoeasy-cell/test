@@ -14,7 +14,10 @@ public final class LinkedConfig {
 
     public static final ForgeConfigSpec.BooleanValue CHAIN_STORAGES;
     public static final ForgeConfigSpec.IntValue MAX_CHAIN_DISTANCE;
-    public static final ForgeConfigSpec.IntValue MAX_STORAGES;
+    public static final ForgeConfigSpec.IntValue SEARCH_RADIUS;
+    public static final ForgeConfigSpec.IntValue MAX_REACHED;
+    public static final ForgeConfigSpec.BooleanValue DETECT_STORAGES;
+    public static final ForgeConfigSpec.BooleanValue FURNACE_RESULTS;
     public static final ForgeConfigSpec.BooleanValue ANY_INVENTORY;
     public static final ForgeConfigSpec.ConfigValue<List<? extends String>> WHITELIST;
     public static final ForgeConfigSpec.ConfigValue<List<? extends String>> BLACKLIST;
@@ -71,16 +74,29 @@ public final class LinkedConfig {
 
         CHAIN_STORAGES = b
                 .comment("If true, storages touching a connected storage are connected too (a whole wall of chests works).",
-                        "If false, only the blocks directly touching the table are used.")
+                        "If false, only the blocks directly touching the table, and those of searchRadius.")
                 .define("chainStorages", true);
 
         MAX_CHAIN_DISTANCE = b
                 .comment("How many blocks away from the table a chained storage can be (counted block by block along the chain).")
                 .defineInRange("maxChainDistance", 8, 1, 32);
 
-        MAX_STORAGES = b
-                .comment("Maximum number of storage blocks a single table connects to.")
-                .defineInRange("maxStorages", 48, 1, 512);
+        SEARCH_RADIUS = b
+                .comment("Every storage within this many blocks of the table is used, whatever stands between (0 = only what touches it, and the chains).")
+                .defineInRange("searchRadius", 8, 0, 24);
+
+        MAX_REACHED = b
+                .comment("Maximum number of storage blocks a single table uses, the nearest first.")
+                .defineInRange("maxStorageBlocks", 192, 1, 1024);
+
+        DETECT_STORAGES = b
+                .comment("If true, the chests, barrels, crates, drawers, cabinets... of every mod are recognised by themselves (by their tags, their lid or their name).",
+                        "If false, only those of the game and of the whitelist below.")
+                .define("detectStorages", true);
+
+        FURNACE_RESULTS = b
+                .comment("If true, what the furnaces have finished cooking can be seen and used too. What is cooking, and the fuel, are never touched.")
+                .define("furnaceResults", true);
 
         ANY_INVENTORY = b
                 .comment("If true, ANY block with an item inventory counts as storage (furnaces, machines, hoppers...).",

@@ -1,5 +1,6 @@
 package dev.linkedcrafting.gametest;
 
+import dev.linkedcrafting.LinkedConfig;
 import dev.linkedcrafting.LinkedCrafting;
 import dev.linkedcrafting.ModRegistry;
 import dev.linkedcrafting.menu.LinkedCraftingMenu;
@@ -39,7 +40,9 @@ public final class LinkedCraftingGameTests {
     private LinkedCraftingGameTests() {
     }
 
+    /** The tests stand side by side: the table must not see the chests of the next one. */
     private static void placeTable(GameTestHelper helper) {
+        LinkedConfig.SEARCH_RADIUS.set(0);
         helper.setBlock(TABLE, ModRegistry.LINKED_CRAFTING_TABLE.get().defaultBlockState());
     }
 
@@ -81,7 +84,7 @@ public final class LinkedCraftingGameTests {
                 .setValue(ChestBlock.FACING, Direction.NORTH).setValue(ChestBlock.TYPE, ChestType.LEFT));
         helper.setBlock(new BlockPos(3, 1, 4), Blocks.CHEST.defaultBlockState()
                 .setValue(ChestBlock.FACING, Direction.NORTH).setValue(ChestBlock.TYPE, ChestType.RIGHT));
-        // furnace touching the table (not storage), and a chest only reachable through the furnace
+        // furnace touching the table (only what it has cooked), and a chest only reachable through the furnace
         helper.setBlock(new BlockPos(3, 1, 2), Blocks.FURNACE);
         helper.setBlock(new BlockPos(3, 1, 1), Blocks.CHEST);
 
@@ -90,21 +93,33 @@ public final class LinkedCraftingGameTests {
         container(helper, new BlockPos(2, 1, 4)).setItem(0, new ItemStack(Items.DIAMOND, 7));
         container(helper, new BlockPos(3, 1, 4)).setItem(0, new ItemStack(Items.DIAMOND, 3));
         container(helper, new BlockPos(3, 1, 2)).setItem(1, new ItemStack(Items.COAL, 4));
+        container(helper, new BlockPos(3, 1, 2)).setItem(2, new ItemStack(Items.GLASS, 6));
         container(helper, new BlockPos(3, 1, 1)).setItem(0, new ItemStack(Items.EMERALD, 1));
 
         StorageNetwork network = new StorageNetwork(helper.getLevel(), helper.absolutePos(TABLE));
         network.rescan();
 
-        helper.assertTrue(network.sources().size() == 3, "expected 3 inventories, got " + network.sources().size());
-        helper.assertTrue(network.storageBlockCount() == 4, "expected 4 storage blocks, got " + network.storageBlockCount());
+        helper.assertTrue(network.sources().size() == 4, "expected 4 inventories, got " + network.sources().size());
+        helper.assertTrue(network.storageBlockCount() == 5, "expected 5 storage blocks, got " + network.storageBlockCount());
 
         Map<ItemKey, Long> totals = network.aggregate();
         long dirt = totals.getOrDefault(new ItemKey(new ItemStack(Items.DIRT)), 0L);
         long diamonds = totals.getOrDefault(new ItemKey(new ItemStack(Items.DIAMOND)), 0L);
         helper.assertTrue(dirt == 15, "expected 15 dirt, got " + dirt);
         helper.assertTrue(diamonds == 10, "double chest counted twice or missed: " + diamonds + " diamonds");
-        helper.assertTrue(!totals.containsKey(new ItemKey(new ItemStack(Items.COAL))), "furnace must not be used");
+        helper.assertTrue(!totals.containsKey(new ItemKey(new ItemStack(Items.COAL))), "the fuel of a furnace must not be used");
+        helper.assertTrue(totals.getOrDefault(new ItemKey(new ItemStack(Items.GLASS)), 0L) == 6, "what the furnace has cooked is missing");
         helper.assertTrue(!totals.containsKey(new ItemKey(new ItemStack(Items.EMERALD))), "chest behind a furnace must not be reached");
+
+        // within the radius, everything is, and nothing goes in the furnace
+        LinkedConfig.SEARCH_RADIUS.set(2);
+        network.rescan();
+        LinkedConfig.SEARCH_RADIUS.set(0);
+        totals = network.aggregate();
+        helper.assertTrue(totals.getOrDefault(new ItemKey(new ItemStack(Items.EMERALD)), 0L) == 1, "a chest two blocks away must be reached");
+        helper.assertTrue(totals.getOrDefault(new ItemKey(new ItemStack(Items.DIAMOND)), 0L) == 10, "double chest counted twice: " + totals);
+        helper.assertTrue(network.extract(s -> s.is(Items.GLASS), 4, false).getCount() == 4 && container(helper, new BlockPos(3, 1, 2)).getItem(2).getCount() == 2, "what is cooked can be taken");
+        helper.assertTrue(network.insert(new ItemStack(Items.GLASS, 3), false).isEmpty() && container(helper, new BlockPos(3, 1, 2)).getItem(2).getCount() == 2, "nothing is put in a furnace");
         helper.succeed();
     }
 

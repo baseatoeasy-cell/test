@@ -9,13 +9,14 @@ import net.minecraft.world.level.block.ChestBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.ChestType;
-import net.minecraftforge.common.capabilities.ForgeCapabilities;
+import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.items.ItemHandlerHelper;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.HashSet;
 import java.util.IdentityHashMap;
 import java.util.LinkedHashMap;
@@ -25,11 +26,11 @@ import java.util.Set;
 import java.util.function.Predicate;
 
 /**
- * Server-side view of every storage connected to one Linked Crafting Table.
+ * Server-side view of everything one Linked Crafting Table reaches.
  * <p>
- * Storages are found with a breadth-first walk: the 6 neighbours of the table, then (if chaining is on)
- * storages touching those, up to {@code maxChainDistance} blocks and {@code maxStorages} storages.
- * Only storage blocks propagate the walk, so a chest behind a furnace is not reached.
+ * Three ways to be reached: being a storage within {@code searchRadius} blocks, whatever stands between; touching the table;
+ * touching a storage that touches the table, and so on ({@code maxChainDistance}). The furnaces around are reached too, but only
+ * for what they have finished cooking. The nearest ones come first.
  * <p>
  * Every read or write first checks that no connected block entity was removed: a broken chest is never
  * used through a stale handler (that would duplicate the items it dropped).
@@ -44,13 +45,23 @@ public final class StorageNetwork {
 
     private final Level level;
     private final BlockPos origin;
+    private final Predicate<BlockPos> allowed;
     private final List<Source> sources = new ArrayList<>();
+    private final Set<BlockPos> claimed = new HashSet<>();
+    private final Set<IItemHandler> seenHandlers = Collections.newSetFromMap(new IdentityHashMap<>());
     private int storageBlocks;
+    private int slots;
     private long lastScanTick = Long.MIN_VALUE;
 
     public StorageNetwork(Level level, BlockPos origin) {
+        this(level, origin, pos -> true);
+    }
+
+    /** @param allowed the places that the player may use (spawn protection...) */
+    public StorageNetwork(Level level, BlockPos origin, Predicate<BlockPos> allowed) {
         this.level = level;
         this.origin = origin.immutable();
+        this.allowed = allowed;
     }
 
     public BlockPos origin() {
@@ -62,64 +73,87 @@ public final class StorageNetwork {
         return storageBlocks;
     }
 
+    /** All the slots that have to be looked at. */
+    public int slotCount() {
+        return slots;
+    }
+
     public List<Source> sources() {
         return Collections.unmodifiableList(sources);
     }
 
-    /** Re-walks the neighbourhood. Cheap: only storage blocks are expanded. */
+    /** Looks around again. Cheap: only the block entities of the (at most nine) chunks around are looked at. */
     public void rescan() {
         sources.clear();
+        claimed.clear();
+        seenHandlers.clear();
         storageBlocks = 0;
+        slots = 0;
         lastScanTick = level.getGameTime();
 
-        boolean chain = LinkedConfig.CHAIN_STORAGES.get();
-        int maxDistance = chain ? LinkedConfig.MAX_CHAIN_DISTANCE.get() : 1;
-        int maxStorages = LinkedConfig.MAX_STORAGES.get();
+        List<BlockEntity> found = new ArrayList<>(around(LinkedConfig.SEARCH_RADIUS.get()));
+        Set<BlockPos> known = new HashSet<>();
+        found.forEach(be -> known.add(be.getBlockPos()));
+        chain(found, known);
 
-        Set<BlockPos> visited = new HashSet<>();
-        Set<BlockPos> claimed = new HashSet<>();
-        Set<IItemHandler> seenHandlers = Collections.newSetFromMap(new IdentityHashMap<>());
-        ArrayDeque<Node> queue = new ArrayDeque<>();
-
-        visited.add(origin);
-        for (Direction dir : Direction.values()) {
-            BlockPos next = origin.relative(dir);
-            visited.add(next);
-            queue.add(new Node(next, dir.getOpposite(), 1));
+        found.sort(Comparator.<BlockEntity>comparingDouble(be -> be.getBlockPos().distSqr(origin)).thenComparing(BlockEntity::getBlockPos));
+        int max = LinkedConfig.MAX_REACHED.get();
+        for (BlockEntity be : found) {
+            if (storageBlocks >= max) {
+                break;
+            }
+            add(be);
         }
+    }
 
-        while (!queue.isEmpty() && storageBlocks < maxStorages) {
+    private List<BlockEntity> around(int radius) {
+        List<BlockEntity> found = new ArrayList<>();
+        if (radius <= 0) {
+            return found;
+        }
+        for (int x = origin.getX() - radius >> 4; x <= origin.getX() + radius >> 4; x++) {
+            for (int z = origin.getZ() - radius >> 4; z <= origin.getZ() + radius >> 4; z++) {
+                LevelChunk chunk = level.getChunkSource().getChunkNow(x, z);
+                if (chunk == null) {
+                    continue;
+                }
+                for (BlockEntity be : List.copyOf(chunk.getBlockEntities().values())) {
+                    BlockPos pos = be.getBlockPos();
+                    if (Math.abs(pos.getX() - origin.getX()) <= radius && Math.abs(pos.getY() - origin.getY()) <= radius && Math.abs(pos.getZ() - origin.getZ()) <= radius
+                            && !be.isRemoved() && StorageRules.kind(be) != StorageRules.Kind.NOTHING) {
+                        found.add(be);
+                    }
+                }
+            }
+        }
+        return found;
+    }
+
+    /** What touches the table, then the storages that touch those: a wall of chests is followed beyond the radius. */
+    private void chain(List<BlockEntity> found, Set<BlockPos> known) {
+        int maxDistance = LinkedConfig.CHAIN_STORAGES.get() ? LinkedConfig.MAX_CHAIN_DISTANCE.get() : 1;
+        Set<BlockPos> visited = new HashSet<>();
+        ArrayDeque<Node> queue = new ArrayDeque<>();
+        visited.add(origin);
+        queue.add(new Node(origin, Direction.UP, 0));
+        while (!queue.isEmpty()) {
             Node node = queue.poll();
-            if (!level.isLoaded(node.pos())) {
-                continue;
+            if (node.depth() > 0) {
+                if (!level.isLoaded(node.pos())) {
+                    continue;
+                }
+                BlockEntity be = level.getBlockEntity(node.pos());
+                StorageRules.Kind kind = be == null || be.isRemoved() ? StorageRules.Kind.NOTHING : StorageRules.kind(be);
+                if (kind == StorageRules.Kind.NOTHING) {
+                    continue;
+                }
+                if (known.add(node.pos())) {
+                    found.add(be);
+                }
+                if (kind != StorageRules.Kind.STORAGE) {
+                    continue;
+                }
             }
-            BlockEntity be = level.getBlockEntity(node.pos());
-            if (be == null || be.isRemoved()) {
-                continue;
-            }
-            BlockState state = be.getBlockState();
-            if (!StorageRules.isStorage(state, be)) {
-                continue;
-            }
-
-            IItemHandler handler = be.getCapability(ForgeCapabilities.ITEM_HANDLER, node.face()).resolve().orElse(null);
-            if (handler == null) {
-                handler = be.getCapability(ForgeCapabilities.ITEM_HANDLER, null).resolve().orElse(null);
-            }
-            if (handler == null || handler.getSlots() <= 0) {
-                continue;
-            }
-
-            storageBlocks++;
-            // The two halves of a double chest expose the same combined inventory through two different
-            // wrappers: only keep the first half we meet.
-            BlockPos partner = doubleChestPartner(state, node.pos());
-            boolean partnerAlreadyUsed = partner != null && claimed.contains(partner);
-            claimed.add(node.pos());
-            if (!partnerAlreadyUsed && seenHandlers.add(handler)) {
-                sources.add(new Source(node.pos(), be, handler));
-            }
-
             if (node.depth() < maxDistance) {
                 for (Direction dir : Direction.values()) {
                     BlockPos next = node.pos().relative(dir);
@@ -128,6 +162,27 @@ public final class StorageNetwork {
                     }
                 }
             }
+        }
+    }
+
+    private void add(BlockEntity be) {
+        BlockPos pos = be.getBlockPos();
+        if (!allowed.test(pos)) {
+            return;
+        }
+        IItemHandler handler = StorageRules.kind(be) == StorageRules.Kind.STORAGE ? StorageRules.storage(be) : StorageRules.cooked(be);
+        if (handler == null || handler.getSlots() <= 0) {
+            return;
+        }
+        storageBlocks++;
+        // The two halves of a double chest expose the same combined inventory through two different
+        // wrappers: only keep the first half we meet. Those of other mods expose the very same object.
+        BlockPos partner = doubleChestPartner(be.getBlockState(), pos);
+        boolean partnerAlreadyUsed = partner != null && claimed.contains(partner);
+        claimed.add(pos);
+        if (!partnerAlreadyUsed && seenHandlers.add(handler)) {
+            sources.add(new Source(pos, be, handler));
+            slots += handler.getSlots();
         }
     }
 
@@ -237,7 +292,8 @@ public final class StorageNetwork {
     }
 
     /**
-     * Inserts a stack, filling existing stacks of the same item first, then empty slots.
+     * Inserts a stack, filling existing stacks of the same item first, then empty slots, from the nearest storage
+     * to the farthest. Never in a furnace.
      *
      * @return what did not fit
      */

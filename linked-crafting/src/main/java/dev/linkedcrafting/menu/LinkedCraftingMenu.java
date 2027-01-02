@@ -28,6 +28,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -61,7 +62,8 @@ public class LinkedCraftingMenu extends AbstractContainerMenu {
     public static final int BUTTON_CLEAR_GRID = 0;
     public static final int BUTTON_DEPOSIT_INVENTORY = 1;
 
-    private static final int MAX_SYNC_ENTRIES = 6000;
+    /** A packet to the client may not be larger than one megabyte: what does not fit goes in the next one. */
+    private static final int MAX_PACKET_BYTES = 400_000;
 
     private final TransientCraftingContainer craftSlots = new TransientCraftingContainer(this, 3, 3);
     private final ResultContainer resultSlots = new ResultContainer();
@@ -84,6 +86,7 @@ public class LinkedCraftingMenu extends AbstractContainerMenu {
     private List<StorageEntry> clientEntries = List.of();
     private int clientStorageBlocks;
     private int clientVersion;
+    private final Map<Integer, StorageEntry> clientKnown = new LinkedHashMap<>();
 
     /** Client constructor (from the open-screen packet). */
     public LinkedCraftingMenu(int containerId, Inventory inventory, FriendlyByteBuf buf) {
@@ -97,7 +100,7 @@ public class LinkedCraftingMenu extends AbstractContainerMenu {
         super(ModRegistry.LINKED_CRAFTING_MENU.get(), containerId);
         this.access = access;
         this.player = inventory.player;
-        this.network = access.evaluate((level, pos) -> level.isClientSide ? null : new StorageNetwork(level, pos)).orElse(null);
+        this.network = access.evaluate((level, pos) -> level.isClientSide ? null : new StorageNetwork(level, pos, at -> level.mayInteract(inventory.player, at))).orElse(null);
 
         int ox = PANEL_WIDTH;
         this.addSlot(new LinkedResultSlot(this, inventory.player, craftSlots, resultSlots, 0, ox + 124, 35));
@@ -231,7 +234,8 @@ public class LinkedCraftingMenu extends AbstractContainerMenu {
     public void broadcastChanges() {
         super.broadcastChanges();
         if (network != null && player instanceof ServerPlayer sp) {
-            if (forceSync || ++syncTimer >= LinkedConfig.SYNC_INTERVAL.get()) {
+            // a whole warehouse is looked at less often
+            if (forceSync || ++syncTimer >= LinkedConfig.SYNC_INTERVAL.get() + network.slotCount() / 1500) {
                 syncTimer = 0;
                 forceSync = false;
                 syncStorage(sp);
@@ -255,28 +259,44 @@ public class LinkedCraftingMenu extends AbstractContainerMenu {
         if (totals.equals(lastSent) && blocks == lastSentStorageBlocks) {
             return;
         }
+        // only what changed: the item itself is sent once, then its number is enough
+        List<StorageEntry> changes = new ArrayList<>();
+        for (Map.Entry<ItemKey, Long> e : totals.entrySet()) {
+            ItemKey key = e.getKey();
+            Integer id = keyIds.get(key);
+            if (id == null) {
+                keysById.add(key);
+                keyIds.put(key, keysById.size() - 1);
+                changes.add(new StorageEntry(keysById.size() - 1, key.toStack(1), e.getValue()));
+            } else if (lastSent == null || !e.getValue().equals(lastSent.get(key))) {
+                changes.add(new StorageEntry(id, ItemStack.EMPTY, e.getValue()));
+            }
+        }
+        if (lastSent != null) {
+            for (ItemKey key : lastSent.keySet()) {
+                if (!totals.containsKey(key)) {
+                    changes.add(new StorageEntry(keyIds.get(key), ItemStack.EMPTY, 0));
+                }
+            }
+        }
         lastSent = totals;
         lastSentStorageBlocks = blocks;
-
-        List<StorageEntry> entries = new ArrayList<>(Math.min(totals.size(), MAX_SYNC_ENTRIES));
-        for (Map.Entry<ItemKey, Long> e : totals.entrySet()) {
-            if (entries.size() >= MAX_SYNC_ENTRIES) {
-                break;
-            }
-            ItemKey key = e.getKey();
-            int id = keyIds.computeIfAbsent(key, k -> {
-                keysById.add(k);
-                return keysById.size() - 1;
-            });
-            entries.add(new StorageEntry(id, key.toStack(1), e.getValue()));
+        for (SyncStoragePacket packet : SyncStoragePacket.split(this.containerId, blocks, changes, MAX_PACKET_BYTES)) {
+            ModNetwork.sendToPlayer(sp, packet);
         }
-        ModNetwork.sendToPlayer(sp, new SyncStoragePacket(this.containerId, blocks, entries));
     }
 
-    public void setClientStorage(int storageBlocks, List<StorageEntry> entries) {
-        this.clientStorageBlocks = storageBlocks;
-        this.clientEntries = List.copyOf(entries);
-        this.clientVersion++;
+    /** @param last false when the rest comes in the next packet */
+    public void addClientStorage(int storageBlocks, List<StorageEntry> changes, boolean last) {
+        for (StorageEntry change : changes) {
+            StorageEntry known = clientKnown.get(change.id());
+            clientKnown.put(change.id(), new StorageEntry(change.id(), change.stack().isEmpty() && known != null ? known.stack() : change.stack(), change.count()));
+        }
+        if (last) {
+            this.clientStorageBlocks = storageBlocks;
+            this.clientEntries = clientKnown.values().stream().filter(e -> e.count() > 0 && !e.stack().isEmpty()).toList();
+            this.clientVersion++;
+        }
     }
 
     public List<StorageEntry> getClientEntries() {
@@ -505,13 +525,9 @@ public class LinkedCraftingMenu extends AbstractContainerMenu {
                 }
             }
 
-            // 3. More sets: one item per filled slot per round, all or nothing.
+            // 3. More sets, as many as the storage and the slots allow.
             if (maxTransfer) {
-                for (int round = 1; round < 64; round++) {
-                    if (!addOneRound(player, usePlayer)) {
-                        break;
-                    }
-                }
+                addMoreSets(player, usePlayer);
             }
         } finally {
             suppressGridUpdates = false;
@@ -545,30 +561,26 @@ public class LinkedCraftingMenu extends AbstractContainerMenu {
         return ItemStack.EMPTY;
     }
 
-    private boolean addOneRound(Player player, boolean usePlayer) {
-        // Check first, so a round is never half-done.
-        Map<ItemKey, Integer> needed = new HashMap<>();
+    private void addMoreSets(Player player, boolean usePlayer) {
+        // One count of the storage for each kind of item, then everything at once: a set is never half-done.
+        Map<ItemKey, Integer> perSet = new HashMap<>();
+        long sets = Long.MAX_VALUE;
         for (int i = 0; i < craftSlots.getContainerSize(); i++) {
             ItemStack inGrid = craftSlots.getItem(i);
-            if (inGrid.isEmpty()) {
-                continue;
+            if (!inGrid.isEmpty()) {
+                sets = Math.min(sets, inGrid.getMaxStackSize() - inGrid.getCount());
+                perSet.merge(new ItemKey(inGrid), 1, Integer::sum);
             }
-            if (inGrid.getCount() >= inGrid.getMaxStackSize()) {
-                return false;
-            }
-            needed.merge(new ItemKey(inGrid), 1, Integer::sum);
         }
-        if (needed.isEmpty()) {
-            return false;
+        for (Map.Entry<ItemKey, Integer> e : perSet.entrySet()) {
+            if (sets <= 0) {
+                return;
+            }
+            long available = network.count(e.getKey()::matches) + (usePlayer ? countInPlayer(player, e.getKey()::matches) : 0);
+            sets = Math.min(sets, available / e.getValue());
         }
-        for (Map.Entry<ItemKey, Integer> e : needed.entrySet()) {
-            long available = network.count(e.getKey()::matches);
-            if (usePlayer) {
-                available += countInPlayer(player, e.getKey()::matches);
-            }
-            if (available < e.getValue()) {
-                return false;
-            }
+        if (perSet.isEmpty() || sets <= 0) {
+            return;
         }
         for (int i = 0; i < craftSlots.getContainerSize(); i++) {
             ItemStack inGrid = craftSlots.getItem(i);
@@ -576,17 +588,14 @@ public class LinkedCraftingMenu extends AbstractContainerMenu {
                 continue;
             }
             ItemKey key = new ItemKey(inGrid);
-            ItemStack got = network.extract(key, 1, false);
-            if (got.isEmpty() && usePlayer) {
-                got = takeFromPlayer(player, key::matches);
+            int missing = (int) sets;
+            missing -= network.extract(key, missing, false).getCount();
+            while (usePlayer && missing > 0 && !takeFromPlayer(player, key::matches).isEmpty()) {
+                missing--;
             }
-            if (got.isEmpty()) {
-                return false; // should not happen after the check above
-            }
-            inGrid.grow(got.getCount());
+            inGrid.grow((int) sets - missing);
             craftSlots.setItem(i, inGrid);
         }
-        return true;
     }
 
     private static Predicate<ItemStack> exactMatcher(ItemStack option) {

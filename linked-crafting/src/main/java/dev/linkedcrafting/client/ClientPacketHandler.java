@@ -13,7 +13,7 @@ public final class ClientPacketHandler {
     public static void handleSync(SyncStoragePacket msg) {
         LocalPlayer player = Minecraft.getInstance().player;
         if (player != null && player.containerMenu instanceof LinkedCraftingMenu menu && menu.containerId == msg.containerId()) {
-            menu.setClientStorage(msg.storageBlocks(), msg.entries());
+            menu.addClientStorage(msg.storageBlocks(), msg.entries(), msg.last());
         }
     }
 }
