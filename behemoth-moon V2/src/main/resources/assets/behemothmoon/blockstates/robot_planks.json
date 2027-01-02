@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "wear=0": {
+      "model": "behemothmoon:block/robot_planks_0"
+    },
+    "wear=1": {
+      "model": "behemothmoon:block/robot_planks_1"
+    },
+    "wear=2": {
+      "model": "behemothmoon:block/robot_planks_2"
+    }
+  }
+}

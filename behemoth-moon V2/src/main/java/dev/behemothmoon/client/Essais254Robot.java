@@ -102,7 +102,7 @@ final class Essais254Robot {
         }
     }
 
-    private static Mob robot(ServerLevel w, double x, double y, double z, BlockPos coffre, ItemStack signe, BlockState minerai) {
+    static Mob robot(ServerLevel w, double x, double y, double z, BlockPos coffre, ItemStack signe, BlockState minerai) {
         Mob r = (Mob) ForgeRegistries.ENTITY_TYPES.getValue(new ResourceLocation("behemoon_robotics:create_robot")).create(w);
         r.moveTo(x, y, z, 0, 0);
         Essais.faire(r, "setOwner", Essais253.p.getUUID());

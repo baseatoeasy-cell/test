@@ -1,5 +1,6 @@
 package dev.behemothmoon.mixin.robot;
 
+import dev.behemothmoon.robot.Chantier;
 import dev.behemothmoon.robot.Minerais;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.core.BlockPos;
@@ -18,7 +19,7 @@ public abstract class MechanicalExcavationMixin {
 
     @Inject(method = "terrain", at = @At("RETURN"), cancellable = true, remap = false, require = 0)
     private static void behemothmoon$roche(BlockState state, CallbackInfoReturnable<Boolean> ci) {
-        if (!ci.getReturnValueZ() && Minerais.roche(state)) {
+        if (!ci.getReturnValueZ() && (Minerais.roche(state) || Chantier.planche(state))) {
             ci.setReturnValue(true);
         }
     }

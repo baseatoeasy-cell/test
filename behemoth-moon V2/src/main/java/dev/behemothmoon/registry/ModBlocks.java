@@ -106,6 +106,12 @@ public final class ModBlocks {
     public static final RegistryObject<BlockEntityType<dev.behemothmoon.legion.Baliste.Affut>> BALISTE = BLOCK_ENTITIES.register("baliste",
             () -> BlockEntityType.Builder.of(dev.behemothmoon.legion.Baliste.Affut::new, ForgeRegistries.BLOCKS.getValue(BehemothMoon.id("legion_baliste"))).build(null));
 
+    /** v2.52.0 - what the Create robot of AutonomRobotic stands on where there is nothing (robot/Planches); no item. */
+    public static final RegistryObject<Block> PLANCHES = BLOCKS.register("robot_planks", dev.behemothmoon.robot.Planches::new);
+    @SuppressWarnings("DataFlowIssue")
+    public static final RegistryObject<BlockEntityType<dev.behemothmoon.robot.Planches.Entite>> PLANCHES_ENTITE = BLOCK_ENTITIES.register("robot_planks",
+            () -> BlockEntityType.Builder.of(dev.behemothmoon.robot.Planches.Entite::new, PLANCHES.get()).build(null));
+
     private ModBlocks() {
     }
 }

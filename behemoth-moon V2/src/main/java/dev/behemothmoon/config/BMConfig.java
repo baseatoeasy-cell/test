@@ -166,6 +166,9 @@ public final class BMConfig {
     public static final ForgeConfigSpec.DoubleValue TREMPE_ARMURE;
     public static final ForgeConfigSpec.DoubleValue TREMPE_ARC;
     public static final ForgeConfigSpec.DoubleValue TREMPE_BOUCLIER;
+    /** v2.52.0 - the Create robot of AutonomRobotic builds its way with planks that vanish (robot/Chantier). */
+    public static final ForgeConfigSpec.BooleanValue ROBOT_BUILDS;
+    public static final ForgeConfigSpec.IntValue ROBOT_PLANKS_SECONDS;
 
     static {
         ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
@@ -803,6 +806,10 @@ public final class BMConfig {
         TREMPE_BOUCLIER = b.comment("Shield: shorter disabled time.").defineInRange("shield", 0.25, 0.0, 0.75);
         b.pop();
 
+        b.comment("AutonomRobotic's Create robot, at the mine.").push("robot");
+        ROBOT_BUILDS = b.comment("It lays planks where it has nothing to stand on (ores high above it, holes): they vanish by themselves.").define("builds", true);
+        ROBOT_PLANKS_SECONDS = b.comment("How long these planks last, in seconds. They never vanish under somebody's feet.").defineInRange("planks_seconds", 90, 5, 3600);
+        b.pop();
         b.comment("Client-side settings (each player can change these in their own config).").push("client");
         FOG_ENABLED = b.comment("Thick violet fog during the Behemoth Moon.").define("fog", true);
         FOG_DISTANCE_FACTOR = b.comment("How far you can see in the fog (1.0 = normal render distance, 0.3 = very foggy).")

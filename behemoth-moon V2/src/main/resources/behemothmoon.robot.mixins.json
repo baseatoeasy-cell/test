@@ -3,6 +3,6 @@
   "minVersion": "0.8",
   "package": "dev.behemothmoon.mixin.robot",
   "compatibilityLevel": "JAVA_17",
-  "mixins": [ "ExcavationPathMixin", "MechanicalExcavationMixin", "OreFilterMixin", "RobotWorkMixin" ],
+  "mixins": [ "CreateRobotMixin", "ExcavationPathMixin", "MechanicalExcavationMixin", "MechanicalTasksMixin", "OreFilterMixin", "OreSearchMixin", "RobotWorkMixin" ],
   "injectors": { "defaultRequire": 0 }
 }

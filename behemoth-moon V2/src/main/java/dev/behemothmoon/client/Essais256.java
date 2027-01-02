@@ -70,6 +70,12 @@ final class Essais256 {
             pouvoirs(server);
             ecrans(server);
         }
+        if (part.contains("table")) {
+            table(server);
+        }
+        if (part.contains("robot")) {
+            Essais256Robot.lancer(server, part);
+        }
     }
 
     // ------------------------------------------------------------------ helpers
@@ -546,6 +552,121 @@ final class Essais256 {
         }
     }
 
+    // ------------------------------------------------------------------ the Linked Crafting Table, in the middle of all that
+
+    private static long voit(String id) {
+        Object menu = net.minecraft.client.Minecraft.getInstance().player.containerMenu;
+        long n = 0;
+        for (Object e : (List<?>) Essais.faire(menu, "getClientEntries")) {
+            n += ((ItemStack) Essais.faire(e, "stack")).is(i(id).getItem()) ? (long) Essais.faire(e, "count") : 0;
+        }
+        return n;
+    }
+
+    private static void table(MinecraftServer server) {
+        BlockPos at = la();
+        String[][] l = { // the block, what is put in it, how many, where
+                {IW + "heliorite_chest", "minecraft:diamond", "70", "4 0 0"}, {IW + "selenite_chest", "minecraft:emerald", "33", "-4 0 2"}, {IW + "sanguinite_chest", "minecraft:redstone", "12", "0 3 3"},
+                {IW + "enderite_chest", "minecraft:quartz", "9", "6 0 6"}, {"ironchest:gold_chest", "minecraft:iron_ingot", "41", "-3 0 -2"}, {"ironchest:diamond_chest", "minecraft:gold_ingot", "22", "-6 1 5"},
+                {SS + "diamond_chest", "minecraft:copper_ingot", "55", "2 0 4"}, {SS + "barrel", "minecraft:coal", "17", "3 1 4"}, {SS + "limited_barrel_1", "minecraft:lapis_lazuli", "19", "-2 0 5"}, {SS + "shulker_box", "minecraft:string", "8", "5 1 2"},
+                {"minecraft:chest", "minecraft:oak_log", "30", "1 0 0"}, {"minecraft:barrel", "minecraft:oak_planks", "64", "8 0 0"}, {"farmersdelight:oak_cabinet", "minecraft:wheat", "23", "-5 0 -4"},
+                {"minecraft:chest", "minecraft:bedrock", "3", "11 0 0"}};
+        dis(server, q -> {
+            propre();
+            Essais250.nu();
+            q.setGameMode(GameType.SURVIVAL);
+            var w = Essais253.w;
+            w.setBlock(at, b("linkedcrafting:linked_crafting_table"), 3);
+            for (String[] x : l) {
+                String[] d = x[3].split(" ");
+                BlockPos la = at.offset(Integer.parseInt(d[0]), Integer.parseInt(d[1]), Integer.parseInt(d[2]));
+                w.setBlock(la, b(x[0]), 3);
+                var h = (net.minecraftforge.items.IItemHandlerModifiable) w.getBlockEntity(la).getCapability(net.minecraftforge.common.capabilities.ForgeCapabilities.ITEM_HANDLER).orElseThrow(IllegalStateException::new);
+                if (x[0].contains("limited")) {
+                    h.insertItem(0, new ItemStack(i(x[1]).getItem(), Integer.parseInt(x[2])), false);
+                } else {
+                    h.setStackInSlot(h.getSlots() - 1, new ItemStack(i(x[1]).getItem(), Math.min(64, Integer.parseInt(x[2]))));
+                }
+            }
+            // a wall between the table and some of them
+            for (int k = -4; k <= 4; k++) {
+                w.setBlock(at.offset(k, 0, 1), Blocks.STONE_BRICKS.defaultBlockState(), 2);
+            }
+            // a double chest of Ironworks: counted once
+            w.setBlock(at.offset(-6, 0, 0), b(IW + "lunar_silver_chest", "facing", "south", "type", "left"), 18);
+            w.setBlock(at.offset(-7, 0, 0), b(IW + "lunar_silver_chest", "facing", "south", "type", "right"), 18);
+            coffre(w, at.offset(-6, 0, 0)).setItem(300, new ItemStack(Items.GLOWSTONE_DUST, 40));
+            // the furnaces: what is cooked, and not the rest
+            String[] f = {"minecraft:furnace", "minecraft:blast_furnace", "ironfurnaces:diamond_furnace", IW + "heliorite_furnace"};
+            for (int k = 0; k < 4; k++) {
+                w.setBlock(at.offset(2 + k, 0, -3), b(f[k]), 3);
+                Container c = (Container) w.getBlockEntity(at.offset(2 + k, 0, -3));
+                c.setItem(2, new ItemStack(Items.GLASS, 5));
+                c.setItem(1, new ItemStack(Items.CHARCOAL, 6));
+            }
+            regarde(server, ici(0, 0, 2.2), ici(0, 0.6, 4));
+        }, 20);
+        dis(server, q -> {
+            main(ItemStack.EMPTY);
+            sur(at, Direction.NORTH);
+            ok(q.containerMenu.getClass().getSimpleName().equals("LinkedCraftingMenu"), "the table opens: " + q.containerMenu.getClass().getSimpleName());
+        }, 30);
+        ecran("table");
+        SkyShots.STEPS.add(mc -> {
+            StringBuilder s = new StringBuilder();
+            boolean bon = true;
+            for (String[] x : l) {
+                long n = voit(x[1]), veut = x[1].endsWith("bedrock") ? 0 : Math.min(64, Integer.parseInt(x[2]));
+                bon &= n == veut;
+                s.append(x[0]).append(' ').append(n).append(n == veut ? "; " : " WRONG (" + veut + "); ");
+            }
+            ok(bon, "what the player sees in the table: " + s);
+            ok(voit("minecraft:glowstone_dust") == 40, "a double chest, once: " + voit("minecraft:glowstone_dust"));
+            ok(voit("minecraft:glass") == 20 && voit("minecraft:charcoal") == 0, "the furnaces: " + voit("minecraft:glass") + " glass cooked, their fuel " + voit("minecraft:charcoal"));
+            // a real click: a stack of diamonds
+            int id = -1;
+            for (Object e : (List<?>) Essais.faire(mc.player.containerMenu, "getClientEntries")) {
+                id = ((ItemStack) Essais.faire(e, "stack")).is(Items.DIAMOND) ? (int) Essais.faire(e, "id") : id;
+            }
+            V[8] = id;
+            return 2;
+        });
+        dis(server, q -> {
+            Essais.faire(q.containerMenu, "handleStorageClick", q, (int) V[8], 3); // to the inventory
+            ok(q.getInventory().countItem(Items.DIAMOND) == 64 && compte(coffre(Essais253.w, at.offset(4, 0, 0)), Items.DIAMOND) == 0, "taken from the Heliorite Chest: " + q.getInventory().countItem(Items.DIAMOND) + " diamonds");
+            // what is put away goes with its like
+            q.getInventory().setItem(12, new ItemStack(Items.IRON_INGOT, 10));
+            q.getInventory().setItem(13, new ItemStack(Items.GLASS, 7));
+            Essais.faire(q.containerMenu, "clickMenuButton", q, 1);
+            ok(compte((Container) Essais253.w.getBlockEntity(at.offset(-3, 0, -2)), Items.IRON_INGOT) == 51, "the inventory is put away: the iron with the iron");
+            int verre = 0;
+            for (int k = 0; k < 4; k++) {
+                verre += ((Container) Essais253.w.getBlockEntity(at.offset(2 + k, 0, -3))).getItem(2).getCount();
+            }
+            ok(verre == 20 && q.getInventory().countItem(Items.GLASS) == 0, "and nothing in the furnaces: " + verre + " glass in them");
+            // the recipe button of JEI: a chest, eight planks, as many as possible
+            List<List<ItemStack>> o = new java.util.ArrayList<>();
+            for (int k = 0; k < 9; k++) {
+                o.add(k == 4 ? List.of() : List.of(new ItemStack(Items.OAK_PLANKS)));
+            }
+            Essais.faire(q.containerMenu, "fillGrid", q, o, true);
+            ok(q.containerMenu.getSlot(0).getItem().is(Items.CHEST) && q.containerMenu.getSlot(1).getItem().getCount() == 8, "sixty-four planks from eight blocks away: " + q.containerMenu.getSlot(1).getItem() + " in each slot, gives " + q.containerMenu.getSlot(0).getItem());
+        }, 20);
+        ecran("table_grille");
+        dis(server, q -> {
+            q.containerMenu.clicked(0, 0, ClickType.QUICK_MOVE, q);
+            ok(q.getInventory().countItem(Items.CHEST) == 8, "a shift click makes them all: " + q.getInventory().countItem(Items.CHEST) + " chests");
+        }, 20);
+        SkyShots.STEPS.add(mc -> {
+            ok(voit("minecraft:oak_planks") == 0 && voit("minecraft:iron_ingot") == 51 && voit("minecraft:emerald") == 33, "the list follows: planks " + voit("minecraft:oak_planks") + ", iron " + voit("minecraft:iron_ingot") + ", emeralds " + voit("minecraft:emerald"));
+            return 2;
+        });
+        dis(server, q -> {
+            q.closeContainer();
+            propre();
+        }, 4);
+    }
+
     // ------------------------------------------------------------------ the pictures: nothing must flicker where the lid meets the body
 
     private static void rangee(MinecraftServer server, boolean deux, int z) {
@@ -586,11 +707,13 @@ final class Essais256 {
         photo("doubles_dos");
         dis(server, q -> {
             regarde(server, ici(0, 1.9, 1.2), ici(0, 0.5, 6));
-            for (int k = 0; k < 5; k++) {
-                BlockEntity c = Essais253.w.getBlockEntity(Essais253.o.offset(7 - 3 * k, 0, 6));
-                Essais.faire(c, "startOpen", q);
-            }
         }, 20);
+        SkyShots.STEPS.add(mc -> {
+            for (int k = 0; k < 5; k++) {
+                Essais.faire(mc.level.getBlockEntity(Essais253.o.offset(7 - 3 * k, 0, 6)), "setShouldBeOpen", true);
+            }
+            return 14;
+        });
         photo("doubles_ouverts");
         dis(server, q -> {
             for (int k = 0; k < 5; k++) {

@@ -183,6 +183,12 @@ public final class Minerais {
         }
     }
 
+    /** The robot's own planks in its way. */
+    public static boolean planches(Object chemin, BlockPos at) {
+        Mob robot = Chantier.robot(chemin);
+        return robot != null && robot.level().isLoaded(at) && Chantier.enlevable(robot.level(), at);
+    }
+
     @Nullable
     private static java.lang.reflect.Field robotDuChemin;
 
@@ -198,6 +204,9 @@ public final class Minerais {
     public static boolean permis(Mob robot, BlockPos at) {
         Level w = robot.level();
         BlockState s = w.getBlockState(at);
+        if (Chantier.enlevable(w, at)) {
+            return Chantier.permis(robot, at);
+        }
         if (!s.hasBlockEntity() || !minerai(s) || w.getBlockEntity(at) != null || s.getDestroySpeed(w, at) < 0.0F || !s.getFluidState().isEmpty()) {
             return false;
         }
