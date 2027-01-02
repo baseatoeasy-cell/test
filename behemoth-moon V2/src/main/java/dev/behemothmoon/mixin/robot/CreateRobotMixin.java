@@ -21,9 +21,4 @@ public abstract class CreateRobotMixin extends PathfinderMob {
     public BlockPos blockPosition() {
         return Chantier.pieds(this, super.blockPosition());
     }
-
-    @Override
-    public int getBlockY() {
-        return blockPosition().getY();
-    }
 }
